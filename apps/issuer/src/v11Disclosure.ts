@@ -11,7 +11,7 @@ export function v11DisclosureIssues(offering: Pick<Offering, "disclosureSchemaVe
   if (!disclosure) issues.push("投资回报披露未选择");
   if (!offering.riskDisclosure?.trim()) issues.push("主要发行风险未披露");
   if (disclosure && disclosure.kind !== "未提供") {
-    if (!(disclosure.minPercent > 0) || !Number.isFinite(disclosure.minPercent) ||
+    if (!Number.isFinite(disclosure.minPercent) ||
       (disclosure.maxPercent !== undefined && (!Number.isFinite(disclosure.maxPercent) || disclosure.maxPercent < disclosure.minPercent)))
       issues.push("预期年化数值或区间无效");
     if (disclosure.priceAtCalculation !== offering.price) issues.push("发行价格变化，须重新确认预期回报测算");

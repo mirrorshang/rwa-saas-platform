@@ -58,6 +58,11 @@ export interface Instrument {
   files?: BusinessFile[];
   missing?: string[];
   termsSchemaVersion?: 2;
+  /** New draft writes use a confirmed numeric mapping; absent on frozen historical records. */
+  mappingSchemaVersion?: 2;
+  legalUnitsPerToken?: number;
+  mappingBasisFileId?: string;
+  mappingConfirmedAt?: string;
   spvMode?: "不涉及" | "已有SPV";
   spv?: ExistingSpv;
 }

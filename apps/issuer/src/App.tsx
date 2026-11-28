@@ -72,9 +72,9 @@ import { advanceSandboxIssuance, checkIssuanceReadiness, readinessFingerprint, r
 import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from "./issuerModule03";
 import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
-import { v11InstrumentMissing } from "./v11Instrument";
+import { canonicalTokenMapping, v11InstrumentMissing } from "./v11Instrument";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
-import { buildPublishedOfferingDisclosure } from "./v11PublishedDisclosure";
+import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
 
 type ModuleId =
@@ -266,6 +266,7 @@ function assetMissing(asset: Asset): string[] {
       ["debtor", "债务人"],
       ["principal", "合同本金"],
       ["outstanding", "未偿本金"],
+      ...(asset.assetSchemaVersion === 2 ? [["outstandingCheckedAt", "未偿余额核对时点"]] as [string, string][] : []),
       ["annualRate", "合同利率"],
       ["interestStart", "起息日"],
       ["maturity", "底层合同到期日"],
@@ -5117,6 +5118,11 @@ function DrawerPanel({
                   </p>
                 </Section>
               )}
+              <Section title="投资者公开字段预览（隔离）">
+                <p className="body-copy">仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。</p>
+                <div className="detail-grid">{publicAssetFacts(asset).map(fact => <D key={fact.key} label={fact.label} value={fact.value} />)}</div>
+                {!publicAssetFacts(asset).length && <p className="body-copy">暂无获准公开的资产字段；缺失内容保持未披露。</p>}
+              </Section>
               <Section title="权属与估值">
                 <p className="body-copy">
                   文件由用户在本地选择，只有内部 Mock 扫描事件完成后才可用于 Ready 检查。
@@ -5398,7 +5404,7 @@ function DrawerPanel({
                       <div className="detail-grid">
                         <D label="项目及资产" value={`${off.name} · ${previewAsset?.name || "待核实"}`} />
                         <D label="权益类型" value={previewInstrument?.type || "待核实"} />
-                        <D label="核心回报指标" value={previewReturn && previewReturn.kind !== "未提供" ? `${previewReturn.kind} ${previewReturn.minPercent}${previewReturn.maxPercent ? `–${previewReturn.maxPercent}` : ""}% · 非承诺` : previewInstrument?.type === "债权" ? `合同固定年利率 ${previewInstrument.terms?.annualRate || "待核实"}% · 非保证兑付` : "未提供预期年化"} />
+                        <D label="核心回报指标" value={previewReturn && previewReturn.kind !== "未提供" ? `${previewReturn.kind} ${previewReturn.minPercent}${typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}% · 非承诺` : previewInstrument?.type === "债权" ? `合同固定年利率 ${previewInstrument.terms?.annualRate || "待核实"}% · 非保证兑付` : "未提供预期年化"} />
                         <D label="每份价格 / 最低认购" value={`${formatU(off.price)} / ${formatU(off.minimum || 0)}`} />
                         <D label="权益期限" value={`${previewInstrument?.terms?.startDate || "待核实"} 至 ${previewInstrument?.terms?.maturityDate || previewInstrument?.terms?.termArrangement || "待核实"}`} />
                         <D label="分配 / 付息周期" value={String(previewInstrument?.terms?.frequency || previewInstrument?.terms?.dividendRights || "以权益文件为准")} />
@@ -6086,6 +6092,7 @@ function CreateAsset({
           debtor: "华北物流科技有限公司（示例）",
           principal: "400000",
           outstanding: "400000",
+          outstandingCheckedAt: "2026-10-01",
           annualRate: "12",
           interestStart: "2026-12-01",
           maturity: "2028-12-01",
@@ -6447,6 +6454,7 @@ function CreateAsset({
                 onChange={(e) => setDetail("outstanding", e.target.value)}
               />
             </label>
+            <label className="field"><span>未偿余额核对时点</span><input type="date" value={form.details.outstandingCheckedAt || ""} onChange={(e) => setDetail("outstandingCheckedAt", e.target.value)} /></label>
             <label className="field">
               <span>固定年利率（%）*</span>
               <input
@@ -6542,7 +6550,6 @@ function CreateAsset({
       {!residential && !debt && <>
         <div className="info-note"><AlertCircle size={17} /><p>该模板可配置资料与公开字段，尚未完成认购和投后闭环，不可进入正式发行确认。</p></div>
         {Object.entries(assetTemplates[form.subtype as AssetTemplateName]?.fields || {}).map(([key, label]) => <label className="field" key={key}><span>{label}</span><input value={form.details[key] || ""} onChange={(e) => setDetail(key, e.target.value)} /></label>)}
-        <label className="field"><span>估值金额 U（仅供资料记录）</span><input type="number" value={form.details.valuation || ""} onChange={(e) => setDetail("valuation", e.target.value)} /></label>
         {(assetTemplates[form.subtype as AssetTemplateName]?.evidence || []).map(category => <Fragment key={category}>{upload(category, category, false)}</Fragment>)}
       </>}
       <div className="form-section-title"><b>获准公开的资产字段</b><small>仅勾选有依据且允许披露的事实；未勾选字段不进入投资者数据</small></div>
@@ -6585,7 +6592,8 @@ function CreateInstrument({
   const [cap, setCap] = useState(existing ? String(existing.tokenCap) : "");
   const [terms, setTerms] = useState<Record<string, string>>(Object.fromEntries(Object.entries(existing?.terms || {}).map(([key,value]) => [key,String(value)])));
   const [files, setFiles] = useState<BusinessFile[]>(existing?.files?.map(file => ({ ...file })) || []);
-  const [spvMode, setSpvMode] = useState<Instrument["spvMode"]>(existing?.spvMode || "不涉及");
+  const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.legalUnitsPerToken === existing?.totalRights / existing?.tokenCap));
+  const [spvMode, setSpvMode] = useState<Instrument["spvMode"]>(existing?.spvMode);
   const [spv, setSpv] = useState<ExistingSpv>(existing?.spv ? structuredClone(existing.spv) : {
     id: `SPV-${crypto.randomUUID()}`, legalName: "", jurisdiction: "", registrationNumber: "", role: "权益发行主体",
     assetRelationship: "", issuerRelationship: "",
@@ -6595,11 +6603,14 @@ function CreateInstrument({
   });
   const setSpvFile = (key: "registrationFile" | "assetAuthorityFile" | "rightsFile", name: string) =>
     setSpv(current => ({ ...current, [key]: { ...current[key], id: `FILE-MOCK-${crypto.randomUUID()}`, name, status: "待扫描", visibility: "内部" } }));
-  const setTerm = (key: string, value: string) =>
+  const setTerm = (key: string, value: string) => {
+    if (key === "shareClass") setMappingConfirmed(false);
     setTerms((current) => ({ ...current, [key]: value }));
+  };
   const chooseCoreFile = (list: FileList | null) => {
     const file = list?.[0];
     if (!file) return;
+    setMappingConfirmed(false);
     setFiles([
       {
         id: `FILE-${Date.now()}`,
@@ -6667,10 +6678,10 @@ function CreateInstrument({
   const save = () => {
     if (!assetId) return toast("每项 Asset 只能有一套当前有效 Instrument");
     if (existing && (existing.status !== "Draft" || state.offerings.some(item => item.instrumentId === existing.id))) return toast("仅未被发行方案引用的权益草稿可编辑；已引用版本不得覆盖");
+    if (!spvMode) return toast("请根据文件明确确认是否涉及已有 SPV；未知不等于不涉及");
     if (
-      Number(total) <= 0 ||
-      Number(cap) <= 0 ||
-      !Number.isInteger(Number(cap)) ||
+      !Number.isSafeInteger(Number(total)) || Number(total) <= 0 ||
+      !Number.isSafeInteger(Number(cap)) || Number(cap) <= 0 ||
       Number(total) % Number(cap) !== 0
     )
       return toast("权益总量必须能被 Token 份数精确整除");
@@ -6687,8 +6698,12 @@ function CreateInstrument({
       used: existing?.used || 0,
       status: "Draft",
       termsSchemaVersion: 2,
+      mappingSchemaVersion: 2,
+      legalUnitsPerToken: Number(total) / Number(cap),
+      mappingBasisFileId: files.find(file => file.category === "核心协议")?.id,
+      mappingConfirmedAt: mappingConfirmed ? existing?.mappingConfirmedAt || new Date().toISOString() : undefined,
       updated: "刚刚",
-      terms,
+      terms: { ...terms, tokenLegalMapping: canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) },
       files,
       spvMode,
       spv: spvMode === "已有SPV" ? spv : undefined,
@@ -6736,7 +6751,7 @@ function CreateInstrument({
             <span>权益模板 *</span>
             <div className="choice-cards">
               {(["股权", "债权", "收益参与权"] as const).map((x) => (
-                <button className={type === x ? "active" : ""} onClick={() => { setType(x); setTerms(current => ({ responsibleParty: current.responsibleParty || "", rightsDescription: current.rightsDescription || "", startDate: current.startDate || "", tokenLegalMapping: "" })); }} key={x}>
+                <button className={type === x ? "active" : ""} onClick={() => { setType(x); setMappingConfirmed(false); setTerms(current => ({ responsibleParty: current.responsibleParty || "", rightsDescription: current.rightsDescription || "", startDate: current.startDate || "" })); }} key={x}>
                   <b>{x}</b>
                   <small>
                     {x === "股权"
@@ -6875,7 +6890,7 @@ function CreateInstrument({
                 <label className="field"><span>股份发行主体 *</span><input value={terms.shareIssuer || ""} onChange={(e) => setTerm("shareIssuer", e.target.value)} /></label>
                 <label className="field"><span>股份类别 *</span><input value={terms.shareClass || ""} onChange={(e) => setTerm("shareClass", e.target.value)} /></label>
                 <label className="field"><span>股份数量 *</span><input type="number" value={terms.shareCount || ""} onChange={(e) => setTerm("shareCount", e.target.value)} /></label>
-                <label className="field"><span>权益期限 *</span><select value={terms.termArrangement || ""} onChange={(e) => setTerm("termArrangement", e.target.value)}><option value="">请选择</option><option>无固定期限</option><option>固定期限</option></select></label>
+                <label className="field"><span>权益期限 *</span><select value={terms.termArrangement || ""} onChange={(e) => setTerms(current => ({ ...current, termArrangement: e.target.value, maturityDate: e.target.value === "无固定期限" ? "" : current.maturityDate }))}><option value="">请选择</option><option>无固定期限</option><option>固定期限</option></select></label>
               </div>
               <label className="field"><span>表决权 *</span><textarea rows={2} value={terms.votingRights || ""} onChange={(e) => setTerm("votingRights", e.target.value)} /></label>
               <label className="field"><span>股息安排 *</span><textarea rows={2} value={terms.dividendRights || ""} onChange={(e) => setTerm("dividendRights", e.target.value)} /></label>
@@ -6883,9 +6898,10 @@ function CreateInstrument({
               <label className="field"><span>退出与锁定 *</span><textarea rows={2} value={terms.exitArrangement || ""} onChange={(e) => setTerm("exitArrangement", e.target.value)} /></label>
             </>
           )}
-          <label className="field"><span>Token 与法律权益精准映射 *</span><textarea rows={2} value={terms.tokenLegalMapping || ""} onChange={(e) => setTerm("tokenLegalMapping", e.target.value)} /></label>
+           <div className="info-note"><ShieldCheck size={17} /><p>Token 与法律权益映射由授权权益总量和 Token 份数生成：{Number(total) > 0 && Number(cap) > 0 && Number.isSafeInteger(Number(total) / Number(cap)) ? canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) : "请先填写可整除的正整数数量"}。认购金额不用于推算债权本金。</p></div>
+           <label className="field"><span><input type="checkbox" checked={mappingConfirmed} onChange={(e) => setMappingConfirmed(e.target.checked)} /> 企业已依据核心权益文件核对授权总量、Token 数量和上述映射</span></label>
           <div className="form-section-title"><b>法律主体与 SPV</b><small>仅配置已有 SPV；主体关系须有文件依据</small></div>
-          <label className="field"><span>是否涉及已有 SPV *</span><select value={spvMode} onChange={(e) => setSpvMode(e.target.value as Instrument["spvMode"])}><option value="不涉及">不涉及 SPV</option><option value="已有SPV">涉及已有 SPV</option></select></label>
+           <label className="field"><span>是否涉及已有 SPV *</span><select value={spvMode || ""} onChange={(e) => setSpvMode(e.target.value ? e.target.value as Instrument["spvMode"] : undefined)}><option value="">待核实，请明确选择</option><option value="不涉及">不涉及 SPV</option><option value="已有SPV">涉及已有 SPV</option></select></label>
           {spvMode === "已有SPV" && <>
             <label className="field"><span>SPV 法定名称 *</span><input value={spv.legalName} onChange={(e) => setSpv(s => ({ ...s, legalName: e.target.value }))} /></label>
             <div className="fields two">
@@ -6907,7 +6923,7 @@ function CreateInstrument({
               />
             </label>
             <label className="field">
-              <span>投资者权益到期日 *</span>
+               <span>投资者权益到期日{type === "股权" && terms.termArrangement === "无固定期限" ? "" : " *"}</span>
               <input
                 type="date"
                 value={terms.maturityDate || ""}
@@ -6919,11 +6935,11 @@ function CreateInstrument({
           <div className="fields two">
             <label className="field">
               <span>法定权益总量 *</span>
-              <input type="number" value={total} onChange={(e) => setTotal(e.target.value)} />
+               <input type="number" value={total} onChange={(e) => { setTotal(e.target.value); setMappingConfirmed(false); }} />
             </label>
             <label className="field">
               <span>Token 最大份数 *</span>
-              <input type="number" value={cap} onChange={(e) => setCap(e.target.value)} />
+               <input type="number" value={cap} onChange={(e) => { setCap(e.target.value); setMappingConfirmed(false); }} />
             </label>
           </div>
           <div className={`formula ${Number(total) % Number(cap) === 0 ? "ok" : "bad"}`}>
@@ -6942,7 +6958,7 @@ function CreateInstrument({
               <Button
                 variant="secondary"
                 onClick={() =>
-                  setFiles([
+                  { setMappingConfirmed(false); setFiles([
                     {
                       id: `FILE-MOCK-${Date.now()}`,
                       name:
@@ -6954,7 +6970,7 @@ function CreateInstrument({
                       version: 1,
                       visibility: "内部",
                     },
-                  ])
+                  ]); }
                 }
               >
                 模拟添加文件
@@ -7014,9 +7030,9 @@ function CreateOffering({
   );
   const [returnKind, setReturnKind] = useState<ReturnDisclosure["kind"]>(existing?.returnDisclosure?.kind || "未提供");
   const previousExpected = existing?.returnDisclosure && existing.returnDisclosure.kind !== "未提供" ? existing.returnDisclosure : undefined;
-  const [calculationPrice, setCalculationPrice] = useState(String(previousExpected?.priceAtCalculation || existing?.price || 100));
-  const [expectedMin, setExpectedMin] = useState(String(previousExpected?.minPercent || ""));
-  const [expectedMax, setExpectedMax] = useState(String(previousExpected?.maxPercent || ""));
+   const [calculationPrice, setCalculationPrice] = useState(String(previousExpected?.priceAtCalculation ?? existing?.price ?? 100));
+   const [expectedMin, setExpectedMin] = useState(String(previousExpected?.minPercent ?? ""));
+   const [expectedMax, setExpectedMax] = useState(String(previousExpected?.maxPercent ?? ""));
   const [expectedDate, setExpectedDate] = useState(previousExpected?.calculatedAt || "");
   const [expectedPeriod, setExpectedPeriod] = useState(previousExpected?.period || "");
   const [incomeBasis, setIncomeBasis] = useState<"净收益" | "毛收益">(previousExpected?.incomeBasis || "净收益");
@@ -7061,6 +7077,7 @@ function CreateOffering({
   const save = () => {
     if (existing && (existing.confirmed || existing.status !== "草稿"))
       return toast("只有未确认的 Offering 草稿可以编辑；历史发行及容量引用不能覆盖");
+    if (returnKind !== "未提供" && expectedMin.trim() === "") return toast("请填写预期年化数值；0% 与未提供不同");
     if (!ins || !name || !walletId || !summary) return toast("请完成发行名称、摘要和收款钱包");
     if (!Number.isInteger(Number(tokens)) || Number(tokens) <= 0)
       return toast("发行 Token 份数必须为正整数");

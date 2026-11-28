@@ -1,11 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { v11InstrumentMissing } from "./v11Instrument.ts";
+import { canonicalTokenMapping, v11InstrumentMissing } from "./v11Instrument.ts";
 
 const file = (category = "核心协议") => ({ id: "F1", name: "Mock.pdf", category, version: 1, status: "可引用" });
 const asset = { id: "AST", status: "Ready" };
-const base = (type, terms) => ({ id: "INS", type, assetId: "AST", status: "Draft", termsSchemaVersion: 2,
-  totalRights: 100, tokenCap: 100, files: [file()], spvMode: "不涉及", terms: { responsibleParty: "发行人", rightsDescription: "权利", startDate: "2026-12-01", tokenLegalMapping: "1 Token = 1 单位", ...terms } });
+const base = (type, terms) => {
+  const row = { id: "INS", type, assetId: "AST", status: "Draft", termsSchemaVersion: 2, mappingSchemaVersion: 2,
+    totalRights: 100, tokenCap: 100, legalUnitsPerToken: 1, mappingBasisFileId: "F1", mappingConfirmedAt: "2026-11-28T10:00:00Z",
+    files: [file()], spvMode: "不涉及", terms: { responsibleParty: "发行人", rightsDescription: "权利", startDate: "2026-12-01", ...terms } };
+  row.terms.tokenLegalMapping = canonicalTokenMapping(row);
+  return row;
+};
 
 test("新版普通股不以收益参与比例或到期日代替股权条款", () => {
   const instrument = base("股权", { shareIssuer: "企业", shareClass: "普通股", shareCount: "100", votingRights: "按文件", dividendRights: "按决议", liquidationRights: "按文件", exitArrangement: "受限转让", termArrangement: "无固定期限" });
@@ -23,14 +28,38 @@ test("债权仍须有效投资者本金、利率、计息与精准映射", () =>
 test("已有 SPV 缺法律主体或证明时不能 Ready", () => {
   const instrument = base("收益参与权", { maturityDate: "2027-12-01", revenueSource: "租金", distributableBasis: "净额", participationRate: "50", frequency: "每月", expiryArrangement: "到期终止" });
   const spv = { id: "SPV", legalName: "测试主体", jurisdiction: "中国", registrationNumber: "0012", role: "收益责任主体", assetRelationship: "授权", issuerRelationship: "关联", registrationFile: file(), assetAuthorityFile: file(), rightsFile: file() };
-  assert.deepEqual(v11InstrumentMissing({ ...instrument, spvMode: "已有SPV", spv }, asset), []);
+  assert.deepEqual(v11InstrumentMissing({ ...instrument, spvMode: "已有SPV", spv, terms: { ...instrument.terms, responsibleParty: "测试主体" } }, asset), []);
   assert.ok(v11InstrumentMissing({ ...instrument, spvMode: "已有SPV", spv: { ...spv, registrationFile: { ...file(), status: "待扫描" } } }, asset).some(x => x.includes("SPV 注册")));
 });
 
 test("旧权益记录保留原校验语义且不推断新版股权字段", () => {
   const historical = base("收益参与权", { maturityDate: "2027-12-01", revenueSource: "租金", participationRate: "100", frequency: "每月", expiryArrangement: "到期终止" });
   delete historical.termsSchemaVersion;
+  delete historical.mappingSchemaVersion;
+  delete historical.mappingConfirmedAt;
+  delete historical.mappingBasisFileId;
+  delete historical.legalUnitsPerToken;
   delete historical.spvMode;
   delete historical.terms.tokenLegalMapping;
   assert.deepEqual(v11InstrumentMissing(historical, asset), []);
+});
+
+test("新版数值映射须由已确认授权量生成，手工矛盾和更换文件不能 Ready", () => {
+  const row = base("债权", { maturityDate: "2028-12-01", principal: "100", annualRate: "12", interestMethod: "Actual/365 Fixed", frequency: "每月付息", repayment: "到期一次还本金", debtor: "底层债务人" });
+  assert.deepEqual(v11InstrumentMissing(row, asset), []);
+  assert.ok(v11InstrumentMissing({ ...row, legalUnitsPerToken: 2 }, asset).some(x => x.includes("数值映射")));
+  assert.ok(v11InstrumentMissing({ ...row, terms: { ...row.terms, tokenLegalMapping: "每 Token 对应 200 U" } }, asset).some(x => x.includes("数值映射")));
+  assert.ok(v11InstrumentMissing({ ...row, mappingBasisFileId: "OTHER" }, asset).some(x => x.includes("核心权益文件")));
+  assert.ok(v11InstrumentMissing({ ...row, mappingConfirmedAt: undefined }, asset).some(x => x.includes("企业须")));
+  assert.ok(v11InstrumentMissing({ ...row, mappingSchemaVersion: undefined }, asset).some(x => x.includes("存量权益草稿")));
+  assert.ok(v11InstrumentMissing({ ...row, status: "Ready", mappingSchemaVersion: undefined }, asset).every(x => !x.includes("存量权益草稿")));
+});
+
+test("固定期限股权须有有效到期日，SPV 角色须与法律主体一致", () => {
+  const row = base("股权", { shareIssuer: "发行人", shareClass: "普通股", shareCount: "100", votingRights: "按文件", dividendRights: "按决议", liquidationRights: "按文件", exitArrangement: "受限转让", termArrangement: "固定期限" });
+  assert.ok(v11InstrumentMissing(row, asset).some(x => x.includes("固定期限股权")));
+  assert.deepEqual(v11InstrumentMissing({ ...row, terms: { ...row.terms, maturityDate: "2028-12-01" } }, asset), []);
+  const spv = { id: "SPV", legalName: "另一主体", jurisdiction: "中国", registrationNumber: "0012", role: "权益发行主体", assetRelationship: "授权", issuerRelationship: "关联", registrationFile: file(), assetAuthorityFile: file(), rightsFile: file() };
+  assert.ok(v11InstrumentMissing({ ...row, spvMode: "已有SPV", spv }, asset).some(x => x.includes("法律主体不一致")));
+  assert.ok(v11InstrumentMissing({ ...row, spvMode: undefined }, asset).some(x => x.includes("SPV 关系未选择")));
 });

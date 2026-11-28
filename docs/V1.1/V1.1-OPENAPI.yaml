@@ -4173,6 +4173,13 @@
                   "details": {
                     "type": "object",
                     "description": "details：object!"
+                  },
+                  "public_fields_v1_1": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "创建时逐项授权；缺失表示待核实"
                   }
                 },
                 "required": [
@@ -5360,6 +5367,28 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "rights_v1_1": {
+                    "$ref": "#/components/schemas/V11RightsTerms"
+                  },
+                  "spv_mode_v1_1": {
+                    "enum": [
+                      "不涉及",
+                      "已有SPV"
+                    ]
+                  },
+                  "spv_v1_1": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/components/schemas/V11Spv"
+                      }
+                    ]
+                  },
+                  "mapping_v1_1": {
+                    "$ref": "#/components/schemas/V11RightsMapping"
                   }
                 },
                 "required": [
@@ -5460,6 +5489,16 @@
                           "$ref": "#/components/schemas/V11Spv"
                         }
                       ]
+                    },
+                    "spv_mode_v1_1": {
+                      "enum": [
+                        "不涉及",
+                        "已有SPV"
+                      ],
+                      "description": "旧记录缺失即未知；不得视作不涉及"
+                    },
+                    "mapping_v1_1": {
+                      "$ref": "#/components/schemas/V11RightsMapping"
                     }
                   },
                   "required": [
@@ -5790,6 +5829,16 @@
                         "$ref": "#/components/schemas/V11Spv"
                       }
                     ]
+                  },
+                  "spv_mode_v1_1": {
+                    "enum": [
+                      "不涉及",
+                      "已有SPV"
+                    ],
+                    "description": "旧记录缺失即未知；不得视作不涉及"
+                  },
+                  "mapping_v1_1": {
+                    "$ref": "#/components/schemas/V11RightsMapping"
                   }
                 },
                 "required": [
@@ -7048,6 +7097,12 @@
                     "type": "string",
                     "description": "end_at：datetime!",
                     "format": "date-time"
+                  },
+                  "return_disclosure_v1_1": {
+                    "$ref": "#/components/schemas/V11ReturnDisclosure"
+                  },
+                  "risk_disclosure_v1_1": {
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -15578,15 +15633,11 @@
     "/api/v1/public-disclosures/{publicationId}": {
       "get": {
         "operationId": "V11_DIS_01",
-        "summary": "读取已发布的 V1.1 公开披露快照；服务端按 V/M 渠道、Listing 和历史权限核验",
+        "summary": "访客读取已发布公开字段快照；V 渠道公开，M 还须 Listing 有效。历史订单的授权文件另行鉴权",
         "tags": [
           "Investor Portal"
         ],
-        "security": [
-          {
-            "SessionCookie": []
-          }
-        ],
+        "security": [],
         "parameters": [
           {
             "name": "publicationId",
@@ -15610,7 +15661,7 @@
         ],
         "responses": {
           "200": {
-            "description": "固定版本公开字段白名单",
+            "description": "固定版本公开字段白名单，不含未授权内部资料",
             "content": {
               "application/json": {
                 "schema": {
@@ -15620,10 +15671,10 @@
             }
           },
           "403": {
-            "description": "渠道、Listing 或投资者权限不足"
+            "description": "当前渠道不可见"
           },
           "404": {
-            "description": "披露版本不存在或不可见"
+            "description": "披露版本不存在"
           },
           "422": {
             "description": "schema 不支持或数据缺损"
@@ -15869,10 +15920,6 @@
               "tokenLegalMapping": {
                 "type": "string"
               },
-              "legalUnitsPerToken": {
-                "type": "integer",
-                "minimum": 1
-              },
               "shareIssuer": {
                 "type": "string"
               },
@@ -15912,7 +15959,6 @@
               "rightsDescription",
               "startDate",
               "tokenLegalMapping",
-              "legalUnitsPerToken",
               "shareIssuer",
               "shareClass",
               "shareCount",
@@ -15922,7 +15968,45 @@
               "exitArrangement",
               "termArrangement"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "termArrangement": {
+                      "const": "固定期限"
+                    }
+                  },
+                  "required": [
+                    "termArrangement"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "maturityDate"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "termArrangement": {
+                      "const": "无固定期限"
+                    }
+                  },
+                  "required": [
+                    "termArrangement"
+                  ]
+                },
+                "then": {
+                  "not": {
+                    "required": [
+                      "maturityDate"
+                    ]
+                  }
+                }
+              }
+            ]
           },
           {
             "type": "object",
@@ -15942,10 +16026,6 @@
               },
               "tokenLegalMapping": {
                 "type": "string"
-              },
-              "legalUnitsPerToken": {
-                "type": "integer",
-                "minimum": 1
               },
               "debtor": {
                 "type": "string"
@@ -15978,7 +16058,6 @@
               "rightsDescription",
               "startDate",
               "tokenLegalMapping",
-              "legalUnitsPerToken",
               "debtor",
               "principalU",
               "annualRatePercent",
@@ -16008,10 +16087,6 @@
               "tokenLegalMapping": {
                 "type": "string"
               },
-              "legalUnitsPerToken": {
-                "type": "integer",
-                "minimum": 1
-              },
               "revenueSource": {
                 "type": "string"
               },
@@ -16040,7 +16115,6 @@
               "rightsDescription",
               "startDate",
               "tokenLegalMapping",
-              "legalUnitsPerToken",
               "revenueSource",
               "distributableBasis",
               "participationRatePercent",
@@ -16077,11 +16151,11 @@
               },
               "minPercent": {
                 "type": "number",
-                "exclusiveMinimum": 0
+                "description": "有限数；允许有依据的 0 或负值，且不得高于 maxPercent"
               },
               "maxPercent": {
                 "type": "number",
-                "exclusiveMinimum": 0
+                "description": "可选有限数；须不低于 minPercent"
               },
               "priceAtCalculationU": {
                 "type": "number",
@@ -16225,6 +16299,13 @@
                   "null"
                 ]
               },
+              "holder": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "仅当底层资产权利人或债权人字段获公开授权时输出"
+              },
               "facts": {
                 "type": "array",
                 "items": {
@@ -16237,6 +16318,7 @@
               "category",
               "subtype",
               "location",
+              "holder",
               "facts"
             ],
             "additionalProperties": false
@@ -16292,11 +16374,28 @@
                   "null"
                 ]
               },
+              "responsibleParty": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "underlyingDebtor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "tokenMapping": {
                 "type": [
                   "string",
                   "null"
                 ]
+              },
+              "legalUnitsPerToken": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "新版已确认数值映射；旧快照可缺失"
               },
               "terms": {
                 "type": "array",
@@ -16316,6 +16415,63 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "schedule": {
+                "type": "object",
+                "properties": {
+                  "startDate": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "maturityDate": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "termArrangement": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "paymentFrequency": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "distributionFrequency": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "repayment": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "exitArrangement": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "startDate",
+                  "maturityDate",
+                  "termArrangement",
+                  "paymentFrequency",
+                  "distributionFrequency",
+                  "repayment",
+                  "exitArrangement"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -16492,6 +16648,42 @@
           "documents",
           "channels",
           "status"
+        ],
+        "additionalProperties": false
+      },
+      "V11RightsMapping": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "const": 2
+          },
+          "authorizedRightsTotal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tokenCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "legalUnitsPerToken": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "basisFileId": {
+            "type": "string"
+          },
+          "confirmedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "authorizedRightsTotal",
+          "tokenCount",
+          "legalUnitsPerToken",
+          "basisFileId",
+          "confirmedAt"
         ],
         "additionalProperties": false
       }

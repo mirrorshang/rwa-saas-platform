@@ -6,6 +6,7 @@
 
 - Issuer 候选分支：`feat/v1.1-issuer-investment-disclosure-and-spv`，起点 `48e3e0b65b125d301975f7f25c3bb4c9321977d5`（`release/v1-engineering-handover-20261116`）。
 - V/M 候选分支：`feat/v1.1-vm-investment-disclosure-and-spv`，起点 `052eb0416898346cd1b94d28b87f1cdea1924809`（PR #20）。
+- 最终定向整改在现有 PR #22（起始 HEAD `27c1b25`）与 PR #23（起始 HEAD `8102fa0`）增量完成，均保持 Draft/Open/Unmerged；最终判定与新浏览器证据见[联合验收](V1.1-ACCEPTANCE.md)。
 - 两端均为本地 Mock 候选。V1.0 发布分支、PR #17–#21 和冻结文档不被改写。Issuer 当前 `localStorage` v4 不是生产主账；没有真实支付、钱包、KYC、登记、签署、合约或 Claim 后端。
 - 可供发行确认的原有闭环仅住宅收益参与和单笔企业借款债权。其余四类可记录资料与公开字段，不能因此宣称已可认购。
 
@@ -16,7 +17,7 @@
 3. [升级迁移方案](V1.0-TO-V1.1-MIGRATION.md)、[页面矩阵](V1.1-UI-CHANGE-MATRIX.md)、[六类资产字段映射](V1.1-PUBLIC-FIELD-MAPPING.md)。
 4. [验收与限制](V1.1-ACCEPTANCE.md)和[操作手册增量](V1.1-OPERATION-GUIDE.md)。
 
-`node docs/V1.1/generate-openapi.mjs` 从原始 V1.0 规范重新生成 1.1 候选规范；它保留原路径，只增加经 R01–R06 影响的字段与端点。**此命令不部署接口。**
+`node docs/V1.1/generate-openapi.mjs` 从原始 V1.0 规范重新生成 1.1 候选规范；`node docs/V1.1/validate-openapi.mjs` 检查旧路径、引用与新增权限契约。**这些命令不部署接口。**
 
 ## 工程师需先确认
 

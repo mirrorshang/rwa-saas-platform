@@ -56,6 +56,12 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
         field.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
       });
     };
+    const confirmMappingAndSpv = async () => {
+      await setField("是否涉及已有 SPV", "不涉及");
+      const box = [...document.querySelectorAll('label.field')].find(label => label.textContent.includes('企业已依据核心权益文件'))?.querySelector('input[type="checkbox"]');
+      assert.ok(box, '找不到数值映射确认框');
+      await click(box);
+    };
     assert.match(document.body.textContent, /工作台首页/);
     const button = [...document.querySelectorAll("button")].find((item) => item.textContent.includes("演示控制台"));
     assert.ok(button);
@@ -88,6 +94,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     await clickButton("填充示例空条款");
     await click([...document.querySelectorAll(".file-upload-field button")][0]);
     await setPublicPermission("权益文件公开权限");
+    await confirmMappingAndSpv();
     await clickButton("保存权益草稿");
     await openDemo();
     await clickDemoStep("扫描当前待处理文件");
@@ -151,6 +158,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     await clickButton("填充示例空条款");
     await click([...document.querySelectorAll(".file-upload-field button")][0]);
     await setPublicPermission("权益文件公开权限");
+    await confirmMappingAndSpv();
     await clickButton("保存权益草稿");
     await openDemo();
     await clickDemoStep("扫描当前待处理文件");

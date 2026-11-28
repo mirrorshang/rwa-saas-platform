@@ -1,7 +1,7 @@
 import type { Offering, Instrument, BusinessFile } from "./data.ts";
 
 export const authorizedPublicFile = (file: BusinessFile) =>
-  file.status === "可引用" && file.visibility === "公开" && Number.isSafeInteger(file.version) && (file.version || 0) > 0;
+  Boolean(file.id?.trim() && file.name?.trim() && file.category?.trim()) && file.status === "可引用" && file.visibility === "公开" && Number.isSafeInteger(file.version) && (file.version || 0) > 0;
 
 /** Expected returns are issuer disclosures, never an input to the income ledger. */
 export function v11DisclosureIssues(offering: Pick<Offering, "disclosureSchemaVersion" | "returnDisclosure" | "riskDisclosure" | "price" | "disclosureFiles">, instrument?: Instrument): string[] {
@@ -24,7 +24,7 @@ export function v11DisclosureIssues(offering: Pick<Offering, "disclosureSchemaVe
   }
   if (instrument?.type === "债权" && (!(Number(instrument.terms?.annualRate) > 0) || instrument.status !== "Ready"))
     issues.push("合同固定利率须取自确定的 Ready 债权权益版本");
-  if (!offering.disclosureFiles?.some(authorizedPublicFile)) issues.push("缺少已授权公开的版本化发行披露文件");
-  if (!instrument?.files?.some(authorizedPublicFile)) issues.push("缺少已授权公开的版本化权益文件");
+  if (!offering.disclosureFiles?.some(file => file.category === "发行披露" && authorizedPublicFile(file))) issues.push("缺少已授权公开的版本化发行披露文件");
+  if (!instrument?.files?.some(file => file.category === "核心协议" && authorizedPublicFile(file))) issues.push("缺少已授权公开的版本化权益文件");
   return issues;
 }

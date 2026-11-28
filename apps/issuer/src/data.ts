@@ -62,6 +62,7 @@ export interface Instrument {
   mappingSchemaVersion?: 2;
   legalUnitsPerToken?: number;
   mappingBasisFileId?: string;
+  mappingBasisFileVersion?: number;
   mappingConfirmedAt?: string;
   spvMode?: "不涉及" | "已有SPV";
   spv?: ExistingSpv;

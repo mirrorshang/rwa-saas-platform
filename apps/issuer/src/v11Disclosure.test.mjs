@@ -7,7 +7,7 @@ import { ensureProjects, confirmIssuerOffering } from "./issuerModule01.ts";
 
 const file = (id, source, visibility = "公开") => ({ id, name: `${source}.pdf`, category: source, status: "可引用", version: 1, visibility });
 const asset = { id: "AST", name: "住宅", category: "房地产", subtype: "住宅物业", version: 2, status: "Ready", location: "北京", details: { address: "公开地址", monthlyRentCny: 8000, owner: "内部权利人" }, publicFields: ["address"], files: [file("FA", "权属证明", "内部")] };
-const instrument = { id: "INS", type: "收益参与权", status: "Ready", version: "v2", totalRights: 100, tokenCap: 100, termsSchemaVersion: 2, files: [file("FI", "核心协议")], terms: { responsibleParty: "发行企业", rightsDescription: "合法参与收益", startDate: "2026-12-01", maturityDate: "2027-12-01", tokenLegalMapping: "1 Token = 1 权益单位", revenueSource: "核实收入", distributableBasis: "净收益", participationRate: "50", frequency: "每月", expiryArrangement: "到期终止" }, spvMode: "不涉及" };
+const instrument = { id: "INS", type: "收益参与权", status: "Ready", version: "v2", totalRights: 100, tokenCap: 100, termsSchemaVersion: 2, mappingSchemaVersion: 2, legalUnitsPerToken: 1, mappingBasisFileId: "FI", mappingBasisFileVersion: 1, mappingConfirmedAt: "2026-11-28T08:00:00Z", files: [file("FI", "核心协议")], terms: { responsibleParty: "发行企业", rightsDescription: "合法参与收益", startDate: "2026-12-01", maturityDate: "2027-12-01", tokenLegalMapping: "每 Token 对应 1 份收益参与权益单位", revenueSource: "核实收入", distributableBasis: "净收益", participationRate: "50", frequency: "每月", expiryArrangement: "到期终止" }, spvMode: "不涉及" };
 const offering = { id: "OFF", disclosureSchemaVersion: 2, price: 100, minimum: 100, tokens: 100, riskDisclosure: "经营波动风险", returnDisclosure: { kind: "未提供" }, disclosureFiles: [file("FO", "发行披露")] };
 
 test("无预期回报可披露；未公开或未版本化文件阻断确认", () => {
@@ -40,6 +40,12 @@ test("公开 DTO 只含授权字段与文件，且冻结后不随原对象变化
     offeringTerms: { name: "住宅发行", round: "第 1 期", tokens: 100, price: 100, minimum: 100, start: "2026-12-01", end: "2027-01-01", summary: "风险自负", riskDisclosure: "空置风险" }, returnDisclosure: { kind: "未提供" },
   } };
   const dto = buildPublishedOfferingDisclosure(publication);
+  const debtPublication = structuredClone(publication);
+  debtPublication.confirmedOffering.instrument.type = "债权";
+  debtPublication.confirmedOffering.instrument.terms = { ...instrument.terms, principal: "100", annualRate: "12", interestMethod: "Actual/365 Fixed", frequency: "每月付息", repayment: "到期一次还本金", debtor: "底层债务人", tokenLegalMapping: "每 Token 对应 1 U 投资者名义债权" };
+  const debtDto = buildPublishedOfferingDisclosure(debtPublication);
+  assert.equal(debtDto.right.contractFixedAnnualRatePercent, 12);
+  assert.equal(debtDto.return.kind, "未提供");
   assert.equal(dto.schemaVersion, "1.1.0");
   assert.equal(dto.asset.facts.length, 1);
   assert.equal(dto.asset.facts[0].value, "公开地址");
@@ -97,6 +103,11 @@ test("Offering 确认二次复核 V1.1 权益、公开文件和回报，并冻�
   state.wallets = [{ id: "W", name: "Mock 钱包", address: "0x1111111111111111111111111111111111111111", network: "OP", status: "已验证", isDefault: true }];
   state.offerings = [{ ...offering, assetId: "AST", instrumentId: "INS", name: "住宅首期", round: "第 1 期", start: "2026-12-01", end: "2027-01-01", status: "草稿", walletId: "W", summary: "Mock 项目", assetVersion: 2, instrumentVersion: "v2", revision: 1 }];
   const prepared = ensureProjects(state);
+  const unknownSpv = structuredClone(prepared);
+  delete unknownSpv.instruments[0].spvMode;
+  delete unknownSpv.instruments[0].termsSchemaVersion;
+  delete unknownSpv.instruments[0].mappingSchemaVersion;
+  assert.match(confirmIssuerOffering(unknownSpv, "OFF", 1, "2026-11-28T09:00:00Z").error, /Instrument 条款、映射或 SPV/);
   const blocked = confirmIssuerOffering({ ...prepared, offerings: prepared.offerings.map(o => ({ ...o, price: 120, returnDisclosure: { kind: "发行方预期年化收益率", minPercent: 8, priceAtCalculation: 100, calculatedAt: "2026-11-28", period: "12 个月", incomeBasis: "净收益", includesAppreciation: false, assumptions: "合同", feesAndTaxes: "税费", evidence: "文件", risks: "空置" } })) }, "OFF", 1, "2026-11-28T09:00:00Z");
   assert.equal(blocked.changed, false);
   assert.match(blocked.error, /价格变化/);

@@ -45,13 +45,13 @@ export function v11InstrumentMissing(instrument: Instrument, asset?: Asset): str
   if (!Number.isSafeInteger(instrument.totalRights) || !Number.isSafeInteger(instrument.tokenCap) ||
     instrument.totalRights <= 0 || instrument.tokenCap <= 0 || instrument.totalRights % instrument.tokenCap !== 0)
     missing.push("权益总量必须与 Token 份数精确映射");
-  if (v11 && instrument.status === "Draft" && instrument.mappingSchemaVersion !== 2)
+  if (v11 && instrument.mappingSchemaVersion !== 2)
     missing.push("存量权益草稿须重新确认数值映射及依据");
   if (instrument.mappingSchemaVersion === 2) {
     const core = instrument.files?.find(file => file.category === "核心协议" && file.id === instrument.mappingBasisFileId);
     if (!Number.isSafeInteger(instrument.legalUnitsPerToken) || instrument.legalUnitsPerToken !== instrument.totalRights / instrument.tokenCap ||
       instrument.terms?.tokenLegalMapping !== canonicalTokenMapping(instrument)) missing.push("Token 与法律权益数值映射不一致");
-    if (!core || core.status !== "可引用" || !instrument.mappingConfirmedAt) missing.push("企业须依据可引用的核心权益文件确认数值映射");
+    if (!core || core.status !== "可引用" || !Number.isSafeInteger(core.version) || core.version !== instrument.mappingBasisFileVersion || !instrument.mappingConfirmedAt) missing.push("企业须依据当前版本的可引用核心权益文件确认数值映射");
   }
   if (terms.startDate && terms.maturityDate && String(terms.startDate) >= String(terms.maturityDate))
     missing.push("投资者权益到期日必须晚于起始日");

@@ -4,9 +4,9 @@ import path from 'node:path';
 import os from 'node:os';
 
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer';
-const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", "issuer-final-spv");
+const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", process.env.EVIDENCE_DIR || "issuer-final-spv");
 const PROFILE = path.join(os.tmpdir(), 'issuer-final-spv-profile-v11');
-const BASE = 'http://127.0.0.1:5193';
+const BASE = process.env.ISSUER_BASE || 'http://127.0.0.1:5193';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(SHOTS, { recursive: true });
 

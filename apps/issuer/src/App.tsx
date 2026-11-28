@@ -6369,6 +6369,9 @@ function CreateAsset({
                 onChange={(e) => setDetail("monthlyRentCny", e.target.value)}
               />
             </label>
+            <label className="field"><span>核实净租金（人民币）</span><input type="number" value={form.details.netRentCny ?? ""} onChange={(e) => setDetail("netRentCny", e.target.value)} /></label>
+            <label className="field"><span>净租金核算期间</span><input value={form.details.netRentPeriod || ""} onChange={(e) => setDetail("netRentPeriod", e.target.value)} /></label>
+            <label className="field"><span>净租金核对日期</span><input type="date" value={form.details.netRentCheckedAt || ""} onChange={(e) => setDetail("netRentCheckedAt", e.target.value)} /></label>
             <label className="field">
               <span>租金频率 *</span>
               <select
@@ -6592,7 +6595,7 @@ function CreateInstrument({
   const [cap, setCap] = useState(existing ? String(existing.tokenCap) : "");
   const [terms, setTerms] = useState<Record<string, string>>(Object.fromEntries(Object.entries(existing?.terms || {}).map(([key,value]) => [key,String(value)])));
   const [files, setFiles] = useState<BusinessFile[]>(existing?.files?.map(file => ({ ...file })) || []);
-  const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.legalUnitsPerToken === existing?.totalRights / existing?.tokenCap));
+  const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.mappingBasisFileVersion === existing?.files?.find(file => file.category === "核心协议")?.version && existing?.legalUnitsPerToken === existing?.totalRights / existing?.tokenCap));
   const [spvMode, setSpvMode] = useState<Instrument["spvMode"]>(existing?.spvMode);
   const [spv, setSpv] = useState<ExistingSpv>(existing?.spv ? structuredClone(existing.spv) : {
     id: `SPV-${crypto.randomUUID()}`, legalName: "", jurisdiction: "", registrationNumber: "", role: "权益发行主体",
@@ -6701,7 +6704,8 @@ function CreateInstrument({
       mappingSchemaVersion: 2,
       legalUnitsPerToken: Number(total) / Number(cap),
       mappingBasisFileId: files.find(file => file.category === "核心协议")?.id,
-      mappingConfirmedAt: mappingConfirmed ? existing?.mappingConfirmedAt || new Date().toISOString() : undefined,
+      mappingBasisFileVersion: files.find(file => file.category === "核心协议")?.version,
+      mappingConfirmedAt: mappingConfirmed ? new Date().toISOString() : undefined,
       updated: "刚刚",
       terms: { ...terms, tokenLegalMapping: canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) },
       files,

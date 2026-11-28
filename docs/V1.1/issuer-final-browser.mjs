@@ -6,9 +6,9 @@ import os from 'node:os';
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer';
 const RETURN_CASE = process.env.RETURN_CASE || 'positive';
 if (!['positive', 'zero', 'negative'].includes(RETURN_CASE)) throw new Error('Unsupported return case');
-const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", RETURN_CASE === 'positive' ? 'issuer-final-return' : `issuer-final-return-${RETURN_CASE}`);
+const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", process.env.EVIDENCE_DIR || (RETURN_CASE === 'positive' ? 'issuer-final-return' : `issuer-final-return-${RETURN_CASE}`));
 const PROFILE = path.join(os.tmpdir(), `issuer-final-return-${RETURN_CASE}-v11`);
-const BASE = 'http://127.0.0.1:5193';
+const BASE = process.env.ISSUER_BASE || 'http://127.0.0.1:5193';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(SHOTS, { recursive: true });
 

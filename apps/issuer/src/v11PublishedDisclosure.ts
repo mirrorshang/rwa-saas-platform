@@ -19,13 +19,13 @@ export interface PublishedOfferingDisclosure {
   source: { publicationId: string; offeringId: string; assetId: string; assetVersion: number | null; instrumentId: string; instrumentVersion: string | null; confirmedAt: string; publishedAt: string };
   asset: { name: string; category: string; subtype: string; location: string | null; holder?: string | null; facts: ReturnType<typeof publicAssetFacts> };
   issuer: { legalName: string | null; jurisdiction: string | null; slug: string | null };
-  right: { type: "股权" | "债权" | "收益参与权"; description: string | null; legalIssuer: string | null; responsibleParty?: string | null; underlyingDebtor?: string | null; tokenMapping: string | null; legalUnitsPerToken?: number; terms: { label: string; value: string }[];
+  right: { type: "股权" | "债权" | "收益参与权"; description: string | null; legalIssuer: string | null; responsibleParty?: string | null; underlyingDebtor?: string | null; contractFixedAnnualRatePercent?: number; tokenMapping: string | null; legalUnitsPerToken?: number; terms: { label: string; value: string }[];
     schedule?: { startDate: string | null; maturityDate: string | null; termArrangement: string | null; paymentFrequency: string | null; distributionFrequency: string | null; repayment: string | null; exitArrangement: string | null } };
   spv: null | { legalName: string; jurisdiction: string; role: string; assetRelationship: string; issuerRelationship: string; registrationNumber?: string };
-  return: { kind: "合同固定年利率" | ReturnDisclosure["kind"]; minPercent?: number; maxPercent?: number; methodology?: Omit<Extract<ReturnDisclosure, { kind: "发行方预期年化收益率" | "发行方预期年化回报率" }>, "kind" | "minPercent" | "maxPercent">; warning: string };
+  return: { kind: ReturnDisclosure["kind"]; minPercent?: number; maxPercent?: number; methodology?: Omit<Extract<ReturnDisclosure, { kind: "发行方预期年化收益率" | "发行方预期年化回报率" }>, "kind" | "minPercent" | "maxPercent">; warning: string };
   offering: { name: string; round: string; unitPriceU: number; minimumU: number | null; totalUnits: number; totalIssueAmountU: number; subscriptionStart: string; subscriptionEnd: string; summary: string | null };
   risks: string[];
-  documents: { id: string; name: string; category: string; version: number; visibility: "公开"; source: "Asset" | "Instrument" | "Offering" }[];
+  documents: { id: string; name: string; category: string; version: number; status: "可引用"; visibility: "公开"; source: "Asset" | "Instrument" | "Offering" }[];
   channels: { v: true; mListingApproved: false };
   status: "Sandbox 已发布";
 }
@@ -46,11 +46,11 @@ export function buildPublishedOfferingDisclosure(publication: PublicationSnapsho
     throw new Error("固定披露快照未通过 V1.1 权益或文件复核");
   const documents: PublishedOfferingDisclosure["documents"] = [];
   for (const [source, files] of [["Asset", asset.files], ["Instrument", instrument.files], ["Offering", snap.disclosureFiles]] as const)
-    for (const file of files || []) if (authorizedPublicFile(file)) documents.push({ id: file.id, name: file.name, category: file.category, version: file.version!, visibility: "公开", source });
+    for (const file of files || []) if (authorizedPublicFile(file)) documents.push({ id: file.id, name: file.name, category: file.category, version: file.version!, status: "可引用", visibility: "公开", source });
   if (instrument.spvMode === "已有SPV" && instrument.spv)
     for (const file of [instrument.spv.registrationFile, instrument.spv.assetAuthorityFile, instrument.spv.rightsFile])
-      if (authorizedPublicFile(file)) documents.push({ id: file.id, name: file.name, category: file.category, version: file.version!, visibility: "公开", source: "Instrument" });
-  if (!documents.some(doc => doc.source === "Instrument") || !documents.some(doc => doc.source === "Offering"))
+      if (authorizedPublicFile(file)) documents.push({ id: file.id, name: file.name, category: file.category, version: file.version!, status: "可引用", visibility: "公开", source: "Instrument" });
+  if (!documents.some(doc => doc.source === "Instrument" && doc.category === "核心协议") || !documents.some(doc => doc.source === "Offering" && doc.category === "发行披露"))
     throw new Error("披露快照缺少授权公开的权益及发行文件");
   const expected = snap.returnDisclosure;
   const assetFacts = publicAssetFacts(asset);
@@ -58,15 +58,13 @@ export function buildPublishedOfferingDisclosure(publication: PublicationSnapsho
     ? { kind: expected.kind, minPercent: expected.minPercent, maxPercent: expected.maxPercent,
         methodology: { priceAtCalculation: expected.priceAtCalculation, calculatedAt: expected.calculatedAt, period: expected.period, incomeBasis: expected.incomeBasis, includesAppreciation: expected.includesAppreciation, assumptions: expected.assumptions, feesAndTaxes: expected.feesAndTaxes, evidence: expected.evidence, risks: expected.risks },
         warning: "发行方预期测算，非承诺收益；实际收益以合法应付事件为准" }
-    : instrument.type === "债权" && Number(instrument.terms?.annualRate) > 0
-      ? { kind: "合同固定年利率", minPercent: Number(instrument.terms?.annualRate), warning: "合同利率不构成保证兑付" }
-      : { kind: "未提供", warning: "未提供预期年化回报" };
+    : { kind: "未提供", warning: "未提供发行方预期年化回报" };
   return {
     schemaVersion: DISCLOSURE_SCHEMA,
     source: { publicationId: publication.id, offeringId: publication.offeringId, assetId: asset.id, assetVersion: asset.version || null, instrumentId: instrument.id, instrumentVersion: instrument.version || null, confirmedAt: snap.confirmedAt, publishedAt: publication.publishedAt },
     asset: { name: asset.name, category: asset.category, subtype: asset.subtype, location: asset.location || null, holder: assetFacts.find(fact => fact.key === "owner" || fact.key === "creditor")?.value || null, facts: assetFacts },
     issuer: { legalName: snap.issuer?.legalName || null, jurisdiction: snap.issuer?.jurisdiction || null, slug: snap.issuer?.slug || null },
-    right: { type: instrument.type, description: termText(instrument.terms?.rightsDescription), legalIssuer: termText(instrument.terms?.shareIssuer || instrument.terms?.responsibleParty), responsibleParty: termText(instrument.terms?.responsibleParty), underlyingDebtor: instrument.type === "债权" ? termText(instrument.terms?.debtor) : null, tokenMapping: termText(instrument.terms?.tokenLegalMapping), ...(instrument.mappingSchemaVersion === 2 ? { legalUnitsPerToken: instrument.legalUnitsPerToken } : {}), terms: (termKeys[instrument.type] || []).filter(([key]) => instrument.terms?.[key] !== undefined && instrument.terms[key] !== "").map(([key, label]) => ({ label, value: String(instrument.terms![key]) })), schedule: {
+    right: { type: instrument.type, description: termText(instrument.terms?.rightsDescription), legalIssuer: termText(instrument.terms?.shareIssuer || instrument.terms?.responsibleParty), responsibleParty: termText(instrument.terms?.responsibleParty), underlyingDebtor: instrument.type === "债权" ? termText(instrument.terms?.debtor) : null, ...(instrument.type === "债权" ? { contractFixedAnnualRatePercent: Number(instrument.terms?.annualRate) } : {}), tokenMapping: termText(instrument.terms?.tokenLegalMapping), ...(instrument.mappingSchemaVersion === 2 ? { legalUnitsPerToken: instrument.legalUnitsPerToken } : {}), terms: (termKeys[instrument.type] || []).filter(([key]) => instrument.terms?.[key] !== undefined && instrument.terms[key] !== "").map(([key, label]) => ({ label, value: String(instrument.terms![key]) })), schedule: {
       startDate: termText(instrument.terms?.startDate), maturityDate: termText(instrument.terms?.maturityDate),
       termArrangement: instrument.type === "股权" ? termText(instrument.terms?.termArrangement) : instrument.type === "债权" ? "固定期限" : null,
       paymentFrequency: instrument.type === "债权" ? termText(instrument.terms?.frequency) : null,

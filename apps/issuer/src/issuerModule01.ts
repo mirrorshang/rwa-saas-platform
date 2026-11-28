@@ -417,7 +417,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     asset?.status !== "Ready" ? "Asset 未 Ready" : "",
     asset && !closedLoopSubtype(asset.subtype) ? "该资产模板尚未完成发行及投后闭环" : "",
     instrument?.status !== "Ready" ? "Instrument 未 Ready" : "",
-    instrument?.termsSchemaVersion === 2 && v11InstrumentMissing(instrument, asset).length ? "新版 Instrument 条款或 SPV 证明未通过复核" : "",
+    offering.disclosureSchemaVersion === 2 && instrument && (instrument.termsSchemaVersion !== 2 || instrument.mappingSchemaVersion !== 2 || !instrument.spvMode || v11InstrumentMissing(instrument, asset).length) ? "新版 Instrument 条款、映射或 SPV 证明未通过复核" : "",
     instrument?.type === "债权" && instrument.terms?.interestMethod !== ACTUAL_365_FIXED ? "债权计息方式须为 Actual/365 Fixed" : "",
     !project || project.assetId !== asset?.id || project.instrumentId !== instrument?.id || project.instrumentVersion !== instrument?.version ? "Project 关联或版本冲突" : "",
     project?.status !== "Ready" ? "Project 未 Ready" : "",

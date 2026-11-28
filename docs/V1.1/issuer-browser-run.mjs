@@ -4,9 +4,9 @@ import path from 'node:path';
 import os from 'node:os';
 
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer';
-const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", "issuer-browser");
+const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", process.env.EVIDENCE_DIR || "issuer-browser");
 const PROFILE = path.join(os.tmpdir(), 'issuer-audit-profile-v11');
-const BASE = 'http://127.0.0.1:5193';
+const BASE = process.env.ISSUER_BASE || 'http://127.0.0.1:5193';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -258,7 +258,6 @@ try {
   await press('创建资产');
   await press('填充示例空字段');
   await publicAssetFact('物业位置');
-  await publicAssetFact('建筑面积');
   await publicAssetFact('使用状态');
   await allFileButtons();
   await capture('03-residential-asset-form-1440');
@@ -271,6 +270,8 @@ try {
   await press('填充示例空条款');
   await click('.file-upload-field button');
   await publicFile('权益文件公开权限');
+  await evaluate(`(() => { const label=Array.from(document.querySelectorAll('label.field')).find(x=>x.innerText.includes('是否涉及已有 SPV')); const select=label?.querySelector('select'); if(!select) throw new Error('SPV selector missing'); select.value='不涉及'; select.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+  await evaluate(`(() => { const input=Array.from(document.querySelectorAll('label')).find(x=>x.innerText.includes('企业已依据核心权益文件核对授权总量'))?.querySelector('input[type="checkbox"]'); if(!input) throw new Error('mapping confirmation missing'); input.click(); return true; })()`);
   await capture('05-income-right-form-1440');
   await press('保存权益草稿');
   await demo(); await demoStep('扫描当前待处理文件'); await closeDemo();
@@ -341,6 +342,8 @@ try {
   await press('填充示例空条款');
   await click('.file-upload-field button');
   await publicFile('权益文件公开权限');
+  await evaluate(`(() => { const label=Array.from(document.querySelectorAll('label.field')).find(x=>x.innerText.includes('是否涉及已有 SPV')); const select=label?.querySelector('select'); if(!select) throw new Error('SPV selector missing'); select.value='不涉及'; select.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+  await evaluate(`(() => { const input=Array.from(document.querySelectorAll('label')).find(x=>x.innerText.includes('企业已依据核心权益文件核对授权总量'))?.querySelector('input[type="checkbox"]'); if(!input) throw new Error('mapping confirmation missing'); input.click(); return true; })()`);
   await capture('16-debt-right-form-1440');
   await press('保存权益草稿');
   await demo(); await demoStep('扫描当前待处理文件'); await closeDemo();

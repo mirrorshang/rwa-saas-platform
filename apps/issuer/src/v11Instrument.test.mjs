@@ -6,7 +6,7 @@ const file = (category = "核心协议") => ({ id: "F1", name: "Mock.pdf", categ
 const asset = { id: "AST", status: "Ready" };
 const base = (type, terms) => {
   const row = { id: "INS", type, assetId: "AST", status: "Draft", termsSchemaVersion: 2, mappingSchemaVersion: 2,
-    totalRights: 100, tokenCap: 100, legalUnitsPerToken: 1, mappingBasisFileId: "F1", mappingConfirmedAt: "2026-11-28T10:00:00Z",
+    totalRights: 100, tokenCap: 100, legalUnitsPerToken: 1, mappingBasisFileId: "F1", mappingBasisFileVersion: 1, mappingConfirmedAt: "2026-11-28T10:00:00Z",
     files: [file()], spvMode: "不涉及", terms: { responsibleParty: "发行人", rightsDescription: "权利", startDate: "2026-12-01", ...terms } };
   row.terms.tokenLegalMapping = canonicalTokenMapping(row);
   return row;
@@ -50,9 +50,10 @@ test("新版数值映射须由已确认授权量生成，手工矛盾和更换�
   assert.ok(v11InstrumentMissing({ ...row, legalUnitsPerToken: 2 }, asset).some(x => x.includes("数值映射")));
   assert.ok(v11InstrumentMissing({ ...row, terms: { ...row.terms, tokenLegalMapping: "每 Token 对应 200 U" } }, asset).some(x => x.includes("数值映射")));
   assert.ok(v11InstrumentMissing({ ...row, mappingBasisFileId: "OTHER" }, asset).some(x => x.includes("核心权益文件")));
+  assert.ok(v11InstrumentMissing({ ...row, files: [{ ...file(), version: 2 }] }, asset).some(x => x.includes("核心权益文件")));
   assert.ok(v11InstrumentMissing({ ...row, mappingConfirmedAt: undefined }, asset).some(x => x.includes("企业须")));
   assert.ok(v11InstrumentMissing({ ...row, mappingSchemaVersion: undefined }, asset).some(x => x.includes("存量权益草稿")));
-  assert.ok(v11InstrumentMissing({ ...row, status: "Ready", mappingSchemaVersion: undefined }, asset).every(x => !x.includes("存量权益草稿")));
+  assert.ok(v11InstrumentMissing({ ...row, status: "Ready", mappingSchemaVersion: undefined }, asset).some(x => x.includes("存量权益草稿")));
 });
 
 test("固定期限股权须有有效到期日，SPV 角色须与法律主体一致", () => {

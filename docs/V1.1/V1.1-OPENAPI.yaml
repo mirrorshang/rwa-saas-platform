@@ -15825,6 +15825,9 @@
             "type": "integer",
             "minimum": 1
           },
+          "status": {
+            "const": "可引用"
+          },
           "visibility": {
             "const": "公开"
           },
@@ -15841,6 +15844,7 @@
           "name",
           "category",
           "version",
+          "status",
           "visibility",
           "source"
         ],
@@ -16386,6 +16390,11 @@
                   "null"
                 ]
               },
+              "contractFixedAnnualRatePercent": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "仅债权 Ready Instrument 合同固定利率；与发行方预期回报独立"
+              },
               "tokenMapping": {
                 "type": [
                   "string",
@@ -16527,7 +16536,6 @@
               "kind": {
                 "enum": [
                   "未提供",
-                  "合同固定年利率",
                   "发行方预期年化收益率",
                   "发行方预期年化回报率"
                 ]
@@ -16672,6 +16680,10 @@
           "basisFileId": {
             "type": "string"
           },
+          "basisFileVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
           "confirmedAt": {
             "type": "string",
             "format": "date-time"
@@ -16683,6 +16695,7 @@
           "tokenCount",
           "legalUnitsPerToken",
           "basisFileId",
+          "basisFileVersion",
           "confirmedAt"
         ],
         "additionalProperties": false

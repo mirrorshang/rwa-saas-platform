@@ -4,9 +4,9 @@ import path from 'node:path';
 import os from 'node:os';
 
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer';
-const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", "issuer-final-spv-debt");
+const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", process.env.EVIDENCE_DIR || "issuer-final-spv-debt");
 const PROFILE = path.join(os.tmpdir(), 'issuer-final-spv-debt-profile-v11');
-const BASE = 'http://127.0.0.1:5193';
+const BASE = process.env.ISSUER_BASE || 'http://127.0.0.1:5193';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -275,7 +275,7 @@ try {
   await press('返回 Offering 详情'); await capture('03-spv-debt-published-1440');
   await press('导出已发布披露数据 JSON');
   const dto = await evaluate(`(async () => { const { buildPublishedOfferingDisclosure } = await import('/src/v11PublishedDisclosure.ts'); const current = JSON.parse(localStorage.getItem('rwa-issuer-state-v4')); return buildPublishedOfferingDisclosure(current.publications[0]); })()`);
-  if (dto.spv?.role !== '偿付主体' || dto.right?.type !== '债权' || dto.return?.kind !== '合同固定年利率') throw new Error('SPV 债权公开 DTO 不一致');
+  if (dto.spv?.role !== '偿付主体' || dto.right?.type !== '债权' || dto.right?.contractFixedAnnualRatePercent !== 12 || dto.return?.kind !== '未提供') throw new Error('SPV 债权公开 DTO 不一致');
   const file = path.join(SHOTS, 'published-spv-debt-v1.1.json'); fs.writeFileSync(file, JSON.stringify(dto, null, 2) + '\n');
   note({ stage: 'spv-debt-published-export', file, source: dto.source, spv: dto.spv, return: dto.return });
 } catch (error) {

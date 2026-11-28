@@ -4,8 +4,10 @@ import path from 'node:path';
 import os from 'node:os';
 
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer';
-const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", "issuer-final-return");
-const PROFILE = path.join(os.tmpdir(), 'issuer-final-return-v11');
+const RETURN_CASE = process.env.RETURN_CASE || 'positive';
+if (!['positive', 'zero', 'negative'].includes(RETURN_CASE)) throw new Error('Unsupported return case');
+const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", RETURN_CASE === 'positive' ? 'issuer-final-return' : `issuer-final-return-${RETURN_CASE}`);
+const PROFILE = path.join(os.tmpdir(), `issuer-final-return-${RETURN_CASE}-v11`);
 const BASE = 'http://127.0.0.1:5193';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -251,7 +253,7 @@ try {
   await closeDemo();
   await press('投资者门户');
   await field('网站展示名称', '星河资产投资者门户');
-  await field('企业专属 URL 前缀', 'galaxy-return');
+  await field('企业专属 URL 前缀', RETURN_CASE === 'positive' ? 'galaxy-return' : `galaxy-return-${RETURN_CASE}`);
   await press('保存配置');
   await capture('02-portal-1440');
   await press('资产与发行');
@@ -289,8 +291,8 @@ try {
   await field('发行 Token 份数', '25000');
   await field('每 Token 价格 U', '10');
   await field('发行方预期回报', '发行方预期年化收益率');
-  await field('年化下限 / 单值（%）', '4');
-  await field('年化上限（%）', '6');
+  await field('年化下限 / 单值（%）', RETURN_CASE === 'positive' ? '4' : RETURN_CASE === 'zero' ? '0' : '-4');
+  await field('年化上限（%）', RETURN_CASE === 'positive' ? '6' : RETURN_CASE === 'zero' ? '' : '-2');
   await field('测算日期', '2026-11-28');
   await field('测算期间', '未来 12 个月');
   await field('收益及估值假设', '示例租金收入与空置率假设，以公开的租约和费用资料复核。');
@@ -333,7 +335,7 @@ try {
   const dto = await evaluate(`(async () => { const { buildPublishedOfferingDisclosure } = await import('/src/v11PublishedDisclosure.ts'); const current = JSON.parse(localStorage.getItem('rwa-issuer-state-v4')); return buildPublishedOfferingDisclosure(current.publications[0]); })()`);
   const disclosureFile = path.join(SHOTS, 'published-offering-v1.1.json');
   fs.writeFileSync(disclosureFile, JSON.stringify(dto, null, 2) + '\n');
-  note({ stage: 'browser-export', file: disclosureFile, offeringId: dto.source.offeringId, schemaVersion: dto.schemaVersion, return: dto.return, schedule: dto.right.schedule, mapping: dto.right.legalUnitsPerToken });
+  note({ stage: 'browser-export', returnCase: RETURN_CASE, file: disclosureFile, offeringId: dto.source.offeringId, schemaVersion: dto.schemaVersion, return: dto.return, schedule: dto.right.schedule, mapping: dto.right.legalUnitsPerToken });
   for (const width of [1280, 1920]) {
     await setWidth(width, 1000);
     await checkPage(`14-final-preview-${width}`, true);

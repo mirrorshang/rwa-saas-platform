@@ -1,0 +1,36 @@
+{
+  "imported": [
+    {
+      "source": "issuer-remediation-residential-debt-20261129/published-offering-v1.1.json",
+      "issuer": "galaxy-assets",
+      "offeringId": "OFF-3001",
+      "sha256": "81c4cc95ed7bc9c6af5746b2bb6ba7223309c45473a7464b9ea9203cbb12cbdb"
+    },
+    {
+      "source": "issuer-remediation-residential-debt-20261129/published-debt-v1.1.json",
+      "issuer": "galaxy-assets",
+      "offeringId": "OFF-3002",
+      "sha256": "347bba7724186b46ac38db8028b705eac6f4cef70bc8af7126ed2a0e7022788f"
+    },
+    {
+      "source": "issuer-remediation-20261129/published-offering-v1.1.json",
+      "issuer": "galaxy-return",
+      "offeringId": "OFF-3001",
+      "sha256": "3bef32ebdc8bb366e9d5ba45934ead20a988101ff636e641bf3098022f09537c"
+    },
+    {
+      "source": "issuer-remediation-spv-20261129/published-spv-income-v1.1.json",
+      "issuer": "galaxy-spv",
+      "offeringId": "OFF-3001",
+      "sha256": "65dd67adbadbf999e74dd14d60cf1d69dc6c5866af6061ce31ee5e05c4b19a5e"
+    },
+    {
+      "source": "issuer-remediation-spv-debt-20261129/published-spv-debt-v1.1.json",
+      "issuer": "galaxy-debt-spv",
+      "offeringId": "OFF-3001",
+      "sha256": "790730152c5547e4fa91da392cef654d27a82e6544fc2c9c5aa7cb16577da0b2"
+    }
+  ],
+  "target": "apps/investor-portal/src/generated/published-offerings.json",
+  "totalRows": 7
+}

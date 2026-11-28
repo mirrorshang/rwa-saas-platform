@@ -6,26 +6,22 @@
       "offeringId": "OFF-3001",
       "assetId": "AST-1001",
       "assetVersion": 1,
-      "instrumentId": "INS-c703312d-d554-452d-a67a-b9efff807e99-V1",
+      "instrumentId": "INS-3fe67df0-e6c4-44ee-9f7e-4e146c7842f1-V1",
       "instrumentVersion": "v1",
-      "confirmedAt": "2026-11-28T06:11:36.529Z",
-      "publishedAt": "2026-11-28T06:11:38.745Z"
+      "confirmedAt": "2026-11-28T19:22:46.721Z",
+      "publishedAt": "2026-11-28T19:22:48.939Z"
     },
     "asset": {
       "name": "北京朝阳住宅租金收益项目",
       "category": "房地产",
       "subtype": "住宅物业",
       "location": "中国北京市朝阳区",
+      "holder": null,
       "facts": [
         {
           "key": "address",
           "label": "物业位置",
           "value": "北京市朝阳区建国路虚构测试小区1号楼1201室"
-        },
-        {
-          "key": "area",
-          "label": "建筑面积",
-          "value": "80"
         },
         {
           "key": "occupancy",
@@ -43,7 +39,10 @@
       "type": "收益参与权",
       "description": "住宅租赁合同下实际收到的可分配租金收益参与权，不转移房产产权",
       "legalIssuer": "北京朝阳城市资产管理有限公司",
-      "tokenMapping": "每 Token 对应 1 份合同收益参与单位；以正式权益文件核对",
+      "responsibleParty": "北京朝阳城市资产管理有限公司",
+      "underlyingDebtor": null,
+      "tokenMapping": "每 Token 对应 1 份收益参与权益单位",
+      "legalUnitsPerToken": 1,
       "terms": [
         {
           "label": "收益来源",
@@ -65,12 +64,21 @@
           "label": "退出安排",
           "value": "权益期限终止，待合法清算；不承诺返还本金"
         }
-      ]
+      ],
+      "schedule": {
+        "startDate": "2026-10-01",
+        "maturityDate": "2027-09-30",
+        "termArrangement": null,
+        "paymentFrequency": null,
+        "distributionFrequency": "每月",
+        "repayment": null,
+        "exitArrangement": "权益期限终止，待合法清算；不承诺返还本金"
+      }
     },
     "spv": null,
     "return": {
       "kind": "未提供",
-      "warning": "未提供预期年化回报"
+      "warning": "未提供发行方预期年化回报"
     },
     "offering": {
       "name": "朝阳住宅租金收益参与权首期",
@@ -88,18 +96,20 @@
     ],
     "documents": [
       {
-        "id": "FILE-MOCK-1795846289965",
+        "id": "FILE-MOCK-1795893760192",
         "name": "DEMO_Rental_Revenue_Participation_Agreement.pdf",
         "category": "核心协议",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-1795846294094",
+        "id": "FILE-MOCK-1795893764287",
         "name": "DEMO_Offering_Risk_Disclosure.pdf",
         "category": "发行披露",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Offering"
       }
@@ -117,16 +127,17 @@
       "offeringId": "OFF-3002",
       "assetId": "AST-1002",
       "assetVersion": 1,
-      "instrumentId": "INS-9d40a105-c78e-4344-acf0-c129aaf97a04-V1",
+      "instrumentId": "INS-6306cd27-5be5-4bde-a7b2-eb333fe28bca-V1",
       "instrumentVersion": "v1",
-      "confirmedAt": "2026-11-28T06:11:50.223Z",
-      "publishedAt": "2026-11-28T06:11:52.161Z"
+      "confirmedAt": "2026-11-28T19:23:00.424Z",
+      "publishedAt": "2026-11-28T19:23:02.344Z"
     },
     "asset": {
       "name": "华北物流企业借款债权",
       "category": "债权与应收款",
       "subtype": "单笔企业借款债权",
       "location": "中国北京市朝阳区",
+      "holder": null,
       "facts": []
     },
     "issuer": {
@@ -138,7 +149,11 @@
       "type": "债权",
       "description": "发行企业对投资者承担独立的固定利率债权偿付义务",
       "legalIssuer": "北京朝阳城市资产管理有限公司",
-      "tokenMapping": "每 Token 对应 100 U 投资者名义债权；以正式权益文件核对",
+      "responsibleParty": "北京朝阳城市资产管理有限公司",
+      "underlyingDebtor": "华北物流科技有限公司（示例）",
+      "contractFixedAnnualRatePercent": 12,
+      "tokenMapping": "每 Token 对应 100 U 投资者名义债权",
+      "legalUnitsPerToken": 100,
       "terms": [
         {
           "label": "投资者名义本金",
@@ -164,13 +179,21 @@
           "label": "权益到期日",
           "value": "2028-12-01"
         }
-      ]
+      ],
+      "schedule": {
+        "startDate": "2026-12-01",
+        "maturityDate": "2028-12-01",
+        "termArrangement": "固定期限",
+        "paymentFrequency": "每月付息",
+        "distributionFrequency": null,
+        "repayment": "到期一次还本金",
+        "exitArrangement": null
+      }
     },
     "spv": null,
     "return": {
-      "kind": "合同固定年利率",
-      "minPercent": 12,
-      "warning": "合同利率不构成保证兑付"
+      "kind": "未提供",
+      "warning": "未提供发行方预期年化回报"
     },
     "offering": {
       "name": "华北物流投资者债权首期",
@@ -188,18 +211,20 @@
     ],
     "documents": [
       {
-        "id": "FILE-MOCK-1795846303921",
+        "id": "FILE-MOCK-1795893774131",
         "name": "DEMO_Investor_Debt_Agreement.pdf",
         "category": "核心协议",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-1795846308042",
+        "id": "FILE-MOCK-1795893778237",
         "name": "DEMO_Offering_Risk_Disclosure.pdf",
         "category": "发行披露",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Offering"
       }
@@ -217,16 +242,17 @@
       "offeringId": "OFF-3001",
       "assetId": "AST-1001",
       "assetVersion": 1,
-      "instrumentId": "INS-8f55bb2a-b79c-48a0-935d-a1e529ef0529-V1",
+      "instrumentId": "INS-283dab1e-4a84-4ef9-9a49-f3fd8e4d33f9-V1",
       "instrumentVersion": "v1",
-      "confirmedAt": "2026-11-28T06:29:19.335Z",
-      "publishedAt": "2026-11-28T06:29:21.104Z"
+      "confirmedAt": "2026-11-28T19:10:12.686Z",
+      "publishedAt": "2026-11-28T19:10:14.471Z"
     },
     "asset": {
       "name": "北京朝阳住宅租金收益项目",
       "category": "房地产",
       "subtype": "住宅物业",
       "location": "中国北京市朝阳区",
+      "holder": null,
       "facts": [
         {
           "key": "address",
@@ -244,7 +270,10 @@
       "type": "收益参与权",
       "description": "住宅租赁合同下实际收到的可分配租金收益参与权，不转移房产产权",
       "legalIssuer": "星河住宅持有有限公司",
-      "tokenMapping": "每 Token 对应 1 份合同收益参与单位；以正式权益文件核对",
+      "responsibleParty": "星河住宅持有有限公司",
+      "underlyingDebtor": null,
+      "tokenMapping": "每 Token 对应 1 份收益参与权益单位",
+      "legalUnitsPerToken": 1,
       "terms": [
         {
           "label": "收益来源",
@@ -266,7 +295,16 @@
           "label": "退出安排",
           "value": "权益期限终止，待合法清算；不承诺返还本金"
         }
-      ]
+      ],
+      "schedule": {
+        "startDate": "2026-10-01",
+        "maturityDate": "2027-09-30",
+        "termArrangement": null,
+        "paymentFrequency": null,
+        "distributionFrequency": "每月",
+        "repayment": null,
+        "exitArrangement": "权益期限终止，待合法清算；不承诺返还本金"
+      }
     },
     "spv": {
       "legalName": "星河住宅持有有限公司",
@@ -278,7 +316,7 @@
     },
     "return": {
       "kind": "未提供",
-      "warning": "未提供预期年化回报"
+      "warning": "未提供发行方预期年化回报"
     },
     "offering": {
       "name": "朝阳 SPV 租金收益参与权首期",
@@ -296,42 +334,47 @@
     ],
     "documents": [
       {
-        "id": "FILE-MOCK-1795847352514",
+        "id": "FILE-MOCK-1795893005569",
         "name": "DEMO_Rental_Revenue_Participation_Agreement.pdf",
         "category": "核心协议",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-1795847357170",
+        "id": "FILE-MOCK-1795893010514",
         "name": "DEMO_Offering_Risk_Disclosure.pdf",
         "category": "发行披露",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Offering"
       },
       {
-        "id": "FILE-MOCK-81c935f0-cf4b-4336-9d84-0112ecc29a5f",
+        "id": "FILE-MOCK-843338d7-3948-421c-8eb9-6a6649431a63",
         "name": "DEMO_registrationFile.pdf",
         "category": "SPV 注册证明",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-217e4d0f-034e-4b5c-8eb7-1b4ec6e642be",
+        "id": "FILE-MOCK-f785b2d4-3d56-4440-aac6-a5f1b7c69f80",
         "name": "DEMO_assetAuthorityFile.pdf",
         "category": "SPV 资产持有或授权证明",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-dfe2a651-3f63-4480-a929-5c66df963961",
+        "id": "FILE-MOCK-d43b5b22-3076-4fe8-bd65-00e0ba7bfd8a",
         "name": "DEMO_rightsFile.pdf",
         "category": "SPV 权益法律文件",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       }
@@ -349,16 +392,17 @@
       "offeringId": "OFF-3001",
       "assetId": "AST-1001",
       "assetVersion": 1,
-      "instrumentId": "INS-ade85727-572e-40bd-bd43-cfdac39e9d9e-V1",
+      "instrumentId": "INS-da76709f-5b61-4686-a1a1-cdf361ea3977-V1",
       "instrumentVersion": "v1",
-      "confirmedAt": "2026-11-28T06:34:04.790Z",
-      "publishedAt": "2026-11-28T06:34:06.556Z"
+      "confirmedAt": "2026-11-28T19:11:46.202Z",
+      "publishedAt": "2026-11-28T19:11:47.968Z"
     },
     "asset": {
       "name": "华北物流企业借款债权",
       "category": "债权与应收款",
       "subtype": "单笔企业借款债权",
       "location": "中国北京市朝阳区",
+      "holder": null,
       "facts": []
     },
     "issuer": {
@@ -370,7 +414,11 @@
       "type": "债权",
       "description": "发行企业对投资者承担独立的固定利率债权偿付义务",
       "legalIssuer": "星河债权偿付有限公司",
-      "tokenMapping": "每 Token 对应 100 U 投资者名义债权；以正式权益文件核对",
+      "responsibleParty": "星河债权偿付有限公司",
+      "underlyingDebtor": "华北物流科技有限公司（示例）",
+      "contractFixedAnnualRatePercent": 12,
+      "tokenMapping": "每 Token 对应 100 U 投资者名义债权",
+      "legalUnitsPerToken": 100,
       "terms": [
         {
           "label": "投资者名义本金",
@@ -396,7 +444,16 @@
           "label": "权益到期日",
           "value": "2028-12-01"
         }
-      ]
+      ],
+      "schedule": {
+        "startDate": "2026-12-01",
+        "maturityDate": "2028-12-01",
+        "termArrangement": "固定期限",
+        "paymentFrequency": "每月付息",
+        "distributionFrequency": null,
+        "repayment": "到期一次还本金",
+        "exitArrangement": null
+      }
     },
     "spv": {
       "legalName": "星河债权偿付有限公司",
@@ -407,9 +464,8 @@
       "registrationNumber": "DEMO-SPV-DEBT-001"
     },
     "return": {
-      "kind": "合同固定年利率",
-      "minPercent": 12,
-      "warning": "合同利率不构成保证兑付"
+      "kind": "未提供",
+      "warning": "未提供发行方预期年化回报"
     },
     "offering": {
       "name": "华北物流 SPV 投资者债权首期",
@@ -427,42 +483,47 @@
     ],
     "documents": [
       {
-        "id": "FILE-MOCK-1795847637936",
+        "id": "FILE-MOCK-1795893099112",
         "name": "DEMO_Investor_Debt_Agreement.pdf",
         "category": "核心协议",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-1795847642609",
+        "id": "FILE-MOCK-1795893104031",
         "name": "DEMO_Offering_Risk_Disclosure.pdf",
         "category": "发行披露",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Offering"
       },
       {
-        "id": "FILE-MOCK-83c9549e-0804-48e1-aa15-d653e3d782b2",
+        "id": "FILE-MOCK-44774afa-ef59-473f-9ff3-77ab508f0d55",
         "name": "DEMO_registrationFile.pdf",
         "category": "SPV 注册证明",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-7fd00136-8cb5-4f3c-807b-3e85a12e751e",
+        "id": "FILE-MOCK-1d30b096-02f0-40d2-9efd-1b0e19652ba4",
         "name": "DEMO_assetAuthorityFile.pdf",
         "category": "SPV 资产持有或授权证明",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-26158506-bc73-484e-bee7-9cbec68628f3",
+        "id": "FILE-MOCK-b4c3dea9-541b-41c7-9f16-33c3a1ad9994",
         "name": "DEMO_rightsFile.pdf",
         "category": "SPV 权益法律文件",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       }
@@ -480,10 +541,10 @@
       "offeringId": "OFF-3001",
       "assetId": "AST-1001",
       "assetVersion": 1,
-      "instrumentId": "INS-209c9992-26c2-441b-84e4-b81590a3aea9-V1",
+      "instrumentId": "INS-11863c2d-8e33-4f23-9e41-5ceb89632d99-V1",
       "instrumentVersion": "v1",
-      "confirmedAt": "2026-11-28T14:02:09.346Z",
-      "publishedAt": "2026-11-28T14:02:11.683Z"
+      "confirmedAt": "2026-11-28T19:08:18.569Z",
+      "publishedAt": "2026-11-28T19:08:20.892Z"
     },
     "asset": {
       "name": "北京朝阳住宅租金收益项目",
@@ -588,18 +649,20 @@
     ],
     "documents": [
       {
-        "id": "FILE-MOCK-1795874520483",
+        "id": "FILE-MOCK-1795892889768",
         "name": "DEMO_Rental_Revenue_Participation_Agreement.pdf",
         "category": "核心协议",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-1795874526800",
+        "id": "FILE-MOCK-1795892896058",
         "name": "DEMO_Offering_Risk_Disclosure.pdf",
         "category": "发行披露",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Offering"
       }

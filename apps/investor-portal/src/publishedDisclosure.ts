@@ -30,6 +30,7 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     if (channels.v !== true || typeof channels.mListingApproved !== 'boolean') throw new Error('渠道披露权限无效');
     const type = requiredText(right, 'type');
     if (!['股权', '债权', '收益参与权'].includes(type)) throw new Error('权益类型无效');
+    if (right.contractFixedAnnualRatePercent !== undefined && (type !== '债权' || typeof right.contractFixedAnnualRatePercent !== 'number' || !Number.isFinite(right.contractFixedAnnualRatePercent) || right.contractFixedAnnualRatePercent <= 0)) throw new Error('债权合同固定利率无效');
     const kind = requiredText(returned, 'kind');
     if (!['未提供', '合同固定年利率', '发行方预期年化收益率', '发行方预期年化回报率'].includes(kind)) throw new Error('回报类型无效');
     if (kind !== '未提供' && (typeof returned.minPercent !== 'number' || !Number.isFinite(returned.minPercent) || (returned.maxPercent !== undefined && (typeof returned.maxPercent !== 'number' || !Number.isFinite(returned.maxPercent) || returned.maxPercent < returned.minPercent)))) throw new Error('回报数值无效');
@@ -37,15 +38,17 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     const methodology = object(returned.methodology);
     if (kind.startsWith('发行方预期') && (!methodology || typeof methodology.priceAtCalculation !== 'number' || methodology.priceAtCalculation !== offering.unitPriceU || !optionalText(methodology.calculatedAt) || !optionalText(methodology.period) || !optionalText(methodology.evidence) || !optionalText(methodology.risks))) throw new Error('回报测算依据或价格无效');
     const unitPrice = cents(offering.unitPriceU, '发行单价');
-    const minimum = offering.minimumU === null ? unitPrice : cents(offering.minimumU, '最低认购金额');
+    const minimum = offering.minimumU === null ? null : cents(offering.minimumU, '最低认购金额');
     if (!Number.isSafeInteger(offering.totalUnits) || (offering.totalUnits as number) <= 0) throw new Error('发行份数无效');
     if (!Array.isArray(asset.facts) || !Array.isArray(right.terms) || !Array.isArray(dto.documents) || !Array.isArray(dto.risks)) throw new Error('披露字段列表无效');
     const facts: [string,string][] = asset.facts.map((item: unknown) => { const row = object(item); if (!row) throw new Error('资产公开字段无效'); return [requiredText(row, 'label'), requiredText(row, 'value')]; });
+    if (asset.subtype === '住宅物业') for (const [key, label] of [['netRentCny', '核实净租金（人民币）'], ['netRentPeriod', '净租金核算期间'], ['netRentCheckedAt', '净租金核对日期']])
+      if (!asset.facts.some((item: unknown) => object(item)?.key === key)) facts.push([label, '未提供']);
     const terms: [string,string][] = right.terms.map((item: unknown) => { const row = object(item); if (!row) throw new Error('权益条款无效'); const label = requiredText(row, 'label'); const value = requiredText(row, 'value'); return [label, label === '参与比例' && /^\d+(?:\.\d+)?$/.test(value) ? `${value}%` : value]; });
     const normalizedTerms = [pair('投资者法律权利', right.description), pair('每 Token 权益映射', right.tokenMapping), ...terms].filter((item): item is [string,string] => item !== null);
-    if (type === '债权') normalizedTerms.push(...[pair('合同固定年利率', kind === '合同固定年利率' ? `${returned.minPercent}%（非保证兑付）` : null)].filter((item): item is [string,string] => item !== null));
-    const documents = dto.documents.map((item: unknown) => { const row = object(item); if (!row || !Number.isSafeInteger(row.version) || (row.version as number) <= 0) throw new Error('公开文件版本无效'); if (row.visibility !== '公开') throw new Error('文件未授权公开'); const sourceName = requiredText(row, 'name'); return { id: requiredText(row, 'id'), name: sourceName.startsWith('DEMO_') ? `示例文件：${sourceName.slice(5).replaceAll('_', ' ')}` : sourceName, category: requiredText(row, 'category'), source: requiredText(row, 'source'), version: `v${row.version}` }; });
-    if (!documents.some(d => d.source === 'Instrument') || !documents.some(d => d.source === 'Offering')) throw new Error('缺少公开权益或发行文件');
+    if (type === '债权') normalizedTerms.push(...[pair('合同固定年利率', typeof right.contractFixedAnnualRatePercent === 'number' ? `${right.contractFixedAnnualRatePercent}%（非保证兑付）` : kind === '合同固定年利率' ? `${returned.minPercent}%（非保证兑付）` : null)].filter((item): item is [string,string] => item !== null));
+    const documents = dto.documents.map((item: unknown) => { const row = object(item); if (!row || !Number.isSafeInteger(row.version) || (row.version as number) <= 0) throw new Error('公开文件版本无效'); if (row.visibility !== '公开' || (row.status !== undefined && row.status !== '可引用')) throw new Error('文件未授权公开'); const sourceName = requiredText(row, 'name'); return { id: requiredText(row, 'id'), name: sourceName.startsWith('DEMO_') ? `示例文件：${sourceName.slice(5).replaceAll('_', ' ')}` : sourceName, category: requiredText(row, 'category'), source: requiredText(row, 'source'), version: `v${row.version}` }; });
+    if (!documents.some(d => d.source === 'Instrument' && d.category === '核心协议') || !documents.some(d => d.source === 'Offering' && d.category === '发行披露')) throw new Error('缺少公开权益或发行文件');
     const returnLine = kind === '未提供' ? '未提供预期年化' : `${kind} ${returned.minPercent}${typeof returned.maxPercent === 'number' ? `–${returned.maxPercent}` : ''}% · ${kind === '合同固定年利率' ? '非保证兑付' : '非承诺'}`;
     const spv = object(dto.spv);
     const schedule = object(right.schedule);

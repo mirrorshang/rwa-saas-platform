@@ -18,6 +18,18 @@ const dto = () => ({
 });
 const images = { residence: 'residence.svg', debt: 'debt.svg' };
 
+test('债权合同利率与发行方预期回报分列，缺失最低认购额不推断', () => {
+  const item = dto();
+  item.right = { ...item.right, type: '债权', contractFixedAnnualRatePercent: 12 };
+  item.offering.minimumU = null;
+  const [row] = loadPublishedDisclosures([item], images);
+  assert.deepEqual(row.terms.find(([key]) => key === '合同固定年利率'), ['合同固定年利率', '12%（非保证兑付）']);
+  assert.match(row.yieldLine, /未提供预期年化/);
+  assert.equal(row.minimumCents, null);
+  assert.deepEqual(row.features.filter(([key]) => key.includes('净租金')).map(([, value]) => value), ['未提供', '未提供', '未提供']);
+  assert.throws(() => loadPublishedDisclosures([{ ...item, right: { ...item.right, contractFixedAnnualRatePercent: 0 } }], images), /合同固定利率/);
+});
+
 test('V 读取 Issuer 版本数据，M 未获独立上架不显示且认购保持关闭', () => {
   const [offering] = loadPublishedDisclosures([dto()], images);
   assert.equal(offering.sourcePublicationId, 'PUB-1');

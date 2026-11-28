@@ -1,5 +1,5 @@
 import type { Offering } from './domain.ts';
-import { investmentFacts, investmentPeriod } from './domain.ts';
+import { investmentFacts, investmentPeriod, priceU } from './domain.ts';
 
 /** Example reading copy from the authorized snapshot only; never a signed legal file. */
 export const samplePublishedRightsText = (offering: Offering, version: string): string[] => [
@@ -30,7 +30,7 @@ export const mockDocumentText = (offering: Offering, name: string): string[] => 
   return [
     common,
     `发行企业：${offering.issuerName}；项目：${offering.title}；权益类型：${offering.right}。`,
-    `示例单价：${(offering.priceCents/100).toFixed(2)} U / 份额；示例最低认购额：${(offering.minimumCents/100).toFixed(2)} U。实际报价、容量和资格须由正式系统重新核验。`,
+    `示例单价：${priceU(offering.priceCents)} / 份额；示例最低认购额：${priceU(offering.minimumCents)}。实际报价、容量和资格须由正式系统重新核验。`,
     '模拟确认仅用于展示文件阅读与订单步骤，不产生法律约束力；真实签署必须由获准服务生成可核验证据。'
   ];
 };

@@ -4,9 +4,9 @@ import path from 'node:path';
 import os from 'node:os';
 
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-vm';
-const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", "vm-cross-source");
+const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", process.env.EVIDENCE_DIR || "vm-cross-source");
 const PROFILE = path.join(os.tmpdir(), 'vm-cross-source-profile-v11');
-const BASE = 'http://127.0.0.1:5194';
+const BASE = process.env.VM_BASE || 'http://127.0.0.1:5194';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -195,27 +195,27 @@ try {
     await checkPage(`01-v-home-${width}`, true);
     if (!home.hasProject || !home.hasReturn || home.overflow > 0) throw new Error('V home source disclosure mismatch');
     await goto(BASE + '/v/galaxy-assets/opportunities/galaxy-assets--OFF-3001');
-    const detail = await evaluate(`({ title: document.body.innerText.includes('朝阳住宅租金收益参与权首期'), fact: document.body.innerText.includes('建筑面积'), issuer: document.body.innerText.includes('北京朝阳城市资产管理有限公司'), risk: document.body.innerText.includes('租金可能波动'), noSpv: !document.body.innerText.includes('SPV 法定名称'), overflow: document.documentElement.scrollWidth-window.innerWidth })`);
+    const detail = await evaluate(`({ title: document.body.innerText.includes('朝阳住宅租金收益参与权首期'), fact: document.body.innerText.includes('物业位置'), netRentMissing: document.body.innerText.includes('净租金核算期间') && document.body.innerText.includes('未提供'), issuer: document.body.innerText.includes('北京朝阳城市资产管理有限公司'), risk: document.body.innerText.includes('租金可能波动'), noSpv: !document.body.innerText.includes('SPV 法定名称'), overflow: document.documentElement.scrollWidth-window.innerWidth })`);
     note({ stage: 'v-detail', width, ...detail });
     await checkPage(`02-v-detail-${width}`, true);
-    if (!detail.title || !detail.fact || !detail.issuer || !detail.risk || !detail.noSpv || detail.overflow > 0) throw new Error('V detail source disclosure mismatch');
+    if (!detail.title || !detail.fact || !detail.netRentMissing || !detail.issuer || !detail.risk || !detail.noSpv || detail.overflow > 0) throw new Error('V detail source disclosure mismatch');
   }
   await setWidth(1440, 1000);
   await goto(BASE + '/v/galaxy-assets/opportunities/galaxy-assets--OFF-3002');
-  const debt = await evaluate(`({ title: document.body.innerText.includes('华北物流投资者债权首期'), fixedRate: document.body.innerText.includes('合同固定年利率 12%'), debtor: document.body.innerText.includes('华北物流'), noSpv: !document.body.innerText.includes('SPV 法定名称'), overflow: document.documentElement.scrollWidth-window.innerWidth })`);
+  const debt = await evaluate(`({ title: document.body.innerText.includes('华北物流投资者债权首期'), fixedRate: document.body.innerText.includes('12%（非保证兑付）'), expectedMissing: document.body.innerText.includes('未提供预期年化'), debtor: document.body.innerText.includes('华北物流'), noSpv: !document.body.innerText.includes('SPV 法定名称'), overflow: document.documentElement.scrollWidth-window.innerWidth })`);
   note({ stage: 'v-debt-detail', ...debt });
   await checkPage('02-v-debt-detail-1440', true);
-  if (!debt.title || !debt.fixedRate || !debt.debtor || !debt.noSpv || debt.overflow > 0) throw new Error('V debt source disclosure mismatch');
+  if (!debt.title || !debt.fixedRate || !debt.expectedMissing || !debt.debtor || !debt.noSpv || debt.overflow > 0) throw new Error('V debt source disclosure mismatch');
   await goto(BASE + '/v/galaxy-spv/opportunities/galaxy-spv--OFF-3001');
   const spv = await evaluate(`({ title: document.body.innerText.includes('朝阳 SPV 租金收益参与权首期'), legalName: document.body.innerText.includes('星河住宅持有有限公司'), role: document.body.innerText.includes('收益责任主体'), relationship: document.body.innerText.includes('依据资产授权文件运营该住宅租赁收益'), overflow: document.documentElement.scrollWidth-window.innerWidth })`);
   note({ stage: 'v-spv-detail', ...spv });
   await checkPage('02-v-spv-detail-1440', true);
   if (!spv.title || !spv.legalName || !spv.role || !spv.relationship || spv.overflow > 0) throw new Error('V SPV source disclosure mismatch');
   await goto(BASE + '/v/galaxy-debt-spv/opportunities/galaxy-debt-spv--OFF-3001');
-  const spvDebt = await evaluate(`({ title: document.body.innerText.includes('华北物流 SPV 投资者债权首期'), legalName: document.body.innerText.includes('星河债权偿付有限公司'), role: document.body.innerText.includes('偿付主体'), fixedRate: document.body.innerText.includes('合同固定年利率 12%'), overflow: document.documentElement.scrollWidth-window.innerWidth })`);
+  const spvDebt = await evaluate(`({ title: document.body.innerText.includes('华北物流 SPV 投资者债权首期'), legalName: document.body.innerText.includes('星河债权偿付有限公司'), role: document.body.innerText.includes('偿付主体'), fixedRate: document.body.innerText.includes('12%（非保证兑付）'), expectedMissing: document.body.innerText.includes('未提供预期年化'), overflow: document.documentElement.scrollWidth-window.innerWidth })`);
   note({ stage: 'v-spv-debt-detail', ...spvDebt });
   await checkPage('02-v-spv-debt-detail-1440', true);
-  if (!spvDebt.title || !spvDebt.legalName || !spvDebt.role || !spvDebt.fixedRate || spvDebt.overflow > 0) throw new Error('V SPV debt source disclosure mismatch');
+  if (!spvDebt.title || !spvDebt.legalName || !spvDebt.role || !spvDebt.fixedRate || !spvDebt.expectedMissing || spvDebt.overflow > 0) throw new Error('V SPV debt source disclosure mismatch');
   await goto(BASE + '/v/galaxy-assets/opportunities/galaxy-assets--OFF-3001');
   await click('#documents a');
   const file = await evaluate(`({ path: location.pathname, hasVersion: document.body.innerText.includes('v1'), hasSource: document.body.innerText.includes('权益文件'), noDownload: !document.body.innerText.includes('下载示例文本'), noInternalId: !document.body.innerText.includes('公开文件 ID') && !document.body.innerText.includes('对应发布快照'), overflow: document.documentElement.scrollWidth-window.innerWidth })`);

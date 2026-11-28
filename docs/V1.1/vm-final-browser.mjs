@@ -4,9 +4,9 @@ import path from 'node:path';
 import os from 'node:os';
 
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-vm';
-const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", "vm-final");
+const SHOTS = path.join(ROOT, "docs", "V1.1", "evidence", process.env.EVIDENCE_DIR || "vm-final");
 const PROFILE = path.join(os.tmpdir(), 'vm-final-profile-v11');
-const BASE = 'http://127.0.0.1:5194';
+const BASE = process.env.VM_BASE || 'http://127.0.0.1:5194';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -300,7 +300,7 @@ try {
   for (const width of [1280,1440,1920]) {
     await setWidth(width,1000);
     for (const [slug, id, marker] of [
-      ['galaxy-assets','galaxy-assets--OFF-3002','合同固定年利率 12%'],
+      ['galaxy-assets','galaxy-assets--OFF-3002','12%（非保证兑付）'],
       ['galaxy-spv','galaxy-spv--OFF-3001','星河住宅持有有限公司'],
       ['galaxy-debt-spv','galaxy-debt-spv--OFF-3001','星河债权偿付有限公司'],
       ['cedar','private-01','股权'],

@@ -2,7 +2,7 @@ export type Channel = { kind: 'm' } | { kind: 'v'; issuerSlug: string };
 export type Offering = {
   id: string; issuerId: string; issuerSlug: string; issuerName: string; title: string;
   category: string; place: string; right: string; status: string; priceCents: number;
-  minimumCents: number; maxUnits: number; listing: 'active' | 'pending';
+  minimumCents: number | null; maxUnits: number; listing: 'active' | 'pending';
   image: string; yieldLine: string; summary: string; features: [string, string][];
   terms: [string, string][]; documents: { name: string; version: string; id?: string; category?: string; source?: string }[];
   listedAt?: string; opensAt?: string; closesAt?: string; supplyUnits?: number; availableUnits?: number;
@@ -15,7 +15,7 @@ export type Offering = {
   sourceSchemaVersion?: string;
   investmentSchedule?: { startDate?: string; maturityDate?: string; termArrangement?: string; paymentFrequency?: string; distributionFrequency?: string; repayment?: string; exitArrangement?: string };
 };
-export const priceU = (cents: number) => (cents / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' U';
+export const priceU = (cents: number | null) => cents === null ? '未提供' : (cents / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' U';
 export const parseChannel = (path: string): Channel | null => {
   if (path === '/m' || path.startsWith('/m/')) return { kind: 'm' };
   const match = /^\/v\/([a-z0-9-]+)(?:\/|$)/.exec(path);
@@ -71,8 +71,9 @@ export const actionState = (status: string, identity: 'guest' | 'kyc' | 'ready' 
   if (status !== '认购中') return { label: '状态待核实', reason: '认购状态待核实，请稍后查看', enabled: false };
   return { label: '开始认购', reason: identity === 'guest' ? '继续时将引导登录' : identity === 'kyc' ? '提交前需完成身份认证' : '可进入认购演示', enabled: true };
 };
-export const minimumUnits = (offering: Offering) => Math.ceil(offering.minimumCents / offering.priceCents);
+export const minimumUnits = (offering: Offering) => offering.minimumCents === null ? Infinity : Math.ceil(offering.minimumCents / offering.priceCents);
 export const quantityError = (value: string, offering: Offering) => {
+  if (offering.minimumCents === null) return '最低认购额未提供，暂不可认购';
   if (!/^[1-9]\d*$/.test(value)) return '请输入正整数 Token 份数';
   const units = Number(value);
   if (!Number.isSafeInteger(units)) return '份数超出可处理范围';

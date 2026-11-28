@@ -680,10 +680,10 @@
       "offeringId": "OFF-3001",
       "assetId": "AST-1001",
       "assetVersion": 1,
-      "instrumentId": "INS-dc178413-06a2-4034-b621-9eda379fca07-V1",
+      "instrumentId": "INS-7c3c04e9-087a-42cf-84b1-3b4cc51027e8-V1",
       "instrumentVersion": "v1",
-      "confirmedAt": "2026-11-28T14:35:57.731Z",
-      "publishedAt": "2026-11-28T14:35:59.964Z"
+      "confirmedAt": "2026-11-28T19:28:17.944Z",
+      "publishedAt": "2026-11-28T19:28:20.194Z"
     },
     "asset": {
       "name": "北京朝阳住宅租金收益项目",
@@ -787,18 +787,20 @@
     ],
     "documents": [
       {
-        "id": "FILE-MOCK-1795876548865",
+        "id": "FILE-MOCK-1795894089202",
         "name": "DEMO_Rental_Revenue_Participation_Agreement.pdf",
         "category": "核心协议",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-1795876555204",
+        "id": "FILE-MOCK-1795894095470",
         "name": "DEMO_Offering_Risk_Disclosure.pdf",
         "category": "发行披露",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Offering"
       }
@@ -816,10 +818,10 @@
       "offeringId": "OFF-3001",
       "assetId": "AST-1001",
       "assetVersion": 1,
-      "instrumentId": "INS-a4e79ae2-d5b2-4d40-bcbc-4a7dbda8c1c4-V1",
+      "instrumentId": "INS-e01a2d4f-f752-4568-87ae-6e0a28cd4e38-V1",
       "instrumentVersion": "v1",
-      "confirmedAt": "2026-11-28T14:36:46.328Z",
-      "publishedAt": "2026-11-28T14:36:48.597Z"
+      "confirmedAt": "2026-11-28T19:28:49.268Z",
+      "publishedAt": "2026-11-28T19:28:51.532Z"
     },
     "asset": {
       "name": "北京朝阳住宅租金收益项目",
@@ -924,18 +926,20 @@
     ],
     "documents": [
       {
-        "id": "FILE-MOCK-1795876597548",
+        "id": "FILE-MOCK-1795894120558",
         "name": "DEMO_Rental_Revenue_Participation_Agreement.pdf",
         "category": "核心协议",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Instrument"
       },
       {
-        "id": "FILE-MOCK-1795876603882",
+        "id": "FILE-MOCK-1795894126778",
         "name": "DEMO_Offering_Risk_Disclosure.pdf",
         "category": "发行披露",
         "version": 1,
+        "status": "可引用",
         "visibility": "公开",
         "source": "Offering"
       }

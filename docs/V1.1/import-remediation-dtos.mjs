@@ -4,13 +4,17 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const issuerEvidence = path.resolve(here, '../../../v11-issuer/docs/V1.1/evidence');
+const issuerEvidence = process.env.ISSUER_EVIDENCE_DIR
+  ? path.resolve(process.env.ISSUER_EVIDENCE_DIR)
+  : path.resolve(here, '../../../v11-issuer/docs/V1.1/evidence');
 const target = path.resolve(here, '../../apps/investor-portal/src/generated/published-offerings.json');
 const rows = JSON.parse(fs.readFileSync(target, 'utf8'));
 const sources = [
   'issuer-remediation-residential-debt-20261129/published-offering-v1.1.json',
   'issuer-remediation-residential-debt-20261129/published-debt-v1.1.json',
   'issuer-remediation-20261129/published-offering-v1.1.json',
+  'issuer-remediation-zero-20261129/published-offering-v1.1.json',
+  'issuer-remediation-negative-20261129/published-offering-v1.1.json',
   'issuer-remediation-spv-20261129/published-spv-income-v1.1.json',
   'issuer-remediation-spv-debt-20261129/published-spv-debt-v1.1.json',
 ];

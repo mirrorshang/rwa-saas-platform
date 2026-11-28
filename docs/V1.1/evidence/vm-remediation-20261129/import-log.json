@@ -19,6 +19,18 @@
       "sha256": "3bef32ebdc8bb366e9d5ba45934ead20a988101ff636e641bf3098022f09537c"
     },
     {
+      "source": "issuer-remediation-zero-20261129/published-offering-v1.1.json",
+      "issuer": "galaxy-return-zero",
+      "offeringId": "OFF-3001",
+      "sha256": "fabae1790179fcb964239a5687dd8eea6fe0615a501c7e28bb23f7d01aeccea3"
+    },
+    {
+      "source": "issuer-remediation-negative-20261129/published-offering-v1.1.json",
+      "issuer": "galaxy-return-negative",
+      "offeringId": "OFF-3001",
+      "sha256": "841b2e6bfe9209931157697c05a3841defef7332a08fcc0960b6bc752238a08e"
+    },
+    {
       "source": "issuer-remediation-spv-20261129/published-spv-income-v1.1.json",
       "issuer": "galaxy-spv",
       "offeringId": "OFF-3001",

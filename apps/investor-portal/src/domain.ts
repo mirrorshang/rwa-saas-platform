@@ -9,9 +9,11 @@ export type Offering = {
   lockup?: string; assetVersion?: string; instrumentVersion?: string; offeringVersion?: string;
   risk?: string;
   spv?: { legalName: string; jurisdiction: string; role: string; assetRelationship: string; issuerRelationship: string; registrationNumber?: string } | null;
+  legalParties?: { assetHolder?: string; rightIssuer?: string; underlyingDebtor?: string; responsibleParty?: string };
   returnMethodology?: { priceAtCalculation: number; calculatedAt: string; period: string; incomeBasis: string; includesAppreciation: boolean; assumptions: string; feesAndTaxes: string; evidence: string; risks: string };
   sourcePublicationId?: string;
   sourceSchemaVersion?: string;
+  investmentSchedule?: { startDate?: string; maturityDate?: string; termArrangement?: string; paymentFrequency?: string; distributionFrequency?: string; repayment?: string; exitArrangement?: string };
 };
 export const priceU = (cents: number) => (cents / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' U';
 export const parseChannel = (path: string): Channel | null => {
@@ -49,17 +51,19 @@ export const filterOfferings = <T extends Offering>(all: T[], filters: Opportuni
     ? (a.closesAt || '9999').localeCompare(b.closesAt || '9999')
     : (b.listedAt || '').localeCompare(a.listedAt || ''));
 };
-export const investmentFacts = (o: Pick<Offering, 'right' | 'terms' | 'yieldLine'>): [string, string][] => {
-  const term = (name: string) => o.terms.find(([key]) => key === name)?.[1] || '以项目文件为准';
-  if (o.right === '债权') return [['合同固定年利率', term('合同固定年利率')], ['付息频率', term('付息方式')], ['到期安排', term('本金偿还')]];
-  if (o.right === '收益参与权') return [['收益来源', term('收益来源')], ['分配周期', term('分配频率')], ['参与比例', term('参与比例')]];
-  return [['法律权益', term('投资者法律权利')], ['股息安排', term('股息安排')], ['退出与锁仓', term('退出与锁仓')]];
+export const investmentFacts = (o: Pick<Offering, 'right' | 'terms' | 'yieldLine' | 'investmentSchedule'>): [string, string][] => {
+  const term = (...names: string[]) => names.map(name => o.terms.find(([key]) => key === name)?.[1]).find(Boolean) || '以项目文件为准';
+  if (o.right === '债权') return [['合同固定年利率', term('合同固定年利率')], ['付息频率', o.investmentSchedule?.paymentFrequency || term('付息周期', '付息频率', '付息方式')], ['到期安排', o.investmentSchedule?.repayment || term('本金偿还', '本金偿还方式')]];
+  if (o.right === '收益参与权') return [['收益来源', term('收益来源')], ['分配周期', o.investmentSchedule?.distributionFrequency || term('分配周期', '分配频率')], ['参与比例', term('参与比例')]];
+  return [['法律权益', term('投资者法律权利')], ['股息安排', term('股息安排')], ['退出与锁仓', o.investmentSchedule?.exitArrangement || term('退出与锁定', '退出与锁仓')]];
 };
-export const investmentPeriod = (o: Pick<Offering, 'right' | 'terms'>) => {
-  const value = (key: string) => o.terms.find(([name]) => name === key)?.[1];
-  if (o.right === '债权') return [value('合同期限'), value('付息方式')].filter(Boolean).join(' · ') || '以项目文件为准';
-  if (o.right === '收益参与权') return value('分配频率') || '以项目文件为准';
-  return value('退出与锁仓') || '无固定期限；以项目文件为准';
+export const investmentPeriod = (o: Pick<Offering, 'right' | 'terms' | 'investmentSchedule'>) => {
+  const value = (...names: string[]) => names.map(name => o.terms.find(([key]) => key === name)?.[1]).find(Boolean);
+  const schedule = o.investmentSchedule;
+  const dates = schedule?.startDate && schedule?.maturityDate ? `${schedule.startDate} 至 ${schedule.maturityDate}` : schedule?.maturityDate ? `至 ${schedule.maturityDate}` : undefined;
+  if (o.right === '债权') return [dates || value('合同期限', '权益到期日'), schedule?.paymentFrequency || value('付息周期', '付息频率', '付息方式')].filter(Boolean).join(' · ') || '以项目文件为准';
+  if (o.right === '收益参与权') return [dates, schedule?.distributionFrequency || value('分配周期', '分配频率')].filter(Boolean).join(' · ') || '以项目文件为准';
+  return schedule?.termArrangement === '无固定期限' ? '无固定期限' : [dates || schedule?.termArrangement, schedule?.exitArrangement || value('退出与锁定', '退出与锁仓')].filter(Boolean).join(' · ') || value('退出与锁仓') || '无固定期限；以项目文件为准';
 };
 export const actionState = (status: string, identity: 'guest' | 'kyc' | 'ready' = 'guest') => {
   if (status === '即将开放') return { label: '当前未开放认购', reason: '开放时间以正式披露为准', enabled: false };

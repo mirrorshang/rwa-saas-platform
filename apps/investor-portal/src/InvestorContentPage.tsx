@@ -3,7 +3,7 @@ import { activeAccount } from './account.ts';
 import { offerings } from './data.ts';
 import { basePath, type Channel } from './domain.ts';
 import { allowedContentOfferings, announcements, messageReadKey, messagesFor } from './investorContent.ts';
-import { mockDocumentText } from './legalDocs.ts';
+import { mockDocumentText, samplePublishedRightsText } from './legalDocs.ts';
 import { readAllDistributions } from './postInvestment.ts';
 import { readAllOrders } from './subscription.ts';
 import { readAllTickets } from './tickets.ts';
@@ -47,7 +47,13 @@ export function DisclosureDocumentPage({channel,offeringId,index,noListings=fals
   const offering=allowedContentOfferings(offerings,channel,account,readAllOrders(),noListings).find(item=>item.id===offeringId);
   const document=offering?.documents[index];
   if(!offering||!document) return <main className="container inner-page"><div className="empty"><h1>文件不可访问</h1><p>文件不存在，或当前渠道及账户无权查看。</p><a className="button button-secondary" href={root+'/disclosures'}>返回公告与披露</a></div></main>;
-   if(offering.sourcePublicationId) return <main className="container inner-page"><div className="breadcrumb"><a href={root+'/disclosures'}>公告与披露</a><span>/</span><span>文件详情</span></div><section className="content-panel disclosure-detail"><p className="eyebrow">DISCLOSURE RECORD</p><h1>{document.name}</h1><p>{offering.title} · {publicText(document.version)}</p><div className="info-grid"><div><small>文件来源</small><strong>{publicFileSource(document.source)}</strong></div><div><small>当前可查看内容</small><strong>文件名称与版本</strong></div></div><div className="notice"><span>!</span>该示例资料尚未提供文件正文或下载。查看文件信息不构成签署；正式文件须由授权文件服务提供。</div></section></main>;
+   if(offering.sourcePublicationId) {
+     const isRights = document.source === 'Instrument' && document.category === '核心协议';
+     const lines = isRights ? samplePublishedRightsText(offering, document.version) : [];
+     const filename = (offering.title+'-示例权益说明-'+document.version).replace(/[\\/:*?"<>|]/g,'_')+'.txt';
+     const download = 'data:text/plain;charset=utf-8,'+encodeURIComponent(lines.join('\n\n'));
+     return <main className="container inner-page"><div className="breadcrumb"><a href={root+'/disclosures'}>公告与披露</a><span>/</span><span>文件详情</span></div><section className="content-panel disclosure-detail"><p className="eyebrow">DISCLOSURE RECORD</p><h1>{document.name}</h1><p>{offering.title} · {publicText(document.version)}</p><div className="info-grid"><div><small>文件来源</small><strong>{publicFileSource(document.source)}</strong></div><div><small>当前可查看内容</small><strong>{isRights ? '示例权益说明正文' : '文件名称与版本'}</strong></div></div>{isRights && <><h2>示例权益说明正文</h2>{lines.map((line,i)=><p key={i}>{line}</p>)}<a className="button button-secondary" href={download} download={filename}>下载示例说明文本</a></>}<div className="notice"><span>!</span>{isRights ? '以上为根据公开摘要生成的示例说明，不是正式法律文件；下载不构成签署。正式文件原件仍须由授权文件服务提供。' : '该示例资料尚未提供文件正文或下载。查看文件信息不构成签署；正式文件须由授权文件服务提供。'}</div></section></main>;
+   }
   const lines=mockDocumentText(offering,document.name);
   const filename=offering.title+'-'+document.name+'-'+document.version.replace(/Mock\s*/gi,'').replace(/[^a-zA-Z0-9.-]/g,'')+'.txt';
   const download='data:text/plain;charset=utf-8,'+encodeURIComponent([publicText(offering.title),publicText(document.name+' · '+document.version),...lines.map(publicText)].join('\n\n'));

@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPublishedDisclosures } from './publishedDisclosure.ts';
-import { visibleOfferings, actionState } from './domain.ts';
+import { visibleOfferings, actionState, investmentFacts, investmentPeriod } from './domain.ts';
+import { samplePublishedRightsText } from './legalDocs.ts';
+import { locallyListedOnM } from './localListing.ts';
 
 const dto = () => ({
   schemaVersion: '1.1.0', status: 'Sandbox 已发布',
@@ -41,6 +43,25 @@ test('M 的单独许可仍不能把 Sandbox 项目变成可认购', () => {
   assert.equal(actionState(offering.status).enabled, false);
 });
 
+test('本地 Listing 各状态只在已批准且上架成功时放行 M，V 保持独立', () => {
+  const item = dto(); item.channels.mListingApproved = true;
+  const id = 'test-issuer--OFF-1';
+  for (const [review, publication, visible] of [
+    ['待审核', '未上架', false], ['未批准', '未上架', false],
+    ['已批准', '上架失败', false], ['已批准', '已暂停', false],
+    ['已批准', '已下架', false], ['已批准', '已上架', true],
+  ]) {
+    const decision = { offeringId: id, channel: 'M', review, publication };
+    const [row] = loadPublishedDisclosures([item], images, [], [decision]);
+    assert.equal(visibleOfferings([row], { kind: 'm' }).length === 1, visible, `${review}/${publication}`);
+    assert.equal(visibleOfferings([row], { kind: 'v', issuerSlug: 'test-issuer' }).length, 1);
+    assert.equal(actionState(row.status).enabled, false);
+  }
+  assert.equal(locallyListedOnM(id, [{ offeringId: id, channel: 'M', review: '已批准', publication: '已上架' }, { offeringId: id, channel: 'M', review: '已批准', publication: '已上架' }]), false);
+  item.channels.mListingApproved = false;
+  assert.equal(loadPublishedDisclosures([item], images, [], [{ offeringId: id, channel: 'M', review: '已批准', publication: '已上架' }])[0].listing, 'pending');
+});
+
 test('同一 Offering 编号在不同发行企业隔离，M 许可不能跨企业复用', () => {
   const first = dto(); first.channels.mListingApproved = true;
   const second = dto(); second.issuer = { ...second.issuer, slug: 'other-issuer', legalName: '另一发行企业' }; second.channels.mListingApproved = true;
@@ -48,4 +69,46 @@ test('同一 Offering 编号在不同发行企业隔离，M 许可不能跨企�
   assert.deepEqual(rows.map(row => row.id), ['test-issuer--OFF-1', 'other-issuer--OFF-1']);
   assert.equal(visibleOfferings(rows, { kind: 'm' }).length, 1);
   assert.equal(visibleOfferings(rows, { kind: 'm' })[0].issuerSlug, 'test-issuer');
+});
+
+test('有依据的正、零、负预期年化与未提供严格区分', () => {
+  const base = dto();
+  const methodology = { priceAtCalculation: 100, calculatedAt: '2026-11-28', period: '12 个月', incomeBasis: '净收益', includesAppreciation: false, assumptions: '租金测算', feesAndTaxes: '按文件', evidence: '测算文件 v1', risks: '可能亏损' };
+  for (const value of [8, 0, -4]) {
+    const item = { ...base, return: { kind: '发行方预期年化收益率', minPercent: value, maxPercent: value + 2, methodology, warning: '非承诺收益' } };
+    const [row] = loadPublishedDisclosures([item], images);
+    assert.match(row.yieldLine, new RegExp(String(value)));
+  }
+  assert.match(loadPublishedDisclosures([base], images)[0].yieldLine, /未提供/);
+  for (const value of [NaN, Infinity, -Infinity]) assert.throws(() => loadPublishedDisclosures([{ ...base, return: { kind: '发行方预期年化收益率', minPercent: value, methodology } }], images), /回报数值/);
+  assert.throws(() => loadPublishedDisclosures([{ ...base, return: { kind: '发行方预期年化收益率', minPercent: 2, maxPercent: -1, methodology } }], images), /回报数值/);
+  assert.throws(() => loadPublishedDisclosures([{ ...base, return: { kind: '合同固定年利率', minPercent: 0 } }], images), /合同固定利率/);
+});
+
+test('结构化期限和周期优先于旧中文标签，旧数据继续兼容', () => {
+  const item = dto();
+  item.right.schedule = { startDate: '2026-12-01', maturityDate: '2027-12-01', termArrangement: null, paymentFrequency: null, distributionFrequency: '每月', repayment: null, exitArrangement: '到期终止' };
+  const [row] = loadPublishedDisclosures([item], images);
+  assert.equal(investmentPeriod(row), '2026-12-01 至 2027-12-01 · 每月');
+  assert.deepEqual(investmentFacts(row).find(([key]) => key === '分配周期'), ['分配周期', '每月']);
+  const old = dto(); old.right.terms = [{ label: '收益来源', value: '已核实收入' }, { label: '分配周期', value: '每季' }, { label: '参与比例', value: '50' }];
+  assert.equal(investmentPeriod(loadPublishedDisclosures([old], images)[0]), '每季');
+  const debt = dto(); debt.right = { ...debt.right, type: '债权', terms: [{ label: '合同固定年利率', value: '12%' }, { label: '付息周期', value: '每月付息' }, { label: '本金偿还', value: '到期一次还本金' }], schedule: { startDate: '2026-12-01', maturityDate: '2028-12-01', paymentFrequency: '每月付息', repayment: '到期一次还本金' } };
+  debt.return = { kind: '合同固定年利率', minPercent: 12 };
+  const [debtRow] = loadPublishedDisclosures([debt], images);
+  assert.equal(investmentPeriod(debtRow), '2026-12-01 至 2028-12-01 · 每月付息');
+  assert.deepEqual(investmentFacts(debtRow).find(([key]) => key === '付息频率'), ['付息频率', '每月付息']);
+});
+
+test('示例权益正文仅使用已公开版本字段并明确无签署效力', () => {
+  const item = dto();
+  item.right.schedule = { startDate: '2026-12-01', maturityDate: '2027-12-01', distributionFrequency: '每月' };
+  const [row] = loadPublishedDisclosures([item], images);
+  const text = samplePublishedRightsText(row, row.documents[0].version).join('\n');
+  assert.match(text, /示例权益说明/);
+  assert.match(text, /住宅首期/);
+  assert.match(text, /每月/);
+  assert.match(text, /v1/);
+  assert.match(text, /不构成签署|不可用于签署/);
+  assert.ok(!text.includes('PUB-1'));
 });

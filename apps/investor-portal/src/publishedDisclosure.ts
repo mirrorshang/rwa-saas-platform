@@ -1,4 +1,5 @@
 import type { Offering } from './domain.ts';
+import { locallyListedOnM, type LocalListingDecision } from './localListing.ts';
 
 const object = (value: unknown): Record<string, unknown> | null => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
 const requiredText = (row: Record<string, unknown>, key: string) => {
@@ -15,7 +16,7 @@ const category = (subtype: string) => subtype === '商业商铺' ? '商铺' : su
 const pair = (label: string, value: unknown): [string,string] | null => optionalText(value) ? [label, String(value)] : null;
 
 /** The JSON is produced by Issuer's published snapshot exporter; no financial term is recreated here. */
-export function loadPublishedDisclosures(raw: unknown, images: { residence: string; debt: string }, approvedMListingIds: readonly string[] = []): Offering[] {
+export function loadPublishedDisclosures(raw: unknown, images: { residence: string; debt: string }, approvedMListingIds: readonly string[] = [], localListingDecisions?: readonly LocalListingDecision[]): Offering[] {
   if (!Array.isArray(raw)) throw new Error('披露数据根结构无效');
   const seen = new Set<string>();
   return raw.map((value, index) => {
@@ -31,7 +32,8 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     if (!['股权', '债权', '收益参与权'].includes(type)) throw new Error('权益类型无效');
     const kind = requiredText(returned, 'kind');
     if (!['未提供', '合同固定年利率', '发行方预期年化收益率', '发行方预期年化回报率'].includes(kind)) throw new Error('回报类型无效');
-    if (kind !== '未提供' && (typeof returned.minPercent !== 'number' || !Number.isFinite(returned.minPercent) || returned.minPercent <= 0 || (returned.maxPercent !== undefined && (typeof returned.maxPercent !== 'number' || returned.maxPercent < returned.minPercent)))) throw new Error('回报数值无效');
+    if (kind !== '未提供' && (typeof returned.minPercent !== 'number' || !Number.isFinite(returned.minPercent) || (returned.maxPercent !== undefined && (typeof returned.maxPercent !== 'number' || !Number.isFinite(returned.maxPercent) || returned.maxPercent < returned.minPercent)))) throw new Error('回报数值无效');
+    if (kind === '合同固定年利率' && (returned.minPercent as number) <= 0) throw new Error('合同固定利率须大于 0');
     const methodology = object(returned.methodology);
     if (kind.startsWith('发行方预期') && (!methodology || typeof methodology.priceAtCalculation !== 'number' || methodology.priceAtCalculation !== offering.unitPriceU || !optionalText(methodology.calculatedAt) || !optionalText(methodology.period) || !optionalText(methodology.evidence) || !optionalText(methodology.risks))) throw new Error('回报测算依据或价格无效');
     const unitPrice = cents(offering.unitPriceU, '发行单价');
@@ -46,7 +48,8 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     if (!documents.some(d => d.source === 'Instrument') || !documents.some(d => d.source === 'Offering')) throw new Error('缺少公开权益或发行文件');
     const returnLine = kind === '未提供' ? '未提供预期年化' : `${kind} ${returned.minPercent}${typeof returned.maxPercent === 'number' ? `–${returned.maxPercent}` : ''}% · ${kind === '合同固定年利率' ? '非保证兑付' : '非承诺'}`;
     const spv = object(dto.spv);
-    const approvedListing = channels.mListingApproved === true && approvedMListingIds.includes(id);
+    const schedule = object(right.schedule);
+    const approvedListing = channels.mListingApproved === true && (localListingDecisions ? locallyListedOnM(id, localListingDecisions) : approvedMListingIds.includes(id));
     return {
       id, issuerId: slug, issuerSlug: slug, issuerName: optionalText(issuer.legalName) || '发行企业待核实',
       title: requiredText(offering, 'name'), category: category(requiredText(asset, 'subtype')), place: optionalText(asset.location) || '地区待披露',
@@ -56,11 +59,26 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
       yieldLine: returnLine, summary: optionalText(offering.summary) || '以获准公开的发行文件为准',
       features: [['资产类别', requiredText(asset, 'subtype')], ['所在地区', optionalText(asset.location) || '待披露'], ...facts],
       terms: normalizedTerms, documents,
+      ...(schedule ? { investmentSchedule: {
+        ...(optionalText(schedule.startDate) ? { startDate: String(schedule.startDate) } : {}),
+        ...(optionalText(schedule.maturityDate) ? { maturityDate: String(schedule.maturityDate) } : {}),
+        ...(optionalText(schedule.termArrangement) ? { termArrangement: String(schedule.termArrangement) } : {}),
+        ...(optionalText(schedule.paymentFrequency) ? { paymentFrequency: String(schedule.paymentFrequency) } : {}),
+        ...(optionalText(schedule.distributionFrequency) ? { distributionFrequency: String(schedule.distributionFrequency) } : {}),
+        ...(optionalText(schedule.repayment) ? { repayment: String(schedule.repayment) } : {}),
+        ...(optionalText(schedule.exitArrangement) ? { exitArrangement: String(schedule.exitArrangement) } : {}),
+      } } : {}),
       listedAt: requiredText(source, 'publishedAt'), opensAt: requiredText(offering, 'subscriptionStart'), closesAt: requiredText(offering, 'subscriptionEnd'),
       assetVersion: `Asset v${source.assetVersion ?? '待核实'}`,
       instrumentVersion: `Instrument ${source.instrumentVersion ?? '待核实'}`, offeringVersion: '披露 v1.1',
       risk: dto.risks.filter((item): item is string => typeof item === 'string').join('；') || '以完整风险披露文件为准',
       spv: spv ? { legalName: requiredText(spv, 'legalName'), jurisdiction: requiredText(spv, 'jurisdiction'), role: requiredText(spv, 'role'), assetRelationship: requiredText(spv, 'assetRelationship'), issuerRelationship: requiredText(spv, 'issuerRelationship'), ...(optionalText(spv.registrationNumber) ? { registrationNumber: String(spv.registrationNumber) } : {}) } : null,
+      legalParties: {
+        ...(optionalText(asset.holder) ? { assetHolder: String(asset.holder) } : {}),
+        ...(optionalText(right.legalIssuer) ? { rightIssuer: String(right.legalIssuer) } : {}),
+        ...(optionalText(right.underlyingDebtor) ? { underlyingDebtor: String(right.underlyingDebtor) } : {}),
+        ...(optionalText(right.responsibleParty) ? { responsibleParty: String(right.responsibleParty) } : {}),
+      },
       returnMethodology: methodology ? { priceAtCalculation: methodology.priceAtCalculation as number, calculatedAt: requiredText(methodology, 'calculatedAt'), period: requiredText(methodology, 'period'), incomeBasis: requiredText(methodology, 'incomeBasis'), includesAppreciation: methodology.includesAppreciation === true, assumptions: requiredText(methodology, 'assumptions'), feesAndTaxes: requiredText(methodology, 'feesAndTaxes'), evidence: requiredText(methodology, 'evidence'), risks: requiredText(methodology, 'risks') } : undefined,
       sourcePublicationId: requiredText(source, 'publicationId'), sourceSchemaVersion: '1.1.0',
     } satisfies Offering;

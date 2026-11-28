@@ -1,0 +1,662 @@
+{
+  "log": [
+    {
+      "stage": "return-home",
+      "width": 1280,
+      "project": true,
+      "expected": true,
+      "overflow": 0
+    },
+    {
+      "shot": "01-return-home-1280",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\01-return-home-1280.png"
+    },
+    {
+      "stage": "return-detail",
+      "width": 1280,
+      "expected": true,
+      "period": true,
+      "frequency": true,
+      "mapping": true,
+      "basis": true,
+      "warning": true,
+      "overflow": 0
+    },
+    {
+      "shot": "02-return-detail-1280",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\02-return-detail-1280.png"
+    },
+    {
+      "stage": "return-home",
+      "width": 1440,
+      "project": true,
+      "expected": true,
+      "overflow": 0
+    },
+    {
+      "shot": "01-return-home-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\01-return-home-1440.png"
+    },
+    {
+      "stage": "return-detail",
+      "width": 1440,
+      "expected": true,
+      "period": true,
+      "frequency": true,
+      "mapping": true,
+      "basis": true,
+      "warning": true,
+      "overflow": 0
+    },
+    {
+      "shot": "02-return-detail-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\02-return-detail-1440.png"
+    },
+    {
+      "stage": "return-home",
+      "width": 1920,
+      "project": true,
+      "expected": true,
+      "overflow": 0
+    },
+    {
+      "shot": "01-return-home-1920",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\01-return-home-1920.png"
+    },
+    {
+      "stage": "return-detail",
+      "width": 1920,
+      "expected": true,
+      "period": true,
+      "frequency": true,
+      "mapping": true,
+      "basis": true,
+      "warning": true,
+      "overflow": 0
+    },
+    {
+      "shot": "02-return-detail-1920",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\02-return-detail-1920.png"
+    },
+    {
+      "stage": "rights-links",
+      "links": [
+        {
+          "text": "查看完整权益文件示例 →",
+          "href": "/v/galaxy-return/disclosures/galaxy-return--OFF-3001/0"
+        },
+        {
+          "text": "查看文件版本 →",
+          "href": "/v/galaxy-return/disclosures/galaxy-return--OFF-3001/0"
+        },
+        {
+          "text": "查看文件版本 →",
+          "href": "/v/galaxy-return/disclosures/galaxy-return--OFF-3001/1"
+        }
+      ]
+    },
+    {
+      "stage": "sample-rights",
+      "sample": true,
+      "version": true,
+      "download": true,
+      "overflow": 0
+    },
+    {
+      "shot": "03-sample-rights-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\03-sample-rights-1440.png"
+    },
+    {
+      "stage": "sample-rights-download",
+      "downloaded": [
+        "朝阳住宅租金收益参与权首期-示例权益说明-v1.txt"
+      ]
+    },
+    {
+      "stage": "m-unapproved-direct",
+      "exposed": false
+    },
+    {
+      "shot": "04-m-unapproved-direct-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\04-m-unapproved-direct-1440.png"
+    },
+    {
+      "stage": "m-file-guard",
+      "denied": true,
+      "leaked": false
+    },
+    {
+      "shot": "05-m-file-guard-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\05-m-file-guard-1440.png"
+    },
+    {
+      "stage": "local-listing-states",
+      "listingStates": [
+        {
+          "review": "待审核",
+          "publication": "未上架",
+          "m": 0,
+          "v": 1
+        },
+        {
+          "review": "未批准",
+          "publication": "未上架",
+          "m": 0,
+          "v": 1
+        },
+        {
+          "review": "已批准",
+          "publication": "上架失败",
+          "m": 0,
+          "v": 1
+        },
+        {
+          "review": "已批准",
+          "publication": "已上架",
+          "m": 1,
+          "v": 1
+        },
+        {
+          "review": "已批准",
+          "publication": "已暂停",
+          "m": 0,
+          "v": 1
+        },
+        {
+          "review": "已批准",
+          "publication": "已下架",
+          "m": 0,
+          "v": 1
+        }
+      ]
+    },
+    {
+      "stage": "isolated-asset-preview",
+      "id": "office-01",
+      "field": true,
+      "noSubscription": true,
+      "overflow": 0
+    },
+    {
+      "shot": "06-office-01-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\06-office-01-1440.png"
+    },
+    {
+      "stage": "isolated-asset-preview",
+      "id": "shop-01",
+      "field": true,
+      "noSubscription": true,
+      "overflow": 0
+    },
+    {
+      "shot": "06-shop-01-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\06-shop-01-1440.png"
+    },
+    {
+      "stage": "isolated-asset-preview",
+      "id": "industrial-01",
+      "field": true,
+      "noSubscription": true,
+      "overflow": 0
+    },
+    {
+      "shot": "06-industrial-01-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\06-industrial-01-1440.png"
+    },
+    {
+      "stage": "isolated-asset-preview",
+      "id": "private-01",
+      "field": true,
+      "noSubscription": true,
+      "overflow": 0
+    },
+    {
+      "shot": "06-private-01-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\06-private-01-1440.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "galaxy-assets--OFF-3002",
+      "width": 1280,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-galaxy-assets-1280",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-assets-1280.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "galaxy-spv--OFF-3001",
+      "width": 1280,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-galaxy-spv-1280",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-spv-1280.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "galaxy-debt-spv--OFF-3001",
+      "width": 1280,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-galaxy-debt-spv-1280",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-debt-spv-1280.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "private-01",
+      "width": 1280,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-cedar-1280",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-cedar-1280.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "galaxy-assets--OFF-3002",
+      "width": 1440,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-galaxy-assets-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-assets-1440.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "galaxy-spv--OFF-3001",
+      "width": 1440,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-galaxy-spv-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-spv-1440.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "galaxy-debt-spv--OFF-3001",
+      "width": 1440,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-galaxy-debt-spv-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-debt-spv-1440.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "private-01",
+      "width": 1440,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-cedar-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-cedar-1440.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "galaxy-assets--OFF-3002",
+      "width": 1920,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-galaxy-assets-1920",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-assets-1920.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "galaxy-spv--OFF-3001",
+      "width": 1920,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-galaxy-spv-1920",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-spv-1920.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "galaxy-debt-spv--OFF-3001",
+      "width": 1920,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-galaxy-debt-spv-1920",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-debt-spv-1920.png"
+    },
+    {
+      "stage": "rights-detail-regression",
+      "id": "private-01",
+      "width": 1920,
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "shot": "07-cedar-1920",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-cedar-1920.png"
+    },
+    {
+      "stage": "m-listing-visual",
+      "width": 1280,
+      "overflow": 0,
+      "leaked": false
+    },
+    {
+      "shot": "08-m-home-1280",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\08-m-home-1280.png"
+    },
+    {
+      "stage": "m-listing-visual",
+      "width": 1440,
+      "overflow": 0,
+      "leaked": false
+    },
+    {
+      "shot": "08-m-home-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\08-m-home-1440.png"
+    },
+    {
+      "stage": "m-listing-visual",
+      "width": 1920,
+      "overflow": 0,
+      "leaked": false
+    },
+    {
+      "shot": "08-m-home-1920",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\08-m-home-1920.png"
+    }
+  ],
+  "pages": [
+    {
+      "name": "01-return-home-1280",
+      "url": "/v/galaxy-return",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nREAL WORLD ASSETS\n\n探索本企业的资产项目\n\n查看本企业公开项目及待开放的资产类型。\n\n浏览项目\n→\n当前项目及企业为示例资料；配图仅作示意，真实交易服务尚未开放。\n按底层资产浏览\n全部资产\n房地产\n\nPROJECTS\n\n当前公开项目\n\n以下项目属于当前企业渠道。\n\n查看全部 →\n配图仅作示意\n即将开放\n朝阳住宅租金收益参与权首期\n\n房地产 / 住宅物业 · 收益参与权 · 中国北京市朝阳区\n\n披露最低认购额\n1,000.00 U\n单价 10.00 U / 投资份额\n核心回报指标\n发行方预期年化收益",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\01-return-home-1280.png"
+    },
+    {
+      "name": "02-return-detail-1280",
+      "url": "/v/galaxy-return/opportunities/galaxy-return--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n朝阳住宅租金收益参与权首期\n\nPROJECT DETAILS\n\n朝阳住宅租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化收益率 4–6% · 非承诺\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n示例住宅租金收益参与权；实际现金流",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\02-return-detail-1280.png"
+    },
+    {
+      "name": "01-return-home-1440",
+      "url": "/v/galaxy-return",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nREAL WORLD ASSETS\n\n探索本企业的资产项目\n\n查看本企业公开项目及待开放的资产类型。\n\n浏览项目\n→\n当前项目及企业为示例资料；配图仅作示意，真实交易服务尚未开放。\n按底层资产浏览\n全部资产\n房地产\n\nPROJECTS\n\n当前公开项目\n\n以下项目属于当前企业渠道。\n\n查看全部 →\n配图仅作示意\n即将开放\n朝阳住宅租金收益参与权首期\n\n房地产 / 住宅物业 · 收益参与权 · 中国北京市朝阳区\n\n披露最低认购额\n1,000.00 U\n单价 10.00 U / 投资份额\n核心回报指标\n发行方预期年化收益",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\01-return-home-1440.png"
+    },
+    {
+      "name": "02-return-detail-1440",
+      "url": "/v/galaxy-return/opportunities/galaxy-return--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n朝阳住宅租金收益参与权首期\n\nPROJECT DETAILS\n\n朝阳住宅租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化收益率 4–6% · 非承诺\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n示例住宅租金收益参与权；实际现金流",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\02-return-detail-1440.png"
+    },
+    {
+      "name": "01-return-home-1920",
+      "url": "/v/galaxy-return",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nREAL WORLD ASSETS\n\n探索本企业的资产项目\n\n查看本企业公开项目及待开放的资产类型。\n\n浏览项目\n→\n当前项目及企业为示例资料；配图仅作示意，真实交易服务尚未开放。\n按底层资产浏览\n全部资产\n房地产\n\nPROJECTS\n\n当前公开项目\n\n以下项目属于当前企业渠道。\n\n查看全部 →\n配图仅作示意\n即将开放\n朝阳住宅租金收益参与权首期\n\n房地产 / 住宅物业 · 收益参与权 · 中国北京市朝阳区\n\n披露最低认购额\n1,000.00 U\n单价 10.00 U / 投资份额\n核心回报指标\n发行方预期年化收益",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\01-return-home-1920.png"
+    },
+    {
+      "name": "02-return-detail-1920",
+      "url": "/v/galaxy-return/opportunities/galaxy-return--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n朝阳住宅租金收益参与权首期\n\nPROJECT DETAILS\n\n朝阳住宅租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化收益率 4–6% · 非承诺\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n示例住宅租金收益参与权；实际现金流",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\02-return-detail-1920.png"
+    },
+    {
+      "name": "03-sample-rights-1440",
+      "url": "/v/galaxy-return/disclosures/galaxy-return--OFF-3001/0",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n公告与披露\n/\n文件详情\n\nDISCLOSURE RECORD\n\n示例文件：Rental Revenue Participation Agreement.pdf\n\n朝阳住宅租金收益参与权首期 · v1\n\n文件来源\n权益文件\n当前可查看内容\n示例权益说明正文\n示例权益说明正文\n\n示例权益说明（非正式法律文件，不可用于签署或付款）\n\n项目与版本：朝阳住宅租金收益参与权首期；v1。发行企业：北京朝阳城市资产管理有限公司。\n\n权益性质：收益参与权。住宅租赁合同下实际收到的可分配租金收益参与权，不转移房产产权\n\n相关主体：底层",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\03-sample-rights-1440.png"
+    },
+    {
+      "name": "04-m-unapproved-direct-1440",
+      "url": "/m/opportunities/galaxy-return--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n页面或资产不可访问\n\n链接无效，或当前渠道未获准公开此内容。\n\n浏览投资机会\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n当前项目、企业与交易记录为示例资料，尚不提供真实发行或交易服务；图片仅作示意，不构成投资建议或收益承诺。",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\04-m-unapproved-direct-1440.png"
+    },
+    {
+      "name": "05-m-file-guard-1440",
+      "url": "/m/disclosures/galaxy-return--OFF-3001/0",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n文件不可访问\n\n文件不存在，或当前渠道及账户无权查看。\n\n返回公告与披露\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n当前项目、企业与交易记录为示例资料，尚不提供真实发行或交易服务；图片仅作示意，不构成投资建议或收益承诺。",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\05-m-file-guard-1440.png"
+    },
+    {
+      "name": "06-office-01-1440",
+      "url": "/v/harbor/opportunities/office-01",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n写字楼收益参与展示案例\n\nASSET PREVIEW\n\n写字楼收益参与展示案例\n\n发行企业 · 海岚资产 ↗\n\n即将开放\n房地产\n写字楼\nASSET PREVIEW\n资产类型示意\n底层资产\n房地产 · 写字楼\n投资者取得的权益\n收益参与权\n开放状态\n尚未开放\n!\n此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n写字楼底层资产字段展示案例。当前并非可认购项目，出租率和未来收益均未提供。\n\n资产形态\n写字楼（演示）\n所在",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\06-office-01-1440.png"
+    },
+    {
+      "name": "06-shop-01-1440",
+      "url": "/v/harbor/opportunities/shop-01",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n商业铺位收益参与展示案例\n\nASSET PREVIEW\n\n商业铺位收益参与展示案例\n\n发行企业 · 海岚资产 ↗\n\n即将开放\n房地产\n商铺\nASSET PREVIEW\n资产类型示意\n底层资产\n房地产 · 商铺\n投资者取得的权益\n收益参与权\n开放状态\n尚未开放\n!\n此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n商业铺位底层资产字段展示案例。当前仅用于模板检查，不代表发行或可认购。\n\n铺位形态\n临街商铺（演示）\n所在地",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\06-shop-01-1440.png"
+    },
+    {
+      "name": "06-industrial-01-1440",
+      "url": "/v/harbor/opportunities/industrial-01",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n工业园仓储物流展示案例\n\nASSET PREVIEW\n\n工业园仓储物流展示案例\n\n发行企业 · 海岚资产 ↗\n\n即将开放\n房地产\n工业园/仓储物流\nASSET PREVIEW\n资产类型示意\n底层资产\n房地产 · 工业园/仓储物流\n投资者取得的权益\n收益参与权\n开放状态\n尚未开放\n!\n此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n工业园及仓储物流底层资产字段展示案例。图片为场景示意，不能作为具体资产或抵押物证明。\n\n",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\06-industrial-01-1440.png"
+    },
+    {
+      "name": "06-private-01-1440",
+      "url": "/v/cedar/opportunities/private-01",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "杉\n杉衡资本\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n企业普通股权观察项目\n\nASSET PREVIEW\n\n企业普通股权观察项目\n\n发行企业 · 杉衡资本 ↗\n\n即将开放\n企业股权\n非上市普通股权\nASSET PREVIEW\n资产类型示意\n底层资产\n企业股权 · 非上市普通股权\n投资者取得的权益\n股权\n开放状态\n尚未开放\n!\n此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n仅用于演示 V 可见而 M Listing 未生效的渠道差异，不可认购。\n\n资产类型\n非上市普通股",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\06-private-01-1440.png"
+    },
+    {
+      "name": "07-galaxy-assets-1280",
+      "url": "/v/galaxy-assets/opportunities/galaxy-assets--OFF-3002",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n华北物流投资者债权首期\n\nPROJECT DETAILS\n\n华北物流投资者债权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n合同固定年利率 12% · 非保证兑付\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n单笔企业借款债权示例，投资者债权条款以对应协议",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-assets-1280.png"
+    },
+    {
+      "name": "07-galaxy-spv-1280",
+      "url": "/v/galaxy-spv/opportunities/galaxy-spv--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n朝阳 SPV 租金收益参与权首期\n\nPROJECT DETAILS\n\n朝阳 SPV 租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n示例 SPV 住宅租金收益参与权；现金流取决于租赁",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-spv-1280.png"
+    },
+    {
+      "name": "07-galaxy-debt-spv-1280",
+      "url": "/v/galaxy-debt-spv/opportunities/galaxy-debt-spv--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n华北物流 SPV 投资者债权首期\n\nPROJECT DETAILS\n\n华北物流 SPV 投资者债权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n合同固定年利率 12% · 非保证兑付\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\nSPV 投资者债权示例，合",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-debt-spv-1280.png"
+    },
+    {
+      "name": "07-cedar-1280",
+      "url": "/v/cedar/opportunities/private-01",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "杉\n杉衡资本\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n企业普通股权观察项目\n\nASSET PREVIEW\n\n企业普通股权观察项目\n\n发行企业 · 杉衡资本 ↗\n\n即将开放\n企业股权\n非上市普通股权\nASSET PREVIEW\n资产类型示意\n底层资产\n企业股权 · 非上市普通股权\n投资者取得的权益\n股权\n开放状态\n尚未开放\n!\n此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n仅用于演示 V 可见而 M Listing 未生效的渠道差异，不可认购。\n\n资产类型\n非上市普通股",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-cedar-1280.png"
+    },
+    {
+      "name": "07-galaxy-assets-1440",
+      "url": "/v/galaxy-assets/opportunities/galaxy-assets--OFF-3002",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n华北物流投资者债权首期\n\nPROJECT DETAILS\n\n华北物流投资者债权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n合同固定年利率 12% · 非保证兑付\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n单笔企业借款债权示例，投资者债权条款以对应协议",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-assets-1440.png"
+    },
+    {
+      "name": "07-galaxy-spv-1440",
+      "url": "/v/galaxy-spv/opportunities/galaxy-spv--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n朝阳 SPV 租金收益参与权首期\n\nPROJECT DETAILS\n\n朝阳 SPV 租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n示例 SPV 住宅租金收益参与权；现金流取决于租赁",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-spv-1440.png"
+    },
+    {
+      "name": "07-galaxy-debt-spv-1440",
+      "url": "/v/galaxy-debt-spv/opportunities/galaxy-debt-spv--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n华北物流 SPV 投资者债权首期\n\nPROJECT DETAILS\n\n华北物流 SPV 投资者债权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n合同固定年利率 12% · 非保证兑付\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\nSPV 投资者债权示例，合",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-debt-spv-1440.png"
+    },
+    {
+      "name": "07-cedar-1440",
+      "url": "/v/cedar/opportunities/private-01",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "杉\n杉衡资本\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n企业普通股权观察项目\n\nASSET PREVIEW\n\n企业普通股权观察项目\n\n发行企业 · 杉衡资本 ↗\n\n即将开放\n企业股权\n非上市普通股权\nASSET PREVIEW\n资产类型示意\n底层资产\n企业股权 · 非上市普通股权\n投资者取得的权益\n股权\n开放状态\n尚未开放\n!\n此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n仅用于演示 V 可见而 M Listing 未生效的渠道差异，不可认购。\n\n资产类型\n非上市普通股",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-cedar-1440.png"
+    },
+    {
+      "name": "07-galaxy-assets-1920",
+      "url": "/v/galaxy-assets/opportunities/galaxy-assets--OFF-3002",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n华北物流投资者债权首期\n\nPROJECT DETAILS\n\n华北物流投资者债权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n合同固定年利率 12% · 非保证兑付\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n单笔企业借款债权示例，投资者债权条款以对应协议",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-assets-1920.png"
+    },
+    {
+      "name": "07-galaxy-spv-1920",
+      "url": "/v/galaxy-spv/opportunities/galaxy-spv--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n朝阳 SPV 租金收益参与权首期\n\nPROJECT DETAILS\n\n朝阳 SPV 租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n示例 SPV 住宅租金收益参与权；现金流取决于租赁",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-spv-1920.png"
+    },
+    {
+      "name": "07-galaxy-debt-spv-1920",
+      "url": "/v/galaxy-debt-spv/opportunities/galaxy-debt-spv--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n华北物流 SPV 投资者债权首期\n\nPROJECT DETAILS\n\n华北物流 SPV 投资者债权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n合同固定年利率 12% · 非保证兑付\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\nSPV 投资者债权示例，合",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-galaxy-debt-spv-1920.png"
+    },
+    {
+      "name": "07-cedar-1920",
+      "url": "/v/cedar/opportunities/private-01",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "杉\n杉衡资本\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n企业普通股权观察项目\n\nASSET PREVIEW\n\n企业普通股权观察项目\n\n发行企业 · 杉衡资本 ↗\n\n即将开放\n企业股权\n非上市普通股权\nASSET PREVIEW\n资产类型示意\n底层资产\n企业股权 · 非上市普通股权\n投资者取得的权益\n股权\n开放状态\n尚未开放\n!\n此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n仅用于演示 V 可见而 M Listing 未生效的渠道差异，不可认购。\n\n资产类型\n非上市普通股",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\07-cedar-1920.png"
+    },
+    {
+      "name": "08-m-home-1280",
+      "url": "/m",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nREAL WORLD ASSETS\n\n浏览不同企业的资产项目\n\n按发行企业、资产类型与投资者权益比较公开项目。\n\n浏览项目\n→\n当前项目及企业为示例资料；配图仅作示意，真实交易服务尚未开放。\n按底层资产浏览\n全部资产\n房地产\n企业借款\n\nPROJECTS\n\n不同企业的公开项目\n\n比较发行企业、底层资产与权益安排。\n\n查看全部 →\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n发行企业 · 海岚资产\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\08-m-home-1280.png"
+    },
+    {
+      "name": "08-m-home-1440",
+      "url": "/m",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nREAL WORLD ASSETS\n\n浏览不同企业的资产项目\n\n按发行企业、资产类型与投资者权益比较公开项目。\n\n浏览项目\n→\n当前项目及企业为示例资料；配图仅作示意，真实交易服务尚未开放。\n按底层资产浏览\n全部资产\n房地产\n企业借款\n\nPROJECTS\n\n不同企业的公开项目\n\n比较发行企业、底层资产与权益安排。\n\n查看全部 →\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n发行企业 · 海岚资产\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\08-m-home-1440.png"
+    },
+    {
+      "name": "08-m-home-1920",
+      "url": "/m",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nREAL WORLD ASSETS\n\n浏览不同企业的资产项目\n\n按发行企业、资产类型与投资者权益比较公开项目。\n\n浏览项目\n→\n当前项目及企业为示例资料；配图仅作示意，真实交易服务尚未开放。\n按底层资产浏览\n全部资产\n房地产\n企业借款\n\nPROJECTS\n\n不同企业的公开项目\n\n比较发行企业、底层资产与权益安排。\n\n查看全部 →\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n发行企业 · 海岚资产\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\vm-final\\08-m-home-1920.png"
+    }
+  ]
+}

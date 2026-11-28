@@ -1,5 +1,11 @@
 # RWA SaaS V1.1 增量工程交接
 
+## 2026-11-29 最终定向修复补充
+
+本轮已验证源码 Commit：Issuer a6c8b9a3566923a84347038cdbbba341f9921f81；V/M 8688e7f22b21f533b71b71db3410d01ef19c2de3。后续证据和文档 Commit 不改变这两个源码 SHA。
+
+本轮入口：见 [2026-11-29 最终定向修复记录](V1.1-FINAL-REMEDIATION-20261129.md)。Issuer / V/M 已验证代码 Commit 分别为 `a6c8b9a3566923a84347038cdbbba341f9921f81` / `8688e7f22b21f533b71b71db3410d01ef19c2de3`；真实后端和生产迁移仍 NOT VERIFIED。
+
 状态：**前端候选实现；后端、数据库和生产金融服务 NOT VERIFIED**。本目录是工程师阅读 V1.1 增量的入口，不替代冻结的 [V1.0 Backend Developer PRD](../V1.0/V1.0-BACKEND-DEVELOPER-PRD.md) 与 [V1.0 OpenAPI](../V1.0/openapi.yaml)。产品依据为 PR #21（`630fa4b99c6b14aca430c4d3ea7b1c19d6f94981`）中的 R01–R06 决议、联合 PRD 和整改计划。
 
 ## 基线与边界

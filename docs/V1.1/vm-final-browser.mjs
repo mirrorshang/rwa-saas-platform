@@ -247,6 +247,32 @@ try {
   note({ stage: 'm-file-guard', ...denied });
   await checkPage('05-m-file-guard-1440', true);
   if (!denied.denied || denied.leaked) throw new Error('M unapproved file leaked');
+  const historicalSeed = await evaluate(`(async () => {
+    const { newAccount, saveAccount } = await import('/src/account.ts');
+    const { saveOrder } = await import('/src/subscription.ts');
+    const { offerings } = await import('/src/data.ts');
+    const item = offerings.find(row => row.id === 'galaxy-return--OFF-3001');
+    const now = new Date().toISOString();
+    const account = newAccount({kind:'m'},'history.audit@example.test',now,'history-op');
+    saveAccount({kind:'m'},account);
+    saveOrder({ id:'history-order', requestId:'history-request', accountId:account.id, channelPath:'/m', issuerId:item.issuerId, offeringId:item.id,
+      units:100, priceCents:item.priceCents, amountCents:100*item.priceCents, createdAt:now, updatedAt:now, expiresAt:now,
+      documents:item.documents.map(doc=>({...doc})), mockConfirmedAt:now, legalSignatureValid:false,
+      payment:'matched', allocation:'confirmed', registration:'confirmed', delivery:'confirmed', exception:'none', refund:'none' });
+    return { accountId: account.id, orderId:'history-order', offeringId:item.id, documentVersion:item.documents[0].version };
+  })()`);
+  note({ stage: 'historical-order-seeded', ...historicalSeed, source: 'isolated browser Mock fixture, not an actual subscription' });
+  await goto(BASE + '/m/disclosures/galaxy-return--OFF-3001/0');
+  const historic = await evaluate(`({ version: document.body.innerText.includes('v1'), sample: document.body.innerText.includes('示例权益说明正文'), overflow: document.documentElement.scrollWidth-innerWidth })`);
+  note({ stage: 'historical-file-reference', ...historic });
+  await checkPage('05-m-historical-file-1440', true);
+  if (!historic.version || !historic.sample || historic.overflow>0) throw new Error('historical file reference missing');
+  await evaluate(`sessionStorage.removeItem('rwa-mock-active:'+encodeURIComponent('/m'))`);
+  await goto(BASE + '/m/disclosures/galaxy-return--OFF-3001/0');
+  const afterSignOut = await evaluate(`({ denied: document.body.innerText.includes('文件不可访问'), sample: document.body.innerText.includes('示例权益说明正文') })`);
+  note({ stage: 'historical-file-after-signout', ...afterSignOut });
+  await checkPage('05-m-historical-file-signed-out-1440', true);
+  if (!afterSignOut.denied || afterSignOut.sample) throw new Error('historical file access persisted after signout');
   const listingStates = await evaluate(`(async () => {
     const { loadPublishedDisclosures } = await import('/src/publishedDisclosure.ts');
     const { visibleOfferings } = await import('/src/domain.ts');

@@ -204,6 +204,22 @@ try {
     if (Object.values(detail).some(value => value === false) || detail.overflow > 0) throw new Error('return detail mismatch');
   }
   await setWidth(1440, 1000);
+  for (const [returnCase, slug, value] of [
+    ['zero','galaxy-return-zero','收益率 0%'],
+    ['negative','galaxy-return-negative','收益率 -4–-2%'],
+    ['unprovided','galaxy-assets','未提供预期年化'],
+  ]) {
+    await goto(BASE + `/v/${slug}`);
+    const home = await evaluate(`({ value: document.body.innerText.includes(${JSON.stringify(value)}), overflow: document.documentElement.scrollWidth - innerWidth })`);
+    note({ stage: 'return-variant-home', returnCase, ...home });
+    await checkPage(`09-${returnCase}-home-1440`, true);
+    if (!home.value || home.overflow > 0) throw new Error('return variant home mismatch: '+returnCase);
+    await goto(BASE + `/v/${slug}/opportunities/${slug}--OFF-3001`);
+    const detail = await evaluate(`({ value: document.body.innerText.includes(${JSON.stringify(value)}), warning: document.body.innerText.includes('非承诺') || ${JSON.stringify(returnCase)} === 'unprovided', overflow: document.documentElement.scrollWidth - innerWidth })`);
+    note({ stage: 'return-variant-detail', returnCase, ...detail });
+    await checkPage(`09-${returnCase}-detail-1440`, true);
+    if (!detail.value || !detail.warning || detail.overflow > 0) throw new Error('return variant detail mismatch: '+returnCase);
+  }
   await goto(BASE + '/v/galaxy-return/opportunities/galaxy-return--OFF-3001');
   const links = await evaluate(`Array.from(document.querySelectorAll('a')).filter(a => a.href.includes('/disclosures/')).map(a => ({ text: a.innerText, href: a.pathname }))`);
   note({ stage: 'rights-links', links });

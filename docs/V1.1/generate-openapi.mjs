@@ -14,7 +14,23 @@ spec['x-implementation-status'] = 'candidate-not-implemented';
 const schemas = spec.components.schemas;
 
 schemas.V11PublicFile = requiredObject({ id: str, name: str, category: str, version: { type: 'integer', minimum: 1 }, status: { const: '可引用' }, visibility: { const: '公开' }, source: { enum: ['Asset', 'Instrument', 'Offering'] } }, ['id', 'name', 'category', 'version', 'status', 'visibility', 'source']);
-schemas.V11Spv = requiredObject({ id: str, legalName: str, jurisdiction: str, registrationNumber: str, role: { enum: ['权益发行主体', '底层资产持有人', '偿付主体', '收益责任主体'] }, assetRelationship: str, issuerRelationship: str, registrationFileId: str, assetAuthorityFileId: str, rightsFileId: str }, ['id', 'legalName', 'jurisdiction', 'registrationNumber', 'role', 'assetRelationship', 'issuerRelationship', 'registrationFileId', 'assetAuthorityFileId', 'rightsFileId']);
+const spvRole = { enum: ['权益发行主体', '底层资产持有人', '偿付主体', '收益责任主体'] };
+const spvRoles = { type: 'array', items: spvRole, minItems: 1, uniqueItems: true, description: '新版本以 roles 为准；role 等于首项，旧单角色记录只保留 role' };
+schemas.V11Spv = requiredObject({ id: str, legalName: str, jurisdiction: str, registrationNumber: str, role: spvRole, roles: spvRoles, assetRelationship: str, issuerRelationship: str, registrationFileId: str, assetAuthorityFileId: str, rightsFileId: str }, ['id', 'legalName', 'jurisdiction', 'registrationNumber', 'role', 'roles', 'assetRelationship', 'issuerRelationship', 'registrationFileId', 'assetAuthorityFileId', 'rightsFileId']);
+const currency = { enum: ['AED', 'CNY', 'USD', 'EUR', 'GBP', 'HKD', 'SGD'] };
+const moneyAmount = { type: 'string', pattern: '^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$', description: '非负十进制原币金额；0 与未提供不同，不作汇率换算' };
+schemas.V11ResidentialMoneyDetails = { type: 'object', description: '住宅资产 details 的 V1.1 原币字段；其它既有模板字段和历史 CNY 字段继续保留', properties: {
+  agreedPriceAmount: moneyAmount, agreedPriceCurrency: currency,
+  appraisalAmount: moneyAmount, appraisalCurrency: currency,
+  monthlyRentAmount: moneyAmount, monthlyRentCurrency: currency,
+  netRentAmount: moneyAmount, netRentCurrency: currency,
+  netRentPeriod: str, netRentCheckedAt: { type: 'string', format: 'date' },
+}, dependentRequired: {
+  agreedPriceAmount: ['agreedPriceCurrency'], agreedPriceCurrency: ['agreedPriceAmount'],
+  appraisalAmount: ['appraisalCurrency'], appraisalCurrency: ['appraisalAmount'],
+  monthlyRentAmount: ['monthlyRentCurrency'], monthlyRentCurrency: ['monthlyRentAmount'],
+  netRentAmount: ['netRentCurrency'], netRentCurrency: ['netRentAmount'],
+} };
 const commonRights = { responsibleParty: str, rightsDescription: str, startDate: { type: 'string', format: 'date' }, tokenLegalMapping: str };
 const commonRequired = Object.keys(commonRights);
 schemas.V11RightsTerms = { oneOf: [
@@ -37,7 +53,7 @@ schemas.PublishedOfferingDisclosure = requiredObject({
   asset: requiredObject({ name: str, category: str, subtype: str, location: { type: ['string', 'null'] }, holder: { type: ['string', 'null'], description: '仅当底层资产权利人或债权人字段获公开授权时输出' }, facts: { type: 'array', items: ref('V11AssetFact') } }, ['name', 'category', 'subtype', 'location', 'holder', 'facts']),
   issuer: requiredObject({ legalName: { type: ['string', 'null'] }, jurisdiction: { type: ['string', 'null'] }, slug: { type: ['string', 'null'] } }, ['legalName', 'jurisdiction', 'slug']),
   right: requiredObject({ type: { enum: ['股权', '债权', '收益参与权'] }, description: { type: ['string', 'null'] }, legalIssuer: { type: ['string', 'null'] }, responsibleParty: { type: ['string', 'null'] }, underlyingDebtor: { type: ['string', 'null'] }, contractFixedAnnualRatePercent: { type: 'number', exclusiveMinimum: 0, description: '仅债权 Ready Instrument 合同固定利率；与发行方预期回报独立' }, tokenMapping: { type: ['string', 'null'] }, legalUnitsPerToken: { type: 'integer', minimum: 1, description: '新版已确认数值映射；旧快照可缺失' }, terms: { type: 'array', items: requiredObject({ label: str, value: str }, ['label', 'value']) }, schedule: requiredObject({ startDate: { type: ['string', 'null'] }, maturityDate: { type: ['string', 'null'] }, termArrangement: { type: ['string', 'null'] }, paymentFrequency: { type: ['string', 'null'] }, distributionFrequency: { type: ['string', 'null'] }, repayment: { type: ['string', 'null'] }, exitArrangement: { type: ['string', 'null'] } }, ['startDate', 'maturityDate', 'termArrangement', 'paymentFrequency', 'distributionFrequency', 'repayment', 'exitArrangement']) }, ['type', 'description', 'legalIssuer', 'tokenMapping', 'terms']),
-  spv: { oneOf: [{ type: 'null' }, requiredObject({ legalName: str, jurisdiction: str, role: str, assetRelationship: str, issuerRelationship: str, registrationNumber: str }, ['legalName', 'jurisdiction', 'role', 'assetRelationship', 'issuerRelationship'])] },
+  spv: { oneOf: [{ type: 'null' }, requiredObject({ legalName: str, jurisdiction: str, role: spvRole, roles: spvRoles, assetRelationship: str, issuerRelationship: str, registrationNumber: str }, ['legalName', 'jurisdiction', 'role', 'assetRelationship', 'issuerRelationship'])] },
   return: requiredObject({ kind: { enum: ['未提供', '发行方预期年化收益率', '发行方预期年化回报率'] }, minPercent: { type: 'number' }, maxPercent: { type: 'number' }, methodology: { type: 'object' }, warning: str }, ['kind', 'warning']),
   offering: requiredObject({ name: str, round: str, unitPriceU: { type: 'number', exclusiveMinimum: 0 }, minimumU: { type: ['number', 'null'] }, totalUnits: { type: 'integer', minimum: 1 }, totalIssueAmountU: { type: 'number' }, subscriptionStart: str, subscriptionEnd: str, summary: { type: ['string', 'null'] } }, ['name', 'round', 'unitPriceU', 'minimumU', 'totalUnits', 'totalIssueAmountU', 'subscriptionStart', 'subscriptionEnd', 'summary']),
   risks: { type: 'array', items: str }, documents: { type: 'array', items: ref('V11PublicFile') },
@@ -49,6 +65,12 @@ const addProperty = (pathName, method, section, key, schema) => {
   const target = section === 'request' ? op.requestBody.content['application/json'].schema : op.responses['200'].content['application/json'].schema;
   target.properties[key] = schema;
 };
+for (const [pathName, method, section] of [['/api/v1/assets', 'post', 'request'], ['/api/v1/assets/{id}', 'patch', 'request'], ['/api/v1/assets/{id}', 'get', 'response']]) {
+  addProperty(pathName, method, section, 'moneySchemaVersion', { type: 'integer', enum: [1], description: '住宅原币金额字段版本；旧资产缺失时沿用历史 CNY 字段语义' });
+  const op = spec.paths[pathName][method];
+  const target = section === 'request' ? op.requestBody.content['application/json'].schema : op.responses['200'].content['application/json'].schema;
+  target.properties.details = ref('V11ResidentialMoneyDetails');
+}
 for (const section of ['request', 'response']) {
   addProperty('/api/v1/assets/{id}', section === 'request' ? 'patch' : 'get', section, 'public_fields_v1_1', { type: 'array', items: str, description: '仅允许六类模板白名单中经授权的公开字段；旧记录缺失表示待核实' });
   addProperty('/api/v1/instruments/{id}', section === 'request' ? 'patch' : 'get', section, 'rights_v1_1', ref('V11RightsTerms'));

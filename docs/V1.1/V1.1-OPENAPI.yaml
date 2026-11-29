@@ -4171,8 +4171,14 @@
                     "description": "location：string!"
                   },
                   "details": {
-                    "type": "object",
-                    "description": "details：object!"
+                    "$ref": "#/components/schemas/V11ResidentialMoneyDetails"
+                  },
+                  "moneySchemaVersion": {
+                    "type": "integer",
+                    "enum": [
+                      1
+                    ],
+                    "description": "住宅原币金额字段版本；旧资产缺失时沿用历史 CNY 字段语义"
                   },
                   "public_fields_v1_1": {
                     "type": "array",
@@ -4251,8 +4257,7 @@
                       "format": "uuid"
                     },
                     "details": {
-                      "type": "object",
-                      "description": "details：object!"
+                      "$ref": "#/components/schemas/V11ResidentialMoneyDetails"
                     },
                     "files": {
                       "type": "array",
@@ -4265,6 +4270,13 @@
                       "type": "integer",
                       "description": "version：int!",
                       "minimum": 0
+                    },
+                    "moneySchemaVersion": {
+                      "type": "integer",
+                      "enum": [
+                        1
+                      ],
+                      "description": "住宅原币金额字段版本；旧资产缺失时沿用历史 CNY 字段语义"
                     },
                     "public_fields_v1_1": {
                       "type": "array",
@@ -4573,8 +4585,7 @@
                 "type": "object",
                 "properties": {
                   "details": {
-                    "type": "object",
-                    "description": "details：object!"
+                    "$ref": "#/components/schemas/V11ResidentialMoneyDetails"
                   },
                   "file_ids": {
                     "type": "array",
@@ -4582,6 +4593,13 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "moneySchemaVersion": {
+                    "type": "integer",
+                    "enum": [
+                      1
+                    ],
+                    "description": "住宅原币金额字段版本；旧资产缺失时沿用历史 CNY 字段语义"
                   },
                   "public_fields_v1_1": {
                     "type": "array",
@@ -15873,6 +15891,20 @@
               "收益责任主体"
             ]
           },
+          "roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "权益发行主体",
+                "底层资产持有人",
+                "偿付主体",
+                "收益责任主体"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "新版本以 roles 为准；role 等于首项，旧单角色记录只保留 role"
+          },
           "assetRelationship": {
             "type": "string"
           },
@@ -15895,6 +15927,7 @@
           "jurisdiction",
           "registrationNumber",
           "role",
+          "roles",
           "assetRelationship",
           "issuerRelationship",
           "registrationFileId",
@@ -15902,6 +15935,109 @@
           "rightsFileId"
         ],
         "additionalProperties": false
+      },
+      "V11ResidentialMoneyDetails": {
+        "type": "object",
+        "description": "住宅资产 details 的 V1.1 原币字段；其它既有模板字段和历史 CNY 字段继续保留",
+        "properties": {
+          "agreedPriceAmount": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$",
+            "description": "非负十进制原币金额；0 与未提供不同，不作汇率换算"
+          },
+          "agreedPriceCurrency": {
+            "enum": [
+              "AED",
+              "CNY",
+              "USD",
+              "EUR",
+              "GBP",
+              "HKD",
+              "SGD"
+            ]
+          },
+          "appraisalAmount": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$",
+            "description": "非负十进制原币金额；0 与未提供不同，不作汇率换算"
+          },
+          "appraisalCurrency": {
+            "enum": [
+              "AED",
+              "CNY",
+              "USD",
+              "EUR",
+              "GBP",
+              "HKD",
+              "SGD"
+            ]
+          },
+          "monthlyRentAmount": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$",
+            "description": "非负十进制原币金额；0 与未提供不同，不作汇率换算"
+          },
+          "monthlyRentCurrency": {
+            "enum": [
+              "AED",
+              "CNY",
+              "USD",
+              "EUR",
+              "GBP",
+              "HKD",
+              "SGD"
+            ]
+          },
+          "netRentAmount": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$",
+            "description": "非负十进制原币金额；0 与未提供不同，不作汇率换算"
+          },
+          "netRentCurrency": {
+            "enum": [
+              "AED",
+              "CNY",
+              "USD",
+              "EUR",
+              "GBP",
+              "HKD",
+              "SGD"
+            ]
+          },
+          "netRentPeriod": {
+            "type": "string"
+          },
+          "netRentCheckedAt": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "dependentRequired": {
+          "agreedPriceAmount": [
+            "agreedPriceCurrency"
+          ],
+          "agreedPriceCurrency": [
+            "agreedPriceAmount"
+          ],
+          "appraisalAmount": [
+            "appraisalCurrency"
+          ],
+          "appraisalCurrency": [
+            "appraisalAmount"
+          ],
+          "monthlyRentAmount": [
+            "monthlyRentCurrency"
+          ],
+          "monthlyRentCurrency": [
+            "monthlyRentAmount"
+          ],
+          "netRentAmount": [
+            "netRentCurrency"
+          ],
+          "netRentCurrency": [
+            "netRentAmount"
+          ]
+        }
       },
       "V11RightsTerms": {
         "oneOf": [
@@ -16507,7 +16643,26 @@
                     "type": "string"
                   },
                   "role": {
-                    "type": "string"
+                    "enum": [
+                      "权益发行主体",
+                      "底层资产持有人",
+                      "偿付主体",
+                      "收益责任主体"
+                    ]
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "权益发行主体",
+                        "底层资产持有人",
+                        "偿付主体",
+                        "收益责任主体"
+                      ]
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "description": "新版本以 roles 为准；role 等于首项，旧单角色记录只保留 role"
                   },
                   "assetRelationship": {
                     "type": "string"

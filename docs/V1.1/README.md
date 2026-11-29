@@ -1,5 +1,9 @@
 # RWA SaaS V1.1 增量工程交接
 
+## 2026-11-29 最终证据补录入口
+
+先读 [F01～F04 最终证据补录](V1.1-FINAL-EVIDENCE-SUPPLEMENT-20261129.md)：Issuer/V 的 F01/F02 与本地 Mock F03 已实证，M Listing 展示 BLOCKED；两条 PR 仍为 Draft/Open/Unmerged，V1.1 尚未正式交付。PR #22 保存 Issuer DTO/截图，PR #23 保存 V/M 与 F03 浏览器证据。全站模拟用户测试和平台用户操作手册属于下一阶段。
+
 ## 2026-11-29 最终定向修复补充
 
 本轮已验证源码 Commit：Issuer a6c8b9a3566923a84347038cdbbba341f9921f81；V/M 8688e7f22b21f533b71b71db3410d01ef19c2de3。后续证据和文档 Commit 不改变这两个源码 SHA。

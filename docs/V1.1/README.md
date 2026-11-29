@@ -1,5 +1,9 @@
 # RWA SaaS V1.1 增量工程交接
 
+## 2026-11-30 FINAL-FIX 入口
+
+请先读 [FINAL-FIX 联合验收](V1.1-FINAL-FIX-ACCEPTANCE.md)：原币住宅字段、SPV 多角色及独立 F03-F Mock 失败场景已复验；M Listing 实际展示仍 BLOCKED。两条 PR 保持 Draft/Open/Unmerged，V1.1 未正式发布。以下 2026-11-29 记录保留为历史基线。
+
 ## 2026-11-29 最终证据补录入口
 
 先读 [F01～F04 最终证据补录](V1.1-FINAL-EVIDENCE-SUPPLEMENT-20261129.md)：Issuer/V 的 F01/F02 与本地 Mock F03 已实证，M Listing 展示 BLOCKED；两条 PR 仍为 Draft/Open/Unmerged，V1.1 尚未正式交付。PR #22 保存 Issuer DTO/截图，PR #23 保存 V/M 与 F03 浏览器证据。全站模拟用户测试和平台用户操作手册属于下一阶段。

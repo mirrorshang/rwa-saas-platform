@@ -16,6 +16,7 @@ export interface ExistingSpv {
   jurisdiction: string;
   registrationNumber: string;
   role: "权益发行主体" | "底层资产持有人" | "偿付主体" | "收益责任主体";
+  roles?: ("权益发行主体" | "底层资产持有人" | "偿付主体" | "收益责任主体")[];
   assetRelationship: string;
   issuerRelationship: string;
   registrationFile: BusinessFile;
@@ -37,6 +38,7 @@ export interface Asset {
   details?: Record<string, string | number>;
   publicFields?: string[];
   assetSchemaVersion?: 2;
+  moneySchemaVersion?: 1;
   files?: BusinessFile[];
   missing?: string[];
   version?: number;

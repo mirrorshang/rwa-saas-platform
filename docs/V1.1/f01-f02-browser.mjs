@@ -4,8 +4,8 @@ import path from 'node:path';
 import os from 'node:os';
 
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer';
-const F01 = path.join(ROOT, "docs", "V1.1", "evidence", "F01-residential-net-rent");
-const F02 = path.join(ROOT, "docs", "V1.1", "evidence", "F02-debt-dual-return");
+const F01 = path.join(ROOT, "docs", "V1.1", "evidence", "FINAL-FIX-F01");
+const F02 = path.join(ROOT, "docs", "V1.1", "evidence", "FINAL-FIX-F02");
 let SHOTS = F01;
 const PROFILE = path.join(os.tmpdir(), 'issuer-audit-profile-v11');
 const BASE = process.env.ISSUER_BASE || 'http://127.0.0.1:5193';
@@ -264,11 +264,13 @@ try {
   await press('填充示例空字段');
   await field('资产名称', 'Dubai Residential Test Property');
   await field('所在地', 'Dubai');
-  await field('核实净租金（人民币）', '8500');
+  for (const label of ['资产约定价格币种', '第三方评估币种', '合同月租金币种']) await field(label, 'AED');
+  await field('核实净租金', '8500');
+  await field('核实净租金币种', 'AED');
   await field('净租金核算期间', '2026-11');
   await field('净租金核对日期', '2026-11-28');
   await publicAssetFact('物业位置');
-  await publicAssetFact('核实净租金（人民币）');
+  await publicAssetFact('核实净租金');
   await publicAssetFact('净租金核算期间');
   await publicAssetFact('净租金核对日期');
   await publicAssetFact('使用状态');
@@ -280,11 +282,11 @@ try {
   await press('完成资料检查');
   await capture('04-residential-asset-ready-1440');
   const savedResidential = (await state()).assets.find(row => row.name === 'Dubai Residential Test Property');
-  if (savedResidential?.details?.netRentCny !== '8500' || savedResidential?.details?.netRentPeriod !== '2026-11' || savedResidential?.details?.netRentCheckedAt !== '2026-11-28') throw new Error('F01 residential fields not saved');
+  if (savedResidential?.details?.netRentAmount !== '8500' || savedResidential?.details?.netRentCurrency !== 'AED' || savedResidential?.details?.monthlyRentCurrency !== 'AED' || savedResidential?.details?.netRentPeriod !== '2026-11' || savedResidential?.details?.netRentCheckedAt !== '2026-11-28') throw new Error('F01 residential fields not saved');
   note({ case: 'F01-01', assetId: savedResidential.id, details: savedResidential.details, url: await evaluate('location.pathname'), at: new Date().toISOString() });
   await goto(BASE + await evaluate('location.pathname'));
   const reopenedResidential = (await state()).assets.find(row => row.id === savedResidential.id);
-  if (reopenedResidential?.details?.netRentCny !== '8500' || reopenedResidential?.details?.netRentPeriod !== '2026-11' || reopenedResidential?.details?.netRentCheckedAt !== '2026-11-28') throw new Error('F01 residential fields lost after reentry');
+  if (reopenedResidential?.details?.netRentAmount !== '8500' || reopenedResidential?.details?.netRentCurrency !== 'AED' || reopenedResidential?.details?.netRentPeriod !== '2026-11' || reopenedResidential?.details?.netRentCheckedAt !== '2026-11-28') throw new Error('F01 residential fields lost after reentry');
   await capture('04-residential-reentered-1440');
   await press('配置该资产的权益结构');
   await press('填充示例空条款');
@@ -342,6 +344,7 @@ try {
   const dto = await evaluate(`(async () => { const { buildPublishedOfferingDisclosure } = await import('/src/v11PublishedDisclosure.ts'); const current = JSON.parse(localStorage.getItem('rwa-issuer-state-v4')); return buildPublishedOfferingDisclosure(current.publications[0]); })()`);
   const disclosureFile = path.join(SHOTS, 'published-offering-v1.1.json');
   fs.writeFileSync(disclosureFile, JSON.stringify(dto, null, 2) + '\n');
+  if (!dto.asset.facts.some(fact => fact.key === 'netRentAmount' && fact.value === 'AED 8500')) throw new Error('F01 public net rent lost currency');
   note({ stage: 'browser-export', file: disclosureFile, offeringId: dto.offeringId, schemaVersion: dto.schemaVersion });
   for (const width of [1280, 1920]) {
     await setWidth(width, 1000);

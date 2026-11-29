@@ -72,10 +72,11 @@ import { advanceSandboxIssuance, checkIssuanceReadiness, readinessFingerprint, r
 import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from "./issuerModule03";
 import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
-import { canonicalTokenMapping, v11InstrumentMissing } from "./v11Instrument";
+import { canonicalTokenMapping, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
+import { assetCurrencies, formatResidentialMoney, normalizedResidentialDetails, residentialMoneyIssue } from "./assetMoney";
 
 type ModuleId =
   | "dashboard"
@@ -129,12 +130,12 @@ const visibleMessages = (state: AppState) =>
 
 const assetAgreedValueU = (asset: Asset) =>
   asset.subtype === "住宅物业"
-    ? Number(asset.details?.agreedPriceCny || 0) / 8
+    ? 0
     : Number(asset.details?.outstanding || asset.value || 0);
 
 const assetAppraisalLabel = (asset: Asset) =>
   asset.subtype === "住宅物业"
-    ? `¥${Number(asset.details?.appraisalCny || 0).toLocaleString("zh-CN")}`
+    ? formatResidentialMoney(asset, "appraisal")
     : formatU(Number(asset.details?.valuation || asset.value || 0));
 
 const offeringRaised = (state: AppState, offeringId: string) => {
@@ -233,20 +234,18 @@ function assetMissing(asset: Asset): string[] {
       ["owner", "登记权利人"],
       ["rightNature", "权利性质"],
       ["relation", "与发行企业关系"],
-      ["agreedPriceCny", "资产约定价格"],
-      ["appraisalCny", "第三方评估金额"],
       ["appraisalDate", "评估日期"],
       ["appraiser", "估值机构"],
-      ["monthlyRentCny", "合同月租金"],
       ["leaseStart", "租约开始日期"],
       ["leaseEnd", "租约结束日期"],
       ["operator", "运营方"],
     ];
     const missing = fields.filter(([key]) => !details[key]).map(([, label]) => label);
     if (Number(details.area) <= 0) missing.push("建筑面积必须大于 0");
-    if (Number(details.agreedPriceCny) <= 0) missing.push("资产约定价格必须大于 0");
-    if (Number(details.appraisalCny) <= 0) missing.push("第三方评估金额必须大于 0");
-    if (Number(details.monthlyRentCny) <= 0) missing.push("合同月租金必须大于 0");
+    for (const kind of ["agreedPrice", "appraisal", "monthlyRent", "netRent"] as const) {
+      const issue = residentialMoneyIssue(asset, kind, kind !== "netRent");
+      if (issue) missing.push(issue);
+    }
     if (
       details.leaseStart &&
       details.leaseEnd &&
@@ -1377,8 +1376,7 @@ function AssetsPage({
             <b>{state.assets.filter((a) => a.status === "Ready").length}</b> Ready
           </span>
           <span>
-            <b>{formatU(state.assets.reduce((n, a) => n + assetAgreedValueU(a), 0))}</b> 约定价格 /
-            债权规模
+            <b>{formatU(state.assets.reduce((n, a) => n + assetAgreedValueU(a), 0))}</b> U 债权规模
           </span>
           <button onClick={() => setDrawer({ type: "catalog" })}>
             查看 7×23 分类目录 <ArrowRight size={14} />
@@ -1423,10 +1421,10 @@ function AssetsPage({
                           <small>{a.subtype}</small>
                         </td>
                         <td>
-                          <b>{formatU(assetAgreedValueU(a))}</b>
+                          <b>{a.subtype === "住宅物业" ? formatResidentialMoney(a, "agreedPrice") : formatU(assetAgreedValueU(a))}</b>
                           <small>
                             {a.subtype === "住宅物业"
-                              ? "按测试汇率 1 U = 8 元换算"
+                              ? "资产原币金额；不自动换算 U"
                               : "未偿本金口径"}
                           </small>
                         </td>
@@ -2991,7 +2989,7 @@ function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
       </div>
       <div className="metric-grid">
         <div className="metric">
-          <span>约定价格 / 债权规模</span>
+          <span>U 债权规模（不含住宅原币价格）</span>
           <strong>
             {formatU(state.assets.reduce((n, asset) => n + assetAgreedValueU(asset), 0))}
           </strong>
@@ -5044,7 +5042,7 @@ function DrawerPanel({
               <DetailHero title={asset.name} id={asset.code} status={asset.status} />
               <div className="detail-grid">
                 <D label="资产类别" value={`${asset.category} / ${asset.subtype}`} />
-                <D label="约定价格 / 债权规模" value={formatU(assetAgreedValueU(asset))} />
+                <D label="约定价格 / 债权规模" value={asset.subtype === "住宅物业" ? formatResidentialMoney(asset, "agreedPrice") : formatU(assetAgreedValueU(asset))} />
                 <D label="第三方评估价值" value={assetAppraisalLabel(asset)} />
                 <D label="所在地区" value={asset.location || "不适用"} />
                 <D
@@ -5070,16 +5068,16 @@ function DrawerPanel({
                     <D label="权利性质" value={String(asset.details.rightNature || "未填写")} />
                     <D
                       label="资产约定价格"
-                      value={`¥${Number(asset.details.agreedPriceCny || 0).toLocaleString()}`}
+                      value={formatResidentialMoney(asset, "agreedPrice")}
                     />
                     <D
                       label="第三方评估"
-                      value={`¥${Number(asset.details.appraisalCny || 0).toLocaleString()}`}
+                      value={formatResidentialMoney(asset, "appraisal")}
                     />
                     <D label="评估机构" value={String(asset.details.appraiser || "未填写")} />
                     <D
                       label="合同月租金"
-                      value={`¥${Number(asset.details.monthlyRentCny || 0).toLocaleString()} / 月`}
+                      value={`${formatResidentialMoney(asset, "monthlyRent")} / 月`}
                     />
                     <D
                       label="租赁期间"
@@ -5259,7 +5257,7 @@ function DrawerPanel({
                 <p className="body-copy">{ins.spvMode === "不涉及" ? "本权益结构不涉及 SPV。" : ins.spvMode === "已有SPV" ? "引用已有 SPV，以下关系以可引用的法律文件为准。" : "历史权益版本未记录 SPV 关系，状态待核实。"}</p>
                 {ins.spvMode === "已有SPV" && ins.spv && <div className="detail-grid">
                   <D label="SPV 法定名称" value={ins.spv.legalName} /><D label="注册地区" value={ins.spv.jurisdiction} />
-                  <D label="注册编号" value={ins.spv.registrationNumber} /><D label="发行中角色" value={ins.spv.role} />
+                  <D label="注册编号" value={ins.spv.registrationNumber} /><D label="发行中角色" value={spvRoles(ins.spv).join("、") || "待核实"} />
                   <D label="与底层资产关系" value={ins.spv.assetRelationship} /><D label="与发行企业关系" value={ins.spv.issuerRelationship} />
                 </div>}
               </Section>
@@ -6003,9 +6001,9 @@ function CreateAsset({
     category: existing?.category || "房地产",
     subtype: existing?.subtype || "住宅物业",
     location: existing?.location || state.company?.country || "",
-    details: Object.fromEntries(
+    details: normalizedResidentialDetails(Object.fromEntries(
       Object.entries(existing?.details || {}).map(([key, value]) => [key, String(value)]),
-    ) as Record<string, string>,
+    ) as Record<string, string>),
     files: existing?.files?.map((file) => ({ ...file })) || ([] as BusinessFile[]),
     publicFields: existing?.publicFields || ([] as string[]),
   });
@@ -6041,7 +6039,7 @@ function CreateAsset({
       subtype: form.subtype,
       value:
         form.subtype === "住宅物业"
-          ? Number(form.details.agreedPriceCny || 0) / 8
+          ? 0
           : Number(form.details.outstanding || form.details.valuation || 0),
       status: "Draft",
       updated: "刚刚",
@@ -6050,6 +6048,7 @@ function CreateAsset({
       details: { ...form.details },
       publicFields: [...form.publicFields],
       assetSchemaVersion: 2,
+      moneySchemaVersion: form.subtype === "住宅物业" ? 1 : undefined,
       files: form.files,
       version: existing ? (existing.version || 1) + 1 : 1,
     };
@@ -6112,11 +6111,14 @@ function CreateAsset({
           owner: currentEntity,
           rightNature: "所有权（仅演示，尚未经核验）",
           relation: "同一主体",
-          agreedPriceCny: "2000000",
-          appraisalCny: "1900000",
+          agreedPriceAmount: "2000000",
+          agreedPriceCurrency: "CNY",
+          appraisalAmount: "1900000",
+          appraisalCurrency: "CNY",
           appraisalDate: "2026-10-31",
           appraiser: "北京示例不动产评估有限公司（虚构）",
-          monthlyRentCny: "8000",
+          monthlyRentAmount: "8000",
+          monthlyRentCurrency: "CNY",
           frequency: "按月",
           leaseStart: "2026-10-01",
           leaseEnd: "2027-09-30",
@@ -6331,21 +6333,23 @@ function CreateAsset({
           </div>
           <div className="fields two">
             <label className="field">
-              <span>资产约定价格（人民币）*</span>
+              <span>资产约定价格 *</span>
               <input
                 type="number"
-                value={form.details.agreedPriceCny || ""}
-                onChange={(e) => setDetail("agreedPriceCny", e.target.value)}
+                value={form.details.agreedPriceAmount ?? ""}
+                onChange={(e) => setDetail("agreedPriceAmount", e.target.value)}
               />
             </label>
+            <label className="field"><span>资产约定价格币种 *</span><select value={form.details.agreedPriceCurrency || ""} onChange={(e) => setDetail("agreedPriceCurrency", e.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
             <label className="field">
-              <span>第三方评估（人民币）*</span>
+              <span>第三方评估金额 *</span>
               <input
                 type="number"
-                value={form.details.appraisalCny || ""}
-                onChange={(e) => setDetail("appraisalCny", e.target.value)}
+                value={form.details.appraisalAmount ?? ""}
+                onChange={(e) => setDetail("appraisalAmount", e.target.value)}
               />
             </label>
+            <label className="field"><span>第三方评估币种 *</span><select value={form.details.appraisalCurrency || ""} onChange={(e) => setDetail("appraisalCurrency", e.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
             <label className="field">
               <span>评估日期 *</span>
               <input
@@ -6362,14 +6366,16 @@ function CreateAsset({
               />
             </label>
             <label className="field">
-              <span>合同月租金（人民币）*</span>
+              <span>合同月租金 *</span>
               <input
                 type="number"
-                value={form.details.monthlyRentCny || ""}
-                onChange={(e) => setDetail("monthlyRentCny", e.target.value)}
+                value={form.details.monthlyRentAmount ?? ""}
+                onChange={(e) => setDetail("monthlyRentAmount", e.target.value)}
               />
             </label>
-            <label className="field"><span>核实净租金（人民币）</span><input type="number" value={form.details.netRentCny ?? ""} onChange={(e) => setDetail("netRentCny", e.target.value)} /></label>
+            <label className="field"><span>合同月租金币种 *</span><select value={form.details.monthlyRentCurrency || ""} onChange={(e) => setDetail("monthlyRentCurrency", e.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
+            <label className="field"><span>核实净租金</span><input type="number" value={form.details.netRentAmount ?? ""} onChange={(e) => setDetail("netRentAmount", e.target.value)} /></label>
+            <label className="field"><span>核实净租金币种</span><select value={form.details.netRentCurrency || ""} onChange={(e) => setDetail("netRentCurrency", e.target.value)}><option value="">未提供</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
             <label className="field"><span>净租金核算期间</span><input value={form.details.netRentPeriod || ""} onChange={(e) => setDetail("netRentPeriod", e.target.value)} /></label>
             <label className="field"><span>净租金核对日期</span><input type="date" value={form.details.netRentCheckedAt || ""} onChange={(e) => setDetail("netRentCheckedAt", e.target.value)} /></label>
             <label className="field">
@@ -6598,7 +6604,7 @@ function CreateInstrument({
   const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.mappingBasisFileVersion === existing?.files?.find(file => file.category === "核心协议")?.version && existing?.legalUnitsPerToken === existing?.totalRights / existing?.tokenCap));
   const [spvMode, setSpvMode] = useState<Instrument["spvMode"]>(existing?.spvMode);
   const [spv, setSpv] = useState<ExistingSpv>(existing?.spv ? structuredClone(existing.spv) : {
-    id: `SPV-${crypto.randomUUID()}`, legalName: "", jurisdiction: "", registrationNumber: "", role: "权益发行主体",
+    id: `SPV-${crypto.randomUUID()}`, legalName: "", jurisdiction: "", registrationNumber: "", role: "权益发行主体", roles: [],
     assetRelationship: "", issuerRelationship: "",
     registrationFile: { id: "", name: "", category: "SPV 注册证明", status: "待扫描", version: 1 },
     assetAuthorityFile: { id: "", name: "", category: "SPV 资产持有或授权证明", status: "待扫描", version: 1 },
@@ -6710,7 +6716,7 @@ function CreateInstrument({
       terms: { ...terms, tokenLegalMapping: canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) },
       files,
       spvMode,
-      spv: spvMode === "已有SPV" ? spv : undefined,
+      spv: spvMode === "已有SPV" ? { ...spv, role: (spv.roles?.[0] || spv.role), roles: spvRoles(spv) as ExistingSpv["roles"] } : undefined,
     };
     i.missing = instrumentMissing(i, a);
     setState((s) => {
@@ -6912,7 +6918,7 @@ function CreateInstrument({
               <label className="field"><span>注册国家或地区 *</span><input value={spv.jurisdiction} onChange={(e) => setSpv(s => ({ ...s, jurisdiction: e.target.value }))} /></label>
               <label className="field"><span>公司注册编号 *</span><input value={spv.registrationNumber} onChange={(e) => setSpv(s => ({ ...s, registrationNumber: e.target.value }))} /></label>
             </div>
-            <label className="field"><span>SPV 在发行中的角色 *</span><select value={spv.role} onChange={(e) => setSpv(s => ({ ...s, role: e.target.value as ExistingSpv["role"] }))}><option>权益发行主体</option><option>底层资产持有人</option><option>偿付主体</option><option>收益责任主体</option></select></label>
+            <fieldset className="field"><legend>SPV 在发行中的角色 *</legend>{spvRoleOptions.map(role => <label key={role}><input type="checkbox" checked={spvRoles(spv).includes(role)} onChange={event => setSpv(current => { const roles = event.target.checked ? [...spvRoles(current), role] : spvRoles(current).filter(item => item !== role); return { ...current, roles: roles as ExistingSpv["roles"], role: (roles[0] || current.role) as ExistingSpv["role"] }; })} />{role}</label>)}</fieldset>
             <label className="field"><span>与底层资产的关系 *</span><textarea rows={2} value={spv.assetRelationship} onChange={(e) => setSpv(s => ({ ...s, assetRelationship: e.target.value }))} /></label>
             <label className="field"><span>与发行企业的关系 *</span><textarea rows={2} value={spv.issuerRelationship} onChange={(e) => setSpv(s => ({ ...s, issuerRelationship: e.target.value }))} /></label>
             {([['registrationFile', 'SPV 注册证明'], ['assetAuthorityFile', '资产持有或授权证明'], ['rightsFile', '对应权益法律文件']] as const).map(([key, label]) => <label className="field file-upload-field" key={key}><span>{label} *</span><input type="file" accept=".pdf" onChange={(e) => { const f=e.target.files?.[0]; if(f) setSpvFile(key, f.name); }} /><Button variant="secondary" onClick={() => setSpvFile(key, `DEMO_${key}.pdf`)}>模拟添加文件</Button><small>{spv[key].name || "未选择"} · {spv[key].status}</small>{spv[key].id && <select aria-label={`${label}公开权限`} value={spv[key].visibility || "内部"} onChange={(e) => setSpv(current => ({ ...current, [key]: { ...current[key], visibility: e.target.value as BusinessFile["visibility"] } }))}><option>内部</option><option>公开</option><option>授权投资者</option></select>}</label>)}

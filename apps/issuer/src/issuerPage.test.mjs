@@ -82,8 +82,10 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     await clickButton("保存资产草稿");
     const saved = JSON.parse(localStorage.getItem("rwa-issuer-state-v4"));
     assert.equal(saved.assets.length, 1);
-    assert.equal(saved.assets[0].value, 250000);
-    assert.equal(saved.assets[0].details.appraisalCny, "1900000");
+    assert.equal(saved.assets[0].value, 0);
+    assert.equal(saved.assets[0].details.agreedPriceAmount, "2000000");
+    assert.equal(saved.assets[0].details.agreedPriceCurrency, "CNY");
+    assert.equal(saved.assets[0].details.appraisalAmount, "1900000");
     await openDemo();
     await clickDemoStep("扫描当前待处理文件");
     await closeDemo();

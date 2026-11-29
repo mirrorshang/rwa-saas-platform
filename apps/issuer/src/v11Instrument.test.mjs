@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { canonicalTokenMapping, v11InstrumentMissing } from "./v11Instrument.ts";
+import { canonicalTokenMapping, spvRoles, v11InstrumentMissing } from "./v11Instrument.ts";
 
 const file = (category = "核心协议") => ({ id: "F1", name: "Mock.pdf", category, version: 1, status: "可引用" });
 const asset = { id: "AST", status: "Ready" };
@@ -63,4 +63,18 @@ test("固定期限股权须有有效到期日，SPV 角色须与法律主体一�
   const spv = { id: "SPV", legalName: "另一主体", jurisdiction: "中国", registrationNumber: "0012", role: "权益发行主体", assetRelationship: "授权", issuerRelationship: "关联", registrationFile: file(), assetAuthorityFile: file(), rightsFile: file() };
   assert.ok(v11InstrumentMissing({ ...row, spvMode: "已有SPV", spv }, asset).some(x => x.includes("法律主体不一致")));
   assert.ok(v11InstrumentMissing({ ...row, spvMode: undefined }, asset).some(x => x.includes("SPV 关系未选择")));
+});
+
+test("one SPV can hold asset and issue rights; invalid multi-role records cannot become Ready", () => {
+  const row = base("收益参与权", { maturityDate: "2027-12-01", revenueSource: "租金", distributableBasis: "净额", participationRate: "50", frequency: "每月", expiryArrangement: "到期终止" });
+  const spv = { id: "SPV", legalName: "测试 SPV", jurisdiction: "UAE", registrationNumber: "0012", role: "底层资产持有人", roles: ["底层资产持有人", "权益发行主体", "收益责任主体"], assetRelationship: "持有物业", issuerRelationship: "获授权发行", registrationFile: file(), assetAuthorityFile: file(), rightsFile: file() };
+  const ready = { ...row, spvMode: "已有SPV", spv, terms: { ...row.terms, responsibleParty: spv.legalName } };
+  assert.deepEqual(v11InstrumentMissing(ready, { ...asset, details: { owner: spv.legalName } }), []);
+  assert.deepEqual(spvRoles({ ...spv, roles: undefined }), ["底层资产持有人"]);
+  assert.ok(v11InstrumentMissing({ ...ready, spv: { ...spv, roles: [] } }, asset).some(x => x.includes("至少选择")));
+  assert.ok(v11InstrumentMissing({ ...ready, spv: { ...spv, roles: ["权益发行主体", "权益发行主体"] } }, asset).some(x => x.includes("不得重复")));
+  assert.ok(v11InstrumentMissing({ ...ready, spv: { ...spv, roles: ["未知角色"] } }, asset).some(x => x.includes("未知角色")));
+  assert.ok(v11InstrumentMissing({ ...ready, spv: { ...spv, role: "权益发行主体" } }, { ...asset, details: { owner: spv.legalName } }).some(x => x.includes("主角色")));
+  assert.ok(v11InstrumentMissing(ready, asset).some(x => x.includes("资产持有人")));
+  assert.ok(v11InstrumentMissing({ ...ready, terms: { ...ready.terms, responsibleParty: "其他主体" } }, { ...asset, details: { owner: spv.legalName } }).some(x => x.includes("不一致")));
 });

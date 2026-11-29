@@ -1,7 +1,9 @@
-import type { Asset, Instrument } from "./data.ts";
+import type { Asset, ExistingSpv, Instrument } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
 
 const has = (value: unknown) => typeof value === "string" ? value.trim().length > 0 : value !== undefined && value !== null && value !== "";
+export const spvRoleOptions = ["底层资产持有人", "权益发行主体", "偿付主体", "收益责任主体"] as const;
+export const spvRoles = (spv: ExistingSpv): string[] => Array.isArray(spv.roles) ? spv.roles : spv.role ? [spv.role] : [];
 
 export function canonicalTokenMapping(instrument: Pick<Instrument, "type" | "totalRights" | "tokenCap" | "terms">): string {
   const units = instrument.totalRights / instrument.tokenCap;
@@ -74,16 +76,21 @@ export function v11InstrumentMissing(instrument: Instrument, asset?: Asset): str
   if (instrument.spvMode === "已有SPV") {
     const spv = instrument.spv;
     if (!spv || !spv.id || !spv.legalName.trim() || !spv.jurisdiction.trim() || !spv.registrationNumber.trim() ||
-      !spv.role || !spv.assetRelationship.trim() || !spv.issuerRelationship.trim()) missing.push("已有 SPV 法律主体信息不完整");
+      !spv.assetRelationship.trim() || !spv.issuerRelationship.trim()) missing.push("已有 SPV 法律主体信息不完整");
+    const roles = spv ? spvRoles(spv) : [];
+    if (!roles.length || roles.some(role => !spvRoleOptions.includes(role as typeof spvRoleOptions[number])) || new Set(roles).size !== roles.length)
+      missing.push("SPV 角色须至少选择一项且不得重复或包含未知角色");
+    if (spv && Array.isArray(spv.roles) && spv.roles.length && spv.role !== spv.roles[0])
+      missing.push("SPV 历史主角色与多角色记录不一致");
     if (!spv || [spv.registrationFile, spv.assetAuthorityFile, spv.rightsFile].some(file => !file?.id || file.status !== "可引用"))
       missing.push("SPV 注册、资产授权与权益文件须可引用");
-    if (spv?.legalName && spv.role === "权益发行主体" && String(terms.shareIssuer || terms.responsibleParty || "").trim() !== spv.legalName.trim())
+    if (spv?.legalName && roles.includes("权益发行主体") && String(terms.shareIssuer || terms.responsibleParty || "").trim() !== spv.legalName.trim())
       missing.push("SPV 权益发行主体与权益条款中的法律主体不一致");
-    if (spv?.legalName && spv.role === "偿付主体" && (instrument.type !== "债权" || String(terms.responsibleParty || "").trim() !== spv.legalName.trim()))
+    if (spv?.legalName && roles.includes("偿付主体") && (instrument.type !== "债权" || String(terms.responsibleParty || "").trim() !== spv.legalName.trim()))
       missing.push("SPV 偿付主体与债权责任主体不一致");
-    if (spv?.legalName && spv.role === "收益责任主体" && (instrument.type !== "收益参与权" || String(terms.responsibleParty || "").trim() !== spv.legalName.trim()))
+    if (spv?.legalName && roles.includes("收益责任主体") && (instrument.type !== "收益参与权" || String(terms.responsibleParty || "").trim() !== spv.legalName.trim()))
       missing.push("SPV 收益责任主体与权益条款不一致");
-    if (spv?.legalName && spv.role === "底层资产持有人" && String(asset?.details?.owner || asset?.details?.creditor || "").trim() !== spv.legalName.trim())
+    if (spv?.legalName && roles.includes("底层资产持有人") && String(asset?.details?.owner || asset?.details?.creditor || "").trim() !== spv.legalName.trim())
       missing.push("SPV 底层资产持有人与资产档案不一致或待核实");
   }
   return missing;

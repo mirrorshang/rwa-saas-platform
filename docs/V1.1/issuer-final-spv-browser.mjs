@@ -261,7 +261,10 @@ try {
   await field('SPV 法定名称', '星河住宅持有有限公司');
   await field('注册国家或地区', '中国');
   await field('公司注册编号', 'DEMO-SPV-RES-001');
-  await field('SPV 在发行中的角色', '收益责任主体');
+  for (const role of ['权益发行主体', '收益责任主体']) {
+    const found = await evaluate(`(() => { const box=[...document.querySelectorAll('fieldset')].find(x=>x.innerText.includes('SPV 在发行中的角色'))?.querySelectorAll('label'); const input=[...box||[]].find(x=>x.innerText.includes(${JSON.stringify(role)}))?.querySelector('input[type="checkbox"]'); if(!input)return false; input.click(); return true; })()`);
+    if (!found) throw new Error('SPV role checkbox missing: ' + role);
+  }
   await field('与底层资产的关系', '依据资产授权文件运营该住宅租赁收益');
   await field('与发行企业的关系', '发行企业控制的已有法律主体');
   await allFileButtons();
@@ -276,7 +279,7 @@ try {
   await press('权益结构'); await row('朝阳'); await press('完成权益检查');
   await capture('02-spv-income-right-ready-1440');
   const ready = (await state()).instruments[0];
-  if (ready.status !== 'Ready' || ready.spvMode !== '已有SPV' || ready.type !== '收益参与权') throw new Error('SPV 收益参与权未正确 Ready');
+  if (ready.status !== 'Ready' || ready.spvMode !== '已有SPV' || ready.type !== '收益参与权' || ready.spv?.roles?.length !== 2) throw new Error('SPV 双角色收益参与权未正确 Ready');
   await press('资产管理'); await row('朝阳'); await press('新建该资产的 Offering');
   await field('Offering 名称', '朝阳 SPV 租金收益参与权首期');
   await field('投资者展示摘要', '示例 SPV 住宅租金收益参与权；现金流取决于租赁和费用');
@@ -294,7 +297,7 @@ try {
   await capture('03-spv-income-published-1440');
   await press('导出已发布披露数据 JSON');
   const dto = await evaluate(`(async () => { const { buildPublishedOfferingDisclosure } = await import('/src/v11PublishedDisclosure.ts'); const current = JSON.parse(localStorage.getItem('rwa-issuer-state-v4')); return buildPublishedOfferingDisclosure(current.publications[0]); })()`);
-  if (dto.spv?.legalName !== '星河住宅持有有限公司' || dto.right?.type !== '收益参与权') throw new Error('SPV 公开 DTO 不一致');
+  if (dto.spv?.legalName !== '星河住宅持有有限公司' || dto.spv?.roles?.length !== 2 || dto.right?.type !== '收益参与权') throw new Error('SPV 双角色公开 DTO 不一致');
   const file = path.join(SHOTS, 'published-spv-income-v1.1.json');
   fs.writeFileSync(file, JSON.stringify(dto, null, 2) + '\n');
   note({ stage: 'spv-published-export', file, source: dto.source, spv: dto.spv });

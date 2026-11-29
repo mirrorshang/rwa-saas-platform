@@ -1,7 +1,8 @@
 import type { Asset, PublicationSnapshot, ReturnDisclosure } from "./data.ts";
 import { authorizedPublicFile, v11DisclosureIssues } from "./v11Disclosure.ts";
-import { v11InstrumentMissing } from "./v11Instrument.ts";
+import { spvRoles, v11InstrumentMissing } from "./v11Instrument.ts";
 import { assetTemplates, type AssetTemplateName } from "./v11AssetTemplates.ts";
+import { residentialMoney, residentialMoneyFields, type ResidentialMoneyKind } from "./assetMoney.ts";
 
 export const DISCLOSURE_SCHEMA = "1.1.0" as const;
 
@@ -9,9 +10,17 @@ export function publicAssetFacts(asset: Asset): { key: string; label: string; va
   const labels: Record<string, string> = assetTemplates[asset.subtype as AssetTemplateName]?.fields || {};
   const allowed = new Set(asset.publicFields || []);
   const validEquityRatio = ["ownershipPercent", "ownershipDenominator", "ownershipHolder"].every(key => allowed.has(key) && String(asset.details?.[key] ?? "").trim());
-  return Object.entries(labels).filter(([key]) => allowed.has(key) && asset.details?.[key] !== undefined && String(asset.details[key]).trim() !== "" &&
+  const legacyMoneyKeys = new Set<string>(Object.values(residentialMoneyFields).map(field => field.legacy));
+  return Object.entries(labels).filter(([key]) => !(asset.moneySchemaVersion === 1 && legacyMoneyKeys.has(key)) && allowed.has(key) && asset.details?.[key] !== undefined && String(asset.details[key]).trim() !== "" &&
       (!(["ownershipPercent", "ownershipDenominator", "ownershipHolder"].includes(key)) || validEquityRatio))
-    .map(([key, label]) => ({ key, label, value: String(asset.details![key]) }));
+    .flatMap(([key, label]) => {
+      const kind = (Object.keys(residentialMoneyFields) as ResidentialMoneyKind[]).find(name => residentialMoneyFields[name].amount === key);
+      if (kind) {
+        const money = residentialMoney(asset, kind);
+        return money ? [{ key, label, value: `${money.currency} ${money.amount}` }] : [];
+      }
+      return [{ key, label, value: String(asset.details![key]) }];
+    });
 }
 
 export interface PublishedOfferingDisclosure {
@@ -21,7 +30,7 @@ export interface PublishedOfferingDisclosure {
   issuer: { legalName: string | null; jurisdiction: string | null; slug: string | null };
   right: { type: "股权" | "债权" | "收益参与权"; description: string | null; legalIssuer: string | null; responsibleParty?: string | null; underlyingDebtor?: string | null; contractFixedAnnualRatePercent?: number; tokenMapping: string | null; legalUnitsPerToken?: number; terms: { label: string; value: string }[];
     schedule?: { startDate: string | null; maturityDate: string | null; termArrangement: string | null; paymentFrequency: string | null; distributionFrequency: string | null; repayment: string | null; exitArrangement: string | null } };
-  spv: null | { legalName: string; jurisdiction: string; role: string; assetRelationship: string; issuerRelationship: string; registrationNumber?: string };
+  spv: null | { legalName: string; jurisdiction: string; role: string; roles?: string[]; assetRelationship: string; issuerRelationship: string; registrationNumber?: string };
   return: { kind: ReturnDisclosure["kind"]; minPercent?: number; maxPercent?: number; methodology?: Omit<Extract<ReturnDisclosure, { kind: "发行方预期年化收益率" | "发行方预期年化回报率" }>, "kind" | "minPercent" | "maxPercent">; warning: string };
   offering: { name: string; round: string; unitPriceU: number; minimumU: number | null; totalUnits: number; totalIssueAmountU: number; subscriptionStart: string; subscriptionEnd: string; summary: string | null };
   risks: string[];
@@ -72,7 +81,7 @@ export function buildPublishedOfferingDisclosure(publication: PublicationSnapsho
       repayment: instrument.type === "债权" ? termText(instrument.terms?.repayment) : null,
       exitArrangement: instrument.type === "股权" ? termText(instrument.terms?.exitArrangement) : instrument.type === "收益参与权" ? termText(instrument.terms?.expiryArrangement) : null,
     } },
-    spv: instrument.spvMode === "已有SPV" && instrument.spv ? { legalName: instrument.spv.legalName, jurisdiction: instrument.spv.jurisdiction, role: instrument.spv.role, assetRelationship: instrument.spv.assetRelationship, issuerRelationship: instrument.spv.issuerRelationship, ...(authorizedPublicFile(instrument.spv.registrationFile) ? { registrationNumber: instrument.spv.registrationNumber } : {}) } : null,
+    spv: instrument.spvMode === "已有SPV" && instrument.spv ? { legalName: instrument.spv.legalName, jurisdiction: instrument.spv.jurisdiction, role: instrument.spv.role, roles: spvRoles(instrument.spv), assetRelationship: instrument.spv.assetRelationship, issuerRelationship: instrument.spv.issuerRelationship, ...(authorizedPublicFile(instrument.spv.registrationFile) ? { registrationNumber: instrument.spv.registrationNumber } : {}) } : null,
     return: reportedReturn,
     offering: { name: off.name, round: off.round, unitPriceU: off.price, minimumU: off.minimum || null, totalUnits: off.tokens, totalIssueAmountU: off.tokens * off.price, subscriptionStart: off.start, subscriptionEnd: off.end, summary: off.summary || null },
     risks: off.riskDisclosure ? [off.riskDisclosure] : [],

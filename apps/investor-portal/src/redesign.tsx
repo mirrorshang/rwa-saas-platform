@@ -160,7 +160,7 @@ function Detail({ c, o }: { c: Channel; o: Offering }) {
            {o.legalParties?.rightIssuer && <div><small>{o.right === '股权' ? '股份发行主体' : '投资者权益发行主体'}</small><strong>{o.legalParties.rightIssuer}</strong></div>}
            {o.legalParties?.underlyingDebtor && <div><small>底层借款债务人</small><strong>{o.legalParties.underlyingDebtor}</strong></div>}
            {o.legalParties?.responsibleParty && <div><small>{o.right === '债权' ? '投资者债权偿付主体' : o.right === '收益参与权' ? '收益责任主体' : '法律责任主体'}</small><strong>{o.legalParties.responsibleParty}</strong></div>}
-           {o.spv && <><div><small>SPV 法定名称</small><strong>{o.spv.legalName}</strong></div><div><small>注册地区</small><strong>{o.spv.jurisdiction}</strong></div>{o.spv.registrationNumber && <div><small>注册编号</small><strong>{o.spv.registrationNumber.startsWith('DEMO-') ? '示例资料，待核实' : o.spv.registrationNumber}</strong></div>}<div><small>发行中角色</small><strong>{o.spv.role}</strong></div><div><small>与底层资产关系</small><strong>{o.spv.assetRelationship}</strong></div><div><small>与发行企业关系</small><strong>{o.spv.issuerRelationship}</strong></div></>}
+           {o.spv && <><div><small>SPV 法定名称</small><strong>{o.spv.legalName}</strong></div><div><small>注册地区</small><strong>{o.spv.jurisdiction}</strong></div>{o.spv.registrationNumber && <div><small>注册编号</small><strong>{o.spv.registrationNumber.startsWith('DEMO-') ? '示例资料，待核实' : o.spv.registrationNumber}</strong></div>}<div><small>发行中角色</small><strong>{o.spv.roles?.join('、') || o.spv.role}</strong></div><div><small>与底层资产关系</small><strong>{o.spv.assetRelationship}</strong></div><div><small>与发行企业关系</small><strong>{o.spv.issuerRelationship}</strong></div></>}
          </div>
          <a className="text-link" href="#documents">查看主体与权益文件 →</a>
        </section>}

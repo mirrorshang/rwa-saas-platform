@@ -1,0 +1,848 @@
+{
+  "log": [
+    {
+      "at": "2026-11-29T19:39:17.104Z",
+      "fixture": {
+        "accountId": "/m:f03.audit@example.test",
+        "orderId": "f03-order",
+        "offeringId": "debt-01",
+        "eventIds": [
+          "f03-income-a",
+          "f03-income-b",
+          "f03-principal",
+          "f03-income-f"
+        ]
+      },
+      "description": "isolated browser Mock account/order/events; no actual subscription or payment"
+    },
+    {
+      "at": "2026-11-29T19:39:17.906Z",
+      "case": "F03-A",
+      "stage": "before",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "confirmed",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": null,
+      "paidIncomeCents": 0,
+      "paidPrincipalCents": 0,
+      "holdingCount": 1,
+      "status": null,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-A-before.png"
+    },
+    {
+      "at": "2026-11-29T19:39:18.560Z",
+      "case": "F03-A",
+      "stage": "after",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "confirmed",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "processing",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": null,
+      "paidIncomeCents": 0,
+      "paidPrincipalCents": 0,
+      "holdingCount": 1,
+      "status": "原领取请求已存在，请查询原请求，不能覆盖或重复发起",
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-A-after.png"
+    },
+    {
+      "at": "2026-11-29T19:39:19.541Z",
+      "case": "F03-B",
+      "stage": "before",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "confirmed",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "processing",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": null,
+      "paidIncomeCents": 0,
+      "paidPrincipalCents": 0,
+      "holdingCount": 1,
+      "status": null,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-B-before.png"
+    },
+    {
+      "at": "2026-11-29T19:39:19.958Z",
+      "case": "F03-B",
+      "stage": "after",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "confirmed",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "processing",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": null,
+      "paidIncomeCents": 0,
+      "paidPrincipalCents": 0,
+      "holdingCount": 1,
+      "status": "原订单存在异常或退款待核状态，分配资格待核实，不能领取",
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-B-after.png"
+    },
+    {
+      "at": "2026-11-29T19:39:21.144Z",
+      "case": "F03-C",
+      "stage": "before",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "confirmed",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "processing",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": null,
+      "paidIncomeCents": 0,
+      "paidPrincipalCents": 0,
+      "holdingCount": 1,
+      "status": null,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-C-before.png"
+    },
+    {
+      "at": "2026-11-29T19:39:21.605Z",
+      "case": "F03-C",
+      "stage": "after",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "confirmed",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "processing",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": null,
+      "paidIncomeCents": 0,
+      "paidPrincipalCents": 0,
+      "holdingCount": 1,
+      "status": "缺少有效 Mock 本金依据；本金待核实，不能标记已支付",
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-C-after.png"
+    },
+    {
+      "at": "2026-11-29T19:39:22.438Z",
+      "case": "F03-D",
+      "stage": "basis-ready",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "confirmed",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "processing",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": {
+        "id": "f03-order",
+        "mock": true,
+        "accountId": "/m:f03.audit@example.test",
+        "channelPath": "/m",
+        "orderId": "f03-order",
+        "offeringId": "debt-01",
+        "originalDebtSource": "Mock Debt Contract F03",
+        "testPrincipalCents": 10000,
+        "repaidCents": 0,
+        "remainingCents": 10000,
+        "lastRepaymentCents": 0,
+        "asOf": "2026-11-29T19:39:21.985Z"
+      },
+      "paidIncomeCents": 0,
+      "paidPrincipalCents": 0,
+      "holdingCount": 1,
+      "status": "已建立独立 Mock 测试本金依据，不是法定本金映射。",
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-D-basis-ready.png"
+    },
+    {
+      "at": "2026-11-29T19:39:22.898Z",
+      "case": "F03-D",
+      "stage": "first-paid",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "paid",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-principal",
+          "principalBasisId": "f03-order"
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "processing",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": {
+        "id": "f03-order",
+        "mock": true,
+        "accountId": "/m:f03.audit@example.test",
+        "channelPath": "/m",
+        "orderId": "f03-order",
+        "offeringId": "debt-01",
+        "originalDebtSource": "Mock Debt Contract F03",
+        "testPrincipalCents": 10000,
+        "repaidCents": 5000,
+        "remainingCents": 5000,
+        "lastRepaymentCents": 5000,
+        "asOf": "2026-11-29T19:39:22.440Z"
+      },
+      "paidIncomeCents": 0,
+      "paidPrincipalCents": 5000,
+      "holdingCount": 1,
+      "status": "本金支付已核对：已偿 50.00 U，剩余 50.00 U",
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-D-first-paid.png"
+    },
+    {
+      "at": "2026-11-29T19:39:23.355Z",
+      "case": "F03-D",
+      "stage": "repeated-paid",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "paid",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-principal",
+          "principalBasisId": "f03-order"
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "processing",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": {
+        "id": "f03-order",
+        "mock": true,
+        "accountId": "/m:f03.audit@example.test",
+        "channelPath": "/m",
+        "orderId": "f03-order",
+        "offeringId": "debt-01",
+        "originalDebtSource": "Mock Debt Contract F03",
+        "testPrincipalCents": 10000,
+        "repaidCents": 5000,
+        "remainingCents": 5000,
+        "lastRepaymentCents": 5000,
+        "asOf": "2026-11-29T19:39:22.440Z"
+      },
+      "paidIncomeCents": 0,
+      "paidPrincipalCents": 5000,
+      "holdingCount": 1,
+      "status": "本金支付已核对：已偿 50.00 U，剩余 50.00 U",
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-D-repeated-paid.png"
+    },
+    {
+      "at": "2026-11-29T19:39:24.205Z",
+      "case": "F03-E",
+      "stage": "paid-totals",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "paid",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-principal",
+          "principalBasisId": "f03-order"
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "paid",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-income-a",
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": {
+        "id": "f03-order",
+        "mock": true,
+        "accountId": "/m:f03.audit@example.test",
+        "channelPath": "/m",
+        "orderId": "f03-order",
+        "offeringId": "debt-01",
+        "originalDebtSource": "Mock Debt Contract F03",
+        "testPrincipalCents": 10000,
+        "repaidCents": 5000,
+        "remainingCents": 5000,
+        "lastRepaymentCents": 5000,
+        "asOf": "2026-11-29T19:39:22.440Z"
+      },
+      "paidIncomeCents": 1000,
+      "paidPrincipalCents": 5000,
+      "holdingCount": 1,
+      "status": "已应用 Mock 事件状态：已支付 · Mock",
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-E-paid-totals.png"
+    },
+    {
+      "at": "2026-11-29T19:39:25.002Z",
+      "case": "F03-E",
+      "stage": "investor-returns",
+      "url": "/m/investments?tab=returns",
+      "incomeVisible": true,
+      "principalVisible": true,
+      "overflow": 0,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-E-investor-returns.png"
+    },
+    {
+      "at": "2026-11-29T19:39:25.790Z",
+      "case": "F03-F",
+      "stage": "investor-before",
+      "url": "/m/investments/returns/f03-income-f",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "paid",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-principal",
+          "principalBasisId": "f03-order"
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "paid",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-income-a",
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": {
+        "id": "f03-order",
+        "mock": true,
+        "accountId": "/m:f03.audit@example.test",
+        "channelPath": "/m",
+        "orderId": "f03-order",
+        "offeringId": "debt-01",
+        "originalDebtSource": "Mock Debt Contract F03",
+        "testPrincipalCents": 10000,
+        "repaidCents": 5000,
+        "remainingCents": 5000,
+        "lastRepaymentCents": 5000,
+        "asOf": "2026-11-29T19:39:22.440Z"
+      },
+      "paidIncomeCents": 1000,
+      "paidPrincipalCents": 5000,
+      "holdingCount": 1,
+      "status": null,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-F-investor-before.png"
+    },
+    {
+      "at": "2026-11-29T19:39:26.242Z",
+      "case": "F03-F",
+      "stage": "investor-processing",
+      "url": "/m/investments/returns/f03-income-f",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "processing",
+          "requestId": "7e641121-e043-41b5-b6f4-24b558e037cf",
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "paid",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-principal",
+          "principalBasisId": "f03-order"
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "paid",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-income-a",
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": {
+        "id": "f03-order",
+        "mock": true,
+        "accountId": "/m:f03.audit@example.test",
+        "channelPath": "/m",
+        "orderId": "f03-order",
+        "offeringId": "debt-01",
+        "originalDebtSource": "Mock Debt Contract F03",
+        "testPrincipalCents": 10000,
+        "repaidCents": 5000,
+        "remainingCents": 5000,
+        "lastRepaymentCents": 5000,
+        "asOf": "2026-11-29T19:39:22.440Z"
+      },
+      "paidIncomeCents": 1000,
+      "paidPrincipalCents": 5000,
+      "holdingCount": 1,
+      "status": null,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-F-investor-processing.png"
+    },
+    {
+      "at": "2026-11-29T19:39:27.756Z",
+      "case": "F03-F",
+      "stage": "mock-failure-recorded",
+      "url": "/demo",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "failed",
+          "requestId": "7e641121-e043-41b5-b6f4-24b558e037cf",
+          "failureReason": "Mock payout processing failed",
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "paid",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-principal",
+          "principalBasisId": "f03-order"
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "paid",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-income-a",
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": {
+        "id": "f03-order",
+        "mock": true,
+        "accountId": "/m:f03.audit@example.test",
+        "channelPath": "/m",
+        "orderId": "f03-order",
+        "offeringId": "debt-01",
+        "originalDebtSource": "Mock Debt Contract F03",
+        "testPrincipalCents": 10000,
+        "repaidCents": 5000,
+        "remainingCents": 5000,
+        "lastRepaymentCents": 5000,
+        "asOf": "2026-11-29T19:39:22.440Z"
+      },
+      "paidIncomeCents": 1000,
+      "paidPrincipalCents": 5000,
+      "holdingCount": 1,
+      "status": "Mock Claim 已失败；原请求：7e641121-e043-41b5-b6f4-24b558e037cf",
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-F-mock-failure-recorded.png"
+    },
+    {
+      "at": "2026-11-29T19:39:28.507Z",
+      "case": "F03-F",
+      "stage": "investor-after-refresh",
+      "url": "/m/investments/returns/f03-income-f",
+      "events": [
+        {
+          "id": "f03-income-f",
+          "kind": "interest",
+          "state": "failed",
+          "requestId": "7e641121-e043-41b5-b6f4-24b558e037cf",
+          "failureReason": "Mock payout processing failed",
+          "transactionReference": null,
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-principal",
+          "kind": "principal",
+          "state": "paid",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-principal",
+          "principalBasisId": "f03-order"
+        },
+        {
+          "id": "f03-income-a",
+          "kind": "interest",
+          "state": "paid",
+          "requestId": "8806d86e-e8cd-47d1-9e56-8ee3ee98a428",
+          "failureReason": null,
+          "transactionReference": "Mock-PAY-f03-income-a",
+          "principalBasisId": null
+        },
+        {
+          "id": "f03-income-b",
+          "kind": "interest",
+          "state": "claimable",
+          "requestId": null,
+          "failureReason": null,
+          "transactionReference": null,
+          "principalBasisId": null
+        }
+      ],
+      "basis": {
+        "id": "f03-order",
+        "mock": true,
+        "accountId": "/m:f03.audit@example.test",
+        "channelPath": "/m",
+        "orderId": "f03-order",
+        "offeringId": "debt-01",
+        "originalDebtSource": "Mock Debt Contract F03",
+        "testPrincipalCents": 10000,
+        "repaidCents": 5000,
+        "remainingCents": 5000,
+        "lastRepaymentCents": 5000,
+        "asOf": "2026-11-29T19:39:22.440Z"
+      },
+      "paidIncomeCents": 1000,
+      "paidPrincipalCents": 5000,
+      "holdingCount": 1,
+      "status": null,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-F03\\F03-F-investor-after-refresh.png"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ export const maskedHolder = (account: AccountRecord) => {
 };
 
 export type DistributionKind = 'dividend' | 'interest' | 'principal' | 'participation';
-export type DistributionState = 'planned' | 'confirmed' | 'funded' | 'claimable' | 'processing' | 'paid' | 'unknown';
+export type DistributionState = 'planned' | 'confirmed' | 'funded' | 'claimable' | 'processing' | 'failed' | 'paid' | 'unknown';
 export type DistributionMethod = 'undecided' | 'claim' | 'push' | 'external';
 export type MockDistribution = {
   id: string; accountId: string; channelPath: string; orderId: string; offeringId: string; issuerId: string;
@@ -23,11 +23,12 @@ export type MockDistribution = {
   period: string; recordDate?: string; dueDate?: string; actualAt?: string;
   grossCents: number | null; deductionsCents: number | null; legalBasis: string;
   requestId?: string; transactionReference?: string; principalBasisId?: string; createdAt: string; updatedAt: string;
+  failedAt?: string; failureReason?: string;
 };
 
 export const distributionKey = (id: string) => 'rwa-mock-distribution:' + encodeURIComponent(id);
 export const distributionKindLabel = (kind: DistributionKind) => ({ dividend: '股权股息', interest: '债权利息', principal: '债权本金偿还', participation: '收益参与分配' })[kind];
-export const distributionStateLabel = (state: DistributionState) => ({ planned: '计划待核实', confirmed: '金额已确认 · Mock', funded: '已注资 · Mock', claimable: '可领取 · Mock', processing: '领取/支付处理中 · Mock', paid: '已支付 · Mock', unknown: '结果待核实 · Mock' })[state];
+export const distributionStateLabel = (state: DistributionState) => ({ planned: '计划待核实', confirmed: '金额已确认 · Mock', funded: '已注资 · Mock', claimable: '可领取 · Mock', processing: '领取/支付处理中 · Mock', failed: '领取失败 · Mock', paid: '已支付 · Mock', unknown: '结果待核实 · Mock' })[state];
 export const distributionMethodLabel = (method: DistributionMethod) => ({ undecided: '待核实', claim: 'Claim · Mock', push: 'Push · Mock', external: '外部付款 · Mock' })[method];
 export const kindForRight = (right: string): DistributionKind[] => right === '债权' ? ['interest', 'principal'] : right === '股权' ? ['dividend'] : ['participation'];
 export const distributionVisibleTo = (item: MockDistribution, account: AccountRecord, channel: Channel) => item.accountId === account.id && item.channelPath === basePath(channel);
@@ -131,7 +132,19 @@ export const startMockClaim = (account: AccountRecord | null, channel: Channel, 
   } finally { activeClaimOperations.delete(lockKey); }
 };
 
+/** Inject an explicit failed outcome for an existing local Mock request; never creates a second request. */
+export const failMockClaim = (account: AccountRecord | null, channel: Channel, offering: Offering, eventId: string, now: string, reason: string): { item?: MockDistribution; error?: string } => {
+  const item = readAllDistributions().find(value => value.id === eventId);
+  if (!item || !account || !distributionVisibleTo(item, account, channel) || item.offeringId !== offering.id || item.method !== 'claim' || item.state !== 'processing' || !item.requestId)
+    return { error: '只有处理中的本人 Mock Claim 可以记录失败' };
+  if (!reason.trim()) return { error: '须填写 Mock 失败原因' };
+  const next = { ...item, state: 'failed' as const, failedAt: now, failureReason: reason.trim(), updatedAt: now };
+  saveDistribution(next);
+  return { item: next };
+};
+
 export const applyDemoDistributionState = (item: MockDistribution, state: DistributionState, now: string): MockDistribution => {
+  if (item.state === 'failed' || state === 'failed') return item;
   if (item.state === 'paid' && state !== 'paid') return item;
   if (item.requestId && state === 'claimable') return item;
   // Principal settlement is only available through payMockPrincipal, which checks the Mock basis ledger.

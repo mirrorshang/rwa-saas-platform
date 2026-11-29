@@ -7,12 +7,14 @@ import { createHash } from 'node:crypto';
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-vm';
 const ISSUER = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer';
 const BASE = process.env.VM_BASE || 'http://127.0.0.1:5212';
-const F01 = path.join(ROOT, 'docs/V1.1/evidence/F01-residential-net-rent');
-const F02 = path.join(ROOT, 'docs/V1.1/evidence/F02-debt-dual-return');
-for (const dir of [F01,F02]) fs.mkdirSync(dir,{recursive:true});
+const F01 = path.join(ROOT, 'docs/V1.1/evidence/FINAL-FIX-F01');
+const F02 = path.join(ROOT, 'docs/V1.1/evidence/FINAL-FIX-F02');
+const FSPV = path.join(ROOT, 'docs/V1.1/evidence/FINAL-FIX-SPV');
+for (const dir of [F01,F02,FSPV]) fs.mkdirSync(dir,{recursive:true});
 const sources = [
-  path.join(ISSUER,'docs/V1.1/evidence/F01-residential-net-rent/published-offering-v1.1.json'),
-  path.join(ISSUER,'docs/V1.1/evidence/F02-debt-dual-return/published-debt-v1.1.json')
+  path.join(ISSUER,'docs/V1.1/evidence/FINAL-FIX-F01/published-offering-v1.1.json'),
+  path.join(ISSUER,'docs/V1.1/evidence/FINAL-FIX-F02/published-debt-v1.1.json'),
+  path.join(ISSUER,'docs/V1.1/evidence/FINAL-FIX-SPV/published-spv-income-v1.1.json')
 ];
 const dto = sources.map(file => JSON.parse(fs.readFileSync(file,'utf8')));
 const hashes = sources.map(file => createHash('sha256').update(fs.readFileSync(file)).digest('hex'));
@@ -92,29 +94,36 @@ try{
   await goto(BASE+'/v/galaxy-assets');
   await inspect(F01,'01-v-list-1440',{title:'朝阳住宅租金收益参与权首期'});
   await goto(BASE+'/v/galaxy-assets/opportunities/galaxy-assets--OFF-3001');
-  await inspect(F01,'02-v-detail-1440',{title:'朝阳住宅租金收益参与权首期',rent:'8500',period:'2026-11',checked:'2026-11-28'});
+  await inspect(F01,'02-v-detail-1440',{title:'朝阳住宅租金收益参与权首期',rent:'AED 8500',period:'2026-11',checked:'2026-11-28'});
+  for (const width of [1280,1920]) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
+    await inspect(F01,`02-v-detail-${width}`,{title:'朝阳住宅租金收益参与权首期',rent:'AED 8500'});
+  }
+  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
   await goto(BASE+'/m');
   await inspect(F01,'03-m-list-1440',{title:'朝阳住宅租金收益参与权首期'},{allowMissing:true});
   await goto(BASE+'/m/opportunities/galaxy-assets--OFF-3001');
-  await inspect(F01,'04-m-detail-1440',{title:'朝阳住宅租金收益参与权首期',rent:'8500',period:'2026-11',checked:'2026-11-28'},{allowMissing:true});
+  await inspect(F01,'04-m-detail-1440',{title:'朝阳住宅租金收益参与权首期',rent:'AED 8500',period:'2026-11',checked:'2026-11-28'},{allowMissing:true});
   await goto(BASE+'/v/galaxy-assets/opportunities/galaxy-assets--OFF-3002');
   await inspect(F02,'01-v-detail-1440',{title:'Dubai Corporate Debt Test Offering',fixed:'12%',expectedRange:'8–10%',monthly:'每月付息'});
   await goto(BASE+'/m/opportunities/galaxy-assets--OFF-3002');
   await inspect(F02,'02-m-detail-1440',{title:'Dubai Corporate Debt Test Offering',fixed:'12%',expectedRange:'8–10%',monthly:'每月付息'},{allowMissing:true});
-  const missingDto={...dto[0],asset:{...dto[0].asset,facts:dto[0].asset.facts.filter(x=>!['netRentCny','netRentPeriod','netRentCheckedAt'].includes(x.key))}};
+  await goto(BASE+'/v/galaxy-spv/opportunities/galaxy-spv--OFF-3001');
+  await inspect(FSPV,'01-v-spv-detail-1440',{title:'朝阳 SPV 租金收益参与权首期',issuer:'权益发行主体',responsible:'收益责任主体'});
+  const missingDto={...dto[0],asset:{...dto[0].asset,facts:dto[0].asset.facts.filter(x=>!['netRentAmount','netRentPeriod','netRentCheckedAt'].includes(x.key))}};
   moduleBody=Buffer.from('export default '+JSON.stringify([missingDto,dto[1]])+';').toString('base64');
   const beforeMissing=intercepted;
   await goto(BASE+'/v/galaxy-assets/opportunities/galaxy-assets--OFF-3001');
   await inspect(F01,'05-v-missing-net-rent-1440',{label:'核实净租金',missing:'未提供'});
   const missingText=await evaluate('document.body.innerText');
-  note({name:'missing-net-rent-control',url:await evaluate('location.pathname'),removedFactKeys:['netRentCny','netRentPeriod','netRentCheckedAt'],hasPriorNetRent:missingText.includes('8500'),interceptedBefore:beforeMissing,interceptedAfter:intercepted});
+  note({name:'missing-net-rent-control',url:await evaluate('location.pathname'),removedFactKeys:['netRentAmount','netRentPeriod','netRentCheckedAt'],hasPriorNetRent:missingText.includes('AED 8500'),interceptedBefore:beforeMissing,interceptedAfter:intercepted});
   if(missingText.includes('8500')||intercepted<=beforeMissing)throw new Error('missing rent was auto-filled or DTO not reimported');
   if(intercepted<1)throw new Error('DTO was not imported into V/M browser');
 }catch(error){
   note({error:String(error),page:await evaluate('location.pathname').catch(()=>null),text:await evaluate('document.body.innerText.slice(0,1000)').catch(()=>null)});
   process.exitCode=1;
 }finally{
-  for(const [dir,names] of [[F01,['01-v-list-1440','02-v-detail-1440','03-m-list-1440','04-m-detail-1440','05-v-missing-net-rent-1440','missing-net-rent-control']],[F02,['01-v-detail-1440','02-m-detail-1440']]]){
+  for(const [dir,names] of [[F01,['01-v-list-1440','02-v-detail-1440','02-v-detail-1280','02-v-detail-1920','03-m-list-1440','04-m-detail-1440','05-v-missing-net-rent-1440','missing-net-rent-control']],[F02,['01-v-detail-1440','02-m-detail-1440']],[FSPV,['01-v-spv-detail-1440']]]){
     fs.writeFileSync(path.join(dir,'vm-run-log.json'),JSON.stringify({sourceHashes:hashes,fixtureNote:'M Listing approval changed only in CDP response',intercepted,log:log.filter(x=>!x.name||names.includes(x.name))},null,2)+'\n');
   }
   socket.close();chrome.kill();

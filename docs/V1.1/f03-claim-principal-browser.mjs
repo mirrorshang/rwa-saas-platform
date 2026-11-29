@@ -5,7 +5,7 @@ import os from 'node:os';
 
 const ROOT='D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-vm';
 const BASE=process.env.VM_BASE||'http://127.0.0.1:5212';
-const OUT=path.join(ROOT,'docs/V1.1/evidence/F03-claim-principal-safety');
+const OUT=path.join(ROOT,'docs/V1.1/evidence/FINAL-FIX-F03');
 fs.mkdirSync(OUT,{recursive:true});
 const log=[];
 const note=x=>{const row={at:new Date().toISOString(),...x};log.push(row);console.log(JSON.stringify(row));};
@@ -65,7 +65,7 @@ async function snapshot(caseId,stage){
     const {activeAccount}=await import('/src/account.ts');
     const {offerings}=await import('/src/data.ts');
     const channel={kind:'m'},account=activeAccount(channel),items=readAllDistributions().filter(x=>x.id.startsWith('f03-'));
-    return {url:location.pathname+location.search,events:items.map(x=>({id:x.id,kind:x.kind,state:x.state,requestId:x.requestId||null,transactionReference:x.transactionReference||null,principalBasisId:x.principalBasisId||null})),basis:readPrincipalBasis('f03-order'),paidIncomeCents:paidIncomeCents(items),paidPrincipalCents:paidPrincipalCents(items),holdingCount:ownHoldings(readAllOrders(),account,channel,offerings).length,status:document.querySelector('[data-testid="distribution-controls"] [role="status"]')?.innerText||null};
+    return {url:location.pathname+location.search,events:items.map(x=>({id:x.id,kind:x.kind,state:x.state,requestId:x.requestId||null,failureReason:x.failureReason||null,transactionReference:x.transactionReference||null,principalBasisId:x.principalBasisId||null})),basis:readPrincipalBasis('f03-order'),paidIncomeCents:paidIncomeCents(items),paidPrincipalCents:paidPrincipalCents(items),holdingCount:ownHoldings(readAllOrders(),account,channel,offerings).length,status:document.querySelector('[data-testid="distribution-controls"] [role="status"]')?.innerText||null};
   })()`);
   const screenshot=await shot(caseId+'-'+stage);
   note({case:caseId,stage,...data,consoleErrors:[...consoleErrors],screenshot});consoleErrors=[];return data;
@@ -83,12 +83,12 @@ try{
     const order={id:'f03-order',requestId:'f03-subscription',accountId:account.id,channelPath:'/m',issuerId:offering.issuerId,offeringId:offering.id,units:10,priceCents:offering.priceCents,amountCents:10*offering.priceCents,createdAt:now,updatedAt:now,expiresAt:now,documents:offering.documents.map(x=>({...x})),mockConfirmedAt:now,legalSignatureValid:false,payment:'matched',allocation:'confirmed',registration:'confirmed',delivery:'pending',exception:'none',refund:'none'};
     saveOrder(order);
     const holding={order,offering};
-    for(const [id,kind,amount,state] of [['f03-income-a','interest',1000,'claimable'],['f03-income-b','interest',700,'claimable'],['f03-principal','principal',5000,'confirmed']]){
+    for(const [id,kind,amount,state] of [['f03-income-a','interest',1000,'claimable'],['f03-income-b','interest',700,'claimable'],['f03-principal','principal',5000,'confirmed'],['f03-income-f','interest',800,'claimable']]){
       const item=createDemoDistribution(account,channel,holding,kind,kind==='principal'?'push':'claim',amount,0,now,id).item;
       if(!item)throw new Error('fixture event failed '+id);
       saveDistribution(applyDemoDistributionState(item,state,now));
     }
-    return {accountId:account.id,orderId:order.id,offeringId:offering.id,eventIds:['f03-income-a','f03-income-b','f03-principal']};
+    return {accountId:account.id,orderId:order.id,offeringId:offering.id,eventIds:['f03-income-a','f03-income-b','f03-principal','f03-income-f']};
   })()`);
   note({fixture:seeded,description:'isolated browser Mock account/order/events; no actual subscription or payment'});
   await goto(BASE+'/demo');
@@ -102,10 +102,10 @@ try{
   await evaluate(`(async()=>{const {readAllOrders,saveOrder}=await import('/src/subscription.ts');const x=readAllOrders().find(x=>x.id==='f03-order');saveOrder({...x,exception:'reorg'});})()`);
   await goto(BASE+'/demo');
   await select('#demo-event','f03-income-b');
-  const beforeB=await snapshot('F03-BF','before');
+  const beforeB=await snapshot('F03-B','before');
   await evaluate(`document.querySelector('#demo-claim').click()`);
   await sleep(300);
-  const afterB=await snapshot('F03-BF','after');
+  const afterB=await snapshot('F03-B','after');
   const b=afterB.events.find(x=>x.id==='f03-income-b');
   if(b?.state!=='claimable'||b.requestId||afterB.holdingCount!==beforeB.holdingCount||afterB.paidIncomeCents!==beforeB.paidIncomeCents)throw new Error('F03-B/F anomalous Claim');
   await evaluate(`(async()=>{const {readAllOrders,saveOrder}=await import('/src/subscription.ts');const x=readAllOrders().find(x=>x.id==='f03-order');saveOrder({...x,exception:'none'});})()`);
@@ -136,6 +136,24 @@ try{
   const screenshot=await shot('F03-E-investor-returns');
   note({case:'F03-E',stage:'investor-returns',url:view.url,incomeVisible:view.text.includes('10.00 U'),principalVisible:view.text.includes('50.00 U'),overflow:view.overflow,consoleErrors:[...consoleErrors],screenshot});
   if(!view.text.includes('10.00 U')||!view.text.includes('50.00 U')||view.overflow>0)throw new Error('F03-E investor totals view');
+  await goto(BASE+'/m/investments/returns/f03-income-f');
+  const beforeF=await snapshot('F03-F','investor-before');
+  const clicked=await evaluate(`(()=>{const button=[...document.querySelectorAll('button')].find(x=>x.innerText.includes('发起 Mock Claim'));if(!button)return false;button.click();return true})()`);
+  if(!clicked)throw new Error('F03-F investor Claim button missing');
+  await sleep(350);
+  const processingF=await snapshot('F03-F','investor-processing');
+  const requestId=processingF.events.find(x=>x.id==='f03-income-f')?.requestId;
+  if(!requestId||processingF.events.find(x=>x.id==='f03-income-f')?.state!=='processing')throw new Error('F03-F investor claim did not process');
+  await goto(BASE+'/demo');
+  await select('#demo-event','f03-income-f');
+  await input('#demo-claim-failure-reason','Mock payout processing failed');
+  await button('记录 Mock Claim 失败');
+  const failedF=await snapshot('F03-F','mock-failure-recorded');
+  await goto(BASE+'/m/investments/returns/f03-income-f');
+  const finalF=await snapshot('F03-F','investor-after-refresh');
+  const investorText=await evaluate('document.body.innerText');
+  const failed=finalF.events.find(x=>x.id==='f03-income-f');
+  if(failed?.state!=='failed'||failed.requestId!==requestId||!investorText.includes('领取失败')||!investorText.includes(requestId)||investorText.includes('发起 Mock Claim')||finalF.paidIncomeCents!==beforeF.paidIncomeCents||finalF.paidPrincipalCents!==beforeF.paidPrincipalCents||finalF.holdingCount!==beforeF.holdingCount)throw new Error('F03-F failed Claim presentation or accounting');
 }catch(error){
   note({error:String(error),url:await evaluate('location.pathname').catch(()=>null),text:await evaluate('document.body.innerText.slice(-1200)').catch(()=>null)});
   await shot('failure').catch(()=>{});process.exitCode=1;

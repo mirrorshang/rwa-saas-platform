@@ -4,7 +4,7 @@ import { offerings } from './data.ts';
 import { basePath, priceU, type Channel } from './domain.ts';
 import { orderDetailUrl } from './orders.ts';
 import { readAllOrders } from './subscription.ts';
-import { applyDemoDistributionState, startMockClaim, claimBlockReason, createDemoDistribution, createMockPrincipalBasis, distributionAmounts, distributionKindLabel, distributionStateLabel, holdingNeedsReview, kindForRight, maskedHolder, ownDistributions, ownHoldings, paidIncomeCents, paidPrincipalCents, payMockPrincipal, principalBasisKey, readPrincipalBasis, readAllDistributions, saveDistribution, savePrincipalBasis, type DistributionKind, type DistributionMethod, type DistributionState, type Holding, type MockDistribution } from './postInvestment.ts';
+import { applyDemoDistributionState, startMockClaim, failMockClaim, claimBlockReason, createDemoDistribution, createMockPrincipalBasis, distributionAmounts, distributionKindLabel, distributionStateLabel, holdingNeedsReview, kindForRight, maskedHolder, ownDistributions, ownHoldings, paidIncomeCents, paidPrincipalCents, payMockPrincipal, principalBasisKey, readPrincipalBasis, readAllDistributions, saveDistribution, savePrincipalBasis, type DistributionKind, type DistributionMethod, type DistributionState, type Holding, type MockDistribution } from './postInvestment.ts';
 
 const formatted = (value?: string) => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString('zh-CN') : '待核实';
 const money = (value: number | null | undefined) => value == null ? '待核实' : priceU(value);
@@ -13,7 +13,7 @@ const distributionUrl = (channel: Channel, id: string) => basePath(channel) + '/
 const holdingsFor = (channel: Channel, account: AccountRecord | null) => ownHoldings(readAllOrders(), account, channel, offerings);
 const distributionsFor = (channel: Channel, account: AccountRecord | null, holdings: Holding[]) => ownDistributions(readAllDistributions(), account, channel, holdings);
 const rightGuidance = (right: string) => right === '债权' ? '利息依据有效合同与实际未偿本金核算；本金偿还单独记录，不计入收益。' : right === '股权' ? '股息以有效决议、可分配利润与法律权益为依据，不保证分配。' : '分配以实际合法可分配金额与有效持有人份额为依据，历史收入不等于应付收益。';
-const stateLabel = (state: DistributionState) => ({ planned: '计划待核实', confirmed: '应付金额已确认', funded: '资金已备付', claimable: '可领取', processing: '处理中', paid: '已支付', unknown: '结果待核实' })[state] || '待核实';
+const stateLabel = (state: DistributionState) => ({ planned: '计划待核实', confirmed: '应付金额已确认', funded: '资金已备付', claimable: '可领取', processing: '处理中', failed: '领取失败（示例）', paid: '已支付', unknown: '结果待核实' })[state] || '待核实';
 const methodLabel = (method: DistributionMethod) => ({ undecided: '待核实', claim: '投资者领取', push: '直接支付', external: '外部付款' })[method];
 const publicReason = (reason: string) => reason.replaceAll('Mock ', '').replace('原领取请求已存在，请查询原请求，不能覆盖或重复发起', '已有领取申请，请先核对原申请结果。');
 const parseAmount = (value: string) => /^\d+(?:\.\d{1,2})?$/.test(value) ? Math.round(Number(value) * 100) : NaN;
@@ -85,16 +85,17 @@ export function ReturnsPanel({ channel, account }: { channel: Channel; account: 
 }
 
 export function DistributionDetailPage({ channel, id }: { channel: Channel; id: string }) {
+  const [claimFeedback, setClaimFeedback] = useState('');
   const root = basePath(channel), account = activeAccount(channel), holdings = holdingsFor(channel, account);
   const item = distributionsFor(channel, account, holdings).find(value => value.id === id);
   if (!account || !item) return <main className="container inner-page"><Empty title={account ? '分配记录不可访问' : '请登录查看分配记录'} detail="请确认当前账户和记录归属。" href={root + (account ? '/investments?tab=returns' : '/account?from=' + encodeURIComponent(distributionUrl(channel, id)))} action={account ? '返回收益与本金' : '前往登录'} /></main>;
   const holding = holdings.find(value => value.order.id === item.orderId)!;
   const amounts = distributionAmounts(item);
   const reason = item.method === 'claim' ? claimBlockReason(item, account, channel, holding) : null;
-  return <main className="container inner-page"><div className="breadcrumb"><a href={root + '/investments?tab=returns'}>收益与本金</a><span>/</span><span>分配详情</span></div><div className="page-head"><div><p className="eyebrow">{holding.offering.title}</p><h1>{distributionKindLabel(item.kind)}</h1><p>{reason ? '待核实 · 分配资格受限' : stateLabel(item.state)}</p></div></div><ExampleNotice />
+  return <main className="container inner-page"><div className="breadcrumb"><a href={root + '/investments?tab=returns'}>收益与本金</a><span>/</span><span>分配详情</span></div><div className="page-head"><div><p className="eyebrow">{holding.offering.title}</p><h1>{distributionKindLabel(item.kind)}</h1><p>{item.state === 'claimable' && reason ? '待核实 · 分配资格受限' : stateLabel(item.state)}</p></div></div><ExampleNotice />
     <div className="record-layout"><div><section className="content-panel"><h2>分配金额</h2><div className="info-grid"><Metric label="权益类型">{holding.offering.right}</Metric><Metric label="收益期间">{item.period}</Metric><Metric label="权益登记基准日">{item.recordDate || '待核实'}</Metric><Metric label="应付日或计划日">{item.dueDate || '待核实'}</Metric><Metric label="毛额（示例）">{money(item.grossCents)}</Metric><Metric label="扣项（示例）">{money(item.deductionsCents)}</Metric><Metric label="净应付（示例）">{money(amounts.confirmed)}</Metric><Metric label="已备付（示例）">{money(amounts.funded)}</Metric><Metric label="可领取（示例）">{money(reason ? 0 : amounts.claimable)}</Metric><Metric label="已支付（示例）">{money(amounts.paid)}</Metric><Metric label="未支付（示例）">{money(amounts.unpaid)}</Metric><Metric label="支付方式">{methodLabel(item.method)}</Metric></div><p>{rightGuidance(holding.offering.right)}</p></section>
       {item.kind === 'principal' && <PrincipalSummary holding={holding} event={item} />}
-      <section className="content-panel"><h2>当前待办</h2>{reason && <p className="blocked-note">{publicReason(reason)}</p>}{item.state === 'unknown' && <p>结果尚未核实，请查询原申请。未核实前不要再次发起领取。</p>}<p>真实领取服务尚未开放。此页面不提交资金指令，示例记录不能证明实际到账。</p><a className="button button-secondary" href={root + '/support?order=' + encodeURIComponent(item.orderId)}>查询原记录或联系支持</a></section>
+      <section className="content-panel"><h2>当前待办</h2>{item.state === 'claimable' && reason && <p className="blocked-note">{publicReason(reason)}</p>}{item.state === 'failed' && <p className="blocked-note">Mock 领取失败：{item.failureReason || '原因待核实'}。原请求 {item.requestId} 已保留，请查询原记录。</p>}{claimFeedback && <p role="status">{claimFeedback}</p>}{item.state === 'claimable' && !reason && <button className="button" onClick={() => { const result = startMockClaim(account, channel, holding.offering, item.id, new Date().toISOString(), () => crypto.randomUUID()); setClaimFeedback(result.error || 'Mock Claim 已进入处理，原请求：' + result.item?.requestId); }}>发起 Mock Claim</button>}{item.state === 'unknown' && <p>结果尚未核实，请查询原申请。未核实前不要再次发起领取。</p>}<p>真实领取服务尚未开放。此页面不提交资金指令，示例记录不能证明实际到账。</p><a className="button button-secondary" href={root + '/support?order=' + encodeURIComponent(item.orderId)}>查询原记录或联系支持</a></section>
     </div><aside className="summary-card"><h2>关联记录</h2><p><a className="text-link" href={holdingUrl(channel, item.orderId)}>查看持仓 →</a></p><a className="text-link" href={orderDetailUrl(channel, item.orderId)}>查看来源订单 →</a></aside></div>
   </main>;
 }
@@ -113,6 +114,7 @@ export function DemoDistributionControls({ channel }: { channel: Channel }) {
   const [source, setSource] = useState('');
   const [principal, setPrincipal] = useState('');
   const [note, setNote] = useState('');
+  const [failureReason, setFailureReason] = useState('Mock 领取处理失败');
   const basis = selected ? readPrincipalBasis(selected.order.id) : null;
   const currentEvent = events.find(item => item.id === eventId);
   const create = () => {
@@ -150,10 +152,18 @@ export function DemoDistributionControls({ channel }: { channel: Channel }) {
     const result = startMockClaim(activeAccount(channel), channel, offering, event.id, new Date().toISOString(), () => crypto.randomUUID());
     setNote(result.error || 'Mock 领取已进入 processing；原请求：' + result.item?.requestId);
   };
+  const failClaim = () => {
+    const event = readAllDistributions().find(item => item.id === eventId);
+    const offering = offerings.find(item => item.id === event?.offeringId);
+    if (!event || !offering) return;
+    const result = failMockClaim(activeAccount(channel), channel, offering, event.id, new Date().toISOString(), failureReason);
+    setNote(result.error || 'Mock Claim 已失败；原请求：' + result.item?.requestId);
+  };
   return <section className="content-panel demo-business" data-testid="distribution-controls"><h2>收益与本金事件模拟</h2><p>仅修改当前渠道本机 Mock 记录，不产生真实付款或法定本金依据。</p>
     <div className="demo-account-controls"><label>本人持仓<select id="demo-holding" value={holdingId} onChange={event => { setHoldingId(event.target.value); setKind(kindForRight(holdings.find(item => item.order.id === event.target.value)?.offering.right || '收益参与权')[0]); }}><option value="">选择持仓</option>{holdings.map(item => <option key={item.order.id} value={item.order.id}>{item.offering.title} · {item.order.id}</option>)}</select></label><label>事件类型<select id="demo-kind" value={allowed.includes(kind) ? kind : allowed[0]} onChange={event => setKind(event.target.value as DistributionKind)}>{allowed.map(value => <option key={value} value={value}>{distributionKindLabel(value)}</option>)}</select></label><label>本批路径<select id="demo-method" value={method} onChange={event => setMethod(event.target.value as DistributionMethod)}><option value="undecided">待核实</option><option value="claim">Claim · Mock</option><option value="push">Push · Mock</option><option value="external">外部付款 · Mock</option></select></label><label>演示毛额 U<input id="demo-amount" value={amount} onChange={event => setAmount(event.target.value)} inputMode="decimal" /></label><button className="button" disabled={!holdingId} onClick={create}>创建 Mock 事件</button></div>
     {selected?.offering.right === '债权' && <section className="demo-principal"><h3>独立 Mock 测试本金依据</h3><p>对应债权：{selected.offering.title} · {selected.offering.id}。以下金额必须显式输入，不采用认购金额或原合同金额。</p><div className="demo-account-controls"><label>Mock 原始债权来源<input id="demo-principal-source" value={source} onChange={event => setSource(event.target.value)} /></label><label>Mock 测试本金 U<input id="demo-principal-amount" value={principal} onChange={event => setPrincipal(event.target.value)} inputMode="decimal" /></label><button className="button button-secondary" onClick={createBasis}>建立 Mock 本金依据</button></div><dl><dt>来源</dt><dd>{basis?.originalDebtSource || '待核实'}</dd><dt>应偿 / 已偿 / 剩余本金</dt><dd>{money(basis?.testPrincipalCents)} / {money(basis?.repaidCents)} / {money(basis?.remainingCents)}</dd><dt>最近一次偿还 / 核对时点</dt><dd>{money(basis?.lastRepaymentCents)} / {formatted(basis?.asOf)}</dd></dl></section>}
     <div className="demo-account-controls"><label>本人事件<select id="demo-event" value={eventId} onChange={event => setEventId(event.target.value)}><option value="">选择事件</option>{events.map(item => <option key={item.id} value={item.id}>{distributionKindLabel(item.kind)} · {item.id}</option>)}</select></label><label>结果状态<select id="demo-result" value={state} onChange={event => setState(event.target.value as DistributionState)}>{(['planned', 'confirmed', 'funded', 'claimable', 'processing', 'paid', 'unknown'] as DistributionState[]).map(value => <option key={value} value={value}>{distributionStateLabel(value)}</option>)}</select></label><button className="button" disabled={!eventId} onClick={update}>应用事件 Mock 结果</button><button id="demo-claim" className="button button-secondary" disabled={!eventId} onClick={claim}>执行 Mock Claim</button></div>
+    <div className="demo-account-controls"><label>Mock Claim 失败原因<input id="demo-claim-failure-reason" value={failureReason} onChange={event => setFailureReason(event.target.value)} /></label><button id="demo-claim-fail" className="button button-secondary" disabled={!eventId} onClick={failClaim}>记录 Mock Claim 失败</button></div>
     {currentEvent && <p data-testid="claim-record">当前事件：{currentEvent.id} · {currentEvent.state} · 原请求：{currentEvent.requestId || '无'} · 本次金额 {money(distributionAmounts(currentEvent).net)}<br /><a href={distributionUrl(channel, currentEvent.id)}>查看投资者页面</a></p>}{note && <p role="status">{note}</p>}
   </section>;
 }

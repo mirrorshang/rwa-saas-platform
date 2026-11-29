@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { newAccount } from './account.ts';
 import { allowedContentOfferings, announcements, messageReadKey, messagesFor } from './investorContent.ts';
-import { applyDemoDistributionState, beginMockClaim, createDemoDistribution, distributionAmounts, holdingNeedsReview, kindForRight, ownDistributions, ownHoldings, paidIncomeCents, paidPrincipalCents } from './postInvestment.ts';
+import { applyDemoDistributionState, beginMockClaim, createDemoDistribution, distributionAmounts, failMockClaim, holdingNeedsReview, kindForRight, ownDistributions, ownHoldings, paidIncomeCents, paidPrincipalCents, readAllDistributions, saveDistribution } from './postInvestment.ts';
 import { advanceFulfillment, beginPayment, createOrder, resolvePayment } from './subscription.ts';
 import { createTicket } from './tickets.ts';
 
@@ -82,6 +82,30 @@ test('confirmed, funded, claimable, processing and paid stay separate; principal
   assert.equal(paidPrincipalCents([paid,paidPrincipal]),0);
   assert.equal(applyDemoDistributionState(principal,'claimable',stamp),principal);
   assert.equal(distributionAmounts(applyDemoDistributionState(interest,'unknown',stamp)).paid,null);
+});
+
+test('F03-F failed Mock Claim preserves request and never pays or retries',()=>{
+  const holding=ownHoldings([residenceOrder],account,m,[residence])[0];
+  const event=createDemoDistribution(account,m,holding,'participation','claim',1200,0,stamp,'f03-f-failed').item;
+  const claimable=applyDemoDistributionState(applyDemoDistributionState(applyDemoDistributionState(event,'confirmed',stamp),'funded',stamp),'claimable',stamp);
+  const processing=beginMockClaim(claimable,account,m,holding,stamp,'request-f').item;
+  const storage=new Map();
+  const previous=globalThis.localStorage;
+  globalThis.localStorage={get length(){return storage.size},key:i=>[...storage.keys()][i]??null,getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
+  try {
+    saveDistribution(processing);
+    assert.match(failMockClaim(other,m,residence,processing.id,stamp,'failed').error,/本人/);
+    const failed=failMockClaim(account,m,residence,processing.id,stamp,'Mock 处理失败').item;
+    assert.equal(failed.state,'failed');
+    assert.equal(failed.requestId,'request-f');
+    assert.equal(readAllDistributions()[0].failureReason,'Mock 处理失败');
+    assert.equal(distributionAmounts(failed).paid,0);
+    assert.equal(paidIncomeCents([failed]),0);
+    assert.equal(paidPrincipalCents([failed]),0);
+    assert.equal(applyDemoDistributionState(failed,'paid',stamp),failed);
+    assert.match(beginMockClaim(failed,account,m,holding,stamp,'request-again').error,/原领取请求已存在/);
+    assert.match(failMockClaim(account,m,residence,processing.id,stamp,'again').error,/处理中的/);
+  } finally { globalThis.localStorage=previous; }
 });
 
 test('disclosures and messages respect public listing and historical account scope',()=>{

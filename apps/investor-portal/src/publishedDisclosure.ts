@@ -42,8 +42,8 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     if (!Number.isSafeInteger(offering.totalUnits) || (offering.totalUnits as number) <= 0) throw new Error('发行份数无效');
     if (!Array.isArray(asset.facts) || !Array.isArray(right.terms) || !Array.isArray(dto.documents) || !Array.isArray(dto.risks)) throw new Error('披露字段列表无效');
     const facts: [string,string][] = asset.facts.map((item: unknown) => { const row = object(item); if (!row) throw new Error('资产公开字段无效'); return [requiredText(row, 'label'), requiredText(row, 'value')]; });
-    if (asset.subtype === '住宅物业') for (const [key, label] of [['netRentCny', '核实净租金（人民币）'], ['netRentPeriod', '净租金核算期间'], ['netRentCheckedAt', '净租金核对日期']])
-      if (!asset.facts.some((item: unknown) => object(item)?.key === key)) facts.push([label, '未提供']);
+    if (asset.subtype === '住宅物业') for (const [keys, label] of [[['netRentAmount', 'netRentCny'], '核实净租金'], [['netRentPeriod'], '净租金核算期间'], [['netRentCheckedAt'], '净租金核对日期']] as const)
+      if (!asset.facts.some((item: unknown) => keys.some(key => object(item)?.key === key))) facts.push([label, '未提供']);
     const terms: [string,string][] = right.terms.map((item: unknown) => { const row = object(item); if (!row) throw new Error('权益条款无效'); const label = requiredText(row, 'label'); const value = requiredText(row, 'value'); return [label, label === '参与比例' && /^\d+(?:\.\d+)?$/.test(value) ? `${value}%` : value]; });
     const normalizedTerms = [pair('投资者法律权利', right.description), pair('每 Token 权益映射', right.tokenMapping), ...terms].filter((item): item is [string,string] => item !== null);
     if (type === '债权') normalizedTerms.push(...[pair('合同固定年利率', typeof right.contractFixedAnnualRatePercent === 'number' ? `${right.contractFixedAnnualRatePercent}%（非保证兑付）` : kind === '合同固定年利率' ? `${returned.minPercent}%（非保证兑付）` : null)].filter((item): item is [string,string] => item !== null));
@@ -51,6 +51,10 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     if (!documents.some(d => d.source === 'Instrument' && d.category === '核心协议') || !documents.some(d => d.source === 'Offering' && d.category === '发行披露')) throw new Error('缺少公开权益或发行文件');
     const returnLine = kind === '未提供' ? '未提供预期年化' : `${kind} ${returned.minPercent}${typeof returned.maxPercent === 'number' ? `–${returned.maxPercent}` : ''}% · ${kind === '合同固定年利率' ? '非保证兑付' : '非承诺'}`;
     const spv = object(dto.spv);
+    if (spv && spv.roles !== undefined) {
+      const allowedRoles = ['底层资产持有人', '权益发行主体', '偿付主体', '收益责任主体'];
+      if (!Array.isArray(spv.roles) || !spv.roles.length || spv.roles.some(role => typeof role !== 'string' || !allowedRoles.includes(role)) || new Set(spv.roles).size !== spv.roles.length || spv.role !== spv.roles[0]) throw new Error('SPV 角色无效');
+    }
     const schedule = object(right.schedule);
     const approvedListing = channels.mListingApproved === true && (localListingDecisions ? locallyListedOnM(id, localListingDecisions) : approvedMListingIds.includes(id));
     return {
@@ -75,7 +79,7 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
       assetVersion: `Asset v${source.assetVersion ?? '待核实'}`,
       instrumentVersion: `Instrument ${source.instrumentVersion ?? '待核实'}`, offeringVersion: '披露 v1.1',
       risk: dto.risks.filter((item): item is string => typeof item === 'string').join('；') || '以完整风险披露文件为准',
-      spv: spv ? { legalName: requiredText(spv, 'legalName'), jurisdiction: requiredText(spv, 'jurisdiction'), role: requiredText(spv, 'role'), assetRelationship: requiredText(spv, 'assetRelationship'), issuerRelationship: requiredText(spv, 'issuerRelationship'), ...(optionalText(spv.registrationNumber) ? { registrationNumber: String(spv.registrationNumber) } : {}) } : null,
+      spv: spv ? { legalName: requiredText(spv, 'legalName'), jurisdiction: requiredText(spv, 'jurisdiction'), role: requiredText(spv, 'role'), ...(Array.isArray(spv.roles) ? { roles: spv.roles as string[] } : {}), assetRelationship: requiredText(spv, 'assetRelationship'), issuerRelationship: requiredText(spv, 'issuerRelationship'), ...(optionalText(spv.registrationNumber) ? { registrationNumber: String(spv.registrationNumber) } : {}) } : null,
       legalParties: {
         ...(optionalText(asset.holder) ? { assetHolder: String(asset.holder) } : {}),
         ...(optionalText(right.legalIssuer) ? { rightIssuer: String(right.legalIssuer) } : {}),

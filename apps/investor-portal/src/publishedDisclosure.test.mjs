@@ -40,6 +40,18 @@ test('V 读取 Issuer 版本数据，M 未获独立上架不显示且认购保�
   assert.equal(actionState(offering.status).enabled, false);
 });
 
+test('原币种披露及 SPV 多角色在 V/M 保真，缺失净租金仍显示未提供', () => {
+  const item = dto();
+  item.asset.facts.push({ key: 'netRentAmount', label: '核实净租金', value: 'AED 8500' });
+  item.spv = { legalName: '测试 SPV', jurisdiction: '阿联酋', role: '底层资产持有人', roles: ['底层资产持有人', '权益发行主体'], assetRelationship: '持有资产', issuerRelationship: '发行权益' };
+  const [row] = loadPublishedDisclosures([item], images);
+  assert.deepEqual(row.features.find(([key]) => key === '核实净租金'), ['核实净租金', 'AED 8500']);
+  assert.deepEqual(row.spv.roles, ['底层资产持有人', '权益发行主体']);
+  assert.throws(() => loadPublishedDisclosures([{ ...item, spv: { ...item.spv, roles: ['底层资产持有人', '底层资产持有人'] } }], images), /SPV 角色/);
+  const missing = dto();
+  assert.deepEqual(loadPublishedDisclosures([missing], images)[0].features.find(([key]) => key === '核实净租金'), ['核实净租金', '未提供']);
+});
+
 test('未知 schema、重复 ID、损坏价格及文件版本一律拒绝', () => {
   assert.throws(() => loadPublishedDisclosures([{ ...dto(), schemaVersion: '2.0' }], images), /schema/);
   assert.throws(() => loadPublishedDisclosures([dto(), dto()], images), /重复/);

@@ -31,7 +31,7 @@ V1.0 两条原闭环、旧版本字段语义和已发布快照保持兼容；新
 
 1. 在 Issuer 分支的 `apps/issuer` 安装锁定依赖后运行 `npm run dev`、`npm test` 和 `npm run build`（如本机无 npm，可直接运行 Node 下的测试/Vite 程序）。从现有 V1.0 手册熟悉企业/KYB、资产→权益→Offering→发行准备→任务核验→发布的顺序。
 2. V1.1 在资产页核对模板与授权字段；权益页核对法律主体、SPV 角色、证明及精确份额映射；Offering 页核对价格、最低额、期限、预期回报与文件；确认与发布后导出冻结披露 JSON。不要把草稿数据直接交给 V/M 展示。
-3. 从[本地操作增量](V1.1-OPERATION-GUIDE.md)及[候选升级方案](V1.0-TO-V1.1-MIGRATION.md)核对旧 v4 本地记录、缺失新字段、版本和文件引用。候选迁移方案不是已执行的生产数据库迁移。
+3. 从[本地操作增量](V1.1-OPERATION-GUIDE.md)、[工程升级实施清单](V1.0-TO-V1.1-ENGINEERING-UPGRADE-CHECKLIST.md)及[候选升级方案](V1.0-TO-V1.1-MIGRATION.md)核对旧 v4 本地记录、缺失新字段、版本和文件引用。候选迁移方案不是已执行的生产数据库迁移。
 4. 同源隔离联测需先在两个独立工作树分别构建 Issuer（`vite build --base /issuer/`）和 V/M（`vite build --base /investor/`）。再于 Issuer 工作树运行 `node docs/V1.1/joint-test-host.mjs "<V/M 工作树的 dist 绝对路径>"`，打开 `http://127.0.0.1:8765/test-console`；缺少该参数时宿主不会启动。浏览器业务操作仍通过 Issuer、V、M 页面点选；控制台只设外部审核、钱包及原订单外部结果。具体顺序、Claim 结果守卫与未完成控制项见[独立测试控制台指南](V1.1-TEST-CONSOLE-GUIDE.md)。住宅和债权证据分别见 `evidence/joint-dubai-20261130/`、`evidence/joint-debt-20261130/` 的 `run-log.json` 与截图。
 
 ## 4. 已验证与尚不能交付为生产事实

@@ -1038,7 +1038,7 @@ function Dashboard({
               </span>
               <span>
                 <LockKeyhole size={15} />
-                本地持久化
+                进度可追踪
               </span>
               <span>
                 <Activity size={15} />
@@ -1068,7 +1068,7 @@ function Dashboard({
             <div className="float-card fc2">
               <Token size={18} />
               <span>
-                Token 交付<small>受控模拟</small>
+                Token 交付<small>独立状态</small>
               </span>
             </div>
             <div className="float-card fc3">
@@ -1091,7 +1091,7 @@ function Dashboard({
             {[
               ["01", "创建企业工作空间", "填写企业基本资料，约 2 分钟"],
               ["02", "完成企业 KYB", "五步提交，支持补件与重提"],
-              ["03", "准备首项资产", "选择六种 V1 开放资产模板"],
+              ["03", "准备首项资产", "选择适用的资产资料模板"],
               ["04", "配置权益与 Offering", "精确拆分 Token 授权容量"],
             ].map((x, i) => (
               <button
@@ -1116,10 +1116,10 @@ function Dashboard({
               <Status value="待创建企业" />
             </div>
             <div className="account-email">
-              DE
+              企
               <div>
-                <small>已登录账号</small>
-                <b>demo@rwa.example</b>
+                <small>当前身份</small>
+                <b>企业管理员</b>
               </div>
             </div>
             <div className="info-note">
@@ -1127,7 +1127,7 @@ function Dashboard({
               <p>
                 <b>为什么需要企业认证？</b>
                 <br />
-                企业 KYB 是进入资产准备与发行模块的必要前置步骤。此原型不会向外部服务提交资料。
+                企业 KYB 是进入资产准备与发行模块的必要前置步骤。请先提交资料并等待审核结果。
               </p>
             </div>
           </div>
@@ -1148,15 +1148,15 @@ function Dashboard({
   return (
     <div>
       <PageHeader
-        eyebrow={`${state.scenario} · ${new Date().toLocaleDateString("zh-CN")}`}
+        eyebrow={`${showTestAssist ? `${state.scenario} · ` : ""}${new Date().toLocaleDateString("zh-CN")}`}
         title={`早上好，${state.company.name}`}
         description="这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。"
         actions={
           <>
-            <Button variant="secondary" onClick={openDemo}>
+            {showTestAssist && <Button variant="secondary" onClick={openDemo}>
               <Sparkles size={16} />
               切换场景
-            </Button>
+            </Button>}
             <Button onClick={() => go("assets", "发行管理")}>
               <Plus size={16} />
               新建 Offering

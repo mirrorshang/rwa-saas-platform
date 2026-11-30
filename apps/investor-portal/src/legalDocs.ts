@@ -3,7 +3,7 @@ import { investmentFacts, investmentPeriod, priceU } from './domain.ts';
 
 /** Example reading copy from the authorized snapshot only; never a signed legal file. */
 export const samplePublishedRightsText = (offering: Offering, version: string): string[] => [
-  '示例权益说明（非正式法律文件，不可用于签署或付款）',
+  '权益说明预览（非正式法律文件，不可用于签署或付款）',
   `项目与版本：${offering.title}；${version}。发行企业：${offering.issuerName}。`,
   `权益性质：${offering.right}。${offering.terms.find(([key]) => key === '投资者法律权利')?.[1] || '详细权利以获准的正式权益文件为准。'}`,
   `相关主体：底层资产权利人 ${offering.legalParties?.assetHolder || '未披露'}；投资者权益发行主体 ${offering.legalParties?.rightIssuer || '待核实'}；责任或偿付主体 ${offering.legalParties?.responsibleParty || '待核实'}。`,
@@ -11,11 +11,11 @@ export const samplePublishedRightsText = (offering: Offering, version: string): 
   `回报与期限：${offering.yieldLine}；${investmentPeriod(offering)}。预期回报不是承诺收益。`,
   ...investmentFacts(offering).map(([key, value]) => `${key}：${value}。`),
   `主要风险：${offering.risk || '请以获准公开的风险披露为准。'}。投资可能损失本金。`,
-  '本示例由已公开的项目摘要生成，不包含法律文件原件、签名或授权下载凭证；正式权利、费用、税务、限制和争议条款须核对对应版本的正式文件。',
+  '本预览由已公开的项目摘要生成，不包含法律文件原件、签名或授权下载凭证；正式权利、费用、税务、限制和争议条款须核对对应版本的正式文件。',
 ];
 
 export const mockDocumentText = (offering: Offering, name: string): string[] => {
-  const common = `本文件仅为 ${offering.title} 的前端 Mock 演示内容，不构成真实发行文件、法律意见、有效电子签署或付款指令。`;
+  const common = `本页展示 ${offering.title} 的文件预览内容，不构成正式发行文件、法律意见、有效电子签署或付款指令。`;
   if (name === '风险披露') return [
     common,
     `底层资产：${offering.category}；投资者权益：${offering.right}。投资可能损失全部或部分本金，份额记录不能代替法定持有人登记。`,
@@ -25,12 +25,12 @@ export const mockDocumentText = (offering: Offering, name: string): string[] => 
   if (name.includes('条款')) return [
     common,
     ...offering.terms.map(([key,value]) => `${key}：${value}。`),
-    '本 Mock 文本不创设股权、债权或收益参与的法律权利。'
+    '本预览文本不创设股权、债权或收益参与的法律权利。'
   ];
   return [
     common,
     `发行企业：${offering.issuerName}；项目：${offering.title}；权益类型：${offering.right}。`,
-    `示例单价：${priceU(offering.priceCents)} / 份额；示例最低认购额：${priceU(offering.minimumCents)}。实际报价、容量和资格须由正式系统重新核验。`,
-    '模拟确认仅用于展示文件阅读与订单步骤，不产生法律约束力；真实签署必须由获准服务生成可核验证据。'
+    `每份价格：${priceU(offering.priceCents)}；最低认购额：${priceU(offering.minimumCents)}。实际报价、容量和资格须由正式系统重新核验。`,
+    '页面阅读确认不产生法律约束力；正式签署必须由获准服务生成可核验证据。'
   ];
 };

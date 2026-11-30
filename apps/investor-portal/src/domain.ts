@@ -16,6 +16,11 @@ export type Offering = {
   investmentSchedule?: { startDate?: string; maturityDate?: string; termArrangement?: string; paymentFrequency?: string; distributionFrequency?: string; repayment?: string; exitArrangement?: string };
 };
 export const priceU = (cents: number | null) => cents === null ? '未提供' : (cents / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' U';
+export const publicRef = (id: string) => {
+  let hash = 0x811c9dc5;
+  for (const char of id) { hash ^= char.charCodeAt(0); hash = Math.imul(hash, 0x01000193) >>> 0; }
+  return hash.toString(36).toUpperCase().padStart(6, '0').slice(-6);
+};
 export const parseChannel = (path: string): Channel | null => {
   if (path === '/m' || path.startsWith('/m/')) return { kind: 'm' };
   const match = /^\/v\/([a-z0-9-]+)(?:\/|$)/.exec(path);

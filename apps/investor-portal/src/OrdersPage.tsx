@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { activeAccount, type AccountRecord } from './account.ts';
 import { offerings } from './data.ts';
-import { basePath, priceU, type Channel } from './domain.ts';
+import { basePath, priceU, publicRef, type Channel } from './domain.ts';
 import { applyDemoOrderScenario, exceptionStatus, orderDetailUrl, orderStatus, ownOrders, refundStatus, type DemoOrderScenario } from './orders.ts';
 import { readAllOrders, saveOrder, type MockOrder } from './subscription.ts';
 import { applyDemoTicketStatus, createTicket, ownTickets, readAllTickets, replyToTicket, saveTicket, ticketCategories, ticketStatusLabel, ticketVisibleTo, type MockTicket, type TicketCategory, type TicketStatus } from './tickets.ts';
@@ -10,12 +10,6 @@ import { HoldingsPanel, ReturnsPanel } from './PostInvestmentPage';
 const formatDate = (value:string) => new Date(value).toLocaleString('zh-CN');
 const publicStatus = (value:string) => value.replaceAll('Mock', '本地示例');
 const publicOrderStatus = (order:MockOrder,now:number) => publicStatus(orderStatus(order,now));
-// Internal record ids carry a mock prefix; public pages show an opaque reference instead.
-const publicRef = (id:string) => {
-  let hash = 0x811c9dc5;
-  for (const char of id) { hash ^= char.charCodeAt(0); hash = Math.imul(hash, 0x01000193) >>> 0; }
-  return hash.toString(36).toUpperCase().padStart(6,'0').slice(-6);
-};
 const titleOf = (id:string) => offerings.find(offering => offering.id===id)?.title || id;
 const issuerOf = (id:string) => offerings.find(offering => offering.id===id)?.issuerName || '发行企业待核实';
 const loginLink = (channel:Channel,from:string) => basePath(channel)+'/account?from='+encodeURIComponent(from);

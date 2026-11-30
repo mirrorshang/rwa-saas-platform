@@ -116,6 +116,19 @@ async function clickText(label) {
   await sleep(250);
 }
 
+async function resolveOrderViaConsole(orderId, progressUrl) {
+  await goto(BASE + '/test-console');
+  for (const action of ['matched', 'allocation', 'registration', 'delivery']) {
+    const selector = `button[data-order-id=${JSON.stringify(orderId)}][data-action=${JSON.stringify(action)}]`;
+    const ready = await evaluate(`(() => { const button=document.querySelector(${JSON.stringify(selector)}); return !!button && !button.disabled; })()`);
+    if (!ready) throw new Error(`External ${action} result unavailable for ${orderId}`);
+    await click(selector);
+  }
+  await goto(progressUrl);
+  if (await evaluate("document.body.innerText.includes('模拟确认配售') || document.body.innerText.includes('模拟核实付款结果')"))
+    throw new Error('Investor progress still exposes external result controls');
+}
+
 async function setOrderScenario(orderId, scenario) {
   const found = await evaluate(`(() => {
     const selects = Array.from(document.querySelectorAll('select'));
@@ -402,10 +415,10 @@ try {
   await checkPage('20-m-open-after-issuer-clock', true);
   note({ stage: 'joint-disclosure-listing-sale', publicationId: dto.source.publicationId, offeringId: jointId, currency: 'AED', netRent: '8500', finalSaleStatus: (await state()).offerings.find(row => row.id === dto.source.offeringId)?.subscriptionStatus });
   await goto(BASE + `/v/${dto.issuer.slug}/account`);
-  await setInput('#account-email', 'alice@example.test'); await clickText('获取 Mock 验证码');
+  await setInput('#account-email', 'alice@example.test'); await clickText('获取验证码');
   await setInput('#account-code', '246810'); await click('label.check-row input[type="checkbox"]'); await clickText('验证并登录');
   await goto(BASE + `/v/${dto.issuer.slug}/account/kyc`);
-  await clickText('模拟认证申请');
+  await clickText('提交身份认证申请');
   await goto(BASE + '/test-console');
   await evaluate("(() => { for(const label of ['审核通过','钱包就绪']) { const card=Array.from(document.querySelectorAll('.card')).find(row=>row.querySelector('h3')?.textContent==='alice@example.test'); const button=Array.from(card?.querySelectorAll('button')||[]).find(row=>row.textContent===label); if(!button||button.disabled) throw new Error('Alice result unavailable: '+label); button.click(); } return true; })()");
   await checkPage('21-independent-investor-results', true);
@@ -418,17 +431,14 @@ try {
     await evaluate(`document.querySelectorAll('.legal-doc > button')[${i}].click()`); await sleep(150);
     await evaluate(`document.querySelectorAll('.legal-doc')[${i}].querySelector('.legal-body input[type=checkbox]').click()`); await sleep(150);
   }
-  await press('模拟确认文件并创建待付款订单 →'); await sleep(600);
+  await press('确认已读文件并创建待付款订单 →'); await sleep(600);
   const investorOrder = await evaluate("(() => { const key=Object.keys(localStorage).find(key=>key.startsWith('rwa-mock-order:')); return key ? JSON.parse(localStorage.getItem(key)) : null })()");
   if (!investorOrder || investorOrder.offeringId !== jointId || investorOrder.units !== 100) throw new Error('V order not created from published project');
   note({ stage: 'v-order-created', orderId: investorOrder.id, requestId: investorOrder.requestId, units: investorOrder.units, amountCents: investorOrder.amountCents });
   await checkPage('22-v-order-created', true);
   await click('label.check-row input[type="checkbox"]');
-  await press('模拟发起 USDT 付款 →'); await sleep(500);
-  await clickText('模拟核实付款结果');
-  await clickText('模拟确认配售');
-  await clickText('模拟确认法定登记');
-  await clickText('模拟确认 Token 交付');
+  await press('记录 USDT 付款请求 →'); await sleep(500);
+  await resolveOrderViaConsole(investorOrder.id, BASE + `/v/${dto.issuer.slug}/subscribe/${jointId}/progress`);
   await checkPage('23-v-order-fulfilled', true);
   await goto(BASE + `/m/subscribe/${jointId}/quote`);
   if (!(await evaluate("document.body.innerText.includes('当前可售 24900')"))) throw new Error('M did not share V reserved capacity');
@@ -441,9 +451,9 @@ try {
   note({ stage: 'issuer-order-return', investorOrderId: investorOrder.id, issuerOrderId: returned.id, holderTokens: 100, payments: issuerAfterOrder.payments.length, allocations: issuerAfterOrder.allocations.length });
   await checkPage('25-issuer-order-return', true);
   await goto(BASE + '/m/account');
-  await setInput('#account-email', 'carol@example.test'); await clickText('获取 Mock 验证码');
+  await setInput('#account-email', 'carol@example.test'); await clickText('获取验证码');
   await setInput('#account-code', '246810'); await click('label.check-row input[type="checkbox"]'); await clickText('验证并登录');
-  await goto(BASE + '/m/account/kyc'); await clickText('模拟认证申请');
+  await goto(BASE + '/m/account/kyc'); await clickText('提交身份认证申请');
   await goto(BASE + '/test-console');
   await evaluate("(() => { for(const label of ['审核通过','钱包就绪']) { const card=Array.from(document.querySelectorAll('.card')).find(row=>row.querySelector('h3')?.textContent==='carol@example.test'); const button=Array.from(card?.querySelectorAll('button')||[]).find(row=>row.textContent===label); if(!button||button.disabled) throw new Error('Carol result unavailable: '+label); button.click(); } return true; })()");
   await checkPage('26-m-investor-results', true);
@@ -456,11 +466,11 @@ try {
     await evaluate(`document.querySelectorAll('.legal-doc > button')[${i}].click()`); await sleep(150);
     await evaluate(`document.querySelectorAll('.legal-doc')[${i}].querySelector('.legal-body input[type=checkbox]').click()`); await sleep(150);
   }
-  await press('模拟确认文件并创建待付款订单 →'); await sleep(400);
+  await press('确认已读文件并创建待付款订单 →'); await sleep(400);
   const mOrder = await evaluate("(() => { for(const key of Object.keys(localStorage)) { if(!key.startsWith('rwa-mock-order:')) continue; const order=JSON.parse(localStorage.getItem(key)); if(order.channelPath==='/m') return order; } return null; })()");
   if (!mOrder || mOrder.offeringId !== jointId || mOrder.units !== 100 || mOrder.id === investorOrder.id) throw new Error('M order not created independently against shared offering');
-  await click('label.check-row input[type="checkbox"]'); await press('模拟发起 USDT 付款 →'); await sleep(400);
-  await clickText('模拟核实付款结果'); await clickText('模拟确认配售'); await clickText('模拟确认法定登记'); await clickText('模拟确认 Token 交付');
+  await click('label.check-row input[type="checkbox"]'); await press('记录 USDT 付款请求 →'); await sleep(400);
+  await resolveOrderViaConsole(mOrder.id, BASE + `/m/subscribe/${jointId}/progress`);
   await checkPage('27-m-order-fulfilled', true);
   await goto(BASE + `/v/${dto.issuer.slug}/subscribe/${jointId}/quote`);
   if (!(await evaluate("document.body.innerText.includes('当前可售 24800')"))) throw new Error('V did not receive M shared reservation');
@@ -648,9 +658,9 @@ try {
   await goto(BASE + `/offerings/${debtDto.source.offeringId}`);
   await demo(); await field('Sandbox 测试日期', '2026-12-02'); await press('刷新 Sandbox 认购窗口'); await closeDemo();
   await goto(BASE + `/v/${debtDto.issuer.slug}/account`);
-  await setInput('#account-email', 'bob.debt@example.test'); await clickText('获取 Mock 验证码');
+  await setInput('#account-email', 'bob.debt@example.test'); await clickText('获取验证码');
   await setInput('#account-code', '246810'); await click('label.check-row input[type="checkbox"]'); await clickText('验证并登录');
-  await goto(BASE + `/v/${debtDto.issuer.slug}/account/kyc`); await clickText('模拟认证申请');
+  await goto(BASE + `/v/${debtDto.issuer.slug}/account/kyc`); await clickText('提交身份认证申请');
   await goto(BASE + '/test-console');
   await evaluate("(() => { for(const label of ['审核通过','钱包就绪']) { const card=Array.from(document.querySelectorAll('.card')).find(row=>row.querySelector('h3')?.textContent==='bob.debt@example.test'); const button=Array.from(card?.querySelectorAll('button')||[]).find(row=>row.textContent===label); if(!button||button.disabled) throw new Error('Bob result unavailable: '+label); button.click(); } return true; })()");
   await goto(BASE + `/v/${debtDto.issuer.slug}/subscribe/${debtJointId}/quote`);
@@ -662,11 +672,11 @@ try {
     await evaluate(`document.querySelectorAll('.legal-doc > button')[${i}].click()`); await sleep(150);
     await evaluate(`document.querySelectorAll('.legal-doc')[${i}].querySelector('.legal-body input[type=checkbox]').click()`); await sleep(150);
   }
-  await press('模拟确认文件并创建待付款订单 →'); await sleep(400);
+  await press('确认已读文件并创建待付款订单 →'); await sleep(400);
   const debtOrder = await evaluate("(() => { for(const key of Object.keys(localStorage)) { if(!key.startsWith('rwa-mock-order:')) continue; const order=JSON.parse(localStorage.getItem(key)); if(order.channelPath==='/v/dubai-debt-b') return order; } return null; })()");
   if (!debtOrder || debtOrder.sourcePublicationId !== debtDto.source.publicationId || debtOrder.units !== 2000 || debtOrder.amountCents !== 20000000) throw new Error('Debt V order not bound to exact publication and half issuance');
-  await click('label.check-row input[type="checkbox"]'); await press('模拟发起 USDT 付款 →'); await sleep(400);
-  await clickText('模拟核实付款结果'); await clickText('模拟确认配售'); await clickText('模拟确认法定登记'); await clickText('模拟确认 Token 交付');
+  await click('label.check-row input[type="checkbox"]'); await press('记录 USDT 付款请求 →'); await sleep(400);
+  await resolveOrderViaConsole(debtOrder.id, BASE + `/v/${debtDto.issuer.slug}/subscribe/${debtJointId}/progress`);
   await checkPage('23-v-debt-order-fulfilled', true);
   await goto(BASE + '/issuer'); await sleep(600);
   const debtIssuerOrder = (await state()).orders.find(row => row.requestKey === debtOrder.requestId);
@@ -674,9 +684,9 @@ try {
   note({ stage: 'debt-v-order-returned', issuerOrderId: debtIssuerOrder.id, investorOrderId: debtOrder.id, tokens: 2000, amountU: 200000 });
   await checkPage('24-issuer-debt-order-returned', true);
   await goto(BASE + '/m/account');
-  await setInput('#account-email', 'dana.debt@example.test'); await clickText('获取 Mock 验证码');
+  await setInput('#account-email', 'dana.debt@example.test'); await clickText('获取验证码');
   await setInput('#account-code', '246810'); await click('label.check-row input[type="checkbox"]'); await clickText('验证并登录');
-  await goto(BASE + '/m/account/kyc'); await clickText('模拟认证申请');
+  await goto(BASE + '/m/account/kyc'); await clickText('提交身份认证申请');
   await goto(BASE + '/test-console');
   await evaluate("(() => { for(const label of ['审核通过','钱包就绪']) { const card=Array.from(document.querySelectorAll('.card')).find(row=>row.querySelector('h3')?.textContent==='dana.debt@example.test'); const button=Array.from(card?.querySelectorAll('button')||[]).find(row=>row.textContent===label); if(!button||button.disabled) throw new Error('Dana result unavailable: '+label); button.click(); } return true; })()");
   await goto(BASE + `/m/subscribe/${debtJointId}/quote`);
@@ -689,11 +699,11 @@ try {
     await evaluate(`document.querySelectorAll('.legal-doc > button')[${i}].click()`); await sleep(150);
     await evaluate(`document.querySelectorAll('.legal-doc')[${i}].querySelector('.legal-body input[type=checkbox]').click()`); await sleep(150);
   }
-  await press('模拟确认文件并创建待付款订单 →'); await sleep(400);
+  await press('确认已读文件并创建待付款订单 →'); await sleep(400);
   const mDebtOrder = await evaluate("(() => { for(const key of Object.keys(localStorage)) { if(!key.startsWith('rwa-mock-order:')) continue; const order=JSON.parse(localStorage.getItem(key)); if(order.channelPath==='/m') return order; } return null; })()");
   if (!mDebtOrder || mDebtOrder.sourcePublicationId !== debtDto.source.publicationId || mDebtOrder.units !== 2000 || mDebtOrder.amountCents !== 20000000) throw new Error('Debt M order not bound to same publication');
-  await click('label.check-row input[type="checkbox"]'); await press('模拟发起 USDT 付款 →'); await sleep(400);
-  await clickText('模拟核实付款结果'); await clickText('模拟确认配售'); await clickText('模拟确认法定登记'); await clickText('模拟确认 Token 交付');
+  await click('label.check-row input[type="checkbox"]'); await press('记录 USDT 付款请求 →'); await sleep(400);
+  await resolveOrderViaConsole(mDebtOrder.id, BASE + `/m/subscribe/${debtJointId}/progress`);
   await checkPage('25-m-debt-order-fulfilled', true);
   await goto(BASE + `/v/${debtDto.issuer.slug}/subscribe/${debtJointId}/quote`);
   if (!(await evaluate("document.body.innerText.includes('当前可售容量不足')"))) throw new Error('V debt did not block new order after M exhausted shared capacity');

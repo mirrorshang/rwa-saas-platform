@@ -4,8 +4,8 @@
 <body><h1>V1.1 联合测试控制台</h1><p>仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。</p>
 <section class="card"><h2>会话</h2><div class="row"><button id="enable">启用联合测试</button><button id="disable">停用联合测试</button><span id="session" class="badge"></span></div><p>操作顺序：启用 → <a href="/issuer" target="_blank">进入 Issuer</a> 完成发布 → 回到本页刷新 → <a id="vlink" href="/v/harbor" target="_blank">进入 V</a>；M 仅在独立决议已批准且已上架后可见。</p></section>
 <section class="card"><h2>已发布项目及独立 M Listing 决议</h2><div id="publications"></div></section>
-<section class="card"><h2>投资者服务模拟结果</h2><p>投资者须先在对应 V/M 页面建立账户并提交认证申请；此处仅注入独立的 KYC 审核及钱包服务结果。</p><div id="accounts"></div></section>
-<section class="card"><h2>本机会话记录</h2><p id="orders"></p><small>订单仍由 V/M 认购页面生成。此面板只读取记录，不创建订单或变更资金状态。</small></section>
+<section class="card"><h2>投资者服务模拟结果</h2><p>投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 <strong>246810</strong>，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。</p><div id="accounts"></div></section>
+<section class="card"><h2>订单外部服务结果</h2><p>订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。</p><div id="orders"></div></section>
 <script>
 const ENABLED='rwa-v11-joint-enabled', PUBLICATIONS='rwa-v11-joint-publications', APPLICATIONS='rwa-v11-joint-applications', LISTINGS='rwa-v11-joint-listings';
 const get=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
@@ -13,10 +13,28 @@ const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=Str
 document.getElementById('enable').onclick=()=>{localStorage.setItem(ENABLED,'1');render()};
 document.getElementById('disable').onclick=()=>{localStorage.removeItem(ENABLED);render()};
 function setDecision(id,publicationId,review,publication){
+  if(localStorage.getItem(ENABLED)!=='1')return;
   if(!get(APPLICATIONS).some(row=>row.offeringId===id&&row.publicationId===publicationId))return;
   const existing=get(LISTINGS).filter(row=>row.offeringId!==id);
   existing.push({offeringId:id,publicationId,channel:'M',review,publication});
   localStorage.setItem(LISTINGS,JSON.stringify(existing));render();
+}
+function setOrderOutcome(key,action){
+  if(localStorage.getItem(ENABLED)!=='1')return;
+  let order;try{order=JSON.parse(localStorage.getItem(key)||'null')}catch{return}
+  if(!order?.id||key!=='rwa-mock-order:'+encodeURIComponent(order.id))return;
+  const at=new Date().toISOString();
+  if(['matched','failed','unknown'].includes(action)){
+    if(order.payment!=='broadcast')return;
+    order={...order,payment:action,updatedAt:at};
+  }else{
+    if(order.payment!=='matched'||(order.exception&&order.exception!=='none'))return;
+    if(action==='allocation'&&order.allocation==='pending')order={...order,allocation:'confirmed',allocatedAt:at,updatedAt:at};
+    else if(action==='registration'&&order.allocation==='confirmed'&&order.registration==='pending')order={...order,registration:'confirmed',registeredAt:at,registrationEvidence:'Mock-REG-'+order.requestId,updatedAt:at};
+    else if(action==='delivery'&&order.registration==='confirmed'&&order.delivery==='pending')order={...order,delivery:'confirmed',deliveredAt:at,deliveryReference:'Mock-DEL-'+order.requestId,updatedAt:at};
+    else return;
+  }
+  localStorage.setItem(key,JSON.stringify(order));render();
 }
 function render(){
   document.getElementById('session').textContent=localStorage.getItem(ENABLED)==='1'?'联合测试已启用':'联合测试已停用';
@@ -36,8 +54,26 @@ function render(){
     card.append(controls);target.append(card);
     document.getElementById('vlink').href=`/v/${encodeURIComponent(dto.issuer.slug)}`;
   }
-  const orders=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith('rwa-mock-order:'))orders.push(key)}
-  document.getElementById('orders').textContent=`V/M 本地订单：${orders.length} 条。`;
+  const orders=document.getElementById('orders');orders.replaceChildren();let orderCount=0;
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);if(!key?.startsWith('rwa-mock-order:'))continue;
+    let order;try{order=JSON.parse(localStorage.getItem(key))}catch{continue}
+    if(!order?.id||key!=='rwa-mock-order:'+encodeURIComponent(order.id))continue;
+    orderCount++;
+    const card=document.createElement('div');card.className='card';
+    card.append(text('h3',`${order.channelPath} · ${order.accountId}`),text('p',`${order.offeringId} · ${order.units} 份 · 付款 ${order.payment} / 配售 ${order.allocation} / 登记 ${order.registration} / 凭证 ${order.delivery}`));
+    const controls=document.createElement('div');controls.className='row';
+    for(const [action,label,allowed] of [
+      ['matched','付款核实成功',order.payment==='broadcast'],['failed','付款失败',order.payment==='broadcast'],['unknown','付款结果未知',order.payment==='broadcast'],
+      ['allocation','配售结果确认',order.payment==='matched'&&order.allocation==='pending'],
+      ['registration','登记结果确认',order.allocation==='confirmed'&&order.registration==='pending'],
+      ['delivery','凭证交付确认',order.registration==='confirmed'&&order.delivery==='pending']]){
+      const button=text('button',label);button.dataset.orderId=order.id;button.dataset.action=action;
+      button.disabled=localStorage.getItem(ENABLED)!=='1'||!allowed;button.onclick=()=>setOrderOutcome(key,action);controls.append(button);
+    }
+    card.append(controls);orders.append(card);
+  }
+  if(!orderCount)orders.append(text('p','暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。'));
   const accounts=document.getElementById('accounts');accounts.replaceChildren();
   for(let i=0;i<localStorage.length;i++){
     const key=localStorage.key(i);if(!key?.startsWith('rwa-mock-account:'))continue;
@@ -45,8 +81,14 @@ function render(){
     if(!account?.id||!account?.email)continue;
     const card=document.createElement('div');card.className='card';card.append(text('h3',account.email),text('p',`${account.id} · KYC ${account.kyc} · 钱包 ${account.mpc}`));
     const controls=document.createElement('div');controls.className='row';
-    const approve=text('button','审核通过');approve.disabled=account.kyc!=='processing';approve.onclick=()=>{const latest=JSON.parse(localStorage.getItem(key));if(latest?.kyc!=='processing')return;localStorage.setItem(key,JSON.stringify({...latest,kyc:'approved',kycUpdatedAt:new Date().toISOString()}));render()};controls.append(approve);
-    const ready=text('button','钱包就绪');ready.disabled=account.mpc==='ready';ready.onclick=()=>{const latest=JSON.parse(localStorage.getItem(key));if(!latest?.id)return;localStorage.setItem(key,JSON.stringify({...latest,mpc:'ready',mpcAddress:'0x1111111111111111111111111111111111111111',defaultWallet:latest.defaultWallet||'mpc'}));render()};controls.append(ready);
+    for(const [status,label] of [['approved','审核通过'],['failed','审核未通过'],['unknown','审核结果未知']]){
+      const button=text('button',label);button.disabled=localStorage.getItem(ENABLED)!=='1'||account.kyc!=='processing';
+      button.onclick=()=>{if(localStorage.getItem(ENABLED)!=='1')return;const latest=JSON.parse(localStorage.getItem(key));if(latest?.kyc!=='processing'||latest.id!==account.id)return;localStorage.setItem(key,JSON.stringify({...latest,kyc:status,kycUpdatedAt:new Date().toISOString()}));render()};controls.append(button);
+    }
+    for(const [status,label] of [['ready','钱包就绪'],['failed','钱包创建失败'],['unknown','钱包结果未知']]){
+      const button=text('button',label);button.disabled=localStorage.getItem(ENABLED)!=='1'||account.mpc==='ready';
+      button.onclick=()=>{if(localStorage.getItem(ENABLED)!=='1')return;const latest=JSON.parse(localStorage.getItem(key));if(!latest?.id||latest.id!==account.id||latest.mpc==='ready')return;localStorage.setItem(key,JSON.stringify({...latest,mpc:status,mpcAddress:status==='ready'?'0x1111111111111111111111111111111111111111':'',defaultWallet:status==='ready'?(latest.defaultWallet||'mpc'):null}));render()};controls.append(button);
+    }
     card.append(controls);accounts.append(card);
   }
   if(!accounts.childElementCount)accounts.append(text('p','暂无投资者账户。请先从 V/M 页面创建。'));

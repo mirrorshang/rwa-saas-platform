@@ -1116,7 +1116,7 @@ function Dashboard({
               <Status value="待创建企业" />
             </div>
             <div className="account-email">
-              企
+              <div>企</div>
               <div>
                 <small>当前身份</small>
                 <b>企业管理员</b>
@@ -3186,7 +3186,7 @@ function CompanyPage({
         </div>
       </div>
     );
-  return <Subscription state={state} setState={setState} toast={toast} />;
+  return <Subscription state={state} />;
 }
 
 function Kyb({
@@ -3215,6 +3215,9 @@ function Kyb({
     },
   );
   const [checks, setChecks] = useState([false, false]);
+  useEffect(() => {
+    if (state.company) setCompany(state.company);
+  }, [state.company]);
   const labels = ["企业基本信息", "企业业务信息", "关联人员", "证明材料", "预览确认"];
   const save = (msg = "草稿已保存") => {
     setState((s) => ({
@@ -3243,28 +3246,6 @@ function Kyb({
     save("进度已自动保存");
     setStep(Math.min(5, step + 1));
   };
-  const fill = () => {
-    const merged = Object.fromEntries(
-      Object.entries(companyDemo).map(([key, value]) => [
-        key,
-        company[key as keyof typeof company] || value,
-      ]),
-    ) as typeof company;
-    setCompany(merged);
-    setState((s) => ({
-      ...s,
-      company: merged,
-      kybFiles: s.kybFiles.length
-        ? s.kybFiles
-        : [
-            "DEMO_Business_License.pdf",
-            "DEMO_Company_Registration.pdf",
-            "DEMO_UBO_Declaration.pdf",
-          ],
-      kybStatus: "草稿",
-    }));
-    toast("已仅填充空字段，现有企业资料未被覆盖");
-  };
   const submit = () => {
     if (!checks.every(Boolean)) return toast("请勾选两项声明后提交");
     setState((s) => ({
@@ -3274,11 +3255,11 @@ function Kyb({
       kybStep: 5,
       kybApplication: `KYB-DEMO-${Date.now().toString().slice(-6)}`,
       activities: [
-        newActivity("企业管理", company.registration, "提交 KYB 模拟审核", "审核中"),
+        newActivity("企业管理", company.registration, "提交 KYB 申请", "审核中"),
         ...s.activities,
       ],
     }));
-    toast("模拟 KYB 已提交，可在演示控制台切换审核结果");
+    toast("KYB 申请已提交，请等待审核结果");
   };
   if (state.kybStatus === "已通过")
     return (
@@ -3293,16 +3274,15 @@ function Kyb({
             <ShieldCheck size={32} />
           </div>
           <div>
-            <div className="eyebrow">KYB VERIFIED · DEMO</div>
+            <div className="eyebrow">KYB STATUS</div>
             <h2>{state.company?.name}</h2>
             <p>
-              模拟审核已通过，当前套餐为 {state.plan}
-              。此状态仅用于原型业务演示，不代表真实合规认证或生产准入。
+              当前记录显示认证已通过，套餐为 {state.plan}。正式认证结果请以审核服务记录为准。
             </p>
             <div className="approved-meta">
               <span>
                 <small>申请编号</small>
-                <b>{state.kybApplication}</b>
+                <b>{state.kybApplication?.replace(/^KYB-DEMO-/, "KYB-")}</b>
               </span>
               <span>
                 <small>注册国家 / 地区</small>
@@ -3364,12 +3344,6 @@ function Kyb({
         eyebrow="COMPANY ONBOARDING"
         title={state.company ? "继续企业认证" : "创建并认证企业"}
         description="五步完成企业 KYB；草稿自动保存在当前浏览器，可随时返回修改。"
-        actions={
-          <Button variant="secondary" onClick={fill}>
-            <Sparkles size={16} />
-            一键填充演示资料
-          </Button>
-        }
       />
       {["待补件", "未通过", "审核中"].includes(state.kybStatus) && (
         <div className={`banner ${state.kybStatus === "未通过" ? "danger" : "warning"}`}>
@@ -3381,10 +3355,10 @@ function Kyb({
                 ? "请补充股权控制资料并重新提交。"
                 : state.kybStatus === "未通过"
                   ? "登记信息与证明材料不一致，请更正后重新提交。"
-                  : "申请已提交，您可通过演示控制台模拟审核结果。"}
+                  : "申请已提交，请等待审核结果。"}
             </p>
           </div>
-          {state.kybApplication && <span>{state.kybApplication}</span>}
+          {state.kybApplication && <span>{state.kybApplication.replace(/^KYB-DEMO-/, "KYB-")}</span>}
         </div>
       )}
       <div className="kyb-layout">
@@ -3414,7 +3388,7 @@ function Kyb({
                     "确认企业法定登记信息。",
                     "描述主营业务及监管情况。",
                     "识别授权代表、联系人和最终控制人。",
-                    "上传本地演示文件，不会发送到外部服务。",
+                    "选择企业证明材料；当前环境不会提交外部审核服务。",
                     "核对全部资料并完成授权声明。",
                   ][step - 1]
                 }
@@ -3680,7 +3654,7 @@ function Kyb({
                 </Button>
               ) : (
                 <Button onClick={submit}>
-                  提交模拟审核
+                  提交认证申请
                   <ShieldCheck size={15} />
                 </Button>
               )}
@@ -3692,41 +3666,13 @@ function Kyb({
   );
 }
 
-function Subscription({
-  state,
-  setState,
-  toast,
-}: {
-  state: AppState;
-  setState: React.Dispatch<React.SetStateAction<AppState>>;
-  toast: (s: string) => void;
-}) {
-  const upgrade = () => {
-    setState((s) => ({
-      ...s,
-      plan: "Standard",
-      planEnd: "2027-11-13",
-      autoRenew: false,
-      activities: [
-        {
-          id: `ACT-${Date.now()}`,
-          time: "刚刚",
-          module: "企业管理",
-          object: "SUBSCRIPTION",
-          action: "模拟升级 Standard",
-          result: "成功",
-        },
-        ...s.activities,
-      ],
-    }));
-    toast("Standard 已模拟激活，不代表生产服务授权");
-  };
+function Subscription({ state }: { state: AppState }) {
   return (
     <div>
       <PageHeader
         eyebrow="PLANS & BILLING"
         title="套餐订阅"
-        description="Standard 升级仅用于本地 Sandbox 演示，不会产生真实扣款。"
+        description="查看当前套餐与可用范围。订阅服务尚未接入，当前页面不会产生扣款。"
       />
       <div className="current-plan">
         <div>
@@ -3735,7 +3681,7 @@ function Subscription({
           <p>
             {state.plan === "Free"
               ? "资产与发行资料准备 · 内部只读预览"
-              : `Mock 演示有效期至 ${state.planEnd || "—"} · 不会自动扣款`}
+              : `有效期至 ${state.planEnd || "—"} · 不会自动扣款`}
           </p>
         </div>
         <Status value={state.plan} />
@@ -3761,7 +3707,7 @@ function Subscription({
           <div className="popular">推荐</div>
           <span>STANDARD</span>
           <h3>完整业务演示</h3>
-          <p>Mock Standard 演示准入；不会扣款或创建真实订阅。</p>
+          <p>开放发行及投后相关能力。当前订阅服务尚未接入。</p>
           {["企业门户配置与演示预览", "投资者 / 订单 / 资金联动", "Token 与收益受控模拟"].map(
             (x) => (
               <div className="feature" key={x}>
@@ -3770,8 +3716,8 @@ function Subscription({
               </div>
             ),
           )}
-          <Button onClick={upgrade} disabled={state.plan === "Standard"}>
-            {state.plan === "Standard" ? "已激活 Standard" : "确认模拟升级"}
+          <Button disabled>
+            {state.plan === "Standard" ? "已激活 Standard" : "订阅服务暂未开放"}
             <ArrowRight size={15} />
           </Button>
         </div>
@@ -3785,10 +3731,10 @@ function Subscription({
             <CreditCard size={17} />
           </span>
           <div>
-            <b>{state.plan === "Standard" ? "Standard 模拟订阅已激活" : "Free 套餐已激活"}</b>
+            <b>{state.plan === "Standard" ? "Standard 已激活" : "Free 套餐已激活"}</b>
             <small>
               {state.plan === "Standard"
-                ? `Sandbox Mock · 演示有效期至 ${state.planEnd}`
+                ? `有效期至 ${state.planEnd}`
                 : "KYB 通过后自动启用"}
             </small>
           </div>
@@ -4489,9 +4435,9 @@ function DemoConsole({
                 onClick={() => {
                   setState((s) => ({
                     ...s,
-                    company: { ...companyDemo },
+                    company: Object.fromEntries(Object.entries(companyDemo).map(([key, value]) => [key, s.company?.[key as keyof typeof companyDemo] || value])) as typeof companyDemo,
                     kybStatus: "草稿",
-                    kybFiles: ["DEMO_Business_License.pdf", "DEMO_UBO_Declaration.pdf"],
+                    kybFiles: s.kybFiles.length ? s.kybFiles : ["DEMO_Business_License.pdf", "DEMO_UBO_Declaration.pdf"],
                   }));
                   go("company", "企业资料与 KYB");
                   close();

@@ -93,7 +93,7 @@
         "netRentCheckedAt": "2026-11-28"
       },
       "url": "/assets/AST-1001",
-      "at": "2026-11-30T09:44:21.793Z"
+      "at": "2026-11-30T10:08:53.768Z"
     },
     {
       "shot": "04-residential-reentered-1440",
@@ -154,7 +154,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+            "id": "INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -183,7 +183,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+            "id": "INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -212,7 +212,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+            "id": "INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -257,7 +257,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+            "id": "INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -293,7 +293,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+            "id": "INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -329,7 +329,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+            "id": "INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -370,7 +370,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+            "id": "INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -417,7 +417,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+            "id": "INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -498,8 +498,8 @@
     },
     {
       "stage": "v-order-created",
-      "orderId": "mock-7c6c6298-4234-479c-ae70-3a598c992756",
-      "requestId": "7c6c6298-4234-479c-ae70-3a598c992756",
+      "orderId": "mock-cc598268-1e63-4ff4-9ff8-95a24d942ea1",
+      "requestId": "cc598268-1e63-4ff4-9ff8-95a24d942ea1",
       "units": 100,
       "amountCents": 100000
     },
@@ -517,7 +517,7 @@
     },
     {
       "stage": "issuer-order-return",
-      "investorOrderId": "mock-7c6c6298-4234-479c-ae70-3a598c992756",
+      "investorOrderId": "mock-cc598268-1e63-4ff4-9ff8-95a24d942ea1",
       "issuerOrderId": "ORD-3001",
       "holderTokens": 100,
       "payments": 1,
@@ -617,13 +617,13 @@
         {
           "id": "joint-income:INC-3001",
           "accountId": "/v/dubai-property-a:alice@example.test",
-          "orderId": "mock-7c6c6298-4234-479c-ae70-3a598c992756",
+          "orderId": "mock-cc598268-1e63-4ff4-9ff8-95a24d942ea1",
           "amountCents": 100000
         },
         {
           "id": "joint-income:INC-3002",
           "accountId": "/m:carol@example.test",
-          "orderId": "mock-30b08901-6bac-45e4-8c7b-8ae20f25e2d3",
+          "orderId": "mock-b33aebdc-b1ae-45dd-8d9d-2bd2377ea285",
           "amountCents": 100000
         }
       ]
@@ -648,7 +648,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n尚未创建企业\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n1\n企业管理员\n已登录\nRWA ISSUANCE WORKSPACE\n把真实世界资产，转化为\n清晰、可控的发行流程\n\n从企业认证到资产准备、发行、资金对账与存续管理，在一个工作区建立完整业务链路。\n\n创建并认证企业\n五步 KYB\n本地持久化\n全链路可追溯\n资金对账\n独立状态\nToken 交付\n受控模拟\n权益结构\n精确映射\n开始您的发行旅",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n尚未创建企业\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n1\n企业管理员\n已登录\nRWA ISSUANCE WORKSPACE\n把真实世界资产，转化为\n清晰、可控的发行流程\n\n从企业认证到资产准备、发行、资金对账与存续管理，在一个工作区建立完整业务链路。\n\n创建并认证企业\n五步 KYB\n进度可追踪\n全链路可追溯\n资金对账\n独立状态\nToken 交付\n独立状态\n权益结构\n精确映射\n开始您的发行旅",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\01-initial-1440.png"
     },
@@ -658,7 +658,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n投资者门户\n 演示环境 · 非生产\nINVESTOR PORTAL\n投资者门户\n\n配置企业展示信息与平台域名下的专属站点，并进入只读投资者视角预览。\n\n打开完整预览\n网站配置\n\n品牌信息仅应用于本企业的只读演示站点。\n\n配置已保存\n星\n企业 Logo\nPNG、JPG 或 SVG，建议 1:1\n选择文件\n网站展示名称 *\n企业专属 URL 前缀 ",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n投资者门户\n 演示环境 · 非生产\nINVESTOR PORTAL\n投资者门户\n\n配置企业展示信息与平台域名下的专属站点，并进入只读投资者视角预览。\n\n打开完整预览\n网站配置\n\n品牌信息仅应用于本企业的只读演示站点。\n\n配置已保存\n星\n企业 Logo\nPNG、JPG 或 SVG，建议 1:1\n选择文件\n网站展示名称 *\n企业专属 URL 前缀 *\n.iss",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\02-portal-1440.png"
     },
@@ -668,7 +668,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n创建资产\n\n选择资产模板并建立权属、估值和业务资料\n\n1 分类\n2 资料\n3 法律/估值\n4 预览\n\nV1 支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种模板。“填充示例”只补空字段，法定主体读取当前企业且不会覆盖手工修改。\n\n资产类",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n创建资产\n\n选择资产模板并建立权属、估值和业务资料\n\n1 分类\n2 资料\n3 法律/估值\n4 预览\n\nV1 支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种模板。“填充示例”只补空字段，法定主体读取当前企业且不会覆盖手工修改。\n\n资产类别 *\n房地",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\03-residential-asset-form-1440.png"
     },
@@ -681,7 +681,7 @@
         "Mock",
         "MOCK"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n资产详情\nDubai Marina Residence A\n\nAST-DEMO-1001\n\nReady\n资产类别\n房地产 / 住宅物业\n约定价格 / 债权规模\nAED 2,000,000\n第三方评估价值\nAED 1,900,000\n所",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n资产详情\nDubai Marina Residence A\n\nAST-DEMO-1001\n\nReady\n资产类别\n房地产 / 住宅物业\n约定价格 / 债权规模\nAED 2,000,000\n第三方评估价值\nAED 1,900,000\n所在地区\nDu",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\04-residential-asset-ready-1440.png"
     },
@@ -694,7 +694,7 @@
         "Mock",
         "MOCK"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n资产详情\nDubai Marina Residence A\n\nAST-DEMO-1001\n\nReady\n资产类别\n房地产 / 住宅物业\n约定价格 / 债权规模\nAED 2,000,000\n第三方评估价值\nAED 1,900,000\n所",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n资产详情\nDubai Marina Residence A\n\nAST-DEMO-1001\n\nReady\n资产类别\n房地产 / 住宅物业\n约定价格 / 债权规模\nAED 2,000,000\n第三方评估价值\nAED 1,900,000\n所在地区\nDu",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\04-residential-reentered-1440.png"
     },
@@ -704,17 +704,17 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n配置权益结构\n\n定义投资者取得的法律权利、现金流与 Token 映射\n\n选择已有 Asset *\nDubai Marina Residence A · 住宅物业\n权益模板 *\n股权\n整数股精确映射\n债权\n本金、利率与到期\n收益参与权\n按合法收益口径",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n配置权益结构\n\n定义投资者取得的法律权利、现金流与 Token 映射\n\n选择已有 Asset *\nDubai Marina Residence A · 住宅物业\n权益模板 *\n股权\n整数股精确映射\n债权\n本金、利率与到期\n收益参与权\n按合法收益口径参与\n权益结",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\05-income-right-form-1440.png"
     },
     {
       "name": "06-income-right-ready-1440",
-      "url": "/instruments/INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+      "url": "/instruments/INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n权益结构详情\n朝阳住宅租金收益参与权\n\nINS-d16187af-5705-4a32-9283-e06b499a6b0d-V1\n\nReady\n权益类型\n收益参与权\n当前版本\nv1\n权益总量\n25,000 收益权单位\nToken 最大份",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n权益结构详情\n朝阳住宅租金收益参与权\n\nINS-27f11258-4f49-4433-b1b9-c966f369328f-V1\n\nReady\n权益类型\n收益参与权\n当前版本\nv1\n权益总量\n25,000 收益权单位\nToken 最大份数\n25,0",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\06-income-right-ready-1440.png"
     },
@@ -724,7 +724,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n创建发行方案\n\n配置本期发行参数、认购规则、钱包与披露资料\n\nReady Instrument *\n朝阳住宅租金收益参与权 · 剩余 25,000\nOffering 名称 *\n投资者展示摘要 *\n主要发行风险 *\n发行 Token 份数 *\n可用授",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n创建发行方案\n\n配置本期发行参数、认购规则、钱包与披露资料\n\nReady Instrument *\n朝阳住宅租金收益参与权 · 剩余 25,000\nOffering 名称 *\n投资者展示摘要 *\n主要发行风险 *\n发行 Token 份数 *\n可用授权容量 25",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\07-offering-form-1440.png"
     },
@@ -736,7 +736,7 @@
       "mock": [
         "Mock"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n草稿\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 U",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n草稿\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 U\n剩余募集金",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\08-offering-preview-1440.png"
     },
@@ -746,7 +746,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n准备就绪\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n准备就绪\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 U\n剩余募",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\09-offering-confirmed-1440.png"
     },
@@ -760,7 +760,7 @@
         "MOCK",
         "控制台"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n发行准备资料\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n方案已确认\n\n当前为 Sandbox 模拟发行。确认快照固定 Asset、Instrument、Project、钱包和文件引用；此处的",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n发行准备资料\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n方案已确认\n\n当前为 Sandbox 模拟发行。确认快照固定 Asset、Instrument、Project、钱包和文件引用；此处的合约、发布和",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\10-readiness-1440.png"
     },
@@ -774,7 +774,7 @@
         "MOCK",
         "控制台"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n发行准备资料\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已提交\n\n当前为 Sandbox 模拟发行。确认快照固定 Asset、Instrument、Project、钱包和文件引用；此处的合约",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n发行准备资料\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已提交\n\n当前为 Sandbox 模拟发行。确认快照固定 Asset、Instrument、Project、钱包和文件引用；此处的合约、发布和认购",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\11-issuance-submitted-1440.png"
     },
@@ -788,7 +788,7 @@
         "MOCK",
         "控制台"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n发行准备资料\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\nSandbox 已发布\n\n当前为 Sandbox 模拟发行。确认快照固定 Asset、Instrument、Project、钱包和文件",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n发行准备资料\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\nSandbox 已发布\n\n当前为 Sandbox 模拟发行。确认快照固定 Asset、Instrument、Project、钱包和文件引用；此处的",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\12-published-1440.png"
     },
@@ -798,7 +798,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n未开放\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 ",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n未开放\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 U\n剩余募集",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\13-final-preview-1440.png"
     },
@@ -808,7 +808,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n未开放\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 ",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n未开放\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 U\n剩余募集",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\14-final-preview-1280.png"
     },
@@ -818,7 +818,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n未开放\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 ",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Marina 住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n未开放\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 U\n剩余募集",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\14-final-preview-1920.png"
     },
@@ -828,7 +828,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · Dubai Property A LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益",
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\15-v-same-source-before-listing.png"
     },
@@ -860,7 +860,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · Dubai Property A LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\18-m-same-source-listed.png"
     },
@@ -880,7 +880,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · Dubai Property A LLC ↗\n\n认购中\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n认购中\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\20-m-open-after-issuer-clock.png"
     },
@@ -902,7 +902,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Marina 住宅租金收益参与权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 3 / 04\n\n钱包付款\n\n付款网络为 OP Mainnet、币种为 USDT。请分别核对付款钱包与权益凭证接收地址。\n\n网络\nOP Mainnet\n币种\nU",
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Marina 住宅租金收益参与权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 3 / 04\n\n钱包付款\n\n付款网络为 OP Mainnet、币种为 USDT。请分别核对付款钱包与权益凭证接收地址。\n\n网络\nOP Mainnet\n币种\nUSDT · ",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\22-v-order-created.png"
     },
@@ -912,7 +912,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Marina 住宅租金收益参与权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\n交易进度 · 页面访问本身不会改变任何业务状态。\n\n订单 EB1FD2 · 100 Token · 1,000.00 U；文件阅读",
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Marina 住宅租金收益参与权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\n交易进度 · 页面访问本身不会改变任何业务状态。\n\n订单 HRVCAH · 100 Token · 1,000.00 U；文件阅读确认不构成有",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\23-v-order-fulfilled.png"
     },
@@ -932,7 +932,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n初始状态 · 2026/11/30\n早上好，Dubai Property A LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n切换场景\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n已确认到账\n1,00",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n2026/11/30\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n已确认到账\n1,000\nU · 仅模拟最终匹配\n有效持有人\n1\n0 ",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\25-issuer-order-return.png"
     },
@@ -954,7 +954,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Marina 住宅租金收益参与权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\n交易进度 · 页面访问本身不会改变任何业务状态。\n\n订单 FOIUPC · 100 Token · 1,000.00 U；文件阅读确认不构成有效法律签署。",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Marina 住宅租金收益参与权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\n交易进度 · 页面访问本身不会改变任何业务状态。\n\n订单 AHYRKA · 100 Token · 1,000.00 U；文件阅读确认不构成有效法律签署。",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\27-m-order-fulfilled.png"
     },
@@ -964,7 +964,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Marina 住宅租金收益参与权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 1 / 04\n\n确认认购\n\n核对份数与金额。报价暂不占用容量；创建待付款订单时将重新核对价格与剩余容量。\n\n认购份数\nToken\n最低 100 份 · 当前可",
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Marina 住宅租金收益参与权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 1 / 04\n\n确认认购\n\n核对份数与金额。报价暂不占用容量；创建待付款订单时将重新核对价格与剩余容量。\n\n认购份数\nToken\n最低 100 份 · 当前可售 2480",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\28-v-shared-capacity-after-m.png"
     },
@@ -974,7 +974,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n初始状态 · 2026/11/30\n早上好，Dubai Property A LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n切换场景\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n已确认到账\n2,00",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n2026/11/30\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n已确认到账\n2,000\nU · 仅模拟最终匹配\n有效持有人\n2\n0 ",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\29-issuer-two-channel-orders.png"
     },
@@ -986,7 +986,7 @@
       "mock": [
         "Mock"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n收益参与权\nDubai Marina 住宅租金收益参与权首期\n\n租金收益参与 · 每月\n\n存续进度\n24%\n查看存续详情\n住宅租金上报",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n收益参与权\nDubai Marina 住宅租金收益参与权首期\n\n租金收益参与 · 每月\n\n存续进度\n24%\n查看存续详情\n住宅租金上报\n上报编号\t",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\30-aed-rent-report-form.png"
     },
@@ -996,7 +996,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n收益参与权\nDubai Marina 住宅租金收益参与权首期\n\n租金收益参与 · 每月\n\n存续进度\n24%\n查看存续详情\n住宅租金上报",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n收益参与权\nDubai Marina 住宅租金收益参与权首期\n\n租金收益参与 · 每月\n\n存续进度\n24%\n查看存续详情\n住宅租金上报\n上报编号\t",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\31-aed-rent-confirmed.png"
     },
@@ -1006,7 +1006,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nDISTRIBUTIONS\n收益分配\n\n以 Record Date 法定名册为基准，按实际合法权益数量进行可解释的模拟计算。\n\n创建住宅租金批次\n分配批次\tOFFERING / 周期\tRECORD DATE\t收益总额\t收款人数\t注资 / 支付状态\t\n暂无收益分配批次\n",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nDISTRIBUTIONS\n收益分配\n\n以 Record Date 法定名册为基准，按实际合法权益数量进行可解释的模拟计算。\n\n创建住宅租金批次\n分配批次\tOFFERING / 周期\tRECORD DATE\t收益总额\t收款人数\t注资 / 支付状态\t\n暂无收益分配批次\n\n需先有已确",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\32-aed-rent-batch-preview.png"
     },
@@ -1016,7 +1016,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nDISTRIBUTIONS\n收益分配\n\n以 Record Date 法定名册为基准，按实际合法权益数量进行可解释的模拟计算。\n\n创建住宅租金批次\n分配批次\tOFFERING / 周期\tRECORD DATE\t收益总额\t收款人数\t注资 / 支付状态\t\n\nDST-1001",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nDISTRIBUTIONS\n收益分配\n\n以 Record Date 法定名册为基准，按实际合法权益数量进行可解释的模拟计算。\n\n创建住宅租金批次\n分配批次\tOFFERING / 周期\tRECORD DATE\t收益总额\t收款人数\t注资 / 支付状态\t\n\nDST-1001\n租金收益 ",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\33-aed-rent-batch-created.png"
     },
@@ -1029,7 +1029,7 @@
         "Mock",
         "控制台"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1001\n\n2026-12\n\n已确认\n租金收益候选总额\n2,000 U\nRecord Date · 2026-12-31\n租金上报\nRPT-3001\n固定持有人快照\nHSP-3001\n计算状态\n已计算\n支付状态",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1001\n\n2026-12\n\n已确认\n租金收益候选总额\n2,000 U\nRecord Date · 2026-12-31\n租金上报\nRPT-3001\n固定持有人快照\nHSP-3001\n计算状态\n已计算\n支付状态\n未发起\n分",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\34-rent-batch-confirmed.png"
     },
@@ -1042,7 +1042,7 @@
         "Mock",
         "控制台"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1001\n\n2026-12\n\n支付完成\n租金收益候选总额\n2,000 U\nRecord Date · 2026-12-31\n租金上报\nRPT-3001\n固定持有人快照\nHSP-3001\n计算状态\n已计算\n支付状",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1001\n\n2026-12\n\n支付完成\n租金收益候选总额\n2,000 U\nRecord Date · 2026-12-31\n租金上报\nRPT-3001\n固定持有人快照\nHSP-3001\n计算状态\n已计算\n支付状态\n支付完成",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\35-issuer-two-income-payments.png"
     },
@@ -1052,7 +1052,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\nalice@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n1,000.00 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\nDubai Marina 住宅租金收益参与权首期\n\n直接支付 · 2026-12\n\n1,000.00 U\n已支付\n查看分配详情 →\n债权本金偿还\n\n暂无本金偿还记录。\n\n",
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\nalice@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n1,000.00 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\nDubai Marina 住宅租金收益参与权首期\n\n直接支付 · 2026-12\n\n1,000.00 U\n已支付\n查看分配详情 →\n债权本金偿还\n\n暂无本金偿还记录。\n\n预计收益不等",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\36-v-issuer-paid-income.png"
     },

@@ -5,10 +5,10 @@
     "offeringId": "OFF-3001",
     "assetId": "AST-1001",
     "assetVersion": 1,
-    "instrumentId": "INS-d16187af-5705-4a32-9283-e06b499a6b0d-V1",
+    "instrumentId": "INS-27f11258-4f49-4433-b1b9-c966f369328f-V1",
     "instrumentVersion": "v1",
-    "confirmedAt": "2026-11-30T09:44:29.277Z",
-    "publishedAt": "2026-11-30T09:44:31.391Z"
+    "confirmedAt": "2026-11-30T10:09:01.195Z",
+    "publishedAt": "2026-11-30T10:09:03.317Z"
   },
   "asset": {
     "name": "Dubai Marina Residence A",
@@ -45,15 +45,15 @@
     ]
   },
   "issuer": {
-    "legalName": "Dubai Property A LLC",
-    "jurisdiction": "阿联酋迪拜",
+    "legalName": "北京朝阳城市资产管理有限公司",
+    "jurisdiction": "中国北京市朝阳区",
     "slug": "dubai-property-a"
   },
   "right": {
     "type": "收益参与权",
     "description": "住宅租赁合同下实际收到的可分配租金收益参与权，不转移房产产权",
-    "legalIssuer": "Dubai Property A LLC",
-    "responsibleParty": "Dubai Property A LLC",
+    "legalIssuer": "北京朝阳城市资产管理有限公司",
+    "responsibleParty": "北京朝阳城市资产管理有限公司",
     "underlyingDebtor": null,
     "tokenMapping": "每 Token 对应 1 份收益参与权益单位",
     "legalUnitsPerToken": 1,
@@ -110,7 +110,7 @@
   ],
   "documents": [
     {
-      "id": "FILE-MOCK-1796031862902",
+      "id": "FILE-MOCK-1796033334867",
       "name": "DEMO_Rental_Revenue_Participation_Agreement.pdf",
       "category": "核心协议",
       "version": 1,
@@ -119,7 +119,7 @@
       "source": "Instrument"
     },
     {
-      "id": "FILE-MOCK-1796031866909",
+      "id": "FILE-MOCK-1796033338866",
       "name": "DEMO_Offering_Risk_Disclosure.pdf",
       "category": "发行披露",
       "version": 1,

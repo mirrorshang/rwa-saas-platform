@@ -268,7 +268,7 @@ try {
   await field('注册国家 / 地区', '阿联酋迪拜');
   await field('注册编号', 'TEST-UAE-DXB-A-001');
   await field('注册地址', 'Dubai Marina, Dubai, UAE（虚构测试地址）');
-  await press('一键填充演示资料');
+  await demo(); await press('填充资料');
   await press('保存并继续');
   await field('主营业务简介', '迪拜住宅物业持有与租赁运营；本企业及资料均为虚构测试数据。');
   await press('保存并继续');
@@ -278,7 +278,7 @@ try {
   await press('保存并继续');
   await press('保存并继续');
   await evaluate("document.querySelectorAll('label.check input[type=checkbox]').forEach(input => input.click())");
-  await press('提交模拟审核');
+  await press('提交认证申请');
   await demo(); await press('已通过'); await press('Standard'); await closeDemo();
   await press('投资者门户');
   await field('网站展示名称', 'Dubai Property A 投资者门户');
@@ -542,7 +542,7 @@ try {
   await field('注册国家 / 地区', '阿联酋迪拜');
   await field('注册编号', 'TEST-UAE-DXB-B-002');
   await field('注册地址', 'Business Bay, Dubai, UAE（虚构测试地址）');
-  await press('一键填充演示资料');
+  await demo(); await press('填充资料');
   await press('保存并继续');
   await field('主营业务简介', '迪拜企业债权持有与运营；本企业及资料均为虚构测试数据。');
   await press('保存并继续');
@@ -552,7 +552,7 @@ try {
   await press('保存并继续');
   await press('保存并继续');
   await evaluate("document.querySelectorAll('label.check input[type=checkbox]').forEach(input => input.click())");
-  await press('提交模拟审核');
+  await press('提交认证申请');
   await demo(); await press('已通过'); await press('Standard'); await closeDemo();
   await press('投资者门户');
   await field('网站展示名称', 'Dubai Debt B 投资者门户');

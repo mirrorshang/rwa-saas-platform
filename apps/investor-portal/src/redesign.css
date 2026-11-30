@@ -33,3 +33,4 @@
 .return-highlight { border-left: 4px solid #e86b2d; background: #fff8f2; }
 .return-highlight h2 { margin: .4rem 0; font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.25; }
 .return-highlight p { margin-bottom: 0; }
+.environment-banner{padding:8px 0;background:#fff0d9;color:#5d3900;font-size:12px;line-height:1.5;border-bottom:1px solid #e8c88f}

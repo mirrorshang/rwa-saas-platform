@@ -251,7 +251,7 @@ function App() {
   else if (tail === '/disclosures') content = <DisclosuresPage channel={c} noListings={noListings} />;
   else if (['/terms','/privacy'].includes(tail)) content = <Placeholder c={c} name={{ '/terms':'使用条款','/privacy':'隐私政策' }[tail]!} />;
   else content = <NotFound c={c} />;
-  return <><Header c={c} />{content}<Footer c={c} /></>;
+  return <><Header c={c} /><div className="environment-banner"><div className="container">产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。</div></div>{content}<Footer c={c} /></>;
 }
 if (jointTestEnabled(localStorage, location.hostname)) window.addEventListener('storage', event => {
   if (event.key === JOINT_TEST_PUBLICATIONS || event.key === JOINT_TEST_LISTINGS || event.key === JOINT_TEST_APPLICATIONS) location.reload();

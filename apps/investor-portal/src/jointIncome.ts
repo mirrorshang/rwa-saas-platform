@@ -25,17 +25,25 @@ export function loadJointPaidIncomes(storage: Pick<Storage, 'getItem'>, hostname
       return envelope.dto?.source?.publicationId === item.publicationId &&
         `${envelope.dto?.issuer?.slug}--${envelope.dto?.source?.offeringId}` === item.offeringId;
     });
-    if (!order || !publication || typeof item.id !== 'string' || !item.id.startsWith('joint-income:') || seen.has(item.id) ||
-      !['participation', 'interest'].includes(String(item.kind)) || !Number.isSafeInteger(item.amountCents) || Number(item.amountCents) <= 0 ||
-      typeof item.amountU !== 'number' || Math.round(item.amountU * 100) !== item.amountCents ||
+    const principal = item.kind === 'principal';
+    if (!order || !publication || typeof item.id !== 'string' || !item.id.startsWith(principal ? 'joint-principal:' : 'joint-income:') || seen.has(item.id) ||
+      !['participation', 'interest', 'principal'].includes(String(item.kind)) || !Number.isSafeInteger(item.amountCents) || Number(item.amountCents) <= 0 ||
+      typeof item.amountU !== 'number' || !Number.isSafeInteger(Math.round(item.amountU * 1_000_000)) ||
+      Math.round(item.amountU * 100) !== item.amountCents ||
+      (principal && (typeof item.principalBasisId !== 'string' || !item.principalBasisId ||
+        typeof item.holderSnapshotId !== 'string' || !item.holderSnapshotId ||
+        typeof item.principalBasisU !== 'number' || !Number.isSafeInteger(Math.round(item.principalBasisU * 1_000_000)) ||
+        item.principalBasisU < item.amountU)) ||
       typeof item.paidAt !== 'string' || !Number.isFinite(Date.parse(item.paidAt))) return [];
     seen.add(item.id);
     return [{ id: item.id, accountId: order.accountId, channelPath: order.channelPath, orderId: order.id,
       offeringId: order.offeringId, issuerId: order.issuerId, kind: item.kind, state: 'paid', method: 'push',
       period: typeof item.period === 'string' ? item.period : '待核实',
       recordDate: typeof item.recordDate === 'string' ? item.recordDate : undefined,
-      grossCents: item.amountCents, deductionsCents: 0,
-      legalBasis: '发行企业已确认的本地测试分配批次与支付结果',
+      grossCents: item.amountCents, deductionsCents: 0, sourceAmountMicroU: Math.round(item.amountU * 1_000_000),
+      sourcePrincipalBasisMicroU: principal ? Math.round(Number(item.principalBasisU) * 1_000_000) : undefined,
+      principalBasisId: principal ? String(item.principalBasisId) : undefined,
+      legalBasis: principal ? '发行企业固定债权计划、持有人快照及已支付本金流水' : '发行企业已确认的本地测试分配批次与支付结果',
       transactionReference: String(item.paymentId), createdAt: item.paidAt, updatedAt: item.paidAt, actualAt: item.paidAt } as MockDistribution];
   });
 }

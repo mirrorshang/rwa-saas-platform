@@ -23,6 +23,10 @@ export type MockDistribution = {
   kind: DistributionKind; state: DistributionState; method: DistributionMethod;
   period: string; recordDate?: string; dueDate?: string; actualAt?: string;
   grossCents: number | null; deductionsCents: number | null; legalBasis: string;
+  /** Read-only Issuer payment precision; local investor actions continue to use integer cents. */
+  sourceAmountMicroU?: number;
+  /** Fixed Issuer holder snapshot rights, never inferred from subscription price. */
+  sourcePrincipalBasisMicroU?: number;
   requestId?: string; transactionReference?: string; principalBasisId?: string; createdAt: string; updatedAt: string;
   failedAt?: string; failureReason?: string;
 };

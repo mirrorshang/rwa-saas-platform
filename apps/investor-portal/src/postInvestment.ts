@@ -7,7 +7,7 @@ export type Holding = { order: MockOrder; offering: Offering };
 export const ownHoldings = (orders: readonly MockOrder[], account: AccountRecord | null, channel: Channel, offerings: readonly Offering[]): Holding[] =>
   account ? orders.filter(order => orderVisibleTo(order, account, channel) && order.registration === 'confirmed').map(order => ({ order, offering: offerings.find(item => item.id === order.offeringId) })).filter((item): item is Holding => !!item.offering).sort((a, b) => b.order.updatedAt.localeCompare(a.order.updatedAt)) : [];
 export const holdingReconciliation = (holding: Holding) =>
-  holding.order.delivery === 'confirmed' ? 'Mock 数量匹配；法定对账待核实' : '登记与 Token 交付待对账';
+  holding.order.delivery === 'confirmed' ? '登记与凭证数量匹配；法定对账待核实' : '登记与凭证交付待对账';
 export const holdingNeedsReview = (holding: Holding) =>
   (!!holding.order.exception && holding.order.exception !== 'none') || (!!holding.order.refund && holding.order.refund !== 'none');
 export const maskedHolder = (account: AccountRecord) => {

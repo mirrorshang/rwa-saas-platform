@@ -48,7 +48,7 @@ function PrincipalSummary({ holding, event }: { holding: Holding; event?: MockDi
       <Metric label="剩余本金">{fixedMicro == null || paidMicro == null ? money(basis?.remainingCents) : microMoney(fixedMicro - paidMicro)}</Metric>
       <Metric label="本次偿还">{paidMicro != null ? microMoney(paidMicro) : amount == null ? '请在偿还记录中查看' : money(amount)}</Metric>
       <Metric label="核对时点">{formatted(issuerPaid ? event.actualAt : basis?.asOf)}</Metric>
-      <Metric label="依据状态">{issuerPaid ? '测试支付已记录，法律效力待核实' : basis ? '待正式核实' : '待核实，暂不能标记支付'}</Metric>
+      <Metric label="依据状态">{issuerPaid ? '付款记录已登记，法律效力待核实' : basis ? '待正式核实' : '待核实，暂不能标记支付'}</Metric>
     </div>
   </section>;
 }
@@ -59,7 +59,7 @@ export function HoldingsPanel({ channel, account }: { channel: Channel; account:
     {holdings.length ? <div className="record-list">{holdings.map(holding => <article className="content-panel holding-card" key={holding.order.id}>
       <p className="eyebrow">{holding.offering.issuerName} · {holding.offering.right}</p><h2>{holding.offering.title}</h2>
       {holdingNeedsReview(holding) && <p className="blocked-note">原订单有未决异常，当前权益和分配资格待核实。请查看订单或联系客服。</p>}
-      <div className="holding-metrics"><Metric label="登记份额（示例）">{holding.order.units}</Metric><Metric label="凭证交付">{holding.order.delivery === 'confirmed' ? '示例交付记录已确认' : '待核实'}</Metric><Metric label="当前可核余额">待核实</Metric><Metric label="法定权益对账">待核实</Metric></div>
+      <div className="holding-metrics"><Metric label="登记份额">{holding.order.units}</Metric><Metric label="凭证交付">{holding.order.delivery === 'confirmed' ? '交付记录已确认' : '待核实'}</Metric><Metric label="当前可核余额">待核实</Metric><Metric label="法定权益对账">待核实</Metric></div>
       <a className="text-link" href={holdingUrl(channel, holding.order.id)}>查看持仓详情 →</a>
     </article>)}</div> : <Empty title="暂无持仓" detail="完成法定权益登记后，您可在这里查看持仓。付款和凭证交付不能代替登记。" href={basePath(channel) + '/investments?tab=orders'} action="查看认购订单" />}
   </section>;
@@ -74,8 +74,8 @@ export function HoldingDetailPage({ channel, id }: { channel: Channel; id: strin
   return <main className="container inner-page"><div className="breadcrumb"><a href={root + '/investments?tab=holdings'}>我的持仓</a><span>/</span><span>持仓详情</span></div>
     <div className="page-head"><div><p className="eyebrow">{offering.issuerName} · {offering.right}</p><h1>{offering.title}</h1></div></div><ExampleNotice />
     {holdingNeedsReview(holding) && <p className="blocked-note">原订单存在异常或退款待核状态，暂不能领取收益。历史记录保留供核查；客服工单关闭不会改变权益状态。</p>}
-    <div className="record-layout"><div><section className="content-panel"><h2>法定权益</h2><div className="info-grid"><Metric label="持有人">{maskedHolder(account)}</Metric><Metric label="登记状态">示例登记记录已确认；真实登记待核实</Metric><Metric label="登记份额（示例）">{order.units}</Metric><Metric label="记录日期">{formatted(order.registeredAt)}</Metric></div><p>{rightGuidance(offering.right)}</p></section>
-      <section className="content-panel"><h2>权益凭证与对账</h2><p>Token 是权益凭证的技术交付形式，不自动等于完整法律权益。登记与凭证交付分别核对。</p><div className="info-grid"><Metric label="凭证交付">{order.delivery === 'confirmed' ? '示例交付记录已确认' : '待核实'}</Metric><Metric label="当前可核余额">待核实</Metric><Metric label="网络与合约">待核实</Metric><Metric label="法定权益对账">待核实</Metric><Metric label="锁定安排">{offering.lockup || '以项目文件为准'}</Metric><Metric label="转让限制">待核实，以有效权益文件为准</Metric></div></section>
+    <div className="record-layout"><div><section className="content-panel"><h2>法定权益</h2><div className="info-grid"><Metric label="持有人">{maskedHolder(account)}</Metric><Metric label="登记状态">登记记录已确认；法定登记效力待核实</Metric><Metric label="登记份额">{order.units}</Metric><Metric label="记录日期">{formatted(order.registeredAt)}</Metric></div><p>{rightGuidance(offering.right)}</p></section>
+      <section className="content-panel"><h2>权益凭证与对账</h2><p>Token 是权益凭证的技术交付形式，不自动等于完整法律权益。登记与凭证交付分别核对。</p><div className="info-grid"><Metric label="凭证交付">{order.delivery === 'confirmed' ? '交付记录已确认' : '待核实'}</Metric><Metric label="当前可核余额">待核实</Metric><Metric label="网络与合约">待核实</Metric><Metric label="法定权益对账">待核实</Metric><Metric label="锁定安排">{offering.lockup || '以项目文件为准'}</Metric><Metric label="转让限制">待核实，以有效权益文件为准</Metric></div></section>
       {offering.right === '债权' && <PrincipalSummary holding={holding} event={events.find(value => value.kind === 'principal' && value.state === 'paid')} />}
       <section className="content-panel"><h2>关联收益与偿还</h2>{events.length ? events.map(event => <p key={event.id}><a className="text-link" href={distributionUrl(channel, event.id)}>{distributionKindLabel(event.kind)} · {stateLabel(event.state)} →</a></p>) : <p>暂无关联分配记录。后续以有效分配依据为准。</p>}</section>
     </div><aside className="summary-card"><h2>下一步</h2><p><a className="text-link" href={orderDetailUrl(channel, order.id)}>查看来源订单 →</a></p><p><a className="text-link" href={root + '/disclosures'}>查看文件与披露 →</a></p><a className="button button-secondary" href={root + '/support?order=' + encodeURIComponent(order.id)}>联系客户支持</a></aside></div>

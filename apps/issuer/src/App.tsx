@@ -2168,9 +2168,9 @@ function FundsPage({
           title="收款与对账"
           description="投资者付款网络固定为 OP Mainnet / USDT；到账不等于已完成企业结算。"
           actions={
-            <Button variant="secondary" onClick={() => toast("对账任务已运行，无记录被自动更改")}>
+            <Button variant="secondary" disabled>
               <RefreshCcw size={16} />
-              运行对账
+              对账服务暂未开放
             </Button>
           }
         />
@@ -3099,12 +3099,12 @@ function CompanyPage({
               </div>
               <div className="address">
                 {w.address.slice(0, 10)}••••{w.address.slice(-8)}
-                <button
-                  onClick={() => {
-                    navigator.clipboard?.writeText(w.address);
-                    toast("钱包地址已复制");
-                  }}
-                >
+                <button aria-label="复制钱包地址" onClick={() => {
+                  if (!navigator.clipboard?.writeText) { toast("当前浏览器无法复制，请手动选择地址"); return; }
+                  void navigator.clipboard.writeText(w.address)
+                    .then(() => toast("钱包地址已复制"))
+                    .catch(() => toast("复制失败，请手动选择地址"));
+                }}>
                   <Copy size={14} />
                 </button>
               </div>
@@ -3275,12 +3275,7 @@ function Kyb({
         <div className="card submitted">
           <div className="card-title">
             <span>已提交资料摘要</span>
-            <Button
-              variant="secondary"
-              onClick={() => toast("已载入新版本草稿；历史提交不会被覆盖")}
-            >
-              创建更正版本
-            </Button>
+            <Button variant="secondary" disabled>更正版本服务暂未开放</Button>
           </div>
           <div className="detail-grid">
             <span>
@@ -5757,7 +5752,12 @@ function DrawerPanel({
               <DetailHero title={wallet.name} id={wallet.id} status={wallet.status} />
               <div className="address full">
                 {wallet.address}
-                <button onClick={() => toast("钱包地址已复制")}>
+                <button aria-label="复制钱包地址" onClick={() => {
+                  if (!navigator.clipboard?.writeText) { toast("当前浏览器无法复制，请手动选择地址"); return; }
+                  void navigator.clipboard.writeText(wallet.address)
+                    .then(() => toast("钱包地址已复制"))
+                    .catch(() => toast("复制失败，请手动选择地址"));
+                }}>
                   <Copy size={14} />
                 </button>
               </div>

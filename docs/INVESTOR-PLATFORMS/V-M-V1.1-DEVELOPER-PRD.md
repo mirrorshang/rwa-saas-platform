@@ -5,8 +5,8 @@
 ## 1. 获取候选代码与范围
 
 - 仓库：`https://github.com/mirrorshang/rwa-saas-platform`。
-- V/M 分支：`feat/v1.1-vm-investment-disclosure-and-spv`，审查入口 [PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)，Base `feat/vm-investor-platform-productization`。本地已验证检查点 `ca7ad16a3e26d06348f28169a6de34b33ba10f8b`；后续文案/文档提交以 PR 最新 HEAD 为准，切勿用 2026-11-27 旧 DEV-08 SHA 代替。
-- Issuer 同源分支：`feat/v1.1-issuer-investment-disclosure-and-spv`，[PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)；本地联测检查点 `8a46cf98566ff671026249ac4075007d45a87151`。两个分支保持独立，不把其中一个合并到另一个。
+- V/M 分支：`feat/v1.1-vm-investment-disclosure-and-spv`，审查入口 [PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)，Base `feat/vm-investor-platform-productization`。账户/订单外部结果隔离检查点 `a1ea2178ff009f03c900e80a4e277383cbee205a`；后续文案/文档提交以 PR 最新 HEAD 为准，切勿用 2026-11-27 旧 DEV-08 SHA 代替。
+- Issuer 同源分支：`feat/v1.1-issuer-investment-disclosure-and-spv`，[PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)；浏览器与控制台检查点 `c6cb8c90b204c643e286ee2969a09ed7ea5f750d`。两个分支保持独立，不把其中一个合并到另一个。
 - 核心 UI 在 `apps/investor-portal/src/redesign.tsx`、`SubscriptionPage.tsx`、`AccountPage.tsx`、`OrdersPage.tsx`、`PostInvestmentPage.tsx`、`InvestorContentPage.tsx`。`main.tsx` 为历史入口，实际构建入口以 `index.html` 为准。
 - 本轮只交付 PC 产品设计、可运行前端和隔离本地测试适配；生产 API、数据库、身份 Provider、法律签署、MPC/支付/合约/链、真实客服及 P 端前端均不在本 PR 内。
 

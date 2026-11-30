@@ -68,3 +68,20 @@
 住宅：Issuer 企业 A 发布 AED 住宅收益参与项目→V 可见→M 经单独申请及上架后可见→两端分别注册/KYC、认购、付款结果、登记与交付→Issuer 按固定快照处理 AED 净租金及两笔付款→两位投资者各看本人收益。债权：企业 B 发布固定 12% 合同利率债权→同样经 V/M 独立展示与双订单→Issuer 12 期付息、到期本金、清偿登记与 Token 处置→两端各看 12 期利息和独立本金。操作及证据见 Issuer 分支 `docs/V1.1/evidence/joint-dubai-20261130/`、`joint-debt-20261130/`。
 
 以上是前端产品流程验收。真实邮件/KYC、钱包、签署、付款、登记、文件原件和生产分配服务均未接入；测试控制台的外部结果不能作为真实交易凭证。若页面与本手册不符，以当前 PR 源码和执行日志记录差异，不能把未实现动作写成已完成。
+
+## 8. 页面截图与证据版本
+
+下表“本次联测”图片来自 Issuer PR #22 的同源真实 Chrome 操作，代表目前关联业务状态；“历史结构参考”来自 V/M 产品化阶段，页面字段与本手册仍须以当前 PR #23 实际构建为准，**不能作为本次最终视觉验收通过证据**。未列出本次联测截图的页面仍须在最终全站验收补拍。
+
+| 页面/状态 | 本次联测截图 | 历史结构参考 |
+| --- | --- | --- |
+| V 住宅详情、M 上架后详情 | [V 详情](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-dubai-20261130/15-v-same-source-before-listing.png)、[M 详情](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-dubai-20261130/18-m-same-source-listed.png) | [M 首页](../V1.1/evidence/vm-final/08-m-home-1440.png) |
+| M 未申请、暂停后的直达阻断 | [未申请](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-dubai-20261130/16-m-blocked-before-application.png)、[暂停](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-dubai-20261130/19-m-paused-blocked.png) | — |
+| V 债权详情与 M 上架 | [债权条款](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-debt-20261130/20-v-debt-contract-and-return.png)、[M 债权](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-debt-20261130/22-m-debt-after-listing.png) | — |
+| 账户概览、KYC、钱包 | — | [概览](audits/productization/14-account-overview-1440.png)、[KYC](audits/productization/15-kyc-1440.png)、[钱包](audits/productization/16-wallets-1440.png) |
+| 认购金额、付款请求、进度 | [金额](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-dubai-20261130/24-m-shared-capacity.png)、[付款](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-dubai-20261130/22-v-order-created.png)、[进度](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-dubai-20261130/23-v-order-fulfilled.png) | — |
+| 订单详情、持仓列表与详情 | — | [订单详情](audits/productization/28-order-detail-1440.png)、[持仓](audits/productization/29-holdings-1440.png)、[持仓详情](audits/productization/30-holding-detail-1440.png) |
+| 住宅收益、债权本息 | [V 住宅收益](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-dubai-20261130/36-v-issuer-paid-income.png)、[M 住宅收益](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-dubai-20261130/37-m-issuer-paid-income.png)、[V 债权本息](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-debt-20261130/37-v-debt-principal-and-interest.png)、[M 债权本息](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-issuer-investment-disclosure-and-spv/docs/V1.1/evidence/joint-debt-20261130/38-m-debt-principal-and-interest.png) | [领取处理中](audits/productization/62-claim-processing-1440.png) |
+| 消息、披露、客服 | — | [消息](audits/productization/34-messages-1440.png)、[文件](audits/productization/37-disclosure-document-1440.png)、[客服](audits/productization/39-support-1440.png) |
+
+本次真实浏览器日志分别覆盖住宅 39 页、债权 29 页，记录每页 URL、可见文字、Console Error 和横向溢出；两次结果均为 0 Error、0 溢出。该覆盖是两条主路径和部分状态，不能推定上表所有未补拍页面已完成最终视觉验收。

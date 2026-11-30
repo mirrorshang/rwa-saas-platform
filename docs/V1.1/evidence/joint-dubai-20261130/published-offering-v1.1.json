@@ -5,10 +5,10 @@
     "offeringId": "OFF-3001",
     "assetId": "AST-1001",
     "assetVersion": 1,
-    "instrumentId": "INS-cd3e26e7-5f90-4f9d-b4ad-1e115860af1c-V1",
+    "instrumentId": "INS-fec57981-d40a-43f1-8284-bffcf975c571-V1",
     "instrumentVersion": "v1",
-    "confirmedAt": "2026-11-30T14:46:04.232Z",
-    "publishedAt": "2026-11-30T14:46:06.353Z"
+    "confirmedAt": "2026-11-30T15:07:57.764Z",
+    "publishedAt": "2026-11-30T15:07:59.897Z"
   },
   "asset": {
     "name": "Dubai Marina Residence A",
@@ -110,8 +110,8 @@
   ],
   "documents": [
     {
-      "id": "FILE-1796049958177",
-      "name": "TEST-EVIDENCE-1796049958177-0.pdf",
+      "id": "FILE-1796051271680",
+      "name": "TEST-EVIDENCE-1796051271680-0.pdf",
       "category": "核心协议",
       "version": 1,
       "status": "可引用",
@@ -119,8 +119,8 @@
       "source": "Instrument"
     },
     {
-      "id": "FILE-1796049962060",
-      "name": "TEST-EVIDENCE-1796049962059-0.pdf",
+      "id": "FILE-1796051275552",
+      "name": "TEST-EVIDENCE-1796051275552-0.pdf",
       "category": "发行披露",
       "version": 1,
       "status": "可引用",

@@ -445,12 +445,18 @@ try {
   await goto(BASE + `/m/opportunities/${jointId}`);
   if (!(await evaluate("document.body.innerText.includes('页面或资产不可访问')"))) throw new Error('M appeared without application and approval');
   await checkPage('16-m-blocked-before-application', true);
+  await goto(BASE + '/m');
+  if (await evaluate("document.body.innerText.includes('Dubai Marina') || document.body.innerText.includes('城市住宅收益参与计划')")) throw new Error('M home included unapproved or legacy listing in joint mode');
+  await checkPage('16-m-home-before-listing', true);
   await goto(BASE + `/offerings/${dto.source.offeringId}`);
   await press('申请总投资者平台上架');
   await goto(BASE + '/test-console');
   if (!(await evaluate("document.body.innerText.includes('已申请 / 待审核')"))) throw new Error('M application not visible in independent console');
   await clickText('批准并上架');
   await checkPage('17-independent-listing-approved', true);
+  await goto(BASE + '/m');
+  if (!(await evaluate("document.body.innerText.includes('Dubai Marina') && !document.body.innerText.includes('城市住宅收益参与计划')"))) throw new Error('M home did not isolate approved joint listing');
+  await checkPage('18-m-home-after-listing', true);
   await goto(BASE + `/m/opportunities/${jointId}`);
   if (!(await evaluate("document.body.innerText.includes('AED 8500')"))) throw new Error('M did not show same Issuer AED net rent after independent listing');
   await checkPage('18-m-same-source-listed', true);

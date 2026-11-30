@@ -1,0 +1,44 @@
+# Issuer SaaS V1.1 工程师增量交接说明
+
+版本：2026-11-30，产品/UI 前端候选。本文件只说明 V1.1 相对 V1.0 的变化和接手位置；原有登录、企业、资产、发行、认购、资金、Token、收益等操作步骤继续参阅[Issuer SaaS V1.0 全流程操作手册](../Issuer%20SaaS%20V1.0%20全流程操作手册.md)，不在此重写。候选前端和本地联测均不等于正式业务服务。
+
+## 1. 从哪里拉取与阅读
+
+| 对象 | 工程师入口 |
+| --- | --- |
+| 仓库 | `https://github.com/mirrorshang/rwa-saas-platform` |
+| Issuer V1.1 | 分支 `feat/v1.1-issuer-investment-disclosure-and-spv`；[Draft PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)，Base `release/v1-engineering-handover-20261116`。本地已验证检查点 `8a46cf98566ff671026249ac4075007d45a87151`，审查时以 PR 最新 HEAD 为准。 |
+| V/M 配套前端 | 分支 `feat/v1.1-vm-investment-disclosure-and-spv`；[Draft PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)，Base `feat/vm-investor-platform-productization`。本地本金回显检查点 `ca7ad16a3e26d06348f28169a6de34b33ba10f8b`。两 PR 独立，不相互合并。 |
+| 产品依据 | [V1.1 PRD DELTA](V1.1-PRD-DELTA.md)、[变更清单](V1.1-CHANGELOG.md)、[页面矩阵](V1.1-UI-CHANGE-MATRIX.md)、[字段公开映射](V1.1-PUBLIC-FIELD-MAPPING.md)、[数据结构差异](V1.1-DATA-SCHEMA-DIFF.md)、[API 差异](V1.1-API-DIFF.md)、[候选 OpenAPI](V1.1-OPENAPI.yaml)。PR #21 的 R01～R06 决议及跨端补充 PRD 是本轮批准基线。 |
+
+在现有仓库执行 `git fetch origin` 后，分别检出上述远端分支并查看对应 Draft PR。若 PR 远端 HEAD 与本文件的本地检查点不一致，先以 PR 实际 HEAD 核对变更清单；本文件不宣称尚未推送的本地提交已在 GitHub 可拉取。V1.0 原冻结 SHA、`main` 和历史 PR 不改写。
+
+## 2. V1.1 改了什么
+
+| 主题 | Issuer 产品/UI 增量 | 关键实现位置 |
+| --- | --- | --- |
+| 六类底层资产 R01 | 住宅、写字楼、商铺、工业园/仓储物流、非上市普通股权、单笔企业借款债权分别录事实、证明与逐字段公开授权；住宅/单笔债权仍是当前可闭环类型，其余为资料草稿。住宅四类金额（约定价、估值、月租、净租）成对保存显式原币，净租 0 与未提供不同，历史 CNY 字段不改含义。 | `apps/issuer/src/App.tsx`、`v11AssetTemplates.ts`、`data.ts` |
+| 三类权益 R02 | 股权、债权、收益参与权各有独立字段与 Ready 校验；新版普通股不复用收益参与比例。权益总量与 Token 数量要求整数精确映射，修改关键文件或容量需重核。 | `v11Instrument.ts`、`App.tsx` |
+| 已有 SPV R03 | 显式“不涉及”或“已有”；已有 SPV 可承担多个获准角色，但法律主体、资产关系和注册/授权/权益证明必须一致。历史空值保留待核实，不自动解释为无 SPV。 | `v11Instrument.ts`、`v11PublishedDisclosure.ts` |
+| 回报与发行 R04 | 债权投资者合同固定利率与发行方预期回报分别披露；预期值可缺失、有依据的零或负值，不能用于实际付息。价格变更需重核测算。Offering 确认后固定资产、权益、价格、回报、风险、文件版本快照。 | `issuerModule01.ts`、`issuerModule02.ts`、`v11Disclosure.ts` |
+| 文件 R05 | 内部、公开、授权投资者权限分开；公开 DTO 只含获准字段与可引用文件，阅读/下载不等于签署。 | `v11PublishedDisclosure.ts`、`App.tsx` |
+| 跨端 R06 | Issuer 发布产生不可变 `1.1.0` 披露；V 读取同一版本，M 需独立申请/审批/上架才展示。固定披露与动态认购、容量和投后记录分离。 | `v11PublishedDisclosure.ts`、`jointTestState.ts`、`jointOrderSync.ts` |
+| 存续与分配 | 住宅按显式原币净租、手工输入本次 U 换算依据、固定 Record Date 持有人快照形成收益；不内置 AED 汇率。债权按 Actual/365 Fixed 生成月息，独立到期本金批次、支付、清偿名册及 Token 处置。本金不计收益。 | `issuerModule03.ts`、`issuerModule04.ts`、`issuerModule05.ts`、`jointTestState.ts` |
+
+V1.0 两条原闭环、旧版本字段语义和已发布快照保持兼容；新字段缺失时显示待核实，不从地理位置、合同租金、认购价或估值推断币种、净租、本金和收益。
+
+## 3. 工程接手时怎样使用前端与证据
+
+1. 在 Issuer 分支的 `apps/issuer` 安装锁定依赖后运行 `npm run dev`、`npm test` 和 `npm run build`（如本机无 npm，可直接运行 Node 下的测试/Vite 程序）。从现有 V1.0 手册熟悉企业/KYB、资产→权益→Offering→发行准备→任务核验→发布的顺序。
+2. V1.1 在资产页核对模板与授权字段；权益页核对法律主体、SPV 角色、证明及精确份额映射；Offering 页核对价格、最低额、期限、预期回报与文件；确认与发布后导出冻结披露 JSON。不要把草稿数据直接交给 V/M 展示。
+3. 从[本地操作增量](V1.1-OPERATION-GUIDE.md)及[候选升级方案](V1.0-TO-V1.1-MIGRATION.md)核对旧 v4 本地记录、缺失新字段、版本和文件引用。候选迁移方案不是已执行的生产数据库迁移。
+4. 同源隔离联测需先在两个独立工作树分别构建 Issuer（`vite build --base /issuer/`）和 V/M（`vite build --base /investor/`），宿主会读取两边 `dist`。再于 Issuer 工作树运行 `node docs/V1.1/joint-test-host.mjs`，打开 `http://127.0.0.1:8765/test-console`。浏览器业务操作仍通过 Issuer、V、M 页面点选；控制台只设外部审核/结果。住宅和债权证据分别见 `evidence/joint-dubai-20261130/`、`evidence/joint-debt-20261130/` 的 `run-log.json` 与截图。
+
+## 4. 已验证与尚不能交付为生产事实
+
+- 当前本地检查点的 Issuer 67 项单测、TypeScript 检查和 Vite 构建通过；候选 OpenAPI 保留 V1.0 原 75 路径，候选 77 路径、784 个引用及 5 份实际公开 DTO 样本通过结构校验。住宅 39 个、债权 29 个浏览器页面检查无 Console Error 与横向溢出。
+- 浏览器住宅案例：AED 10,000 合同月租、AED 8,500 已核月净租，以**测试人员本次输入** `1 U=4.25 AED` 得 2,000 U，双持有人各 1,000 U。债权案例：400,000 U 投资者名义本金、12% 合同利率、12 期利息 48,000 U、两笔各 200,000 U 的独立本金付款，最终名册权益及 Token 均为 0。V/M 分开显示利息与本金。
+- 本地测试宿主、localStorage、文件名样例、支付结果和 Sandbox 状态均不是生产权威服务。真实后端仓库/分支/DDL/接口、KYC/KYB、钱包、签署、资金、链上、文件原件和生产迁移仍未核实。Claim 结果回 Issuer、全量异常场景和全部正式页面文案仍待收口；不能仅凭主路径截图或单测宣布 V1.1 完成或发布。
+- P01～P18 总管理后台已有文档级 UI-Ready 规格，见[现有索引](../PLATFORM-ADMIN/README.md)；本轮不开发 P 前端，也不重写已获确认的 P 端 PRD。生产角色、法域、Provider、计费及指标口径等独立决策门仍保留。
+
+交接后工程师应以当前两个 Draft PR、批准 PRD 和实际服务现状逐项核对；未获产品/法务/安全批准的规则不得从本地模拟结果推定。两 PR 在产品负责人独立验收前保持 Draft/Open/Unmerged。

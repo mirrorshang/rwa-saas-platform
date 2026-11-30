@@ -1,6 +1,7 @@
 import { basePath, type Channel, type Offering } from './domain.ts';
 import type { AccountRecord } from './account.ts';
 import { orderVisibleTo, readAllOrders, type MockOrder } from './subscription.ts';
+import { loadJointPaidIncomes } from './jointIncome.ts';
 
 export type Holding = { order: MockOrder; offering: Offering };
 export const ownHoldings = (orders: readonly MockOrder[], account: AccountRecord | null, channel: Channel, offerings: readonly Offering[]): Holding[] =>
@@ -78,7 +79,7 @@ export const readAllDistributions = (): MockDistribution[] => {
       } else result.push(item);
     } catch { /* Ignore corrupt local Mock record. */ }
   }
-  return result;
+  return [...result, ...loadJointPaidIncomes(localStorage, typeof window === 'undefined' ? '' : window.location.hostname, readAllOrders())];
 };
 export const saveDistribution = (item: MockDistribution) => localStorage.setItem(distributionKey(item.id), JSON.stringify(item));
 export const ownDistributions = (items: readonly MockDistribution[], account: AccountRecord | null, channel: Channel, holdings: readonly Holding[]) =>

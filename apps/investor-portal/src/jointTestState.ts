@@ -7,8 +7,10 @@ export const JOINT_TEST_PUBLICATIONS = 'rwa-v11-joint-publications';
 export const JOINT_TEST_LISTINGS = 'rwa-v11-joint-listings';
 export const JOINT_TEST_APPLICATIONS = 'rwa-v11-joint-applications';
 
+export const isLoopbackHost = (hostname: string) => hostname === '127.0.0.1' || hostname === 'localhost';
+
 export const jointTestEnabled = (storage: Pick<Storage, 'getItem'>, hostname: string) =>
-  (hostname === '127.0.0.1' || hostname === 'localhost') && storage.getItem(JOINT_TEST_ENABLED) === '1';
+  isLoopbackHost(hostname) && storage.getItem(JOINT_TEST_ENABLED) === '1';
 
 type Envelope = { dto: unknown; sale: { status?: string; capacity?: number; businessDate?: string } };
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { actionState, assetGroup, basePath, canShowCompany, filterOfferings, investmentFacts, investmentPeriod, minimumUnits, parseChannel, priceU, visibleOfferings, type Channel, type Offering, type OpportunityFilters } from './domain';
+import { JOINT_TEST_APPLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_PUBLICATIONS, jointTestEnabled } from './jointTestState';
 import { offerings, issuers, publishedDisclosureError } from './data';
 import { activeAccount, saveAccount, withMpcResult, type KycStatus, type MpcStatus } from './account';
 import { AccountPage } from './AccountPage';
@@ -252,4 +253,7 @@ function App() {
   else content = <NotFound c={c} />;
   return <><Header c={c} />{content}<Footer c={c} /></>;
 }
+if (jointTestEnabled(localStorage, location.hostname)) window.addEventListener('storage', event => {
+  if (event.key === JOINT_TEST_PUBLICATIONS || event.key === JOINT_TEST_LISTINGS || event.key === JOINT_TEST_APPLICATIONS) location.reload();
+});
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

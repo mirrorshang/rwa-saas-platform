@@ -56,7 +56,7 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
       if (!Array.isArray(spv.roles) || !spv.roles.length || spv.roles.some(role => typeof role !== 'string' || !allowedRoles.includes(role)) || new Set(spv.roles).size !== spv.roles.length || spv.role !== spv.roles[0]) throw new Error('SPV 角色无效');
     }
     const schedule = object(right.schedule);
-    const approvedListing = channels.mListingApproved === true && (localListingDecisions ? locallyListedOnM(id, localListingDecisions) : approvedMListingIds.includes(id));
+    const approvedListing = localListingDecisions ? locallyListedOnM(id, localListingDecisions) : channels.mListingApproved === true && approvedMListingIds.includes(id);
     return {
       id, issuerId: slug, issuerSlug: slug, issuerName: optionalText(issuer.legalName) || '发行企业待核实',
       title: requiredText(offering, 'name'), category: category(requiredText(asset, 'subtype')), place: optionalText(asset.location) || '地区待披露',

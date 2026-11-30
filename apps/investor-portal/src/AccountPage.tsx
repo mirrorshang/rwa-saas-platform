@@ -3,6 +3,7 @@ import { basePath, type Channel } from './domain';
 import { activeAccount, emailError, newAccount, normalizeEmail, otpError, readAccount, safeAccountReturn, saveAccount, signOut, withDefaultWallet, withMpcResult, withOwnWallet, type AccountRecord, type KycStatus } from './account';
 import { TicketPanel } from './OrdersPage';
 import { issuers } from './data';
+import { jointTestEnabled } from './jointTestState';
 
 const labels: Record<KycStatus,string> = {
   'not-started':'未开始', processing:'认证中', supplement:'待补件', approved:'已通过',
@@ -16,7 +17,7 @@ const walletError = (value: string) => /^0x[0-9a-fA-F]{40}$/.test(value.trim()) 
 
 export function AccountPage({ channel, section }: { channel: Channel; section: string }) {
   const root = basePath(channel);
-  const demoMode = new URLSearchParams(location.search).get('demo') === '1';
+  const demoMode = new URLSearchParams(location.search).get('demo') === '1' || jointTestEnabled(localStorage, location.hostname);
   const channelName = channel.kind === 'm' ? '总投资者平台' : issuers[channel.issuerSlug as keyof typeof issuers]?.name || '企业投资者平台';
   const from = new URLSearchParams(location.search).get('from');
   const back = safeAccountReturn(channel,from);

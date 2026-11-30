@@ -3,6 +3,7 @@ import residence from './assets/residence.svg';
 import debt from './assets/debt.svg';
 import publishedSnapshot from './generated/published-offerings.json';
 import { loadPublishedDisclosures } from './publishedDisclosure.ts';
+import { jointTestEnabled, loadJointOfferings } from './jointTestState.ts';
 
 const legacyOfferings: Offering[] = [
   {
@@ -85,7 +86,12 @@ const legacyOfferings: Offering[] = [
   }
 ];
 const published = (() => {
-  try { return { offerings: loadPublishedDisclosures(publishedSnapshot, { residence, debt }), error: '' }; }
+  try {
+    const rows = typeof window !== 'undefined' && jointTestEnabled(localStorage, location.hostname)
+      ? loadJointOfferings(localStorage, { residence, debt })
+      : loadPublishedDisclosures(publishedSnapshot, { residence, debt });
+    return { offerings: rows, error: '' };
+  }
   catch (error) { return { offerings: [] as Offering[], error: error instanceof Error ? error.message : '披露数据无效' }; }
 })();
 export const publishedDisclosureError = published.error;

@@ -3,6 +3,7 @@ import { activeAccount, canSubmitSubscription, type WalletChoice } from './accou
 import { basePath, draftStorageKey, minimumUnits, priceU, quantityError, stepDisplayState, totalCents, type Channel, type Offering } from './domain.ts';
 import { mockDocumentText } from './legalDocs';
 import { advanceFulfillment, beginPayment, orderComplete, orderIsExpired, orderVisibleTo, readAllOrders, remainingUnits, reserveOrder, resolvePayment, saveOrder, type MockOrder } from './subscription.ts';
+import { jointTestEnabled } from './jointTestState';
 
 const names = ['确认认购','法律文件确认','钱包付款','交易进度'] as const;
 const slugs = ['quote','documents','payment','progress'] as const;
@@ -10,7 +11,7 @@ const docId = (name:string,version:string) => name + '@' + version;
 const stageText = (stage: 'pending'|'confirmed'|'unknown', done: string) => stage === 'confirmed' ? done+' · Mock' : stage === 'unknown' ? '待核实 · Mock' : '未开始 · Mock';
 
 export function SubscriptionPage({ channel, offering, step, scenario }: { channel:Channel; offering:Offering; step:number; scenario:string }) {
-  const demoMode = new URLSearchParams(location.search).get('demo') === '1';
+  const demoMode = new URLSearchParams(location.search).get('demo') === '1' || jointTestEnabled(localStorage, location.hostname);
   const account = activeAccount(channel);
   const root = basePath(channel);
   const detailUrl = root + '/opportunities/' + offering.id;

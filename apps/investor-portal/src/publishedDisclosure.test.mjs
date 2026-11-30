@@ -83,7 +83,7 @@ test('本地 Listing 各状态只在已批准且上架成功时放行 M，V 保�
   }
   assert.equal(locallyListedOnM(id, [{ offeringId: id, channel: 'M', review: '已批准', publication: '已上架' }, { offeringId: id, channel: 'M', review: '已批准', publication: '已上架' }]), false);
   item.channels.mListingApproved = false;
-  assert.equal(loadPublishedDisclosures([item], images, [], [{ offeringId: id, channel: 'M', review: '已批准', publication: '已上架' }])[0].listing, 'pending');
+  assert.equal(loadPublishedDisclosures([item], images, [], [{ offeringId: id, channel: 'M', review: '已批准', publication: '已上架' }])[0].listing, 'active');
 });
 
 test('同一 Offering 编号在不同发行企业隔离，M 许可不能跨企业复用', () => {

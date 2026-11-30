@@ -88,3 +88,8 @@
 - 独立 `/test-console` 增加对**已经由投资者正常收益详情发起、仍在 processing 且带原 requestId** 的 Claim 注入 paid/failed/unknown。守卫要求显式联合会话、精确事件存储键、领取方法和非本金事件；终态不可重写，也不生成分配事件或新请求。控制台保留原请求 ID，正式页面仍用用户可读结果。针对成功/失败/未知、禁用会话、缺原请求、本金事件及重复注入，`node --test docs/V1.1/joint-test-console.test.mjs` 为 2/2 PASS；`git diff --check` PASS。
 - 当前 Issuer 的同源收益投影只回显已实际支付记录，**不会产生待领取 Claim 事件，也没有 Claim 结果回 Issuer 的权威关联**。因此 S03 Claim 结果注入只是对既有 V/M 本地申请的受控测试能力，不能把 S06 Claim 跨端闭环标为完成；真实服务和失败重试产品规则仍待独立批准。
 - 新增 `V1.1-TEST-CONSOLE-GUIDE.md`，逐步写明双工作树构建、必填的 V/M dist 参数、会话隔离、Issuer 与独立控制台职责、住宅/债权复现和控制台未完成项。V/M 使用手册已链接本次实际截图及历史结构参考，并明确未补拍页面不是最终视觉验收证据。Docs-only Draft PR #24 已逐 ID 核对原 V1.5 42 项，P01～P18 已确认 UI-Ready 无需重写。
+
+## 控制台状态备份与重置（2026-11-30）
+
+- 独立 `/test-console` 新增受限 JSON 导出、导入和重置。只处理 `rwa-v11-joint-*`、Issuer 状态、`rwa-mock-*` 与 V/M 草稿/会话等联测键，不触碰其他应用键；导入文件版本和键范围须检查，10 MB 上限，导入及重置需用户明确确认。导出/导入不含启用标记，导入后须重新手动启用，避免备份自动恢复写权限。
+- `node --test docs/V1.1/joint-test-console.test.mjs`：3/3 PASS，覆盖 Claim 原请求/终态、停用会话、状态备份恢复、无关键保留及重新启用门槛。`git diff --check` PASS。本次未改 Issuer/V/M 正常业务流程，未重复运行 68 页浏览器主路径；浏览器中真实文件选择/保存体验仍待页面级验收。

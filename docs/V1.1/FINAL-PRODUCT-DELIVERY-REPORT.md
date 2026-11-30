@@ -1,0 +1,72 @@
+# RWA SaaS V1.1 最终产品与前端交付候选报告
+
+日期：2026-11-30。结论：**候选已提交，未达到全部 S00～S11 验收通过**。本轮仅交付产品设计、PC UI、隔离本机联测与工程交接；真实服务接入和正式冻结不在本轮。按剩余事项的粗略工作量估计约 **82%**，这不是验收通过率。
+
+## A. S00～S11 完成矩阵
+
+| 阶段 | 实际结果 | 证据与剩余事项 |
+| --- | --- | --- |
+| S00 基线审计 | 部分完成 | 已核三条 Draft PR、冻结 PRD/DEC 和版本边界；全量页面/按钮清单尚未逐项签收。 |
+| S01 FINAL-FIX | 部分完成 | 候选 OpenAPI 75 条原路径保留、77 条候选路径、784 个引用与 5 份 DTO 结构校验已通过；全部异常反例未逐项复核。 |
+| S02 正式页面 UX | 部分完成 | 正常 Issuer 页面移除示例填充、虚构文件按钮和直接改 KYB/套餐的测试动作；两条主路径业务页未检出 Mock。其余业务页仍需最终逐页核对。 |
+| S03 测试控制台与共享数据 | 部分完成 | 显式 loopback 独立控制台、Issuer 测试辅助、状态备份/重置、发布与 M Listing、共享容量、两端订单和已付收益/本金投影可用；一键完整场景、全部外部异常结果与 Claim 回流未全覆盖。 |
+| S04 Issuer 浏览器 | 部分完成 | 本轮两条主路径采集 43 张 Issuer 页面状态截图、11 个去重 URL；其他操作和异常态未覆盖全站。 |
+| S05 V/M 浏览器 | 部分完成 | V 27 张/26 个去重 URL，M 21 张/13 个去重 URL；账户、订单、持仓、消息、披露、客服等当前页已补拍；详情与异常态未全覆盖。 |
+| S06 同源闭环 | 部分完成 | 住宅、债权两条发行→Listing→双订单→持有人→Issuer 直接支付→V/M 回显通过；Claim 发起与原 Issuer 事件回写未完成。 |
+| S07 视觉/控件 | 部分完成 | 关键 Issuer 页采样 1280/1440/1920；最终 94 张页面状态截图均无横向溢出，代表页已目视检查；全站字段、按钮及全部空/错态未逐项验收。 |
+| S08 手册 | 按用户调整后主要完成 | 沿用 Issuer V1.0 手册，新增 Issuer V1.1 增量交接；V/M 完整使用手册、开发 PRD、测试控制台指南已提供。Claim 未决状态以限制说明。 |
+| S09 Platform Admin | 文档级 UI-Ready 已核 | P01～P18 现有 PRD、完整性审计与索引可交给工程师做 UI/Mock；未开发 P 前端，生产权限和指标口径仍有决策门。 |
+| S10 V1.5/V2.0 | 候选已交付 | Docs-only PR #24 对原 V1.5 42/42 历史 ID 逐项归属；V2/V3/TBD 原批准池未改。 |
+| S11 工程交付 | 候选已提交、最终验收未完成 | 三条 PR 均 Draft/Open/Unmerged；本报告、泳道图、文件索引与已验证 SHA 已记录。 |
+
+## B. 三端页面验收口径
+
+最终浏览器运行记录 [住宅日志](evidence/joint-dubai-20261130/run-log.json) 65 张页面状态截图、[债权日志](evidence/joint-debt-20261130/run-log.json) 29 张，总计 94；其中 Issuer 43、V 27、M 21、独立控制台 3。去重 URL 分别为 Issuer 11、V 26、M 13、控制台 1；同一 URL 下不同 Tab、弹窗和业务状态单独截图。以上是**实测覆盖**，不等于应用全量页面总数。
+
+最终运行结果：Console Error 0、横向溢出 0、正常业务页 `Mock`/`MOCK` 文本命中 0；M 审批前首页空态、审批后仅当前 Issuer 项目和暂停直达阻断已核。最终证据中无未解决的浏览器脚本 FAIL。**BLOCKED/NOT VERIFIED**：全部异常态、每个表单按钮及详情页全量、领取链路、真实文件内容/下载、生产服务。不能把 94 张截图换算为全站通过率。
+
+## C. 同源跨端闭环
+
+两套虚构迪拜企业在同一浏览器的**隔离运行**中分别创建；两个运行都从本地空状态开始，所以 `OFF-3001` 等序号可重复，不能混认为同一项目。两条完整时序见[业务泳道图](V1.1-JOINT-BUSINESS-FLOW.md)。
+
+| 链路 | 关联证据 | 投后终态 |
+| --- | --- | --- |
+| 住宅 | `Dubai Property A LLC` → `AST-1001` v1 → `INS-…` v1 → `OFF-3001` → `PUB-OFF-3001`；V/M 原订单分别回流为 `ORD-3001`/`ORD-3002`，两名持有人共 200 Token；`RPT-3001` → `HSP-3001` → `DST-1001` | AED 8,500 已核净租，联测人员手工输入 `1 U = 4.25 AED`，形成 2,000 U；两笔 `DPA-3001/3002` 各付 1,000 U，V/M 各看本人事件。 |
+| 债权 | `Dubai Debt B LLC` → `AST-1001` v1 → `INS-…` v1 → `OFF-3001` → `PUB-OFF-3001`；两笔原订单各 2,000 Token/200,000 U 法定本金，`DSC-OFF-3001` 形成 12 期 | Actual/365 Fixed、合同年利率 12%；24 笔持有人利息合计 48,000 U；独立 `DST-1013` 本金批次两笔各 200,000 U，清偿后持有人权益及 Token 为 0。发行方预期 8%～10% 不参与计息。 |
+
+公开 DTO SHA-256：住宅 `4841A322605DCEA6ECE3D47462F5DC0D97C0AFFDCC3CA4F9B962EFF16F48D096`，债权 `F68158501EEE83CFE1447115EE1DE70504B4C5FC25810C9733E33EBBAC58DDF9`。文件在各自证据目录。浏览器 ID/时间有随机成分；这些哈希只对应下述测试证据提交 `bb230bba296dbc47d50b1db7944698a50b8a66fb`。
+
+## D. 手册与工程取码
+
+| 内容 | 入口 |
+| --- | --- |
+| Issuer V1.0 原全流程手册 | [既有手册](../Issuer%20SaaS%20V1.0%20全流程操作手册.md)；按用户要求不重写。 |
+| Issuer V1.1 增量与工程升级 | [交接说明](ISSUER-V1.1-ENGINEERING-HANDOFF.md)、[升级清单](V1.0-TO-V1.1-ENGINEERING-UPGRADE-CHECKLIST.md)、[本地操作增量](V1.1-OPERATION-GUIDE.md)。 |
+| V/M 投资者 | [完整使用手册](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-vm-investment-disclosure-and-spv/docs/INVESTOR-PLATFORMS/V-M-V1.1-USER-MANUAL.md)、[开发 PRD](https://github.com/mirrorshang/rwa-saas-platform/blob/feat/v1.1-vm-investment-disclosure-and-spv/docs/INVESTOR-PLATFORMS/V-M-V1.1-DEVELOPER-PRD.md)。 |
+| 联测 | [独立控制台指南](V1.1-TEST-CONSOLE-GUIDE.md)、[联合业务泳道图](V1.1-JOINT-BUSINESS-FLOW.md)、[执行日志](FINAL-PRODUCT-DELIVERY-EXECUTION-LOG.md)。 |
+
+## E. 总管理后台 P
+
+现有[产品设计完整性审计](../Platform%20Admin%20V1.0%20产品设计完整性审计报告.md)和[页面索引](../PLATFORM-ADMIN/README.md)逐页覆盖 P01～P18，文档级 UI-Ready 已获确认，本轮无需改写。P 端仅产品设计和 UI/Mock 工程依据，**没有开发 P 前端**；真实审核、上架、资金、权限和指标口径未验收。
+
+## F. V1.5/V2.0 规划
+
+[Docs-only PR #24](https://github.com/mirrorshang/rwa-saas-platform/pull/24) 的[原 ID 对照表](https://github.com/mirrorshang/rwa-saas-platform/blob/codex/v11-final-product-docs-20261130/docs/V1.5/V1.0-V1.1-V1.5-REQUIREMENT-RECONCILIATION.md)覆盖 42/42：4 项 V1.5 前端剩余、18 项前端部分完成、11 项生产服务依赖、9 项待产品确认。每项保留原历史 ID；[现行 V1.5 剩余 PRD](https://github.com/mirrorshang/rwa-saas-platform/blob/codex/v11-final-product-docs-20261130/docs/V1.5/V1.5-REMAINING-SCOPE-PRD.md)只整理已规划范围。V2/V3/TBD 保持原已批准池，未在本轮新增功能。
+
+## G. GitHub 与验证版本
+
+仓库：`mirrorshang/rwa-saas-platform`。工程师分别 `git fetch origin`，按表中分支检出；三个 PR **Draft/Open/Unmerged**，未改 `main`、冻结 V1.0 release 或历史 PR。
+
+| 范围 | 分支 / PR / Base | 已推送检查点与验证 |
+| --- | --- | --- |
+| Issuer 代码与联测证据 | `feat/v1.1-issuer-investment-disclosure-and-spv` / [#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22) / `release/v1-engineering-handover-20261116` | UI 代码 `712409418c86b41879da3182ea8317cfd932a1d2`；最终脚本/运行证据 `bb230bba296dbc47d50b1db7944698a50b8a66fb`。Issuer TypeScript、Vite 构建通过；此前 67/67 单测已通过，本轮纯文案及证据未重复全量单测。 |
+| V/M 当前前端 | `feat/v1.1-vm-investment-disclosure-and-spv` / [#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) / `feat/vm-investor-platform-productization` | 最终代码与手册 `9c7f898f201ea3797fc31bdde26c5a95f0d3e8eb`；TypeScript、Vite 构建及上述 94 张页面状态截图通过；此前 80/80 单测已通过，未因小范围来源隔离重复全量单测。 |
+| P 与未来版本文档 | `codex/v11-final-product-docs-20261130` / [#24](https://github.com/mirrorshang/rwa-saas-platform/pull/24) / `docs/vm-issuer-cross-platform-addendum-20261128` | `d8c28ce4746dfc0f05152730050a10569c5b6fb7`；42/42 ID 对照和 `git diff --check` 已通过。 |
+
+本报告与最终文件索引是**后续纯文档提交**；其 SHA 以 PR #22 最新 HEAD 为准，不反向写入已固定的运行证据，避免自引用。
+
+## H. 剩余阻断及生产限制
+
+**产品/UI 尚未完成**：Claim 的可领取事件如何从 Issuer 直接支付模型产生、失败/Unknown 与原请求回写规则尚待产品确认；全站异常反例、所有正常页的字段/按钮/空态/错态及截图尚未全量签收；独立控制台尚未提供原要求的完整一键场景和全部异常注入。这些必须继续作为待办，不能宣布 V1.1 全部通过。
+
+**生产服务未接入，单列为工程依赖**：权威身份/KYB/KYC、权限、真实文件/签署、钱包、USDT 支付与退款、持有人法定登记、链上部署/交付、分配与 Claim、数据库迁移及真实 P 审批。当前 localStorage、本机事件和测试文件名均不构成真实交易、法律或安全凭据。

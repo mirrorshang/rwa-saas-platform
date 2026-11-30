@@ -85,9 +85,10 @@ const legacyOfferings: Offering[] = [
     documents: [{ name: '风险披露', version: 'Mock v1.0' }]
   }
 ];
+const jointMode = typeof window !== 'undefined' && jointTestEnabled(localStorage, location.hostname);
 const published = (() => {
   try {
-    const rows = typeof window !== 'undefined' && jointTestEnabled(localStorage, location.hostname)
+    const rows = jointMode
       ? loadJointOfferings(localStorage, { residence, debt })
       : loadPublishedDisclosures(publishedSnapshot, { residence, debt });
     return { offerings: rows, error: '' };
@@ -95,7 +96,7 @@ const published = (() => {
   catch (error) { return { offerings: [] as Offering[], error: error instanceof Error ? error.message : '披露数据无效' }; }
 })();
 export const publishedDisclosureError = published.error;
-export const offerings: Offering[] = [...legacyOfferings, ...published.offerings];
+export const offerings: Offering[] = jointMode ? published.offerings : [...legacyOfferings, ...published.offerings];
 export const issuers = {
   harbor: { name: '海岚资产', legal: '海岚资产管理有限公司（演示）', region: '中国 · 上海（演示）', business: '不动产资产管理与运营（演示）', disclosure: '登记与 KYB 材料尚未授权公开', intro: '专注于住宅物业资产管理与长期运营。本页企业信息为示例内容。' },
   cedar: { name: '杉衡资本', legal: '杉衡资本管理有限公司（演示）', region: '中国 · 深圳（演示）', business: '企业融资与权益投资（演示）', disclosure: '登记与 KYB 材料尚未授权公开', intro: '关注企业融资与资产权益项目。本页企业信息为示例内容。' }

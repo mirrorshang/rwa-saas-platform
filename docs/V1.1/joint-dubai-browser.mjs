@@ -229,8 +229,8 @@ async function publicAssetFact(label) {
   await sleep(100);
 }
 async function demo() {
-  const ok = await evaluate(`(() => { const el=Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('演示控制台')); if(!el)return false; el.click(); return true; })()`);
-  if (!ok) throw new Error('Demo console missing');
+  const ok = await evaluate(`(() => { window.dispatchEvent(new Event('rwa-v11-open-test-assist')); return true; })()`);
+  if (!ok) throw new Error('Test assist event failed');
   await sleep(200);
 }
 async function demoStep(label) {

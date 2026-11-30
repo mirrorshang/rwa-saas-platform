@@ -5,10 +5,10 @@
     "offeringId": "OFF-3001",
     "assetId": "AST-1001",
     "assetVersion": 1,
-    "instrumentId": "INS-21c883c4-207c-47e8-a0e1-50a019327572-V1",
+    "instrumentId": "INS-427a1769-7b05-4a0b-bf43-87534de56ec8-V1",
     "instrumentVersion": "v1",
-    "confirmedAt": "2026-11-30T08:57:02.217Z",
-    "publishedAt": "2026-11-30T08:57:03.987Z"
+    "confirmedAt": "2026-11-30T09:45:28.610Z",
+    "publishedAt": "2026-11-30T09:45:30.365Z"
   },
   "asset": {
     "name": "Dubai Business Bay Corporate Loan B",
@@ -102,7 +102,7 @@
   ],
   "documents": [
     {
-      "id": "FILE-MOCK-1796029013688",
+      "id": "FILE-MOCK-1796031920152",
       "name": "DEMO_Investor_Debt_Agreement.pdf",
       "category": "核心协议",
       "version": 1,
@@ -111,7 +111,7 @@
       "source": "Instrument"
     },
     {
-      "id": "FILE-MOCK-1796029020141",
+      "id": "FILE-MOCK-1796031926565",
       "name": "DEMO_Offering_Risk_Disclosure.pdf",
       "category": "发行披露",
       "version": 1,

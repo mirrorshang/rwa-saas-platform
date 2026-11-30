@@ -93,3 +93,8 @@
 
 - 独立 `/test-console` 新增受限 JSON 导出、导入和重置。只处理 `rwa-v11-joint-*`、Issuer 状态、`rwa-mock-*` 与 V/M 草稿/会话等联测键，不触碰其他应用键；导入文件版本和键范围须检查，10 MB 上限，导入及重置需用户明确确认。导出/导入不含启用标记，导入后须重新手动启用，避免备份自动恢复写权限。
 - `node --test docs/V1.1/joint-test-console.test.mjs`：3/3 PASS，覆盖 Claim 原请求/终态、停用会话、状态备份恢复、无关键保留及重新启用门槛。`git diff --check` PASS。本次未改 Issuer/V/M 正常业务流程，未重复运行 68 页浏览器主路径；浏览器中真实文件选择/保存体验仍待页面级验收。
+
+## Issuer 测试辅助入口从普通页面隔离（2026-11-30）
+
+- `apps/issuer/src/App.tsx` 的侧栏及空企业工作台不再在普通页面显示“演示控制台/载入演示场景”；仅 loopback 的显式 `/issuer?test=1` 可见测试辅助入口。独立 `/test-console` 提供该链接。联合浏览器脚本在显式已启用会话中通过测试事件打开原辅助面板，正常 Issuer 截图不带入口。
+- Issuer `tsc --noEmit` 与 `vite build --base /issuer/` PASS。真实 Chrome 重新走住宅 39 页、债权 29 页，均 0 Console Error、0 横向溢出；日志中 Issuer 业务页出现“演示控制台”入口的页数为 0。住宅收益和债权 12 期利息/独立本金主路径仍完成。该检查仅证明入口隔离和主路径；面板内部控制项尚未完全迁到独立控制台，普通业务页其他开发文案仍待逐页清理。

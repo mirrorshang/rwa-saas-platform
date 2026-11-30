@@ -511,6 +511,7 @@ function Restricted({ state, goKyb }: { state: AppState; goKyb: () => void }) {
 
 function App() {
   const initialRoute = parseRoute();
+  const testAssistEntry = ['127.0.0.1', 'localhost'].includes(window.location.hostname) && new URLSearchParams(window.location.search).get('test') === '1';
   const [initialLoad] = useState(() => loadIssuerState(localStorage, emptyState));
   const lastStoredRaw = useRef<string | null>(initialLoad.source === "v4" ? initialLoad.readRaw || null : null);
   const [state, setState] = useState<AppState>(() => refreshSandboxSale(initialLoad.state, initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));
@@ -544,6 +545,12 @@ function App() {
     update();
     window.addEventListener('storage', update);
     return () => window.removeEventListener('storage', update);
+  }, []);
+  useEffect(() => {
+    if (!jointTestEnabled(localStorage, window.location.hostname)) return;
+    const open = () => setDemoOpen(true);
+    window.addEventListener('rwa-v11-open-test-assist', open);
+    return () => window.removeEventListener('rwa-v11-open-test-assist', open);
   }, []);
   useEffect(() => {
     if (!tab) setTab(tabDefaults[module]);
@@ -734,17 +741,17 @@ function App() {
           })}
         </nav>
         <div className="sidebar-bottom">
-          <button className="demo-entry" onClick={() => setDemoOpen(true)}>
+          {testAssistEntry && <button className="demo-entry" onClick={() => setDemoOpen(true)}>
             <Sparkles size={17} />
             <span>
               <b>演示控制台</b>
               <small>{state.scenario}</small>
             </span>
-          </button>
+          </button>}
           <div className="user">
             <div className="avatar">DE</div>
             <div>
-              <b>demo@rwa.example</b>
+              <b>企业管理员</b>
               <small>{state.company?.name || "尚未创建企业"}</small>
             </div>
             <ChevronDown size={14} />
@@ -801,7 +808,7 @@ function App() {
           ) : (
             <>
               {module === "dashboard" && (
-                <Dashboard state={state} go={go} openDemo={() => setDemoOpen(true)} />
+                <Dashboard state={state} go={go} openDemo={() => setDemoOpen(true)} showTestAssist={testAssistEntry} />
               )}
               {module !== "dashboard" && restricted && module !== "company" ? (
                 <Restricted state={state} goKyb={() => go("company", "企业资料与 KYB")} />
@@ -992,16 +999,18 @@ function Dashboard({
   state,
   go,
   openDemo,
+  showTestAssist,
 }: {
   state: AppState;
   go: (m: ModuleId, t?: string) => void;
   openDemo: () => void;
+  showTestAssist: boolean;
 }) {
   if (!state.company)
     return (
       <div>
         <div className="welcome-top">
-          <span>demo@rwa.example</span>
+          <span>企业管理员</span>
           <Status value="已登录" />
         </div>
         <section className="onboarding-hero">
@@ -1017,10 +1026,10 @@ function Dashboard({
               <Button onClick={() => go("company", "企业资料与 KYB")}>
                 创建并认证企业 <ArrowRight size={16} />
               </Button>
-              <Button variant="secondary" onClick={openDemo}>
+              {showTestAssist && <Button variant="secondary" onClick={openDemo}>
                 <Sparkles size={16} />
                 载入演示场景
-              </Button>
+              </Button>}
             </div>
             <div className="trust-row">
               <span>

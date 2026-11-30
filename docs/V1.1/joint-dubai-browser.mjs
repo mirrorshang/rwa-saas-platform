@@ -215,12 +215,65 @@ async function field(label, value) {
   if (!ok) throw new Error('Field missing: ' + label);
   await sleep(150);
 }
-async function allFileButtons() {
-  const count = await evaluate(`document.querySelectorAll('.file-upload-field button').length`);
-  for (let index = 0; index < count; index += 1) {
-    await evaluate(`document.querySelectorAll('.file-upload-field button')[${index}].click()`);
+async function uploadFiles(all = false) {
+  const count = await evaluate(`document.querySelectorAll('.file-upload-field input[type="file"]').length`);
+  if (!count) throw new Error('No business file input found');
+  for (let index = 0; index < (all ? count : 1); index += 1) {
+    const selected = await evaluate(`(() => {
+      const input = document.querySelectorAll('.file-upload-field input[type="file"]')[${index}];
+      if (!input) return false;
+      const extension = input.accept.includes('.pdf') ? 'pdf' : 'png';
+      const files = new DataTransfer();
+      files.items.add(new File(['Joint browser test evidence'], 'TEST-EVIDENCE-' + Date.now() + '-' + ${index} + '.' + extension, { type: extension === 'pdf' ? 'application/pdf' : 'image/png' }));
+      input.files = files.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    })()`);
+    if (!selected) throw new Error('Business file selection failed: ' + index);
     await sleep(100);
   }
+}
+async function fillFields(entries) {
+  for (const [label, value] of entries) await field(label, value);
+}
+async function residentialAssetFacts() {
+  await fillFields([
+    ['户型', '两室一厅一卫'], ['建筑面积', '80'], ['住宅用途', '普通住宅'],
+    ['当前使用状态', '已出租'], ['权利性质', '所有权'], ['评估日期', '2026-11-28'],
+    ['租金频率', '按月'], ['租约开始', '2026-10-01'], ['租约结束', '2027-09-30'],
+  ]);
+}
+async function debtAssetFacts() {
+  await fillFields([
+    ['合同签订日', '2026-10-01'], ['合同本金 U', '400000'], ['未偿本金 U', '400000'],
+    ['未偿余额核对时点', '2026-11-28'], ['起息日', '2026-12-01'],
+    ['还本方式', '到期一次还本'], ['履约状态', '正常履约'],
+    ['债权估值 U', '400000'], ['估值基准日', '2026-11-28'],
+  ]);
+}
+async function residentialRightTerms() {
+  await fillFields([
+    ['权益结构名称', 'Dubai Marina 住宅租金收益参与权'],
+    ['法律责任 / 偿付主体', 'Dubai Property A LLC'],
+    ['投资者取得的权利描述', '住宅实际可分配租金收益参与权，不转移房产产权'],
+    ['收益来源', '该住宅租赁合同下实际收到的可分配租金'],
+    ['收益参与比例', '100'], ['分配频率', '每月'],
+    ['可分配收益计算口径', '实际收入扣除约定成本和税费后核实'],
+    ['到期安排', '权益期限终止，待合法清算；不承诺返还本金'],
+    ['投资者权益起始日', '2026-10-01'], ['投资者权益到期日', '2027-09-30'],
+    ['法定权益总量', '25000'], ['Token 最大份数', '25000'],
+  ]);
+}
+async function debtRightTerms() {
+  await fillFields([
+    ['权益结构名称', 'Dubai Business Bay 固定利率债权'],
+    ['法律责任 / 偿付主体', 'Dubai Debt B LLC'],
+    ['投资者取得的权利描述', '发行企业对投资者承担独立的固定利率债权偿付义务'],
+    ['投资者本金总额 U', '400000'], ['计息方式', 'Actual/365 Fixed'],
+    ['本金偿还方式', '到期一次还本金'], ['债务人', 'Dubai Borrower C LLC（虚构）'],
+    ['投资者权益起始日', '2026-12-01'],
+    ['法定权益总量', '400000'], ['Token 最大份数', '4000'],
+  ]);
 }
 async function publicFile(label) { await setSelect(`select[aria-label="${label}"]`, '公开'); }
 async function publicAssetFact(label) {
@@ -264,11 +317,11 @@ try {
   await goto(BASE + '/issuer');
   await capture('01-initial-1440');
   await press('创建并认证企业');
+  await demo(); await press('填充资料');
   await field('法定企业名称', 'Dubai Property A LLC');
   await field('注册国家 / 地区', '阿联酋迪拜');
   await field('注册编号', 'TEST-UAE-DXB-A-001');
   await field('注册地址', 'Dubai Marina, Dubai, UAE（虚构测试地址）');
-  await demo(); await press('填充资料');
   await press('保存并继续');
   await field('主营业务简介', '迪拜住宅物业持有与租赁运营；本企业及资料均为虚构测试数据。');
   await press('保存并继续');
@@ -287,7 +340,7 @@ try {
   await capture('02-portal-1440');
   await press('资产与发行');
   await press('创建资产');
-  await press('填充示例空字段');
+  await residentialAssetFacts();
   await field('资产名称', 'Dubai Marina Residence A');
   await field('所在地', 'Dubai Marina, Dubai, UAE');
   await field('物业详细地址', 'Marina Walk, Tower A, Unit 1201, Dubai, UAE（虚构测试地址）');
@@ -308,7 +361,7 @@ try {
   await publicAssetFact('净租金核算期间');
   await publicAssetFact('净租金核对日期');
   await publicAssetFact('使用状态');
-  await allFileButtons();
+  await uploadFiles(true);
   await capture('03-residential-asset-form-1440');
   await press('保存资产草稿');
   await demo(); await demoStep('扫描当前待处理文件'); await closeDemo();
@@ -323,8 +376,8 @@ try {
   if (reopenedResidential?.details?.netRentAmount !== '8500' || reopenedResidential?.details?.netRentCurrency !== 'AED' || reopenedResidential?.details?.netRentPeriod !== '2026-11' || reopenedResidential?.details?.netRentCheckedAt !== '2026-11-28') throw new Error('F01 residential fields lost after reentry');
   await capture('04-residential-reentered-1440');
   await press('配置该资产的权益结构');
-  await press('填充示例空条款');
-  await click('.file-upload-field button');
+  await residentialRightTerms();
+  await uploadFiles();
   await publicFile('权益文件公开权限');
   await evaluate(`(() => { const label=Array.from(document.querySelectorAll('label.field')).find(x=>x.innerText.includes('是否涉及已有 SPV')); const select=label?.querySelector('select'); if(!select) throw new Error('SPV selector missing'); select.value='不涉及'; select.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
   await evaluate(`(() => { const input=Array.from(document.querySelectorAll('label')).find(x=>x.innerText.includes('企业已依据核心权益文件核对授权总量'))?.querySelector('input[type="checkbox"]'); if(!input) throw new Error('mapping confirmation missing'); input.click(); return true; })()`);
@@ -344,7 +397,7 @@ try {
   await field('发行 Token 份数', '25000');
   await field('每 Token 价格 U', '10');
   await field('单笔最低认购金额 U', '1000');
-  await click('.file-upload-field button');
+  await uploadFiles();
   await publicFile('发行文件公开权限');
   await capture('07-offering-form-1440');
   await press('保存 Offering 草稿');
@@ -529,6 +582,42 @@ try {
   await goto(BASE + '/m/investments?tab=returns');
   if (!(await evaluate("document.body.innerText.includes('1,000.00')"))) throw new Error('M returns page did not show Issuer-paid income');
   await checkPage('37-m-issuer-paid-income', true);
+  const manualPages = [
+    ['38-v-home', `/v/${dto.issuer.slug}`],
+    ['39-v-opportunities', `/v/${dto.issuer.slug}/opportunities`],
+    ['40-v-account', `/v/${dto.issuer.slug}/account`],
+    ['41-v-profile', `/v/${dto.issuer.slug}/account/profile`],
+    ['42-v-kyc', `/v/${dto.issuer.slug}/account/kyc`],
+    ['43-v-wallets', `/v/${dto.issuer.slug}/account/wallets`],
+    ['44-v-security', `/v/${dto.issuer.slug}/account/security`],
+    ['45-v-orders', `/v/${dto.issuer.slug}/investments?tab=orders`],
+    ['46-v-order-detail', `/v/${dto.issuer.slug}/investments/orders/${encodeURIComponent(investorOrder.id)}`],
+    ['47-v-holdings', `/v/${dto.issuer.slug}/investments?tab=holdings`],
+    ['49-v-messages', `/v/${dto.issuer.slug}/messages`],
+    ['50-v-disclosures', `/v/${dto.issuer.slug}/disclosures`],
+    ['51-v-support', `/v/${dto.issuer.slug}/support`],
+    ['52-v-tickets', `/v/${dto.issuer.slug}/account/tickets`],
+    ['53-v-terms', `/v/${dto.issuer.slug}/terms`],
+    ['54-v-privacy', `/v/${dto.issuer.slug}/privacy`],
+    ['55-m-home', '/m'],
+    ['56-m-opportunities', '/m/opportunities'],
+    ['57-m-account', '/m/account'],
+    ['58-m-orders', '/m/investments?tab=orders'],
+    ['59-m-holdings', '/m/investments?tab=holdings'],
+    ['60-m-messages', '/m/messages'],
+    ['61-m-support', '/m/support'],
+  ];
+  for (const [name, route] of manualPages) {
+    await goto(BASE + route);
+    const notFound = await evaluate("document.body.innerText.includes('页面或资产不可访问') || document.body.innerText.includes('页面不可访问')");
+    if (notFound) throw new Error('Investor manual page not accessible: ' + route);
+    await checkPage(name, true);
+  }
+  await goto(BASE + `/v/${dto.issuer.slug}/investments?tab=holdings`);
+  const holdingHref = await evaluate("document.querySelector('a[href*=" + '"/investments/holdings/"' + "]')?.getAttribute('href') || ''");
+  if (!holdingHref) throw new Error('Investor holding detail link missing');
+  await goto(BASE + holdingHref);
+  await checkPage('48-v-holding-detail', true);
   if (process.env.JOINT_F01_ONLY !== '1') {
   SHOTS = F02;
   f02LogStart = log.length;
@@ -538,11 +627,11 @@ try {
   await goto(BASE + '/issuer');
   await checkPage('01-debt-enterprise-initial', true);
   await press('创建并认证企业');
+  await demo(); await press('填充资料');
   await field('法定企业名称', 'Dubai Debt B LLC');
   await field('注册国家 / 地区', '阿联酋迪拜');
   await field('注册编号', 'TEST-UAE-DXB-B-002');
   await field('注册地址', 'Business Bay, Dubai, UAE（虚构测试地址）');
-  await demo(); await press('填充资料');
   await press('保存并继续');
   await field('主营业务简介', '迪拜企业债权持有与运营；本企业及资料均为虚构测试数据。');
   await press('保存并继续');
@@ -562,7 +651,7 @@ try {
   await press('资产与发行'); await press('资产管理');
   await press('创建资产');
   await field('资产类别', '债权与应收款');
-  await press('填充示例空字段');
+  await debtAssetFacts();
   await field('资产名称', 'Dubai Business Bay Corporate Loan B');
   await field('所在地', 'Business Bay, Dubai, UAE');
   await field('合同编号', 'TEST-DXB-LOAN-B-2026-001');
@@ -570,7 +659,7 @@ try {
   await field('债务人', 'Dubai Borrower C LLC（虚构）');
   await field('固定年利率（%）', '12');
   await field('到期日', '2027-12-01');
-  await allFileButtons();
+  await uploadFiles(true);
   await capture('15-debt-asset-form-1440');
   await press('保存资产草稿');
   await demo(); await demoStep('扫描当前待处理文件'); await closeDemo();
@@ -583,8 +672,8 @@ try {
   if ((await state()).assets.find(row => row.id === savedDebt.id)?.details?.annualRate !== '12') throw new Error('F02 contract rate lost after reentry');
   await capture('15-debt-asset-reentered-1440');
   await press('配置该资产的权益结构');
-  await press('填充示例空条款');
-  await click('.file-upload-field button');
+  await debtRightTerms();
+  await uploadFiles();
   await publicFile('权益文件公开权限');
   await evaluate(`(() => { const label=Array.from(document.querySelectorAll('label.field')).find(x=>x.innerText.includes('是否涉及已有 SPV')); const select=label?.querySelector('select'); if(!select) throw new Error('SPV selector missing'); select.value='不涉及'; select.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
   await evaluate(`(() => { const input=Array.from(document.querySelectorAll('label')).find(x=>x.innerText.includes('企业已依据核心权益文件核对授权总量'))?.querySelector('input[type="checkbox"]'); if(!input) throw new Error('mapping confirmation missing'); input.click(); return true; })()`);
@@ -621,7 +710,7 @@ try {
   await field('发行 Token 份数', '4000');
   await field('每 Token 价格 U', '100');
   await field('单笔最低认购金额 U', '1000');
-  await click('.file-upload-field button');
+  await uploadFiles();
   await publicFile('发行文件公开权限');
   await press('保存 Offering 草稿');
   await demo(); await demoStep('扫描当前待处理文件'); await closeDemo();

@@ -102,7 +102,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1",
+            "id": "INS-b5579d5c-d464-4323-b8a1-efe391a77858-V1",
             "type": "债权",
             "status": "Ready",
             "version": "v1",
@@ -131,7 +131,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1",
+            "id": "INS-b5579d5c-d464-4323-b8a1-efe391a77858-V1",
             "type": "债权",
             "status": "Ready",
             "version": "v1",
@@ -160,7 +160,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1",
+            "id": "INS-b5579d5c-d464-4323-b8a1-efe391a77858-V1",
             "type": "债权",
             "status": "Ready",
             "version": "v1",
@@ -196,7 +196,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1",
+            "id": "INS-b5579d5c-d464-4323-b8a1-efe391a77858-V1",
             "type": "债权",
             "status": "Ready",
             "version": "v1",
@@ -234,10 +234,10 @@
         "offeringId": "OFF-3001",
         "assetId": "AST-1001",
         "assetVersion": 1,
-        "instrumentId": "INS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1",
+        "instrumentId": "INS-b5579d5c-d464-4323-b8a1-efe391a77858-V1",
         "instrumentVersion": "v1",
-        "confirmedAt": "2026-11-30T10:10:01.173Z",
-        "publishedAt": "2026-11-30T10:10:02.942Z"
+        "confirmedAt": "2026-11-30T14:47:20.816Z",
+        "publishedAt": "2026-11-30T14:47:22.551Z"
       },
       "return": {
         "kind": "发行方预期年化回报率",
@@ -276,7 +276,7 @@
     {
       "stage": "debt-v-order-returned",
       "issuerOrderId": "ORD-3001",
-      "investorOrderId": "mock-1f3e9717-68c4-4fe5-95ee-45aab63fae06",
+      "investorOrderId": "mock-65e8bd55-5bb0-4730-a15f-4d280e42df35",
       "tokens": 2000,
       "amountU": 200000
     },
@@ -455,8 +455,8 @@
       "rows": 26,
       "incomeRows": 24,
       "principalRows": 2,
-      "vOrderId": "mock-1f3e9717-68c4-4fe5-95ee-45aab63fae06",
-      "mOrderId": "mock-200897a3-ed7d-47db-98cf-6d3566e239a3",
+      "vOrderId": "mock-65e8bd55-5bb0-4730-a15f-4d280e42df35",
+      "mOrderId": "mock-1b4a49d2-6ce6-4c20-b653-ba66d8cbd3f6",
       "interestDisplay": {
         "/v/dubai-debt-b": "24,000.000006 U",
         "/m": "23,999.999994 U"
@@ -488,7 +488,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n投资者门户\n 演示环境 · 非生产\nINVESTOR PORTAL\n投资者门户\n\n配置企业展示信息与平台域名下的专属站点，并进入只读投资者视角预览。\n\n打开完整预览\n网站配置\n\n品牌信息仅应用于本企业的只读演示站点。\n\n配置已保存\n星\n企业 Logo\nPNG、JPG 或 SVG，建议 1:1\n选择文件\n网站展示名称 *\n企业专属 URL 前缀 *\n.iss",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n投资者门户\n 演示环境 · 非生产\nINVESTOR PORTAL\n投资者门户\n\n配置企业展示信息与平台域名下的专属站点，并进入只读投资者视角预览。\n\n打开完整预览\n网站配置\n\n品牌信息用于本企业的投资者门户预览。\n\n配置已保存\n星\n企业 Logo\nPNG、JPG 或 SVG，建议 1:1\n选择文件\n网站展示名称 *\n企业专属 URL 前缀 *\n.is",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\02-debt-enterprise-portal.png"
     },
@@ -498,7 +498,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n创建资产\n\n选择资产模板并建立权属、估值和业务资料\n\n1 分类\n2 资料\n3 法律/估值\n4 预览\n\nV1 支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种模板。“填充示例”只补空字段，法定主体读取当前企业且不会覆盖手工修改。\n\n资产类别 *\n房地",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n创建资产\n\n选择资产模板并建立权属、估值和业务资料\n\n1 分类\n2 资料\n3 法律/估值\n4 预览\n\nV1 支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种资料模板。请按实际文件填写，尚未开放发行闭环的模板只能保存草稿。\n\n资产类别 *\n房地产",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\15-debt-asset-form-1440.png"
     },
@@ -507,11 +507,8 @@
       "url": "/assets/AST-1001",
       "title": "Figma Make App",
       "overflow": 0,
-      "mock": [
-        "Mock",
-        "MOCK"
-      ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n资产详情\nDubai Business Bay Corporate Loan B\n\nAST-DEMO-1001\n\nReady\n资产类别\n债权与应收款 / 单笔企业借款债权\n约定价格 / 债权规模\n400,000 U\n第三方评估价值\n400,000",
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER\n资产详情\nDubai Business Bay Corporate Loan B\n\nAST-1001\n\nReady\n资产类别\n债权与应收款 / 单笔企业借款债权\n约定价格 / 债权规模\n400,000 U\n第三方评估价值\n400,000 U\n所在地区\nBu",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\15-debt-asset-ready-1440.png"
     },
@@ -520,11 +517,8 @@
       "url": "/assets/AST-1001",
       "title": "Figma Make App",
       "overflow": 0,
-      "mock": [
-        "Mock",
-        "MOCK"
-      ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n资产详情\nDubai Business Bay Corporate Loan B\n\nAST-DEMO-1001\n\nReady\n资产类别\n债权与应收款 / 单笔企业借款债权\n约定价格 / 债权规模\n400,000 U\n第三方评估价值\n400,000",
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER\n资产详情\nDubai Business Bay Corporate Loan B\n\nAST-1001\n\nReady\n资产类别\n债权与应收款 / 单笔企业借款债权\n约定价格 / 债权规模\n400,000 U\n第三方评估价值\n400,000 U\n所在地区\nBu",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\15-debt-asset-reentered-1440.png"
     },
@@ -534,27 +528,27 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n配置权益结构\n\n定义投资者取得的法律权利、现金流与 Token 映射\n\n选择已有 Asset *\nDubai Business Bay Corporate Loan B · 单笔企业借款债权\n权益模板 *\n股权\n整数股精确映射\n债权\n本金、利率与到期\n收益参与",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n配置权益结构\n\n定义投资者取得的法律权利、现金流与 Token 映射\n\n选择已有 Asset *\nDubai Business Bay Corporate Loan B · 单笔企业借款债权\n权益模板 *\n股权\n整数股精确映射\n债权\n本金、利率与到期\n收益",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\16-debt-right-form-1440.png"
     },
     {
       "name": "17-debt-right-ready-1440",
-      "url": "/instruments/INS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1",
+      "url": "/instruments/INS-b5579d5c-d464-4323-b8a1-efe391a77858-V1",
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n权益结构详情\n华北物流债权收益发行权益\n\nINS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1\n\nReady\n权益类型\n债权\n当前版本\nv1\n权益总量\n400,000 U 本金\nToken 最大份数\n4,000\n",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER\n权益结构详情\nDubai Business Bay 固定利率债权\n\nINS-b5579d5c-d464-4323-b8a1-efe391a77858-V1\n\nReady\n权益类型\n债权\n当前版本\nv1\n权益总量\n400,000 U 本金\nToken 最大份",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\17-debt-right-ready-1440.png"
     },
     {
       "name": "17-debt-right-reentered-1440",
-      "url": "/instruments/INS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1",
+      "url": "/instruments/INS-b5579d5c-d464-4323-b8a1-efe391a77858-V1",
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n权益结构详情\n华北物流债权收益发行权益\n\nINS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1\n\nReady\n权益类型\n债权\n当前版本\nv1\n权益总量\n400,000 U 本金\nToken 最大份数\n4,000\n",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER\n权益结构详情\nDubai Business Bay 固定利率债权\n\nINS-b5579d5c-d464-4323-b8a1-efe391a77858-V1\n\nReady\n权益类型\n债权\n当前版本\nv1\n权益总量\n400,000 U 本金\nToken 最大份",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\17-debt-right-reentered-1440.png"
     },
@@ -564,7 +558,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Business Bay 固定利率债权首期\n\nOFF-3001 · 第 1 期\n\n准备就绪\nToken 发行份数\n4,000\n每 Token 价格\n100 U\n募集目标\n400,000 U\n已募集金额\n0 U\n",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\nOffering 详情\nDubai Business Bay 固定利率债权首期\n\nOFF-3001 · 第 1 期\n\n准备就绪\nToken 发行份数\n4,000\n每 Token 价格\n100 U\n募集目标\n400,000 U\n已募集金额\n0 U\n剩余募集金",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\18-debt-offering-confirmed-1440.png"
     },
@@ -574,7 +568,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Business Bay 固定利率债权首期\n\nOFF-3001 · 第 1 期\n\n未开放\nToken 发行份数\n4,000\n每 Token 价格\n100 U\n募集目标\n400,000 U\n已募集金额\n0 U\n剩",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\nOffering 详情\nDubai Business Bay 固定利率债权首期\n\nOFF-3001 · 第 1 期\n\n未开放\nToken 发行份数\n4,000\n每 Token 价格\n100 U\n募集目标\n400,000 U\n已募集金额\n0 U\n剩余募集金额",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\19-debt-published-1440.png"
     },
@@ -584,7 +578,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Business Bay 固定利率债权首期\n\nPROJECT DETAILS\n\nDubai Business Bay 固定利率债权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化回报率 8–10% · 非承诺\n\n以已披露权益版本与风险文件为准；预期回报",
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Business Bay 固定利率债权首期\n\nPROJECT DETAILS\n\nDubai Business Bay 固定利率债权首期\n\n发行企业 · Dubai Debt B LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化回报率 8–10% · 非承诺\n\n以已披露权益版本与风险文件为准；",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\20-v-debt-contract-and-return.png"
     },
@@ -604,7 +598,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Business Bay 固定利率债权首期\n\nPROJECT DETAILS\n\nDubai Business Bay 固定利率债权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化回报率 8–10% · 非承诺\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Business Bay 固定利率债权首期\n\nPROJECT DETAILS\n\nDubai Business Bay 固定利率债权首期\n\n发行企业 · Dubai Debt B LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化回报率 8–10% · 非承诺\n\n以已披露权益版本与风险文件为准；预期回报不构成实",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\22-m-debt-after-listing.png"
     },
@@ -614,7 +608,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Business Bay 固定利率债权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\n交易进度 · 页面访问本身不会改变任何业务状态。\n\n订单 DQX6KY · 2000 Token · 200,000.00 U；文件阅读",
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Business Bay 固定利率债权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\n交易进度 · 页面访问本身不会改变任何业务状态。\n\n订单 G687NT · 2000 Token · 200,000.00 U；文件",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\23-v-debt-order-fulfilled.png"
     },
@@ -624,7 +618,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n2026/11/30\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n已确认到账\n200,000\nU · 仅模拟最终匹配\n有效持有人\n1\n",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n2026/11/30\n早上好，Dubai Debt B LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n已确认到账\n200,000\nU · 已完成最终匹配\n有效持有",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\24-issuer-debt-order-returned.png"
     },
@@ -634,7 +628,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Business Bay 固定利率债权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\n交易进度 · 页面访问本身不会改变任何业务状态。\n\n订单 GQA07C · 2000 Token · 200,000.00 U；文件阅读确认不构成有",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Business Bay 固定利率债权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\n交易进度 · 页面访问本身不会改变任何业务状态。\n\n订单 3QK11H · 2000 Token · 200,000.00 U；文件阅读确认不构成有",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\25-m-debt-order-fulfilled.png"
     },
@@ -644,7 +638,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Business Bay 固定利率债权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 1 / 04\n\n确认认购\n\n核对份数与金额。报价暂不占用容量；创建待付款订单时将重新核对价格与剩余容量。\n\n认购份数\nToken\n当前可售容量不足\n每份价格\n100",
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\nDubai Business Bay 固定利率债权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 1 / 04\n\n确认认购\n\n核对份数与金额。报价暂不占用容量；创建待付款订单时将重新核对价格与剩余容量。\n\n认购份数\nToken\n当前可售容量不足\n每份价格\n1",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\26-v-debt-shared-capacity.png"
     },
@@ -654,7 +648,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n2026/11/30\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n已确认到账\n400,000\nU · 仅模拟最终匹配\n有效持有人\n2\n",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n2026/11/30\n早上好，Dubai Debt B LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n已确认到账\n400,000\nU · 已完成最终匹配\n有效持有",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\27-issuer-debt-two-holders.png"
     },
@@ -664,7 +658,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n债权\nDubai Business Bay 固定利率债权首期\n\n每月付息 · 到期一次还本金\n\n存续进度\n24%\n查看存续详情\n住宅租金上报\n上报",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n债权\nDubai Business Bay 固定利率债权首期\n\n每月付息 · 到期一次还本金\n\n存续进度\n24%\n查看存续详情\n住宅租金上报\n",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\28-debt-actual365-schedule.png"
     },
@@ -673,10 +667,8 @@
       "url": "/revenue",
       "title": "Figma Make App",
       "overflow": 0,
-      "mock": [
-        "Mock"
-      ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n债权\nDubai Business Bay 固定利率债权首期\n\n每月付息 · 到期一次还本金\n\n存续进度\n24%\n查看存续详情\n住宅租金上报\n上报",
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n债权\nDubai Business Bay 固定利率债权首期\n\n每月付息 · 到期一次还本金\n\n存续进度\n24%\n查看存续详情\n住宅租金上报\n",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\29-debt-first-coupon-preview.png"
     },
@@ -685,11 +677,8 @@
       "url": "/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D",
       "title": "Figma Make App",
       "overflow": 0,
-      "mock": [
-        "Mock",
-        "控制台"
-      ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1001\n\n2026-12\n\n支付完成\n债权利息候选总额\n4,076.712329 U\nRecord Date · 2026-12-31\n债权计划\nDSC-OFF-3001\n固定持有人快照\nHSP-3001\n计算状态\n已计",
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER\n分配批次详情\nDST-1001\n\n2026-12\n\n支付完成\n债权利息候选总额\n4,076.712329 U\nRecord Date · 2026-12-31\n债权计划\nDSC-OFF-3001\n固定持有人快照\nHSP-3001\n计算状态\n已计算\n支付状",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\30-debt-first-coupon-paid.png"
     },
@@ -699,7 +688,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\nbob.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n2,038.356165 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nDubai Business Bay 固定利率债权首期\n\n直接支付 · 2026-12\n\n2,038.356165 U\n已支付\n查看分配详情 →\n债权本金偿还\n本金核对\n\n",
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\nbob.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n2,038.356165 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nDubai Business Bay 固定利率债权首期\n\n直接支付 · 2026-12\n\n2,038.356165 U\n已支付\n查看分配详情 →\n债权本金偿还\n本金核对",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\31-v-debt-interest-precise.png"
     },
@@ -719,7 +708,7 @@
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n已结束\n债权\nDubai Business Bay 固定利率债权首期\n\n每月付息 · 到期一次还本金\n\n存续进度\n68%\n查看存续详情\n住宅租金上报\n上报",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n已结束\n债权\nDubai Business Bay 固定利率债权首期\n\n每月付息 · 到期一次还本金\n\n存续进度\n68%\n查看存续详情\n住宅租金上报\n",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\33-debt-all-coupons-paid.png"
     },
@@ -728,11 +717,8 @@
       "url": "/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
       "title": "Figma Make App",
       "overflow": 0,
-      "mock": [
-        "Mock",
-        "控制台"
-      ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n到期与退出\n 演示环境 · 非生产\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态\t资金执行\tTOKEN 处置\n\nDubai Bu",
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n 演示环境 · 非生产\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态\t资金执行\tTOKEN 处置\n\nDubai ",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\34-debt-principal-preview.png"
     },
@@ -741,11 +727,8 @@
       "url": "/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D",
       "title": "Figma Make App",
       "overflow": 0,
-      "mock": [
-        "Mock",
-        "控制台"
-      ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1013\n\n2027-12\n\n支付完成\n债权本金候选总额\n400,000 U\nRecord Date · 2027-12-01\n债权计划\nDSC-OFF-3001\n固定持有人快照\nHSP-3013\n计算状态\n已计算\n支付状",
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER\n分配批次详情\nDST-1013\n\n2027-12\n\n支付完成\n债权本金候选总额\n400,000 U\nRecord Date · 2027-12-01\n债权计划\nDSC-OFF-3001\n固定持有人快照\nHSP-3013\n计算状态\n已计算\n支付状态\n支付完",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\35-debt-principal-paid.png"
     },
@@ -754,11 +737,8 @@
       "url": "/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D",
       "title": "Figma Make App",
       "overflow": 0,
-      "mock": [
-        "Mock",
-        "控制台"
-      ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1013\n\n2027-12\n\n支付完成\n债权本金候选总额\n400,000 U\nRecord Date · 2027-12-01\n债权计划\nDSC-OFF-3001\n固定持有人快照\nHSP-3013\n计算状态\n已计算\n支付状",
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER\n分配批次详情\nDST-1013\n\n2027-12\n\n支付完成\n债权本金候选总额\n400,000 U\nRecord Date · 2027-12-01\n债权计划\nDSC-OFF-3001\n固定持有人快照\nHSP-3013\n计算状态\n已计算\n支付状态\n支付完",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\36-debt-complete.png"
     },
@@ -768,7 +748,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\nbob.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n24,000.000006 U\n\n不含本金偿还\n\n已偿本金\n200,000.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nDubai Business Bay 固定利率债权首期\n\n直接支付 · 2027-01\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n",
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\nbob.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n24,000.000006 U\n\n不含本金偿还\n\n已偿本金\n200,000.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nDubai Business Bay 固定利率债权首期\n\n直接支付 · 2027-01\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\37-v-debt-principal-and-interest.png"
     },

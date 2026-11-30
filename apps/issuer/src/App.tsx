@@ -4137,7 +4137,7 @@ function DemoConsole({
         ],
       });
     });
-    toast("Mock 文件扫描已完成；请回到详情运行 Asset / Instrument 资料检查");
+    toast("文件状态已更新；请回到详情运行资料检查");
   };
   const verifyPendingWallets = () => {
     if (!state.wallets.some((wallet) => wallet.status === "待验证" || wallet.status === "生成中"))
@@ -4169,9 +4169,9 @@ function DemoConsole({
         queueMicrotask(() => toast("Sandbox 收益证明引用已存在，未重复创建"));
         return current;
       }
-      queueMicrotask(() => toast("Sandbox 收益证明引用已创建；请在上报表单选择并执行 Mock 扫描"));
+      queueMicrotask(() => toast("收益证明引用已添加；请在上报表单选择并核对文件状态"));
       return { ...current, mockEvidenceFiles: [...current.mockEvidenceFiles, {
-        id: "FILE-MOCK-RENT-202612", name: "DEMO_Rental_Income_Statement.pdf",
+        id: "FILE-MOCK-RENT-202612", name: "Rental_Income_Statement_202612.pdf",
         category: "收益依据", status: "待扫描" as const, version: 1,
       }] };
     });
@@ -4194,7 +4194,7 @@ function DemoConsole({
     if (!requireStandard()) return;
     setState(current => {
       const result = step(current);
-      queueMicrotask(() => toast(result.error || (result.changed ? `${title}完成（仅 Sandbox Mock）` : `${title}已有记录，未重复生成`)));
+      queueMicrotask(() => toast(result.error || (result.changed ? "业务状态已更新，请核对对应页面" : "已有记录，未重复生成")));
       if (!result.changed) return current;
       return { ...result.state, mockEvents: [{ id: `EVT-M03-${Date.now()}-${Math.random()}`, offeringId: selectedOfferingId,
         type: title, result: "Sandbox Mock", time: "刚刚", detail: title }, ...result.state.mockEvents] };

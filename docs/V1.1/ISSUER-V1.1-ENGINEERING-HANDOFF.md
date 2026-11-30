@@ -7,8 +7,9 @@
 | 对象 | 工程师入口 |
 | --- | --- |
 | 仓库 | `https://github.com/mirrorshang/rwa-saas-platform` |
-| Issuer V1.1 | 分支 `feat/v1.1-issuer-investment-disclosure-and-spv`；[Draft PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)，Base `release/v1-engineering-handover-20261116`。浏览器及控制台检查点 `c6cb8c90b204c643e286ee2969a09ed7ea5f750d`；审查时以 PR 最新 HEAD 为准。 |
-| V/M 配套前端 | 分支 `feat/v1.1-vm-investment-disclosure-and-spv`；[Draft PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)，Base `feat/vm-investor-platform-productization`。账户/订单外部结果隔离检查点 `a1ea2178ff009f03c900e80a4e277383cbee205a`。两 PR 独立，不相互合并。 |
+| Issuer V1.1 | 分支 `feat/v1.1-issuer-investment-disclosure-and-spv`；[Draft PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)，Base `release/v1-engineering-handover-20261116`。以 PR 最新 HEAD 和本文件下述证据核对。 |
+| V/M 配套前端 | 分支 `feat/v1.1-vm-investment-disclosure-and-spv`；[Draft PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)，Base `feat/vm-investor-platform-productization`。两 PR 独立，不相互合并。 |
+| 产品设计补充 | 分支 `codex/v11-final-product-docs-20261130`；[Draft PR #24](https://github.com/mirrorshang/rwa-saas-platform/pull/24)，含 P 端已获确认的 UI-Ready 状态复核与 V1.5 剩余需求原 ID 对照。 |
 | 产品依据 | [V1.1 PRD DELTA](V1.1-PRD-DELTA.md)、[变更清单](V1.1-CHANGELOG.md)、[页面矩阵](V1.1-UI-CHANGE-MATRIX.md)、[字段公开映射](V1.1-PUBLIC-FIELD-MAPPING.md)、[数据结构差异](V1.1-DATA-SCHEMA-DIFF.md)、[API 差异](V1.1-API-DIFF.md)、[候选 OpenAPI](V1.1-OPENAPI.yaml)。PR #21 的 R01～R06 决议及跨端补充 PRD 是本轮批准基线。 |
 
 在现有仓库执行 `git fetch origin` 后，分别检出上述远端分支并查看对应 Draft PR。若 PR 远端 HEAD 与本文件的本地检查点不一致，先以 PR 实际 HEAD 核对变更清单；本文件不宣称尚未推送的本地提交已在 GitHub 可拉取。V1.0 原冻结 SHA、`main` 和历史 PR 不改写。
@@ -36,7 +37,7 @@ V1.0 两条原闭环、旧版本字段语义和已发布快照保持兼容；新
 
 ## 4. 已验证与尚不能交付为生产事实
 
-- 当前本地检查点的 Issuer 67 项单测、TypeScript 检查和 Vite 构建通过；候选 OpenAPI 保留 V1.0 原 75 路径，候选 77 路径、784 个引用及 5 份实际公开 DTO 样本通过结构校验。住宅 39 个、债权 29 个浏览器页面检查无 Console Error 与横向溢出。
+- Issuer 既有 67 项单测、TypeScript 检查和 Vite 构建通过；本轮表单与文案调整后重新通过 TypeScript 检查和 Vite 构建。候选 OpenAPI 保留 V1.0 原 75 路径，候选 77 路径、784 个引用及 5 份实际公开 DTO 样本已做结构校验。本轮真实 Chrome 住宅 63 页、债权 29 页均无 Console Error、横向溢出或业务页 Mock 字样；V/M 当前构建的账户、订单、持仓、消息与客服截图已补入投资者手册。
 - 浏览器住宅案例：AED 10,000 合同月租、AED 8,500 已核月净租，以**测试人员本次输入** `1 U=4.25 AED` 得 2,000 U，双持有人各 1,000 U。债权案例：400,000 U 投资者名义本金、12% 合同利率、12 期利息 48,000 U、两笔各 200,000 U 的独立本金付款，最终名册权益及 Token 均为 0。V/M 分开显示利息与本金。
 - 本地测试宿主、localStorage、文件名样例、支付结果和 Sandbox 状态均不是生产权威服务。真实后端仓库/分支/DDL/接口、KYC/KYB、钱包、签署、资金、链上、文件原件和生产迁移仍未核实。Claim 结果回 Issuer、全量异常场景和全部正式页面文案仍待收口；不能仅凭主路径截图或单测宣布 V1.1 完成或发布。
 - P01～P18 总管理后台已有文档级 UI-Ready 规格，见[现有索引](../PLATFORM-ADMIN/README.md)；本轮不开发 P 前端，也不重写已获确认的 P 端 PRD。生产角色、法域、Provider、计费及指标口径等独立决策门仍保留。

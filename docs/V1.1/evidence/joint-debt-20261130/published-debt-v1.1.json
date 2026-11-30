@@ -5,10 +5,10 @@
     "offeringId": "OFF-3001",
     "assetId": "AST-1001",
     "assetVersion": 1,
-    "instrumentId": "INS-5969f0fe-9b98-4d9c-9ced-642a5aac1b29-V1",
+    "instrumentId": "INS-b5579d5c-d464-4323-b8a1-efe391a77858-V1",
     "instrumentVersion": "v1",
-    "confirmedAt": "2026-11-30T10:10:01.173Z",
-    "publishedAt": "2026-11-30T10:10:02.942Z"
+    "confirmedAt": "2026-11-30T14:47:20.816Z",
+    "publishedAt": "2026-11-30T14:47:22.551Z"
   },
   "asset": {
     "name": "Dubai Business Bay Corporate Loan B",
@@ -19,15 +19,15 @@
     "facts": []
   },
   "issuer": {
-    "legalName": "北京朝阳城市资产管理有限公司",
-    "jurisdiction": "中国北京市朝阳区",
+    "legalName": "Dubai Debt B LLC",
+    "jurisdiction": "阿联酋迪拜",
     "slug": "dubai-debt-b"
   },
   "right": {
     "type": "债权",
     "description": "发行企业对投资者承担独立的固定利率债权偿付义务",
-    "legalIssuer": "北京朝阳城市资产管理有限公司",
-    "responsibleParty": "北京朝阳城市资产管理有限公司",
+    "legalIssuer": "Dubai Debt B LLC",
+    "responsibleParty": "Dubai Debt B LLC",
     "underlyingDebtor": "Dubai Borrower C LLC（虚构）",
     "contractFixedAnnualRatePercent": 12,
     "tokenMapping": "每 Token 对应 100 U 投资者名义债权",
@@ -102,8 +102,8 @@
   ],
   "documents": [
     {
-      "id": "FILE-MOCK-1796033392598",
-      "name": "DEMO_Investor_Debt_Agreement.pdf",
+      "id": "FILE-1796050032532",
+      "name": "TEST-EVIDENCE-1796050032532-0.pdf",
       "category": "核心协议",
       "version": 1,
       "status": "可引用",
@@ -111,8 +111,8 @@
       "source": "Instrument"
     },
     {
-      "id": "FILE-MOCK-1796033399114",
-      "name": "DEMO_Offering_Risk_Disclosure.pdf",
+      "id": "FILE-1796050038891",
+      "name": "TEST-EVIDENCE-1796050038891-0.pdf",
       "category": "发行披露",
       "version": 1,
       "status": "可引用",

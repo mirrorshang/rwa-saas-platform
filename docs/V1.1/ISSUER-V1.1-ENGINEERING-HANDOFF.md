@@ -7,8 +7,8 @@
 | 对象 | 工程师入口 |
 | --- | --- |
 | 仓库 | `https://github.com/mirrorshang/rwa-saas-platform` |
-| Issuer V1.1 | 分支 `feat/v1.1-issuer-investment-disclosure-and-spv`；[Draft PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)，Base `release/v1-engineering-handover-20261116`。本地已验证检查点 `8a46cf98566ff671026249ac4075007d45a87151`，审查时以 PR 最新 HEAD 为准。 |
-| V/M 配套前端 | 分支 `feat/v1.1-vm-investment-disclosure-and-spv`；[Draft PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)，Base `feat/vm-investor-platform-productization`。本地本金回显检查点 `ca7ad16a3e26d06348f28169a6de34b33ba10f8b`。两 PR 独立，不相互合并。 |
+| Issuer V1.1 | 分支 `feat/v1.1-issuer-investment-disclosure-and-spv`；[Draft PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)，Base `release/v1-engineering-handover-20261116`。浏览器及控制台检查点 `c6cb8c90b204c643e286ee2969a09ed7ea5f750d`；审查时以 PR 最新 HEAD 为准。 |
+| V/M 配套前端 | 分支 `feat/v1.1-vm-investment-disclosure-and-spv`；[Draft PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)，Base `feat/vm-investor-platform-productization`。账户/订单外部结果隔离检查点 `a1ea2178ff009f03c900e80a4e277383cbee205a`。两 PR 独立，不相互合并。 |
 | 产品依据 | [V1.1 PRD DELTA](V1.1-PRD-DELTA.md)、[变更清单](V1.1-CHANGELOG.md)、[页面矩阵](V1.1-UI-CHANGE-MATRIX.md)、[字段公开映射](V1.1-PUBLIC-FIELD-MAPPING.md)、[数据结构差异](V1.1-DATA-SCHEMA-DIFF.md)、[API 差异](V1.1-API-DIFF.md)、[候选 OpenAPI](V1.1-OPENAPI.yaml)。PR #21 的 R01～R06 决议及跨端补充 PRD 是本轮批准基线。 |
 
 在现有仓库执行 `git fetch origin` 后，分别检出上述远端分支并查看对应 Draft PR。若 PR 远端 HEAD 与本文件的本地检查点不一致，先以 PR 实际 HEAD 核对变更清单；本文件不宣称尚未推送的本地提交已在 GitHub 可拉取。V1.0 原冻结 SHA、`main` 和历史 PR 不改写。

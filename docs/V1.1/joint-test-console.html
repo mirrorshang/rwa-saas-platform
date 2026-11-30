@@ -6,6 +6,7 @@
 <section class="card"><h2>已发布项目及独立 M Listing 决议</h2><div id="publications"></div></section>
 <section class="card"><h2>投资者服务模拟结果</h2><p>投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 <strong>246810</strong>，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。</p><div id="accounts"></div></section>
 <section class="card"><h2>订单外部服务结果</h2><p>订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。</p><div id="orders"></div></section>
+<section class="card"><h2>领取申请外部结果</h2><p>仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。</p><div id="claims"></div></section>
 <script>
 const ENABLED='rwa-v11-joint-enabled', PUBLICATIONS='rwa-v11-joint-publications', APPLICATIONS='rwa-v11-joint-applications', LISTINGS='rwa-v11-joint-listings';
 const get=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
@@ -35,6 +36,17 @@ function setOrderOutcome(key,action){
     else return;
   }
   localStorage.setItem(key,JSON.stringify(order));render();
+}
+function setClaimOutcome(key,action){
+  if(localStorage.getItem(ENABLED)!=='1')return;
+  let item;try{item=JSON.parse(localStorage.getItem(key)||'null')}catch{return}
+  if(!item?.id||key!=='rwa-mock-distribution:'+encodeURIComponent(item.id)||item.method!=='claim'||item.state!=='processing'||!item.requestId||item.kind==='principal')return;
+  const at=new Date().toISOString();
+  const next={...item,state:action,updatedAt:at};
+  if(action==='paid'){next.actualAt=at;next.transactionReference='LOCAL-CLAIM-'+item.requestId}
+  else if(action==='failed'){next.failedAt=at;next.failureReason='领取处理失败，请核对原申请并联系客服'}
+  else if(action!=='unknown')return;
+  localStorage.setItem(key,JSON.stringify(next));render();
 }
 function render(){
   document.getElementById('session').textContent=localStorage.getItem(ENABLED)==='1'?'联合测试已启用':'联合测试已停用';
@@ -74,6 +86,21 @@ function render(){
     card.append(controls);orders.append(card);
   }
   if(!orderCount)orders.append(text('p','暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。'));
+  const claims=document.getElementById('claims');claims.replaceChildren();let claimCount=0;
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);if(!key?.startsWith('rwa-mock-distribution:'))continue;
+    let item;try{item=JSON.parse(localStorage.getItem(key))}catch{continue}
+    if(!item?.id||key!=='rwa-mock-distribution:'+encodeURIComponent(item.id)||item.method!=='claim'||!item.requestId||item.kind==='principal')continue;
+    claimCount++;
+    const card=document.createElement('div');card.className='card';card.append(text('h3',`${item.channelPath} · ${item.offeringId}`),text('p',`账户 ${item.accountId} · 原请求 ${item.requestId} · 状态 ${item.state}`));
+    const controls=document.createElement('div');controls.className='row';
+    for(const [action,label] of [['paid','领取支付成功'],['failed','领取处理失败'],['unknown','领取结果未知']]){
+      const button=text('button',label);button.disabled=localStorage.getItem(ENABLED)!=='1'||item.state!=='processing';button.onclick=()=>setClaimOutcome(key,action);controls.append(button);
+    }
+    const link=text('a','查看收益详情');link.href=item.channelPath+'/investments/returns/'+encodeURIComponent(item.id);link.target='_blank';controls.append(link);
+    card.append(controls);claims.append(card);
+  }
+  if(!claimCount)claims.append(text('p','暂无已提交的领取申请；请先在投资者收益详情完成用户操作。'));
   const accounts=document.getElementById('accounts');accounts.replaceChildren();
   for(let i=0;i<localStorage.length;i++){
     const key=localStorage.key(i);if(!key?.startsWith('rwa-mock-account:'))continue;

@@ -1,10 +1,12 @@
 # RWA SaaS V1.1 增量工程交接
 
-> **工程师最短入口（2026-11-30）：**[Issuer V1.1 增量交接说明](ISSUER-V1.1-ENGINEERING-HANDOFF.md)列出新功能、代码分支、拉取位置、验证结果和生产依赖；V1.0 全流程手册继续沿用。投资者端完整使用手册与 V1.1 开发 PRD 位于独立 [PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) 的 `docs/INVESTOR-PLATFORMS/`；两个 Draft PR 尚未合并。
+> **工程师最短入口（2026-11-30）：**[Issuer V1.1 增量交接说明](ISSUER-V1.1-ENGINEERING-HANDOFF.md)列出新功能、代码分支、拉取位置、验证结果和生产依赖；V1.0 全流程手册继续沿用。[独立测试控制台指南](V1.1-TEST-CONSOLE-GUIDE.md)说明本机联测入口与未完成项。投资者端使用手册与开发 PRD 位于独立 [PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) 的 `docs/INVESTOR-PLATFORMS/`；两个 Draft PR 尚未合并。
 
-## 2026-11-30 FINAL-FIX 入口
+当前本机联合测试已使 Issuer→V 与独立 M Listing、双渠道订单和已付收益/本金投影跑通；见[执行日志](FINAL-PRODUCT-DELIVERY-EXECUTION-LOG.md)。这只证明隔离本地适配，不代表正式 P 审核/上架、资金或链上服务已接入。Claim 回流及全部正式页面文案仍待完成。
 
-请先读 [FINAL-FIX 联合验收](V1.1-FINAL-FIX-ACCEPTANCE.md)：原币住宅字段、SPV 多角色及独立 F03-F Mock 失败场景已复验；M Listing 实际展示仍 BLOCKED。两条 PR 保持 Draft/Open/Unmerged，V1.1 未正式发布。以下 2026-11-29 记录保留为历史基线。
+## 2026-11-30 FINAL-FIX 历史入口
+
+[FINAL-FIX 联合验收](V1.1-FINAL-FIX-ACCEPTANCE.md)记录了当时原币住宅字段、SPV 多角色及 F03-F 失败场景；其中 M Listing 的 BLOCKED 是当时真实结论，后续本地隔离联测已跑通模拟 Listing，但正式 P 服务仍未验证。以下 2026-11-29 记录保留为历史基线。
 
 ## 2026-11-29 最终证据补录入口
 

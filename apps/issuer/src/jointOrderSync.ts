@@ -1,7 +1,7 @@
 import type { AppState } from './data.ts';
 import { allocateMockOrder, approveMockInvestorKyc, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from './issuerModule03.ts';
 
-type LocalOrder = { id: string; requestId: string; accountId: string; channelPath: string; offeringId: string; units: number; priceCents: number; amountCents: number; createdAt: string; payment: string; paymentReference?: string; allocation: string; registration: string; delivery: string };
+type LocalOrder = { id: string; requestId: string; accountId: string; channelPath: string; offeringId: string; sourcePublicationId?: string; units: number; priceCents: number; amountCents: number; createdAt: string; payment: string; paymentReference?: string; allocation: string; registration: string; delivery: string };
 type LocalAccount = { id: string; email: string; kyc: string };
 
 /** Only imports V/M actions through Issuer's existing guarded transitions. Invalid local records are ignored. */
@@ -18,7 +18,9 @@ export function syncJointOrders(state: AppState, storage: Pick<Storage, 'length'
       return slug && `${slug}--${row.offeringId}` === order.offeringId;
     });
     const offering = current.offerings.find(row => row.id === source?.offeringId);
-    if (!source || !offering || offering.publicationStatus !== 'Sandbox 已发布' || offering.subscriptionStatus !== 'Sandbox 认购中') continue;
+    const existingIssuerOrder = current.orders.find(row => row.requestKey === order.requestId && row.offeringId === source?.offeringId);
+    if (!source || !offering || order.sourcePublicationId !== source.id || offering.publicationStatus !== 'Sandbox 已发布' ||
+      (!existingIssuerOrder && offering.subscriptionStatus !== 'Sandbox 认购中')) continue;
     if (order.channelPath !== '/m' && order.channelPath !== `/v/${source.confirmedOffering.issuer?.slug}`) continue;
     if (!order.accountId.startsWith(order.channelPath + ':')) continue;
     const email = order.accountId.slice(order.channelPath.length + 1);

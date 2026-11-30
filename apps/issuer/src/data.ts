@@ -325,7 +325,10 @@ export interface RentReport {
   offeringId: string;
   period: string;
   recordDate: string;
-  sourceAmountCny: number;
+  /** Legacy CNY report only. New reports retain their explicitly selected original currency. */
+  sourceAmountCny?: number;
+  sourceAmount?: number;
+  sourceCurrency?: string;
   exchangeRate: number;
   deductionsU: number;
   netU: number;

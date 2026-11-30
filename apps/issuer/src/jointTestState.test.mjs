@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyState } from './data.ts';
-import { JOINT_TEST_APPLICATIONS, JOINT_TEST_PUBLICATIONS, jointPublications, jointTestEnabled, publishJointState, submitJointListingApplication } from './jointTestState.ts';
+import { JOINT_TEST_APPLICATIONS, JOINT_TEST_PUBLICATIONS, JOINT_TEST_INCOME, jointPaidIncomes, jointPublications, jointTestEnabled, publishJointState, submitJointListingApplication } from './jointTestState.ts';
 import { syncJointOrders } from './jointOrderSync.ts';
 
 const file = (id, category) => ({ id, name: `${category}.pdf`, category, status: '可引用', version: 1, visibility: '公开' });
@@ -49,7 +49,7 @@ test('V order enters Issuer only through guarded investor, order, payment and ho
   state.offerings = [{ ...publication.confirmedOffering.offeringTerms, id: 'OFF', assetId: 'AST', instrumentId: 'INS', publicationStatus: 'Sandbox 已发布', subscriptionStatus: 'Sandbox 认购中', contractStatus: '模拟已部署', confirmationSnapshot: publication.confirmedOffering, assetVersion: 2, instrumentVersion: 'v2', revision: 1 }];
   state.sandboxClock = '2026-12-01';
   const channelPath = '/v/dubai-issuer', email = 'alice@example.test', accountId = `${channelPath}:${email}`;
-  const order = { id: 'mock-request-1', requestId: 'request-1', accountId, channelPath, offeringId: 'dubai-issuer--OFF', units: 2, priceCents: 10000, amountCents: 20000, createdAt: '2026-12-01T09:00:00Z', payment: 'not-started', allocation: 'pending', registration: 'pending', delivery: 'pending' };
+  const order = { id: 'mock-request-1', requestId: 'request-1', accountId, channelPath, offeringId: 'dubai-issuer--OFF', sourcePublicationId: 'PUB', units: 2, priceCents: 10000, amountCents: 20000, createdAt: '2026-12-01T09:00:00Z', payment: 'not-started', allocation: 'pending', registration: 'pending', delivery: 'pending' };
   const values = new Map([
     [`rwa-mock-account:${encodeURIComponent(channelPath)}:${encodeURIComponent(email)}`, JSON.stringify({ id: accountId, email, kyc: 'approved' })],
     [`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify(order)],
@@ -67,6 +67,17 @@ test('V order enters Issuer only through guarded investor, order, payment and ho
   assert.equal(complete.holders[0].tokens, 2);
   assert.equal(complete.orders[0].status, '已完成');
   assert.equal(syncJointOrders(complete, storage).holders.length, 1);
+  const closed = { ...created, offerings: created.offerings.map(row => ({ ...row, subscriptionStatus: '已结束' })) };
+  assert.equal(syncJointOrders(closed, storage).orders[0].status, '已完成');
+  const paid = { ...complete,
+    distributions: [{ id: 'DST-1', offeringId: 'OFF', eventType: '租金收益', period: '2026-12', recordDate: '2026-12-31' }],
+    distributionPayments: [{ id: 'DPA-1', batchId: 'DST-1', holderId: complete.holders[0].id, status: '已支付' }],
+    investorIncomes: [{ id: 'INC-1', batchId: 'DST-1', holderId: complete.holders[0].id, investorId: complete.investors[0].id, paymentId: 'DPA-1', amount: 1000, at: '2027-01-01T00:00:00Z' }] };
+  assert.deepEqual(jointPaidIncomes(paid).map(row => [row.orderId, row.accountId, row.amountCents]), [['mock-request-1', accountId, 100000]]);
+  publishJointState({ getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }, paid);
+  assert.equal(JSON.parse(values.get(JOINT_TEST_INCOME))[0].publicationId, 'PUB');
   values.set(`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify({ ...order, requestId: 'bad-price', priceCents: 1 }));
+  assert.equal(syncJointOrders(state, storage).orders.length, 0);
+  values.set(`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify({ ...order, sourcePublicationId: 'STALE' }));
   assert.equal(syncJointOrders(state, storage).orders.length, 0);
 });

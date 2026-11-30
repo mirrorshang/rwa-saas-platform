@@ -5,10 +5,10 @@
     "offeringId": "OFF-3001",
     "assetId": "AST-1001",
     "assetVersion": 1,
-    "instrumentId": "INS-7c58691c-3510-4c77-88cc-0399c021d8ee-V1",
+    "instrumentId": "INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
     "instrumentVersion": "v1",
-    "confirmedAt": "2026-11-30T02:39:17.078Z",
-    "publishedAt": "2026-11-30T02:39:19.234Z"
+    "confirmedAt": "2026-11-30T03:06:32.307Z",
+    "publishedAt": "2026-11-30T03:06:34.421Z"
   },
   "asset": {
     "name": "Dubai Marina Residence A",
@@ -110,7 +110,7 @@
   ],
   "documents": [
     {
-      "id": "FILE-MOCK-1796006350650",
+      "id": "FILE-MOCK-1796007986014",
       "name": "DEMO_Rental_Revenue_Participation_Agreement.pdf",
       "category": "核心协议",
       "version": 1,
@@ -119,7 +119,7 @@
       "source": "Instrument"
     },
     {
-      "id": "FILE-MOCK-1796006354707",
+      "id": "FILE-MOCK-1796007989963",
       "name": "DEMO_Offering_Risk_Disclosure.pdf",
       "category": "发行披露",
       "version": 1,

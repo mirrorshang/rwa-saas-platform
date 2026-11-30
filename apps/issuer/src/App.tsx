@@ -7399,16 +7399,19 @@ function CreateRentReport({ state, setState, close, toast }: {
 }) {
   const offerings = state.offerings.filter(offering => offering.publicationStatus === "Sandbox 已发布" && state.instruments.find(row => row.id === offering.instrumentId)?.type === "收益参与权");
   const [offeringId, setOfferingId] = useState(offerings[0]?.id || "");
+  const asset = state.assets.find(row => row.id === offerings.find(offering => offering.id === offeringId)?.assetId);
+  const [selectedCurrency, setSelectedCurrency] = useState("");
+  const sourceCurrency = selectedCurrency || String(asset?.details?.netRentCurrency || asset?.details?.monthlyRentCurrency || "");
   const [period, setPeriod] = useState("2026-12");
   const [recordDate, setRecordDate] = useState("2026-12-31");
-  const [sourceAmount, setSourceAmount] = useState("8000");
-  const [exchangeRate, setExchangeRate] = useState("8");
+  const [sourceAmount, setSourceAmount] = useState("");
+  const [exchangeRate, setExchangeRate] = useState("");
   const [deductions, setDeductions] = useState("0");
   const [proofFile, setProofFile] = useState<BusinessFile>();
   const net = Number(sourceAmount) / Number(exchangeRate) - Number(deductions);
   const save = () => {
     if (!proofFile) return toast("请上传实际租金收入证明 PDF");
-    const input = { offeringId, period, recordDate, sourceAmountCny: Number(sourceAmount), exchangeRate: Number(exchangeRate), deductionsU: Number(deductions), proofFile, at: new Date().toISOString() };
+    const input = { offeringId, period, recordDate, sourceAmount: Number(sourceAmount), sourceCurrency, exchangeRate: Number(exchangeRate), deductionsU: Number(deductions), proofFile, at: new Date().toISOString() };
     const preview = createRentReport(state, input);
     if (preview.error) return toast(preview.error);
     setState(current => createRentReport(current, input).state);
@@ -7416,11 +7419,11 @@ function CreateRentReport({ state, setState, close, toast }: {
     close();
   };
   return <div className="create-form">
-    <label className="field"><span>住宅 Offering *</span><select value={offeringId} onChange={event => setOfferingId(event.target.value)}>{offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name} · {offering.id}</option>)}</select></label>
+    <label className="field"><span>住宅 Offering *</span><select value={offeringId} onChange={event => { setOfferingId(event.target.value); setSelectedCurrency(""); }}>{offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name} · {offering.id}</option>)}</select></label>
     {!offerings.length && <div className="banner warning">请先完成住宅 Offering 的 Sandbox 发布。</div>}
     <div className="fields two"><label className="field"><span>收益周期 *</span><input value={period} onChange={event => setPeriod(event.target.value)} placeholder="YYYY-MM" /></label><label className="field"><span>Record Date *</span><input type="date" value={recordDate} onChange={event => setRecordDate(event.target.value)} /></label></div>
-    <div className="fields two"><label className="field"><span>本期实际净租金（人民币）*</span><input type="number" min="0" value={sourceAmount} onChange={event => setSourceAmount(event.target.value)} /></label><label className="field"><span>演示换算：1 U = 人民币 *</span><input type="number" min="0" value={exchangeRate} onChange={event => setExchangeRate(event.target.value)} /></label><label className="field"><span>费用／扣除 U</span><input type="number" min="0" value={deductions} onChange={event => setDeductions(event.target.value)} /></label></div>
-    <p className="body-copy">1 U = 8 元仅为本住宅案例的手工测试换算，不是生产汇率。</p>
+    <div className="fields two"><label className="field"><span>本期实际净租金（原币）*</span><input type="number" min="0" value={sourceAmount} onChange={event => setSourceAmount(event.target.value)} /></label><label className="field"><span>原币币种 *</span><select value={sourceCurrency} onChange={event => setSelectedCurrency(event.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label><label className="field"><span>手工换算依据：1 U = 原币金额 *</span><input type="number" min="0" value={exchangeRate} onChange={event => setExchangeRate(event.target.value)} /></label><label className="field"><span>费用／扣除 U</span><input type="number" min="0" value={deductions} onChange={event => setDeductions(event.target.value)} /></label></div>
+    <p className="body-copy">请依据实际租金证明填写原币金额，并明确本次换算依据；资产披露的核实净租金不自动作为应付金额或汇率。</p>
     <label className="field"><span>Sandbox 测试证明引用</span><select value={proofFile?.id || ""} onChange={event => setProofFile(state.mockEvidenceFiles.find(file => file.id === event.target.value))}><option value="">不使用测试证明；从本地上传 PDF</option>{state.mockEvidenceFiles.map(file => <option key={file.id} value={file.id}>{file.name} · {file.status} · Sandbox Mock</option>)}</select><small>测试证明由独立测试控制区创建，不代表真实租金收款。</small></label>
     <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setProofFile({ id: `FILE-${Date.now()}`, name: file.name, category: "收益依据", status: "待扫描" }); }} /><small>{proofFile?.name || "未选择文件"} · 上传后在测试控制区执行 Mock 扫描</small></label>
     <div className="target"><span>本期可分配净额</span><strong>{Number.isFinite(net) && net > 0 ? formatU(net) : "—"}</strong></div>
@@ -7515,14 +7518,15 @@ function CreateDistribution({
   const [offeringId, setOfferingId] = useState(eligible[0]?.id || state.offerings[0]?.id || "");
   const offering = state.offerings.find((item) => item.id === offeringId);
   const instrument = state.instruments.find((item) => item.id === offering?.instrumentId);
+  const sourceCurrency = String(state.assets.find(item => item.id === offering?.assetId)?.details?.netRentCurrency || state.assets.find(item => item.id === offering?.assetId)?.details?.monthlyRentCurrency || "");
   const debt = instrument?.type === "债权";
   const [eventType, setEventType] = useState<"租金收益" | "债权利息" | "债权本金">(
     debt ? "债权利息" : "租金收益",
   );
   const [period, setPeriod] = useState(debt ? "2026-12" : "2026-11");
   const [recordDate, setRecordDate] = useState(debt ? "2027-01-01" : "2026-11-30");
-  const [sourceAmount, setSourceAmount] = useState("8000");
-  const [exchangeRate, setExchangeRate] = useState("8");
+  const [sourceAmount, setSourceAmount] = useState("");
+  const [exchangeRate, setExchangeRate] = useState("");
   const [deductions, setDeductions] = useState("0");
   const [proofFile, setProofFile] = useState<BusinessFile | undefined>();
   const holders = state.holders.filter(
@@ -7584,6 +7588,8 @@ function CreateDistribution({
     const blockers = [
       !holders.length ? "Record Date 没有有效法定持有人或权益快照" : "",
       eventType === "租金收益" && !proofFile ? "缺少实际租金收入证明" : "",
+      eventType === "租金收益" && !sourceCurrency ? "缺少资产原币币种" : "",
+      eventType === "租金收益" && Number(exchangeRate) <= 0 ? "缺少手工换算依据" : "",
     ].filter(Boolean);
     const totalBasis = holders.reduce((sum, holder) => sum + holder.rights, 0);
     const items = totalBasis
@@ -7615,7 +7621,7 @@ function CreateDistribution({
             eventType,
             instrumentId: instrument?.id,
             sourceAmount: Number(sourceAmount),
-            sourceCurrency: eventType === "租金收益" ? "CNY" : "U",
+            sourceCurrency: eventType === "租金收益" ? sourceCurrency : "U",
             exchangeRate: eventType === "租金收益" ? Number(exchangeRate) : 1,
             proofFile,
             items,
@@ -7696,7 +7702,7 @@ function CreateDistribution({
         <>
           <div className="fields two">
             <label className="field">
-              <span>实际租金收入（人民币）*</span>
+              <span>实际租金收入（{sourceCurrency || "原币待核实"}）*</span>
               <input
                 type="number"
                 value={sourceAmount}
@@ -7704,7 +7710,7 @@ function CreateDistribution({
               />
             </label>
             <label className="field">
-              <span>演示换算：1 U = 人民币 *</span>
+              <span>手工换算依据：1 U = {sourceCurrency || "原币"} 金额 *</span>
               <input
                 type="number"
                 value={exchangeRate}

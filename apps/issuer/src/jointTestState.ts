@@ -4,6 +4,7 @@ import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
 export const JOINT_TEST_ENABLED = 'rwa-v11-joint-enabled';
 export const JOINT_TEST_PUBLICATIONS = 'rwa-v11-joint-publications';
 export const JOINT_TEST_APPLICATIONS = 'rwa-v11-joint-applications';
+export const JOINT_TEST_INCOME = 'rwa-v11-joint-income';
 
 export function jointTestEnabled(storage: Pick<Storage, 'getItem'>, hostname: string): boolean {
   return (hostname === '127.0.0.1' || hostname === 'localhost') && storage.getItem(JOINT_TEST_ENABLED) === '1';
@@ -29,6 +30,32 @@ export function jointPublications(state: AppState) {
 export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>, state: AppState): void {
   const raw = JSON.stringify(jointPublications(state));
   if (storage.getItem(JOINT_TEST_PUBLICATIONS) !== raw) storage.setItem(JOINT_TEST_PUBLICATIONS, raw);
+  const income = JSON.stringify(jointPaidIncomes(state));
+  if (storage.getItem(JOINT_TEST_INCOME) !== income) storage.setItem(JOINT_TEST_INCOME, income);
+}
+
+/** Issuer's paid income ledger is projected read-only to the matching browser-created order. */
+export function jointPaidIncomes(state: AppState) {
+  return state.investorIncomes.flatMap(income => {
+    const batch = state.distributions.find(row => row.id === income.batchId);
+    const payment = state.distributionPayments.find(row => row.id === income.paymentId && row.batchId === income.batchId && row.holderId === income.holderId && row.status === '已支付');
+    const holder = state.holders.find(row => row.id === income.holderId && row.investorId === income.investorId);
+    const order = state.orders.find(row => row.id === holder?.orderId && row.status === '已完成' && row.requestKey);
+    const investor = state.investors.find(row => row.id === income.investorId && row.requestKey?.startsWith('joint:'));
+    const publication = state.publications.find(row => row.offeringId === batch?.offeringId);
+    const slug = publication?.confirmedOffering?.issuer?.slug;
+    const accountId = investor?.requestKey?.slice('joint:'.length);
+    const channelPath = accountId?.slice(0, accountId.lastIndexOf(':'));
+    if (!batch || !payment || !holder || !order || !investor || !publication || !slug || !accountId || !channelPath ||
+      !['/m', `/v/${slug}`].includes(channelPath) || order.investorId !== investor.id || order.offeringId !== batch.offeringId ||
+      !Number.isFinite(income.amount) || income.amount <= 0 || batch.eventType === '债权本金') return [];
+    return [{ id: `joint-income:${income.id}`, incomeId: income.id, batchId: batch.id, paymentId: payment.id,
+      publicationId: publication.id, accountId, channelPath, requestId: order.requestKey,
+      orderId: `mock-${order.requestKey}`, offeringId: `${slug}--${batch.offeringId}`, issuerId: slug,
+      kind: batch.eventType === '债权利息' ? 'interest' : 'participation', period: batch.period,
+      recordDate: batch.recordDate, amountCents: Math.round(income.amount * 100),
+      amountU: income.amount, paidAt: income.at }];
+  });
 }
 
 export function submitJointListingApplication(storage: Pick<Storage, 'getItem' | 'setItem'>, publicationId: string, offeringId: string, issuerSlug: string, at: string): boolean {

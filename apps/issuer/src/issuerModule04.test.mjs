@@ -43,6 +43,24 @@ test("住宅租金按固定快照形成 1000 U 和 500/300/200 U", () => {
   assert.equal(confirmRentBatch(state, "DST-1001").changed, false);
 });
 
+test("AED 租金保留原币并仅按明确输入的测试依据换算，缺币种不推断", () => {
+  let state = fixture();
+  state.assets[0].details = { netRentCurrency: "AED" };
+  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmount: 8500, sourceCurrency: "AED", exchangeRate: 4.25, deductionsU: 0, proofFile: { id: "F-AED", name: "dubai-rent.pdf", category: "收益依据", status: "可引用" }, at: "2027-01-01" };
+  assert.equal(createRentReport(state, { ...input, sourceCurrency: "" }).changed, false);
+  assert.equal(createRentReport(state, { ...input, sourceCurrency: "CNY" }).changed, false);
+  state = createRentReport(state, input).state;
+  assert.equal(state.rentReports[0].sourceAmount, 8500);
+  assert.equal(state.rentReports[0].sourceCurrency, "AED");
+  assert.equal(state.rentReports[0].sourceAmountCny, undefined);
+  assert.equal(state.rentReports[0].netU, 2000);
+  state = confirmRentReport(state, "RPT-3001", "2027-01-01").state;
+  state = createRentBatch(state, "RPT-3001", "2027-01-01").state;
+  assert.equal(state.distributions[0].sourceCurrency, "AED");
+  assert.equal(state.distributions[0].sourceAmount, 8500);
+  assert.deepEqual(state.distributions[0].items.map(line => line.amount), [1000, 600, 400]);
+});
+
 test("六位小数与尾差之和严格等于净额", () => {
   const lines = [{ holderId: "B", investorId: "I1", rights: 1 }, { holderId: "A", investorId: "I2", rights: 1 }, { holderId: "C", investorId: "I3", rights: 1 }];
   const split = splitBySnapshot(1, lines);

@@ -5,8 +5,8 @@
 ## 1. 获取候选代码与范围
 
 - 仓库：`https://github.com/mirrorshang/rwa-saas-platform`。
-- V/M 分支：`feat/v1.1-vm-investment-disclosure-and-spv`，审查入口 [PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)，Base `feat/vm-investor-platform-productization`。账户/订单外部结果隔离检查点 `a1ea2178ff009f03c900e80a4e277383cbee205a`；后续文案/文档提交以 PR 最新 HEAD 为准，切勿用 2026-11-27 旧 DEV-08 SHA 代替。
-- Issuer 同源分支：`feat/v1.1-issuer-investment-disclosure-and-spv`，[PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)；浏览器与控制台检查点 `c6cb8c90b204c643e286ee2969a09ed7ea5f750d`。两个分支保持独立，不把其中一个合并到另一个。
+- V/M 分支：`feat/v1.1-vm-investment-disclosure-and-spv`，审查入口 [PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)，Base `feat/vm-investor-platform-productization`。以 PR 最新 HEAD 为审查范围，切勿用 2026-11-27 旧 DEV-08 SHA 代替。
+- Issuer 同源分支：`feat/v1.1-issuer-investment-disclosure-and-spv`，[PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)。两个分支保持独立，不把其中一个合并到另一个。
 - 核心 UI 在 `apps/investor-portal/src/redesign.tsx`、`SubscriptionPage.tsx`、`AccountPage.tsx`、`OrdersPage.tsx`、`PostInvestmentPage.tsx`、`InvestorContentPage.tsx`。`main.tsx` 为历史入口，实际构建入口以 `index.html` 为准。
 - 本轮只交付 PC 产品设计、可运行前端和隔离本地测试适配；生产 API、数据库、身份 Provider、法律签署、MPC/支付/合约/链、真实客服及 P 端前端均不在本 PR 内。
 
@@ -44,7 +44,7 @@ Issuer 测试宿主 `docs/V1.1/joint-test-host.mjs` 在 `127.0.0.1:8765` 同源�
 
 联合联测时，投资者在正常页面提交 KYC 申请、创建订单及记录付款请求；测试控制台只注入验证码展示、KYC/钱包服务响应、原订单付款核实、配售、登记和凭证交付结果。四阶段按前置状态顺序推进，正常进度页不得提供自确认按钮。旧 `?demo=1` 仅供独立历史演示，不能作为跨端验收入口。正式工程对接时，控制台结果应由权威服务事件替换，不能以浏览器本地状态代替。
 
-联合场景证据在 Issuer 分支 `docs/V1.1/evidence/joint-dubai-20261130/` 与 `joint-debt-20261130/`。已实际浏览器点击双渠道住宅和债权主路径；债权 12 个利息批次、24 笔利息、2 笔独立本金流水和 V/M 投后回显通过。浏览器生成的订单/版本 ID 有随机成分，截图是当次证据，不是稳定生产 ID。Claim 结果回 Issuer、独立控制台完整外部响应、全站正式文案仍待收口；不能从这些主路径推断 S00～S11 全部完成。
+联合场景证据在 Issuer 分支 `docs/V1.1/evidence/joint-dubai-20261130/` 与 `joint-debt-20261130/`。当前构建的真实 Chrome 记录覆盖住宅 63 页、债权 29 页，均无 Console Error 和横向溢出；V/M 当前构建的账户、订单、持仓、消息、披露及客服截图已链接在使用手册。债权 12 个利息批次、24 笔利息、2 笔独立本金流水和 V/M 投后回显通过。浏览器生成的订单/版本 ID 有随机成分，截图是当次证据，不是稳定生产 ID。Claim 结果回 Issuer、独立控制台完整外部响应、其余异常态与详情页仍待收口；不能从这些主路径推断 S00～S11 全部完成。
 
 ## 5. 工程接手顺序与未决项
 

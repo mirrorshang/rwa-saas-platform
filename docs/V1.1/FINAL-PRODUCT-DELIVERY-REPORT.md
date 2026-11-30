@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | S00 基线审计 | 部分完成 | 已核三条 Draft PR、冻结 PRD/DEC 和版本边界；全量页面/按钮清单尚未逐项签收。 |
 | S01 FINAL-FIX | 部分完成 | 候选 OpenAPI 75 条原路径保留、77 条候选路径、784 个引用与 5 份 DTO 结构校验已通过；全部异常反例未逐项复核。 |
-| S02 正式页面 UX | 部分完成 | 正常 Issuer 页面移除示例填充、虚构文件按钮和直接改 KYB/套餐的测试动作；两条主路径业务页未检出 Mock。其余业务页仍需最终逐页核对。 |
+| S02 正式页面 UX | 部分完成 | 正常 Issuer 页面移除示例填充、虚构文件按钮和直接改 KYB/套餐的测试动作；两条主路径业务页未检出 Mock。V/M 旧 `/demo` 与 `?demo=1` 操作已限 loopback；其余业务页仍需最终逐页核对。 |
 | S03 测试控制台与共享数据 | 部分完成 | 显式 loopback 独立控制台、Issuer 测试辅助、状态备份/重置、发布与 M Listing、共享容量、两端订单和已付收益/本金投影可用；一键完整场景、全部外部异常结果与 Claim 回流未全覆盖。 |
 | S04 Issuer 浏览器 | 部分完成 | 本轮两条主路径采集 43 张 Issuer 页面状态截图、11 个去重 URL；其他操作和异常态未覆盖全站。 |
 | S05 V/M 浏览器 | 部分完成 | V 27 张/26 个去重 URL，M 21 张/13 个去重 URL；账户、订单、持仓、消息、披露、客服等当前页已补拍；详情与异常态未全覆盖。 |
@@ -60,7 +60,7 @@
 | 范围 | 分支 / PR / Base | 已推送检查点与验证 |
 | --- | --- | --- |
 | Issuer 代码与联测证据 | `feat/v1.1-issuer-investment-disclosure-and-spv` / [#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22) / `release/v1-engineering-handover-20261116` | UI 代码 `712409418c86b41879da3182ea8317cfd932a1d2`；最终脚本/运行证据 `bb230bba296dbc47d50b1db7944698a50b8a66fb`。Issuer TypeScript、Vite 构建通过；此前 67/67 单测已通过，本轮纯文案及证据未重复全量单测。 |
-| V/M 当前前端 | `feat/v1.1-vm-investment-disclosure-and-spv` / [#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) / `feat/vm-investor-platform-productization` | 最终代码与手册 `9c7f898f201ea3797fc31bdde26c5a95f0d3e8eb`；TypeScript、Vite 构建及上述 94 张页面状态截图通过；此前 80/80 单测已通过，未因小范围来源隔离重复全量单测。 |
+| V/M 当前前端 | `feat/v1.1-vm-investment-disclosure-and-spv` / [#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) / `feat/vm-investor-platform-productization` | 主路径截图对应 `9c7f898f201ea3797fc31bdde26c5a95f0d3e8eb`；最新远端 HEAD `69dfa0cc590a4956a6c79cd83bb1f2832598a9c4` 补旧演示入口 loopback 门控。后者 TypeScript、Vite 构建和门控条件检查通过；未重跑 94 张截图或全量单测。此前 80/80 单测已通过。 |
 | P 与未来版本文档 | `codex/v11-final-product-docs-20261130` / [#24](https://github.com/mirrorshang/rwa-saas-platform/pull/24) / `docs/vm-issuer-cross-platform-addendum-20261128` | `d8c28ce4746dfc0f05152730050a10569c5b6fb7`；42/42 ID 对照和 `git diff --check` 已通过。 |
 
 本报告与最终文件索引是**后续纯文档提交**；其 SHA 以 PR #22 最新 HEAD 为准，不反向写入已固定的运行证据，避免自引用。

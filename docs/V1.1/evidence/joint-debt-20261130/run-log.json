@@ -1,0 +1,822 @@
+{
+  "log": [
+    {
+      "shot": "01-debt-enterprise-initial",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\01-debt-enterprise-initial.png"
+    },
+    {
+      "shot": "02-debt-enterprise-portal",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\02-debt-enterprise-portal.png"
+    },
+    {
+      "shot": "15-debt-asset-form-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\15-debt-asset-form-1440.png"
+    },
+    {
+      "stage": "15-debt-asset-form-1440",
+      "state": {
+        "assets": [],
+        "instruments": [],
+        "offerings": [],
+        "tasks": [],
+        "publications": []
+      }
+    },
+    {
+      "shot": "15-debt-asset-ready-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\15-debt-asset-ready-1440.png"
+    },
+    {
+      "stage": "15-debt-asset-ready-1440",
+      "state": {
+        "assets": [
+          {
+            "id": "AST-1001",
+            "subtype": "单笔企业借款债权",
+            "status": "Ready",
+            "version": 1
+          }
+        ],
+        "instruments": [],
+        "offerings": [],
+        "tasks": [],
+        "publications": []
+      }
+    },
+    {
+      "shot": "15-debt-asset-reentered-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\15-debt-asset-reentered-1440.png"
+    },
+    {
+      "stage": "15-debt-asset-reentered-1440",
+      "state": {
+        "assets": [
+          {
+            "id": "AST-1001",
+            "subtype": "单笔企业借款债权",
+            "status": "Ready",
+            "version": 1
+          }
+        ],
+        "instruments": [],
+        "offerings": [],
+        "tasks": [],
+        "publications": []
+      }
+    },
+    {
+      "shot": "16-debt-right-form-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\16-debt-right-form-1440.png"
+    },
+    {
+      "stage": "16-debt-right-form-1440",
+      "state": {
+        "assets": [
+          {
+            "id": "AST-1001",
+            "subtype": "单笔企业借款债权",
+            "status": "Ready",
+            "version": 1
+          }
+        ],
+        "instruments": [],
+        "offerings": [],
+        "tasks": [],
+        "publications": []
+      }
+    },
+    {
+      "shot": "17-debt-right-ready-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\17-debt-right-ready-1440.png"
+    },
+    {
+      "stage": "17-debt-right-ready-1440",
+      "state": {
+        "assets": [
+          {
+            "id": "AST-1001",
+            "subtype": "单笔企业借款债权",
+            "status": "Ready",
+            "version": 1
+          }
+        ],
+        "instruments": [
+          {
+            "id": "INS-6b1bc518-522b-4eca-8039-483daba8f505-V1",
+            "type": "债权",
+            "status": "Ready",
+            "version": "v1",
+            "spvMode": "不涉及"
+          }
+        ],
+        "offerings": [],
+        "tasks": [],
+        "publications": []
+      }
+    },
+    {
+      "shot": "17-debt-right-reentered-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\17-debt-right-reentered-1440.png"
+    },
+    {
+      "stage": "17-debt-right-reentered-1440",
+      "state": {
+        "assets": [
+          {
+            "id": "AST-1001",
+            "subtype": "单笔企业借款债权",
+            "status": "Ready",
+            "version": 1
+          }
+        ],
+        "instruments": [
+          {
+            "id": "INS-6b1bc518-522b-4eca-8039-483daba8f505-V1",
+            "type": "债权",
+            "status": "Ready",
+            "version": "v1",
+            "spvMode": "不涉及"
+          }
+        ],
+        "offerings": [],
+        "tasks": [],
+        "publications": []
+      }
+    },
+    {
+      "shot": "18-debt-offering-confirmed-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\18-debt-offering-confirmed-1440.png"
+    },
+    {
+      "stage": "18-debt-offering-confirmed-1440",
+      "state": {
+        "assets": [
+          {
+            "id": "AST-1001",
+            "subtype": "单笔企业借款债权",
+            "status": "Ready",
+            "version": 1
+          }
+        ],
+        "instruments": [
+          {
+            "id": "INS-6b1bc518-522b-4eca-8039-483daba8f505-V1",
+            "type": "债权",
+            "status": "Ready",
+            "version": "v1",
+            "spvMode": "不涉及"
+          }
+        ],
+        "offerings": [
+          {
+            "id": "OFF-3001",
+            "confirmed": true,
+            "status": "准备就绪",
+            "disclosureSchemaVersion": 2
+          }
+        ],
+        "tasks": [],
+        "publications": []
+      }
+    },
+    {
+      "shot": "19-debt-published-1440",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\19-debt-published-1440.png"
+    },
+    {
+      "stage": "19-debt-published-1440",
+      "state": {
+        "assets": [
+          {
+            "id": "AST-1001",
+            "subtype": "单笔企业借款债权",
+            "status": "Ready",
+            "version": 1
+          }
+        ],
+        "instruments": [
+          {
+            "id": "INS-6b1bc518-522b-4eca-8039-483daba8f505-V1",
+            "type": "债权",
+            "status": "Ready",
+            "version": "v1",
+            "spvMode": "不涉及"
+          }
+        ],
+        "offerings": [
+          {
+            "id": "OFF-3001",
+            "confirmed": true,
+            "status": "待开始",
+            "publicationStatus": "Sandbox 已发布",
+            "disclosureSchemaVersion": 2
+          }
+        ],
+        "tasks": [
+          {
+            "id": "ISS-OFF-3001",
+            "status": "已核验"
+          }
+        ],
+        "publications": [
+          {
+            "id": "PUB-OFF-3001",
+            "offeringId": "OFF-3001"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "browser-export-debt",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\published-debt-v1.1.json",
+      "source": {
+        "publicationId": "PUB-OFF-3001",
+        "offeringId": "OFF-3001",
+        "assetId": "AST-1001",
+        "assetVersion": 1,
+        "instrumentId": "INS-6b1bc518-522b-4eca-8039-483daba8f505-V1",
+        "instrumentVersion": "v1",
+        "confirmedAt": "2026-11-30T03:43:23.866Z",
+        "publishedAt": "2026-11-30T03:43:25.676Z"
+      },
+      "return": {
+        "kind": "发行方预期年化回报率",
+        "minPercent": 8,
+        "maxPercent": 10,
+        "methodology": {
+          "priceAtCalculation": 100,
+          "calculatedAt": "2026-11-28",
+          "period": "未来 12 个月",
+          "incomeBasis": "净收益",
+          "includesAppreciation": false,
+          "assumptions": "依据债务履约与现金流情景测算；合同利率与发行方预期回报分别披露。",
+          "feesAndTaxes": "按测算口径扣除相关费用和税费，实际金额以有效凭证为准。",
+          "evidence": "以借款合同及现金流测算文件为参考；投资者应阅读公开风险文件。",
+          "risks": "债务人违约与延期回款风险；预期回报不构成保证收益。"
+        },
+        "warning": "发行方预期测算，非承诺收益；实际收益以合法应付事件为准"
+      }
+    },
+    {
+      "shot": "20-v-debt-contract-and-return",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\20-v-debt-contract-and-return.png"
+    },
+    {
+      "shot": "21-m-debt-before-listing",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\21-m-debt-before-listing.png"
+    },
+    {
+      "shot": "22-m-debt-after-listing",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\22-m-debt-after-listing.png"
+    },
+    {
+      "shot": "23-v-debt-order-fulfilled",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\23-v-debt-order-fulfilled.png"
+    },
+    {
+      "stage": "debt-v-order-returned",
+      "issuerOrderId": "ORD-3001",
+      "investorOrderId": "mock-8019d714-6a40-4fa0-8deb-d1fc71784156",
+      "tokens": 2000,
+      "amountU": 200000
+    },
+    {
+      "shot": "24-issuer-debt-order-returned",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\24-issuer-debt-order-returned.png"
+    },
+    {
+      "shot": "25-m-debt-order-fulfilled",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\25-m-debt-order-fulfilled.png"
+    },
+    {
+      "shot": "26-v-debt-shared-capacity",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\26-v-debt-shared-capacity.png"
+    },
+    {
+      "stage": "debt-two-channel-orders",
+      "vOrderId": "ORD-3001",
+      "mOrderId": "ORD-3002",
+      "holders": [
+        {
+          "id": "HOL-3001",
+          "orderId": "ORD-3001",
+          "tokens": 2000,
+          "rights": 200000
+        },
+        {
+          "id": "HOL-3002",
+          "orderId": "ORD-3002",
+          "tokens": 2000,
+          "rights": 200000
+        }
+      ]
+    },
+    {
+      "shot": "27-issuer-debt-two-holders",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\27-issuer-debt-two-holders.png"
+    },
+    {
+      "stage": "debt-fixed-interest-schedule",
+      "scheduleId": "DSC-OFF-3001",
+      "principal": 400000,
+      "annualRate": 12,
+      "firstEvent": {
+        "id": "DIE-OFF-3001-2026-12",
+        "scheduleId": "DSC-OFF-3001",
+        "offeringId": "OFF-3001",
+        "period": "2026-12",
+        "accrualFrom": "2026-12-01",
+        "accrualTo": "2027-01-01",
+        "recordDate": "2026-12-31",
+        "dueDate": "2027-01-01",
+        "days": 31,
+        "amount": 4076.712329,
+        "environment": "Sandbox"
+      },
+      "count": 12
+    },
+    {
+      "shot": "28-debt-actual365-schedule",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\28-debt-actual365-schedule.png"
+    },
+    {
+      "shot": "29-debt-first-coupon-preview",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\29-debt-first-coupon-preview.png"
+    },
+    {
+      "stage": "debt-first-coupon-paid",
+      "eventId": "DIE-OFF-3001-2026-12",
+      "batchId": "DST-1001",
+      "grossU": 4076.712329,
+      "lines": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "basis": 200000,
+          "amount": 2038.356165,
+          "status": "支付完成"
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "basis": 200000,
+          "amount": 2038.356164,
+          "status": "支付完成"
+        }
+      ],
+      "payments": [
+        {
+          "id": "DPA-3001",
+          "amount": 2038.356165,
+          "status": "已支付"
+        },
+        {
+          "id": "DPA-3002",
+          "amount": 2038.356164,
+          "status": "已支付"
+        }
+      ]
+    },
+    {
+      "shot": "30-debt-first-coupon-paid",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\30-debt-first-coupon-paid.png"
+    },
+    {
+      "shot": "31-v-debt-interest-precise",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\31-v-debt-interest-precise.png"
+    },
+    {
+      "shot": "32-m-debt-interest-precise",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\32-m-debt-interest-precise.png"
+    },
+    {
+      "stage": "debt-all-12-coupons-paid",
+      "scheduleId": "DSC-OFF-3001",
+      "batches": 12,
+      "holderPayments": 24,
+      "totalInterestU": 48000
+    },
+    {
+      "shot": "33-debt-all-coupons-paid",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\33-debt-all-coupons-paid.png"
+    },
+    {
+      "shot": "34-debt-principal-preview",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\34-debt-principal-preview.png"
+    },
+    {
+      "stage": "debt-principal-paid",
+      "batchId": "DST-1013",
+      "grossU": 400000,
+      "payments": [
+        {
+          "id": "DPA-3025",
+          "holderId": "HOL-3001",
+          "amount": 200000,
+          "status": "已支付"
+        },
+        {
+          "id": "DPA-3026",
+          "holderId": "HOL-3002",
+          "amount": 200000,
+          "status": "已支付"
+        }
+      ]
+    },
+    {
+      "shot": "35-debt-principal-paid",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\35-debt-principal-paid.png"
+    },
+    {
+      "stage": "debt-completion",
+      "completionId": "DCO-OFF-3001",
+      "holders": [
+        {
+          "id": "HOL-3001",
+          "registration": "模拟已清偿",
+          "rights": 0,
+          "tokens": 0
+        },
+        {
+          "id": "HOL-3002",
+          "registration": "模拟已清偿",
+          "rights": 0,
+          "tokens": 0
+        }
+      ],
+      "tokenOperations": 4
+    },
+    {
+      "shot": "36-debt-complete",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\36-debt-complete.png"
+    },
+    {
+      "stage": "debt-investor-projection",
+      "rows": 26,
+      "incomeRows": 24,
+      "principalRows": 2,
+      "vOrderId": "mock-8019d714-6a40-4fa0-8deb-d1fc71784156",
+      "mOrderId": "mock-9094e8b2-9404-40f7-8ffc-1c0c5c3fa152",
+      "interestDisplay": {
+        "/v/dubai-debt-b": "24,000.000006 U",
+        "/m": "23,999.999994 U"
+      }
+    },
+    {
+      "shot": "37-v-debt-principal-and-interest",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\37-v-debt-principal-and-interest.png"
+    },
+    {
+      "shot": "38-m-debt-principal-and-interest",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\38-m-debt-principal-and-interest.png"
+    }
+  ],
+  "pages": [
+    {
+      "name": "01-debt-enterprise-initial",
+      "url": "/issuer",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\n尚未创建企业\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n1\ndemo@rwa.example\n已登录\nRWA ISSUANCE WORKSPACE\n把真实世界资产，转化为\n清晰、可控的发行流程\n\n从企业认证到资产准备、发行、资金对账与存续管理，在一个工作区建立完整业务链路。\n\n创建并认证企业\n载入演示场景\n五步 KYB\n本地持久化\n全链路可追溯\n资",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\01-debt-enterprise-initial.png"
+    },
+    {
+      "name": "02-debt-enterprise-portal",
+      "url": "/portal",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n投资者门户\n 演示环境 · 非生产\nINVESTOR PORTAL\n投资者门户\n\n配置企业展示信息与平台域名下的专属站点，并进入只读投资者视角预览。\n\n打开完整预览\n网站配置\n\n品牌信息仅应用于本企业的只读演示站点。\n\n配置已保存\n星\n企业 Logo\nPNG、JPG 或 SVG，建议 1:1\n选择文件\n网站展",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\02-debt-enterprise-portal.png"
+    },
+    {
+      "name": "15-debt-asset-form-1440",
+      "url": "/assets",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n创建资产\n\n选择资产模板并建立权属、估值和业务资料\n\n1 分类\n2 资料\n3 法律/估值\n4 预览\n\nV1 支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种模板。“填充示例”只补空字段，法定主体读取当",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\15-debt-asset-form-1440.png"
+    },
+    {
+      "name": "15-debt-asset-ready-1440",
+      "url": "/assets/AST-1001",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "MOCK",
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n资产详情\nDubai Business Bay Corporate Loan B\n\nAST-DEMO-1001\n\nReady\n资产类别\n债权与应收款 / 单笔企业借款债权\n约定价格 / 债权规模\n4",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\15-debt-asset-ready-1440.png"
+    },
+    {
+      "name": "15-debt-asset-reentered-1440",
+      "url": "/assets/AST-1001",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "MOCK",
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n资产详情\nDubai Business Bay Corporate Loan B\n\nAST-DEMO-1001\n\nReady\n资产类别\n债权与应收款 / 单笔企业借款债权\n约定价格 / 债权规模\n4",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\15-debt-asset-reentered-1440.png"
+    },
+    {
+      "name": "16-debt-right-form-1440",
+      "url": "/assets/AST-1001",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n配置权益结构\n\n定义投资者取得的法律权利、现金流与 Token 映射\n\n选择已有 Asset *\nDubai Business Bay Corporate Loan B · 单笔企业借款债权\n权益模板 *\n股权\n",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\16-debt-right-form-1440.png"
+    },
+    {
+      "name": "17-debt-right-ready-1440",
+      "url": "/instruments/INS-6b1bc518-522b-4eca-8039-483daba8f505-V1",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n权益结构详情\n华北物流债权收益发行权益\n\nINS-6b1bc518-522b-4eca-8039-483daba8f505-V1\n\nReady\n权益类型\n债权\n当前版本\nv1\n权益总量\n400,00",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\17-debt-right-ready-1440.png"
+    },
+    {
+      "name": "17-debt-right-reentered-1440",
+      "url": "/instruments/INS-6b1bc518-522b-4eca-8039-483daba8f505-V1",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n权益结构详情\n华北物流债权收益发行权益\n\nINS-6b1bc518-522b-4eca-8039-483daba8f505-V1\n\nReady\n权益类型\n债权\n当前版本\nv1\n权益总量\n400,00",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\17-debt-right-reentered-1440.png"
+    },
+    {
+      "name": "18-debt-offering-confirmed-1440",
+      "url": "/offerings/OFF-3001",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Business Bay 固定利率债权首期\n\nOFF-3001 · 第 1 期\n\n准备就绪\nToken 发行份数\n4,000\n每 Token 价格\n100 U\n募",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\18-debt-offering-confirmed-1440.png"
+    },
+    {
+      "name": "19-debt-published-1440",
+      "url": "/offerings/OFF-3001",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER · DEMO\nOffering 详情\nDubai Business Bay 固定利率债权首期\n\nOFF-3001 · 第 1 期\n\n未开放\nToken 发行份数\n4,000\n每 Token 价格\n100 U\n募集",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\19-debt-published-1440.png"
+    },
+    {
+      "name": "20-v-debt-contract-and-return",
+      "url": "/v/dubai-debt-b/opportunities/dubai-debt-b--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Business Bay 固定利率债权首期\n\nPROJECT DETAILS\n\nDubai Business Bay 固定利率债权首期\n\n发行企业 · Dubai Debt B LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化回报率 8–10% · 非承诺\n\n以已披露权益版本与风险文件为准；",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\20-v-debt-contract-and-return.png"
+    },
+    {
+      "name": "21-m-debt-before-listing",
+      "url": "/m/opportunities/dubai-debt-b--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n页面或资产不可访问\n\n链接无效，或当前渠道未获准公开此内容。\n\n浏览投资机会\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n当前项目、企业与交易记录为示例资料，尚不提供真实发行或交易服务；图片仅作示意，不构成投资建议或收益承诺。",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\21-m-debt-before-listing.png"
+    },
+    {
+      "name": "22-m-debt-after-listing",
+      "url": "/m/opportunities/dubai-debt-b--OFF-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Business Bay 固定利率债权首期\n\nPROJECT DETAILS\n\nDubai Business Bay 固定利率债权首期\n\n发行企业 · Dubai Debt B LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化回报率 8–10% · 非承诺\n\n以已披露权益版本与风险文件为准；预期回报不构成实",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\22-m-debt-after-listing.png"
+    },
+    {
+      "name": "23-v-debt-order-fulfilled",
+      "url": "/v/dubai-debt-b/subscribe/dubai-debt-b--OFF-3001/progress?demo=1",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "MOCK"
+      ],
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Business Bay 固定利率债权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\nMock 交易进度预览 · 可直接查看。页面访问本身不会改变任何业务状态。\n\n订单 mock-80",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\23-v-debt-order-fulfilled.png"
+    },
+    {
+      "name": "24-issuer-debt-order-returned",
+      "url": "/issuer",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n初始状态 · 2026/11/30\n早上好，Dubai Debt B LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n切换场景\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\24-issuer-debt-order-returned.png"
+    },
+    {
+      "name": "25-m-debt-order-fulfilled",
+      "url": "/m/subscribe/dubai-debt-b--OFF-3001/progress?demo=1",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "MOCK"
+      ],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Business Bay 固定利率债权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\nMock 交易进度预览 · 可直接查看。页面访问本身不会改变任何业务状态。\n\n订单 mock-9094e8b2-9",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\25-m-debt-order-fulfilled.png"
+    },
+    {
+      "name": "26-v-debt-shared-capacity",
+      "url": "/v/dubai-debt-b/subscribe/dubai-debt-b--OFF-3001/quote",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "MOCK"
+      ],
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Business Bay 固定利率债权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 1 / 04\n\n确认认购\n\n核对份数与金额。此报价仅为 Mock，不占用容量；创建待付款订单时将重新核验。\n\n认购 Token",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\26-v-debt-shared-capacity.png"
+    },
+    {
+      "name": "27-issuer-debt-two-holders",
+      "url": "/issuer",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n初始状态 · 2026/11/30\n早上好，Dubai Debt B LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n切换场景\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\27-issuer-debt-two-holders.png"
+    },
+    {
+      "name": "28-debt-actual365-schedule",
+      "url": "/revenue",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n债权\nDubai Business Bay 固定利率债权首期\n\n每月付息 · 到期一次还本金\n\n存",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\28-debt-actual365-schedule.png"
+    },
+    {
+      "name": "29-debt-first-coupon-preview",
+      "url": "/revenue",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n债权\nDubai Business Bay 固定利率债权首期\n\n每月付息 · 到期一次还本金\n\n存",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\29-debt-first-coupon-preview.png"
+    },
+    {
+      "name": "30-debt-first-coupon-paid",
+      "url": "/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1001\n\n2026-12\n\n支付完成\n债权利息候选总额\n4,076.712329 U\nRecord Date · 2026-12-31\n债权计划\nDSC-OFF-3001\n",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\30-debt-first-coupon-paid.png"
+    },
+    {
+      "name": "31-v-debt-interest-precise",
+      "url": "/v/dubai-debt-b/investments?tab=returns",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\nbob.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n2,038.356165 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nDubai Business Bay 固定利率债权首期\n\n直接支付 · 2026-12\n\n2,038.356165 U\n已支付\n查看分配详情 →\n债权本金偿还\n本金核对",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\31-v-debt-interest-precise.png"
+    },
+    {
+      "name": "32-m-debt-interest-precise",
+      "url": "/m/investments?tab=returns",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\ndana.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n2,038.356164 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nDubai Business Bay 固定利率债权首期\n\n直接支付 · 2026-12\n\n2,038.356164 U\n已支付\n查看分配详情 →\n债权本金偿还\n本金核对\n\n当前债权本",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\32-m-debt-interest-precise.png"
+    },
+    {
+      "name": "33-debt-all-coupons-paid",
+      "url": "/revenue",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n存续管理\n 演示环境 · 非生产\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n已结束\n债权\nDubai Business Bay 固定利率债权首期\n\n每月付息 · 到期一次还本金\n\n存",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\33-debt-all-coupons-paid.png"
+    },
+    {
+      "name": "34-debt-principal-preview",
+      "url": "/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n 演示环境 · 非生产\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\34-debt-principal-preview.png"
+    },
+    {
+      "name": "35-debt-principal-paid",
+      "url": "/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1013\n\n2027-12\n\n支付完成\n债权本金候选总额\n400,000 U\nRecord Date · 2027-12-01\n债权计划\nDSC-OFF-3001\n固定持有人",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\35-debt-principal-paid.png"
+    },
+    {
+      "name": "36-debt-complete",
+      "url": "/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "Mock",
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n收益分配\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n分配批次详情\nDST-1013\n\n2027-12\n\n支付完成\n债权本金候选总额\n400,000 U\nRecord Date · 2027-12-01\n债权计划\nDSC-OFF-3001\n固定持有人",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\36-debt-complete.png"
+    },
+    {
+      "name": "37-v-debt-principal-and-interest",
+      "url": "/v/dubai-debt-b/investments?tab=returns",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\nbob.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n24,000.000006 U\n\n不含本金偿还\n\n已偿本金\n200,000.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nDubai Business Bay 固定利率债权首期\n\n直接支付 · 2027-01\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\37-v-debt-principal-and-interest.png"
+    },
+    {
+      "name": "38-m-debt-principal-and-interest",
+      "url": "/m/investments?tab=returns",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\ndana.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n23,999.999994 U\n\n不含本金偿还\n\n已偿本金\n200,000.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nDubai Business Bay 固定利率债权首期\n\n直接支付 · 2027-01\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nDuba",
+      "consoleErrors": [],
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-debt-20261130\\38-m-debt-principal-and-interest.png"
+    }
+  ]
+}

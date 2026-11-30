@@ -48,6 +48,7 @@ const samples = [
   'FINAL-FIX-F01/published-offering-v1.1.json',
   'FINAL-FIX-SPV/published-spv-income-v1.1.json',
   'issuer-remediation-residential-debt-20261129/published-debt-v1.1.json',
+  'joint-debt-20261130/published-debt-v1.1.json',
 ];
 for (const sample of samples) {
   const dto = JSON.parse(fs.readFileSync(new URL(`./evidence/${sample}`, import.meta.url), 'utf8'));
@@ -62,6 +63,12 @@ const moneyFact = residentialDto.asset.facts.find(fact => fact.key === 'netRentA
 assert.ok(moneyFact, 'real residential DTO must contain net rent fact');
 assert.ok(validatePublishedDto({ ...residentialDto, asset: { ...residentialDto.asset, facts: [{ ...moneyFact, value: '8500' }] } }).some(issue => issue.includes('currency and amount')));
 const spvDto = JSON.parse(fs.readFileSync(new URL(`./evidence/${samples[1]}`, import.meta.url), 'utf8'));
+const debtDto = JSON.parse(fs.readFileSync(new URL(`./evidence/${samples[4]}`, import.meta.url), 'utf8'));
+assert.equal(debtDto.issuer.legalName, 'Dubai Debt B LLC');
+assert.match(debtDto.asset.location, /Dubai/);
+assert.equal(debtDto.right.legalIssuer, debtDto.issuer.legalName);
+assert.equal(debtDto.right.schedule.maturityDate, '2027-12-01');
+assert.equal(debtDto.right.legalUnitsPerToken, 100);
 assert.ok(validatePublishedDto({ ...spvDto, spv: { ...spvDto.spv, roles: ['未知角色'] } }).length);
 assert.ok(validatePublishedDto({ ...spvDto, spv: { ...spvDto.spv, roles: ['底层资产持有人', '底层资产持有人'] } }).length);
 console.log(JSON.stringify({ originalPaths: Object.keys(original.paths).length, candidatePaths: Object.keys(candidate.paths).length, refs, dtoSamples: samples.length, result: 'PASS' }));

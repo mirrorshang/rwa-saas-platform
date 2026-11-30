@@ -36,7 +36,7 @@ export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>,
 
 /** Issuer's paid income ledger is projected read-only to the matching browser-created order. */
 export function jointPaidIncomes(state: AppState) {
-  return state.investorIncomes.flatMap(income => {
+  const incomes = state.investorIncomes.flatMap(income => {
     const batch = state.distributions.find(row => row.id === income.batchId);
     const payment = state.distributionPayments.find(row => row.id === income.paymentId && row.batchId === income.batchId && row.holderId === income.holderId && row.status === '已支付');
     const holder = state.holders.find(row => row.id === income.holderId && row.investorId === income.investorId);
@@ -56,6 +56,31 @@ export function jointPaidIncomes(state: AppState) {
       recordDate: batch.recordDate, amountCents: Math.round(income.amount * 100),
       amountU: income.amount, paidAt: income.at }];
   });
+  const principal = state.distributionPayments.flatMap(payment => {
+    const batch = state.distributions.find(row => row.id === payment.batchId && row.eventType === '债权本金' && row.status === '支付完成');
+    const schedule = state.debtSchedules.find(row => row.id === batch?.debtScheduleId && row.offeringId === batch?.offeringId);
+    const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId && row.offeringId === batch?.offeringId && row.recordDate === batch?.recordDate && row.instrumentVersion === schedule?.instrumentVersion);
+    const line = batch?.items?.find(row => row.holderId === payment.holderId && row.status === '支付完成');
+    const fixed = snapshot?.lines.find(row => row.holderId === payment.holderId && row.investorId === line?.investorId && row.rights === line?.basis);
+    const holder = state.holders.find(row => row.id === payment.holderId && row.investorId === line?.investorId && row.orderId === fixed?.orderId);
+    const order = state.orders.find(row => row.id === holder?.orderId && row.status === '已完成' && row.requestKey);
+    const investor = state.investors.find(row => row.id === line?.investorId && row.requestKey?.startsWith('joint:'));
+    const publication = state.publications.find(row => row.offeringId === batch?.offeringId);
+    const slug = publication?.confirmedOffering?.issuer?.slug;
+    const accountId = investor?.requestKey?.slice('joint:'.length);
+    const channelPath = accountId?.slice(0, accountId.lastIndexOf(':'));
+    if (!batch || !schedule || !snapshot || !line || !fixed || !holder || !order || !investor || !publication || !slug || !accountId || !channelPath ||
+      !['/m', `/v/${slug}`].includes(channelPath) || order.investorId !== investor.id || order.offeringId !== batch.offeringId ||
+      payment.status !== '已支付' || payment.amount !== line.amount || !Number.isFinite(payment.amount) || payment.amount <= 0 ||
+      !Number.isFinite(fixed.rights) || fixed.rights <= 0 || payment.amount > fixed.rights) return [];
+    return [{ id: `joint-principal:${payment.id}`, paymentId: payment.id, batchId: batch.id,
+      principalBasisId: schedule.id, holderSnapshotId: snapshot.id, principalBasisU: fixed.rights,
+      publicationId: publication.id, accountId, channelPath, requestId: order.requestKey,
+      orderId: `mock-${order.requestKey}`, offeringId: `${slug}--${batch.offeringId}`, issuerId: slug,
+      kind: 'principal' as const, period: batch.period, recordDate: batch.recordDate,
+      amountCents: Math.round(payment.amount * 100), amountU: payment.amount, paidAt: payment.at }];
+  });
+  return [...incomes, ...principal];
 }
 
 export function submitJointListingApplication(storage: Pick<Storage, 'getItem' | 'setItem'>, publicationId: string, offeringId: string, issuerSlug: string, at: string): boolean {

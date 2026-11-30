@@ -76,6 +76,23 @@ test('V order enters Issuer only through guarded investor, order, payment and ho
   assert.deepEqual(jointPaidIncomes(paid).map(row => [row.orderId, row.accountId, row.amountCents]), [['mock-request-1', accountId, 100000]]);
   publishJointState({ getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }, paid);
   assert.equal(JSON.parse(values.get(JOINT_TEST_INCOME))[0].publicationId, 'PUB');
+  const principal = { ...paid,
+    debtSchedules: [{ id: 'DSC-1', offeringId: 'OFF', principal: 2000, instrumentVersion: 'v2' }],
+    holderSnapshots: [{ id: 'HSP-1', offeringId: 'OFF', recordDate: '2027-12-01', instrumentVersion: 'v2', lines: [
+      { holderId: complete.holders[0].id, investorId: complete.investors[0].id, orderId: complete.orders[0].id, rights: 2000 },
+    ] }],
+    distributions: [...paid.distributions, { id: 'DST-2', offeringId: 'OFF', eventType: '债权本金', debtScheduleId: 'DSC-1', holderSnapshotId: 'HSP-1',
+      period: '2027-12', recordDate: '2027-12-01', status: '支付完成', items: [{ holderId: complete.holders[0].id, investorId: complete.investors[0].id, basis: 2000, amount: 2000, status: '支付完成' }] }],
+    distributionPayments: [...paid.distributionPayments, { id: 'DPA-2', batchId: 'DST-2', holderId: complete.holders[0].id, amount: 2000, status: '已支付', at: '2027-12-02T00:00:00Z' }],
+  };
+  const projected = jointPaidIncomes(principal);
+  assert.equal(projected.length, 2);
+  assert.deepEqual(projected[1], { id: 'joint-principal:DPA-2', paymentId: 'DPA-2', batchId: 'DST-2', principalBasisId: 'DSC-1',
+    holderSnapshotId: 'HSP-1', principalBasisU: 2000, publicationId: 'PUB', accountId, channelPath,
+    requestId: 'request-1', orderId: 'mock-request-1', offeringId: 'dubai-issuer--OFF', issuerId: 'dubai-issuer',
+    kind: 'principal', period: '2027-12', recordDate: '2027-12-01', amountCents: 200000, amountU: 2000, paidAt: '2027-12-02T00:00:00Z' });
+  assert.equal(jointPaidIncomes({ ...principal, holderSnapshots: [] }).length, 1);
+  assert.equal(jointPaidIncomes({ ...principal, distributions: principal.distributions.map(row => row.id === 'DST-2' ? { ...row, status: '已确认' } : row) }).length, 1);
   values.set(`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify({ ...order, requestId: 'bad-price', priceCents: 1 }));
   assert.equal(syncJointOrders(state, storage).orders.length, 0);
   values.set(`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify({ ...order, sourcePublicationId: 'STALE' }));

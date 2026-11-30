@@ -93,7 +93,7 @@
         "netRentCheckedAt": "2026-11-28"
       },
       "url": "/assets/AST-1001",
-      "at": "2026-11-30T03:06:24.910Z"
+      "at": "2026-11-30T03:42:17.988Z"
     },
     {
       "shot": "04-residential-reentered-1440",
@@ -154,7 +154,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
+            "id": "INS-591a7cf9-84df-46e0-b930-613138733b6c-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -183,7 +183,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
+            "id": "INS-591a7cf9-84df-46e0-b930-613138733b6c-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -212,7 +212,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
+            "id": "INS-591a7cf9-84df-46e0-b930-613138733b6c-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -257,7 +257,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
+            "id": "INS-591a7cf9-84df-46e0-b930-613138733b6c-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -293,7 +293,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
+            "id": "INS-591a7cf9-84df-46e0-b930-613138733b6c-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -329,7 +329,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
+            "id": "INS-591a7cf9-84df-46e0-b930-613138733b6c-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -370,7 +370,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
+            "id": "INS-591a7cf9-84df-46e0-b930-613138733b6c-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -417,7 +417,7 @@
         ],
         "instruments": [
           {
-            "id": "INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
+            "id": "INS-591a7cf9-84df-46e0-b930-613138733b6c-V1",
             "type": "收益参与权",
             "status": "Ready",
             "version": "v1",
@@ -498,8 +498,8 @@
     },
     {
       "stage": "v-order-created",
-      "orderId": "mock-613abe70-5cfb-4c26-b82f-77803202e870",
-      "requestId": "613abe70-5cfb-4c26-b82f-77803202e870",
+      "orderId": "mock-49338f5a-20c2-4231-9d0b-ab623986aa67",
+      "requestId": "49338f5a-20c2-4231-9d0b-ab623986aa67",
       "units": 100,
       "amountCents": 100000
     },
@@ -517,7 +517,7 @@
     },
     {
       "stage": "issuer-order-return",
-      "investorOrderId": "mock-613abe70-5cfb-4c26-b82f-77803202e870",
+      "investorOrderId": "mock-49338f5a-20c2-4231-9d0b-ab623986aa67",
       "issuerOrderId": "ORD-3001",
       "holderTokens": 100,
       "payments": 1,
@@ -617,13 +617,13 @@
         {
           "id": "joint-income:INC-3001",
           "accountId": "/v/dubai-property-a:alice@example.test",
-          "orderId": "mock-613abe70-5cfb-4c26-b82f-77803202e870",
+          "orderId": "mock-49338f5a-20c2-4231-9d0b-ab623986aa67",
           "amountCents": 100000
         },
         {
           "id": "joint-income:INC-3002",
           "accountId": "/m:carol@example.test",
-          "orderId": "mock-e15d2392-5eb5-4865-b479-c1a006892880",
+          "orderId": "mock-15dfa9a0-0d18-4fa5-8107-516c702d4236",
           "amountCents": 100000
         }
       ]
@@ -720,13 +720,13 @@
     },
     {
       "name": "06-income-right-ready-1440",
-      "url": "/instruments/INS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1",
+      "url": "/instruments/INS-591a7cf9-84df-46e0-b930-613138733b6c-V1",
       "title": "Figma Make App",
       "overflow": 0,
       "mock": [
         "控制台"
       ],
-      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Property A LLC\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n权益结构详情\n朝阳住宅租金收益参与权\n\nINS-244fee45-aeb1-47fe-adfc-0fe977e1d2a7-V1\n\nReady\n权益类型\n收益参与权\n当前版本\nv1\n权益总量\n",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\ndemo@rwa.example\nDubai Property A LLC\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER · DEMO\n权益结构详情\n朝阳住宅租金收益参与权\n\nINS-591a7cf9-84df-46e0-b930-613138733b6c-V1\n\nReady\n权益类型\n收益参与权\n当前版本\nv1\n权益总量\n",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\06-income-right-ready-1440.png"
     },
@@ -851,7 +851,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · Dubai Property A LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概",
+      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · Dubai Property A LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\15-v-same-source-before-listing.png"
     },
@@ -861,7 +861,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n页面或资产不可访问\n\n链接无效，或当前渠道未获准公开此内容。\n\n浏览投资机会\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n当前项目、企业与交易记录为示例资料，尚不提供真实发行或交易服务；图片仅作示意，不构成投资建议或收益承诺。",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n页面或资产不可访问\n\n链接无效，或当前渠道未获准公开此内容。\n\n浏览投资机会\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n当前项目、企业与交易记录为示例资料，尚不提供真实发行或交易服务；图片仅作示意，不构成投资建议或收益承诺。",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\16-m-blocked-before-application.png"
     },
@@ -883,7 +883,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · Dubai Property A LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n迪拜住宅租金收益参",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · Dubai Property A LLC ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\18-m-same-source-listed.png"
     },
@@ -893,7 +893,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n页面或资产不可访问\n\n链接无效，或当前渠道未获准公开此内容。\n\n浏览投资机会\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n当前项目、企业与交易记录为示例资料，尚不提供真实发行或交易服务；图片仅作示意，不构成投资建议或收益承诺。",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n页面或资产不可访问\n\n链接无效，或当前渠道未获准公开此内容。\n\n浏览投资机会\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n当前项目、企业与交易记录为示例资料，尚不提供真实发行或交易服务；图片仅作示意，不构成投资建议或收益承诺。",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\19-m-paused-blocked.png"
     },
@@ -903,7 +903,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · Dubai Property A LLC ↗\n\n认购中\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n迪拜住宅租金收益参与",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n首页\n/\n投资机会\n/\nDubai Marina 住宅租金收益参与权首期\n\nPROJECT DETAILS\n\nDubai Marina 住宅租金收益参与权首期\n\n发行企业 · Dubai Property A LLC ↗\n\n认购中\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\20-m-open-after-issuer-clock.png"
     },
@@ -928,7 +928,7 @@
         "Mock",
         "MOCK"
       ],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 3 / 04\n\n钱包付款\n\n固定网络 OP Mainnet、币种 USDT。付款钱包与 Token 接收地址分别确认；本页不会调用真实钱包。\n\n网络\nOP Mainnet · Mock\n币种\nUS",
+      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 3 / 04\n\n钱包付款\n\n固定网络 OP Mainnet、币种 USDT。付款钱包与 Token 接收地址分别确认；本页不",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\22-v-order-created.png"
     },
@@ -941,7 +941,7 @@
         "Mock",
         "MOCK"
       ],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\nMock 交易进度预览 · 可直接查看。页面访问本身不会改变任何业务状态。\n\n订单 mock-613abe70-5cfb-4c26-b82f-77803202e870 ",
+      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\nMock 交易进度预览 · 可直接查看。页面访问本身不会改变任何业务状态。\n\n订单 mock-4",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\23-v-order-fulfilled.png"
     },
@@ -954,7 +954,7 @@
         "Mock",
         "MOCK"
       ],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 1 / 04\n\n确认认购\n\n核对份数与金额。此报价仅为 Mock，不占用容量；创建待付款订单时将重新核验。\n\n认购 Token 份数\nToken\n最低 100 份 · 当前可售 24900 份 · Mock\nToken 单价",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 1 / 04\n\n确认认购\n\n核对份数与金额。此报价仅为 Mock，不占用容量；创建待付款订单时将重新核验。\n\n认购 Token 份数\nToken\n最低 ",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\24-m-shared-capacity.png"
     },
@@ -991,7 +991,7 @@
         "Mock",
         "MOCK"
       ],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\nMock 交易进度预览 · 可直接查看。页面访问本身不会改变任何业务状态。\n\n订单 mock-e15d2392-5eb5-4865-b479-c1a006892880 · 100 Token ",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 4 / 04\n\n交易进度\n\nMock 交易进度预览 · 可直接查看。页面访问本身不会改变任何业务状态。\n\n订单 mock-15dfa9a0-0d18",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\27-m-order-fulfilled.png"
     },
@@ -1004,7 +1004,7 @@
         "Mock",
         "MOCK"
       ],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 1 / 04\n\n确认认购\n\n核对份数与金额。此报价仅为 Mock，不占用容量；创建待付款订单时将重新核验。\n\n认购 Token 份数\nToken\n最低 100 份 · 当前可售 24800 份 ·",
+      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n投资机会\n/\n认购演示\n\nSUBSCRIPTION · MOCK\n\nDubai Marina 住宅租金收益参与权首期\n\n四步认购演示 · 不创建真实订单、不执行签名或资金交易\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 1 / 04\n\n确认认购\n\n核对份数与金额。此报价仅为 Mock，不占用容量；创建待付款订单时将重新核验。\n\n认购 Toke",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\28-v-shared-capacity-after-m.png"
     },
@@ -1101,7 +1101,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\nalice@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n\n以下为示例记录，仅供了解页面流程，不代表真实投资、法定登记或资金到账。\n\n已支付收益（示例）\n1,000.00 U\n\n不含本金偿还\n\n已偿本金（示例）\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\nDubai Marina 住宅租金收益参与权首期\n\n直接支付 · 2026-12\n\n1,000.00 U\n已支付\n查看分配详情 →\n债权本金偿还\n\n暂",
+      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\nalice@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n1,000.00 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\nDubai Marina 住宅租金收益参与权首期\n\n直接支付 · 2026-12\n\n1,000.00 U\n已支付\n查看分配详情 →\n债权本金偿还\n\n暂无本金偿还记录。\n\n",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\36-v-issuer-paid-income.png"
     },
@@ -1111,7 +1111,7 @@
       "title": "RWA 投资机会 · 演示原型",
       "overflow": 0,
       "mock": [],
-      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ncarol@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n\n以下为示例记录，仅供了解页面流程，不代表真实投资、法定登记或资金到账。\n\n已支付收益（示例）\n1,000.00 U\n\n不含本金偿还\n\n已偿本金（示例）\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\nDubai Marina 住宅租金收益参与权首期\n\n直接支付 · 2026-12\n\n1,000.00 U\n已支付\n查看分配详情 →\n债权本金偿还\n\n暂无本金偿还记录。\n\n预计",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n\nMY INVESTMENTS\n\n我的投资\n\ncarol@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n1,000.00 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\nDubai Marina 住宅租金收益参与权首期\n\n直接支付 · 2026-12\n\n1,000.00 U\n已支付\n查看分配详情 →\n债权本金偿还\n\n暂无本金偿还记录。\n\n预计收益不等于应付金额，",
       "consoleErrors": [],
       "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-dubai-20261130\\37-m-issuer-paid-income.png"
     }

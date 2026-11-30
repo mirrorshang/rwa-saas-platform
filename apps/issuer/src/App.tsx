@@ -77,6 +77,8 @@ import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
 import { assetCurrencies, formatResidentialMoney, normalizedResidentialDetails, residentialMoneyIssue } from "./assetMoney";
+import { jointTestEnabled, publishJointState, submitJointListingApplication } from "./jointTestState";
+import { syncJointOrders } from "./jointOrderSync";
 
 type ModuleId =
   | "dashboard"
@@ -533,8 +535,16 @@ function App() {
       setStorageIssue({ source: "write", raw, reasons: [result.error] });
     } else {
       lastStoredRaw.current = result.raw || serializeIssuerState(state);
+      if (jointTestEnabled(localStorage, window.location.hostname)) publishJointState(localStorage, state);
     }
   }, [state, storageIssue]);
+  useEffect(() => {
+    if (!jointTestEnabled(localStorage, window.location.hostname)) return;
+    const update = () => setState(current => syncJointOrders(current, localStorage));
+    update();
+    window.addEventListener('storage', update);
+    return () => window.removeEventListener('storage', update);
+  }, []);
   useEffect(() => {
     if (!tab) setTab(tabDefaults[module]);
   }, [module, tab]);
@@ -5413,6 +5423,7 @@ function DrawerPanel({
                       {previewReturn && previewReturn.kind !== "未提供" && <p className="body-copy">测算期间：{previewReturn.period}；价格依据：{formatU(previewReturn.priceAtCalculation)}；风险：{previewReturn.risks}</p>}
                       <p className="body-copy">已授权公开文件：{previewFiles.length ? previewFiles.map(file => `${file.name} v${file.version}`).join("、") : "暂无；不能确认新版披露"}</p>
                       {publication && off.disclosureSchemaVersion === 2 && <Button variant="secondary" onClick={() => { try { const dto = buildPublishedOfferingDisclosure(publication); const blob = new Blob([JSON.stringify(dto, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${off.id}-published-disclosure-v1.1.json`; anchor.click(); URL.revokeObjectURL(url); toast("已从本次发布快照导出公开披露文件"); } catch (error) { toast(error instanceof Error ? error.message : "披露导出失败"); } }}>导出已发布披露数据 JSON</Button>}
+                      {publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(localStorage, window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(localStorage, publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? 'M 上架申请已提交，等待独立测试决议' : '本次发布的 M 上架申请已存在或资料不完整')}>申请 M 上架</Button>}
                     </Section>
                     <Section title="发行时间">
                       <div className="timeline-simple">

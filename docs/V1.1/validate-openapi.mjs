@@ -44,6 +44,7 @@ for (const name of ['V11Spv', 'PublishedOfferingDisclosure']) {
 assert.equal(candidate.paths['/api/v1/public-disclosures/{publicationId}'].get.security.length, 0);
 assert.ok(candidate.paths['/api/v1/public-disclosures/{publicationId}/files/{fileId}'].get.security.length);
 const samples = [
+  'joint-dubai-20261130/published-offering-v1.1.json',
   'FINAL-FIX-F01/published-offering-v1.1.json',
   'FINAL-FIX-SPV/published-spv-income-v1.1.json',
   'issuer-remediation-residential-debt-20261129/published-debt-v1.1.json',
@@ -53,6 +54,10 @@ for (const sample of samples) {
   assert.deepEqual(validatePublishedDto(dto), [], `DTO / OpenAPI mismatch: ${sample}`);
 }
 const residentialDto = JSON.parse(fs.readFileSync(new URL(`./evidence/${samples[0]}`, import.meta.url), 'utf8'));
+assert.equal(residentialDto.issuer.legalName, 'Dubai Property A LLC');
+assert.match(residentialDto.asset.location, /Dubai/);
+assert.match(residentialDto.asset.facts.find(fact => fact.key === 'address').value, /Dubai/);
+assert.ok(!JSON.stringify(residentialDto).includes('北京市'));
 const moneyFact = residentialDto.asset.facts.find(fact => fact.key === 'netRentAmount');
 assert.ok(moneyFact, 'real residential DTO must contain net rent fact');
 assert.ok(validatePublishedDto({ ...residentialDto, asset: { ...residentialDto.asset, facts: [{ ...moneyFact, value: '8500' }] } }).some(issue => issue.includes('currency and amount')));

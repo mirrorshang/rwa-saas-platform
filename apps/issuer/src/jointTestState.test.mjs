@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { emptyState } from './data.ts';
+import { JOINT_TEST_APPLICATIONS, JOINT_TEST_PUBLICATIONS, jointPublications, jointTestEnabled, publishJointState, submitJointListingApplication } from './jointTestState.ts';
+import { syncJointOrders } from './jointOrderSync.ts';
+
+const file = (id, category) => ({ id, name: `${category}.pdf`, category, status: '可引用', version: 1, visibility: '公开' });
+const asset = { id: 'AST', name: '迪拜住宅', category: '房地产', subtype: '住宅物业', version: 2, status: 'Ready', location: 'Dubai, UAE', moneySchemaVersion: 1, details: { address: 'Dubai Marina, UAE', agreedPriceAmount: '2000000', agreedPriceCurrency: 'AED', appraisalAmount: '1900000', appraisalCurrency: 'AED', monthlyRentAmount: '10000', monthlyRentCurrency: 'AED', netRentAmount: '8500', netRentCurrency: 'AED' }, publicFields: ['address', 'netRentAmount'], files: [] };
+const instrument = { id: 'INS', type: '收益参与权', status: 'Ready', version: 'v2', totalRights: 100, tokenCap: 100, termsSchemaVersion: 2, mappingSchemaVersion: 2, legalUnitsPerToken: 1, mappingBasisFileId: 'FI', mappingBasisFileVersion: 1, mappingConfirmedAt: '2026-11-30T08:00:00Z', files: [file('FI', '核心协议')], terms: { responsibleParty: 'Dubai Issuer Ltd', rightsDescription: '租金收益参与', startDate: '2026-12-01', maturityDate: '2027-12-01', tokenLegalMapping: '每 Token 对应 1 份收益参与权益单位', revenueSource: '核实租金', distributableBasis: '核实净租金', participationRate: '50', frequency: '每月', expiryArrangement: '到期终止' }, spvMode: '不涉及' };
+const publication = { id: 'PUB', offeringId: 'OFF', environment: 'Sandbox', publishedAt: '2026-11-30T10:00:00Z', confirmedOffering: { confirmedAt: '2026-11-30T09:00:00Z', disclosureSchemaVersion: 2, asset, instrument, issuer: { legalName: 'Dubai Issuer Ltd', jurisdiction: 'UAE', slug: 'dubai-issuer' }, disclosureFiles: [file('FO', '发行披露')], offeringTerms: { name: '迪拜住宅首期', round: '第 1 期', tokens: 100, price: 100, minimum: 100, start: '2026-12-01', end: '2027-01-01', summary: '核实净租金参与', riskDisclosure: '空置风险' }, returnDisclosure: { kind: '未提供' } } };
+
+test('only an explicit loopback session enables joint state', () => {
+  const enabled = { getItem: key => key === 'rwa-v11-joint-enabled' ? '1' : null };
+  assert.equal(jointTestEnabled(enabled, 'localhost'), true);
+  assert.equal(jointTestEnabled(enabled, 'example.com'), false);
+});
+
+test('published DTO and sale capacity are exported from Issuer state, not fixture values', () => {
+  const state = structuredClone(emptyState);
+  state.publications = [publication];
+  state.offerings = [{ id: 'OFF', publicationStatus: 'Sandbox 已发布', subscriptionStatus: 'Sandbox 认购中', tokens: 100 }];
+  state.sandboxClock = '2026-12-01';
+  const [row] = jointPublications(state);
+  assert.equal(row.dto.asset.facts.find(fact => fact.key === 'netRentAmount').value, 'AED 8500');
+  assert.equal(row.sale.capacity, 100);
+  assert.equal(row.sale.status, 'Sandbox 认购中');
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  publishJointState(storage, state);
+  assert.equal(JSON.parse(values.get(JOINT_TEST_PUBLICATIONS))[0].dto.source.publicationId, 'PUB');
+  state.offerings[0].subscriptionStatus = '已结束';
+  publishJointState(storage, state);
+  assert.equal(JSON.parse(values.get(JOINT_TEST_PUBLICATIONS))[0].sale.status, '已结束');
+  state.offerings[0].publicationStatus = '未发布';
+  assert.deepEqual(jointPublications(state), []);
+});
+
+test('M application is idempotent and bound to an immutable publication ID', () => {
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  assert.equal(submitJointListingApplication(storage, 'PUB', 'OFF', 'dubai-issuer', '2026-11-30T10:00:00Z'), true);
+  assert.equal(submitJointListingApplication(storage, 'PUB', 'OFF', 'dubai-issuer', '2026-11-30T10:00:01Z'), false);
+  assert.deepEqual(JSON.parse(values.get(JOINT_TEST_APPLICATIONS)).map(row => row.publicationId), ['PUB']);
+});
+
+test('V order enters Issuer only through guarded investor, order, payment and holder transitions', () => {
+  const state = structuredClone(emptyState);
+  state.assets = [asset]; state.instruments = [instrument]; state.publications = [publication];
+  state.offerings = [{ ...publication.confirmedOffering.offeringTerms, id: 'OFF', assetId: 'AST', instrumentId: 'INS', publicationStatus: 'Sandbox 已发布', subscriptionStatus: 'Sandbox 认购中', contractStatus: '模拟已部署', confirmationSnapshot: publication.confirmedOffering, assetVersion: 2, instrumentVersion: 'v2', revision: 1 }];
+  state.sandboxClock = '2026-12-01';
+  const channelPath = '/v/dubai-issuer', email = 'alice@example.test', accountId = `${channelPath}:${email}`;
+  const order = { id: 'mock-request-1', requestId: 'request-1', accountId, channelPath, offeringId: 'dubai-issuer--OFF', units: 2, priceCents: 10000, amountCents: 20000, createdAt: '2026-12-01T09:00:00Z', payment: 'not-started', allocation: 'pending', registration: 'pending', delivery: 'pending' };
+  const values = new Map([
+    [`rwa-mock-account:${encodeURIComponent(channelPath)}:${encodeURIComponent(email)}`, JSON.stringify({ id: accountId, email, kyc: 'approved' })],
+    [`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify(order)],
+  ]);
+  const storage = { get length() { return values.size; }, key: index => [...values.keys()][index] ?? null, getItem: key => values.get(key) ?? null };
+  const created = syncJointOrders(state, storage);
+  assert.equal(created.orders.length, 1);
+  assert.equal(created.orders[0].requested, 2);
+  assert.equal(created.investors[0].kyc, '有效通过');
+  assert.equal(syncJointOrders(created, storage).orders.length, 1);
+  values.set(`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify({ ...order, payment: 'matched', paymentReference: 'Mock-TX-request-1', allocation: 'confirmed', registration: 'confirmed', delivery: 'confirmed' }));
+  const complete = syncJointOrders(created, storage);
+  assert.equal(complete.payments.length, 1);
+  assert.equal(complete.allocations.length, 1);
+  assert.equal(complete.holders[0].tokens, 2);
+  assert.equal(complete.orders[0].status, '已完成');
+  assert.equal(syncJointOrders(complete, storage).holders.length, 1);
+  values.set(`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify({ ...order, requestId: 'bad-price', priceCents: 1 }));
+  assert.equal(syncJointOrders(state, storage).orders.length, 0);
+});

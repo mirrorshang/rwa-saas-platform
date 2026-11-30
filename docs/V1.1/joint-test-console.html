@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>V1.1 联合测试控制台</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#101827;color:#edf2f8;max-width:1100px;margin:2rem auto;padding:0 1rem}h1{font-size:1.8rem}p{color:#b8c7d9}a{color:#8dd5ff}button,select{font:inherit;padding:.55rem .8rem;border-radius:.5rem;border:1px solid #8295aa;background:#1d3047;color:#fff;cursor:pointer}button:hover{background:#294561}.card{border:1px solid #456078;border-radius:1rem;padding:1.2rem;margin:1rem 0;background:#172539}.row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.badge{display:inline-block;padding:.2rem .6rem;border-radius:1rem;background:#314c60}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.6rem;border-bottom:1px solid #456078}small{color:#b8c7d9}</style></head>
+<body><h1>V1.1 联合测试控制台</h1><p>仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。</p>
+<section class="card"><h2>会话</h2><div class="row"><button id="enable">启用联合测试</button><button id="disable">停用联合测试</button><span id="session" class="badge"></span></div><p>操作顺序：启用 → <a href="/issuer" target="_blank">进入 Issuer</a> 完成发布 → 回到本页刷新 → <a id="vlink" href="/v/harbor" target="_blank">进入 V</a>；M 仅在独立决议已批准且已上架后可见。</p></section>
+<section class="card"><h2>已发布项目及独立 M Listing 决议</h2><div id="publications"></div></section>
+<section class="card"><h2>投资者服务模拟结果</h2><p>投资者须先在对应 V/M 页面建立账户并提交认证申请；此处仅注入独立的 KYC 审核及钱包服务结果。</p><div id="accounts"></div></section>
+<section class="card"><h2>本机会话记录</h2><p id="orders"></p><small>订单仍由 V/M 认购页面生成。此面板只读取记录，不创建订单或变更资金状态。</small></section>
+<script>
+const ENABLED='rwa-v11-joint-enabled', PUBLICATIONS='rwa-v11-joint-publications', APPLICATIONS='rwa-v11-joint-applications', LISTINGS='rwa-v11-joint-listings';
+const get=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
+const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=String(value);return el};
+document.getElementById('enable').onclick=()=>{localStorage.setItem(ENABLED,'1');render()};
+document.getElementById('disable').onclick=()=>{localStorage.removeItem(ENABLED);render()};
+function setDecision(id,publicationId,review,publication){
+  if(!get(APPLICATIONS).some(row=>row.offeringId===id&&row.publicationId===publicationId))return;
+  const existing=get(LISTINGS).filter(row=>row.offeringId!==id);
+  existing.push({offeringId:id,publicationId,channel:'M',review,publication});
+  localStorage.setItem(LISTINGS,JSON.stringify(existing));render();
+}
+function render(){
+  document.getElementById('session').textContent=localStorage.getItem(ENABLED)==='1'?'联合测试已启用':'联合测试已停用';
+  const rows=get(PUBLICATIONS), applications=get(APPLICATIONS), decisions=get(LISTINGS), target=document.getElementById('publications');target.replaceChildren();
+  if(!rows.length)target.append(text('p','暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。'));
+  for(const row of rows){
+    const dto=row.dto,id=`${dto.issuer.slug}--${dto.source.offeringId}`, application=applications.find(item=>item.offeringId===id&&item.publicationId===dto.source.publicationId), decision=decisions.find(item=>item.offeringId===id&&item.publicationId===dto.source.publicationId);
+    const card=document.createElement('div');card.className='card';
+    card.append(text('h3',dto.offering.name),text('p',`${dto.asset.location||'地区待核实'} · ${dto.right.type} · ${row.sale.status||'状态待核实'} · 总量 ${row.sale.capacity}`));
+    const summary=text('p',`V：已发布；M：${application?(decision?`${decision.review} / ${decision.publication}`:'已申请 / 待审核'):'未申请 / 未上架'}；披露版本 ${dto.schemaVersion}`);card.append(summary);
+    const controls=document.createElement('div');controls.className='row';
+    if(application)for(const [label,review,publication] of [['待审核','待审核','未上架'],['未批准','未批准','未上架'],['批准并上架','已批准','已上架'],['暂停','已批准','已暂停'],['下架','已批准','已下架']]){
+      const button=text('button',label);button.onclick=()=>setDecision(id,dto.source.publicationId,review,publication);controls.append(button);
+    }
+    if(!application)controls.append(text('small','请先在 Issuer 已发布 Offering 详情提交 M 上架申请。'));
+    const link=text('a','查看 V 项目');link.href=`/v/${encodeURIComponent(dto.issuer.slug)}/opportunities/${encodeURIComponent(id)}`;link.target='_blank';controls.append(link);
+    card.append(controls);target.append(card);
+    document.getElementById('vlink').href=`/v/${encodeURIComponent(dto.issuer.slug)}`;
+  }
+  const orders=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith('rwa-mock-order:'))orders.push(key)}
+  document.getElementById('orders').textContent=`V/M 本地订单：${orders.length} 条。`;
+  const accounts=document.getElementById('accounts');accounts.replaceChildren();
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);if(!key?.startsWith('rwa-mock-account:'))continue;
+    let account;try{account=JSON.parse(localStorage.getItem(key))}catch{continue}
+    if(!account?.id||!account?.email)continue;
+    const card=document.createElement('div');card.className='card';card.append(text('h3',account.email),text('p',`${account.id} · KYC ${account.kyc} · 钱包 ${account.mpc}`));
+    const controls=document.createElement('div');controls.className='row';
+    const approve=text('button','审核通过');approve.disabled=account.kyc!=='processing';approve.onclick=()=>{const latest=JSON.parse(localStorage.getItem(key));if(latest?.kyc!=='processing')return;localStorage.setItem(key,JSON.stringify({...latest,kyc:'approved',kycUpdatedAt:new Date().toISOString()}));render()};controls.append(approve);
+    const ready=text('button','钱包就绪');ready.disabled=account.mpc==='ready';ready.onclick=()=>{const latest=JSON.parse(localStorage.getItem(key));if(!latest?.id)return;localStorage.setItem(key,JSON.stringify({...latest,mpc:'ready',mpcAddress:'0x1111111111111111111111111111111111111111',defaultWallet:latest.defaultWallet||'mpc'}));render()};controls.append(ready);
+    card.append(controls);accounts.append(card);
+  }
+  if(!accounts.childElementCount)accounts.append(text('p','暂无投资者账户。请先从 V/M 页面创建。'));
+}
+window.addEventListener('storage',render);render();
+</script></body></html>

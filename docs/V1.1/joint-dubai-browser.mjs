@@ -393,7 +393,7 @@ try {
   if (!(await evaluate("document.body.innerText.includes('页面或资产不可访问')"))) throw new Error('M appeared without application and approval');
   await checkPage('16-m-blocked-before-application', true);
   await goto(BASE + `/offerings/${dto.source.offeringId}`);
-  await press('申请 M 上架');
+  await press('申请总投资者平台上架');
   await goto(BASE + '/test-console');
   if (!(await evaluate("document.body.innerText.includes('已申请 / 待审核')"))) throw new Error('M application not visible in independent console');
   await clickText('批准并上架');
@@ -493,7 +493,7 @@ try {
   await press('收益与分配'); await press('存续管理'); await press('上报住宅净租金');
   await field('本期实际净租金（原币）', '8500');
   await field('手工换算依据', '4.25');
-  await field('Sandbox 测试证明引用', 'FILE-MOCK-RENT-202612');
+  await field('已有收益证明引用', 'FILE-MOCK-RENT-202612');
   await checkPage('30-aed-rent-report-form', true);
   await press('保存租金上报');
   const rentDraft = (await state()).rentReports.find(row => row.offeringId === dto.source.offeringId);
@@ -650,7 +650,7 @@ try {
   await goto(BASE + `/m/opportunities/${debtJointId}`);
   if (!(await evaluate("document.body.innerText.includes('页面或资产不可访问')"))) throw new Error('Debt appeared on M without independent listing');
   await checkPage('21-m-debt-before-listing', true);
-  await goto(BASE + `/offerings/${debtDto.source.offeringId}`); await press('申请 M 上架');
+  await goto(BASE + `/offerings/${debtDto.source.offeringId}`); await press('申请总投资者平台上架');
   await goto(BASE + '/test-console'); await clickText('批准并上架');
   await goto(BASE + `/m/opportunities/${debtJointId}`);
   if (!(await evaluate("document.body.innerText.includes('12%')"))) throw new Error('M debt detail missing contract fixed rate after listing');

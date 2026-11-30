@@ -3,7 +3,7 @@ import { activeAccount, canSubmitSubscription, type WalletChoice } from './accou
 import { basePath, draftStorageKey, minimumUnits, priceU, publicRef, quantityError, stepDisplayState, totalCents, type Channel, type Offering } from './domain.ts';
 import { mockDocumentText } from './legalDocs';
 import { advanceFulfillment, beginPayment, orderComplete, orderIsExpired, orderVisibleTo, readAllOrders, remainingUnits, reserveOrder, resolvePayment, saveOrder, type MockOrder } from './subscription.ts';
-import { jointTestEnabled } from './jointTestState';
+import { isLoopbackHost, jointTestEnabled } from './jointTestState';
 
 const names = ['确认认购','法律文件确认','钱包付款','交易进度'] as const;
 const slugs = ['quote','documents','payment','progress'] as const;
@@ -13,7 +13,7 @@ const kycLabel: Record<string,string> = { 'not-started':'未开始', processing:
 const publicVersion = (version:string) => version.replace(/^Mock\s*/i, '');
 
 export function SubscriptionPage({ channel, offering, step, scenario }: { channel:Channel; offering:Offering; step:number; scenario:string }) {
-  const legacyDemo = new URLSearchParams(location.search).get('demo') === '1';
+  const legacyDemo = isLoopbackHost(location.hostname) && new URLSearchParams(location.search).get('demo') === '1';
   const jointMode = jointTestEnabled(localStorage, location.hostname);
   const demoMode = legacyDemo || jointMode;
   const account = activeAccount(channel);

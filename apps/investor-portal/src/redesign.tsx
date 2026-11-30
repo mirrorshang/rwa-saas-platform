@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { actionState, assetGroup, basePath, canShowCompany, filterOfferings, investmentFacts, investmentPeriod, minimumUnits, parseChannel, priceU, visibleOfferings, type Channel, type Offering, type OpportunityFilters } from './domain';
-import { JOINT_TEST_APPLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_PUBLICATIONS, jointTestEnabled } from './jointTestState';
+import { JOINT_TEST_APPLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_PUBLICATIONS, isLoopbackHost, jointTestEnabled } from './jointTestState';
 import { offerings, issuers, publishedDisclosureError } from './data';
 import { activeAccount, saveAccount, withMpcResult, type KycStatus, type MpcStatus } from './account';
 import { AccountPage } from './AccountPage';
@@ -213,7 +213,7 @@ function Demo() {
   return <main className="container inner-page"><p className="eyebrow">MOCK CONTROL</p><h1>独立演示控制台</h1><p>只改变本机前端 Mock 场景；不会产生真实登录、KYC、付款或登记事实。</p><div className="demo-controls">{items.map(([value,label,dest]) => <button key={value} onClick={() => set(value,dest)}>{label}</button>)}</div><p>当前页面场景：{scenario}</p><section className="content-panel demo-account"><h2>账户 / KYC / MPC 状态模拟</h2><p>先在对应渠道建立本地示例账户，再在此切换服务结果。状态变化仅影响该渠道账户。</p><div className="demo-account-controls"><label>账户渠道<select value={scope} onChange={event => setScope(event.target.value)}><option value="/m">M 平台</option><option value="/v/harbor">V 海岚</option><option value="/v/cedar">V 杉衡</option></select></label><label>KYC 结果<select value={kyc} onChange={event => setKyc(event.target.value as KycStatus)}>{(['not-started','processing','supplement','approved','failed','expired','unknown'] as KycStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><label>MPC 结果<select value={mpc} onChange={event => setMpc(event.target.value as MpcStatus)}>{(['creating','ready','failed','unknown','service-gated'] as MpcStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><button className="button" type="button" disabled={!demoAccount} onClick={applyAccount}>应用 Mock 结果</button></div><p>{demoAccount ? '当前账户：'+demoAccount.email : '该渠道当前标签未登录。'} <a className="text-link" href={scope + '/account?demo=1'}>打开本地账户模拟 →</a></p><p><a className="text-link" href={scope + '/subscribe/' + (selected.kind === 'v' && selected.issuerSlug === 'cedar' ? 'debt-01' : 'residence-01') + '/quote?demo=1'}>打开四步认购模拟 →</a></p></section><DemoBusinessControls channel={selected} /><DemoDistributionControls channel={selected} /><a className="text-link" href="/m">进入 M 首页 →</a></main>;
 }
 function App() {
-  if (path === '/demo') return <Demo />;
+  if (path === '/demo') return isLoopbackHost(location.hostname) ? <Demo /> : <main className="container inner-page"><h1>页面不可用</h1><p>此页面仅供本机预览。</p><a className="text-link" href="/m">返回投资机会 →</a></main>;
   if (!channel) return <main className="container inner-page"><h1>选择投资者平台演示入口</h1><div className="entry-links"><Button href="/v/harbor">V · 海岚资产</Button><Button href="/v/cedar" secondary>V · 杉衡资本</Button><Button href="/m" secondary>M · RWA Invest</Button></div></main>;
   const c = channel;
   const tail = path.slice(root(c).length) || '/';

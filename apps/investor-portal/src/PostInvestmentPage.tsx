@@ -112,7 +112,7 @@ export function DistributionDetailPage({ channel, id }: { channel: Channel; id: 
 
 // Developer-only controls. These never appear in the investor navigation or ordinary business pages.
 export function DemoDistributionControls({ channel }: { channel: Channel }) {
-  const account = activeAccount(channel), holdings = holdingsFor(channel, account), events = distributionsFor(channel, account, holdings);
+  const account = activeAccount(channel), holdings = holdingsFor(channel, account), events = distributionsFor(channel, account, holdings).filter(item => !item.id.startsWith('joint-'));
   const [holdingId, setHoldingId] = useState(holdings[0]?.order.id || '');
   const selected = holdings.find(item => item.order.id === holdingId);
   const allowed = kindForRight(selected?.offering.right || '收益参与权');

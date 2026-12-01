@@ -174,3 +174,4 @@
 
 - 在当前本机预览中，用隔离的虚构投资者账户及失败订单打开 V 端订单详情；[页面截图](evidence/visual-insufficient-20261201/01-order-detail.png)显示标题下“付款失败：余额不足”，[结果记录](evidence/visual-insufficient-20261201/result.json)为 Console Error 0、横向溢出 0。脚本 `visual-insufficient-browser.mjs` 只核对该页，旧的失败采样已移除。
 - 此证据是合成 UI fixture，不是从 Issuer 原付款请求经控制台注入得到的跨端事件；认购进度页视觉和完整付款异常时序仍为 NOT VERIFIED。未因这一页截图重复运行住宅/债权主链路。
+- GitHub 网页只读核对：[#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)、[#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)、[#24](https://github.com/mirrorshang/rwa-saas-platform/pull/24) 均显示 Draft/Open/Unmerged；可见远端最后提交分别为 `3ce6659`、`47474a5`、`d8c28ce`。Issuer 本地视觉证据提交 `324ef7b`，V/M 本地余额不足提交 `6100663`；两者均未确认推送。Git HTTPS 查询仍无响应，本机没有 `gh`，浏览器 GitHub 会话未登录。上述网页状态不等于远端代码已同步。

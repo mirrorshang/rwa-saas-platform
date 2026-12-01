@@ -155,3 +155,7 @@
 - 样例文件由本机宿主即时生成 `.pdf`，页内标记 `FICTITIOUS TEST SAMPLE - NO LEGAL EFFECT`；有效文件端点 HTTP 200，伪造名称 404。PDF 1 页 A4 已用 Poppler 渲染并目视核对，样张 `evidence/sample-validation.pdf/png`。当前文件只用于本机选择器与流程演示，不能当作权属、签署或真实上传证据。
 - `node --test` 对 KYB、Issuer 联测同步和控制台三组为 18/18 PASS，含原发行任务“执行中→Unknown→同任务核验发布且不能二次发布”；Issuer `tsc --noEmit`、Vite `build --base /issuer/` PASS。真实浏览器定向核对债权一键准备、Free/KYB 草稿、文件扫描按钮一次注入后禁用，以及 KYB 表单布局；新发行任务结果的完整浏览器时序尚未复核。此前住宅/债权主链路未重复运行。外部异常细项和全站字段/按钮/空错态仍待验。
 - 联测同步监听每次处理事件都重新核对启用标记，停用后不再应用排队的外部结果。远端 `git ls-remote origin` 返回 `Recv failure: Connection was reset`；连接器检索显示 GitHub 插件未安装。本轮只能先保留本地提交，未推送，三条 PR 当前实时状态 NOT VERIFIED（此前记录均 Draft/Open/Unmerged），没有执行合并或发布。
+
+## 债权本金详情字段定向核对（2026-12-01）
+
+- 复核 V/M 当前 `PostInvestmentPage.tsx`：Issuer Claim 本金事件同时有固定本金微单位与本次金额时，正常详情显示“发行企业已固定本次本金依据”、快照本金、已偿还、剩余本金和依据状态；可领取动作仍由 `claimBlockReason` 及原请求处理。此项是当前代码与字段映射核对，**修正后的浏览器视觉截图仍缺**，不把旧截图计作本次验收。V/M 工作树未修改。

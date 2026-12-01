@@ -5,7 +5,9 @@ import os from 'node:os';
 
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer';
 const PAYMENT_EXCEPTION = process.env.RWA_PAYMENT_EXCEPTION === 'insufficient';
-const F01 = path.join(ROOT, "docs", "V1.1", "evidence", PAYMENT_EXCEPTION ? "joint-payment-insufficient-20261201" : "joint-dubai-20261130");
+const KYB_EXCEPTION = process.env.RWA_KYB_EXCEPTION === 'needsMore';
+const TARGETED = PAYMENT_EXCEPTION || KYB_EXCEPTION;
+const F01 = path.join(ROOT, "docs", "V1.1", "evidence", PAYMENT_EXCEPTION ? "joint-payment-insufficient-20261201" : KYB_EXCEPTION ? "joint-kyb-needs-more-20261201" : "joint-dubai-20261130");
 const F02 = path.join(ROOT, "docs", "V1.1", "evidence", "joint-debt-20261130");
 let SHOTS = F01;
 const PROFILE = path.join(os.tmpdir(), `issuer-joint-dubai-${Date.now()}`);
@@ -196,7 +198,7 @@ async function checkPage(name, fullPage = true) {
     for (const word of ['Mock', 'MOCK', 'requestId', 'request ID', 'DEV-', '控制台']) if (body.includes(word)) mock.push(word);
     return { title: document.title, overflow: document.documentElement.scrollWidth - window.innerWidth, mock, text: body.slice(0, 300) };
   })()`);
-  const file = PAYMENT_EXCEPTION ? null : await shot(name, fullPage);
+  const file = TARGETED ? null : await shot(name, fullPage);
   pages.push({ name, url: await evaluate('location.pathname + location.search'), ...report, consoleErrors: [...before, ...consoleErrors], file });
   consoleErrors = [];
 }
@@ -334,6 +336,36 @@ try {
   await press('保存并继续');
   await evaluate("document.querySelectorAll('label.check input[type=checkbox]').forEach(input => input.click())");
   await press('提交认证申请');
+  if (KYB_EXCEPTION) {
+    const first = await state();
+    if (first.kybStatus !== '审核中' || !first.kybApplication) throw new Error('Original KYB application was not submitted');
+    await goto(BASE + '/company');
+    if (!(await evaluate("document.body.innerText.includes('审核中，等待结果')"))) throw new Error('KYB review page did not guard repeat submission');
+    await goto(BASE + '/test-console');
+    await clickText('KYB 待补件');
+    await goto(BASE + '/company');
+    const needsMore = await state();
+    if (needsMore.kybStatus !== '待补件' || needsMore.kybApplication !== first.kybApplication) throw new Error('Needs-more result did not preserve original application');
+    if (!(await evaluate("document.body.innerText.includes('请补充股权控制资料并重新提交')"))) throw new Error('KYB correction guidance missing');
+    await checkPage('kyb-needs-more'); await shot('kyb-needs-more', true);
+    await evaluate("document.querySelectorAll('.kyb-steps button')[2].click()");
+    await field('联系人邮箱', 'revised@property-a.example');
+    await press('保存并继续');
+    const supplementName = 'FICTITIOUS-OWNERSHIP-SUPPLEMENT.pdf';
+    const selected = await evaluate(`(() => { const input=document.querySelector('input[type="file"]'); if (!input) return false; const files=new DataTransfer(); files.items.add(new File(['Fictitious KYB supplement for UI testing only'], ${JSON.stringify(supplementName)}, {type:'application/pdf'})); input.files=files.files; input.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+    if (!selected) throw new Error('KYB supplement file input unavailable');
+    await press('保存并继续');
+    await evaluate("document.querySelectorAll('label.check input[type=checkbox]').forEach(input => { if (!input.checked) input.click(); })");
+    await press('提交认证申请');
+    const resubmitted = await state();
+    if (resubmitted.kybStatus !== '审核中' || !resubmitted.kybApplication || resubmitted.kybApplication === first.kybApplication || resubmitted.company?.email !== 'revised@property-a.example' || !resubmitted.kybFiles.includes(supplementName) || resubmitted.kybFiles.length !== first.kybFiles.length + 1) throw new Error('KYB correction did not create a new original application with revised details and supplement');
+    if (!(await evaluate("document.body.innerText.includes('审核中，等待结果')"))) throw new Error('Second KYB application was not guarded');
+    await checkPage('kyb-resubmitted'); await shot('kyb-resubmitted', true);
+    note({ stage: 'kyb-needs-more-resubmitted', firstApplication: first.kybApplication, secondApplication: resubmitted.kybApplication, secondStatus: resubmitted.kybStatus, correctedEmail: resubmitted.company.email, proofFileCountBefore: first.kybFiles.length, proofFileCountAfter: resubmitted.kybFiles.length });
+    const staleFailure = path.join(F01, 'failure.png');
+    if (fs.existsSync(staleFailure)) fs.unlinkSync(staleFailure);
+    break scenario;
+  }
   await demo(); await press('已通过'); await press('Standard'); await closeDemo();
   await press('投资者门户');
   await field('网站展示名称', 'Dubai Property A 投资者门户');
@@ -927,7 +959,7 @@ try {
   process.exitCode = 1;
 } finally {
   fs.writeFileSync(path.join(F01, 'run-log.json'), JSON.stringify({ log: f02LogStart === null ? log : log.slice(0, f02LogStart), pages: f02PageStart === null ? pages : pages.slice(0, f02PageStart) }, null, 2));
-  if (!PAYMENT_EXCEPTION) fs.writeFileSync(path.join(F02, 'run-log.json'), JSON.stringify({ log: f02LogStart === null ? [] : log.slice(f02LogStart), pages: f02PageStart === null ? [] : pages.slice(f02PageStart) }, null, 2));
+  if (!TARGETED) fs.writeFileSync(path.join(F02, 'run-log.json'), JSON.stringify({ log: f02LogStart === null ? [] : log.slice(f02LogStart), pages: f02PageStart === null ? [] : pages.slice(f02PageStart) }, null, 2));
   socket.close();
   chrome.kill();
 }

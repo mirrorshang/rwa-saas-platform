@@ -181,3 +181,9 @@
 - 在既有 `joint-dubai-browser.mjs` 中增加 `RWA_PAYMENT_EXCEPTION=insufficient` 定向分支，使用新证据目录，不覆盖原住宅/债权主路径证据。隔离 Chrome 从空会话经正常 Issuer 页面建立住宅资产、权益、Offering、发行任务与 Publication，独立控制台完成外部结果和 M Listing，再由 V 正常页面创建订单、记录原付款请求；控制台只向该原订单注入“余额不足”。此分支在付款异常处停止，没有重复收益与 Claim 后续流程。
 - [运行日志](evidence/joint-payment-insufficient-20261201/run-log.json)记录原订单 ID、请求 ID、付款引用与失败结果；后两者在注入前后保持一致，`payment=failed`、`paymentFailureReason=余额不足`。V [认购进度](evidence/joint-payment-insufficient-20261201/v-insufficient-progress.png)和[订单详情](evidence/joint-payment-insufficient-20261201/v-insufficient-order-detail.png)均实拍显示原因；Issuer 持有人数为 0。采样 28 个页面状态，Console Error 0、横向溢出 0；仅保留异常相关两张截图。发布 DTO SHA-256 `02F17ADF98ABDFD5BD5ED9E6398A4A1F2A02396DEEAB58EC7D289FF6BD785D10`。
 - 这是本机同源模拟事件的真实页面操作，不是生产支付或真实余额查询；先前两张合成 fixture 截图仅作为 UI 对照。一般失败、Unknown 后余额不足、重复注入以及 M 端相同异常未在本轮浏览器逐项验证；现有定向测试覆盖终态守卫，不能替代上述页面验收。
+
+## KYB 待补件后更正与再次提交（2026-12-01）
+
+- 隔离 Chrome 经 Issuer 正常五步表单提交原 KYB 申请，审核中页面只显示禁用的“等待结果”；独立控制台向原申请回传“待补件”。[待补件页面](evidence/joint-kyb-needs-more-20261201/kyb-needs-more.png)保持原申请号并提示补充资料。用户在正常表单更正联系人邮箱、选择一份虚构 PDF 补充材料，再次提交生成不同的新申请号；[再次审核页面](evidence/joint-kyb-needs-more-20261201/kyb-resubmitted.png)显示新邮箱、3 份证明材料和禁用的等待按钮。
+- [运行日志](evidence/joint-kyb-needs-more-20261201/run-log.json)记录两申请号、证明材料 2→3 与状态“待补件→审核中”；3 个页面状态采样为 Console Error 0、横向溢出 0、普通页无测试术语命中。首次尝试使用错误的 `/issuer/company` 直达路由得到 404，脚本改为正式 `/company` 后重跑通过；失败截图未计入证据。
+- 仅证明本机 KYB 补件的页面与原对象状态流；真实审核、文件内容校验、“未通过”更正和已通过后的版本变更仍待验或产品决定。

@@ -7,9 +7,10 @@
 <section class="card"><h2>已发布项目及独立 M Listing 决议</h2><div id="publications"></div></section>
 <section class="card"><h2>投资者服务模拟结果</h2><p>投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 <strong>246810</strong>，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。</p><div id="accounts"></div></section>
 <section class="card"><h2>订单外部服务结果</h2><p>订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。</p><div id="orders"></div></section>
+<section class="card"><h2>Claim 批次备付核验</h2><p>仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。</p><div id="claim-batches"></div><p id="funding-status" role="status"></p></section>
 <section class="card"><h2>领取申请外部结果</h2><p>仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。</p><div id="claims"></div></section>
 <script>
-const ENABLED='rwa-v11-joint-enabled', PUBLICATIONS='rwa-v11-joint-publications', APPLICATIONS='rwa-v11-joint-applications', LISTINGS='rwa-v11-joint-listings';
+const ENABLED='rwa-v11-joint-enabled', PUBLICATIONS='rwa-v11-joint-publications', APPLICATIONS='rwa-v11-joint-applications', LISTINGS='rwa-v11-joint-listings', CLAIM_BATCHES='rwa-v11-joint-claim-batches', CLAIM_FUNDING='rwa-v11-joint-claim-funding', CLAIM_EVENTS='rwa-v11-joint-claim-events', CLAIM_OUTCOMES='rwa-v11-joint-claim-outcomes';
 const get=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
 const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=String(value);return el};
 const managedKey=key=>key?.startsWith('rwa-v11-joint-')||key?.startsWith('rwa-issuer-state-v')||key?.startsWith('rwa-issuer-recovery-backup-')||key?.startsWith('rwa-mock-')||key?.startsWith('rwa-dev01-draft')||key==='rwa-investor-dev01-scenario'||key==='rwa-issuer-detail-route';
@@ -54,16 +55,24 @@ function setOrderOutcome(key,action){
   }
   localStorage.setItem(key,JSON.stringify(order));render();
 }
+function setClaimFunding(batchId,publicationId){
+  if(localStorage.getItem(ENABLED)!=='1')return;
+  const batch=get(CLAIM_BATCHES).find(row=>row.batchId===batchId&&row.publicationId===publicationId&&row.status==='已确认'&&row.fundingStatus==='未备付');
+  if(!batch||get(CLAIM_FUNDING).some(row=>row.batchId===batchId))return;
+  localStorage.setItem(CLAIM_FUNDING,JSON.stringify([...get(CLAIM_FUNDING),{batchId,publicationId,at:new Date().toISOString()}]));
+  document.getElementById('funding-status').textContent='备付核验结果已送达 Issuer；请在原批次详情核对。';
+  render();
+}
 function setClaimOutcome(key,action){
   if(localStorage.getItem(ENABLED)!=='1')return;
   let item;try{item=JSON.parse(localStorage.getItem(key)||'null')}catch{return}
-  if(!item?.id||key!=='rwa-mock-distribution:'+encodeURIComponent(item.id)||item.method!=='claim'||item.state!=='processing'||!item.requestId||item.kind==='principal')return;
-  const at=new Date().toISOString();
-  const next={...item,state:action,updatedAt:at};
-  if(action==='paid'){next.actualAt=at;next.transactionReference='LOCAL-CLAIM-'+item.requestId}
-  else if(action==='failed'){next.failedAt=at;next.failureReason='领取处理失败，请核对原申请并联系客服'}
-  else if(action!=='unknown')return;
-  localStorage.setItem(key,JSON.stringify(next));render();
+  const source=get(CLAIM_EVENTS).find(row=>row.id===item?.id&&row.batchId===item.sourceBatchId&&row.holderId===item.sourceHolderId&&row.publicationId===item.sourcePublicationId&&row.accountId===item.accountId&&row.channelPath===item.channelPath&&row.orderId===item.orderId&&row.kind===item.kind&&row.amountCents===item.grossCents&&Math.round(row.amountU*1e6)===item.sourceAmountMicroU);
+  if(!source||key!=='rwa-mock-distribution:'+encodeURIComponent(item.id)||item.method!=='claim'||item.state!=='processing'||!item.requestId||!['paid','failed','unknown'].includes(action)||!['claimable','processing','unknown'].includes(source.state)||source.claimRequestId&&source.claimRequestId!==item.requestId)return;
+  const rows=get(CLAIM_OUTCOMES),old=rows.find(row=>row.eventId===item.id&&row.requestId===item.requestId);
+  if(old&&(old.action!=='unknown'||source.state!=='unknown'||action==='unknown'))return;
+  const next=rows.filter(row=>row.eventId!==item.id);
+  next.push({eventId:item.id,requestId:item.requestId,action,at:new Date().toISOString()});
+  localStorage.setItem(CLAIM_OUTCOMES,JSON.stringify(next));render();
 }
 function render(){
   document.getElementById('session').textContent=localStorage.getItem(ENABLED)==='1'?'联合测试已启用':'联合测试已停用';
@@ -104,16 +113,27 @@ function render(){
     card.append(controls);orders.append(card);
   }
   if(!orderCount)orders.append(text('p','暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。'));
+  const claimBatches=document.getElementById('claim-batches');claimBatches.replaceChildren();
+  const batchRows=get(CLAIM_BATCHES);
+  for(const batch of batchRows){
+    const card=document.createElement('div');card.className='card';
+    card.append(text('h3',`${batch.offeringId} · ${batch.batchId}`),text('p',`${batch.eventType} · ${batch.amountU} U · ${batch.recipients} 人 · ${batch.status} · ${batch.fundingStatus}`));
+    const button=text('button','注入备付已核验');button.disabled=localStorage.getItem(ENABLED)!=='1'||batch.status!=='已确认'||batch.fundingStatus!=='未备付'||get(CLAIM_FUNDING).some(row=>row.batchId===batch.batchId);
+    button.onclick=()=>setClaimFunding(batch.batchId,batch.publicationId);card.append(button);claimBatches.append(card);
+  }
+  if(!batchRows.length)claimBatches.append(text('p','暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。'));
   const claims=document.getElementById('claims');claims.replaceChildren();let claimCount=0;
   for(let i=0;i<localStorage.length;i++){
     const key=localStorage.key(i);if(!key?.startsWith('rwa-mock-distribution:'))continue;
     let item;try{item=JSON.parse(localStorage.getItem(key))}catch{continue}
-    if(!item?.id||key!=='rwa-mock-distribution:'+encodeURIComponent(item.id)||item.method!=='claim'||!item.requestId||item.kind==='principal')continue;
+    const source=get(CLAIM_EVENTS).find(row=>row.id===item?.id&&row.batchId===item.sourceBatchId&&row.holderId===item.sourceHolderId&&row.publicationId===item.sourcePublicationId&&row.accountId===item.accountId&&row.channelPath===item.channelPath&&row.orderId===item.orderId&&row.kind===item.kind&&row.amountCents===item.grossCents&&Math.round(row.amountU*1e6)===item.sourceAmountMicroU);
+    if(!item?.id||key!=='rwa-mock-distribution:'+encodeURIComponent(item.id)||item.method!=='claim'||!item.requestId||!source)continue;
     claimCount++;
-    const card=document.createElement('div');card.className='card';card.append(text('h3',`${item.channelPath} · ${item.offeringId}`),text('p',`账户 ${item.accountId} · 原请求 ${item.requestId} · 状态 ${item.state}`));
+    const card=document.createElement('div');card.className='card';card.append(text('h3',`${item.channelPath} · ${item.offeringId}`),text('p',`账户 ${item.accountId} · 原请求 ${item.requestId} · Issuer 状态 ${source.state}`));
     const controls=document.createElement('div');controls.className='row';
     for(const [action,label] of [['paid','领取支付成功'],['failed','领取处理失败'],['unknown','领取结果未知']]){
-      const button=text('button',label);button.disabled=localStorage.getItem(ENABLED)!=='1'||item.state!=='processing';button.onclick=()=>setClaimOutcome(key,action);controls.append(button);
+      const prior=get(CLAIM_OUTCOMES).find(row=>row.eventId===item.id&&row.requestId===item.requestId);
+      const button=text('button',label);button.disabled=localStorage.getItem(ENABLED)!=='1'||item.state!=='processing'||!['claimable','processing','unknown'].includes(source.state)||source.claimRequestId&&source.claimRequestId!==item.requestId||!!prior&&(prior.action!=='unknown'||source.state!=='unknown'||action==='unknown');button.onclick=()=>setClaimOutcome(key,action);controls.append(button);
     }
     const link=text('a','查看收益详情');link.href=item.channelPath+'/investments/returns/'+encodeURIComponent(item.id);link.target='_blank';controls.append(link);
     card.append(controls);claims.append(card);

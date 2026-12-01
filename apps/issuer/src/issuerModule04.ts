@@ -68,7 +68,8 @@ export function splitBySnapshot(amount: number, lines: { holderId: string; inves
     basis: line.rights, amount: shares[index] / 1_000_000, status: "待确认" }));
 }
 
-export function createRentBatch(state: AppState, reportId: string, at: string): MockResult {
+export function createRentBatch(state: AppState, reportId: string, at: string, paymentMethod: "push" | "claim" = "push"): MockResult {
+  if (!["push", "claim"].includes(paymentMethod)) return noChange(state, "请选择有效的批次支付安排");
   const report = state.rentReports.find(row => row.id === reportId);
   if (!report || report.status !== "已确认") return noChange(state, "请先确认实际租金上报");
   const offering = state.offerings.find(row => row.id === report.offeringId);
@@ -84,6 +85,7 @@ export function createRentBatch(state: AppState, reportId: string, at: string): 
   const batch: Distribution = { id, offeringId: report.offeringId, period: report.period, recordDate: report.recordDate,
     gross: report.netU, status: "待复核", recipients: items.length, eventType: "租金收益", instrumentId: offering.instrumentId,
     reportId: report.id, holderSnapshotId: snapshot.id, calculationStatus: "已计算", paymentStatus: "未发起",
+    paymentMethod, ...(paymentMethod === "claim" ? { fundingStatus: "未备付" as const } : {}),
     sourceAmount: report.sourceAmount ?? report.sourceAmountCny, sourceCurrency: report.sourceCurrency ?? "CNY", exchangeRate: report.exchangeRate,
     proofFile: structuredClone(report.proofFile), items };
   return yesChange({ ...state, distributions: [...state.distributions, batch] });
@@ -110,11 +112,81 @@ export function confirmRentBatch(state: AppState, batchId: string): MockResult {
     ? { ...row, status: "已确认", items: row.items?.map(line => ({ ...line, status: "待支付" })) } : row) });
 }
 
+/** External funding result for an existing Claim batch; no investor event or payment is created here. */
+export function fundClaimBatch(state: AppState, batchId: string, at: string): MockResult {
+  const batch = state.distributions.find(row => row.id === batchId);
+  const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId);
+  if (!batch || batch.paymentMethod !== "claim" || batch.status !== "已确认" || batch.fundingStatus !== "未备付"
+    || batch.paymentStatus !== "未发起" || !Number.isFinite(Date.parse(at))
+    || !snapshot || snapshot.offeringId !== batch.offeringId || snapshot.recordDate !== batch.recordDate
+    || !batch.items?.length || batch.items.length !== snapshot.lines.length
+    || batch.items.some(line => line.status !== "待支付" || !Number.isFinite(line.amount) || line.amount <= 0
+      || !snapshot.lines.some(holder => holder.holderId === line.holderId && holder.investorId === line.investorId && holder.rights === line.basis))
+    || Math.round(batch.items.reduce((sum, line) => sum + line.amount, 0) * 1e6) !== Math.round(batch.gross * 1e6)
+    || state.distributionPayments.some(row => row.batchId === batchId))
+    return noChange(state, "领取批次未确认、快照不一致或已有支付记录，不能备付");
+  return yesChange({ ...state, distributions: state.distributions.map(row => row.id === batchId
+    ? { ...row, fundingStatus: "已备付", fundedAt: at } : row) });
+}
+
+/** The original investor request is recorded once; later outcomes resolve that same request. */
+export function recordClaimRequest(state: AppState, batchId: string, holderId: string, requestId: string, at: string): MockResult {
+  const batch = state.distributions.find(row => row.id === batchId);
+  const line = batch?.items?.find(row => row.holderId === holderId);
+  const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId && row.offeringId === batch?.offeringId && row.recordDate === batch?.recordDate);
+  if (!batch || !line || !snapshot || batch.paymentMethod !== "claim" || batch.fundingStatus !== "已备付"
+    || batch.status !== "已确认" || line.status !== "待支付" || line.claimRequestId
+    || !requestId.trim() || !Number.isFinite(Date.parse(at))
+    || !snapshot.lines.some(row => row.holderId === holderId && row.investorId === line.investorId && row.rights === line.basis)
+    || state.distributionPayments.some(row => row.batchId === batchId && row.holderId === holderId))
+    return noChange(state, "原领取请求与已备付批次不匹配");
+  return yesChange({ ...state, distributions: state.distributions.map(row => row.id === batchId
+    ? { ...row, items: row.items?.map(item => item.holderId === holderId
+      ? { ...item, status: "处理中" as const, claimRequestId: requestId, claimState: "processing" as const, claimAt: at } : item) } : row) });
+}
+
+export function recordClaimOutcome(state: AppState, batchId: string, holderId: string, requestId: string,
+  outcome: "paid" | "failed" | "unknown", at: string): MockResult {
+  const batch = state.distributions.find(row => row.id === batchId);
+  const line = batch?.items?.find(row => row.holderId === holderId);
+  if (!batch || !line || batch.paymentMethod !== "claim" || batch.fundingStatus !== "已备付"
+    || !["已确认", "支付完成"].includes(batch.status) || line.claimRequestId !== requestId || !requestId.trim()
+    || !Number.isFinite(Date.parse(at)) || !["processing", "unknown"].includes(line.claimState || "")
+    || (line.claimState === "unknown" && outcome === "unknown")
+    || state.investorIncomes.some(row => row.batchId === batchId && row.holderId === holderId))
+    return noChange(state, "领取结果须对应原处理中的请求");
+  const intentId = `claim:${requestId}`;
+  const previous = state.distributionPayments.find(row => row.batchId === batchId && row.holderId === holderId);
+  if (previous && (previous.intentId !== intentId || previous.status !== "Unknown")) return noChange(state);
+  const paymentId = previous?.id || nextNumericId("DPA", state.distributionPayments, 3000);
+  const payment = { id: paymentId, batchId, holderId, intentId, amount: line.amount,
+    status: (outcome === "paid" ? "已支付" : outcome === "failed" ? "失败" : "Unknown") as "已支付" | "失败" | "Unknown",
+    environment: "Sandbox" as const, at };
+  const payments = previous ? state.distributionPayments.map(row => row.id === previous.id ? payment : row)
+    : [...state.distributionPayments, payment];
+  const items = batch.items!.map(row => row.holderId === holderId
+    ? { ...row, status: (outcome === "paid" ? "支付完成" : outcome === "failed" ? "失败" : "Unknown") as "支付完成" | "失败" | "Unknown",
+      claimState: outcome, claimAt: at } : row);
+  const paidCount = items.filter(row => row.status === "支付完成").length;
+  const paymentStatus = paidCount === items.length ? "支付完成" : paidCount > 0 ? "部分成功"
+    : items.some(row => row.status === "Unknown") ? "Unknown"
+      : items.some(row => row.status === "失败") ? "失败" : "未发起";
+  const incomes = outcome === "paid" && batch.eventType !== "债权本金"
+    ? [...state.investorIncomes, { id: nextNumericId("INC", state.investorIncomes, 3000), batchId,
+      holderId, investorId: line.investorId, paymentId, amount: line.amount,
+      status: "Sandbox 模拟到账" as const, at }] : state.investorIncomes;
+  return yesChange({ ...state, distributionPayments: payments, investorIncomes: incomes,
+    distributions: state.distributions.map(row => row.id === batchId ? { ...row, items, paymentStatus,
+      status: paymentStatus === "支付完成" ? "支付完成" : "已确认",
+      paidAt: paymentStatus === "支付完成" ? at : row.paidAt } : row) });
+}
+
 export function payMockDistributionLine(state: AppState, batchId: string, holderId: string,
   intentId: string, outcome: "success" | "failed" | "unknown", at: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
   const line = batch?.items?.find(row => row.holderId === holderId);
   if (!batch || !line || !["已确认", "支付完成"].includes(batch.status)) return noChange(state, "批次尚未确认或收款明细不存在");
+  if (batch.paymentMethod === "claim") return noChange(state, "领取批次须处理投资者原 Claim 请求，不能执行直接支付");
   if (line.status === "支付完成" || state.investorIncomes.some(row => row.batchId === batchId && row.holderId === holderId)) return noChange(state);
   if (!intentId.trim()) return noChange(state, "支付意图编号不能为空");
   const previous = state.distributionPayments.find(row => row.batchId === batchId && row.holderId === holderId && row.intentId === intentId);

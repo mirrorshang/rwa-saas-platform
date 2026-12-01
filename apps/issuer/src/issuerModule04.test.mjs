@@ -43,6 +43,20 @@ test("住宅租金按固定快照形成 1000 U 和 500/300/200 U", () => {
   assert.equal(confirmRentBatch(state, "DST-1001").changed, false);
 });
 
+test("按批次选择 Claim 后保留金额与快照，不能误走直接支付", () => {
+  let state = fixture();
+  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmountCny: 8000, exchangeRate: 8, deductionsU: 0, proofFile: { id: "F-1", name: "rent.pdf", category: "收益依据", status: "可引用" }, at: "2027-01-01" };
+  state = createRentReport(state, input).state;
+  state = confirmRentReport(state, "RPT-3001", "2027-01-01").state;
+  state = createRentBatch(state, "RPT-3001", "2027-01-01", "claim").state;
+  assert.equal(state.distributions[0].paymentMethod, "claim");
+  assert.equal(state.distributions[0].fundingStatus, "未备付");
+  assert.deepEqual(state.distributions[0].items.map(line => line.amount), [500, 300, 200]);
+  state = confirmRentBatch(state, "DST-1001").state;
+  assert.equal(payMockDistributionLine(state, "DST-1001", "HOL-1", "direct:1", "success", "2027-01-02").changed, false);
+  assert.equal(state.distributionPayments.length, 0);
+});
+
 test("AED 租金保留原币并仅按明确输入的测试依据换算，缺币种不推断", () => {
   let state = fixture();
   state.assets[0].details = { netRentCurrency: "AED" };

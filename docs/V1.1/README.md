@@ -4,7 +4,7 @@
 
 > **工程师最短入口（2026-11-30）：**[Issuer V1.1 增量交接说明](ISSUER-V1.1-ENGINEERING-HANDOFF.md)列出新功能、代码分支、拉取位置、验证结果和生产依赖；[V1.0→V1.1 升级实施清单](V1.0-TO-V1.1-ENGINEERING-UPGRADE-CHECKLIST.md)列出沿用、调整、候选接口与待接真实服务。V1.0 全流程手册继续沿用。[独立测试控制台指南](V1.1-TEST-CONSOLE-GUIDE.md)说明本机联测入口与未完成项。投资者端使用手册与开发 PRD 位于独立 [PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) 的 `docs/INVESTOR-PLATFORMS/`；两个 Draft PR 尚未合并。
 
-当前本机联合测试已使 Issuer→V 与独立 M Listing、双渠道订单和已付收益/本金投影跑通；见[执行日志](FINAL-PRODUCT-DELIVERY-EXECUTION-LOG.md)。这只证明隔离本地适配，不代表正式 P 审核/上架、资金或链上服务已接入。Claim 回流、其余异常态与全站逐页最终验收仍未完成。
+当前本机联合测试已使 Issuer→V 与独立 M Listing、双渠道订单和已付收益/本金投影跑通；见[执行日志](FINAL-PRODUCT-DELIVERY-EXECUTION-LOG.md)。[同源 Claim 候选流程](JOINT-CLAIM-LOCAL-FLOW-CANDIDATE.md)已有本地代码与针对性验证，真实浏览器跨端验收待补。这只证明隔离本地适配，不代表正式 P 审核/上架、资金或链上服务已接入。其余异常态与全站逐页最终验收仍未完成。
 
 ## 2026-11-30 FINAL-FIX 历史入口
 

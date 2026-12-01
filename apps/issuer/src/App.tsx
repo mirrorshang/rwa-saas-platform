@@ -77,7 +77,7 @@ import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
 import { assetCurrencies, formatResidentialMoney, normalizedResidentialDetails, residentialMoneyIssue } from "./assetMoney";
-import { jointTestEnabled, publishJointState, submitJointListingApplication } from "./jointTestState";
+import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests } from "./jointTestState";
 import { syncJointOrders } from "./jointOrderSync";
 
 type ModuleId =
@@ -541,7 +541,7 @@ function App() {
   }, [state, storageIssue]);
   useEffect(() => {
     if (!jointTestEnabled(localStorage, window.location.hostname)) return;
-    const update = () => setState(current => syncJointOrders(current, localStorage));
+    const update = () => setState(current => syncJointClaimRequests(syncJointClaimFunding(syncJointOrders(current, localStorage), localStorage), localStorage));
     update();
     window.addEventListener('storage', update);
     return () => window.removeEventListener('storage', update);
@@ -5783,7 +5783,7 @@ function DrawerPanel({
                 <strong>{formatU6(dist.gross)}</strong>
                 <small>Record Date · {dist.recordDate}</small>
               </div>
-              {dist.calculationStatus && <div className="detail-grid"><D label={dist.reportId ? "租金上报" : "债权计划"} value={dist.reportId || dist.debtScheduleId || "—"} /><D label="固定持有人快照" value={dist.holderSnapshotId || "缺失"} /><D label="计算状态" value={dist.calculationStatus} /><D label="支付状态" value={dist.paymentStatus || "未发起"} /></div>}
+              {dist.calculationStatus && <div className="detail-grid"><D label={dist.reportId ? "租金上报" : "债权计划"} value={dist.reportId || dist.debtScheduleId || "—"} /><D label="固定持有人快照" value={dist.holderSnapshotId || "缺失"} /><D label="计算状态" value={dist.calculationStatus} /><D label="支付安排" value={dist.paymentMethod === "claim" ? "投资者领取" : "直接支付"} /><D label={dist.paymentMethod === "claim" ? "备付状态" : "支付状态"} value={dist.paymentMethod === "claim" ? dist.fundingStatus || "未备付" : dist.paymentStatus || "未发起"} /></div>}
               {dist.eventType === "债权利息" && dist.dayCountBasis && (
                 <div className="detail-grid">
                   <D label="计息口径" value={dist.dayCountBasis} />
@@ -5803,6 +5803,7 @@ function DrawerPanel({
               <Section title="分配试算">
                 {(dist.items || []).map((line) => {
                   const h = state.holders.find((holder) => holder.id === line.holderId);
+                  const claimPayment = dist.paymentMethod === "claim" ? state.distributionPayments.find(payment => payment.batchId === dist.id && payment.holderId === line.holderId && payment.intentId === `claim:${line.claimRequestId}`) : undefined;
                   return (
                     <div className="split-row" key={line.holderId}>
                       <span>
@@ -5810,6 +5811,7 @@ function DrawerPanel({
                         <small>
                           {h?.id} · {line.basis.toLocaleString()} 权益单位 · {line.status}
                         </small>
+                        {dist.paymentMethod === "claim" && <small>原领取请求：{line.claimRequestId || "尚未发起"} · 结果：{line.claimState || "待领取"} · 付款记录：{claimPayment?.id || "未生成"}</small>}
                       </span>
                       <b>{formatU6(line.amount)}</b>
                     </div>
@@ -5825,7 +5827,7 @@ function DrawerPanel({
                   <Button variant="secondary" onClick={() => setConfirmAction("distribution")} disabled={dist.status === "已确认" || dist.status === "支付完成"}>
                     确认合法批次
                   </Button>
-                  <Button disabled>等待付款服务结果</Button>
+                  <Button disabled>{dist.paymentMethod === "claim" ? "等待备付与投资者领取" : "等待付款服务结果"}</Button>
                 </div>
               </Section>
               <div className="info-note">
@@ -7184,14 +7186,15 @@ function CreateRentBatch({ state, setState, close, toast }: {
 }) {
   const reports = state.rentReports.filter(report => report.status === "已确认");
   const [reportId, setReportId] = useState(reports[0]?.id || "");
+  const [paymentMethod, setPaymentMethod] = useState<"push" | "claim">("push");
   const report = reports.find(row => row.id === reportId);
   const snapshot = state.holderSnapshots.find(row => row.offeringId === report?.offeringId && row.recordDate === report?.recordDate);
   let preview: ReturnType<typeof splitBySnapshot> = [];
   try { if (report && snapshot) preview = splitBySnapshot(report.netU, snapshot.lines); } catch { /* 显示缺失快照 */ }
   const save = () => {
-    const result = createRentBatch(state, reportId, new Date().toISOString());
+    const result = createRentBatch(state, reportId, new Date().toISOString(), paymentMethod);
     if (result.error) return toast(result.error);
-    setState(current => createRentBatch(current, reportId, new Date().toISOString()).state);
+    setState(current => createRentBatch(current, reportId, new Date().toISOString(), paymentMethod).state);
     toast("住宅租金分配批次已计算；请核对明细并确认批次");
     close();
   };
@@ -7199,6 +7202,7 @@ function CreateRentBatch({ state, setState, close, toast }: {
     <label className="field"><span>已确认的租金上报 *</span><select value={reportId} onChange={event => setReportId(event.target.value)}>{reports.map(row => <option key={row.id} value={row.id}>{row.id} · {row.offeringId} · {row.period} · {formatU(row.netU)}</option>)}</select></label>
     {!reports.length && <div className="banner warning">尚无已确认的住宅租金上报，请先到「存续管理」完成上报和证明扫描。</div>}
     <p className="body-copy">Record Date：{report?.recordDate || "—"}；固定快照：{snapshot?.id || "缺失，请先固定持有人快照"}。金额保留六位小数，尾差分配给权益最多的持有人。</p>
+    <label className="field"><span>本批支付安排 *</span><select value={paymentMethod} onChange={event => setPaymentMethod(event.target.value as "push" | "claim")}><option value="push">直接支付</option><option value="claim">投资者领取</option></select><small>确认批次后锁定。领取批次还须核验备付；未备付不会向投资者显示可领取。</small></label>
     {preview.map(line => <div className="split-row" key={line.holderId}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.basis.toLocaleString()} 权益单位</small></span><b>{formatU6(line.amount)}</b></div>)}
     <Button onClick={save}>创建分配批次</Button>
   </div>;
@@ -7211,6 +7215,7 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
   const debtOfferings = state.offerings.filter(offering => state.instruments.some(instrument =>
     instrument.id === offering.instrumentId && instrument.type === "债权"));
   const [offeringId, setOfferingId] = useState(preferredOfferingId || debtOfferings[0]?.id || "");
+  const [paymentMethod, setPaymentMethod] = useState<"push" | "claim">("push");
   const events = state.debtInterestEvents.filter(event => event.offeringId === offeringId);
   const [selectedEventId, setSelectedEventId] = useState(preferredEventId || "");
   const event = events.find(row => row.id === selectedEventId) || events.find(row =>
@@ -7222,10 +7227,10 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
     ? splitBySnapshot(kind === "interest" ? event!.amount : schedule!.principal, snapshot.lines) : [];
   const save = () => {
     const result = kind === "interest"
-      ? createDebtInterestBatch(state, event?.id || "") : createDebtPrincipalBatch(state, offeringId);
+      ? createDebtInterestBatch(state, event?.id || "", paymentMethod) : createDebtPrincipalBatch(state, offeringId, paymentMethod);
     if (result.error) return toast(result.error);
     setState(current => (kind === "interest"
-      ? createDebtInterestBatch(current, event!.id) : createDebtPrincipalBatch(current, offeringId)).state);
+      ? createDebtInterestBatch(current, event!.id, paymentMethod) : createDebtPrincipalBatch(current, offeringId, paymentMethod)).state);
     toast(kind === "interest" ? "债权月息批次待复核；请进入详情确认" : "到期本金偿还批次待复核；请进入详情确认");
     close();
   };
@@ -7240,6 +7245,7 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
       <D label="Record Date" value={recordDate || "—"} /><D label="持有人快照" value={snapshot?.id || "缺失，请先固定"} />
       <D label="当前业务日期" value={state.sandboxClock || "未设置"} /></div>
     {kind === "interest" && event && <p className="body-copy">Actual/365 Fixed：{schedule?.principal.toLocaleString()} U × {schedule?.annualRate}% × {event.days} 天 ÷ 365；{event.accrualFrom} 至 {event.accrualTo}。到期后不生成正常利息。</p>}
+    <label className="field"><span>本批支付安排 *</span><select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as "push" | "claim")}><option value="push">直接支付</option><option value="claim">投资者领取</option></select><small>确认批次后锁定；领取须核验备付及原持有人资格。债权本金仍按固定计划与快照核对。</small></label>
     <div className="target"><span>{kind === "interest" ? "本期应付利息" : "到期应偿本金"}</span><strong>{formatU6(kind === "interest" ? event?.amount || 0 : schedule?.principal || 0)}</strong></div>
     <h3>固定快照分配预览</h3>{preview.map(line => <div className="split-row" key={line.holderId}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.basis.toLocaleString()} 权益单位</small></span><b>{formatU6(line.amount)}</b></div>)}
     <Button onClick={save}>创建{kind === "interest" ? "月息" : "本金偿还"}批次</Button>

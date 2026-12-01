@@ -77,8 +77,9 @@ import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
 import { assetCurrencies, formatResidentialMoney, normalizedResidentialDetails, residentialMoneyIssue } from "./assetMoney";
-import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests } from "./jointTestState";
+import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
 import { syncJointOrders } from "./jointOrderSync";
+import { submitKybApplication } from "./issuerKyb";
 
 type ModuleId =
   | "dashboard"
@@ -541,7 +542,9 @@ function App() {
   }, [state, storageIssue]);
   useEffect(() => {
     if (!jointTestEnabled(localStorage, window.location.hostname)) return;
-    const update = () => setState(current => syncJointClaimRequests(syncJointClaimFunding(syncJointOrders(current, localStorage), localStorage), localStorage));
+    const update = () => setState(current => jointTestEnabled(localStorage, window.location.hostname)
+      ? syncJointClaimRequests(syncJointClaimFunding(syncJointOrders(syncJointIssuerOutcomes(current, localStorage), localStorage), localStorage), localStorage)
+      : current);
     update();
     window.addEventListener('storage', update);
     return () => window.removeEventListener('storage', update);
@@ -3072,7 +3075,7 @@ function CompanyPage({
         <PageHeader
           eyebrow="TREASURY WALLETS"
           title="钱包管理"
-          description="管理原型 MPC 钱包与自有钱包验证；不会请求私钥、助记词或真实签名。"
+          description="管理企业 MPC 钱包和自有钱包，查看验证状态与默认设置。"
           actions={
             <Button onClick={() => setDrawer({ type: "wallet-create" })}>
               <Plus size={16} />
@@ -3093,7 +3096,7 @@ function CompanyPage({
                 </div>
                 <div>
                   <b>{w.name}</b>
-                  <small>{w.type}</small>
+                  <small>{w.type.replace(/（模拟）|原型/g, "")}</small>
                 </div>
                 {w.isDefault && <span className="default">默认</span>}
               </div>
@@ -3152,7 +3155,7 @@ function CompanyPage({
               title="尚无企业钱包"
               text="KYB 通过后可查看平台钱包分配状态，或绑定自有钱包。"
               action={
-                <Button onClick={() => setDrawer({ type: "wallet-create" })}>创建原型钱包</Button>
+                <Button onClick={() => setDrawer({ type: "wallet-create" })}>绑定自有钱包</Button>
               }
             />
           )}
@@ -3220,19 +3223,13 @@ function Kyb({
     setStep(Math.min(5, step + 1));
   };
   const submit = () => {
-    if (!checks.every(Boolean)) return toast("请勾选两项声明后提交");
-    setState((s) => ({
-      ...s,
-      company: { ...company },
-      kybStatus: "审核中",
-      kybStep: 5,
-      kybApplication: `KYB-DEMO-${Date.now().toString().slice(-6)}`,
-      activities: [
-        newActivity("企业管理", company.registration, "提交 KYB 申请", "审核中"),
-        ...s.activities,
-      ],
-    }));
-    toast("KYB 申请已提交，请等待审核结果");
+    setState((s) => {
+      const result = submitKybApplication(s, company, checks, `KYB-DEMO-${Date.now()}`);
+      queueMicrotask(() => toast(result.error || "KYB 申请已提交，请等待审核结果"));
+      return result.changed ? { ...result.state, activities: [
+        newActivity("企业管理", company.registration, "提交 KYB 申请", "审核中"), ...s.activities,
+      ] } : s;
+    });
   };
   if (state.kybStatus === "已通过")
     return (
@@ -3306,6 +3303,22 @@ function Kyb({
         </div>
       </div>
     );
+  if (state.kybStatus === "审核中") return (
+    <div>
+      <PageHeader eyebrow="COMPANY & KYB" title="企业认证审核中" description="申请已提交，审核期间保留原申请及资料；如需补充材料，审核结果会说明下一步。" />
+      <Section title="已提交申请">
+        <div className="detail-grid">
+          <D label="申请编号" value={state.kybApplication.replace(/^KYB-DEMO-/, "KYB-")} />
+          <D label="企业名称" value={state.company?.name || "—"} />
+          <D label="注册国家 / 地区" value={state.company?.country || "—"} />
+          <D label="注册编号" value={state.company?.registration || "—"} />
+          <D label="联系人邮箱" value={state.company?.email || "—"} />
+          <D label="证明材料" value={`${state.kybFiles.length} 份`} />
+        </div>
+        <Button disabled>审核中，等待结果</Button>
+      </Section>
+    </div>
+  );
   return (
     <div>
       <PageHeader

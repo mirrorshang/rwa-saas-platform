@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyState } from './data.ts';
-import { JOINT_TEST_APPLICATIONS, JOINT_TEST_PUBLICATIONS, JOINT_TEST_INCOME, JOINT_TEST_CLAIM_EVENTS, JOINT_TEST_CLAIM_OUTCOMES, jointClaimEvents, jointPaidIncomes, jointPublications, jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimRequests } from './jointTestState.ts';
+import { JOINT_TEST_APPLICATIONS, JOINT_TEST_PUBLICATIONS, JOINT_TEST_INCOME, JOINT_TEST_CLAIM_EVENTS, JOINT_TEST_CLAIM_OUTCOMES, JOINT_TEST_ISSUER_OUTCOMES, jointClaimEvents, jointPaidIncomes, jointPublications, jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimRequests, syncJointIssuerOutcomes } from './jointTestState.ts';
 import { syncJointOrders } from './jointOrderSync.ts';
+import { readinessFingerprint } from './issuerModule02.ts';
 
 const file = (id, category) => ({ id, name: `${category}.pdf`, category, status: '可引用', version: 1, visibility: '公开' });
 const asset = { id: 'AST', name: '迪拜住宅', category: '房地产', subtype: '住宅物业', version: 2, status: 'Ready', location: 'Dubai, UAE', moneySchemaVersion: 1, details: { address: 'Dubai Marina, UAE', agreedPriceAmount: '2000000', agreedPriceCurrency: 'AED', appraisalAmount: '1900000', appraisalCurrency: 'AED', monthlyRentAmount: '10000', monthlyRentCurrency: 'AED', netRentAmount: '8500', netRentCurrency: 'AED' }, publicFields: ['address', 'netRentAmount'], files: [] };
@@ -13,6 +14,108 @@ test('only an explicit loopback session enables joint state', () => {
   const enabled = { getItem: key => key === 'rwa-v11-joint-enabled' ? '1' : null };
   assert.equal(jointTestEnabled(enabled, 'localhost'), true);
   assert.equal(jointTestEnabled(enabled, 'example.com'), false);
+});
+
+test('independent Issuer results follow the original KYB application, plan and wallet requests', () => {
+  const state = structuredClone(emptyState);
+  state.company = { name: 'Dubai Property A LLC', registration: 'TEST-DXB-A', type: '有限公司', country: '阿联酋迪拜', address: 'Dubai, UAE', website: '', industry: '房地产', description: '', representative: '', contact: '', email: '' };
+  state.kybStatus = '审核中';
+  state.kybApplication = 'KYB-ORIGINAL-1';
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null };
+  const setRows = rows => values.set(JOINT_TEST_ISSUER_OUTCOMES, JSON.stringify(rows.map((row, index) => ({ id: `OUTCOME-${index}`, expectedPlan: 'Free', ...row }))));
+  const at = '2026-12-01T08:00:00.000Z';
+  setRows([{ action: 'kyb', targetId: 'KYB-OTHER', result: 'approved', at }]);
+  assert.equal(syncJointIssuerOutcomes(state, storage), state, 'unrelated application is ignored');
+  setRows([{ action: 'kyb', targetId: state.kybApplication, result: 'approved', at }]);
+  const approved = syncJointIssuerOutcomes(state, storage);
+  assert.equal(approved.kybStatus, '已通过');
+  assert.equal(approved.plan, 'Free');
+  assert.equal(approved.wallets[0].status, '生成中');
+  assert.equal(syncJointIssuerOutcomes(approved, storage), approved, 'same outcome is not replayed');
+  setRows([
+    { action: 'kyb', targetId: state.kybApplication, result: 'approved', at },
+    { action: 'plan', targetId: state.company.registration, result: 'standard', at },
+    { action: 'wallet', targetId: approved.wallets[0].id, result: 'ready', at },
+  ]);
+  const settled = syncJointIssuerOutcomes(approved, storage);
+  assert.equal(settled.plan, 'Standard');
+  assert.equal(settled.planEnd, '2027-12-01');
+  assert.equal(settled.wallets[0].status, '已验证');
+  assert.equal(syncJointIssuerOutcomes(settled, storage), settled);
+  const appliedRows = JSON.parse(values.get(JOINT_TEST_ISSUER_OUTCOMES));
+  setRows([...appliedRows, { id: 'EXPIRED-OUTCOME', action: 'plan', targetId: state.company.registration, result: 'expired', expectedPlan: 'Standard', at }]);
+  const expired = syncJointIssuerOutcomes(settled, storage);
+  assert.equal(expired.plan, '已到期');
+  setRows([...JSON.parse(values.get(JOINT_TEST_ISSUER_OUTCOMES)), { id: 'FREE-OUTCOME', action: 'plan', targetId: state.company.registration, result: 'free', expectedPlan: '已到期', at }]);
+  const free = syncJointIssuerOutcomes(expired, storage);
+  assert.equal(free.plan, 'Free');
+  assert.equal(syncJointIssuerOutcomes(free, storage), free, 'old Free to Standard result cannot replay after downgrade');
+  const stale = structuredClone(state);
+  stale.kybApplication = 'KYB-ORIGINAL-2';
+  assert.equal(syncJointIssuerOutcomes(stale, storage).kybStatus, '审核中', 'old application cannot approve a new one');
+});
+
+test('Issuer adverse outcomes do not forge approvals or completed wallets', () => {
+  const state = structuredClone(emptyState);
+  state.company = { name: 'Dubai Debt B LLC', registration: 'TEST-DXB-B' };
+  state.kybStatus = '审核中';
+  state.kybApplication = 'KYB-ORIGINAL-B';
+  const at = '2026-12-01T08:00:00.000Z';
+  const rows = [{ id: 'KYB-OUTCOME', action: 'kyb', targetId: state.kybApplication, result: 'needsMore', at }, { id: 'PLAN-OUTCOME', action: 'plan', targetId: state.company.registration, result: 'standard', expectedPlan: 'Free', at }];
+  const storage = { getItem: () => JSON.stringify(rows) };
+  const result = syncJointIssuerOutcomes(state, storage);
+  assert.equal(result.kybStatus, '待补件');
+  assert.equal(result.plan, 'Free');
+  assert.equal(result.wallets.length, 0);
+  rows[0].result = 'rejected';
+  assert.equal(syncJointIssuerOutcomes(state, storage).kybStatus, '未通过');
+  rows[0].result = 'unknown';
+  assert.equal(syncJointIssuerOutcomes(state, storage), state);
+});
+
+test('independent scan changes only the original pending file, retaining the asset draft', () => {
+  const state = structuredClone(emptyState);
+  state.assets = [{ id: 'AST-1', status: 'Draft', files: [
+    { id: 'FILE-1', name: 'sample.pdf', category: '权属证明', status: '待扫描' },
+    { id: 'FILE-2', name: 'other.pdf', category: '租赁合同', status: '待扫描' },
+  ], missing: ['权属文件待核验'] }];
+  const rows = [{ id: 'SCAN-1', action: 'file', targetId: 'FILE-1', result: 'ready', at: '2026-12-01T08:00:00Z' }];
+  const storage = { getItem: key => key === JOINT_TEST_ISSUER_OUTCOMES ? JSON.stringify(rows) : null };
+  const result = syncJointIssuerOutcomes(state, storage);
+  assert.equal(result.assets[0].status, 'Draft');
+  assert.equal(result.assets[0].files[0].status, '可引用');
+  assert.equal(result.assets[0].files[1].status, '待扫描');
+  assert.equal(syncJointIssuerOutcomes(result, storage), result);
+  const forged = { ...state, assets: [{ ...state.assets[0], files: state.assets[0].files.map(file => ({ ...file, id: 'FILE-1' })) }] };
+  assert.equal(syncJointIssuerOutcomes(forged, storage), forged, 'duplicate file identifiers cannot be scanned');
+});
+
+test('original issuance task accepts processing, Unknown query and one published result', () => {
+  const state = structuredClone(emptyState);
+  state.offerings = [{ id: 'OFF-1', start: '2026-12-01', end: '2027-01-01',
+    confirmationSnapshot: { issuer: { slug: 'test-issuer' }, asset: { id: 'AST-1' } } }];
+  const fingerprint = readinessFingerprint(state, 'OFF-1');
+  state.issuanceTasks = [{ id: 'ISS-OFF-1', offeringId: 'OFF-1', status: '已提交', readinessFingerprint: fingerprint }];
+  const rows = [];
+  const storage = { getItem: key => key === JOINT_TEST_ISSUER_OUTCOMES ? JSON.stringify(rows) : null };
+  const record = (id, action, result, expectedFingerprint = fingerprint) =>
+    rows.push({ id, action, result, targetId: 'ISS-OFF-1', expectedFingerprint, at: '2026-12-01T08:00:00Z' });
+  record('WRONG', 'issuance-execute', 'processing', 'stale');
+  assert.equal(syncJointIssuerOutcomes(state, storage), state);
+  record('EXECUTE', 'issuance-execute', 'processing');
+  const processing = syncJointIssuerOutcomes(state, storage);
+  assert.equal(processing.issuanceTasks[0].status, '执行中');
+  record('UNKNOWN', 'issuance-result', 'unknown');
+  const unknown = syncJointIssuerOutcomes(processing, storage);
+  assert.equal(unknown.issuanceTasks[0].status, 'Unknown');
+  assert.equal(unknown.publications.length, 0);
+  record('RESOLVE', 'issuance-result', 'success');
+  const resolved = syncJointIssuerOutcomes(unknown, storage);
+  assert.equal(resolved.issuanceTasks[0].id, 'ISS-OFF-1');
+  assert.equal(resolved.issuanceTasks[0].status, '已核验');
+  assert.equal(resolved.publications.length, 1);
+  assert.equal(syncJointIssuerOutcomes(resolved, storage), resolved, 'result cannot create a second publication');
 });
 
 test('published DTO and sale capacity are exported from Issuer state, not fixture values', () => {

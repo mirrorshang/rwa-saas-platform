@@ -1,6 +1,8 @@
-import type { AppState } from './data.ts';
+import type { AppState, BusinessFile } from './data.ts';
 import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
 import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
+import { advanceSandboxIssuance, resolveSandboxIssuance } from './issuerModule02.ts';
+import { ensureProjects } from './issuerModule01.ts';
 
 export const JOINT_TEST_ENABLED = 'rwa-v11-joint-enabled';
 export const JOINT_TEST_PUBLICATIONS = 'rwa-v11-joint-publications';
@@ -10,9 +12,95 @@ export const JOINT_TEST_CLAIM_EVENTS = 'rwa-v11-joint-claim-events';
 export const JOINT_TEST_CLAIM_BATCHES = 'rwa-v11-joint-claim-batches';
 export const JOINT_TEST_CLAIM_FUNDING = 'rwa-v11-joint-claim-funding';
 export const JOINT_TEST_CLAIM_OUTCOMES = 'rwa-v11-joint-claim-outcomes';
+export const JOINT_TEST_ISSUER_OUTCOMES = 'rwa-v11-joint-issuer-outcomes';
 
 export function jointTestEnabled(storage: Pick<Storage, 'getItem'>, hostname: string): boolean {
   return (hostname === '127.0.0.1' || hostname === 'localhost') && storage.getItem(JOINT_TEST_ENABLED) === '1';
+}
+
+export function syncJointIssuerOutcomes(state: AppState, storage: Pick<Storage, 'getItem'>): AppState {
+  let raw: unknown;
+  try { raw = JSON.parse(storage.getItem(JOINT_TEST_ISSUER_OUTCOMES) || '[]'); } catch { return state; }
+  if (!Array.isArray(raw)) return state;
+  let next = state;
+  for (const value of raw) {
+    const row = value as Record<string, unknown>;
+    if (!row || typeof row.id !== 'string' || typeof row.targetId !== 'string' || typeof row.at !== 'string' || typeof row.result !== 'string'
+        || next.mockEvents.some(event => event.id === row.id)) continue;
+    const before = next;
+    if (row.action === 'kyb' && next.company && next.kybStatus === '审核中' && next.kybApplication === row.targetId) {
+      const statuses = { approved: '已通过', rejected: '未通过', needsMore: '待补件' } as const;
+      const status = statuses[row.result as keyof typeof statuses];
+      if (!status) continue;
+      next = {
+        ...next, kybStatus: status, kybStep: 5,
+        wallets: status === '已通过' && !next.wallets.length
+          ? [{ id: `WAL-MPC-${next.company?.registration || row.targetId}`, name: '企业 MPC 钱包',
+            type: 'MPC 钱包', address: '0x1111111111111111111111111111111111111111',
+            network: 'OP Mainnet', status: '生成中', isDefault: true }]
+          : next.wallets,
+      };
+    }
+    if (row.action === 'plan' && next.kybStatus === '已通过' && next.company?.registration === row.targetId && row.expectedPlan === next.plan) {
+      const plans = { standard: 'Standard', free: 'Free', grace: '宽限期', expired: '已到期' } as const;
+      const plan = plans[row.result as keyof typeof plans];
+      if (!plan || next.plan === plan || !/^\d{4}-\d{2}-\d{2}T/.test(row.at)) continue;
+      next = { ...next, plan, planEnd: plan === 'Standard' ? `${Number(row.at.slice(0, 4)) + 1}${row.at.slice(4, 10)}` : next.planEnd };
+    }
+    if (row.action === 'wallet' && ['ready', 'failed', 'unknown'].includes(row.result)
+        && next.kybStatus === '已通过' && next.wallets.some(wallet => wallet.id === row.targetId && ['生成中', '待验证'].includes(wallet.status))) {
+      const status = row.result === 'ready' ? '已验证' : row.result === 'failed' ? '验证失败' : '待核实';
+      next = { ...next, wallets: next.wallets.map(wallet => wallet.id === row.targetId ? { ...wallet, status } : wallet) };
+    }
+    if (row.action === 'file' && ['ready', 'failed'].includes(row.result)) {
+      const candidates = [
+        ...next.assets.flatMap(item => item.files || []),
+        ...next.instruments.flatMap(item => [...(item.files || []), ...(item.spv ? [item.spv.registrationFile, item.spv.assetAuthorityFile, item.spv.rightsFile] : [])]),
+        ...next.offerings.flatMap(item => item.disclosureFiles || []),
+        ...next.distributions.flatMap(item => item.proofFile ? [item.proofFile] : []),
+        ...next.rentReports.map(item => item.proofFile), ...next.mockEvidenceFiles,
+      ].filter(file => file.id === row.targetId && file.status === '待扫描');
+      if (candidates.length !== 1) continue;
+      const scan = (file: BusinessFile): BusinessFile =>
+        file.id === row.targetId && file.status === '待扫描'
+          ? { ...file, status: row.result === 'ready' ? '可引用' : '失败' } : file;
+      const assets = next.assets.map(asset => ({ ...asset, files: asset.files?.map(scan) }));
+      const instruments = next.instruments.map(instrument => ({
+        ...instrument, files: instrument.files?.map(scan),
+        spv: instrument.spv ? { ...instrument.spv,
+          registrationFile: scan(instrument.spv.registrationFile),
+          assetAuthorityFile: scan(instrument.spv.assetAuthorityFile),
+          rightsFile: scan(instrument.spv.rightsFile) } : undefined,
+      }));
+      const offerings = next.offerings.map(offering => ({ ...offering, disclosureFiles: offering.disclosureFiles?.map(scan) }));
+      const distributions = next.distributions.map(batch => {
+        const proof = batch.proofFile;
+        if (!proof || proof.id !== row.targetId || proof.status !== '待扫描') return batch;
+        return { ...batch, proofFile: scan(proof), status: row.result === 'ready' && !batch.blockedReason ? '待复核' as const : batch.status };
+      });
+      const rentReports = next.rentReports.map(report => report.proofFile.id === row.targetId && report.proofFile.status === '待扫描'
+        ? { ...report, proofFile: scan(report.proofFile), status: row.result === 'ready' ? '待确认' as const : report.status } : report);
+      const mockEvidenceFiles = next.mockEvidenceFiles.map(scan);
+      if (JSON.stringify([assets, instruments, offerings, distributions, rentReports, mockEvidenceFiles])
+          !== JSON.stringify([next.assets, next.instruments, next.offerings, next.distributions, next.rentReports, next.mockEvidenceFiles]))
+        next = ensureProjects({ ...next, assets, instruments, offerings, distributions, rentReports, mockEvidenceFiles });
+    }
+    if (row.action === 'issuance-execute' && row.result === 'processing') {
+      const task = next.issuanceTasks.find(item => item.id === row.targetId);
+      if (task && task.readinessFingerprint && task.readinessFingerprint === row.expectedFingerprint)
+        next = advanceSandboxIssuance(next, task.offeringId, row.at).state;
+    }
+    if (row.action === 'issuance-result' && ['success', 'failed', 'unknown'].includes(row.result)) {
+      const task = next.issuanceTasks.find(item => item.id === row.targetId);
+      if (task && task.readinessFingerprint && task.readinessFingerprint === row.expectedFingerprint)
+        next = resolveSandboxIssuance(next, task.offeringId, row.result as 'success' | 'failed' | 'unknown', row.at).state;
+    }
+    if (next !== before) next = { ...next, mockEvents: [...next.mockEvents, {
+      id: row.id, offeringId: row.targetId, type: '企业服务结果', result: '已记录', time: row.at,
+      detail: `原申请或服务对象 ${row.targetId} 的外部结果已回传`,
+    }] };
+  }
+  return next;
 }
 
 /** Local browser test only: the fixed Issuer publication is authoritative; the sale status remains dynamic. */

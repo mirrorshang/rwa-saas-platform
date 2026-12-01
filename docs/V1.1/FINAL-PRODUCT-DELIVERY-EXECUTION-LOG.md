@@ -7,7 +7,7 @@
 | S00 基线和范围审计 | 部分完成 | 冻结 PRD/DEC、三工作树和 PR 基线已核；完整页面/按钮清单尚未逐项签收。 |
 | S01 FINAL-FIX 剩余问题 | 部分完成 | 契约、5 份 DTO 结构和两条 Dubai 同源数据通过；全部异常反例尚未复核。 |
 | S02 正式页面 UX | 部分完成 | 主要业务页已去除测试入口、示例填充与直出测试术语；两条主链路业务页未检出 Mock，余页仍需逐页最终审核。 |
-| S03 测试控制台与共享数据 | 部分完成 | 本机隔离联测连通 Issuer 发布、M 独立决议、V/M 订单与共享容量、Issuer 已付收益/本金；住宅与债权首期利息/本金 Claim 回流有 Chrome 证据，完整外部结果集及一键完整场景仍待补。 |
+| S03 测试控制台与共享数据 | 部分完成 | 独立控制台已备住宅/债权资料草稿、虚构 PDF、原 KYB/套餐/钱包/文件/发行任务外部结果；Issuer 发布、M 独立决议、V/M 订单和 Claim 回流有既有 Chrome 证据。新发行控制与一键完整场景仍待浏览器验收。 |
 | S04 Issuer 浏览器 | 部分完成 | 两条主路径共 43 张 Issuer 页面状态截图、11 个去重 URL；全站其他操作和异常态待验。 |
 | S05 V/M 浏览器 | 部分完成 | V 27 张、26 个去重 URL；M 21 张、13 个去重 URL；账户、订单、持仓、消息、披露和客服已补拍，详情/异常态未全覆盖。 |
 | S06 同源联合闭环 | 关键路径通过、全量待验 | 住宅 AED 租金与债权 12 期利息、到期本金的双渠道订单和投后回显通过；住宅 Claim V Unknown 同请求成功、M 失败，以及债权首期利息/本金 Claim 均有 Chrome 关联证据。其余异常逆向路径仍待验。 |
@@ -140,3 +140,50 @@
 - 债权真实 Chrome：同样从空会话建立双订单及固定计划；首期 Actual/365 Fixed 利息 Claim 分别 `2,038.356165 U`、`2,038.356164 U`，到期本金 Claim 各 `200,000 U`。Issuer 有两笔利息付款、两笔本金付款，非本金收益只计两笔。[精简关联日志](evidence/joint-debt-claim-20261201/claim-summary.json)保存发布 DTO SHA-256、计划、批次与付款；运行采样 30 个页面状态，关键 10 张截图，Console Error 0、横向溢出 0。首期利息及本金路径通过，不代表 12 期 Claim 全量验收。
 - 目视检查发现债权本金可领取详情的固定本金依据误显示“待核实”；V/M 随后修正详情数据映射与失败文案，并重新通过 `tsc --noEmit`、Vite 构建。该修正在上述截图后，截图不能证明新文案视觉。证据及文档本机提交 `87c1686`，远端 Issuer 证据提交 `a0f79bfb7502ca64d0d565c7bc8856de741da896`；V/M 页面与手册远端提交 `47474a585ab9a01644d0b043319c2cf66117400d`。
 - 待办：独立控制台一键准备完整关联场景、其余外部异常注入、全站页面字段/按钮/空错态验收。生产资金备付、Claim 服务与合同规则仍待工程及产品专项确定，不能以本机联测替代。
+
+## 独立控制台关联资料准备（2026-12-01；本机待提交）
+
+- `/test-console` 新增住宅和债权两个一键资料场景，使用固定虚构企业、资产、证明材料名、4 类投资者邮箱及跨端业务参数。住宅原币为 AED，债权本金、合同利率与发行方预期回报在清单中分开说明。两家企业必须在隔离清空后的会话分别运行。
+- 场景只写入 Issuer 企业/KYB 草稿与资产 Draft、待扫描文件引用和清单，不写 KYB 通过、Standard、Ready、公开字段、权益、Offering、发布、账户、订单、持仓、收益或 Claim。KYB 文件字段为空，须经正常页面选择。已有联测记录不覆盖；显式启用和 loopback 宿主是前置条件。无效力 PDF 样例由测试人员确认保存位置后下载。
+- 定向测试 `node --test docs/V1.1/joint-test-console.test.mjs`：5/5 PASS；Issuer 状态结构及校验、固定 ID、语义一致性、覆盖守卫、禁止预造已完成记录均已覆盖。真实浏览器中已核住宅一键按钮、参数清单和投资者身份；Issuer 首页显示该企业及 1 个资产 Draft，企业 KYB 草稿预填；未通过 KYB 时资产管理仍被门禁阻断。返回控制台后发布、投资者账户、订单和 Claim 均为空；603 px 浏览器视口无横向溢出。
+- 该检查点后增加债权入口浏览器定向核对，见下文。Issuer 旧显式测试辅助面板仍有部分局部动作，其余异常态及全站按钮验收仍待完成。
+
+## 独立控制台原对象回传与 KYB 修复（2026-12-01；本机待提交）
+
+- KYB 第五步原来可在“审核中”重复提交并换申请号。现在 `submitKybApplication` 同时验证必填字段、邮箱、证明材料和两项声明，并在审核中或已通过时保持原状态与资料；“待补件/未通过”可按原有流程提交更正后的新申请。准备场景的 KYB 文件不再预填，须在正常页面选择。相关定向测试 2/2 PASS。
+- 独立 `/test-console` 对原 KYB 申请、企业套餐、原钱包、唯一编号的待扫描文件、原发行任务提供外部结果。文件成功/失败只改对应文件状态，资产保持 Draft，用户仍须正常资料检查与授权公开字段。发行“执行中”和成功/失败/Unknown 委托既有发行状态机，要求原任务、固定准备指纹及唯一发布快照；Unknown 查询继续沿原任务。控制台本身不创建 Offering、订单或 Claim。
+- 样例文件由本机宿主即时生成 `.pdf`，页内标记 `FICTITIOUS TEST SAMPLE - NO LEGAL EFFECT`；有效文件端点 HTTP 200，伪造名称 404。PDF 1 页 A4 已用 Poppler 渲染并目视核对，样张 `evidence/sample-validation.pdf/png`。当前文件只用于本机选择器与流程演示，不能当作权属、签署或真实上传证据。
+- `node --test` 对 KYB、Issuer 联测同步和控制台三组为 18/18 PASS，含原发行任务“执行中→Unknown→同任务核验发布且不能二次发布”；Issuer `tsc --noEmit`、Vite `build --base /issuer/` PASS。真实浏览器定向核对债权一键准备、Free/KYB 草稿、文件扫描按钮一次注入后禁用，以及 KYB 表单布局；新发行任务结果的完整浏览器时序尚未复核。此前住宅/债权主链路未重复运行。外部异常细项和全站字段/按钮/空错态仍待验。
+- 联测同步监听每次处理事件都重新核对启用标记，停用后不再应用排队的外部结果。远端 `git ls-remote origin` 返回 `Recv failure: Connection was reset`；连接器检索显示 GitHub 插件未安装。本轮只能先保留本地提交，未推送，三条 PR 当前实时状态 NOT VERIFIED（此前记录均 Draft/Open/Unmerged），没有执行合并或发布。
+
+## 债权本金详情字段定向核对（2026-12-01）
+
+- 复核 V/M 当前 `PostInvestmentPage.tsx`：Issuer Claim 本金事件同时有固定本金微单位与本次金额时，正常详情显示“发行企业已固定本次本金依据”、快照本金、已偿还、剩余本金和依据状态；可领取动作仍由 `claimBlockReason` 及原请求处理。此项是当前代码与字段映射核对，**修正后的浏览器视觉截图仍缺**，不把旧截图计作本次验收。V/M 工作树未修改。
+
+## 原付款 Unknown 查询补口（2026-12-01）
+
+- 独立控制台原先只能在 `broadcast` 时注入付款成功、失败或 Unknown；Unknown 后无法对同一请求核实，认购异常路径卡住。现在仅持有原订单 `requestId` 与付款引用时可将 Unknown 结算为成功或失败，且保持原请求、付款引用和订单 ID；终态不可改写，也不能再次注入 Unknown。Issuer 既有 `recordMockPayment` 本身支持同一支付意图 Unknown 后核实，未修改生产规则或 V/M 页面。
+- 定向控制台测试 9/9 PASS（含原请求保留、终态保护、缺付款引用拒绝），`git diff --check` PASS。尚未以真实浏览器走该异常时序；`余额不足` 的独立原因标签仍未在控制台提供，不能把通用付款失败冒充专项余额不足验收。
+
+## 余额不足独立注入与用户可见状态（2026-12-01）
+
+- 控制台在原付款请求上新增“余额不足”结果，订单状态为失败并保留独立 `paymentFailureReason`；V/M 认购进度及本人订单列表/详情显示“付款失败：余额不足”。只保存本机模拟结果，不查询真实钱包余额，也不产生退款。原请求和付款引用保留，终态不可改写。
+- 独立控制台定向测试 9/9 PASS（同一测试覆盖该原因与终态保护）；V/M TypeScript 与 Vite 构建 PASS，两个工作树 `git diff --check` PASS。页面视觉和真实浏览器异常时序未验；上条记录为补口前检查点，不能据此否定本条新增能力。
+
+## 余额不足订单详情定向视觉复核（2026-12-01）
+
+- 在当前本机预览中，用隔离的虚构投资者账户及失败订单打开 V 端[订单详情](evidence/visual-insufficient-20261201/01-order-detail.png)与显式本机演示模式的[认购进度页](evidence/visual-insufficient-20261201/02-subscription-progress.png)；两页均显示“付款失败：余额不足”。[结果记录](evidence/visual-insufficient-20261201/result.json)为 2 页、Console Error 0、横向溢出 0；旧的失败采样已移除。
+- 此证据是合成 UI fixture，不是从 Issuer 原付款请求经控制台注入得到的跨端事件；完整付款异常时序仍为 NOT VERIFIED。未因这两页截图重复运行住宅/债权主链路。
+- GitHub 网页只读核对：[#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)、[#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)、[#24](https://github.com/mirrorshang/rwa-saas-platform/pull/24) 均显示 Draft/Open/Unmerged；可见远端最后提交分别为 `3ce6659`、`47474a5`、`d8c28ce`。Issuer 本地视觉证据提交 `324ef7b`，V/M 本地余额不足提交 `6100663`；两者均未确认推送。Git HTTPS 查询仍无响应，本机没有 `gh`，浏览器 GitHub 会话未登录。上述网页状态不等于远端代码已同步。
+
+## 原付款余额不足跨端定向联测（2026-12-01）
+
+- 在既有 `joint-dubai-browser.mjs` 中增加 `RWA_PAYMENT_EXCEPTION=insufficient` 定向分支，使用新证据目录，不覆盖原住宅/债权主路径证据。隔离 Chrome 从空会话经正常 Issuer 页面建立住宅资产、权益、Offering、发行任务与 Publication，独立控制台完成外部结果和 M Listing，再由 V 正常页面创建订单、记录原付款请求；控制台只向该原订单注入“余额不足”。此分支在付款异常处停止，没有重复收益与 Claim 后续流程。
+- [运行日志](evidence/joint-payment-insufficient-20261201/run-log.json)记录原订单 ID、请求 ID、付款引用与失败结果；后两者在注入前后保持一致，`payment=failed`、`paymentFailureReason=余额不足`。V [认购进度](evidence/joint-payment-insufficient-20261201/v-insufficient-progress.png)和[订单详情](evidence/joint-payment-insufficient-20261201/v-insufficient-order-detail.png)均实拍显示原因；Issuer 持有人数为 0。采样 28 个页面状态，Console Error 0、横向溢出 0；仅保留异常相关两张截图。发布 DTO SHA-256 `02F17ADF98ABDFD5BD5ED9E6398A4A1F2A02396DEEAB58EC7D289FF6BD785D10`。
+- 这是本机同源模拟事件的真实页面操作，不是生产支付或真实余额查询；先前两张合成 fixture 截图仅作为 UI 对照。一般失败、Unknown 后余额不足、重复注入以及 M 端相同异常未在本轮浏览器逐项验证；现有定向测试覆盖终态守卫，不能替代上述页面验收。
+
+## KYB 待补件后更正与再次提交（2026-12-01）
+
+- 隔离 Chrome 经 Issuer 正常五步表单提交原 KYB 申请，审核中页面只显示禁用的“等待结果”；独立控制台向原申请回传“待补件”。[待补件页面](evidence/joint-kyb-needs-more-20261201/kyb-needs-more.png)保持原申请号并提示补充资料。用户在正常表单更正联系人邮箱、选择一份虚构 PDF 补充材料，再次提交生成不同的新申请号；[再次审核页面](evidence/joint-kyb-needs-more-20261201/kyb-resubmitted.png)显示新邮箱、3 份证明材料和禁用的等待按钮。
+- [运行日志](evidence/joint-kyb-needs-more-20261201/run-log.json)记录两申请号、证明材料 2→3 与状态“待补件→审核中”；3 个页面状态采样为 Console Error 0、横向溢出 0、普通页无测试术语命中。首次尝试使用错误的 `/issuer/company` 直达路由得到 404，脚本改为正式 `/company` 后重跑通过；失败截图未计入证据。
+- 仅证明本机 KYB 补件的页面与原对象状态流；真实审核、文件内容校验、“未通过”更正和已通过后的版本变更仍待验或产品决定。

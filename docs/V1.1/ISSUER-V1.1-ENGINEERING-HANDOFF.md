@@ -1,6 +1,6 @@
 # Issuer SaaS V1.1 工程师增量交接说明
 
-版本：2026-11-30，产品/UI 前端候选。本文件只说明 V1.1 相对 V1.0 的变化和接手位置；原有登录、企业、资产、发行、认购、资金、Token、收益等操作步骤继续参阅[Issuer SaaS V1.0 全流程操作手册](../Issuer%20SaaS%20V1.0%20全流程操作手册.md)，不在此重写。候选前端和本地联测均不等于正式业务服务。
+版本：2026-12-01，产品/UI 前端候选。本文件只说明 V1.1 相对 V1.0 的变化和接手位置；原有登录、企业、资产、发行、认购、资金、Token、收益等操作步骤继续参阅[Issuer SaaS V1.0 全流程操作手册](../Issuer%20SaaS%20V1.0%20全流程操作手册.md)，不在此重写。候选前端和本地联测均不等于正式业务服务。
 
 ## 1. 从哪里拉取与阅读
 
@@ -13,6 +13,8 @@
 | 产品依据 | [V1.1 PRD DELTA](V1.1-PRD-DELTA.md)、[变更清单](V1.1-CHANGELOG.md)、[页面矩阵](V1.1-UI-CHANGE-MATRIX.md)、[字段公开映射](V1.1-PUBLIC-FIELD-MAPPING.md)、[数据结构差异](V1.1-DATA-SCHEMA-DIFF.md)、[API 差异](V1.1-API-DIFF.md)、[候选 OpenAPI](V1.1-OPENAPI.yaml)。PR #21 的 R01～R06 决议及跨端补充 PRD 是本轮批准基线。 |
 
 在现有仓库执行 `git fetch origin` 后，分别检出上述远端分支并查看对应 Draft PR。若 PR 远端 HEAD 与本文件的本地检查点不一致，先以 PR 实际 HEAD 核对变更清单；本文件不宣称尚未推送的本地提交已在 GitHub 可拉取。V1.0 原冻结 SHA、`main` 和历史 PR 不改写。
+
+**当前取码限制：** Issuer 本轮功能检查点 `834cd833310176bd9893a4f0b0b8dc28e86280c6`（含 `1c0167f` 的 KYB、独立控制台与 PDF 整改；后续文档提交以本地分支最新 HEAD 为准），V/M 余额不足文案本地提交 `61006636c026074e2647a07e905a4d2685a7e8c1`。GitHub HTTPS 查询及推送无响应；2026-12-01 网页只读核对 #22/#23/#24 仍为 Draft/Open/Unmerged，但上述本地提交未确认进入 #22/#23。工程师从远端拉取时须先对照两条 PR 实际 HEAD；本地独立工作树 `.worktrees/v11-issuer`、`.worktrees/v11-vm` 包含本轮提交。#24 的文档工作树未改动。
 
 ## 2. V1.1 改了什么
 
@@ -33,7 +35,7 @@ V1.0 两条原闭环、旧版本字段语义和已发布快照保持兼容；新
 1. 在 Issuer 分支的 `apps/issuer` 安装锁定依赖后运行 `npm run dev`、`npm test` 和 `npm run build`（如本机无 npm，可直接运行 Node 下的测试/Vite 程序）。从现有 V1.0 手册熟悉企业/KYB、资产→权益→Offering→发行准备→任务核验→发布的顺序。
 2. V1.1 在资产页核对模板与授权字段；权益页核对法律主体、SPV 角色、证明及精确份额映射；Offering 页核对价格、最低额、期限、预期回报与文件；确认与发布后导出冻结披露 JSON。不要把草稿数据直接交给 V/M 展示。
 3. 从[本地操作增量](V1.1-OPERATION-GUIDE.md)、[工程升级实施清单](V1.0-TO-V1.1-ENGINEERING-UPGRADE-CHECKLIST.md)及[候选升级方案](V1.0-TO-V1.1-MIGRATION.md)核对旧 v4 本地记录、缺失新字段、版本和文件引用。候选迁移方案不是已执行的生产数据库迁移。
-4. 同源隔离联测需先在两个独立工作树分别构建 Issuer（`vite build --base /issuer/`）和 V/M（`vite build --base /investor/`）。再于 Issuer 工作树运行 `node docs/V1.1/joint-test-host.mjs "<V/M 工作树的 dist 绝对路径>"`，打开 `http://127.0.0.1:8765/test-console`；缺少该参数时宿主不会启动。浏览器业务操作仍通过 Issuer、V、M 页面点选；控制台只设外部审核、钱包及原订单外部结果。具体顺序、Claim 结果守卫与未完成控制项见[独立测试控制台指南](V1.1-TEST-CONSOLE-GUIDE.md)。住宅和债权证据分别见 `evidence/joint-dubai-20261130/`、`evidence/joint-debt-20261130/` 的 `run-log.json` 与截图。
+4. 同源隔离联测需先在两个独立工作树分别构建 Issuer（`vite build --base /issuer/`）和 V/M（`vite build --base /investor/`）。再于 Issuer 工作树运行 `node docs/V1.1/joint-test-host.mjs "<V/M 工作树的 dist 绝对路径>"`，打开 `http://127.0.0.1:8765/test-console`；缺少该参数时宿主不会启动。浏览器业务操作仍通过 Issuer、V、M 页面点选；控制台准备虚构关联资料，并只向原 KYB、文件、钱包、发行、Listing、订单与 Claim 对象回传本机外部结果。具体顺序、Claim 结果守卫与未完成控制项见[独立测试控制台指南](V1.1-TEST-CONSOLE-GUIDE.md)。住宅和债权证据分别见 `evidence/joint-dubai-20261130/`、`evidence/joint-debt-20261130/` 的 `run-log.json` 与截图。
 
 ## 4. 已验证与尚不能交付为生产事实
 

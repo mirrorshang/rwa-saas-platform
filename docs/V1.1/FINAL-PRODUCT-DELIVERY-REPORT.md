@@ -59,8 +59,8 @@
 
 | 范围 | 分支 / PR / Base | 已推送检查点与验证 |
 | --- | --- | --- |
-| Issuer 代码与联测证据 | `feat/v1.1-issuer-investment-disclosure-and-spv` / [#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22) / `release/v1-engineering-handover-20261116` | 主路径截图对应 UI 代码 `712409418c86b41879da3182ea8317cfd932a1d2` 与最终脚本/证据 `bb230bba296dbc47d50b1db7944698a50b8a66fb`。后续虚假操作修复以 PR 最新 HEAD 为准，Issuer TypeScript、Vite 构建通过；此前 67/67 单测已通过，未因文案和复制控件重复全量单测。 |
-| V/M 当前前端 | `feat/v1.1-vm-investment-disclosure-and-spv` / [#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) / `feat/vm-investor-platform-productization` | 主路径截图对应 `9c7f898f201ea3797fc31bdde26c5a95f0d3e8eb`；最新远端 HEAD `69dfa0cc590a4956a6c79cd83bb1f2832598a9c4` 补旧演示入口 loopback 门控。后者 TypeScript、Vite 构建和门控条件检查通过；未重跑 94 张截图或全量单测。此前 80/80 单测已通过。 |
+| Issuer 代码与联测证据 | `feat/v1.1-issuer-investment-disclosure-and-spv` / [#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22) / `release/v1-engineering-handover-20261116` | 原 Push 主路径截图对应 `7124094` 与 `bb230bb`；Claim 定向浏览器使用代码提交 `cd17da5bf2d668b6ab22fd1da4e80158ac6f33c8`，证据远端提交 `a0f79bfb7502ca64d0d565c7bc8856de741da896`。Issuer TypeScript、Vite 构建、11 项定向单测、控制台 3 项测试通过；未对本轮文档变更重复全量单测。 |
+| V/M 当前前端 | `feat/v1.1-vm-investment-disclosure-and-spv` / [#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) / `feat/vm-investor-platform-productization` | 原 Push 主路径截图对应 `9c7f898`；Claim 定向浏览器使用代码提交 `49fd864a78e09d1dae408d098b5ce7a57b0eadd5`。本金详情文案修正与完整手册远端提交 `47474a585ab9a01644d0b043319c2cf66117400d`，TypeScript、Vite 构建及 43 项定向测试通过；该文案修正后的视觉未重拍。 |
 | P 与未来版本文档 | `codex/v11-final-product-docs-20261130` / [#24](https://github.com/mirrorshang/rwa-saas-platform/pull/24) / `docs/vm-issuer-cross-platform-addendum-20261128` | `d8c28ce4746dfc0f05152730050a10569c5b6fb7`；42/42 ID 对照和 `git diff --check` 已通过。 |
 
 本报告与最终文件索引是**后续纯文档提交**；其 SHA 以 PR #22 最新 HEAD 为准，不反向写入已固定的运行证据，避免自引用。

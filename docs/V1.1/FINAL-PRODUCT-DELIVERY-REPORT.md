@@ -25,6 +25,8 @@
 
 最终运行结果：Console Error 0、横向溢出 0、正常业务页 `Mock`/`MOCK` 文本命中 0；M 审批前首页空态、审批后仅当前 Issuer 项目和暂停直达阻断已核。原 94 张截图不含 Claim；另有[住宅 Claim 6 张关键截图与日志](evidence/joint-claim-residential-20261201/claim-summary.json)、[债权 Claim 10 张关键截图与日志](evidence/joint-debt-claim-20261201/claim-summary.json)，对应运行分别采样 44、30 个页面状态，均无 Console Error 或横向溢出。债权本金可领取详情的固定依据文案在截图后修正，更新版已通过类型与构建检查，旧截图不证明新文案的最终视觉。**BLOCKED/NOT VERIFIED**：全部异常态、每个表单按钮及详情页全量、真实文件内容/下载、生产服务。不能把截图数量换算为全站通过率。
 
+新增定向证据：V 端“付款失败：余额不足”[订单详情截图](evidence/visual-insufficient-20261201/01-order-detail.png)与[浏览器结果](evidence/visual-insufficient-20261201/result.json)来自当前预览的隔离合成订单，Console Error 0、横向溢出 0。该证据只证明订单详情显示；认购进度页视觉和 Issuer 原付款请求经控制台注入的完整跨端异常时序仍为 NOT VERIFIED。
+
 ## C. 同源跨端闭环
 
 两套虚构迪拜企业在同一浏览器的**隔离运行**中分别创建；两个运行都从本地空状态开始，所以 `OFF-3001` 等序号可重复，不能混认为同一项目。两条完整时序见[业务泳道图](V1.1-JOINT-BUSINESS-FLOW.md)。

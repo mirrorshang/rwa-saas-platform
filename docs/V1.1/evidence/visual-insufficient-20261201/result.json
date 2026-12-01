@@ -1,0 +1,18 @@
+{
+  "kind": "isolated synthetic UI fixture",
+  "account": "/v/harbor:alice@example.test",
+  "order": "mock-visual-insufficient",
+  "pages": [
+    {
+      "page": "01-order-detail",
+      "expected": "付款失败：余额不足",
+      "found": true,
+      "horizontalOverflow": 0
+    }
+  ],
+  "consoleErrors": [],
+  "notVerified": [
+    "subscription progress page",
+    "cross application payment sequence"
+  ]
+}

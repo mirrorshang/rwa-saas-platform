@@ -169,3 +169,8 @@
 
 - 控制台在原付款请求上新增“余额不足”结果，订单状态为失败并保留独立 `paymentFailureReason`；V/M 认购进度及本人订单列表/详情显示“付款失败：余额不足”。只保存本机模拟结果，不查询真实钱包余额，也不产生退款。原请求和付款引用保留，终态不可改写。
 - 独立控制台定向测试 9/9 PASS（同一测试覆盖该原因与终态保护）；V/M TypeScript 与 Vite 构建 PASS，两个工作树 `git diff --check` PASS。页面视觉和真实浏览器异常时序未验；上条记录为补口前检查点，不能据此否定本条新增能力。
+
+## 余额不足订单详情定向视觉复核（2026-12-01）
+
+- 在当前本机预览中，用隔离的虚构投资者账户及失败订单打开 V 端订单详情；[页面截图](evidence/visual-insufficient-20261201/01-order-detail.png)显示标题下“付款失败：余额不足”，[结果记录](evidence/visual-insufficient-20261201/result.json)为 Console Error 0、横向溢出 0。脚本 `visual-insufficient-browser.mjs` 只核对该页，旧的失败采样已移除。
+- 此证据是合成 UI fixture，不是从 Issuer 原付款请求经控制台注入得到的跨端事件；认购进度页视觉和完整付款异常时序仍为 NOT VERIFIED。未因这一页截图重复运行住宅/债权主链路。

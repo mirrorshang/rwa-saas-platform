@@ -2,19 +2,147 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>V1.1 联合测试控制台</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;background:#101827;color:#edf2f8;max-width:1100px;margin:2rem auto;padding:0 1rem}h1{font-size:1.8rem}p{color:#b8c7d9}a{color:#8dd5ff}button,select{font:inherit;padding:.55rem .8rem;border-radius:.5rem;border:1px solid #8295aa;background:#1d3047;color:#fff;cursor:pointer}button:hover{background:#294561}.card{border:1px solid #456078;border-radius:1rem;padding:1.2rem;margin:1rem 0;background:#172539}.row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.badge{display:inline-block;padding:.2rem .6rem;border-radius:1rem;background:#314c60}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.6rem;border-bottom:1px solid #456078}small{color:#b8c7d9}</style></head>
 <body><h1>V1.1 联合测试控制台</h1><p>仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。</p>
-<section class="card"><h2>会话</h2><div class="row"><button id="enable">启用联合测试</button><button id="disable">停用联合测试</button><span id="session" class="badge"></span></div><p>操作顺序：启用 → <a href="/issuer?test=1" target="_blank">进入 Issuer 测试辅助入口</a> 完成发布 → 回到本页刷新 → <a id="vlink" href="/v/harbor" target="_blank">进入 V</a>；M 仅在独立决议已批准且已上架后可见。Issuer 普通页面不显示测试辅助按钮。</p></section>
+<section class="card"><h2>会话</h2><div class="row"><button id="enable">启用联合测试</button><button id="disable">停用联合测试</button><span id="session" class="badge"></span></div><p>操作顺序：启用 → 准备资料 → <a href="/issuer" target="_blank">进入 Issuer 正常页面</a> 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → <a id="vlink" href="/v/harbor" target="_blank">进入 V</a>。M 仅在独立决议已批准且已上架后可见。其他局部测试可经 <a href="/issuer?test=1" target="_blank">显式辅助入口</a> 操作。</p></section>
 <section class="card"><h2>联测状态备份与重置</h2><p>仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。</p><div class="row"><button id="export">导出 JSON</button><label>导入 JSON <input id="import-file" type="file" accept="application/json,.json"></label><button id="reset">重置联测状态</button><span id="storage-summary" class="badge"></span></div><p id="transfer-status" role="status"></p></section>
+<section class="card"><h2>一键准备关联场景</h2><p>先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；切换前导出并重置。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。</p><div class="row"><button id="prepare-residential">准备住宅关联资料</button><button id="prepare-debt">准备债权关联资料</button></div><p id="scenario-status" role="status"></p><div id="scenario-details"></div></section>
+<section class="card"><h2>Issuer 外部审核与服务结果</h2><p>先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。</p><div id="issuer-results"></div><p id="issuer-result-status" role="status"></p></section>
 <section class="card"><h2>已发布项目及独立 M Listing 决议</h2><div id="publications"></div></section>
 <section class="card"><h2>投资者服务模拟结果</h2><p>投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 <strong>246810</strong>，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。</p><div id="accounts"></div></section>
 <section class="card"><h2>订单外部服务结果</h2><p>订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。</p><div id="orders"></div></section>
 <section class="card"><h2>Claim 批次备付核验</h2><p>仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。</p><div id="claim-batches"></div><p id="funding-status" role="status"></p></section>
 <section class="card"><h2>领取申请外部结果</h2><p>仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。</p><div id="claims"></div></section>
 <script>
-const ENABLED='rwa-v11-joint-enabled', PUBLICATIONS='rwa-v11-joint-publications', APPLICATIONS='rwa-v11-joint-applications', LISTINGS='rwa-v11-joint-listings', CLAIM_BATCHES='rwa-v11-joint-claim-batches', CLAIM_FUNDING='rwa-v11-joint-claim-funding', CLAIM_EVENTS='rwa-v11-joint-claim-events', CLAIM_OUTCOMES='rwa-v11-joint-claim-outcomes';
+const ENABLED='rwa-v11-joint-enabled', PUBLICATIONS='rwa-v11-joint-publications', APPLICATIONS='rwa-v11-joint-applications', LISTINGS='rwa-v11-joint-listings', CLAIM_BATCHES='rwa-v11-joint-claim-batches', CLAIM_FUNDING='rwa-v11-joint-claim-funding', CLAIM_EVENTS='rwa-v11-joint-claim-events', CLAIM_OUTCOMES='rwa-v11-joint-claim-outcomes', ISSUER_OUTCOMES='rwa-v11-joint-issuer-outcomes';
 const get=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
 const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=String(value);return el};
 const managedKey=key=>key?.startsWith('rwa-v11-joint-')||key?.startsWith('rwa-issuer-state-v')||key?.startsWith('rwa-issuer-recovery-backup-')||key?.startsWith('rwa-mock-')||key?.startsWith('rwa-dev01-draft')||key==='rwa-investor-dev01-scenario'||key==='rwa-issuer-detail-route';
 const entries=storage=>{const result=[];for(let i=0;i<storage.length;i++){const key=storage.key(i);if(managedKey(key)&&key!==ENABLED)result.push([key,storage.getItem(key)])}return result};
+const SCENARIO='rwa-v11-joint-scenario';
+function installScenario(value){
+  if(localStorage.getItem(ENABLED)!=='1')throw Error('请先启用联合测试');
+  if(entries(localStorage).length||entries(sessionStorage).length)throw Error('已有联测记录；请先导出备份并重置，初始化不会覆盖原记录');
+  const issuer=value?.issuer;
+  if(value?.version!==1||!['residential','debt'].includes(value.kind)||value.manifest?.id!==value.id||issuer?.schemaVersion!==4||issuer.kybStatus!=='草稿'||issuer.plan!=='Free'||issuer.assets?.length!==1||issuer.assets[0].status!=='Draft'||issuer.assets[0].id!==value.manifest.assetId||issuer.assets[0].publicFields?.length!==0||issuer.assets[0].files?.some(file=>file.status!=='待扫描')||issuer.kybApplication)throw Error('场景草稿格式无效');
+  const emptyCollections=['instruments','projects','offerings','readinessReports','issuanceTasks','publications','investors','orders','payments','allocations','holders','holderSnapshots','wallets','tokens','distributions','rentReports','distributionPayments','investorIncomes','debtSchedules','debtInterestEvents','debtCompletions'];
+  if(emptyCollections.some(key=>!Array.isArray(issuer[key])||issuer[key].length))throw Error('初始化资料不得包含已执行业务记录');
+  try{
+    localStorage.setItem('rwa-issuer-state-v4',JSON.stringify(issuer));
+    localStorage.setItem(SCENARIO,JSON.stringify(value.manifest));
+  }catch(error){
+    localStorage.removeItem('rwa-issuer-state-v4');localStorage.removeItem(SCENARIO);throw error;
+  }
+  render();
+}
+async function prepareScenario(kind){
+  const status=document.getElementById('scenario-status');
+  try{
+    if(localStorage.getItem(ENABLED)!=='1')throw Error('请先启用联合测试');
+    status.textContent='正在准备虚构资料…';
+    const response=await fetch('/test-scenarios/'+kind);
+    if(!response.ok)throw Error('本机测试宿主未提供场景，请检查启动版本');
+    installScenario(await response.json());
+    status.textContent='草稿已准备。请进入 Issuer 核对并提交；外部审核、发行和认购仍须按顺序操作。';
+  }catch(error){status.textContent='准备失败：'+error.message}
+}
+function renderScenario(){
+  const enabled=localStorage.getItem(ENABLED)==='1';
+  for(const kind of ['residential','debt'])document.getElementById('prepare-'+kind).disabled=!enabled;
+  const target=document.getElementById('scenario-details');target.replaceChildren();
+  const scenario=get(SCENARIO,null);if(!scenario)return;
+  target.append(text('h3',scenario.company),text('p',`场景 ${scenario.id} · 企业 ${scenario.registration} · 资产 ${scenario.assetId}`));
+  const issuerLink=text('a','核对 Issuer 草稿');issuerLink.href='/issuer';target.append(issuerLink);
+  const steps=document.createElement('ol');for(const step of scenario.steps)steps.append(text('li',step));target.append(steps);
+  const table=document.createElement('table');
+  for(const [label,value] of scenario.parameters){const row=document.createElement('tr');row.append(text('th',label),text('td',value));table.append(row)}target.append(table);
+  target.append(text('h3','投资者测试身份'));
+  for(const investor of scenario.investors)target.append(text('p',`${investor.channel} · ${investor.email} — ${investor.task}`));
+  target.append(text('h3','虚构证明材料样例'),text('p','请在下载前确认本机保存位置；按项目约定默认 E 盘。PDF 仅供正式页面文件选择器演示，明确无证明或法律效力。'));
+  const documents=document.createElement('div');documents.className='row';
+  for(const file of scenario.documents){
+    const link=text('a',`${file.category} PDF`);
+    link.href=`/test-documents/${scenario.kind}/${encodeURIComponent(file.name)}`;link.download=file.name;
+    documents.append(link);
+  }
+  target.append(documents);
+}
+function setIssuerOutcome(action,targetId,result){
+  if(localStorage.getItem(ENABLED)!=='1')return;
+  const state=get('rwa-issuer-state-v4',null);
+  if(!state?.company)return;
+  const wallet=state.wallets?.find(item=>item.id===targetId);
+  const files=[
+    ...(state.assets||[]).flatMap(item=>item.files||[]),
+    ...(state.instruments||[]).flatMap(item=>[...(item.files||[]),...(item.spv?[item.spv.registrationFile,item.spv.assetAuthorityFile,item.spv.rightsFile]:[])]),
+    ...(state.offerings||[]).flatMap(item=>item.disclosureFiles||[]),
+    ...(state.distributions||[]).map(item=>item.proofFile).filter(Boolean),
+    ...(state.rentReports||[]).map(item=>item.proofFile).filter(Boolean),
+    ...(state.mockEvidenceFiles||[])
+  ];
+  const task=state.issuanceTasks?.find(item=>item.id===targetId);
+  if(action==='kyb'&&(state.kybStatus!=='审核中'||state.kybApplication!==targetId||!['approved','rejected','needsMore'].includes(result)))return;
+  if(action==='plan'&&(state.kybStatus!=='已通过'||state.company.registration!==targetId||!['standard','free','grace','expired'].includes(result)))return;
+  if(action==='wallet'&&(state.kybStatus!=='已通过'||!wallet||!['生成中','待验证'].includes(wallet.status)||!['ready','failed','unknown'].includes(result)))return;
+  if(action==='file'&&(files.filter(item=>item.id===targetId).length!==1||files.find(item=>item.id===targetId)?.status!=='待扫描'||!['ready','failed'].includes(result)))return;
+  if(action==='issuance-execute'&&(!task?.readinessFingerprint||task.status!=='已提交'||result!=='processing'))return;
+  if(action==='issuance-result'&&(!task?.readinessFingerprint||!['执行中','Unknown'].includes(task.status)||!['success','failed','unknown'].includes(result)))return;
+  if(!['kyb','plan','wallet','file','issuance-execute','issuance-result'].includes(action))return;
+  const rows=get(ISSUER_OUTCOMES),prior=rows.find(item=>item.action===action&&item.targetId===targetId);
+  if(action==='plan'){
+    if(({standard:'Standard',free:'Free',grace:'宽限期',expired:'已到期'})[result]===state.plan)return;
+    if(rows.some(item=>item.action===action&&item.targetId===targetId&&!state.mockEvents?.some(event=>event.id===item.id)))return;
+  }else if(prior){
+    if(action!=='issuance-result'||task?.status!=='Unknown'||result==='unknown'||prior.result!=='unknown'||!state.mockEvents?.some(event=>event.id===prior.id))return;
+  }
+  localStorage.setItem(ISSUER_OUTCOMES,JSON.stringify([...rows,{id:`ISSUER-OUTCOME-${rows.length+1}-${Date.now()}`,action,targetId,result,expectedPlan:action==='plan'?state.plan:undefined,expectedFingerprint:task?.readinessFingerprint,at:new Date().toISOString()}]));
+  document.getElementById('issuer-result-status').textContent='原对象外部结果已记录；请回到 Issuer 页面核对状态，然后刷新控制台。';
+  render();
+}
+function renderIssuerResults(){
+  const target=document.getElementById('issuer-results');target.replaceChildren();
+  const state=get('rwa-issuer-state-v4',null);
+  if(!state?.company){target.append(text('p','暂无企业草稿；请先准备场景或在 Issuer 页面填写。'));return}
+  const enabled=localStorage.getItem(ENABLED)==='1',prior=get(ISSUER_OUTCOMES);
+  target.append(text('h3',state.company.name),text('p',`KYB ${state.kybStatus} · 套餐 ${state.plan} · 企业钱包 ${state.wallets?.length||0} 个`));
+  const addControls=(action,targetId,options,allowed)=>{
+    const controls=document.createElement('div');controls.className='row';
+    for(const [result,label] of options){
+      const blocked=action==='plan'
+        ? ({standard:'Standard',free:'Free',grace:'宽限期',expired:'已到期'})[result]===state.plan||prior.some(item=>item.action===action&&item.targetId===targetId&&!state.mockEvents?.some(event=>event.id===item.id))
+        : action==='issuance-result'
+          ? prior.some(item=>item.action===action&&item.targetId===targetId&&(item.result!=='unknown'||!state.mockEvents?.some(event=>event.id===item.id)))
+            ||(result==='unknown'&&prior.some(item=>item.action===action&&item.targetId===targetId))
+          : prior.some(item=>item.action===action&&item.targetId===targetId);
+      const button=text('button',label);button.disabled=!enabled||!allowed||blocked;
+      button.onclick=()=>setIssuerOutcome(action,targetId,result);controls.append(button);
+    }
+    target.append(controls);
+  };
+  addControls('kyb',state.kybApplication,[['approved','KYB 审核通过'],['rejected','KYB 未通过'],['needsMore','KYB 待补件']],state.kybStatus==='审核中'&&!!state.kybApplication);
+  addControls('plan',state.company.registration,[['standard','Standard 已开通'],['free','Free'],['grace','宽限期'],['expired','已到期']],state.kybStatus==='已通过');
+  for(const wallet of state.wallets||[]) {
+    target.append(text('p',`${wallet.name} · ${wallet.id} · ${wallet.status}`));
+    addControls('wallet',wallet.id,[['ready','钱包已验证'],['failed','钱包验证失败'],['unknown','钱包结果未知']],state.kybStatus==='已通过'&&['生成中','待验证'].includes(wallet.status));
+  }
+  const files=[
+    ...(state.assets||[]).flatMap(item=>item.files||[]),
+    ...(state.instruments||[]).flatMap(item=>[...(item.files||[]),...(item.spv?[item.spv.registrationFile,item.spv.assetAuthorityFile,item.spv.rightsFile]:[])]),
+    ...(state.offerings||[]).flatMap(item=>item.disclosureFiles||[]),
+    ...(state.distributions||[]).map(item=>item.proofFile).filter(Boolean),
+    ...(state.rentReports||[]).map(item=>item.proofFile).filter(Boolean),
+    ...(state.mockEvidenceFiles||[])
+  ];
+  const pending=files.filter(item=>item.status==='待扫描'&&files.filter(other=>other.id===item.id).length===1);
+  target.append(text('h3','原文件扫描结果'));
+  if(!pending.length)target.append(text('p','暂无唯一编号的待扫描文件；请在正常页面选择文件。'));
+  for(const file of pending){target.append(text('p',`${file.name} · ${file.category} · ${file.id}`));addControls('file',file.id,[['ready','扫描可引用'],['failed','扫描失败']],true)}
+  target.append(text('h3','原发行任务结果'));
+  if(!state.issuanceTasks?.length)target.append(text('p','暂无原发行任务；请先在正常页面完成七组检查并发起。'));
+  for(const task of state.issuanceTasks||[]){
+    target.append(text('p',`${task.id} · ${task.offeringId} · ${task.status}`));
+    if(task.status==='已提交')addControls('issuance-execute',task.id,[['processing','任务执行中']],!!task.readinessFingerprint);
+    if(['执行中','Unknown'].includes(task.status))addControls('issuance-result',task.id,[['success','核验成功'],['failed','执行失败'],['unknown','结果未知']],!!task.readinessFingerprint);
+  }
+}
 function snapshot(){return {version:1,createdAt:new Date().toISOString(),local:entries(localStorage),session:entries(sessionStorage)}}
 function clearManaged(){for(const storage of [localStorage,sessionStorage])for(let i=storage.length-1;i>=0;i--){const key=storage.key(i);if(managedKey(key))storage.removeItem(key)}}
 function applySnapshot(value){
@@ -28,6 +156,7 @@ function applySnapshot(value){
 }
 document.getElementById('enable').onclick=()=>{localStorage.setItem(ENABLED,'1');render()};
 document.getElementById('disable').onclick=()=>{localStorage.removeItem(ENABLED);render()};
+for(const kind of ['residential','debt'])document.getElementById('prepare-'+kind).onclick=()=>prepareScenario(kind);
 document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='rwa-v11-joint-state.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('transfer-status').textContent='已导出当前联测状态。'};
 document.getElementById('import-file').onchange=async event=>{const file=event.target.files?.[0];if(!file)return;try{if(file.size>10_000_000)throw Error('文件超过 10 MB');const value=JSON.parse(await file.text());if(!window.confirm('将覆盖当前本机联测数据。请确认其他业务标签已关闭。'))return;const count=applySnapshot(value);document.getElementById('transfer-status').textContent=`已导入 ${count} 个状态键；请重新启用联合测试并刷新业务页面。`}catch(error){document.getElementById('transfer-status').textContent='导入失败：'+error.message}finally{event.target.value=''}};
 document.getElementById('reset').onclick=()=>{if(!window.confirm('将清除本机 Issuer/V/M 联测记录。请确认其他业务标签已关闭。'))return;clearManaged();render();document.getElementById('transfer-status').textContent='联测状态已重置；请重新启用并刷新业务页面。'};
@@ -75,6 +204,8 @@ function setClaimOutcome(key,action){
   localStorage.setItem(CLAIM_OUTCOMES,JSON.stringify(next));render();
 }
 function render(){
+  renderScenario();
+  renderIssuerResults();
   document.getElementById('session').textContent=localStorage.getItem(ENABLED)==='1'?'联合测试已启用':'联合测试已停用';
   document.getElementById('storage-summary').textContent=`本地 ${entries(localStorage).length} 项 · 当前标签 ${entries(sessionStorage).length} 项`;
   const rows=get(PUBLICATIONS), applications=get(APPLICATIONS), decisions=get(LISTINGS), target=document.getElementById('publications');target.replaceChildren();

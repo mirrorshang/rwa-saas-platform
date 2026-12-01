@@ -205,4 +205,12 @@ test('Unknown payment query settles the same original request and cannot overwri
   run.data.set(key, JSON.stringify({ ...order, paymentReference: '' }));
   run.context.setOrderOutcome(key, 'matched');
   assert.equal(JSON.parse(run.data.get(key)).payment, 'broadcast', 'missing original intent cannot be settled');
+  run.data.set(key, JSON.stringify(order));
+  run.context.setOrderOutcome(key, 'insufficient');
+  const insufficient = JSON.parse(run.data.get(key));
+  assert.equal(insufficient.payment, 'failed');
+  assert.equal(insufficient.paymentFailureReason, '余额不足');
+  assert.equal(insufficient.requestId, order.requestId);
+  run.context.setOrderOutcome(key, 'matched');
+  assert.deepEqual(JSON.parse(run.data.get(key)), insufficient);
 });

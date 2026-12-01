@@ -1,10 +1,15 @@
 import type { AppState } from './data.ts';
 import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
+import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
 
 export const JOINT_TEST_ENABLED = 'rwa-v11-joint-enabled';
 export const JOINT_TEST_PUBLICATIONS = 'rwa-v11-joint-publications';
 export const JOINT_TEST_APPLICATIONS = 'rwa-v11-joint-applications';
 export const JOINT_TEST_INCOME = 'rwa-v11-joint-income';
+export const JOINT_TEST_CLAIM_EVENTS = 'rwa-v11-joint-claim-events';
+export const JOINT_TEST_CLAIM_BATCHES = 'rwa-v11-joint-claim-batches';
+export const JOINT_TEST_CLAIM_FUNDING = 'rwa-v11-joint-claim-funding';
+export const JOINT_TEST_CLAIM_OUTCOMES = 'rwa-v11-joint-claim-outcomes';
 
 export function jointTestEnabled(storage: Pick<Storage, 'getItem'>, hostname: string): boolean {
   return (hostname === '127.0.0.1' || hostname === 'localhost') && storage.getItem(JOINT_TEST_ENABLED) === '1';
@@ -32,12 +37,124 @@ export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>,
   if (storage.getItem(JOINT_TEST_PUBLICATIONS) !== raw) storage.setItem(JOINT_TEST_PUBLICATIONS, raw);
   const income = JSON.stringify(jointPaidIncomes(state));
   if (storage.getItem(JOINT_TEST_INCOME) !== income) storage.setItem(JOINT_TEST_INCOME, income);
+  const claims = JSON.stringify(jointClaimEvents(state));
+  if (storage.getItem(JOINT_TEST_CLAIM_EVENTS) !== claims) storage.setItem(JOINT_TEST_CLAIM_EVENTS, claims);
+  const batches = JSON.stringify(jointClaimBatches(state));
+  if (storage.getItem(JOINT_TEST_CLAIM_BATCHES) !== batches) storage.setItem(JOINT_TEST_CLAIM_BATCHES, batches);
+}
+
+/** Console discovery only; the Issuer state remains authoritative for the funding transition. */
+export function jointClaimBatches(state: AppState) {
+  return state.distributions.flatMap(batch => {
+    if (batch.paymentMethod !== 'claim' || !batch.calculationStatus || !batch.items?.length) return [];
+    const publication = state.publications.find(row => row.offeringId === batch.offeringId);
+    if (!publication) return [];
+    return [{ batchId: batch.id, offeringId: batch.offeringId, publicationId: publication.id,
+      eventType: batch.eventType, status: batch.status, fundingStatus: batch.fundingStatus || '未备付',
+      amountU: batch.gross, recipients: batch.items.length }];
+  });
+}
+
+/** Apply only the external funding result for an already confirmed original Claim batch. */
+export function syncJointClaimFunding(state: AppState, storage: Pick<Storage, 'getItem'>): AppState {
+  let raw: unknown;
+  try { raw = JSON.parse(storage.getItem(JOINT_TEST_CLAIM_FUNDING) || '[]'); } catch { return state; }
+  if (!Array.isArray(raw)) return state;
+  let next = state;
+  for (const value of raw) {
+    const row = value as Record<string, unknown>;
+    if (typeof row?.batchId !== 'string' || typeof row.publicationId !== 'string' || typeof row.at !== 'string') continue;
+    const batch = next.distributions.find(item => item.id === row.batchId);
+    const publication = next.publications.find(item => item.id === row.publicationId && item.offeringId === batch?.offeringId);
+    if (!publication) continue;
+    const result = fundClaimBatch(next, row.batchId, row.at);
+    if (result.changed) next = result.state;
+  }
+  return next;
+}
+
+/** Read the investor's original local request, then apply only results for that same Issuer line. */
+export function syncJointClaimRequests(state: AppState, storage: Pick<Storage, 'getItem'>): AppState {
+  let outcomes: unknown;
+  try { outcomes = JSON.parse(storage.getItem(JOINT_TEST_CLAIM_OUTCOMES) || '[]'); } catch { outcomes = []; }
+  let next = state;
+  for (const source of jointClaimEvents(next)) {
+    let raw: unknown;
+    try { raw = JSON.parse(storage.getItem(`rwa-mock-distribution:${encodeURIComponent(source.id)}`) || 'null'); } catch { continue; }
+    const item = raw as Record<string, unknown> | null;
+    if (!item || item.id !== source.id || item.method !== 'claim' || item.state !== 'processing'
+      || typeof item.requestId !== 'string' || !item.requestId.trim()
+      || item.accountId !== source.accountId || item.channelPath !== source.channelPath
+      || item.orderId !== source.orderId || item.offeringId !== source.offeringId
+      || item.sourceBatchId !== source.batchId || item.sourceHolderId !== source.holderId
+      || item.sourcePublicationId !== source.publicationId || item.sourceAmountMicroU !== Math.round(source.amountU * 1e6)
+      || item.kind !== source.kind || item.grossCents !== source.amountCents
+      || (source.kind === 'principal' && (item.principalBasisId !== source.principalBasisId
+        || item.sourcePrincipalBasisMicroU !== Math.round((source.principalBasisU || 0) * 1e6)))) continue;
+    if (source.state === 'claimable') {
+      const at = typeof item.updatedAt === 'string' ? item.updatedAt : '';
+      const result = recordClaimRequest(next, source.batchId, source.holderId, item.requestId, at);
+      if (result.changed) next = result.state;
+    }
+    const current = jointClaimEvents(next).find(row => row.id === source.id);
+    if (!current || current.claimRequestId !== item.requestId || !['processing', 'unknown'].includes(current.state)
+      || !Array.isArray(outcomes)) continue;
+    const match = outcomes.find(value => {
+      const row = value as Record<string, unknown>;
+      return row?.eventId === source.id && row?.requestId === item.requestId
+        && ['paid', 'failed', 'unknown'].includes(String(row?.action)) && typeof row?.at === 'string';
+    }) as { action: 'paid' | 'failed' | 'unknown'; at: string } | undefined;
+    if (match) {
+      const result = recordClaimOutcome(next, source.batchId, source.holderId, item.requestId, match.action, match.at);
+      if (result.changed) next = result.state;
+    }
+  }
+  return next;
+}
+
+/** Only confirmed, funded Issuer Claim lines can become investor claimable events. */
+export function jointClaimEvents(state: AppState) {
+  return state.distributions.flatMap(batch => {
+    if (batch.paymentMethod !== 'claim' || batch.fundingStatus !== '已备付' || !['已确认', '支付完成'].includes(batch.status)
+      || !batch.holderSnapshotId || !batch.items?.length || !['租金收益', '债权利息', '债权本金'].includes(batch.eventType || '')) return [];
+    const snapshot = state.holderSnapshots.find(row => row.id === batch.holderSnapshotId && row.offeringId === batch.offeringId && row.recordDate === batch.recordDate);
+    const publication = state.publications.find(row => row.offeringId === batch.offeringId);
+    const slug = publication?.confirmedOffering?.issuer?.slug;
+    const schedule = batch.eventType === '债权本金' ? state.debtSchedules.find(row => row.id === batch.debtScheduleId && row.offeringId === batch.offeringId && row.instrumentVersion === snapshot?.instrumentVersion) : undefined;
+    if (!snapshot || !publication || !slug || (batch.eventType === '债权本金' && !schedule)) return [];
+    return batch.items.flatMap(line => {
+      const fixed = snapshot.lines.find(row => row.holderId === line.holderId && row.investorId === line.investorId && row.rights === line.basis);
+      const holder = state.holders.find(row => row.id === line.holderId && row.investorId === line.investorId && row.orderId === fixed?.orderId && row.offeringId === batch.offeringId && ['登记有效', '模拟已清偿'].includes(row.registration));
+      const order = state.orders.find(row => row.id === holder?.orderId && row.investorId === line.investorId && row.offeringId === batch.offeringId && row.status === '已完成' && row.requestKey);
+      const investor = state.investors.find(row => row.id === line.investorId && row.requestKey?.startsWith('joint:'));
+      const accountId = investor?.requestKey?.slice('joint:'.length);
+      const channelPath = accountId?.slice(0, accountId.lastIndexOf(':'));
+      const payment = state.distributionPayments.find(row => row.batchId === batch.id && row.holderId === line.holderId && row.intentId === `claim:${line.claimRequestId}`);
+      if (!fixed || !holder || !order || !investor || !accountId || !channelPath || !['/m', `/v/${slug}`].includes(channelPath)
+        || !['待支付', '处理中', 'Unknown', '失败', '支付完成'].includes(line.status)
+        || (line.claimState === 'paid' && payment?.status !== '已支付')
+        || (line.claimState === 'unknown' && payment?.status !== 'Unknown')
+        || (line.claimState === 'failed' && payment?.status !== '失败')
+        || !Number.isSafeInteger(Math.round(line.amount * 1e6)) || line.amount <= 0 || (schedule && line.amount > fixed.rights)) return [];
+      const stateValue = line.claimState === 'paid' ? 'paid' : line.claimState === 'failed' ? 'failed'
+        : line.claimState === 'unknown' ? 'unknown' : line.claimState === 'processing' ? 'processing' : 'claimable';
+      return [{ id: `joint-claim:${batch.id}:${line.holderId}`, batchId: batch.id, holderId: line.holderId,
+        holderSnapshotId: snapshot.id, principalBasisId: schedule?.id, principalBasisU: schedule ? fixed.rights : undefined,
+        publicationId: publication.id, accountId, channelPath, orderId: `mock-${order.requestKey}`,
+        orderRequestId: order.requestKey, claimRequestId: line.claimRequestId, state: stateValue,
+        offeringId: `${slug}--${batch.offeringId}`, issuerId: slug,
+        kind: batch.eventType === '债权本金' ? 'principal' : batch.eventType === '债权利息' ? 'interest' : 'participation',
+        period: batch.period, recordDate: batch.recordDate, amountCents: Math.round(line.amount * 100), amountU: line.amount,
+        fundedAt: batch.fundedAt, updatedAt: line.claimAt || batch.fundedAt, transactionReference: payment?.id }];
+    });
+  });
 }
 
 /** Issuer's paid income ledger is projected read-only to the matching browser-created order. */
 export function jointPaidIncomes(state: AppState) {
   const incomes = state.investorIncomes.flatMap(income => {
     const batch = state.distributions.find(row => row.id === income.batchId);
+    if (batch?.paymentMethod === 'claim') return [];
     const payment = state.distributionPayments.find(row => row.id === income.paymentId && row.batchId === income.batchId && row.holderId === income.holderId && row.status === '已支付');
     const holder = state.holders.find(row => row.id === income.holderId && row.investorId === income.investorId);
     const order = state.orders.find(row => row.id === holder?.orderId && row.status === '已完成' && row.requestKey);
@@ -58,6 +175,7 @@ export function jointPaidIncomes(state: AppState) {
   });
   const principal = state.distributionPayments.flatMap(payment => {
     const batch = state.distributions.find(row => row.id === payment.batchId && row.eventType === '债权本金' && row.status === '支付完成');
+    if (batch?.paymentMethod === 'claim') return [];
     const schedule = state.debtSchedules.find(row => row.id === batch?.debtScheduleId && row.offeringId === batch?.offeringId);
     const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId && row.offeringId === batch?.offeringId && row.recordDate === batch?.recordDate && row.instrumentVersion === schedule?.instrumentVersion);
     const line = batch?.items?.find(row => row.holderId === payment.holderId && row.status === '支付完成');

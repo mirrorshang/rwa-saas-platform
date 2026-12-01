@@ -73,7 +73,8 @@ function completeSchedule(state: AppState, schedule: DebtSchedule) {
     && event.accrualFrom < event.accrualTo);
 }
 
-export function createDebtInterestBatch(state: AppState, eventId: string): MockResult {
+export function createDebtInterestBatch(state: AppState, eventId: string, paymentMethod: "push" | "claim" = "push"): MockResult {
+  if (!["push", "claim"].includes(paymentMethod)) return noChange(state, "请选择有效的批次支付安排");
   const event = state.debtInterestEvents.find(row => row.id === eventId);
   const schedule = state.debtSchedules.find(row => row.id === event?.scheduleId);
   const debt = event && fixedDebt(state, event.offeringId);
@@ -102,12 +103,14 @@ export function createDebtInterestBatch(state: AppState, eventId: string): MockR
     gross: event.amount, status: "待复核", recipients: items.length, eventType: "债权利息",
     instrumentId: schedule.instrumentId, holderSnapshotId: snapshot.id, debtScheduleId: schedule.id,
     interestEventId: event.id, calculationStatus: "已计算", paymentStatus: "未发起",
+    paymentMethod, ...(paymentMethod === "claim" ? { fundingStatus: "未备付" as const } : {}),
     accrualFrom: event.accrualFrom, accrualTo: event.accrualTo, interestDays: event.days,
     dayCountBasis: ACTUAL_365_FIXED, sourceCurrency: "U", items };
   return yesChange({ ...state, distributions: [...state.distributions, batch] });
 }
 
-export function createDebtPrincipalBatch(state: AppState, offeringId: string): MockResult {
+export function createDebtPrincipalBatch(state: AppState, offeringId: string, paymentMethod: "push" | "claim" = "push"): MockResult {
+  if (!["push", "claim"].includes(paymentMethod)) return noChange(state, "请选择有效的批次支付安排");
   const schedule = state.debtSchedules.find(row => row.offeringId === offeringId);
   const debt = fixedDebt(state, offeringId);
   if (!schedule || !debt || schedule.instrumentVersion !== debt.instrument.version) return noChange(state, "请先生成固定债权计划");
@@ -124,7 +127,8 @@ export function createDebtPrincipalBatch(state: AppState, offeringId: string): M
     period: schedule.maturityDate.slice(0, 7), recordDate: schedule.maturityDate,
     gross: schedule.principal, status: "待复核", recipients: items.length, eventType: "债权本金",
     instrumentId: schedule.instrumentId, holderSnapshotId: snapshot.id, debtScheduleId: schedule.id,
-    calculationStatus: "已计算", paymentStatus: "未发起", sourceCurrency: "U", items };
+    calculationStatus: "已计算", paymentStatus: "未发起", sourceCurrency: "U", items,
+    paymentMethod, ...(paymentMethod === "claim" ? { fundingStatus: "未备付" as const } : {}) };
   return yesChange({ ...state, distributions: [...state.distributions, batch] });
 }
 

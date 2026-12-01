@@ -299,13 +299,18 @@ export interface Distribution {
   gross: number;
   status: string;
   recipients: number;
+  /** Absent on historical batches; those retain the original direct-payment path. */
+  paymentMethod?: "push" | "claim";
+  fundingStatus?: "未备付" | "已备付";
+  fundedAt?: string;
   eventType?: "租金收益" | "债权利息" | "债权本金";
   instrumentId?: string;
   sourceAmount?: number;
   sourceCurrency?: string;
   exchangeRate?: number;
   proofFile?: BusinessFile;
-  items?: { holderId: string; investorId: string; basis: number; amount: number; status: string }[];
+  items?: { holderId: string; investorId: string; basis: number; amount: number; status: string;
+    claimRequestId?: string; claimState?: "processing" | "unknown" | "failed" | "paid"; claimAt?: string }[];
   paidAt?: string;
   blockedReason?: string;
   accrualFrom?: string;

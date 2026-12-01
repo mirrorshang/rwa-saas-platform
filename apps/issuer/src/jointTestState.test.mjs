@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyState } from './data.ts';
-import { JOINT_TEST_APPLICATIONS, JOINT_TEST_PUBLICATIONS, JOINT_TEST_INCOME, jointPaidIncomes, jointPublications, jointTestEnabled, publishJointState, submitJointListingApplication } from './jointTestState.ts';
+import { JOINT_TEST_APPLICATIONS, JOINT_TEST_PUBLICATIONS, JOINT_TEST_INCOME, JOINT_TEST_CLAIM_EVENTS, JOINT_TEST_CLAIM_OUTCOMES, jointClaimEvents, jointPaidIncomes, jointPublications, jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimRequests } from './jointTestState.ts';
 import { syncJointOrders } from './jointOrderSync.ts';
 
 const file = (id, category) => ({ id, name: `${category}.pdf`, category, status: '可引用', version: 1, visibility: '公开' });
@@ -67,6 +67,41 @@ test('V order enters Issuer only through guarded investor, order, payment and ho
   assert.equal(complete.holders[0].tokens, 2);
   assert.equal(complete.orders[0].status, '已完成');
   assert.equal(syncJointOrders(complete, storage).holders.length, 1);
+  const claimState = { ...complete,
+    holderSnapshots: [{ id: 'HSP-CLAIM', offeringId: 'OFF', recordDate: '2026-12-31', instrumentVersion: 'v2', lines: [
+      { holderId: complete.holders[0].id, investorId: complete.investors[0].id, orderId: complete.orders[0].id, rights: complete.holders[0].rights },
+    ] }],
+    distributions: [{ id: 'DST-CLAIM', offeringId: 'OFF', eventType: '租金收益', period: '2026-12', recordDate: '2026-12-31',
+      status: '已确认', paymentMethod: 'claim', fundingStatus: '已备付', fundedAt: '2027-01-01T00:00:00Z', holderSnapshotId: 'HSP-CLAIM',
+      items: [{ holderId: complete.holders[0].id, investorId: complete.investors[0].id, basis: complete.holders[0].rights, amount: 10, status: '待支付' }] }] };
+  assert.equal(jointClaimEvents({ ...claimState, distributions: claimState.distributions.map(row => ({ ...row, fundingStatus: '未备付' })) }).length, 0);
+  assert.equal(jointClaimEvents(claimState).length, 1);
+  publishJointState({ getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }, claimState);
+  assert.equal(JSON.parse(values.get(JOINT_TEST_CLAIM_EVENTS))[0].publicationId, 'PUB');
+  const source = jointClaimEvents(claimState)[0];
+  const claimKey = `rwa-mock-distribution:${encodeURIComponent(source.id)}`;
+  const originalClaim = { id: source.id, method: 'claim', state: 'processing', requestId: 'original-claim-1',
+    accountId: source.accountId, channelPath: source.channelPath, orderId: source.orderId, offeringId: source.offeringId,
+    sourceBatchId: source.batchId, sourceHolderId: source.holderId, sourcePublicationId: source.publicationId,
+    sourceAmountMicroU: Math.round(source.amountU * 1e6), kind: source.kind, grossCents: source.amountCents,
+    updatedAt: '2027-01-02T00:00:00Z' };
+  values.set(claimKey, JSON.stringify({ ...originalClaim, sourceAmountMicroU: 1 }));
+  assert.equal(syncJointClaimRequests(claimState, storage).distributionPayments.length, 0, 'tampered amount cannot enter Issuer');
+  values.set(claimKey, JSON.stringify(originalClaim));
+  const processing = syncJointClaimRequests(claimState, storage);
+  assert.equal(jointClaimEvents(processing)[0].state, 'processing');
+  assert.equal(jointClaimEvents(processing)[0].claimRequestId, 'original-claim-1');
+  values.set(JOINT_TEST_CLAIM_OUTCOMES, JSON.stringify([{ eventId: source.id, requestId: 'original-claim-1', action: 'unknown', at: '2027-01-03T00:00:00Z' }]));
+  const unknown = syncJointClaimRequests(processing, storage);
+  assert.equal(jointClaimEvents(unknown)[0].state, 'unknown');
+  assert.equal(unknown.distributionPayments.length, 1);
+  assert.equal(syncJointClaimRequests(unknown, storage).distributionPayments.length, 1);
+  values.set(JOINT_TEST_CLAIM_OUTCOMES, JSON.stringify([{ eventId: source.id, requestId: 'original-claim-1', action: 'paid', at: '2027-01-04T00:00:00Z' }]));
+  const resolved = syncJointClaimRequests(unknown, storage);
+  assert.equal(jointClaimEvents(resolved)[0].state, 'paid');
+  assert.equal(resolved.distributionPayments.length, 1);
+  assert.equal(resolved.investorIncomes.length, 1);
+  assert.equal(syncJointClaimRequests(resolved, storage).investorIncomes.length, 1);
   const closed = { ...created, offerings: created.offerings.map(row => ({ ...row, subscriptionStatus: '已结束' })) };
   assert.equal(syncJointOrders(closed, storage).orders[0].status, '已完成');
   const paid = { ...complete,

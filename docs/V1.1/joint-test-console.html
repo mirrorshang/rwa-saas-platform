@@ -170,10 +170,10 @@ function setDecision(id,publicationId,review,publication){
 function setOrderOutcome(key,action){
   if(localStorage.getItem(ENABLED)!=='1')return;
   let order;try{order=JSON.parse(localStorage.getItem(key)||'null')}catch{return}
-  if(!order?.id||key!=='rwa-mock-order:'+encodeURIComponent(order.id))return;
+  if(!order?.id||!order.requestId||!order.paymentReference||key!=='rwa-mock-order:'+encodeURIComponent(order.id))return;
   const at=new Date().toISOString();
   if(['matched','failed','unknown'].includes(action)){
-    if(order.payment!=='broadcast')return;
+    if(order.payment!=='broadcast'&&!(order.payment==='unknown'&&action!=='unknown'))return;
     order={...order,payment:action,updatedAt:at};
   }else{
     if(order.payment!=='matched'||(order.exception&&order.exception!=='none'))return;
@@ -232,14 +232,15 @@ function render(){
     orderCount++;
     const card=document.createElement('div');card.className='card';
     card.append(text('h3',`${order.channelPath} · ${order.accountId}`),text('p',`${order.offeringId} · ${order.units} 份 · 付款 ${order.payment} / 配售 ${order.allocation} / 登记 ${order.registration} / 凭证 ${order.delivery}`));
+    if(!order.requestId||!order.paymentReference)card.append(text('p','缺少原付款请求或凭证，外部付款结果不可注入。'));
     const controls=document.createElement('div');controls.className='row';
     for(const [action,label,allowed] of [
-      ['matched','付款核实成功',order.payment==='broadcast'],['failed','付款失败',order.payment==='broadcast'],['unknown','付款结果未知',order.payment==='broadcast'],
+      ['matched',order.payment==='unknown'?'查询原付款：已成功':'付款核实成功',['broadcast','unknown'].includes(order.payment)],['failed',order.payment==='unknown'?'查询原付款：已失败':'付款失败',['broadcast','unknown'].includes(order.payment)],['unknown','付款结果未知',order.payment==='broadcast'],
       ['allocation','配售结果确认',order.payment==='matched'&&order.allocation==='pending'],
       ['registration','登记结果确认',order.allocation==='confirmed'&&order.registration==='pending'],
       ['delivery','凭证交付确认',order.registration==='confirmed'&&order.delivery==='pending']]){
       const button=text('button',label);button.dataset.orderId=order.id;button.dataset.action=action;
-      button.disabled=localStorage.getItem(ENABLED)!=='1'||!allowed;button.onclick=()=>setOrderOutcome(key,action);controls.append(button);
+      button.disabled=localStorage.getItem(ENABLED)!=='1'||!allowed||!order.requestId||!order.paymentReference;button.onclick=()=>setOrderOutcome(key,action);controls.append(button);
     }
     card.append(controls);orders.append(card);
   }

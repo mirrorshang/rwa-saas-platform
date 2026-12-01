@@ -20,7 +20,7 @@ function consoleSession(item, enabled = true) {
   const session = new Map([['rwa-mock-active:%2Fm', 'investor@example.test']]);
   if (enabled) data.set('rwa-v11-joint-enabled', '1');
   const storage = values => ({ get length() { return values.size; }, key(index) { return [...values.keys()][index] ?? null; }, getItem(name) { return values.get(name) ?? null; }, setItem(name, value) { values.set(name, value); }, removeItem(name) { values.delete(name); } });
-  const element = () => ({ append() {}, replaceChildren() {}, children: [], textContent: '', href: '', disabled: false });
+  const element = () => ({ append() {}, replaceChildren() {}, children: [], dataset: {}, textContent: '', href: '', disabled: false });
   const context = vm.createContext({
     localStorage: storage(data), sessionStorage: storage(session),
     document: { getElementById: element, createElement: element },
@@ -185,4 +185,24 @@ test('file and issuance controls require unique original objects and preserve bu
   run.data.set('rwa-issuer-state-v4', JSON.stringify(issuer));
   run.context.setIssuerOutcome('issuance-result', 'ISS-OFF-1', 'unknown');
   assert.equal(JSON.parse(run.data.get('rwa-v11-joint-issuer-outcomes')).at(-1).result, 'unknown');
+});
+
+test('Unknown payment query settles the same original request and cannot overwrite a terminal result', () => {
+  const run = consoleSession(request);
+  const order = { id: 'mock-original-payment', requestId: 'original-payment', paymentReference: 'Mock-TX-original-payment',
+    payment: 'broadcast', allocation: 'pending', registration: 'pending', delivery: 'pending' };
+  const key = 'rwa-mock-order:' + encodeURIComponent(order.id);
+  run.data.set(key, JSON.stringify(order));
+  run.context.setOrderOutcome(key, 'unknown');
+  assert.equal(JSON.parse(run.data.get(key)).payment, 'unknown');
+  run.context.setOrderOutcome(key, 'matched');
+  const settled = JSON.parse(run.data.get(key));
+  assert.equal(settled.payment, 'matched');
+  assert.equal(settled.requestId, order.requestId);
+  assert.equal(settled.paymentReference, order.paymentReference);
+  run.context.setOrderOutcome(key, 'failed');
+  assert.deepEqual(JSON.parse(run.data.get(key)), settled);
+  run.data.set(key, JSON.stringify({ ...order, paymentReference: '' }));
+  run.context.setOrderOutcome(key, 'matched');
+  assert.equal(JSON.parse(run.data.get(key)).payment, 'broadcast', 'missing original intent cannot be settled');
 });

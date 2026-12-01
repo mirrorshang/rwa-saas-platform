@@ -34,21 +34,22 @@ function PrincipalSummary({ holding, event }: { holding: Holding; event?: MockDi
   const basis = readPrincipalBasis(holding.order.id);
   const amount = event ? distributionAmounts(event).net : null;
   const source = basis?.originalDebtSource.replace(/Mock\s*/gi, '').trim();
-  const issuerPaid = event?.kind === 'principal' && event.state === 'paid' &&
+  const issuerBasis = event?.kind === 'principal' && (event.id.startsWith('joint-principal:') || event.id.startsWith('joint-claim:')) &&
     Number.isSafeInteger(event.sourcePrincipalBasisMicroU) && Number.isSafeInteger(event.sourceAmountMicroU);
-  const fixedMicro = issuerPaid ? event.sourcePrincipalBasisMicroU! : null;
+  const issuerPaid = issuerBasis && event.state === 'paid';
+  const fixedMicro = issuerBasis ? event.sourcePrincipalBasisMicroU! : null;
   const paidMicro = issuerPaid ? event.sourceAmountMicroU! : null;
   return <section className="content-panel principal-summary"><h2>本金核对</h2>
-    <p>{issuerPaid ? '发行企业已记录本次本金支付；法定债权及付款凭证仍须以正式文件核实。' : '当前债权本金及付款凭证尚待核实。认购金额和底层原合同金额均不能替代当前有效未偿本金。'}</p>
+    <p>{issuerPaid ? '发行企业已记录本次本金支付；法定债权及付款凭证仍须以正式文件核实。' : issuerBasis ? '发行企业已固定本次本金依据；实际付款及法律凭证仍待核实。' : '当前债权本金及付款凭证尚待核实。认购金额和底层原合同金额均不能替代当前有效未偿本金。'}</p>
     <div className="info-grid">
       <Metric label="关联债权">{holding.offering.title}</Metric>
-      <Metric label="原始债权来源">{issuerPaid ? '发行企业固定债权计划与持有人快照' : source || '待核实'}</Metric>
+      <Metric label="原始债权来源">{issuerBasis ? '发行企业固定债权计划与持有人快照' : source || '待核实'}</Metric>
       <Metric label="快照本金">{fixedMicro == null ? money(basis?.testPrincipalCents) : microMoney(fixedMicro)}</Metric>
-      <Metric label="已偿还">{paidMicro == null ? money(basis?.repaidCents) : microMoney(paidMicro)}</Metric>
-      <Metric label="剩余本金">{fixedMicro == null || paidMicro == null ? money(basis?.remainingCents) : microMoney(fixedMicro - paidMicro)}</Metric>
+      <Metric label="已偿还">{issuerBasis ? microMoney(paidMicro || 0) : money(basis?.repaidCents)}</Metric>
+      <Metric label="剩余本金">{issuerBasis ? microMoney(fixedMicro! - (paidMicro || 0)) : money(basis?.remainingCents)}</Metric>
       <Metric label="本次偿还">{paidMicro != null ? microMoney(paidMicro) : amount == null ? '请在偿还记录中查看' : money(amount)}</Metric>
-      <Metric label="核对时点">{formatted(issuerPaid ? event.actualAt : basis?.asOf)}</Metric>
-      <Metric label="依据状态">{issuerPaid ? '付款记录已登记，法律效力待核实' : basis ? '待正式核实' : '待核实，暂不能标记支付'}</Metric>
+      <Metric label="核对时点">{formatted(issuerPaid ? event.actualAt : issuerBasis ? event.createdAt : basis?.asOf)}</Metric>
+      <Metric label="依据状态">{issuerPaid ? '付款记录已登记，法律效力待核实' : issuerBasis ? '固定快照已确认，付款待核实' : basis ? '待正式核实' : '待核实，暂不能标记支付'}</Metric>
     </div>
   </section>;
 }
@@ -76,7 +77,7 @@ export function HoldingDetailPage({ channel, id }: { channel: Channel; id: strin
     {holdingNeedsReview(holding) && <p className="blocked-note">原订单存在异常或退款待核状态，暂不能领取收益。历史记录保留供核查；客服工单关闭不会改变权益状态。</p>}
     <div className="record-layout"><div><section className="content-panel"><h2>法定权益</h2><div className="info-grid"><Metric label="持有人">{maskedHolder(account)}</Metric><Metric label="登记状态">登记记录已确认；法定登记效力待核实</Metric><Metric label="登记份额">{order.units}</Metric><Metric label="记录日期">{formatted(order.registeredAt)}</Metric></div><p>{rightGuidance(offering.right)}</p></section>
       <section className="content-panel"><h2>权益凭证与对账</h2><p>Token 是权益凭证的技术交付形式，不自动等于完整法律权益。登记与凭证交付分别核对。</p><div className="info-grid"><Metric label="凭证交付">{order.delivery === 'confirmed' ? '交付记录已确认' : '待核实'}</Metric><Metric label="当前可核余额">待核实</Metric><Metric label="网络与合约">待核实</Metric><Metric label="法定权益对账">待核实</Metric><Metric label="锁定安排">{offering.lockup || '以项目文件为准'}</Metric><Metric label="转让限制">待核实，以有效权益文件为准</Metric></div></section>
-      {offering.right === '债权' && <PrincipalSummary holding={holding} event={events.find(value => value.kind === 'principal' && value.state === 'paid')} />}
+      {offering.right === '债权' && <PrincipalSummary holding={holding} event={events.find(value => value.kind === 'principal' && value.state === 'paid') || events.find(value => value.kind === 'principal' && value.id.startsWith('joint-claim:'))} />}
       <section className="content-panel"><h2>关联收益与偿还</h2>{events.length ? events.map(event => <p key={event.id}><a className="text-link" href={distributionUrl(channel, event.id)}>{distributionKindLabel(event.kind)} · {stateLabel(event.state)} →</a></p>) : <p>暂无关联分配记录。后续以有效分配依据为准。</p>}</section>
     </div><aside className="summary-card"><h2>下一步</h2><p><a className="text-link" href={orderDetailUrl(channel, order.id)}>查看来源订单 →</a></p><p><a className="text-link" href={root + '/disclosures'}>查看文件与披露 →</a></p><a className="button button-secondary" href={root + '/support?order=' + encodeURIComponent(order.id)}>联系客户支持</a></aside></div>
   </main>;
@@ -89,7 +90,7 @@ export function ReturnsPanel({ channel, account }: { channel: Channel; account: 
     return rows.length ? <div className="record-list">{rows.map(item => <article className="content-panel distribution-card" key={item.id}><div><p className="eyebrow">{distributionKindLabel(item.kind)}</p><h3>{offerings.find(value => value.id === item.offeringId)?.title || '项目信息待核实'}</h3><p>{methodLabel(item.method)} · {item.period}</p></div><div className="record-metrics"><strong>{distributionMoney(item, distributionAmounts(item).confirmed)}</strong><em>{stateLabel(item.state)}</em></div><a className="text-link" href={distributionUrl(channel, item.id)}>查看分配详情 →</a></article>)}</div> : <p className="hint">暂无{principal ? '本金偿还' : '收益分配'}记录。</p>;
   };
   return <section><ExampleNotice /><div className="return-summary"><div><small>已支付收益</small><strong>{events.length ? microMoney(paidIncomeMicro(events)) : '待核实'}</strong><p>不含本金偿还</p></div><div><small>已偿本金</small><strong>{events.length ? priceU(paidPrincipalCents(events)) : '待核实'}</strong><p>独立于投资收益</p></div></div>
-    <section><div className="section-head"><h2>收益分配</h2></div>{list(false)}</section><section><div className="section-head"><h2>债权本金偿还</h2></div>{holdings.filter(holding => holding.offering.right === '债权').map(holding => <PrincipalSummary key={holding.order.id} holding={holding} event={events.find(value => value.orderId === holding.order.id && value.kind === 'principal' && value.state === 'paid')} />)}{list(true)}</section>
+    <section><div className="section-head"><h2>收益分配</h2></div>{list(false)}</section><section><div className="section-head"><h2>债权本金偿还</h2></div>{holdings.filter(holding => holding.offering.right === '债权').map(holding => <PrincipalSummary key={holding.order.id} holding={holding} event={events.find(value => value.orderId === holding.order.id && value.kind === 'principal' && value.state === 'paid') || events.find(value => value.orderId === holding.order.id && value.kind === 'principal' && value.id.startsWith('joint-claim:'))} />)}{list(true)}</section>
     <p className="notice">预计收益不等于应付金额，可领取不等于已到账。请以有效合同、分配依据和实际付款凭证为准。</p>
   </section>;
 }
@@ -105,7 +106,7 @@ export function DistributionDetailPage({ channel, id }: { channel: Channel; id: 
   return <main className="container inner-page"><div className="breadcrumb"><a href={root + '/investments?tab=returns'}>收益与本金</a><span>/</span><span>分配详情</span></div><div className="page-head"><div><p className="eyebrow">{holding.offering.title}</p><h1>{distributionKindLabel(item.kind)}</h1><p>{item.state === 'claimable' && reason ? '待核实 · 分配资格受限' : stateLabel(item.state)}</p></div></div><ExampleNotice />
     <div className="record-layout"><div><section className="content-panel"><h2>分配金额</h2><div className="info-grid"><Metric label="权益类型">{holding.offering.right}</Metric><Metric label="收益期间">{item.period}</Metric><Metric label="权益登记基准日">{item.recordDate || '待核实'}</Metric><Metric label="应付日或计划日">{item.dueDate || '待核实'}</Metric><Metric label="毛额">{distributionMoney(item, item.grossCents)}</Metric><Metric label="扣项">{money(item.deductionsCents)}</Metric><Metric label="净应付">{distributionMoney(item, amounts.confirmed)}</Metric><Metric label="已备付">{distributionMoney(item, amounts.funded)}</Metric><Metric label="可领取">{money(reason ? 0 : amounts.claimable)}</Metric><Metric label="已支付">{distributionMoney(item, amounts.paid)}</Metric><Metric label="未支付">{money(amounts.unpaid)}</Metric><Metric label="支付方式">{methodLabel(item.method)}</Metric></div><p>{rightGuidance(holding.offering.right)}</p></section>
       {item.kind === 'principal' && <PrincipalSummary holding={holding} event={item} />}
-      <section className="content-panel"><h2>当前待办</h2>{item.state === 'claimable' && reason && <p className="blocked-note">{publicReason(reason)}</p>}{item.state === 'failed' && <p className="blocked-note">领取失败，请联系客服核对原申请。{item.failureReason && /[\u3400-\u9fff]/.test(item.failureReason) ? `原因：${publicReason(item.failureReason)}` : ''}</p>}{claimFeedback && <p role="status">{claimFeedback}</p>}{item.state === 'claimable' && !reason && <button className="button" onClick={() => { const result = startMockClaim(account, channel, holding.offering, item.id, new Date().toISOString(), () => crypto.randomUUID()); setClaimFeedback(result.error ? publicReason(result.error) : '领取申请已提交，请等待处理结果。'); }}>领取收益</button>}{item.state === 'unknown' && <p>结果尚未核实，请查询原申请。未核实前不要再次发起领取。</p>}<a className="button button-secondary" href={root + '/support?order=' + encodeURIComponent(item.orderId)}>查询原记录或联系支持</a></section>
+      <section className="content-panel"><h2>当前待办</h2>{item.state === 'claimable' && reason && <p className="blocked-note">{publicReason(reason)}</p>}{item.state === 'failed' && <p className="blocked-note">领取失败，请联系客服核对原申请。{!item.id.startsWith('joint-claim:') && item.failureReason && /[\u3400-\u9fff]/.test(item.failureReason) ? `原因：${publicReason(item.failureReason)}` : ''}</p>}{claimFeedback && <p role="status">{claimFeedback}</p>}{item.state === 'claimable' && !reason && <button className="button" onClick={() => { const result = startMockClaim(account, channel, holding.offering, item.id, new Date().toISOString(), () => crypto.randomUUID()); setClaimFeedback(result.error ? publicReason(result.error) : '领取申请已提交，请等待处理结果。'); }}>领取收益</button>}{item.state === 'unknown' && <p>结果尚未核实，请查询原申请。未核实前不要再次发起领取。</p>}<a className="button button-secondary" href={root + '/support?order=' + encodeURIComponent(item.orderId)}>查询原记录或联系支持</a></section>
     </div><aside className="summary-card"><h2>关联记录</h2><p><a className="text-link" href={holdingUrl(channel, item.orderId)}>查看持仓 →</a></p><a className="text-link" href={orderDetailUrl(channel, item.orderId)}>查看来源订单 →</a></aside></div>
   </main>;
 }

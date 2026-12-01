@@ -4,7 +4,8 @@ import path from 'node:path';
 import os from 'node:os';
 
 const ROOT = 'D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer';
-const F01 = path.join(ROOT, "docs", "V1.1", "evidence", "joint-dubai-20261130");
+const PAYMENT_EXCEPTION = process.env.RWA_PAYMENT_EXCEPTION === 'insufficient';
+const F01 = path.join(ROOT, "docs", "V1.1", "evidence", PAYMENT_EXCEPTION ? "joint-payment-insufficient-20261201" : "joint-dubai-20261130");
 const F02 = path.join(ROOT, "docs", "V1.1", "evidence", "joint-debt-20261130");
 let SHOTS = F01;
 const PROFILE = path.join(os.tmpdir(), `issuer-joint-dubai-${Date.now()}`);
@@ -195,7 +196,7 @@ async function checkPage(name, fullPage = true) {
     for (const word of ['Mock', 'MOCK', 'requestId', 'request ID', 'DEV-', '控制台']) if (body.includes(word)) mock.push(word);
     return { title: document.title, overflow: document.documentElement.scrollWidth - window.innerWidth, mock, text: body.slice(0, 300) };
   })()`);
-  const file = await shot(name, fullPage);
+  const file = PAYMENT_EXCEPTION ? null : await shot(name, fullPage);
   pages.push({ name, url: await evaluate('location.pathname + location.search'), ...report, consoleErrors: [...before, ...consoleErrors], file });
   consoleErrors = [];
 }
@@ -311,6 +312,7 @@ async function capture(name) {
 }
 
 try {
+  scenario: {
   await setWidth(1440, 1000);
   await goto(BASE + '/issuer');
   await evaluate("localStorage.clear(); sessionStorage.clear(); localStorage.setItem('rwa-v11-joint-enabled','1');");
@@ -497,6 +499,27 @@ try {
   await checkPage('22-v-order-created', true);
   await click('label.check-row input[type="checkbox"]');
   await press('记录 USDT 付款请求 →'); await sleep(500);
+  if (PAYMENT_EXCEPTION) {
+    const original = await evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify('rwa-mock-order:' + investorOrder.id)}))`);
+    if (original.payment !== 'broadcast' || !original.requestId || !original.paymentReference) throw new Error('Original investor payment request was not recorded');
+    await goto(BASE + '/test-console');
+    const selector = `button[data-order-id=${JSON.stringify(investorOrder.id)}][data-action="insufficient"]`;
+    if (!(await evaluate(`(() => { const button=document.querySelector(${JSON.stringify(selector)}); return !!button && !button.disabled; })()`))) throw new Error('Original payment insufficient-balance control unavailable');
+    await click(selector);
+    const failed = await evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify('rwa-mock-order:' + investorOrder.id)}))`);
+    if (failed.payment !== 'failed' || failed.paymentFailureReason !== '余额不足' || failed.requestId !== original.requestId || failed.paymentReference !== original.paymentReference) throw new Error('Insufficient-balance result changed original payment identity or reason');
+    await goto(BASE + `/v/${dto.issuer.slug}/subscribe/${jointId}/progress`);
+    if (!(await evaluate("document.body.innerText.includes('付款失败：余额不足')"))) throw new Error('Investor progress does not show insufficient balance');
+    await checkPage('v-insufficient-progress', true); await shot('v-insufficient-progress', true);
+    await goto(BASE + `/v/${dto.issuer.slug}/investments/orders/${encodeURIComponent(investorOrder.id)}`);
+    if (!(await evaluate("document.body.innerText.includes('付款失败：余额不足')"))) throw new Error('Investor order detail does not show insufficient balance');
+    await checkPage('v-insufficient-order-detail', true); await shot('v-insufficient-order-detail', true);
+    await goto(BASE + '/issuer'); await sleep(500);
+    const issuerAfterFailure = await state();
+    if (issuerAfterFailure.holders.some(row => row.requestKey === original.requestId || row.orderId === investorOrder.id)) throw new Error('Failed payment created an Issuer holder');
+    note({ stage: 'original-payment-insufficient', investorOrderId: investorOrder.id, requestId: original.requestId, paymentReference: original.paymentReference, reason: failed.paymentFailureReason, issuerHolders: issuerAfterFailure.holders.length });
+    break scenario;
+  }
   await resolveOrderViaConsole(investorOrder.id, BASE + `/v/${dto.issuer.slug}/subscribe/${jointId}/progress`);
   await checkPage('23-v-order-fulfilled', true);
   await goto(BASE + `/m/subscribe/${jointId}/quote`);
@@ -897,13 +920,14 @@ try {
   if (!(await evaluate(`(() => { const text=document.body.innerText; return text.includes(${JSON.stringify(interestDisplay[mDebtOrder.channelPath])}) && text.includes('200,000.00 U') && text.includes('发行企业固定债权计划与持有人快照') && text.includes('剩余本金'); })()`))) throw new Error('M debt income/principal summary did not reconcile');
   await checkPage('38-m-debt-principal-and-interest', true);
   }
+  }
 } catch (error) {
   note({ error: String(error), pageText: await evaluate('document.body.innerText.slice(-1600)').catch(() => '') });
   await shot('failure', true).catch(() => {});
   process.exitCode = 1;
 } finally {
   fs.writeFileSync(path.join(F01, 'run-log.json'), JSON.stringify({ log: f02LogStart === null ? log : log.slice(0, f02LogStart), pages: f02PageStart === null ? pages : pages.slice(0, f02PageStart) }, null, 2));
-  fs.writeFileSync(path.join(F02, 'run-log.json'), JSON.stringify({ log: f02LogStart === null ? [] : log.slice(f02LogStart), pages: f02PageStart === null ? [] : pages.slice(f02PageStart) }, null, 2));
+  if (!PAYMENT_EXCEPTION) fs.writeFileSync(path.join(F02, 'run-log.json'), JSON.stringify({ log: f02LogStart === null ? [] : log.slice(f02LogStart), pages: f02PageStart === null ? [] : pages.slice(f02PageStart) }, null, 2));
   socket.close();
   chrome.kill();
 }

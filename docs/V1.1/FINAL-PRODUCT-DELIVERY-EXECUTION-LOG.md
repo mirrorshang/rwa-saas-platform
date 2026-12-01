@@ -175,3 +175,9 @@
 - 在当前本机预览中，用隔离的虚构投资者账户及失败订单打开 V 端[订单详情](evidence/visual-insufficient-20261201/01-order-detail.png)与显式本机演示模式的[认购进度页](evidence/visual-insufficient-20261201/02-subscription-progress.png)；两页均显示“付款失败：余额不足”。[结果记录](evidence/visual-insufficient-20261201/result.json)为 2 页、Console Error 0、横向溢出 0；旧的失败采样已移除。
 - 此证据是合成 UI fixture，不是从 Issuer 原付款请求经控制台注入得到的跨端事件；完整付款异常时序仍为 NOT VERIFIED。未因这两页截图重复运行住宅/债权主链路。
 - GitHub 网页只读核对：[#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)、[#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)、[#24](https://github.com/mirrorshang/rwa-saas-platform/pull/24) 均显示 Draft/Open/Unmerged；可见远端最后提交分别为 `3ce6659`、`47474a5`、`d8c28ce`。Issuer 本地视觉证据提交 `324ef7b`，V/M 本地余额不足提交 `6100663`；两者均未确认推送。Git HTTPS 查询仍无响应，本机没有 `gh`，浏览器 GitHub 会话未登录。上述网页状态不等于远端代码已同步。
+
+## 原付款余额不足跨端定向联测（2026-12-01）
+
+- 在既有 `joint-dubai-browser.mjs` 中增加 `RWA_PAYMENT_EXCEPTION=insufficient` 定向分支，使用新证据目录，不覆盖原住宅/债权主路径证据。隔离 Chrome 从空会话经正常 Issuer 页面建立住宅资产、权益、Offering、发行任务与 Publication，独立控制台完成外部结果和 M Listing，再由 V 正常页面创建订单、记录原付款请求；控制台只向该原订单注入“余额不足”。此分支在付款异常处停止，没有重复收益与 Claim 后续流程。
+- [运行日志](evidence/joint-payment-insufficient-20261201/run-log.json)记录原订单 ID、请求 ID、付款引用与失败结果；后两者在注入前后保持一致，`payment=failed`、`paymentFailureReason=余额不足`。V [认购进度](evidence/joint-payment-insufficient-20261201/v-insufficient-progress.png)和[订单详情](evidence/joint-payment-insufficient-20261201/v-insufficient-order-detail.png)均实拍显示原因；Issuer 持有人数为 0。采样 28 个页面状态，Console Error 0、横向溢出 0；仅保留异常相关两张截图。发布 DTO SHA-256 `02F17ADF98ABDFD5BD5ED9E6398A4A1F2A02396DEEAB58EC7D289FF6BD785D10`。
+- 这是本机同源模拟事件的真实页面操作，不是生产支付或真实余额查询；先前两张合成 fixture 截图仅作为 UI 对照。一般失败、Unknown 后余额不足、重复注入以及 M 端相同异常未在本轮浏览器逐项验证；现有定向测试覆盖终态守卫，不能替代上述页面验收。

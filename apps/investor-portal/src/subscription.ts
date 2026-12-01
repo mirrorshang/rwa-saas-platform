@@ -10,7 +10,7 @@ export type MockOrder = {
   sourcePublicationId?: string;
   units: number; priceCents: number; amountCents: number; createdAt: string; updatedAt: string; expiresAt: string;
   documents: {name:string;version:string}[]; mockConfirmedAt: string; legalSignatureValid: false;
-  payment: MockPayment; paymentWallet?: string; tokenReceiver?: string; paymentReference?: string;
+  payment: MockPayment; paymentWallet?: string; tokenReceiver?: string; paymentReference?: string; paymentFailureReason?: '余额不足';
   allocation: MockStage; registration: MockStage; delivery: MockStage;
   allocatedAt?: string; registeredAt?: string; registrationEvidence?: string; deliveredAt?: string; deliveryReference?: string;
   exception?: MockException; refund?: MockRefund; refundReference?: string;

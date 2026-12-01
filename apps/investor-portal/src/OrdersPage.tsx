@@ -9,7 +9,8 @@ import { HoldingsPanel, ReturnsPanel } from './PostInvestmentPage';
 
 const formatDate = (value:string) => new Date(value).toLocaleString('zh-CN');
 const publicStatus = (value:string) => value.replace(/^Mock[-\s]*/i, '').replace(/\s*·\s*Mock$/i, '');
-const publicOrderStatus = (order:MockOrder,now:number) => publicStatus(orderStatus(order,now));
+const publicOrderStatus = (order:MockOrder,now:number) => order.payment==='failed' && order.paymentFailureReason==='余额不足'
+  ? '付款失败：余额不足' : publicStatus(orderStatus(order,now));
 const titleOf = (id:string) => offerings.find(offering => offering.id===id)?.title || id;
 const issuerOf = (id:string) => offerings.find(offering => offering.id===id)?.issuerName || '发行企业待核实';
 const loginLink = (channel:Channel,from:string) => basePath(channel)+'/account?from='+encodeURIComponent(from);

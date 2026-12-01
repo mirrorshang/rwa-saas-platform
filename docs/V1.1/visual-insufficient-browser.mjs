@@ -77,13 +77,15 @@ try {
     documents: [{ name: '认购协议', version: 'Mock v1.0' }], mockConfirmedAt: '2026-12-01T00:00:00Z', legalSignatureValid: false,
     payment: 'failed', paymentFailureReason: '余额不足', paymentWallet: 'visual-only', tokenReceiver: '0x1111111111111111111111111111111111111111', paymentReference: 'Mock-TX-visual-insufficient',
     allocation: 'pending', registration: 'pending', delivery: 'pending', exception: 'none', refund: 'none' };
-  await evaluate(`localStorage.setItem(${JSON.stringify('rwa-mock-account:%2Fv%2Fharbor:alice%40example.test')}, ${JSON.stringify(JSON.stringify(account))}); sessionStorage.setItem(${JSON.stringify('rwa-mock-active:%2Fv%2Fharbor')}, 'alice@example.test'); sessionStorage.setItem(${JSON.stringify('rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:order-id')}, 'mock-visual-insufficient'); localStorage.setItem(${JSON.stringify('rwa-mock-order:mock-visual-insufficient')}, ${JSON.stringify(JSON.stringify(order))});`);
+  await evaluate(`localStorage.setItem(${JSON.stringify('rwa-mock-account:%2Fv%2Fharbor:alice%40example.test')}, ${JSON.stringify(JSON.stringify(account))}); sessionStorage.setItem(${JSON.stringify('rwa-mock-active:%2Fv%2Fharbor')}, 'alice@example.test'); sessionStorage.setItem(${JSON.stringify('rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:order-id:' + account.id)}, 'mock-visual-insufficient'); localStorage.setItem(${JSON.stringify('rwa-mock-order:mock-visual-insufficient')}, ${JSON.stringify(JSON.stringify(order))});`);
   await navigate('/v/harbor/investments/orders/mock-visual-insufficient');
   const detail = await capture('01-order-detail', '付款失败：余额不足');
-  fs.writeFileSync(new URL('result.json', output), JSON.stringify({ kind: 'isolated synthetic UI fixture', account: account.id, order: order.id, pages: [detail], consoleErrors: errors, notVerified: ['subscription progress page', 'cross application payment sequence'] }, null, 2));
+  await navigate('/v/harbor/subscribe/residence-01/progress?demo=1');
+  const progress = await capture('02-subscription-progress', '付款失败：余额不足');
+  fs.writeFileSync(new URL('result.json', output), JSON.stringify({ kind: 'isolated synthetic UI fixture', account: account.id, order: order.id, pages: [detail, progress], consoleErrors: errors, notVerified: ['cross application payment sequence'] }, null, 2));
   const oldFailure = new URL('failure.txt', output);
   if (fs.existsSync(oldFailure)) fs.unlinkSync(oldFailure);
-  if (errors.length || detail.horizontalOverflow) process.exitCode = 1;
+  if (errors.length || detail.horizontalOverflow || progress.horizontalOverflow) process.exitCode = 1;
 } catch (error) {
   fs.writeFileSync(new URL('failure.txt', output), String(error));
   process.exitCode = 1;

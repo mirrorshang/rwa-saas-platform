@@ -8,11 +8,16 @@
       "expected": "付款失败：余额不足",
       "found": true,
       "horizontalOverflow": 0
+    },
+    {
+      "page": "02-subscription-progress",
+      "expected": "付款失败：余额不足",
+      "found": true,
+      "horizontalOverflow": 0
     }
   ],
   "consoleErrors": [],
   "notVerified": [
-    "subscription progress page",
     "cross application payment sequence"
   ]
 }

@@ -1,0 +1,299 @@
+import type { AppState, BusinessFile } from './data.ts';
+import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
+import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
+import { advanceSandboxIssuance, resolveSandboxIssuance } from './issuerModule02.ts';
+import { ensureProjects } from './issuerModule01.ts';
+
+export const JOINT_TEST_ENABLED = 'rwa-v11-joint-enabled';
+export const JOINT_TEST_PUBLICATIONS = 'rwa-v11-joint-publications';
+export const JOINT_TEST_APPLICATIONS = 'rwa-v11-joint-applications';
+export const JOINT_TEST_INCOME = 'rwa-v11-joint-income';
+export const JOINT_TEST_CLAIM_EVENTS = 'rwa-v11-joint-claim-events';
+export const JOINT_TEST_CLAIM_BATCHES = 'rwa-v11-joint-claim-batches';
+export const JOINT_TEST_CLAIM_FUNDING = 'rwa-v11-joint-claim-funding';
+export const JOINT_TEST_CLAIM_OUTCOMES = 'rwa-v11-joint-claim-outcomes';
+export const JOINT_TEST_ISSUER_OUTCOMES = 'rwa-v11-joint-issuer-outcomes';
+
+export function jointTestEnabled(storage: Pick<Storage, 'getItem'>, hostname: string): boolean {
+  return (hostname === '127.0.0.1' || hostname === 'localhost') && storage.getItem(JOINT_TEST_ENABLED) === '1';
+}
+
+export function syncJointIssuerOutcomes(state: AppState, storage: Pick<Storage, 'getItem'>): AppState {
+  let raw: unknown;
+  try { raw = JSON.parse(storage.getItem(JOINT_TEST_ISSUER_OUTCOMES) || '[]'); } catch { return state; }
+  if (!Array.isArray(raw)) return state;
+  let next = state;
+  for (const value of raw) {
+    const row = value as Record<string, unknown>;
+    if (!row || typeof row.id !== 'string' || typeof row.targetId !== 'string' || typeof row.at !== 'string' || typeof row.result !== 'string'
+        || next.mockEvents.some(event => event.id === row.id)) continue;
+    const before = next;
+    if (row.action === 'kyb' && next.company && next.kybStatus === '审核中' && next.kybApplication === row.targetId) {
+      const statuses = { approved: '已通过', rejected: '未通过', needsMore: '待补件' } as const;
+      const status = statuses[row.result as keyof typeof statuses];
+      if (!status) continue;
+      next = {
+        ...next, kybStatus: status, kybStep: 5,
+        wallets: status === '已通过' && !next.wallets.length
+          ? [{ id: `WAL-MPC-${next.company?.registration || row.targetId}`, name: '企业 MPC 钱包',
+            type: 'MPC 钱包', address: '0x1111111111111111111111111111111111111111',
+            network: 'OP Mainnet', status: '生成中', isDefault: true }]
+          : next.wallets,
+      };
+    }
+    if (row.action === 'plan' && next.kybStatus === '已通过' && next.company?.registration === row.targetId && row.expectedPlan === next.plan) {
+      const plans = { standard: 'Standard', free: 'Free', grace: '宽限期', expired: '已到期' } as const;
+      const plan = plans[row.result as keyof typeof plans];
+      if (!plan || next.plan === plan || !/^\d{4}-\d{2}-\d{2}T/.test(row.at)) continue;
+      next = { ...next, plan, planEnd: plan === 'Standard' ? `${Number(row.at.slice(0, 4)) + 1}${row.at.slice(4, 10)}` : next.planEnd };
+    }
+    if (row.action === 'wallet' && ['ready', 'failed', 'unknown'].includes(row.result)
+        && next.kybStatus === '已通过' && next.wallets.some(wallet => wallet.id === row.targetId && ['生成中', '待验证'].includes(wallet.status))) {
+      const status = row.result === 'ready' ? '已验证' : row.result === 'failed' ? '验证失败' : '待核实';
+      next = { ...next, wallets: next.wallets.map(wallet => wallet.id === row.targetId ? { ...wallet, status } : wallet) };
+    }
+    if (row.action === 'file' && ['ready', 'failed'].includes(row.result)) {
+      const candidates = [
+        ...next.assets.flatMap(item => item.files || []),
+        ...next.instruments.flatMap(item => [...(item.files || []), ...(item.spv ? [item.spv.registrationFile, item.spv.assetAuthorityFile, item.spv.rightsFile] : [])]),
+        ...next.offerings.flatMap(item => item.disclosureFiles || []),
+        ...next.distributions.flatMap(item => item.proofFile ? [item.proofFile] : []),
+        ...next.rentReports.map(item => item.proofFile), ...next.mockEvidenceFiles,
+      ].filter(file => file.id === row.targetId && file.status === '待扫描');
+      if (candidates.length !== 1) continue;
+      const scan = (file: BusinessFile): BusinessFile =>
+        file.id === row.targetId && file.status === '待扫描'
+          ? { ...file, status: row.result === 'ready' ? '可引用' : '失败' } : file;
+      const assets = next.assets.map(asset => ({ ...asset, files: asset.files?.map(scan) }));
+      const instruments = next.instruments.map(instrument => ({
+        ...instrument, files: instrument.files?.map(scan),
+        spv: instrument.spv ? { ...instrument.spv,
+          registrationFile: scan(instrument.spv.registrationFile),
+          assetAuthorityFile: scan(instrument.spv.assetAuthorityFile),
+          rightsFile: scan(instrument.spv.rightsFile) } : undefined,
+      }));
+      const offerings = next.offerings.map(offering => ({ ...offering, disclosureFiles: offering.disclosureFiles?.map(scan) }));
+      const distributions = next.distributions.map(batch => {
+        const proof = batch.proofFile;
+        if (!proof || proof.id !== row.targetId || proof.status !== '待扫描') return batch;
+        return { ...batch, proofFile: scan(proof), status: row.result === 'ready' && !batch.blockedReason ? '待复核' as const : batch.status };
+      });
+      const rentReports = next.rentReports.map(report => report.proofFile.id === row.targetId && report.proofFile.status === '待扫描'
+        ? { ...report, proofFile: scan(report.proofFile), status: row.result === 'ready' ? '待确认' as const : report.status } : report);
+      const mockEvidenceFiles = next.mockEvidenceFiles.map(scan);
+      if (JSON.stringify([assets, instruments, offerings, distributions, rentReports, mockEvidenceFiles])
+          !== JSON.stringify([next.assets, next.instruments, next.offerings, next.distributions, next.rentReports, next.mockEvidenceFiles]))
+        next = ensureProjects({ ...next, assets, instruments, offerings, distributions, rentReports, mockEvidenceFiles });
+    }
+    if (row.action === 'issuance-execute' && row.result === 'processing') {
+      const task = next.issuanceTasks.find(item => item.id === row.targetId);
+      if (task && task.readinessFingerprint && task.readinessFingerprint === row.expectedFingerprint)
+        next = advanceSandboxIssuance(next, task.offeringId, row.at).state;
+    }
+    if (row.action === 'issuance-result' && ['success', 'failed', 'unknown'].includes(row.result)) {
+      const task = next.issuanceTasks.find(item => item.id === row.targetId);
+      if (task && task.readinessFingerprint && task.readinessFingerprint === row.expectedFingerprint)
+        next = resolveSandboxIssuance(next, task.offeringId, row.result as 'success' | 'failed' | 'unknown', row.at).state;
+    }
+    if (next !== before) next = { ...next, mockEvents: [...next.mockEvents, {
+      id: row.id, offeringId: row.targetId, type: '企业服务结果', result: '已记录', time: row.at,
+      detail: `原申请或服务对象 ${row.targetId} 的外部结果已回传`,
+    }] };
+  }
+  return next;
+}
+
+/** Local browser test only: the fixed Issuer publication is authoritative; the sale status remains dynamic. */
+export function jointPublications(state: AppState) {
+  return state.publications.flatMap(publication => {
+    const offering = state.offerings.find(row => row.id === publication.offeringId);
+    if (!offering || offering.publicationStatus !== 'Sandbox 已发布') return [];
+    try {
+      return [{ dto: buildPublishedOfferingDisclosure(publication), sale: {
+        status: offering.subscriptionStatus,
+        capacity: offering.tokens,
+        businessDate: state.sandboxClock,
+      } }];
+    } catch {
+      return [];
+    }
+  });
+}
+
+export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>, state: AppState): void {
+  const raw = JSON.stringify(jointPublications(state));
+  if (storage.getItem(JOINT_TEST_PUBLICATIONS) !== raw) storage.setItem(JOINT_TEST_PUBLICATIONS, raw);
+  const income = JSON.stringify(jointPaidIncomes(state));
+  if (storage.getItem(JOINT_TEST_INCOME) !== income) storage.setItem(JOINT_TEST_INCOME, income);
+  const claims = JSON.stringify(jointClaimEvents(state));
+  if (storage.getItem(JOINT_TEST_CLAIM_EVENTS) !== claims) storage.setItem(JOINT_TEST_CLAIM_EVENTS, claims);
+  const batches = JSON.stringify(jointClaimBatches(state));
+  if (storage.getItem(JOINT_TEST_CLAIM_BATCHES) !== batches) storage.setItem(JOINT_TEST_CLAIM_BATCHES, batches);
+}
+
+/** Console discovery only; the Issuer state remains authoritative for the funding transition. */
+export function jointClaimBatches(state: AppState) {
+  return state.distributions.flatMap(batch => {
+    if (batch.paymentMethod !== 'claim' || !batch.calculationStatus || !batch.items?.length) return [];
+    const publication = state.publications.find(row => row.offeringId === batch.offeringId);
+    if (!publication) return [];
+    return [{ batchId: batch.id, offeringId: batch.offeringId, publicationId: publication.id,
+      eventType: batch.eventType, status: batch.status, fundingStatus: batch.fundingStatus || '未备付',
+      amountU: batch.gross, recipients: batch.items.length }];
+  });
+}
+
+/** Apply only the external funding result for an already confirmed original Claim batch. */
+export function syncJointClaimFunding(state: AppState, storage: Pick<Storage, 'getItem'>): AppState {
+  let raw: unknown;
+  try { raw = JSON.parse(storage.getItem(JOINT_TEST_CLAIM_FUNDING) || '[]'); } catch { return state; }
+  if (!Array.isArray(raw)) return state;
+  let next = state;
+  for (const value of raw) {
+    const row = value as Record<string, unknown>;
+    if (typeof row?.batchId !== 'string' || typeof row.publicationId !== 'string' || typeof row.at !== 'string') continue;
+    const batch = next.distributions.find(item => item.id === row.batchId);
+    const publication = next.publications.find(item => item.id === row.publicationId && item.offeringId === batch?.offeringId);
+    if (!publication) continue;
+    const result = fundClaimBatch(next, row.batchId, row.at);
+    if (result.changed) next = result.state;
+  }
+  return next;
+}
+
+/** Read the investor's original local request, then apply only results for that same Issuer line. */
+export function syncJointClaimRequests(state: AppState, storage: Pick<Storage, 'getItem'>): AppState {
+  let outcomes: unknown;
+  try { outcomes = JSON.parse(storage.getItem(JOINT_TEST_CLAIM_OUTCOMES) || '[]'); } catch { outcomes = []; }
+  let next = state;
+  for (const source of jointClaimEvents(next)) {
+    let raw: unknown;
+    try { raw = JSON.parse(storage.getItem(`rwa-mock-distribution:${encodeURIComponent(source.id)}`) || 'null'); } catch { continue; }
+    const item = raw as Record<string, unknown> | null;
+    if (!item || item.id !== source.id || item.method !== 'claim' || item.state !== 'processing'
+      || typeof item.requestId !== 'string' || !item.requestId.trim()
+      || item.accountId !== source.accountId || item.channelPath !== source.channelPath
+      || item.orderId !== source.orderId || item.offeringId !== source.offeringId
+      || item.sourceBatchId !== source.batchId || item.sourceHolderId !== source.holderId
+      || item.sourcePublicationId !== source.publicationId || item.sourceAmountMicroU !== Math.round(source.amountU * 1e6)
+      || item.kind !== source.kind || item.grossCents !== source.amountCents
+      || (source.kind === 'principal' && (item.principalBasisId !== source.principalBasisId
+        || item.sourcePrincipalBasisMicroU !== Math.round((source.principalBasisU || 0) * 1e6)))) continue;
+    if (source.state === 'claimable') {
+      const at = typeof item.updatedAt === 'string' ? item.updatedAt : '';
+      const result = recordClaimRequest(next, source.batchId, source.holderId, item.requestId, at);
+      if (result.changed) next = result.state;
+    }
+    const current = jointClaimEvents(next).find(row => row.id === source.id);
+    if (!current || current.claimRequestId !== item.requestId || !['processing', 'unknown'].includes(current.state)
+      || !Array.isArray(outcomes)) continue;
+    const match = outcomes.find(value => {
+      const row = value as Record<string, unknown>;
+      return row?.eventId === source.id && row?.requestId === item.requestId
+        && ['paid', 'failed', 'unknown'].includes(String(row?.action)) && typeof row?.at === 'string';
+    }) as { action: 'paid' | 'failed' | 'unknown'; at: string } | undefined;
+    if (match) {
+      const result = recordClaimOutcome(next, source.batchId, source.holderId, item.requestId, match.action, match.at);
+      if (result.changed) next = result.state;
+    }
+  }
+  return next;
+}
+
+/** Only confirmed, funded Issuer Claim lines can become investor claimable events. */
+export function jointClaimEvents(state: AppState) {
+  return state.distributions.flatMap(batch => {
+    if (batch.paymentMethod !== 'claim' || batch.fundingStatus !== '已备付' || !['已确认', '支付完成'].includes(batch.status)
+      || !batch.holderSnapshotId || !batch.items?.length || !['租金收益', '债权利息', '债权本金'].includes(batch.eventType || '')) return [];
+    const snapshot = state.holderSnapshots.find(row => row.id === batch.holderSnapshotId && row.offeringId === batch.offeringId && row.recordDate === batch.recordDate);
+    const publication = state.publications.find(row => row.offeringId === batch.offeringId);
+    const slug = publication?.confirmedOffering?.issuer?.slug;
+    const schedule = batch.eventType === '债权本金' ? state.debtSchedules.find(row => row.id === batch.debtScheduleId && row.offeringId === batch.offeringId && row.instrumentVersion === snapshot?.instrumentVersion) : undefined;
+    if (!snapshot || !publication || !slug || (batch.eventType === '债权本金' && !schedule)) return [];
+    return batch.items.flatMap(line => {
+      const fixed = snapshot.lines.find(row => row.holderId === line.holderId && row.investorId === line.investorId && row.rights === line.basis);
+      const holder = state.holders.find(row => row.id === line.holderId && row.investorId === line.investorId && row.orderId === fixed?.orderId && row.offeringId === batch.offeringId && ['登记有效', '模拟已清偿'].includes(row.registration));
+      const order = state.orders.find(row => row.id === holder?.orderId && row.investorId === line.investorId && row.offeringId === batch.offeringId && row.status === '已完成' && row.requestKey);
+      const investor = state.investors.find(row => row.id === line.investorId && row.requestKey?.startsWith('joint:'));
+      const accountId = investor?.requestKey?.slice('joint:'.length);
+      const channelPath = accountId?.slice(0, accountId.lastIndexOf(':'));
+      const payment = state.distributionPayments.find(row => row.batchId === batch.id && row.holderId === line.holderId && row.intentId === `claim:${line.claimRequestId}`);
+      if (!fixed || !holder || !order || !investor || !accountId || !channelPath || !['/m', `/v/${slug}`].includes(channelPath)
+        || !['待支付', '处理中', 'Unknown', '失败', '支付完成'].includes(line.status)
+        || (line.claimState === 'paid' && payment?.status !== '已支付')
+        || (line.claimState === 'unknown' && payment?.status !== 'Unknown')
+        || (line.claimState === 'failed' && payment?.status !== '失败')
+        || !Number.isSafeInteger(Math.round(line.amount * 1e6)) || line.amount <= 0 || (schedule && line.amount > fixed.rights)) return [];
+      const stateValue = line.claimState === 'paid' ? 'paid' : line.claimState === 'failed' ? 'failed'
+        : line.claimState === 'unknown' ? 'unknown' : line.claimState === 'processing' ? 'processing' : 'claimable';
+      return [{ id: `joint-claim:${batch.id}:${line.holderId}`, batchId: batch.id, holderId: line.holderId,
+        holderSnapshotId: snapshot.id, principalBasisId: schedule?.id, principalBasisU: schedule ? fixed.rights : undefined,
+        publicationId: publication.id, accountId, channelPath, orderId: `mock-${order.requestKey}`,
+        orderRequestId: order.requestKey, claimRequestId: line.claimRequestId, state: stateValue,
+        offeringId: `${slug}--${batch.offeringId}`, issuerId: slug,
+        kind: batch.eventType === '债权本金' ? 'principal' : batch.eventType === '债权利息' ? 'interest' : 'participation',
+        period: batch.period, recordDate: batch.recordDate, amountCents: Math.round(line.amount * 100), amountU: line.amount,
+        fundedAt: batch.fundedAt, updatedAt: line.claimAt || batch.fundedAt, transactionReference: payment?.id }];
+    });
+  });
+}
+
+/** Issuer's paid income ledger is projected read-only to the matching browser-created order. */
+export function jointPaidIncomes(state: AppState) {
+  const incomes = state.investorIncomes.flatMap(income => {
+    const batch = state.distributions.find(row => row.id === income.batchId);
+    if (batch?.paymentMethod === 'claim') return [];
+    const payment = state.distributionPayments.find(row => row.id === income.paymentId && row.batchId === income.batchId && row.holderId === income.holderId && row.status === '已支付');
+    const holder = state.holders.find(row => row.id === income.holderId && row.investorId === income.investorId);
+    const order = state.orders.find(row => row.id === holder?.orderId && row.status === '已完成' && row.requestKey);
+    const investor = state.investors.find(row => row.id === income.investorId && row.requestKey?.startsWith('joint:'));
+    const publication = state.publications.find(row => row.offeringId === batch?.offeringId);
+    const slug = publication?.confirmedOffering?.issuer?.slug;
+    const accountId = investor?.requestKey?.slice('joint:'.length);
+    const channelPath = accountId?.slice(0, accountId.lastIndexOf(':'));
+    if (!batch || !payment || !holder || !order || !investor || !publication || !slug || !accountId || !channelPath ||
+      !['/m', `/v/${slug}`].includes(channelPath) || order.investorId !== investor.id || order.offeringId !== batch.offeringId ||
+      !Number.isFinite(income.amount) || income.amount <= 0 || batch.eventType === '债权本金') return [];
+    return [{ id: `joint-income:${income.id}`, incomeId: income.id, batchId: batch.id, paymentId: payment.id,
+      publicationId: publication.id, accountId, channelPath, requestId: order.requestKey,
+      orderId: `mock-${order.requestKey}`, offeringId: `${slug}--${batch.offeringId}`, issuerId: slug,
+      kind: batch.eventType === '债权利息' ? 'interest' : 'participation', period: batch.period,
+      recordDate: batch.recordDate, amountCents: Math.round(income.amount * 100),
+      amountU: income.amount, paidAt: income.at }];
+  });
+  const principal = state.distributionPayments.flatMap(payment => {
+    const batch = state.distributions.find(row => row.id === payment.batchId && row.eventType === '债权本金' && row.status === '支付完成');
+    if (batch?.paymentMethod === 'claim') return [];
+    const schedule = state.debtSchedules.find(row => row.id === batch?.debtScheduleId && row.offeringId === batch?.offeringId);
+    const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId && row.offeringId === batch?.offeringId && row.recordDate === batch?.recordDate && row.instrumentVersion === schedule?.instrumentVersion);
+    const line = batch?.items?.find(row => row.holderId === payment.holderId && row.status === '支付完成');
+    const fixed = snapshot?.lines.find(row => row.holderId === payment.holderId && row.investorId === line?.investorId && row.rights === line?.basis);
+    const holder = state.holders.find(row => row.id === payment.holderId && row.investorId === line?.investorId && row.orderId === fixed?.orderId);
+    const order = state.orders.find(row => row.id === holder?.orderId && row.status === '已完成' && row.requestKey);
+    const investor = state.investors.find(row => row.id === line?.investorId && row.requestKey?.startsWith('joint:'));
+    const publication = state.publications.find(row => row.offeringId === batch?.offeringId);
+    const slug = publication?.confirmedOffering?.issuer?.slug;
+    const accountId = investor?.requestKey?.slice('joint:'.length);
+    const channelPath = accountId?.slice(0, accountId.lastIndexOf(':'));
+    if (!batch || !schedule || !snapshot || !line || !fixed || !holder || !order || !investor || !publication || !slug || !accountId || !channelPath ||
+      !['/m', `/v/${slug}`].includes(channelPath) || order.investorId !== investor.id || order.offeringId !== batch.offeringId ||
+      payment.status !== '已支付' || payment.amount !== line.amount || !Number.isFinite(payment.amount) || payment.amount <= 0 ||
+      !Number.isFinite(fixed.rights) || fixed.rights <= 0 || payment.amount > fixed.rights) return [];
+    return [{ id: `joint-principal:${payment.id}`, paymentId: payment.id, batchId: batch.id,
+      principalBasisId: schedule.id, holderSnapshotId: snapshot.id, principalBasisU: fixed.rights,
+      publicationId: publication.id, accountId, channelPath, requestId: order.requestKey,
+      orderId: `mock-${order.requestKey}`, offeringId: `${slug}--${batch.offeringId}`, issuerId: slug,
+      kind: 'principal' as const, period: batch.period, recordDate: batch.recordDate,
+      amountCents: Math.round(payment.amount * 100), amountU: payment.amount, paidAt: payment.at }];
+  });
+  return [...incomes, ...principal];
+}
+
+export function submitJointListingApplication(storage: Pick<Storage, 'getItem' | 'setItem'>, publicationId: string, offeringId: string, issuerSlug: string, at: string): boolean {
+  const id = `${issuerSlug}--${offeringId}`;
+  const raw = JSON.parse(storage.getItem(JOINT_TEST_APPLICATIONS) || '[]') as unknown;
+  if (!Array.isArray(raw) || !publicationId || !offeringId || !issuerSlug) return false;
+  if (raw.some(row => row?.offeringId === id && row?.publicationId === publicationId)) return false;
+  storage.setItem(JOINT_TEST_APPLICATIONS, JSON.stringify([...raw, { offeringId: id, publicationId, requestedAt: at }]));
+  return true;
+}

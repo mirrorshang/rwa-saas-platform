@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.1.0",
+  "source": {
+    "publicationId": "PUB-OFF-3001",
+    "offeringId": "OFF-3001",
+    "assetId": "AST-1001",
+    "assetVersion": 1,
+    "instrumentId": "INS-fec57981-d40a-43f1-8284-bffcf975c571-V1",
+    "instrumentVersion": "v1",
+    "confirmedAt": "2026-11-30T15:07:57.764Z",
+    "publishedAt": "2026-11-30T15:07:59.897Z"
+  },
+  "asset": {
+    "name": "Dubai Marina Residence A",
+    "category": "房地产",
+    "subtype": "住宅物业",
+    "location": "Dubai Marina, Dubai, UAE",
+    "holder": null,
+    "facts": [
+      {
+        "key": "address",
+        "label": "物业位置",
+        "value": "Marina Walk, Tower A, Unit 1201, Dubai, UAE（虚构测试地址）"
+      },
+      {
+        "key": "occupancy",
+        "label": "使用状态",
+        "value": "已出租"
+      },
+      {
+        "key": "netRentAmount",
+        "label": "核实净租金",
+        "value": "AED 8500"
+      },
+      {
+        "key": "netRentPeriod",
+        "label": "净租金核算期间",
+        "value": "2026-11"
+      },
+      {
+        "key": "netRentCheckedAt",
+        "label": "净租金核对日期",
+        "value": "2026-11-28"
+      }
+    ]
+  },
+  "issuer": {
+    "legalName": "Dubai Property A LLC",
+    "jurisdiction": "阿联酋迪拜",
+    "slug": "dubai-property-a"
+  },
+  "right": {
+    "type": "收益参与权",
+    "description": "住宅实际可分配租金收益参与权，不转移房产产权",
+    "legalIssuer": "Dubai Property A LLC",
+    "responsibleParty": "Dubai Property A LLC",
+    "underlyingDebtor": null,
+    "tokenMapping": "每 Token 对应 1 份收益参与权益单位",
+    "legalUnitsPerToken": 1,
+    "terms": [
+      {
+        "label": "收益来源",
+        "value": "该住宅租赁合同下实际收到的可分配租金"
+      },
+      {
+        "label": "可分配收益口径",
+        "value": "实际收入扣除约定成本和税费后核实"
+      },
+      {
+        "label": "参与比例",
+        "value": "100"
+      },
+      {
+        "label": "分配周期",
+        "value": "每月"
+      },
+      {
+        "label": "退出安排",
+        "value": "权益期限终止，待合法清算；不承诺返还本金"
+      }
+    ],
+    "schedule": {
+      "startDate": "2026-10-01",
+      "maturityDate": "2027-09-30",
+      "termArrangement": null,
+      "paymentFrequency": null,
+      "distributionFrequency": "每月",
+      "repayment": null,
+      "exitArrangement": "权益期限终止，待合法清算；不承诺返还本金"
+    }
+  },
+  "spv": null,
+  "return": {
+    "kind": "未提供",
+    "warning": "未提供发行方预期年化回报"
+  },
+  "offering": {
+    "name": "Dubai Marina 住宅租金收益参与权首期",
+    "round": "第 1 期",
+    "unitPriceU": 10,
+    "minimumU": 1000,
+    "totalUnits": 25000,
+    "totalIssueAmountU": 250000,
+    "subscriptionStart": "2026-12-01",
+    "subscriptionEnd": "2027-02-28",
+    "summary": "迪拜住宅租金收益参与权；实际现金流取决于租赁与费用"
+  },
+  "risks": [
+    "租金可能波动，投资可能损失；不承诺收益。"
+  ],
+  "documents": [
+    {
+      "id": "FILE-1796051271680",
+      "name": "TEST-EVIDENCE-1796051271680-0.pdf",
+      "category": "核心协议",
+      "version": 1,
+      "status": "可引用",
+      "visibility": "公开",
+      "source": "Instrument"
+    },
+    {
+      "id": "FILE-1796051275552",
+      "name": "TEST-EVIDENCE-1796051275552-0.pdf",
+      "category": "发行披露",
+      "version": 1,
+      "status": "可引用",
+      "visibility": "公开",
+      "source": "Offering"
+    }
+  ],
+  "channels": {
+    "v": true,
+    "mListingApproved": false
+  },
+  "status": "Sandbox 已发布"
+}

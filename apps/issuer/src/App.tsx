@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   Activity,
   AlertCircle,
@@ -46,8 +46,10 @@ import {
   AppState,
   Asset,
   BusinessFile,
+  ExistingSpv,
   Instrument,
   Offering,
+  ReturnDisclosure,
   categories,
   companyDemo,
   demoState,
@@ -70,6 +72,14 @@ import { advanceSandboxIssuance, checkIssuanceReadiness, readinessFingerprint, r
 import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from "./issuerModule03";
 import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
+import { canonicalTokenMapping, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
+import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
+import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
+import { authorizedPublicFile } from "./v11Disclosure";
+import { assetCurrencies, formatResidentialMoney, normalizedResidentialDetails, residentialMoneyIssue } from "./assetMoney";
+import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
+import { syncJointOrders } from "./jointOrderSync";
+import { submitKybApplication } from "./issuerKyb";
 
 type ModuleId =
   | "dashboard"
@@ -123,12 +133,12 @@ const visibleMessages = (state: AppState) =>
 
 const assetAgreedValueU = (asset: Asset) =>
   asset.subtype === "住宅物业"
-    ? Number(asset.details?.agreedPriceCny || 0) / 8
+    ? 0
     : Number(asset.details?.outstanding || asset.value || 0);
 
 const assetAppraisalLabel = (asset: Asset) =>
   asset.subtype === "住宅物业"
-    ? `¥${Number(asset.details?.appraisalCny || 0).toLocaleString("zh-CN")}`
+    ? formatResidentialMoney(asset, "appraisal")
     : formatU(Number(asset.details?.valuation || asset.value || 0));
 
 const offeringRaised = (state: AppState, offeringId: string) => {
@@ -145,10 +155,10 @@ const operationRows = (state: AppState): AppState["activities"] => [
   ...state.mockEvents.map((event) => ({
     id: `MOCK-${event.id}`,
     time: event.time,
-    module: "演示控制台",
+    module: "业务事件",
     object: event.detail.match(/ORD-[A-Z0-9-]+/)?.[0] || event.offeringId,
-    action: event.type,
-    result: event.result,
+    action: event.type.replace(/Mock\s*|模拟/g, ""),
+    result: event.result === "Sandbox Mock" ? "已记录" : event.result,
   })),
 ];
 
@@ -216,6 +226,7 @@ const requiredFileReady = (files: BusinessFile[] | undefined, categories: string
 
 function assetMissing(asset: Asset): string[] {
   const details = asset.details || {};
+  if (asset.assetSchemaVersion === 2 && !closedLoopSubtype(asset.subtype)) return ["该资产模板尚未完成认购、登记与投后闭环，仅可保存资料草稿"];
   if (asset.subtype === "住宅物业") {
     const fields: [string, string][] = [
       ["address", "物业地址"],
@@ -226,20 +237,18 @@ function assetMissing(asset: Asset): string[] {
       ["owner", "登记权利人"],
       ["rightNature", "权利性质"],
       ["relation", "与发行企业关系"],
-      ["agreedPriceCny", "资产约定价格"],
-      ["appraisalCny", "第三方评估金额"],
       ["appraisalDate", "评估日期"],
       ["appraiser", "估值机构"],
-      ["monthlyRentCny", "合同月租金"],
       ["leaseStart", "租约开始日期"],
       ["leaseEnd", "租约结束日期"],
       ["operator", "运营方"],
     ];
     const missing = fields.filter(([key]) => !details[key]).map(([, label]) => label);
     if (Number(details.area) <= 0) missing.push("建筑面积必须大于 0");
-    if (Number(details.agreedPriceCny) <= 0) missing.push("资产约定价格必须大于 0");
-    if (Number(details.appraisalCny) <= 0) missing.push("第三方评估金额必须大于 0");
-    if (Number(details.monthlyRentCny) <= 0) missing.push("合同月租金必须大于 0");
+    for (const kind of ["agreedPrice", "appraisal", "monthlyRent", "netRent"] as const) {
+      const issue = residentialMoneyIssue(asset, kind, kind !== "netRent");
+      if (issue) missing.push(issue);
+    }
     if (
       details.leaseStart &&
       details.leaseEnd &&
@@ -259,6 +268,7 @@ function assetMissing(asset: Asset): string[] {
       ["debtor", "债务人"],
       ["principal", "合同本金"],
       ["outstanding", "未偿本金"],
+      ...(asset.assetSchemaVersion === 2 ? [["outstandingCheckedAt", "未偿余额核对时点"]] as [string, string][] : []),
       ["annualRate", "合同利率"],
       ["interestStart", "起息日"],
       ["maturity", "底层合同到期日"],
@@ -290,57 +300,7 @@ function assetMissing(asset: Asset): string[] {
 }
 
 function instrumentMissing(instrument: Instrument, asset?: Asset): string[] {
-  const terms = instrument.terms || {};
-  const common: [string, string][] = [
-    ["responsibleParty", "法律责任主体"],
-    ["rightsDescription", "权利描述"],
-    ["startDate", "权益起始日"],
-    ["maturityDate", "权益到期日"],
-  ];
-  const typeFields: [string, string][] =
-    instrument.type === "债权"
-      ? [
-          ["principal", "投资者本金总额"],
-          ["annualRate", "投资者固定年利率"],
-          ["interestMethod", "计息方式"],
-          ["frequency", "付息频率"],
-          ["repayment", "本金偿还方式"],
-        ]
-      : [
-          ["revenueSource", "收益来源"],
-          ["participationRate", "收益参与比例"],
-          ["frequency", "分配频率"],
-          ["expiryArrangement", "到期安排"],
-        ];
-  const missing = [...common, ...typeFields]
-    .filter(([key]) => !terms[key])
-    .map(([, label]) => label);
-  if (!asset || asset.status !== "Ready") missing.push("上游 Asset 尚未 Ready");
-  if (!requiredFileReady(instrument.files, ["核心协议"])) missing.push("核心协议须可引用");
-  if (
-    instrument.totalRights <= 0 ||
-    instrument.tokenCap <= 0 ||
-    instrument.totalRights % instrument.tokenCap !== 0
-  ) {
-    missing.push("权益总量必须与 Token 份数精确映射");
-  }
-  if (
-    terms.startDate &&
-    terms.maturityDate &&
-    new Date(String(terms.startDate)) >= new Date(String(terms.maturityDate))
-  )
-    missing.push("投资者权益到期日必须晚于起始日");
-  if (instrument.type === "债权") {
-    if (Number(terms.principal) <= 0) missing.push("投资者本金必须大于 0");
-    if (Number(terms.annualRate) <= 0) missing.push("投资者利率必须大于 0");
-    if (Number(terms.principal) !== instrument.totalRights)
-      missing.push("投资者本金总额必须与授权债权权益总量一致");
-    if (terms.interestMethod !== ACTUAL_365_FIXED)
-      missing.push("计息方式必须为 Actual/365 Fixed");
-  } else if (Number(terms.participationRate) <= 0 || Number(terms.participationRate) > 100) {
-    missing.push("收益参与比例必须大于 0 且不超过 100%");
-  }
-  return missing;
+  return v11InstrumentMissing(instrument, asset);
 }
 
 const nav: { id: ModuleId; label: string; icon: typeof Home; tabs?: string[] }[] = [
@@ -552,6 +512,7 @@ function Restricted({ state, goKyb }: { state: AppState; goKyb: () => void }) {
 
 function App() {
   const initialRoute = parseRoute();
+  const testAssistEntry = ['127.0.0.1', 'localhost'].includes(window.location.hostname) && new URLSearchParams(window.location.search).get('test') === '1';
   const [initialLoad] = useState(() => loadIssuerState(localStorage, emptyState));
   const lastStoredRaw = useRef<string | null>(initialLoad.source === "v4" ? initialLoad.readRaw || null : null);
   const [state, setState] = useState<AppState>(() => refreshSandboxSale(initialLoad.state, initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));
@@ -576,8 +537,24 @@ function App() {
       setStorageIssue({ source: "write", raw, reasons: [result.error] });
     } else {
       lastStoredRaw.current = result.raw || serializeIssuerState(state);
+      if (jointTestEnabled(localStorage, window.location.hostname)) publishJointState(localStorage, state);
     }
   }, [state, storageIssue]);
+  useEffect(() => {
+    if (!jointTestEnabled(localStorage, window.location.hostname)) return;
+    const update = () => setState(current => jointTestEnabled(localStorage, window.location.hostname)
+      ? syncJointClaimRequests(syncJointClaimFunding(syncJointOrders(syncJointIssuerOutcomes(current, localStorage), localStorage), localStorage), localStorage)
+      : current);
+    update();
+    window.addEventListener('storage', update);
+    return () => window.removeEventListener('storage', update);
+  }, []);
+  useEffect(() => {
+    if (!jointTestEnabled(localStorage, window.location.hostname)) return;
+    const open = () => setDemoOpen(true);
+    window.addEventListener('rwa-v11-open-test-assist', open);
+    return () => window.removeEventListener('rwa-v11-open-test-assist', open);
+  }, []);
   useEffect(() => {
     if (!tab) setTab(tabDefaults[module]);
   }, [module, tab]);
@@ -767,17 +744,17 @@ function App() {
           })}
         </nav>
         <div className="sidebar-bottom">
-          <button className="demo-entry" onClick={() => setDemoOpen(true)}>
+          {testAssistEntry && <button className="demo-entry" onClick={() => setDemoOpen(true)}>
             <Sparkles size={17} />
             <span>
               <b>演示控制台</b>
               <small>{state.scenario}</small>
             </span>
-          </button>
+          </button>}
           <div className="user">
             <div className="avatar">DE</div>
             <div>
-              <b>demo@rwa.example</b>
+              <b>企业管理员</b>
               <small>{state.company?.name || "尚未创建企业"}</small>
             </div>
             <ChevronDown size={14} />
@@ -834,7 +811,7 @@ function App() {
           ) : (
             <>
               {module === "dashboard" && (
-                <Dashboard state={state} go={go} openDemo={() => setDemoOpen(true)} />
+                <Dashboard state={state} go={go} openDemo={() => setDemoOpen(true)} showTestAssist={testAssistEntry} />
               )}
               {module !== "dashboard" && restricted && module !== "company" ? (
                 <Restricted state={state} goKyb={() => go("company", "企业资料与 KYB")} />
@@ -999,7 +976,7 @@ function WorkspaceRouter({
           />
         )}
         {workspace.type === "instrument-create" && (
-          <CreateInstrument state={state} setState={setState} close={close} toast={toast} preferredAssetId={workspace.id} />
+          <CreateInstrument state={state} setState={setState} close={close} toast={toast} preferredAssetId={workspace.id} existing={state.instruments.find(item => item.id === workspace.id)} />
         )}
         {workspace.type === "offering-create" && (
           <CreateOffering state={state} setState={setState} close={close} toast={toast} preferredAssetId={workspace.id} />
@@ -1025,16 +1002,18 @@ function Dashboard({
   state,
   go,
   openDemo,
+  showTestAssist,
 }: {
   state: AppState;
   go: (m: ModuleId, t?: string) => void;
   openDemo: () => void;
+  showTestAssist: boolean;
 }) {
   if (!state.company)
     return (
       <div>
         <div className="welcome-top">
-          <span>demo@rwa.example</span>
+          <span>企业管理员</span>
           <Status value="已登录" />
         </div>
         <section className="onboarding-hero">
@@ -1050,10 +1029,10 @@ function Dashboard({
               <Button onClick={() => go("company", "企业资料与 KYB")}>
                 创建并认证企业 <ArrowRight size={16} />
               </Button>
-              <Button variant="secondary" onClick={openDemo}>
+              {showTestAssist && <Button variant="secondary" onClick={openDemo}>
                 <Sparkles size={16} />
                 载入演示场景
-              </Button>
+              </Button>}
             </div>
             <div className="trust-row">
               <span>
@@ -1062,7 +1041,7 @@ function Dashboard({
               </span>
               <span>
                 <LockKeyhole size={15} />
-                本地持久化
+                进度可追踪
               </span>
               <span>
                 <Activity size={15} />
@@ -1092,7 +1071,7 @@ function Dashboard({
             <div className="float-card fc2">
               <Token size={18} />
               <span>
-                Token 交付<small>受控模拟</small>
+                Token 交付<small>独立状态</small>
               </span>
             </div>
             <div className="float-card fc3">
@@ -1115,7 +1094,7 @@ function Dashboard({
             {[
               ["01", "创建企业工作空间", "填写企业基本资料，约 2 分钟"],
               ["02", "完成企业 KYB", "五步提交，支持补件与重提"],
-              ["03", "准备首项资产", "选择六种 V1 开放资产模板"],
+              ["03", "准备首项资产", "选择适用的资产资料模板"],
               ["04", "配置权益与 Offering", "精确拆分 Token 授权容量"],
             ].map((x, i) => (
               <button
@@ -1140,10 +1119,10 @@ function Dashboard({
               <Status value="待创建企业" />
             </div>
             <div className="account-email">
-              DE
+              <div>企</div>
               <div>
-                <small>已登录账号</small>
-                <b>demo@rwa.example</b>
+                <small>当前身份</small>
+                <b>企业管理员</b>
               </div>
             </div>
             <div className="info-note">
@@ -1151,7 +1130,7 @@ function Dashboard({
               <p>
                 <b>为什么需要企业认证？</b>
                 <br />
-                企业 KYB 是进入资产准备与发行模块的必要前置步骤。此原型不会向外部服务提交资料。
+                企业 KYB 是进入资产准备与发行模块的必要前置步骤。请先提交资料并等待审核结果。
               </p>
             </div>
           </div>
@@ -1172,15 +1151,15 @@ function Dashboard({
   return (
     <div>
       <PageHeader
-        eyebrow={`${state.scenario} · ${new Date().toLocaleDateString("zh-CN")}`}
+        eyebrow={`${showTestAssist ? `${state.scenario} · ` : ""}${new Date().toLocaleDateString("zh-CN")}`}
         title={`早上好，${state.company.name}`}
         description="这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。"
         actions={
           <>
-            <Button variant="secondary" onClick={openDemo}>
+            {showTestAssist && <Button variant="secondary" onClick={openDemo}>
               <Sparkles size={16} />
               切换场景
-            </Button>
+            </Button>}
             <Button onClick={() => go("assets", "发行管理")}>
               <Plus size={16} />
               新建 Offering
@@ -1197,7 +1176,7 @@ function Dashboard({
                 ? "当前为 Free：可准备资料与内部预览"
                 : `Standard ${state.plan}：历史数据已转为只读`}
             </b>
-            <p>对外门户、认购与后续运营仅作为受控演示，不代表生产权限。</p>
+            <p>对外门户、认购与后续运营须完成企业认证及相应服务开通；当前环境不构成生产权限。</p>
           </div>
           <button onClick={() => go("company", "套餐订阅")}>
             查看套餐 <ArrowRight size={14} />
@@ -1235,7 +1214,7 @@ function Dashboard({
           </div>
           <span>已确认到账</span>
           <strong>{formatU(raised).replace(" U", "")}</strong>
-          <small>U · 仅模拟最终匹配</small>
+          <small>U · 已完成最终匹配</small>
         </div>
         <div className="metric">
           <div className="metric-icon amber">
@@ -1419,8 +1398,7 @@ function AssetsPage({
             <b>{state.assets.filter((a) => a.status === "Ready").length}</b> Ready
           </span>
           <span>
-            <b>{formatU(state.assets.reduce((n, a) => n + assetAgreedValueU(a), 0))}</b> 约定价格 /
-            债权规模
+            <b>{formatU(state.assets.reduce((n, a) => n + assetAgreedValueU(a), 0))}</b> U 债权规模
           </span>
           <button onClick={() => setDrawer({ type: "catalog" })}>
             查看 7×23 分类目录 <ArrowRight size={14} />
@@ -1465,10 +1443,10 @@ function AssetsPage({
                           <small>{a.subtype}</small>
                         </td>
                         <td>
-                          <b>{formatU(assetAgreedValueU(a))}</b>
+                          <b>{a.subtype === "住宅物业" ? formatResidentialMoney(a, "agreedPrice") : formatU(assetAgreedValueU(a))}</b>
                           <small>
                             {a.subtype === "住宅物业"
-                              ? "按测试汇率 1 U = 8 元换算"
+                              ? "资产原币金额；不自动换算 U"
                               : "未偿本金口径"}
                           </small>
                         </td>
@@ -1703,7 +1681,7 @@ function AssetsPage({
                       <small>至 {o.end} · UTC+8</small>
                     </td>
                     <td>
-                      <Status value={o.subscriptionStatus || o.status} />
+                      <Status value={o.subscriptionStatus?.replace(/^Sandbox /, "") || o.status} />
                     </td>
                     <td>
                       <ChevronRight size={15} />
@@ -1743,7 +1721,7 @@ function PortalPage({
     !["admin", "api", "login", "support", "system"].includes(form.slug);
   const standard = state.plan === "Standard";
   const save = () => {
-    if (!standard) return toast("Free 仅支持 Sandbox 预览，请先升级 Standard");
+    if (!standard) return toast("当前 Free 套餐仅支持预览；保存公开配置需要 Standard");
     if (!form.name || !valid) return toast("请检查必填字段和 URL 前缀");
     setState((s) => ({ ...s, portal: { ...form, saved: true } }));
     setDirty(false);
@@ -1766,7 +1744,7 @@ function PortalPage({
         <div className="banner warning">
           <LockKeyhole size={18} />
           <div>
-            <b>Free Sandbox 模式</b>
+            <b>Free 套餐</b>
             <p>
               您可以编辑并预览，但保存公开配置需要 Standard。预览不提供真实 KYC、支付或持仓操作。
             </p>
@@ -1778,7 +1756,7 @@ function PortalPage({
           <div className="section-heading">
             <div>
               <h3>网站配置</h3>
-              <p>品牌信息仅应用于本企业的只读演示站点。</p>
+              <p>品牌信息用于本企业的投资者门户预览。</p>
             </div>
             <Status value={state.portal.saved ? "配置已保存" : "未创建"} />
           </div>
@@ -1821,12 +1799,12 @@ function PortalPage({
                   setDirty(true);
                 }}
               />
-              <em>.issuer.rwa-demo.local</em>
+              <em>.issuer.example</em>
             </div>
             <small className={form.slug && !valid ? "error" : ""}>
               {form.slug
                 ? valid
-                  ? "格式有效 · 本地模拟可用"
+                  ? "地址格式有效；实际域名以服务开通结果为准"
                   : "需为 3–32 位小写字母、数字或中划线，且不可使用保留词"
                 : "仅支持平台统一域名，不是自定义顶级域名"}
             </small>
@@ -1852,7 +1830,7 @@ function PortalPage({
             <i />
             <i />
             <i />
-            <span>{form.slug || "your-company"}.issuer.rwa-demo.local</span>
+            <span>{form.slug || "your-company"}.issuer.example</span>
           </div>
           <div className="mini-site">
             <div className="mini-nav">
@@ -1867,7 +1845,7 @@ function PortalPage({
                 <br />
                 真实资产机会
               </h2>
-              <p>所有内容均为只读演示，不构成投资建议。</p>
+              <p>当前门户预览仅用于核对公开信息，不构成投资建议或认购邀请。</p>
             </div>
             <div className="mini-cards">
               {state.offerings
@@ -1909,7 +1887,7 @@ function InvestorsPage({
     const rows = state.investors.filter(
       (i) =>
         (i.name + i.id).toLowerCase().includes(search.toLowerCase()) &&
-        (filter === "全部状态" || i.kyc === filter),
+        (filter === "全部状态" || i.kyc === (filter === "待核实" ? "Unknown" : filter)),
     );
     return (
       <div>
@@ -1918,9 +1896,9 @@ function InvestorsPage({
           title="投资者管理"
           description="仅展示平台授权的脱敏投资者引用和 KYC 状态；企业不能编辑真实身份。"
           actions={
-            <Button variant="secondary">
+            <Button variant="secondary" disabled>
               <Upload size={16} />
-              导出脱敏列表
+              导出服务暂未开放
             </Button>
           }
         />
@@ -1934,7 +1912,7 @@ function InvestorsPage({
             setSearch={setSearch}
             filter={filter}
             setFilter={setFilter}
-            filters={["有效通过", "核验中", "需补件", "Unknown"]}
+            filters={["有效通过", "核验中", "需补件", "待核实"]}
           />
           <div className="table-wrap">
             <table>
@@ -1955,11 +1933,10 @@ function InvestorsPage({
                     <td>
                       <b>{i.name}</b>
                       <small>{i.id}</small>
-                      {i.environment === "Sandbox" && <small>Sandbox Mock · {i.source}</small>}
                     </td>
                     <td>{i.type}</td>
                     <td>
-                      <Status value={i.kyc} />
+                      <Status value={i.kyc === "Unknown" ? "待核实" : i.kyc} />
                     </td>
                     <td>{i.offeringIds.length} 个</td>
                     <td>{state.orders.filter((o) => o.investorId === i.id).length} 笔</td>
@@ -1974,7 +1951,7 @@ function InvestorsPage({
             {!rows.length && (
               <Empty
                 title="暂无投资者记录"
-                text="当前企业尚无授权投资者引用。Standard 演示场景产生认购后，脱敏身份与 KYC 状态会显示在这里。"
+                text="当前企业尚无投资者记录。项目开放认购并产生订单后，相关投资者及认证状态会显示在这里。"
               />
             )}
           </div>
@@ -2036,7 +2013,7 @@ function InvestorsPage({
                         <small>
                           {inv?.name} · {inv?.id}
                         </small>
-                        {o.environment === "Sandbox" && <small>Sandbox Mock · {state.allocations.some(row => row.orderId === o.id) ? "已配售" : "未配售"} · {state.holders.some(row => row.orderId === o.id) ? "已登记" : "未登记"}</small>}
+                        <small>{state.allocations.some(row => row.orderId === o.id) ? "已配售" : "未配售"} · {state.holders.some(row => row.orderId === o.id) ? "已登记" : "未登记"}</small>
                       </td>
                       <td>
                         {off?.name}
@@ -2070,7 +2047,7 @@ function InvestorsPage({
             {!rows.length && (
               <Empty
                 title="暂无认购订单"
-                text="当前没有投资者认购记录。需先有已确认 Offering，并在 Standard 演示场景中模拟认购。"
+                text="当前没有投资者认购记录。请先确认并发布 Offering，再从投资者门户完成认购。"
               />
             )}
           </div>
@@ -2083,7 +2060,7 @@ function InvestorsPage({
       (h.id + state.investors.find((i) => i.id === h.investorId)?.name)
         .toLowerCase()
         .includes(search.toLowerCase()) &&
-      (filter === "全部状态" || h.registration === filter),
+      (filter === "全部状态" || h.registration === (filter === "已清偿" ? "模拟已清偿" : filter)),
   );
   return (
     <div>
@@ -2092,9 +2069,9 @@ function InvestorsPage({
         title="持有人管理"
         description="法定权益、Token 持有、登记与锁仓批次独立展示，避免把链上余额等同于法定名册。"
         actions={
-          <Button variant="secondary">
+          <Button variant="secondary" disabled>
             <RefreshCcw size={16} />
-            运行差异对账
+            对账服务暂未开放
           </Button>
         }
       />
@@ -2104,7 +2081,7 @@ function InvestorsPage({
           setSearch={setSearch}
           filter={filter}
           setFilter={setFilter}
-          filters={["登记有效", "登记处理中", "模拟已清偿"]}
+          filters={["登记有效", "登记处理中", "已清偿"]}
         />
         <div className="table-wrap">
           <table>
@@ -2129,7 +2106,6 @@ function InvestorsPage({
                     <td>
                       <b>{inv?.name}</b>
                       <small>{h.id}</small>
-                      {h.environment === "Sandbox" && <small>Sandbox Mock · {h.source}</small>}
                     </td>
                     <td>
                       {off?.name}
@@ -2144,7 +2120,7 @@ function InvestorsPage({
                       <small>Token</small>
                     </td>
                     <td>
-                      <Status value={h.registration} />
+                      <Status value={h.registration === "模拟已清偿" ? "已清偿" : h.registration} />
                     </td>
                     <td>
                       <Status value={h.registration === "模拟已清偿" && h.tokens === 0 ? "已结束" : h.lock} />
@@ -2169,8 +2145,8 @@ function InvestorsPage({
           )}
         </div>
       </div>
-      <div className="info-bar"><ShieldCheck size={17} /><span>Record Date 快照：{state.holderSnapshots.length} 份；仅纳入登记生效且日期不晚于 Record Date 的 Sandbox 持有人。快照一经固定不随当前名单变化。</span></div>
-      {state.holderSnapshots.length > 0 && <div className="card p-5"><h3>已固定的持有人快照</h3>{state.holderSnapshots.map(snapshot => <p key={snapshot.id} className="body-copy">{snapshot.id} · {snapshot.offeringId} · Record Date {snapshot.recordDate} · {snapshot.lines.length} 人 · 权益合计 {snapshot.lines.reduce((sum, line) => sum + line.rights, 0).toLocaleString()} · Sandbox Mock</p>)}</div>}
+      <div className="info-bar"><ShieldCheck size={17} /><span>Record Date 快照：{state.holderSnapshots.length} 份；仅纳入登记生效且日期不晚于 Record Date 的持有人。快照一经固定不随当前名单变化。</span></div>
+      {state.holderSnapshots.length > 0 && <div className="card p-5"><h3>已固定的持有人快照</h3>{state.holderSnapshots.map(snapshot => <p key={snapshot.id} className="body-copy">{snapshot.id} · {snapshot.offeringId} · Record Date {snapshot.recordDate} · {snapshot.lines.length} 人 · 权益合计 {snapshot.lines.reduce((sum, line) => sum + line.rights, 0).toLocaleString()}</p>)}</div>}
     </div>
   );
 }
@@ -2195,9 +2171,9 @@ function FundsPage({
           title="收款与对账"
           description="投资者付款网络固定为 OP Mainnet / USDT；到账不等于已完成企业结算。"
           actions={
-            <Button variant="secondary" onClick={() => toast("对账任务已运行，无记录被自动更改")}>
+            <Button variant="secondary" disabled>
               <RefreshCcw size={16} />
-              运行对账
+              对账服务暂未开放
             </Button>
           }
         />
@@ -2242,7 +2218,7 @@ function FundsPage({
                     <tr key={p.id} onClick={() => setDrawer({ type: "payment-detail", id: p.id })}>
                       <td>
                         <b>{p.id}</b>
-                        <small>模拟交易引用</small>
+                        <small>交易引用</small>
                       </td>
                       <td>{p.orderId}</td>
                       <td>{formatU(p.expected)}</td>
@@ -2266,7 +2242,7 @@ function FundsPage({
             {!state.payments.length && (
               <Empty
                 title="暂无收款记录"
-                text="当前没有投资者付款。需先有 Standard 套餐下的认购订单，再由 Mock 控制台模拟付款事件。"
+                text="当前没有投资者付款。请先核对认购订单及付款请求，待收款结果完成核实后在此查看。"
               />
             )}
           </div>
@@ -2279,7 +2255,7 @@ function FundsPage({
         <PageHeader
           eyebrow="REFUNDS & EXCEPTIONS"
           title="退款与异常"
-          description="异常先回到原始付款与订单核查；Unknown 状态不会直接重试以避免重复退款。"
+          description="异常先回到原始付款与订单核查；结果待核实时不直接重试，避免重复退款。"
         />
         <div className="card table-card">
           {state.payments.filter((p) => !["最终匹配", "待付款"].includes(p.status)).length ? (
@@ -2411,22 +2387,7 @@ function TokenPage({
         <PageHeader
           eyebrow="TOKEN CONTRACTS"
           title="合约管理"
-          description="Token 部署网络与投资者 USDT 付款网络相互独立；所有地址均为虚构演示标识。"
-          actions={
-            <Button
-              disabled={state.plan !== "Standard"}
-              onClick={() =>
-                toast(
-                  state.plan === "Standard"
-                    ? "模拟部署申请已创建，不会发起真实链上交易"
-                    : "Free 不允许执行模拟部署；可继续准备 Asset、Instrument 和 Offering",
-                )
-              }
-            >
-              <Plus size={16} />
-              模拟部署申请
-            </Button>
-          }
+          description="Token 部署网络与投资者 USDT 付款网络相互独立。请从具体发行详情提交发行任务，并在此核对合约状态。"
         />
         <div className="contract-grid">
           {state.offerings.map((o, i) => {
@@ -2435,7 +2396,7 @@ function TokenPage({
               <div className="card contract" key={o.id}>
                 <div className="contract-top">
                   <div className="token-symbol">{["BJO", "BJ2", "NWH", "YHD"][i] || "RWA"}</div>
-                  <Status value={o.contractStatus || "未申请"} />
+                  <Status value={o.contractStatus?.replace(/^模拟/, "") || "未申请"} />
                 </div>
                 <h3>{o.name} Token</h3>
                 <p>
@@ -2444,15 +2405,15 @@ function TokenPage({
                 <div className="contract-stats">
                   <span>
                     <small>标准</small>
-                    <b>ERC-3643 · 演示</b>
+                    <b>ERC-3643</b>
                   </span>
                   <span>
                     <small>授权总量</small>
                     <b>{o.tokens.toLocaleString()}</b>
                   </span>
                   <span>
-                    <small>模拟网络</small>
-                    <b>{o.contractStatus === "模拟已部署" ? "Polygon PoS · 模拟" : "尚未部署"}</b>
+                    <small>部署网络</small>
+                    <b>{o.contractStatus === "模拟已部署" ? "Polygon PoS" : "尚未部署"}</b>
                   </span>
                   <span>
                     <small>已交付</small>
@@ -2474,7 +2435,7 @@ function TokenPage({
             <Empty
               icon={Token}
               title="暂无 Token 合约记录"
-              text="当前没有 Offering。先完成 Asset、Instrument 与 Offering 准备并通过发行确认，才可申请模拟部署。"
+              text="当前没有 Offering。请先准备资产、权益与发行方案，通过发行确认后再提交发行任务。"
             />
           )}
         </div>
@@ -2486,17 +2447,7 @@ function TokenPage({
         <PageHeader
           eyebrow="CONTROLLED OPERATIONS"
           title="Token 操作"
-          description="Mint、交付、Burn 与限制操作受配售、付款和容量守卫控制，不允许从此页面伪造业务前置状态。"
-          actions={
-            <Button
-              variant="secondary"
-              disabled={state.plan !== "Standard"}
-              onClick={() => toast("请选择已满足守卫的订单发起操作")}
-            >
-              <Zap size={16} />
-              新建受控操作
-            </Button>
-          }
+          description="Mint、交付、Burn 与限制操作分别核对订单、付款、配售和容量；相关结果在此按原业务来源查看。"
         />
         <div className="card table-card">
           <div className="table-wrap">
@@ -2507,7 +2458,7 @@ function TokenPage({
                   <th>类型</th>
                   <th>业务来源</th>
                   <th>Token 数量</th>
-                  <th>模拟链状态</th>
+                  <th>执行状态</th>
                   <th>事件时间</th>
                   <th />
                 </tr>
@@ -2519,7 +2470,7 @@ function TokenPage({
                       <b>{t.id}</b>
                       <small>{t.tx}</small>
                     </td>
-                    <td>{t.operation}</td>
+                    <td>{t.operation.replace(/模拟/g, "")}</td>
                     <td>
                       {t.orderId}
                       <small>{t.offeringId}</small>
@@ -2542,7 +2493,7 @@ function TokenPage({
               <Empty
                 icon={Token}
                 title="暂无 Token 操作"
-                text="当前没有 Mint 或交付记录。需先完成 Standard 下的认购、最终付款匹配和配售，再执行受控 Mock 操作。"
+                text="当前没有 Mint 或交付记录。请先完成认购、付款核实和配售，并从关联订单核对交付结果。"
               />
             )}
           </div>
@@ -2554,11 +2505,11 @@ function TokenPage({
       <PageHeader
         eyebrow="ON-CHAIN RECONCILIATION"
         title="链上记录与对账"
-        description="将业务 Intent、模拟链最终性和持有人登记差异放在同一视图中，但不自动合并状态。"
+        description="将业务指令、网络结果和持有人登记差异放在同一视图中，分别核对各阶段状态。"
       />
       <div className="info-bar">
         <AlertCircle size={17} />
-        <span>交易哈希与网络结果均为演示虚构标识，不代表任何真实链上事实。</span>
+        <span>当前环境的交易哈希与网络结果尚未经正式链上服务核验，不代表真实链上事实。</span>
       </div>
       <div className="card table-card">
         <div className="table-wrap">
@@ -2585,7 +2536,7 @@ function TokenPage({
                     </td>
                     <td>{t.orderId}</td>
                     <td>
-                      Polygon PoS<small>模拟 Token 网络</small>
+                      Polygon PoS<small>Token 网络</small>
                     </td>
                     <td>
                       <Status value={t.status} />
@@ -2607,7 +2558,7 @@ function TokenPage({
           {!state.tokens.length && (
             <Empty
               title="暂无链上对账记录"
-              text="模拟 Token 操作产生最终性记录后，才会在此与法定登记和持有人余额进行对账。"
+              text="Token 操作取得网络最终性记录后，才能与法定登记和持有人余额进行对账。"
             />
           )}
         </div>
@@ -2689,7 +2640,7 @@ function RevenuePage({
             />
           )}
         </div>
-        <div className="card table-card"><h3 className="p-5">住宅租金上报</h3><div className="table-wrap"><table><thead><tr><th>上报编号</th><th>Offering／周期</th><th>Record Date</th><th>可分配净额</th><th>证明</th><th>状态／下一步</th></tr></thead><tbody>{state.rentReports.map(report => <tr key={report.id}><td>{report.id}</td><td>{report.offeringId} · {report.period}</td><td>{report.recordDate}</td><td>{formatU(report.netU)}</td><td>{report.proofFile.name} · {report.proofFile.status}</td><td><Status value={report.status} /> {report.status === "待确认" && <Button variant="secondary" onClick={() => setState(current => { const result = confirmRentReport(current, report.id, new Date().toISOString()); queueMicrotask(() => toast(result.error || (result.changed ? "租金上报已确认；可创建分配批次" : "该上报已确认"))); return result.state; })}>确认租金上报</Button>}{report.status === "资料待扫描" && <small>下一步：测试控制区扫描证明文件</small>}</td></tr>)}</tbody></table>{!state.rentReports.length && <Empty title="暂无住宅租金上报" text="先上传实际租金收入证明并上报本期可分配净额。" />}</div></div>
+        <div className="card table-card"><h3 className="p-5">住宅租金上报</h3><div className="table-wrap"><table><thead><tr><th>上报编号</th><th>Offering／周期</th><th>Record Date</th><th>可分配净额</th><th>证明</th><th>状态／下一步</th></tr></thead><tbody>{state.rentReports.map(report => <tr key={report.id}><td>{report.id}</td><td>{report.offeringId} · {report.period}</td><td>{report.recordDate}</td><td>{formatU(report.netU)}</td><td>{report.proofFile.name} · {report.proofFile.status}</td><td><Status value={report.status} /> {report.status === "待确认" && <Button variant="secondary" onClick={() => setState(current => { const result = confirmRentReport(current, report.id, new Date().toISOString()); queueMicrotask(() => toast(result.error || (result.changed ? "租金上报已确认；可创建分配批次" : "该上报已确认"))); return result.state; })}>确认租金上报</Button>}{report.status === "资料待扫描" && <small>下一步：等待证明文件核验</small>}</td></tr>)}</tbody></table>{!state.rentReports.length && <Empty title="暂无住宅租金上报" text="先上传实际租金收入证明并上报本期可分配净额。" />}</div></div>
         <DebtLifecyclePanel state={state} setState={setState} setDrawer={setDrawer} toast={toast} />
       </div>
     );
@@ -2699,7 +2650,7 @@ function RevenuePage({
         <PageHeader
           eyebrow="DISTRIBUTIONS"
           title="收益分配"
-          description="以 Record Date 法定名册为基准，按实际合法权益数量进行可解释的模拟计算。"
+          description="以 Record Date 法定名册和实际有效权益数量为依据，核对每名持有人的分配金额。"
           actions={
             <Button onClick={startDistribution}>
               <Plus size={16} />
@@ -2729,7 +2680,7 @@ function RevenuePage({
                   >
                     <td>
                       <b>{d.id}</b>
-                      <small>{d.eventType || "历史收益"} · 模拟批次</small>
+                      <small>{d.eventType || "历史收益"} · 分配批次</small>
                     </td>
                     <td>
                       {state.offerings.find((o) => o.id === d.offeringId)?.name}
@@ -2831,8 +2782,8 @@ function RevenuePage({
                       {ins?.type === "债权" ? principalStatus : "未开始"}
                     </td>
                     <td>{ins?.type === "债权" ? state.debtCompletions.some(row => row.offeringId === o.id)
-                      ? "Sandbox 清偿完成" : state.tokens.some(row => row.offeringId === o.id && row.operation === "到期模拟处置")
-                        ? "Sandbox 已处置" : "待模拟处置" : "未开始"}</td>
+                      ? "清偿完成" : state.tokens.some(row => row.offeringId === o.id && row.operation === "到期模拟处置")
+                        ? "已处置" : "待处置" : "未开始"}</td>
                   </tr>
                 );
               })}
@@ -2883,20 +2834,20 @@ function DebtMaturityPanel({ state, setDrawer, toast }: { state: AppState; setDr
   const debts = state.debtSchedules;
   if (!debts.length) return null;
   return <div className="card table-card mt-5 p-5">
-    <h3>独立本金偿还与模拟清偿</h3>
+    <h3>独立本金偿还与清偿</h3>
     {debts.map(schedule => {
       const batch = state.distributions.find(row => row.offeringId === schedule.offeringId && row.eventType === "债权本金" && row.debtScheduleId === schedule.id);
       const completion = state.debtCompletions.find(row => row.offeringId === schedule.offeringId);
       const settled = state.holders.filter(row => row.offeringId === schedule.offeringId && row.registration === "模拟已清偿");
       const disposed = state.tokens.filter(row => row.offeringId === schedule.offeringId && row.operation === "到期模拟处置");
       return <div key={schedule.id} className="body-copy mt-4">
-        <b>{schedule.offeringId}</b> · 到期 {schedule.maturityDate} · 本金 {formatU6(schedule.principal)} · 本金批次 {batch ? `${batch.id}／${batch.status}／${batch.paymentStatus || "未发起"}` : "未创建"} · 名册已更新 {settled.length} 人 · Token 已处置 {disposed.length} 笔 · {completion ? "Sandbox 模拟清偿完成" : "尚有未结事项"}
+        <b>{schedule.offeringId}</b> · 到期 {schedule.maturityDate} · 本金 {formatU6(schedule.principal)} · 本金批次 {batch ? `${batch.id}／${batch.status}／${batch.paymentStatus || "未发起"}` : "未创建"} · 名册已更新 {settled.length} 人 · Token 已处置 {disposed.length} 笔 · {completion ? "清偿完成" : "尚有未结事项"}
         <div className="control-row">{!batch ? <Button variant="secondary" onClick={() => setDrawer({ type: "debt-principal-create", id: schedule.offeringId })}>创建到期本金偿还批次</Button>
           : <Button variant="secondary" onClick={() => setDrawer({ type: "distribution-detail", id: batch.id })}>查看本金批次</Button>}</div>
-        {!completion && <small>下一步：付清全部月息与本金；在演示控制台更新名册、处置 Token、确认模拟清偿。{state.sandboxClock < schedule.maturityDate ? `当前测试日期 ${state.sandboxClock} 早于到期日。` : ""}</small>}
+        {!completion && <small>下一步：付清全部月息与本金，核对名册更新、Token 处置和清偿确认。{state.sandboxClock < schedule.maturityDate ? `当前业务日期 ${state.sandboxClock} 早于到期日。` : ""}</small>}
       </div>;
     })}
-    <p className="body-copy">本金偿还不计入投资者累计收益；Sandbox 结果不代表真实资金清偿。</p>
+    <p className="body-copy">本金偿还不计入投资者累计收益；当前环境记录不代表真实资金清偿。</p>
   </div>;
 }
 
@@ -2951,13 +2902,13 @@ function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
                         <Status value={a.result} />
                       </td>
                       <td>
-                        demo@rwa.example
+                        业务操作人员
                         <small>
                           {a.id.startsWith("MOCK-")
-                            ? "Mock 业务事件"
+                            ? "业务事件"
                             : /^ACT-0\d+$/.test(a.id)
-                              ? "演示场景预置"
-                              : "浏览器本地操作"}
+                              ? "初始记录"
+                              : "当前环境操作"}
                         </small>
                       </td>
                     </tr>
@@ -3033,7 +2984,7 @@ function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
       </div>
       <div className="metric-grid">
         <div className="metric">
-          <span>约定价格 / 债权规模</span>
+          <span>U 债权规模（不含住宅原币价格）</span>
           <strong>
             {formatU(state.assets.reduce((n, asset) => n + assetAgreedValueU(asset), 0))}
           </strong>
@@ -3057,7 +3008,7 @@ function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
               .reduce((n, t) => n + t.amount, 0)
               .toLocaleString()}
           </strong>
-          <small>模拟最终确认</small>
+          <small>最终确认记录</small>
         </div>
       </div>
       <div className="report-grid">
@@ -3124,7 +3075,7 @@ function CompanyPage({
         <PageHeader
           eyebrow="TREASURY WALLETS"
           title="钱包管理"
-          description="管理原型 MPC 钱包与自有钱包验证；不会请求私钥、助记词或真实签名。"
+          description="管理企业 MPC 钱包和自有钱包，查看验证状态与默认设置。"
           actions={
             <Button onClick={() => setDrawer({ type: "wallet-create" })}>
               <Plus size={16} />
@@ -3145,18 +3096,18 @@ function CompanyPage({
                 </div>
                 <div>
                   <b>{w.name}</b>
-                  <small>{w.type}</small>
+                  <small>{w.type.replace(/（模拟）|原型/g, "")}</small>
                 </div>
                 {w.isDefault && <span className="default">默认</span>}
               </div>
               <div className="address">
                 {w.address.slice(0, 10)}••••{w.address.slice(-8)}
-                <button
-                  onClick={() => {
-                    navigator.clipboard?.writeText(w.address);
-                    toast("演示钱包地址已复制");
-                  }}
-                >
+                <button aria-label="复制钱包地址" onClick={() => {
+                  if (!navigator.clipboard?.writeText) { toast("当前浏览器无法复制，请手动选择地址"); return; }
+                  void navigator.clipboard.writeText(w.address)
+                    .then(() => toast("钱包地址已复制"))
+                    .catch(() => toast("复制失败，请手动选择地址"));
+                }}>
                   <Copy size={14} />
                 </button>
               </div>
@@ -3202,16 +3153,16 @@ function CompanyPage({
             <Empty
               icon={WalletCards}
               title="尚无企业钱包"
-              text="KYB 通过后可模拟生成 MPC 钱包，或绑定自有钱包。"
+              text="KYB 通过后可查看平台钱包分配状态，或绑定自有钱包。"
               action={
-                <Button onClick={() => setDrawer({ type: "wallet-create" })}>创建原型钱包</Button>
+                <Button onClick={() => setDrawer({ type: "wallet-create" })}>绑定自有钱包</Button>
               }
             />
           )}
         </div>
       </div>
     );
-  return <Subscription state={state} setState={setState} toast={toast} />;
+  return <Subscription state={state} />;
 }
 
 function Kyb({
@@ -3240,6 +3191,9 @@ function Kyb({
     },
   );
   const [checks, setChecks] = useState([false, false]);
+  useEffect(() => {
+    if (state.company) setCompany(state.company);
+  }, [state.company]);
   const labels = ["企业基本信息", "企业业务信息", "关联人员", "证明材料", "预览确认"];
   const save = (msg = "草稿已保存") => {
     setState((s) => ({
@@ -3268,42 +3222,14 @@ function Kyb({
     save("进度已自动保存");
     setStep(Math.min(5, step + 1));
   };
-  const fill = () => {
-    const merged = Object.fromEntries(
-      Object.entries(companyDemo).map(([key, value]) => [
-        key,
-        company[key as keyof typeof company] || value,
-      ]),
-    ) as typeof company;
-    setCompany(merged);
-    setState((s) => ({
-      ...s,
-      company: merged,
-      kybFiles: s.kybFiles.length
-        ? s.kybFiles
-        : [
-            "DEMO_Business_License.pdf",
-            "DEMO_Company_Registration.pdf",
-            "DEMO_UBO_Declaration.pdf",
-          ],
-      kybStatus: "草稿",
-    }));
-    toast("已仅填充空字段，现有企业资料未被覆盖");
-  };
   const submit = () => {
-    if (!checks.every(Boolean)) return toast("请勾选两项声明后提交");
-    setState((s) => ({
-      ...s,
-      company: { ...company },
-      kybStatus: "审核中",
-      kybStep: 5,
-      kybApplication: `KYB-DEMO-${Date.now().toString().slice(-6)}`,
-      activities: [
-        newActivity("企业管理", company.registration, "提交 KYB 模拟审核", "审核中"),
-        ...s.activities,
-      ],
-    }));
-    toast("模拟 KYB 已提交，可在演示控制台切换审核结果");
+    setState((s) => {
+      const result = submitKybApplication(s, company, checks, `KYB-DEMO-${Date.now()}`);
+      queueMicrotask(() => toast(result.error || "KYB 申请已提交，请等待审核结果"));
+      return result.changed ? { ...result.state, activities: [
+        newActivity("企业管理", company.registration, "提交 KYB 申请", "审核中"), ...s.activities,
+      ] } : s;
+    });
   };
   if (state.kybStatus === "已通过")
     return (
@@ -3318,16 +3244,15 @@ function Kyb({
             <ShieldCheck size={32} />
           </div>
           <div>
-            <div className="eyebrow">KYB VERIFIED · DEMO</div>
+            <div className="eyebrow">KYB STATUS</div>
             <h2>{state.company?.name}</h2>
             <p>
-              模拟审核已通过，当前套餐为 {state.plan}
-              。此状态仅用于原型业务演示，不代表真实合规认证或生产准入。
+              当前记录显示认证已通过，套餐为 {state.plan}。正式认证结果请以审核服务记录为准。
             </p>
             <div className="approved-meta">
               <span>
                 <small>申请编号</small>
-                <b>{state.kybApplication}</b>
+                <b>{state.kybApplication?.replace(/^KYB-DEMO-/, "KYB-")}</b>
               </span>
               <span>
                 <small>注册国家 / 地区</small>
@@ -3347,12 +3272,7 @@ function Kyb({
         <div className="card submitted">
           <div className="card-title">
             <span>已提交资料摘要</span>
-            <Button
-              variant="secondary"
-              onClick={() => toast("已载入新版本草稿；历史提交不会被覆盖")}
-            >
-              创建更正版本
-            </Button>
+            <Button variant="secondary" disabled>更正版本服务暂未开放</Button>
           </div>
           <div className="detail-grid">
             <span>
@@ -3383,18 +3303,28 @@ function Kyb({
         </div>
       </div>
     );
+  if (state.kybStatus === "审核中") return (
+    <div>
+      <PageHeader eyebrow="COMPANY & KYB" title="企业认证审核中" description="申请已提交，审核期间保留原申请及资料；如需补充材料，审核结果会说明下一步。" />
+      <Section title="已提交申请">
+        <div className="detail-grid">
+          <D label="申请编号" value={state.kybApplication.replace(/^KYB-DEMO-/, "KYB-")} />
+          <D label="企业名称" value={state.company?.name || "—"} />
+          <D label="注册国家 / 地区" value={state.company?.country || "—"} />
+          <D label="注册编号" value={state.company?.registration || "—"} />
+          <D label="联系人邮箱" value={state.company?.email || "—"} />
+          <D label="证明材料" value={`${state.kybFiles.length} 份`} />
+        </div>
+        <Button disabled>审核中，等待结果</Button>
+      </Section>
+    </div>
+  );
   return (
     <div>
       <PageHeader
         eyebrow="COMPANY ONBOARDING"
         title={state.company ? "继续企业认证" : "创建并认证企业"}
         description="五步完成企业 KYB；草稿自动保存在当前浏览器，可随时返回修改。"
-        actions={
-          <Button variant="secondary" onClick={fill}>
-            <Sparkles size={16} />
-            一键填充演示资料
-          </Button>
-        }
       />
       {["待补件", "未通过", "审核中"].includes(state.kybStatus) && (
         <div className={`banner ${state.kybStatus === "未通过" ? "danger" : "warning"}`}>
@@ -3406,10 +3336,10 @@ function Kyb({
                 ? "请补充股权控制资料并重新提交。"
                 : state.kybStatus === "未通过"
                   ? "登记信息与证明材料不一致，请更正后重新提交。"
-                  : "申请已提交，您可通过演示控制台模拟审核结果。"}
+                  : "申请已提交，请等待审核结果。"}
             </p>
           </div>
-          {state.kybApplication && <span>{state.kybApplication}</span>}
+          {state.kybApplication && <span>{state.kybApplication.replace(/^KYB-DEMO-/, "KYB-")}</span>}
         </div>
       )}
       <div className="kyb-layout">
@@ -3439,7 +3369,7 @@ function Kyb({
                     "确认企业法定登记信息。",
                     "描述主营业务及监管情况。",
                     "识别授权代表、联系人和最终控制人。",
-                    "上传本地演示文件，不会发送到外部服务。",
+                    "选择企业证明材料；当前环境不会提交外部审核服务。",
                     "核对全部资料并完成授权声明。",
                   ][step - 1]
                 }
@@ -3576,7 +3506,7 @@ function Kyb({
               </label>
               <label className="field">
                 <span>UBO 自然人</span>
-                <input defaultValue="林海（演示）" />
+                <input placeholder="请输入最终受益人姓名" />
               </label>
               <label className="field">
                 <span>持股比例</span>
@@ -3588,7 +3518,7 @@ function Kyb({
             <div>
               <label className="upload-zone">
                 <Upload size={23} />
-                <b>选择本地演示文件</b>
+                <b>选择证明材料</b>
                 <p>PDF、PNG 或 JPG · 不会上传云端或进行真实扫描</p>
                 <input
                   type="file"
@@ -3607,7 +3537,7 @@ function Kyb({
                     <span>
                       <b>{f}</b>
                       <small>
-                        {i === 0 ? "企业注册证明 · 必需" : "关联证明材料 · 可选"} · 本地模拟
+                        {i === 0 ? "企业注册证明 · 必需" : "关联证明材料 · 可选"} · 当前环境文件
                       </small>
                     </span>
                     <Status value="已选择" />
@@ -3675,7 +3605,7 @@ function Kyb({
                   checked={checks[0]}
                   onChange={(e) => setChecks([e.target.checked, checks[1]])}
                 />
-                <span>我确认以上资料真实、准确、完整，并知悉当前仅为原型模拟。</span>
+                <span>我确认已核对以上资料，并知悉当前环境不会提交外部审核服务。</span>
               </label>
               <label className="check">
                 <input
@@ -3705,7 +3635,7 @@ function Kyb({
                 </Button>
               ) : (
                 <Button onClick={submit}>
-                  提交模拟审核
+                  提交认证申请
                   <ShieldCheck size={15} />
                 </Button>
               )}
@@ -3717,41 +3647,13 @@ function Kyb({
   );
 }
 
-function Subscription({
-  state,
-  setState,
-  toast,
-}: {
-  state: AppState;
-  setState: React.Dispatch<React.SetStateAction<AppState>>;
-  toast: (s: string) => void;
-}) {
-  const upgrade = () => {
-    setState((s) => ({
-      ...s,
-      plan: "Standard",
-      planEnd: "2027-11-13",
-      autoRenew: false,
-      activities: [
-        {
-          id: `ACT-${Date.now()}`,
-          time: "刚刚",
-          module: "企业管理",
-          object: "SUBSCRIPTION",
-          action: "模拟升级 Standard",
-          result: "成功",
-        },
-        ...s.activities,
-      ],
-    }));
-    toast("Standard 已模拟激活，不代表生产服务授权");
-  };
+function Subscription({ state }: { state: AppState }) {
   return (
     <div>
       <PageHeader
         eyebrow="PLANS & BILLING"
         title="套餐订阅"
-        description="Standard 升级仅用于本地 Sandbox 演示，不会产生真实扣款。"
+        description="查看当前套餐与可用范围。订阅服务尚未接入，当前页面不会产生扣款。"
       />
       <div className="current-plan">
         <div>
@@ -3760,7 +3662,7 @@ function Subscription({
           <p>
             {state.plan === "Free"
               ? "资产与发行资料准备 · 内部只读预览"
-              : `Mock 演示有效期至 ${state.planEnd || "—"} · 不会自动扣款`}
+              : `有效期至 ${state.planEnd || "—"} · 不会自动扣款`}
           </p>
         </div>
         <Status value={state.plan} />
@@ -3770,7 +3672,7 @@ function Subscription({
           <span>FREE</span>
           <h3>免费开始</h3>
           <p>完成企业认证，建立可审阅的发行准备资料。</p>
-          {["资产 / 权益 / Offering 草稿", "内部只读 Sandbox 预览", "本地文件与版本记录"].map(
+          {["资产 / 权益 / Offering 草稿", "内部只读预览", "文件与版本记录"].map(
             (x) => (
               <div className="feature" key={x}>
                 <Check size={15} />
@@ -3785,9 +3687,9 @@ function Subscription({
         <div className="card plan featured">
           <div className="popular">推荐</div>
           <span>STANDARD</span>
-          <h3>完整业务演示</h3>
-          <p>Mock Standard 演示准入；不会扣款或创建真实订阅。</p>
-          {["企业门户配置与演示预览", "投资者 / 订单 / 资金联动", "Token 与收益受控模拟"].map(
+          <h3>完整业务服务</h3>
+          <p>开放发行及投后相关能力。当前订阅服务尚未接入。</p>
+          {["企业门户配置与预览", "投资者 / 订单 / 资金联动", "Token 与收益记录"].map(
             (x) => (
               <div className="feature" key={x}>
                 <Check size={15} />
@@ -3795,8 +3697,8 @@ function Subscription({
               </div>
             ),
           )}
-          <Button onClick={upgrade} disabled={state.plan === "Standard"}>
-            {state.plan === "Standard" ? "已激活 Standard" : "确认模拟升级"}
+          <Button disabled>
+            {state.plan === "Standard" ? "已激活 Standard" : "订阅服务暂未开放"}
             <ArrowRight size={15} />
           </Button>
         </div>
@@ -3810,10 +3712,10 @@ function Subscription({
             <CreditCard size={17} />
           </span>
           <div>
-            <b>{state.plan === "Standard" ? "Standard 模拟订阅已激活" : "Free 套餐已激活"}</b>
+            <b>{state.plan === "Standard" ? "Standard 已激活" : "Free 套餐已激活"}</b>
             <small>
               {state.plan === "Standard"
-                ? `Sandbox Mock · 演示有效期至 ${state.planEnd}`
+                ? `有效期至 ${state.planEnd}`
                 : "KYB 通过后自动启用"}
             </small>
           </div>
@@ -4190,10 +4092,16 @@ function DemoConsole({
         return { ...next, missing, status: hadPending ? ("Draft" as const) : asset.status };
       });
       const instruments = s.instruments.map((instrument) => {
-        const hadPending = instrument.files?.some((file) => file.status === "待扫描");
+        const hadPending = instrument.files?.some((file) => file.status === "待扫描") || (instrument.spv && [instrument.spv.registrationFile, instrument.spv.assetAuthorityFile, instrument.spv.rightsFile].some(file => file.status === "待扫描"));
         const next = {
           ...instrument,
           files: instrument.files?.map((file) => ({ ...file, status: "可引用" as const })),
+          spv: instrument.spv ? {
+            ...instrument.spv,
+            registrationFile: { ...instrument.spv.registrationFile, status: "可引用" as const },
+            assetAuthorityFile: { ...instrument.spv.assetAuthorityFile, status: "可引用" as const },
+            rightsFile: { ...instrument.spv.rightsFile, status: "可引用" as const },
+          } : undefined,
         };
         const missing = instrumentMissing(
           next,
@@ -4237,7 +4145,7 @@ function DemoConsole({
         ],
       });
     });
-    toast("Mock 文件扫描已完成；请回到详情运行 Asset / Instrument 资料检查");
+    toast("文件状态已更新；请回到详情运行资料检查");
   };
   const verifyPendingWallets = () => {
     if (!state.wallets.some((wallet) => wallet.status === "待验证" || wallet.status === "生成中"))
@@ -4269,9 +4177,9 @@ function DemoConsole({
         queueMicrotask(() => toast("Sandbox 收益证明引用已存在，未重复创建"));
         return current;
       }
-      queueMicrotask(() => toast("Sandbox 收益证明引用已创建；请在上报表单选择并执行 Mock 扫描"));
+      queueMicrotask(() => toast("收益证明引用已添加；请在上报表单选择并核对文件状态"));
       return { ...current, mockEvidenceFiles: [...current.mockEvidenceFiles, {
-        id: "FILE-MOCK-RENT-202612", name: "DEMO_Rental_Income_Statement.pdf",
+        id: "FILE-MOCK-RENT-202612", name: "Rental_Income_Statement_202612.pdf",
         category: "收益依据", status: "待扫描" as const, version: 1,
       }] };
     });
@@ -4294,7 +4202,7 @@ function DemoConsole({
     if (!requireStandard()) return;
     setState(current => {
       const result = step(current);
-      queueMicrotask(() => toast(result.error || (result.changed ? `${title}完成（仅 Sandbox Mock）` : `${title}已有记录，未重复生成`)));
+      queueMicrotask(() => toast(result.error || (result.changed ? "业务状态已更新，请核对对应页面" : "已有记录，未重复生成")));
       if (!result.changed) return current;
       return { ...result.state, mockEvents: [{ id: `EVT-M03-${Date.now()}-${Math.random()}`, offeringId: selectedOfferingId,
         type: title, result: "Sandbox Mock", time: "刚刚", detail: title }, ...result.state.mockEvents] };
@@ -4508,9 +4416,9 @@ function DemoConsole({
                 onClick={() => {
                   setState((s) => ({
                     ...s,
-                    company: { ...companyDemo },
+                    company: Object.fromEntries(Object.entries(companyDemo).map(([key, value]) => [key, s.company?.[key as keyof typeof companyDemo] || value])) as typeof companyDemo,
                     kybStatus: "草稿",
-                    kybFiles: ["DEMO_Business_License.pdf", "DEMO_UBO_Declaration.pdf"],
+                    kybFiles: s.kybFiles.length ? s.kybFiles : ["DEMO_Business_License.pdf", "DEMO_UBO_Declaration.pdf"],
                   }));
                   go("company", "企业资料与 KYB");
                   close();
@@ -4814,7 +4722,7 @@ function DrawerPanel({
   const submitReadiness = (current: Offering) => {
     setState((latest) => {
       const result = submitSandboxIssuance(latest, current.id, declarationFor === current.id, new Date().toISOString());
-      queueMicrotask(() => toast(result.error || "Sandbox 发行任务已提交；请在独立测试控制区执行并查询结果"));
+      queueMicrotask(() => toast(result.error || "发行任务已提交，请等待并查询原任务结果"));
       return result.state;
     });
   };
@@ -4936,7 +4844,7 @@ function DrawerPanel({
     if (current.eventType === "租金收益" && current.reportId) {
       setState(latest => {
         const result = confirmRentBatch(latest, current.id);
-        queueMicrotask(() => toast(result.error || (result.changed ? "住宅租金批次已确认；下一步在测试控制区逐笔 Mock 支付" : "该批次已确认，未重复操作")));
+        queueMicrotask(() => toast(result.error || (result.changed ? "住宅租金批次已确认；请等待并核对逐笔付款结果" : "该批次已确认，未重复操作")));
         return result.state;
       });
       return;
@@ -4944,7 +4852,7 @@ function DrawerPanel({
     if (current.debtScheduleId) {
       setState(latest => {
         const result = confirmDebtBatch(latest, current.id);
-        queueMicrotask(() => toast(result.error || (result.changed ? "债权批次已确认；下一步在测试控制区逐笔 Mock 支付" : "该批次已确认")));
+        queueMicrotask(() => toast(result.error || (result.changed ? "债权批次已确认；请等待并核对逐笔付款结果" : "该批次已确认")));
         return result.state;
       });
       return;
@@ -4971,7 +4879,7 @@ function DrawerPanel({
         `不能确认分配：${current.blockedReason || "Record Date 没有有效持有人或权益快照"}`,
       );
     if (current.proofFile && current.proofFile.status !== "可引用")
-      return toast("收益依据文件尚未完成 Mock 扫描");
+      return toast("收益依据文件尚未完成核验");
     if (current.eventType === "租金收益" && !current.proofFile)
       return toast("不能确认分配：缺少实际租金收入证明");
     if (current.status === "待注资" || current.status === "支付完成")
@@ -5007,7 +4915,7 @@ function DrawerPanel({
       <aside className={`drawer ${inline ? "inline" : ""}`}>
         <div className="drawer-head">
           <div>
-            <div className="eyebrow">RWA ISSUER · DEMO</div>
+            <div className="eyebrow">RWA ISSUER</div>
             <h2>{titleMap[drawer.type] || "业务详情"}</h2>
           </div>
           <button onClick={requestClose}>
@@ -5021,7 +4929,7 @@ function DrawerPanel({
               <div className="eyebrow">对象未找到</div>
               <h3>无法加载此业务对象</h3>
               <p>
-                ID「{drawer.id || "Unknown"}
+                编号「{drawer.id || "待核实"}
                 」不存在、已失效或不属于当前企业。系统没有将您静默返回工作台。
               </p>
               <Button onClick={close}>返回对应列表</Button>
@@ -5060,7 +4968,7 @@ function DrawerPanel({
             />
           )}
           {drawer.type === "instrument-create" && (
-            <CreateInstrument state={state} setState={setState} close={close} toast={toast} />
+            <CreateInstrument state={state} setState={setState} close={close} toast={toast} preferredAssetId={drawer.id} existing={state.instruments.find(item => item.id === drawer.id)} />
           )}
           {drawer.type === "offering-create" && (
             <CreateOffering state={state} setState={setState} close={close} toast={toast} preferredAssetId={drawer.id} />
@@ -5080,7 +4988,7 @@ function DrawerPanel({
               <DetailHero title={asset.name} id={asset.code} status={asset.status} />
               <div className="detail-grid">
                 <D label="资产类别" value={`${asset.category} / ${asset.subtype}`} />
-                <D label="约定价格 / 债权规模" value={formatU(assetAgreedValueU(asset))} />
+                <D label="约定价格 / 债权规模" value={asset.subtype === "住宅物业" ? formatResidentialMoney(asset, "agreedPrice") : formatU(assetAgreedValueU(asset))} />
                 <D label="第三方评估价值" value={assetAppraisalLabel(asset)} />
                 <D label="所在地区" value={asset.location || "不适用"} />
                 <D
@@ -5106,16 +5014,16 @@ function DrawerPanel({
                     <D label="权利性质" value={String(asset.details.rightNature || "未填写")} />
                     <D
                       label="资产约定价格"
-                      value={`¥${Number(asset.details.agreedPriceCny || 0).toLocaleString()}`}
+                      value={formatResidentialMoney(asset, "agreedPrice")}
                     />
                     <D
                       label="第三方评估"
-                      value={`¥${Number(asset.details.appraisalCny || 0).toLocaleString()}`}
+                      value={formatResidentialMoney(asset, "appraisal")}
                     />
                     <D label="评估机构" value={String(asset.details.appraiser || "未填写")} />
                     <D
                       label="合同月租金"
-                      value={`¥${Number(asset.details.monthlyRentCny || 0).toLocaleString()} / 月`}
+                      value={`${formatResidentialMoney(asset, "monthlyRent")} / 月`}
                     />
                     <D
                       label="租赁期间"
@@ -5154,9 +5062,14 @@ function DrawerPanel({
                   </p>
                 </Section>
               )}
+              <Section title="投资者公开字段预览（隔离）">
+                <p className="body-copy">仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。</p>
+                <div className="detail-grid">{publicAssetFacts(asset).map(fact => <D key={fact.key} label={fact.label} value={fact.value} />)}</div>
+                {!publicAssetFacts(asset).length && <p className="body-copy">暂无获准公开的资产字段；缺失内容保持未披露。</p>}
+              </Section>
               <Section title="权属与估值">
                 <p className="body-copy">
-                  文件由用户在本地选择，只有内部 Mock 扫描事件完成后才可用于 Ready 检查。
+                  文件由用户选择；完成文件核验后才能用于资料就绪检查。当前环境不会上传原件到正式文件服务。
                 </p>
                 {asset.files?.length ? (
                   asset.files.map((file) => (
@@ -5207,7 +5120,7 @@ function DrawerPanel({
                     go("assets", "发行管理");
                   }}
                 />
-                {!state.instruments.some((item) => item.assetId === asset.id) && asset.status === "Ready" && (
+                {!state.instruments.some((item) => item.assetId === asset.id) && (asset.status === "Ready" || (asset.assetSchemaVersion === 2 && asset.status === "Draft" && !closedLoopSubtype(asset.subtype))) && (
                   <Button onClick={() => setDrawer({ type: "instrument-create", id: asset.id })}>配置该资产的权益结构</Button>
                 )}
                 {state.instruments.some((item) => item.assetId === asset.id && item.status === "Ready") && (
@@ -5269,18 +5182,30 @@ function DrawerPanel({
                     value={`${ins.terms?.startDate || "—"} 至 ${ins.terms?.maturityDate || "—"}`}
                   />
                   <D
-                    label={ins.type === "债权" ? "固定年利率" : "收益参与比例"}
+                    label={ins.type === "债权" ? "固定年利率" : ins.type === "股权" ? "股份类别与数量" : "收益参与比例"}
                     value={
                       ins.type === "债权"
                         ? `${ins.terms?.annualRate || "—"}%`
-                        : `${ins.terms?.participationRate || "—"}%`
+                        : ins.type === "股权" ? `${ins.terms?.shareClass || "待核实"} · ${ins.terms?.shareCount || "待核实"} 股`
+                          : `${ins.terms?.participationRate || "—"}%`
                     }
                   />
-                  <D label="分配 / 付息频率" value={String(ins.terms?.frequency || "未填写")} />
+                  {ins.type === "股权" ? <D label="股息安排" value={String(ins.terms?.dividendRights || "以权益文件为准")} /> : <D label="分配 / 付息频率" value={String(ins.terms?.frequency || "未填写")} />}
+                  {ins.type === "股权" && <><D label="表决权" value={String(ins.terms?.votingRights || "待核实")} /><D label="退出与锁定" value={String(ins.terms?.exitArrangement || "待核实")} /></>}
+                  {ins.type === "收益参与权" && <D label="可分配收益口径" value={String(ins.terms?.distributableBasis || "待核实")} />}
+                  <D label="Token 与法律权益映射" value={String(ins.terms?.tokenLegalMapping || "历史版本待核实")} />
                 </div>
                 <p className="body-copy">
                   {String(ins.terms?.rightsDescription || "尚未填写权利描述")}
                 </p>
+              </Section>
+              <Section title="SPV 与法律主体">
+                <p className="body-copy">{ins.spvMode === "不涉及" ? "本权益结构不涉及 SPV。" : ins.spvMode === "已有SPV" ? "引用已有 SPV，以下关系以可引用的法律文件为准。" : "历史权益版本未记录 SPV 关系，状态待核实。"}</p>
+                {ins.spvMode === "已有SPV" && ins.spv && <div className="detail-grid">
+                  <D label="SPV 法定名称" value={ins.spv.legalName} /><D label="注册地区" value={ins.spv.jurisdiction} />
+                  <D label="注册编号" value={ins.spv.registrationNumber} /><D label="发行中角色" value={spvRoles(ins.spv).join("、") || "待核实"} />
+                  <D label="与底层资产关系" value={ins.spv.assetRelationship} /><D label="与发行企业关系" value={ins.spv.issuerRelationship} />
+                </div>}
               </Section>
               <Section title="版本守卫">
                 <p className="body-copy">
@@ -5309,13 +5234,15 @@ function DrawerPanel({
                   <ClipboardCheck size={15} />
                   完成权益检查
                 </Button>
+                {ins.status === "Draft" && !state.offerings.some(item => item.instrumentId === ins.id) && <Button variant="secondary" onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>继续编辑权益草稿</Button>}
+                {state.offerings.some(item => item.instrumentId === ins.id) && <p className="body-copy">该权益版本已被发行方案引用，不能原地修改法律条款。</p>}
               </Section>
             </>
           )}
           {off && drawer.type === "issuance-readiness" && (
             <>
-              <DetailHero title={off.name} id={`${off.id} · 发行准备`} status={off.publicationStatus || issuanceTask?.status || (off.confirmed ? "方案已确认" : "方案未确认")} />
-              <div className="info-note"><FileText size={17} /><p>当前为 Sandbox 模拟发行。确认快照固定 Asset、Instrument、Project、钱包和文件引用；此处的合约、发布和认购状态均不代表真实链上或真实收款。</p></div>
+              <DetailHero title={off.name} id={`${off.id} · 发行准备`} status={off.publicationStatus?.replace(/^Sandbox /, "") || issuanceTask?.status || (off.confirmed ? "方案已确认" : "方案未确认")} />
+              <div className="info-note"><FileText size={17} /><p>确认快照固定资产、权益、项目、钱包和文件引用；当前环境的合约、发布和认购状态均不代表真实链上执行或真实收款。</p></div>
               {!off.confirmed && <div className="banner warning">请先在 Offering 详情完成内部发行确认。</div>}
               {off.confirmed && !off.confirmationSnapshot && <div className="banner warning">旧版已确认记录缺少历史确认快照；已保留原记录，需核对版本证据后才能继续执行。</div>}
               <Section title="发行对象与固定引用">
@@ -5354,21 +5281,21 @@ function DrawerPanel({
                   </div>
                 ))}
               </Section>
-              <Section title="责任确认与 Sandbox 发行">
-                <p className="body-copy">当前企业账号须确认发行资料、风险披露和模拟执行责任。发行任务提交后，在“内部 Mock 控制台”执行并核验原任务；Unknown 不得重新提交。</p>
-                <label className="field"><span><input type="checkbox" checked={declarationFor === off.id} onChange={(event) => setDeclarationFor(event.target.checked ? off.id : "")} /> 我已阅读并确认本期发行资料、风险披露及 Sandbox 模拟执行责任</span></label>
+              <Section title="责任确认与发行">
+                <p className="body-copy">当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。</p>
+                <label className="field"><span><input type="checkbox" checked={declarationFor === off.id} onChange={(event) => setDeclarationFor(event.target.checked ? off.id : "")} /> 我已阅读并确认本期发行资料、风险披露及发行责任</span></label>
                 <Button onClick={() => submitReadiness(off)} disabled={!!issuanceTask || !!publication || !readinessReport || readinessStale || !readinessReport.groups.every((item) => item.passed) || declarationFor !== off.id}>确认并发起发行</Button>
                 <div className="detail-grid">
                   <D label="执行任务" value={issuanceTask ? `${issuanceTask.id} · ${issuanceTask.status}` : "未发起"} />
-                  <D label="Sandbox 发布" value={off.publicationStatus || "未发布"} />
-                  <D label="Contract" value={off.contractStatus || "未申请"} />
+                  <D label="发布状态" value={off.publicationStatus?.replace(/^Sandbox /, "") || "未发布"} />
+                  <D label="合约状态" value={off.contractStatus?.replace(/^模拟/, "") || "未申请"} />
                   <D label="Token" value={off.tokenIssuanceStatus || "未发行"} />
-                  <D label="认购销售" value={off.subscriptionStatus || "未开放"} />
-                  <D label="Sandbox 测试日期" value={state.sandboxClock || "未设置"} />
+                  <D label="认购销售" value={off.subscriptionStatus?.replace(/^Sandbox /, "") || "未开放"} />
+                  <D label="当前业务日期" value={state.sandboxClock || "未设置"} />
                   <D label="发布快照" value={publication?.id || "无"} />
                 </div>
                 {issuanceTask?.reason && <div className="banner warning">{issuanceTask.reason}</div>}
-                <p className="body-copy">{!issuanceTask ? "下一步：完成七组检查并由本人确认责任声明。" : issuanceTask.status === "已提交" ? "下一步：打开内部 Mock 控制台，执行该已提交任务。" : issuanceTask.status === "执行中" || issuanceTask.status === "Unknown" ? "下一步：在内部 Mock 控制台记录或查询原任务结果。" : issuanceTask.status === "失败" ? "执行失败；保留原任务和原因，待人工核对。" : off.subscriptionStatus === "Sandbox 认购中" ? "Sandbox 认购窗口已开放。" : "模拟发布已完成；请在测试控制区核对认购时间窗口。"}</p>
+                <p className="body-copy">{!issuanceTask ? "下一步：完成七组检查并由本人确认责任声明。" : issuanceTask.status === "已提交" ? "发行任务已提交，等待执行结果。" : issuanceTask.status === "执行中" || issuanceTask.status === "Unknown" ? "请查询原任务结果；结果未知时不要重复提交。" : issuanceTask.status === "失败" ? "执行失败；保留原任务和原因，待人工核对。" : off.subscriptionStatus === "Sandbox 认购中" ? "认购窗口已开放。" : "发布已完成；请核对认购时间窗口。"}</p>
                 <Button variant="secondary" onClick={() => setDrawer({ type: "offering-detail", id: off.id })}>返回 Offering 详情</Button>
               </Section>
             </>
@@ -5386,12 +5313,16 @@ function DrawerPanel({
                   )
                   .reduce((sum, payment) => sum + payment.received, 0);
                 const target = off.tokens * off.price;
+                const previewAsset = off.confirmationSnapshot?.asset || state.assets.find(item => item.id === off.assetId);
+                const previewInstrument = off.confirmationSnapshot?.instrument || state.instruments.find(item => item.id === off.instrumentId);
+                const previewReturn = off.confirmationSnapshot?.returnDisclosure || off.returnDisclosure;
+                const previewFiles = [...(previewAsset?.files || []), ...(previewInstrument?.files || []), ...(off.confirmationSnapshot?.disclosureFiles || off.disclosureFiles || [])].filter(authorizedPublicFile);
                 return (
                   <>
                     <DetailHero
                       title={off.name}
                       id={`${off.id} · ${off.round}`}
-                      status={off.subscriptionStatus || off.status}
+                      status={off.subscriptionStatus?.replace(/^Sandbox /, "") || off.status}
                     />
                     <div className="detail-grid">
                       <D label="Token 发行份数" value={off.tokens.toLocaleString()} />
@@ -5401,10 +5332,10 @@ function DrawerPanel({
                       <D label="剩余募集金额" value={formatU(Math.max(0, target - raised))} />
                       <D label="最低认购" value={formatU(off.minimum || 0)} />
                       <D label="时区" value="UTC+8" />
-                      <D label="模拟合约" value={off.contractStatus || "未申请"} />
-                      <D label="Sandbox 发布" value={off.publicationStatus || "未发布"} />
+                      <D label="合约状态" value={off.contractStatus?.replace(/^模拟/, "") || "未申请"} />
+                      <D label="发布状态" value={off.publicationStatus?.replace(/^Sandbox /, "") || "未发布"} />
                       <D label="Token" value={off.tokenIssuanceStatus || "未发行"} />
-                      {off.publicationStatus === "Sandbox 已发布" && <D label="Sandbox 测试日期" value={state.sandboxClock || "未设置"} />}
+                      {off.publicationStatus === "Sandbox 已发布" && <D label="当前业务日期" value={state.sandboxClock || "未设置"} />}
                     </div>
                     {off.summary && (
                       <div className="info-note">
@@ -5412,6 +5343,24 @@ function DrawerPanel({
                         <p>{off.summary}</p>
                       </div>
                     )}
+                    <Section title="投资者视角 · 最终发布预览">
+                      <p className="body-copy">{off.confirmed ? "以下使用已确认的固定版本。" : "以下为草稿预览；确认后才会冻结版本。"} 当前环境展示不代表真实发行或上架。</p>
+                      <div className="detail-grid">
+                        <D label="项目及资产" value={`${off.name} · ${previewAsset?.name || "待核实"}`} />
+                        <D label="权益类型" value={previewInstrument?.type || "待核实"} />
+                        <D label="核心回报指标" value={previewReturn && previewReturn.kind !== "未提供" ? `${previewReturn.kind} ${previewReturn.minPercent}${typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}% · 非承诺` : previewInstrument?.type === "债权" ? `合同固定年利率 ${previewInstrument.terms?.annualRate || "待核实"}% · 非保证兑付` : "未提供预期年化"} />
+                        <D label="每份价格 / 最低认购" value={`${formatU(off.price)} / ${formatU(off.minimum || 0)}`} />
+                        <D label="权益期限" value={`${previewInstrument?.terms?.startDate || "待核实"} 至 ${previewInstrument?.terms?.maturityDate || previewInstrument?.terms?.termArrangement || "待核实"}`} />
+                        <D label="分配 / 付息周期" value={String(previewInstrument?.terms?.frequency || previewInstrument?.terms?.dividendRights || "以权益文件为准")} />
+                        <D label="SPV" value={previewInstrument?.spvMode === "不涉及" ? "不涉及 SPV" : previewInstrument?.spv?.legalName || "待核实"} />
+                        <D label="法律权利主体" value={String(previewInstrument?.terms?.shareIssuer || previewInstrument?.terms?.responsibleParty || "待核实")} />
+                        <D label="退出 / 偿还" value={String(previewInstrument?.terms?.exitArrangement || previewInstrument?.terms?.repayment || previewInstrument?.terms?.expiryArrangement || "以权益文件为准")} />
+                      </div>
+                      {previewReturn && previewReturn.kind !== "未提供" && <p className="body-copy">测算期间：{previewReturn.period}；价格依据：{formatU(previewReturn.priceAtCalculation)}；风险：{previewReturn.risks}</p>}
+                      <p className="body-copy">已授权公开文件：{previewFiles.length ? previewFiles.map(file => `${file.name} v${file.version}`).join("、") : "暂无；不能确认新版披露"}</p>
+                      {publication && off.disclosureSchemaVersion === 2 && <Button variant="secondary" onClick={() => { try { const dto = buildPublishedOfferingDisclosure(publication); const blob = new Blob([JSON.stringify(dto, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${off.id}-published-disclosure-v1.1.json`; anchor.click(); URL.revokeObjectURL(url); toast("已从本次发布快照导出公开披露文件"); } catch (error) { toast(error instanceof Error ? error.message : "披露导出失败"); } }}>导出已发布披露数据 JSON</Button>}
+                      {publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(localStorage, window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(localStorage, publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? '上架申请已提交，等待平台审核' : '本次发布的上架申请已存在或资料不完整')}>申请总投资者平台上架</Button>}
+                    </Section>
                     <Section title="发行时间">
                       <div className="timeline-simple">
                         <span>
@@ -5462,7 +5411,7 @@ function DrawerPanel({
                             : "未上传"
                         }
                         onClick={() =>
-                          toast("发行披露文件只能通过创建/编辑草稿选择，并由 Mock 控制台扫描")
+                          toast("发行披露文件只能通过创建或编辑草稿选择；文件完成核验后才可引用")
                         }
                       />
                     </Section>
@@ -5506,7 +5455,7 @@ function DrawerPanel({
                     <div className="info-note">
                       <AlertCircle size={17} />
                       <p>
-                        <b>受控演示提示</b>
+                        <b>当前环境提示</b>
                         <br />
                         即使 Standard 有效，公开发行、支付、法律登记与链上交易仍未接入生产服务。
                       </p>
@@ -5518,14 +5467,14 @@ function DrawerPanel({
           )}
           {investor && (
             <>
-              <DetailHero title={investor.name} id={investor.id} status={investor.kyc} />
+              <DetailHero title={investor.name} id={investor.id} status={investor.kyc === "Unknown" ? "待核实" : investor.kyc} />
               <div className="privacy">
                 <LockKeyhole size={18} />
                 <p>身份信息由平台统一管理，Issuer 仅查看获授权脱敏字段。</p>
               </div>
               <div className="detail-grid">
                 <D label="投资者类型" value={investor.type} />
-                <D label="KYC 状态" value={investor.kyc} />
+                <D label="KYC 状态" value={investor.kyc === "Unknown" ? "待核实" : investor.kyc} />
                 <D label="关联 Offering" value={`${investor.offeringIds.length} 个`} />
                 <D
                   label="关联订单"
@@ -5537,7 +5486,7 @@ function DrawerPanel({
                   {investor.kyc === "有效通过"
                     ? "当前 KYC 有效；是否可认购仍需检查 Offering 规则、合同与容量。"
                     : investor.kyc === "Unknown"
-                      ? "平台 KYC 状态暂无法确认，不可直接重试或允许认购。"
+                      ? "平台 KYC 状态暂无法确认，请查询原申请；当前不可认购。"
                       : "需由投资者本人在平台侧完成后续动作，Issuer 不可代为修改。"}
                 </p>
               </Section>
@@ -5561,11 +5510,11 @@ function DrawerPanel({
               <div className="detail-grid">
                 <D
                   label="投资者"
-                  value={`${state.investors.find((i) => i.id === order.investorId)?.name || "Unknown"} · ${order.investorId}`}
+                  value={`${state.investors.find((i) => i.id === order.investorId)?.name || "投资者待核实"} · ${order.investorId}`}
                 />
                 <D
                   label="所属 Offering"
-                  value={`${state.offerings.find((offering) => offering.id === order.offeringId)?.name || "Unknown"} · ${order.offeringId}`}
+                  value={`${state.offerings.find((offering) => offering.id === order.offeringId)?.name || "发行项目待核实"} · ${order.offeringId}`}
                 />
                 <D
                   label="申请 / 确认数量"
@@ -5675,13 +5624,13 @@ function DrawerPanel({
               <div className="detail-grid">
                 <D
                   label="投资者"
-                  value={`${state.investors.find((investor) => investor.id === holder.investorId)?.name || "Unknown"} · ${holder.investorId}`}
+                  value={`${state.investors.find((investor) => investor.id === holder.investorId)?.name || "投资者待核实"} · ${holder.investorId}`}
                 />
                 <D
                   label="所属 Offering"
-                  value={`${state.offerings.find((offering) => offering.id === holder.offeringId)?.name || "Unknown"} · ${holder.offeringId}`}
+                  value={`${state.offerings.find((offering) => offering.id === holder.offeringId)?.name || "发行项目待核实"} · ${holder.offeringId}`}
                 />
-                <D label="持仓状态" value={holder.registration} />
+                <D label="持仓状态" value={holder.registration === "模拟已清偿" ? "已清偿" : holder.registration} />
                 <D label="来源订单" value={holder.orderId} />
               </div>
               <Section title="业务锁仓">
@@ -5734,7 +5683,7 @@ function DrawerPanel({
                 {state.investorIncomes.filter(income => income.holderId === holder.id).map(income => <p className="body-copy" key={income.id}>{income.id} · {income.batchId} · {formatU6(income.amount)} · {income.status} · {income.at}</p>)}
                 {state.distributionPayments.filter(payment => payment.holderId === holder.id && payment.status === "已支付"
                   && state.distributions.some(batch => batch.id === payment.batchId && batch.eventType === "债权本金"))
-                  .map(payment => <p className="body-copy" key={payment.id}>{payment.id} · {payment.batchId} · {formatU6(payment.amount)} · Sandbox 模拟本金到账 · {payment.at}</p>)}
+                  .map(payment => <p className="body-copy" key={payment.id}>{payment.id} · {payment.batchId} · {formatU6(payment.amount)} · 本金付款记录 · {payment.at}</p>)}
                 <p className="body-copy">
                   累计收益仅包含实际支付的利息和租金，不包含已偿还本金。历史仅来自当前订单、Token
                   操作和收益批次。
@@ -5763,7 +5712,7 @@ function DrawerPanel({
                 <div className="detail-grid">
                   <D label="网络 / 资产" value="OP Mainnet / USDT" />
                   <D label="记录时间" value={payment.time} />
-                  <D label="来源" value="模拟链监听" />
+                  <D label="来源" value="网络结果记录" />
                   <D label="最终匹配" value={payment.status === "最终匹配" ? "是" : "否"} />
                 </div>
               </Section>
@@ -5777,7 +5726,7 @@ function DrawerPanel({
             <>
               <DetailHero title={token.id} id={token.tx} status={token.status} />
               <div className="detail-grid">
-                <D label="操作类型" value={token.operation} />
+                <D label="操作类型" value={token.operation.replace(/模拟/g, "")} />
                 <D label="Token 数量" value={token.amount.toLocaleString()} />
                 <D label="来源订单" value={token.orderId} />
                 <D label="事件时间" value={token.time} />
@@ -5805,8 +5754,8 @@ function DrawerPanel({
               <div className="banner warning">
                 <AlertCircle size={17} />
                 <div>
-                  <b>模拟链上记录</b>
-                  <p>交易标识为虚构演示内容，不代表真实链部署或资产交付。</p>
+                  <b>网络结果记录</b>
+                  <p>当前环境交易标识尚未经正式链上服务核验，不代表真实链部署或资产交付。</p>
                 </div>
               </div>
             </>
@@ -5816,7 +5765,12 @@ function DrawerPanel({
               <DetailHero title={wallet.name} id={wallet.id} status={wallet.status} />
               <div className="address full">
                 {wallet.address}
-                <button onClick={() => toast("演示钱包地址已复制")}>
+                <button aria-label="复制钱包地址" onClick={() => {
+                  if (!navigator.clipboard?.writeText) { toast("当前浏览器无法复制，请手动选择地址"); return; }
+                  void navigator.clipboard.writeText(wallet.address)
+                    .then(() => toast("钱包地址已复制"))
+                    .catch(() => toast("复制失败，请手动选择地址"));
+                }}>
                   <Copy size={14} />
                 </button>
               </div>
@@ -5842,7 +5796,7 @@ function DrawerPanel({
                 <strong>{formatU6(dist.gross)}</strong>
                 <small>Record Date · {dist.recordDate}</small>
               </div>
-              {dist.calculationStatus && <div className="detail-grid"><D label={dist.reportId ? "租金上报" : "债权计划"} value={dist.reportId || dist.debtScheduleId || "—"} /><D label="固定持有人快照" value={dist.holderSnapshotId || "缺失"} /><D label="计算状态" value={dist.calculationStatus} /><D label="支付状态" value={dist.paymentStatus || "未发起"} /></div>}
+              {dist.calculationStatus && <div className="detail-grid"><D label={dist.reportId ? "租金上报" : "债权计划"} value={dist.reportId || dist.debtScheduleId || "—"} /><D label="固定持有人快照" value={dist.holderSnapshotId || "缺失"} /><D label="计算状态" value={dist.calculationStatus} /><D label="支付安排" value={dist.paymentMethod === "claim" ? "投资者领取" : "直接支付"} /><D label={dist.paymentMethod === "claim" ? "备付状态" : "支付状态"} value={dist.paymentMethod === "claim" ? dist.fundingStatus || "未备付" : dist.paymentStatus || "未发起"} /></div>}
               {dist.eventType === "债权利息" && dist.dayCountBasis && (
                 <div className="detail-grid">
                   <D label="计息口径" value={dist.dayCountBasis} />
@@ -5862,6 +5816,7 @@ function DrawerPanel({
               <Section title="分配试算">
                 {(dist.items || []).map((line) => {
                   const h = state.holders.find((holder) => holder.id === line.holderId);
+                  const claimPayment = dist.paymentMethod === "claim" ? state.distributionPayments.find(payment => payment.batchId === dist.id && payment.holderId === line.holderId && payment.intentId === `claim:${line.claimRequestId}`) : undefined;
                   return (
                     <div className="split-row" key={line.holderId}>
                       <span>
@@ -5869,6 +5824,7 @@ function DrawerPanel({
                         <small>
                           {h?.id} · {line.basis.toLocaleString()} 权益单位 · {line.status}
                         </small>
+                        {dist.paymentMethod === "claim" && <small>原领取请求：{line.claimRequestId || "尚未发起"} · 结果：{line.claimState || "待领取"} · 付款记录：{claimPayment?.id || "未生成"}</small>}
                       </span>
                       <b>{formatU6(line.amount)}</b>
                     </div>
@@ -5884,12 +5840,12 @@ function DrawerPanel({
                   <Button variant="secondary" onClick={() => setConfirmAction("distribution")} disabled={dist.status === "已确认" || dist.status === "支付完成"}>
                     确认合法批次
                   </Button>
-                  <Button disabled>付款由 Mock 控制台执行</Button>
+                  <Button disabled>{dist.paymentMethod === "claim" ? "等待备付与投资者领取" : "等待付款服务结果"}</Button>
                 </div>
               </Section>
               <div className="info-note">
                 <AlertCircle size={17} />
-                <p>分配金额为可解释的模拟计算，不代表真实资金清偿。</p>
+                <p>当前环境的分配金额供核对，不代表真实资金清偿。</p>
               </div>
             </>
           )}
@@ -5913,7 +5869,7 @@ function DrawerPanel({
             <p>
               {confirmAction === "offering"
                 ? "系统将检查企业认证、套餐、资产与权益资料、容量、收款钱包和披露文件，并冻结本期引用。该操作不会自动部署、收款或 Mint。"
-                : "系统将固定当前 Record Date 的有效持有人快照和候选应付明细。确认不等于已支付，付款仍只能在内部 Mock 控制台执行。"}
+                : "系统将固定当前 Record Date 的有效持有人快照和候选应付明细。确认不等于已支付，须等待付款结果。"}
             </p>
             <div className="confirm-object">
               {confirmAction === "offering"
@@ -5999,10 +5955,11 @@ function CreateAsset({
     category: existing?.category || "房地产",
     subtype: existing?.subtype || "住宅物业",
     location: existing?.location || state.company?.country || "",
-    details: Object.fromEntries(
+    details: normalizedResidentialDetails(Object.fromEntries(
       Object.entries(existing?.details || {}).map(([key, value]) => [key, String(value)]),
-    ) as Record<string, string>,
+    ) as Record<string, string>),
     files: existing?.files?.map((file) => ({ ...file })) || ([] as BusinessFile[]),
+    publicFields: existing?.publicFields || ([] as string[]),
   });
   const setDetail = (key: string, value: string) =>
     setForm((current) => ({ ...current, details: { ...current.details, [key]: value } }));
@@ -6031,18 +5988,21 @@ function CreateAsset({
     const a: Asset = {
       id,
       name: form.name,
-      code: existing?.code || `AST-DEMO-${id.slice(4)}`,
+      code: existing?.code || `AST-${id.slice(4)}`,
       category: form.category,
       subtype: form.subtype,
       value:
         form.subtype === "住宅物业"
-          ? Number(form.details.agreedPriceCny || 0) / 8
+          ? 0
           : Number(form.details.outstanding || form.details.valuation || 0),
       status: "Draft",
       updated: "刚刚",
       location: form.location,
       address: form.details.address,
       details: { ...form.details },
+      publicFields: [...form.publicFields],
+      assetSchemaVersion: 2,
+      moneySchemaVersion: form.subtype === "住宅物业" ? 1 : undefined,
       files: form.files,
       version: existing ? (existing.version || 1) + 1 : 1,
     };
@@ -6072,82 +6032,8 @@ function CreateAsset({
       });
     });
   };
-  const fillCase = () => {
-    if (form.name && !confirm("当前已有输入。仅填充空字段并保留现有内容？")) return;
-    const debt = form.subtype === "单笔企业借款债权";
-    const currentEntity = state.company?.name || "";
-    const sample = debt
-      ? {
-          contractNumber: "DEMO-LOAN-2026-001",
-          signedDate: "2026-10-01",
-          creditor: currentEntity,
-          debtor: "华北物流科技有限公司（示例）",
-          principal: "400000",
-          outstanding: "400000",
-          annualRate: "12",
-          interestStart: "2026-12-01",
-          maturity: "2028-12-01",
-          repayment: "到期一次还本",
-          performance: "正常履约",
-          guarantee: "无",
-          restriction: "无",
-          valuation: "400000",
-          valuationDate: "2026-10-01",
-        }
-      : {
-          address: "北京市朝阳区建国路虚构测试小区1号楼1201室",
-          propertyLayout: "两室一厅一卫",
-          area: "80",
-          use: "普通住宅",
-          occupancy: "已出租",
-          owner: currentEntity,
-          rightNature: "所有权（仅演示，尚未经核验）",
-          relation: "同一主体",
-          agreedPriceCny: "2000000",
-          appraisalCny: "1900000",
-          appraisalDate: "2026-10-31",
-          appraiser: "北京示例不动产评估有限公司（虚构）",
-          monthlyRentCny: "8000",
-          frequency: "按月",
-          leaseStart: "2026-10-01",
-          leaseEnd: "2027-09-30",
-          operator: currentEntity,
-        };
-    setForm((current) => ({
-      ...current,
-      name: current.name || (debt ? "华北物流企业借款债权" : "北京朝阳住宅租金收益项目"),
-      location: current.location || state.company?.country || "中国",
-      details: Object.fromEntries(
-        Object.entries(sample).map(([key, value]) => [key, current.details[key] || value]),
-      ),
-    }));
-    toast("已填充明确标记的示例空字段；现有手工内容未覆盖，证明文件仍需选择");
-  };
   const residential = form.subtype === "住宅物业";
   const debt = form.subtype === "单笔企业借款债权";
-  const mockFileNames: Record<string, string> = {
-    权属证明: "DEMO_Property_Ownership.pdf",
-    估值依据: debt ? "DEMO_Debt_Valuation.pdf" : "DEMO_Property_Appraisal.pdf",
-    租赁合同: "DEMO_Rental_Agreement.pdf",
-    房产图片: "DEMO_Property_Image.jpg",
-    借款合同: "DEMO_Loan_Agreement.pdf",
-    债权证明: "DEMO_Debt_Ownership.pdf",
-    余额证明: "DEMO_Outstanding_Balance.pdf",
-  };
-  const addMockFile = (category: string) =>
-    setForm((current) => ({
-      ...current,
-      files: [
-        ...current.files.filter((file) => file.category !== category),
-        {
-          id: `FILE-MOCK-${Date.now()}-${category}`,
-          name: mockFileNames[category] || `DEMO_${category}.pdf`,
-          category,
-          status: "待扫描",
-          version: 1,
-        },
-      ],
-    }));
   const upload = (label: string, category: string, required = true) => (
     <div className="field file-upload-field">
       <span>
@@ -6159,9 +6045,6 @@ function CreateAsset({
           accept=".pdf,.png,.jpg,.jpeg"
           onChange={(e) => addFiles(category, e.target.files)}
         />
-        <Button variant="secondary" onClick={() => addMockFile(category)}>
-          模拟添加文件
-        </Button>
       </div>
       <small>{form.files.find((file) => file.category === category)?.name || "尚无文件记录"}</small>
     </div>
@@ -6181,7 +6064,7 @@ function CreateAsset({
         <Sparkles size={17} />
         <p>
           V1
-          支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种模板。“填充示例”只补空字段，法定主体读取当前企业且不会覆盖手工修改。
+          支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种资料模板。请按实际文件填写，尚未开放发行闭环的模板只能保存草稿。
         </p>
       </div>
       <label className="field">
@@ -6192,13 +6075,15 @@ function CreateAsset({
             setForm({
               ...form,
               category: e.target.value,
-              subtype: e.target.value === "房地产" ? "住宅物业" : "单笔企业借款债权",
+              subtype: e.target.value === "房地产" ? "住宅物业" : e.target.value === "企业股权" ? "非上市企业普通股权" : "单笔企业借款债权",
               details: {},
               files: [],
+              publicFields: [],
             })
           }
         >
           <option>房地产</option>
+          <option>企业股权</option>
           <option>债权与应收款</option>
         </select>
       </label>
@@ -6215,6 +6100,8 @@ function CreateAsset({
               <option>商业商铺</option>
               <option>工业园/仓储物流物业</option>
             </>
+          ) : form.category === "企业股权" ? (
+            <option>非上市企业普通股权</option>
           ) : (
             <option>单笔企业借款债权</option>
           )}
@@ -6318,21 +6205,23 @@ function CreateAsset({
           </div>
           <div className="fields two">
             <label className="field">
-              <span>资产约定价格（人民币）*</span>
+              <span>资产约定价格 *</span>
               <input
                 type="number"
-                value={form.details.agreedPriceCny || ""}
-                onChange={(e) => setDetail("agreedPriceCny", e.target.value)}
+                value={form.details.agreedPriceAmount ?? ""}
+                onChange={(e) => setDetail("agreedPriceAmount", e.target.value)}
               />
             </label>
+            <label className="field"><span>资产约定价格币种 *</span><select value={form.details.agreedPriceCurrency || ""} onChange={(e) => setDetail("agreedPriceCurrency", e.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
             <label className="field">
-              <span>第三方评估（人民币）*</span>
+              <span>第三方评估金额 *</span>
               <input
                 type="number"
-                value={form.details.appraisalCny || ""}
-                onChange={(e) => setDetail("appraisalCny", e.target.value)}
+                value={form.details.appraisalAmount ?? ""}
+                onChange={(e) => setDetail("appraisalAmount", e.target.value)}
               />
             </label>
+            <label className="field"><span>第三方评估币种 *</span><select value={form.details.appraisalCurrency || ""} onChange={(e) => setDetail("appraisalCurrency", e.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
             <label className="field">
               <span>评估日期 *</span>
               <input
@@ -6349,13 +6238,18 @@ function CreateAsset({
               />
             </label>
             <label className="field">
-              <span>合同月租金（人民币）*</span>
+              <span>合同月租金 *</span>
               <input
                 type="number"
-                value={form.details.monthlyRentCny || ""}
-                onChange={(e) => setDetail("monthlyRentCny", e.target.value)}
+                value={form.details.monthlyRentAmount ?? ""}
+                onChange={(e) => setDetail("monthlyRentAmount", e.target.value)}
               />
             </label>
+            <label className="field"><span>合同月租金币种 *</span><select value={form.details.monthlyRentCurrency || ""} onChange={(e) => setDetail("monthlyRentCurrency", e.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
+            <label className="field"><span>核实净租金</span><input type="number" value={form.details.netRentAmount ?? ""} onChange={(e) => setDetail("netRentAmount", e.target.value)} /></label>
+            <label className="field"><span>核实净租金币种</span><select value={form.details.netRentCurrency || ""} onChange={(e) => setDetail("netRentCurrency", e.target.value)}><option value="">未提供</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
+            <label className="field"><span>净租金核算期间</span><input value={form.details.netRentPeriod || ""} onChange={(e) => setDetail("netRentPeriod", e.target.value)} /></label>
+            <label className="field"><span>净租金核对日期</span><input type="date" value={form.details.netRentCheckedAt || ""} onChange={(e) => setDetail("netRentCheckedAt", e.target.value)} /></label>
             <label className="field">
               <span>租金频率 *</span>
               <select
@@ -6441,6 +6335,7 @@ function CreateAsset({
                 onChange={(e) => setDetail("outstanding", e.target.value)}
               />
             </label>
+            <label className="field"><span>未偿余额核对时点</span><input type="date" value={form.details.outstandingCheckedAt || ""} onChange={(e) => setDetail("outstandingCheckedAt", e.target.value)} /></label>
             <label className="field">
               <span>固定年利率（%）*</span>
               <input
@@ -6533,17 +6428,14 @@ function CreateAsset({
           {upload("债权估值依据", "估值依据")}
         </>
       )}
-      {!residential && !debt && (
-        <div className="info-note">
-          <AlertCircle size={17} />
-          <p>该开放模板沿用原通用资料草稿能力；本批完整校验重点为住宅与单笔企业借款债权。</p>
-        </div>
-      )}
+      {!residential && !debt && <>
+        <div className="info-note"><AlertCircle size={17} /><p>该模板可配置资料与公开字段，尚未完成认购和投后闭环，不可进入正式发行确认。</p></div>
+        {Object.entries(assetTemplates[form.subtype as AssetTemplateName]?.fields || {}).map(([key, label]) => <label className="field" key={key}><span>{label}</span><input value={form.details[key] || ""} onChange={(e) => setDetail(key, e.target.value)} /></label>)}
+        {(assetTemplates[form.subtype as AssetTemplateName]?.evidence || []).map(category => <Fragment key={category}>{upload(category, category, false)}</Fragment>)}
+      </>}
+      <div className="form-section-title"><b>获准公开的资产字段</b><small>仅勾选有依据且允许披露的事实；未勾选字段不进入投资者数据</small></div>
+      {Object.entries(assetTemplates[form.subtype as AssetTemplateName]?.fields || {}).map(([key, label]) => <label className="field" key={`public-${key}`}><span><input type="checkbox" checked={form.publicFields.includes(key)} disabled={!form.details[key]} onChange={(e) => setForm(current => ({ ...current, publicFields: e.target.checked ? [...current.publicFields, key] : current.publicFields.filter(field => field !== key) }))} /> {label} · {form.details[key] || "待填写"}</span></label>)}
       <div className="sticky-actions">
-        <Button variant="secondary" onClick={fillCase}>
-          <Sparkles size={15} />
-          填充示例空字段
-        </Button>
         <Button onClick={save}>保存资产草稿</Button>
       </div>
     </div>
@@ -6556,30 +6448,46 @@ function CreateInstrument({
   close,
   toast,
   preferredAssetId,
+  existing,
 }: {
   state: AppState;
   setState: React.Dispatch<React.SetStateAction<AppState>>;
   close: () => void;
   toast: (s: string) => void;
   preferredAssetId?: string;
+  existing?: Instrument;
 }) {
-  const available = state.assets.filter((a) => !state.instruments.some((i) => i.assetId === a.id));
-  const [newInstrumentId] = useState(() => `INS-${crypto.randomUUID()}-V1`);
-  const [assetId, setAssetId] = useState(available.find((item) => item.id === preferredAssetId)?.id || available[0]?.id || "");
+  const available = state.assets.filter((a) => a.id === existing?.assetId || !state.instruments.some((i) => i.assetId === a.id));
+  const [newInstrumentId] = useState(() => existing?.id || `INS-${crypto.randomUUID()}-V1`);
+  const [assetId, setAssetId] = useState(existing?.assetId || available.find((item) => item.id === preferredAssetId)?.id || available[0]?.id || "");
   const selectedAsset = available.find((asset) => asset.id === assetId);
   const suggestedType: Instrument["type"] =
-    selectedAsset?.subtype === "单笔企业借款债权" ? "债权" : "收益参与权";
-  const [type, setType] = useState<Instrument["type"]>(suggestedType);
-  const [name, setName] = useState("");
-  const [total, setTotal] = useState("");
-  const [cap, setCap] = useState("");
-  const [terms, setTerms] = useState<Record<string, string>>({});
-  const [files, setFiles] = useState<BusinessFile[]>([]);
-  const setTerm = (key: string, value: string) =>
+    selectedAsset?.subtype === "单笔企业借款债权" ? "债权" : selectedAsset?.subtype === "非上市企业普通股权" ? "股权" : "收益参与权";
+  const [type, setType] = useState<Instrument["type"]>(existing?.type || suggestedType);
+  const [name, setName] = useState(existing?.name || "");
+  const [total, setTotal] = useState(existing ? String(existing.totalRights) : "");
+  const [cap, setCap] = useState(existing ? String(existing.tokenCap) : "");
+  const [terms, setTerms] = useState<Record<string, string>>(Object.fromEntries(Object.entries(existing?.terms || {}).map(([key,value]) => [key,String(value)])));
+  const [files, setFiles] = useState<BusinessFile[]>(existing?.files?.map(file => ({ ...file })) || []);
+  const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.mappingBasisFileVersion === existing?.files?.find(file => file.category === "核心协议")?.version && existing?.legalUnitsPerToken === existing?.totalRights / existing?.tokenCap));
+  const [spvMode, setSpvMode] = useState<Instrument["spvMode"]>(existing?.spvMode);
+  const [spv, setSpv] = useState<ExistingSpv>(existing?.spv ? structuredClone(existing.spv) : {
+    id: `SPV-${crypto.randomUUID()}`, legalName: "", jurisdiction: "", registrationNumber: "", role: "权益发行主体", roles: [],
+    assetRelationship: "", issuerRelationship: "",
+    registrationFile: { id: "", name: "", category: "SPV 注册证明", status: "待扫描", version: 1 },
+    assetAuthorityFile: { id: "", name: "", category: "SPV 资产持有或授权证明", status: "待扫描", version: 1 },
+    rightsFile: { id: "", name: "", category: "SPV 权益法律文件", status: "待扫描", version: 1 },
+  });
+  const setSpvFile = (key: "registrationFile" | "assetAuthorityFile" | "rightsFile", name: string) =>
+    setSpv(current => ({ ...current, [key]: { ...current[key], id: `FILE-MOCK-${crypto.randomUUID()}`, name, status: "待扫描", visibility: "内部" } }));
+  const setTerm = (key: string, value: string) => {
+    if (key === "shareClass") setMappingConfirmed(false);
     setTerms((current) => ({ ...current, [key]: value }));
+  };
   const chooseCoreFile = (list: FileList | null) => {
     const file = list?.[0];
     if (!file) return;
+    setMappingConfirmed(false);
     setFiles([
       {
         id: `FILE-${Date.now()}`,
@@ -6587,50 +6495,17 @@ function CreateInstrument({
         category: "核心协议",
         status: "待扫描",
         version: 1,
+        visibility: "内部",
       },
     ]);
   };
-  const fillCase = () => {
-    const debt = type === "债权";
-    const currentEntity = state.company?.name || "";
-    setName((current) => current || (debt ? "华北物流债权收益发行权益" : "朝阳住宅租金收益参与权"));
-    setTotal((current) => current || (debt ? "400000" : "25000"));
-    setCap((current) => current || (debt ? "4000" : "25000"));
-    const sample = debt
-      ? {
-          responsibleParty: currentEntity,
-          rightsDescription: "发行企业对投资者承担独立的固定利率债权偿付义务",
-          principal: "400000",
-          annualRate: "12",
-          interestMethod: ACTUAL_365_FIXED,
-          frequency: "每月付息",
-          startDate: "2026-12-01",
-          maturityDate: "2028-12-01",
-          repayment: "到期一次还本金",
-        }
-      : {
-          responsibleParty: currentEntity,
-          rightsDescription: "住宅租赁合同下实际收到的可分配租金收益参与权，不转移房产产权",
-          revenueSource: "该住宅租赁合同下实际收到的可分配租金",
-          participationRate: "100",
-          frequency: "每月",
-          startDate: "2026-10-01",
-          maturityDate: "2027-09-30",
-          expiryArrangement: "权益期限终止，待合法清算；不承诺返还本金",
-        };
-    setTerms((current) =>
-      Object.fromEntries(
-        Object.entries(sample).map(([key, value]) => [key, current[key] || value]),
-      ),
-    );
-    toast("已填充示例空条款；法律责任主体来自当前企业，手工内容未覆盖");
-  };
   const save = () => {
     if (!assetId) return toast("每项 Asset 只能有一套当前有效 Instrument");
+    if (existing && (existing.status !== "Draft" || state.offerings.some(item => item.instrumentId === existing.id))) return toast("仅未被发行方案引用的权益草稿可编辑；已引用版本不得覆盖");
+    if (!spvMode) return toast("请根据文件明确确认是否涉及已有 SPV；未知不等于不涉及");
     if (
-      Number(total) <= 0 ||
-      Number(cap) <= 0 ||
-      !Number.isInteger(Number(cap)) ||
+      !Number.isSafeInteger(Number(total)) || Number(total) <= 0 ||
+      !Number.isSafeInteger(Number(cap)) || Number(cap) <= 0 ||
       Number(total) % Number(cap) !== 0
     )
       return toast("权益总量必须能被 Token 份数精确整除");
@@ -6640,29 +6515,38 @@ function CreateInstrument({
       assetId,
       name: name || `${a.name}${type}`,
       type,
-      version: "v1",
+      version: existing?.version || "v1",
       totalRights: Number(total),
       unit: type === "股权" ? "普通股" : type === "债权" ? "U 本金" : "收益权单位",
       tokenCap: Number(cap),
-      used: 0,
+      used: existing?.used || 0,
       status: "Draft",
+      termsSchemaVersion: 2,
+      mappingSchemaVersion: 2,
+      legalUnitsPerToken: Number(total) / Number(cap),
+      mappingBasisFileId: files.find(file => file.category === "核心协议")?.id,
+      mappingBasisFileVersion: files.find(file => file.category === "核心协议")?.version,
+      mappingConfirmedAt: mappingConfirmed ? new Date().toISOString() : undefined,
       updated: "刚刚",
-      terms,
+      terms: { ...terms, tokenLegalMapping: canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) },
       files,
+      spvMode,
+      spv: spvMode === "已有SPV" ? { ...spv, role: (spv.roles?.[0] || spv.role), roles: spvRoles(spv) as ExistingSpv["roles"] } : undefined,
     };
     i.missing = instrumentMissing(i, a);
     setState((s) => {
-      if (s.instruments.some((item) => item.id === i.id || item.assetId === assetId)) {
-        queueMicrotask(() => toast("该资产已有权益结构草稿，未重复创建"));
+      const current = existing && s.instruments.find(item => item.id === existing.id);
+      if (existing ? (!current || current.status !== "Draft" || current.version !== existing.version || s.offerings.some(item => item.instrumentId === existing.id)) : s.instruments.some((item) => item.id === i.id || item.assetId === assetId)) {
+        queueMicrotask(() => toast(existing ? "权益草稿状态已变化或被发行引用，请刷新后核对" : "该资产已有权益结构草稿，未重复创建"));
         return s;
       }
       queueMicrotask(() => {
         toast(i.missing?.length
-          ? `权益草稿已保存，尚缺 ${i.missing.length} 项；核心协议需完成 Mock 扫描`
-          : "权益结构已保存");
+          ? `权益草稿已保存，尚缺 ${i.missing.length} 项；核心协议需完成文件核验`
+          : "权益草稿已保存，请运行 Ready 检查");
         close();
       });
-      return { ...s, instruments: [i, ...s.instruments], activities: [newActivity("资产与发行", i.id, "创建权益结构草稿"), ...s.activities] };
+      return { ...s, instruments: existing ? s.instruments.map(item => item.id === i.id ? i : item) : [i, ...s.instruments], activities: [newActivity("资产与发行", i.id, existing ? "编辑权益结构草稿" : "创建权益结构草稿"), ...s.activities] };
     });
   };
   return (
@@ -6671,7 +6555,7 @@ function CreateInstrument({
         <>
           <label className="field">
             <span>选择已有 Asset *</span>
-            <select value={assetId} onChange={(e) => setAssetId(e.target.value)}>
+            <select value={assetId} onChange={(e) => setAssetId(e.target.value)} disabled={Boolean(existing)}>
               {available.map((a) => (
                 <option value={a.id} key={a.id}>
                   {a.name} · {a.subtype}
@@ -6692,7 +6576,7 @@ function CreateInstrument({
             <span>权益模板 *</span>
             <div className="choice-cards">
               {(["股权", "债权", "收益参与权"] as const).map((x) => (
-                <button className={type === x ? "active" : ""} onClick={() => setType(x)} key={x}>
+                <button className={type === x ? "active" : ""} onClick={() => { setType(x); setMappingConfirmed(false); setTerms(current => ({ responsibleParty: current.responsibleParty || "", rightsDescription: current.rightsDescription || "", startDate: current.startDate || "" })); }} key={x}>
                   <b>{x}</b>
                   <small>
                     {x === "股权"
@@ -6780,8 +6664,9 @@ function CreateInstrument({
                   <option>到期一次还本金</option>
                 </select>
               </label>
+              <label className="field"><span>债务人 *</span><input value={terms.debtor || ""} onChange={(e) => setTerm("debtor", e.target.value)} /></label>
             </div>
-          ) : (
+          ) : type === "收益参与权" ? (
             <>
               <label className="field">
                 <span>收益来源 *</span>
@@ -6812,6 +6697,10 @@ function CreateInstrument({
                 </label>
               </div>
               <label className="field">
+                <span>可分配收益计算口径 *</span>
+                <textarea rows={2} value={terms.distributableBasis || ""} onChange={(e) => setTerm("distributableBasis", e.target.value)} />
+              </label>
+              <label className="field">
                 <span>到期安排 *</span>
                 <textarea
                   rows={2}
@@ -6820,7 +6709,35 @@ function CreateInstrument({
                 />
               </label>
             </>
+          ) : (
+            <>
+              <div className="fields two">
+                <label className="field"><span>股份发行主体 *</span><input value={terms.shareIssuer || ""} onChange={(e) => setTerm("shareIssuer", e.target.value)} /></label>
+                <label className="field"><span>股份类别 *</span><input value={terms.shareClass || ""} onChange={(e) => setTerm("shareClass", e.target.value)} /></label>
+                <label className="field"><span>股份数量 *</span><input type="number" value={terms.shareCount || ""} onChange={(e) => setTerm("shareCount", e.target.value)} /></label>
+                <label className="field"><span>权益期限 *</span><select value={terms.termArrangement || ""} onChange={(e) => setTerms(current => ({ ...current, termArrangement: e.target.value, maturityDate: e.target.value === "无固定期限" ? "" : current.maturityDate }))}><option value="">请选择</option><option>无固定期限</option><option>固定期限</option></select></label>
+              </div>
+              <label className="field"><span>表决权 *</span><textarea rows={2} value={terms.votingRights || ""} onChange={(e) => setTerm("votingRights", e.target.value)} /></label>
+              <label className="field"><span>股息安排 *</span><textarea rows={2} value={terms.dividendRights || ""} onChange={(e) => setTerm("dividendRights", e.target.value)} /></label>
+              <label className="field"><span>清算安排 *</span><textarea rows={2} value={terms.liquidationRights || ""} onChange={(e) => setTerm("liquidationRights", e.target.value)} /></label>
+              <label className="field"><span>退出与锁定 *</span><textarea rows={2} value={terms.exitArrangement || ""} onChange={(e) => setTerm("exitArrangement", e.target.value)} /></label>
+            </>
           )}
+           <div className="info-note"><ShieldCheck size={17} /><p>Token 与法律权益映射由授权权益总量和 Token 份数生成：{Number(total) > 0 && Number(cap) > 0 && Number.isSafeInteger(Number(total) / Number(cap)) ? canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) : "请先填写可整除的正整数数量"}。认购金额不用于推算债权本金。</p></div>
+           <label className="field"><span><input type="checkbox" checked={mappingConfirmed} onChange={(e) => setMappingConfirmed(e.target.checked)} /> 企业已依据核心权益文件核对授权总量、Token 数量和上述映射</span></label>
+          <div className="form-section-title"><b>法律主体与 SPV</b><small>仅配置已有 SPV；主体关系须有文件依据</small></div>
+           <label className="field"><span>是否涉及已有 SPV *</span><select value={spvMode || ""} onChange={(e) => setSpvMode(e.target.value ? e.target.value as Instrument["spvMode"] : undefined)}><option value="">待核实，请明确选择</option><option value="不涉及">不涉及 SPV</option><option value="已有SPV">涉及已有 SPV</option></select></label>
+          {spvMode === "已有SPV" && <>
+            <label className="field"><span>SPV 法定名称 *</span><input value={spv.legalName} onChange={(e) => setSpv(s => ({ ...s, legalName: e.target.value }))} /></label>
+            <div className="fields two">
+              <label className="field"><span>注册国家或地区 *</span><input value={spv.jurisdiction} onChange={(e) => setSpv(s => ({ ...s, jurisdiction: e.target.value }))} /></label>
+              <label className="field"><span>公司注册编号 *</span><input value={spv.registrationNumber} onChange={(e) => setSpv(s => ({ ...s, registrationNumber: e.target.value }))} /></label>
+            </div>
+            <fieldset className="field"><legend>SPV 在发行中的角色 *</legend>{spvRoleOptions.map(role => <label key={role}><input type="checkbox" checked={spvRoles(spv).includes(role)} onChange={event => setSpv(current => { const roles = event.target.checked ? [...spvRoles(current), role] : spvRoles(current).filter(item => item !== role); return { ...current, roles: roles as ExistingSpv["roles"], role: (roles[0] || current.role) as ExistingSpv["role"] }; })} />{role}</label>)}</fieldset>
+            <label className="field"><span>与底层资产的关系 *</span><textarea rows={2} value={spv.assetRelationship} onChange={(e) => setSpv(s => ({ ...s, assetRelationship: e.target.value }))} /></label>
+            <label className="field"><span>与发行企业的关系 *</span><textarea rows={2} value={spv.issuerRelationship} onChange={(e) => setSpv(s => ({ ...s, issuerRelationship: e.target.value }))} /></label>
+            {([['registrationFile', 'SPV 注册证明'], ['assetAuthorityFile', '资产持有或授权证明'], ['rightsFile', '对应权益法律文件']] as const).map(([key, label]) => <label className="field file-upload-field" key={key}><span>{label} *</span><input type="file" accept=".pdf" onChange={(e) => { const f=e.target.files?.[0]; if(f) setSpvFile(key, f.name); }} /><small>{spv[key].name || "未选择"} · {spv[key].status}</small>{spv[key].id && <select aria-label={`${label}公开权限`} value={spv[key].visibility || "内部"} onChange={(e) => setSpv(current => ({ ...current, [key]: { ...current[key], visibility: e.target.value as BusinessFile["visibility"] } }))}><option>内部</option><option>公开</option><option>授权投资者</option></select>}</label>)}
+          </>}
           <div className="fields two">
             <label className="field">
               <span>投资者权益起始日 *</span>
@@ -6831,22 +6748,23 @@ function CreateInstrument({
               />
             </label>
             <label className="field">
-              <span>投资者权益到期日 *</span>
+               <span>投资者权益到期日{type === "股权" && terms.termArrangement === "无固定期限" ? "" : " *"}</span>
               <input
                 type="date"
                 value={terms.maturityDate || ""}
                 onChange={(e) => setTerm("maturityDate", e.target.value)}
+                disabled={type === "股权" && terms.termArrangement === "无固定期限"}
               />
             </label>
           </div>
           <div className="fields two">
             <label className="field">
               <span>法定权益总量 *</span>
-              <input type="number" value={total} onChange={(e) => setTotal(e.target.value)} />
+               <input type="number" value={total} onChange={(e) => { setTotal(e.target.value); setMappingConfirmed(false); }} />
             </label>
             <label className="field">
               <span>Token 最大份数 *</span>
-              <input type="number" value={cap} onChange={(e) => setCap(e.target.value)} />
+               <input type="number" value={cap} onChange={(e) => { setCap(e.target.value); setMappingConfirmed(false); }} />
             </label>
           </div>
           <div className={`formula ${Number(total) % Number(cap) === 0 ? "ok" : "bad"}`}>
@@ -6859,37 +6777,15 @@ function CreateInstrument({
             <Status value={Number(total) % Number(cap) === 0 ? "精确可整除" : "不可整除"} />
           </div>
           <label className="field file-upload-field">
-            <span>{type === "债权" ? "投资者债权核心协议" : "租金收益参与核心协议"} *</span>
+            <span>{type === "债权" ? "投资者债权核心协议" : type === "股权" ? "投资者股权核心协议" : "收益参与核心协议"} *</span>
             <div className="mock-file-actions">
               <input type="file" accept=".pdf" onChange={(e) => chooseCoreFile(e.target.files)} />
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  setFiles([
-                    {
-                      id: `FILE-MOCK-${Date.now()}`,
-                      name:
-                        type === "债权"
-                          ? "DEMO_Investor_Debt_Agreement.pdf"
-                          : "DEMO_Rental_Revenue_Participation_Agreement.pdf",
-                      category: "核心协议",
-                      status: "待扫描",
-                      version: 1,
-                    },
-                  ])
-                }
-              >
-                模拟添加文件
-              </Button>
             </div>
-            <small>{files[0]?.name || "未选择；选择后需在 Mock 控制台完成扫描"}</small>
+            <small>{files[0]?.name || "未选择；确认权益前文件须完成核验"}</small>
+            {files[0] && <select aria-label="权益文件公开权限" value={files[0].visibility || "内部"} onChange={(e) => setFiles(current => current.map(file => ({ ...file, visibility: e.target.value as BusinessFile["visibility"] })))}><option>内部</option><option>公开</option><option>授权投资者</option></select>}
           </label>
           <div className="sticky-actions">
-            <Button variant="secondary" onClick={fillCase}>
-              <Sparkles size={15} />
-              填充示例空条款
-            </Button>
-            <Button onClick={save}>保存权益草稿</Button>
+            <Button onClick={save}>{existing ? "保存权益草稿修改" : "保存权益草稿"}</Button>
           </div>
         </>
       ) : (
@@ -6926,12 +6822,31 @@ function CreateOffering({
   const [tokens, setTokens] = useState(String(existing?.tokens || 1000));
   const [price, setPrice] = useState(String(existing?.price || 100));
   const [summary, setSummary] = useState(existing?.summary || "");
+  const [riskDisclosure, setRiskDisclosure] = useState(existing?.riskDisclosure || "");
   const [minimum, setMinimum] = useState(String(existing?.minimum || 1000));
   const [start, setStart] = useState(existing?.start || "2026-12-01");
   const [end, setEnd] = useState(existing?.end || "2027-02-28");
   const [disclosureFiles, setDisclosureFiles] = useState<BusinessFile[]>(
     existing?.disclosureFiles?.map((file) => ({ ...file })) || [],
   );
+  const [returnKind, setReturnKind] = useState<ReturnDisclosure["kind"]>(existing?.returnDisclosure?.kind || "未提供");
+  const previousExpected = existing?.returnDisclosure && existing.returnDisclosure.kind !== "未提供" ? existing.returnDisclosure : undefined;
+   const [calculationPrice, setCalculationPrice] = useState(String(previousExpected?.priceAtCalculation ?? existing?.price ?? 100));
+   const [expectedMin, setExpectedMin] = useState(String(previousExpected?.minPercent ?? ""));
+   const [expectedMax, setExpectedMax] = useState(String(previousExpected?.maxPercent ?? ""));
+  const [expectedDate, setExpectedDate] = useState(previousExpected?.calculatedAt || "");
+  const [expectedPeriod, setExpectedPeriod] = useState(previousExpected?.period || "");
+  const [incomeBasis, setIncomeBasis] = useState<"净收益" | "毛收益">(previousExpected?.incomeBasis || "净收益");
+  const [appreciation, setAppreciation] = useState(previousExpected?.includesAppreciation || false);
+  const [assumptions, setAssumptions] = useState(previousExpected?.assumptions || "");
+  const [feesAndTaxes, setFeesAndTaxes] = useState(previousExpected?.feesAndTaxes || "");
+  const [evidence, setEvidence] = useState(previousExpected?.evidence || "");
+  const [risks, setRisks] = useState(previousExpected?.risks || "");
+  const returnDisclosure: ReturnDisclosure = returnKind === "未提供" ? { kind: "未提供" } : {
+    kind: returnKind, minPercent: Number(expectedMin), maxPercent: expectedMax ? Number(expectedMax) : undefined,
+    priceAtCalculation: Number(calculationPrice), calculatedAt: expectedDate, period: expectedPeriod,
+    incomeBasis, includesAppreciation: appreciation, assumptions, feesAndTaxes, evidence, risks,
+  };
   const [walletId, setWalletId] = useState(
     existing?.walletId || state.wallets.find((w) => w.isDefault)?.id || "",
   );
@@ -6941,11 +6856,13 @@ function CreateOffering({
     tokens !== String(existing?.tokens || 1000) ||
     price !== String(existing?.price || 100) ||
     summary !== (existing?.summary || "") ||
+    riskDisclosure !== (existing?.riskDisclosure || "") ||
     minimum !== String(existing?.minimum || 1000) ||
     start !== (existing?.start || "2026-12-01") ||
     end !== (existing?.end || "2027-02-28") ||
     walletId !== (existing?.walletId || state.wallets.find((w) => w.isDefault)?.id || "") ||
-    JSON.stringify(disclosureFiles) !== JSON.stringify(existing?.disclosureFiles || []);
+    JSON.stringify(disclosureFiles) !== JSON.stringify(existing?.disclosureFiles || []) ||
+    JSON.stringify(returnDisclosure) !== JSON.stringify(existing?.returnDisclosure || { kind: "未提供" });
   const safeClose = () => {
     if (dirty && !confirm("存在未保存的发行方案修改，确认放弃并返回？")) return;
     close();
@@ -6961,6 +6878,7 @@ function CreateOffering({
   const save = () => {
     if (existing && (existing.confirmed || existing.status !== "草稿"))
       return toast("只有未确认的 Offering 草稿可以编辑；历史发行及容量引用不能覆盖");
+    if (returnKind !== "未提供" && expectedMin.trim() === "") return toast("请填写预期年化数值；0% 与未提供不同");
     if (!ins || !name || !walletId || !summary) return toast("请完成发行名称、摘要和收款钱包");
     if (!Number.isInteger(Number(tokens)) || Number(tokens) <= 0)
       return toast("发行 Token 份数必须为正整数");
@@ -6981,8 +6899,11 @@ function CreateOffering({
       status: existing?.status || "草稿",
       walletId,
       summary,
+      riskDisclosure,
       minimum: Number(minimum),
       disclosureFiles,
+      disclosureSchemaVersion: 2,
+      returnDisclosure,
       confirmed: false,
       contractStatus: "未申请",
       projectId: existing?.projectId,
@@ -7058,6 +6979,7 @@ function CreateOffering({
           placeholder="说明本期权益、主要现金流与风险，不构成收益承诺"
         />
       </label>
+      <label className="field"><span>主要发行风险 *</span><textarea rows={3} value={riskDisclosure} onChange={(e) => setRiskDisclosure(e.target.value)} placeholder="说明本期最相关的风险与可能损失，不承诺收益" /></label>
       <div className="fields two">
         <label className="field">
           <span>发行 Token 份数 *</span>
@@ -7073,6 +6995,20 @@ function CreateOffering({
         <span>计划募资目标</span>
         <strong>{formatU(Number(tokens) * Number(price))}</strong>
       </div>
+      <div className="form-section-title"><b>投资回报披露</b><small>合同债息取自确定权益版本；预期回报不参与实际收益计算</small></div>
+      {ins?.type === "债权" && <div className="info-note"><CircleDollarSign size={17} /><p>投资者合同固定年利率：{String(ins.terms?.annualRate || "待核实")}% · 非保证兑付。底层资产利率不自动转为投资者利率。</p></div>}
+      <label className="field"><span>发行方预期回报</span><select value={returnKind} onChange={(e) => setReturnKind(e.target.value as ReturnDisclosure["kind"])}><option>未提供</option><option>发行方预期年化收益率</option><option>发行方预期年化回报率</option></select></label>
+      {returnKind !== "未提供" && <>
+        <div className="fields two"><label className="field"><span>年化下限 / 单值（%）*</span><input type="number" value={expectedMin} onChange={(e) => setExpectedMin(e.target.value)} /></label><label className="field"><span>年化上限（%），单值可留空</span><input type="number" value={expectedMax} onChange={(e) => setExpectedMax(e.target.value)} /></label></div>
+        <div className="fields two"><label className="field"><span>测算日期 *</span><input type="date" value={expectedDate} onChange={(e) => setExpectedDate(e.target.value)} /></label><label className="field"><span>测算期间 *</span><input value={expectedPeriod} onChange={(e) => setExpectedPeriod(e.target.value)} /></label></div>
+        <div className="fields two"><label className="field"><span>收益口径 *</span><select value={incomeBasis} onChange={(e) => setIncomeBasis(e.target.value as "净收益" | "毛收益")}><option>净收益</option><option>毛收益</option></select></label><label className="field"><span>是否包含资本增值</span><select value={String(appreciation)} onChange={(e) => setAppreciation(e.target.value === "true")}><option value="false">不包含</option><option value="true">包含</option></select></label></div>
+        <label className="field"><span>收益及估值假设 *</span><textarea rows={2} value={assumptions} onChange={(e) => setAssumptions(e.target.value)} /></label>
+        <label className="field"><span>费用及税费处理 *</span><textarea rows={2} value={feesAndTaxes} onChange={(e) => setFeesAndTaxes(e.target.value)} /></label>
+        <label className="field"><span>测算依据与文件引用 *</span><textarea rows={2} value={evidence} onChange={(e) => setEvidence(e.target.value)} /></label>
+        <label className="field"><span>主要风险 *</span><textarea rows={2} value={risks} onChange={(e) => setRisks(e.target.value)} /></label>
+        <p className="body-copy">测算依据价格 {calculationPrice} U；当前发行价格 {price || "待填"} U。草稿中的预期回报不构成实际应付收益。</p>
+        {Number(calculationPrice) !== Number(price) && <Button variant="secondary" onClick={() => setCalculationPrice(price)}>已重新核对测算依据与当前价格</Button>}
+      </>}
       <label className="field">
         <span>单笔最低认购金额 U *</span>
         <input type="number" value={minimum} onChange={(e) => setMinimum(e.target.value)} />
@@ -7120,28 +7056,14 @@ function CreateOffering({
                     category: "发行披露",
                     status: "待扫描",
                     version: 1,
+                    visibility: "内部",
                   },
                 ]);
             }}
           />
-          <Button
-            variant="secondary"
-            onClick={() =>
-              setDisclosureFiles([
-                {
-                  id: `FILE-MOCK-${Date.now()}`,
-                  name: "DEMO_Offering_Risk_Disclosure.pdf",
-                  category: "发行披露",
-                  status: "待扫描",
-                  version: 1,
-                },
-              ])
-            }
-          >
-            模拟添加文件
-          </Button>
         </div>
         <small>{disclosureFiles[0]?.name || "未选择；草稿可保存，确认发行前必须可引用"}</small>
+        {disclosureFiles[0] && <select aria-label="发行文件公开权限" value={disclosureFiles[0].visibility || "内部"} onChange={(e) => setDisclosureFiles(current => current.map(file => ({ ...file, visibility: e.target.value as BusinessFile["visibility"] })))}><option>内部</option><option>公开</option><option>授权投资者</option></select>}
       </label>
       <div className="info-note">
         <ShieldCheck size={17} />
@@ -7198,14 +7120,14 @@ function CreateWallet({
         activities: [newActivity("企业管理", id, "绑定自有钱包", "待验证"), ...s.activities],
       };
     });
-    toast("钱包已绑定为待验证；请在内部 Mock 控制台模拟签名结果");
+    toast("钱包已添加，当前待验证");
     close();
   };
   return (
     <div className="create-form">
       <div className="info-note">
         <LockKeyhole size={17} />
-        <p>不会请求真实签名、私钥或助记词。验证结果仅为原型模拟。</p>
+        <p>当前环境不会请求真实签名、私钥或助记词；钱包地址须等待独立验证结果。</p>
       </div>
       <label className="field">
         <span>钱包名称 *</span>
@@ -7229,7 +7151,7 @@ function CreateWallet({
         <Button variant="ghost" onClick={safeClose}>
           取消
         </Button>
-        <Button onClick={save}>模拟签名并绑定</Button>
+        <Button onClick={save}>添加钱包并等待验证</Button>
       </div>
     </div>
   );
@@ -7240,30 +7162,33 @@ function CreateRentReport({ state, setState, close, toast }: {
 }) {
   const offerings = state.offerings.filter(offering => offering.publicationStatus === "Sandbox 已发布" && state.instruments.find(row => row.id === offering.instrumentId)?.type === "收益参与权");
   const [offeringId, setOfferingId] = useState(offerings[0]?.id || "");
+  const asset = state.assets.find(row => row.id === offerings.find(offering => offering.id === offeringId)?.assetId);
+  const [selectedCurrency, setSelectedCurrency] = useState("");
+  const sourceCurrency = selectedCurrency || String(asset?.details?.netRentCurrency || asset?.details?.monthlyRentCurrency || "");
   const [period, setPeriod] = useState("2026-12");
   const [recordDate, setRecordDate] = useState("2026-12-31");
-  const [sourceAmount, setSourceAmount] = useState("8000");
-  const [exchangeRate, setExchangeRate] = useState("8");
+  const [sourceAmount, setSourceAmount] = useState("");
+  const [exchangeRate, setExchangeRate] = useState("");
   const [deductions, setDeductions] = useState("0");
   const [proofFile, setProofFile] = useState<BusinessFile>();
   const net = Number(sourceAmount) / Number(exchangeRate) - Number(deductions);
   const save = () => {
     if (!proofFile) return toast("请上传实际租金收入证明 PDF");
-    const input = { offeringId, period, recordDate, sourceAmountCny: Number(sourceAmount), exchangeRate: Number(exchangeRate), deductionsU: Number(deductions), proofFile, at: new Date().toISOString() };
+    const input = { offeringId, period, recordDate, sourceAmount: Number(sourceAmount), sourceCurrency, exchangeRate: Number(exchangeRate), deductionsU: Number(deductions), proofFile, at: new Date().toISOString() };
     const preview = createRentReport(state, input);
     if (preview.error) return toast(preview.error);
     setState(current => createRentReport(current, input).state);
-    toast("住宅租金已上报；下一步在测试控制区扫描证明，再确认上报");
+    toast("住宅租金已上报；证明文件核验后可确认上报");
     close();
   };
   return <div className="create-form">
-    <label className="field"><span>住宅 Offering *</span><select value={offeringId} onChange={event => setOfferingId(event.target.value)}>{offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name} · {offering.id}</option>)}</select></label>
-    {!offerings.length && <div className="banner warning">请先完成住宅 Offering 的 Sandbox 发布。</div>}
+    <label className="field"><span>住宅 Offering *</span><select value={offeringId} onChange={event => { setOfferingId(event.target.value); setSelectedCurrency(""); }}>{offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name} · {offering.id}</option>)}</select></label>
+    {!offerings.length && <div className="banner warning">请先完成住宅 Offering 发布。</div>}
     <div className="fields two"><label className="field"><span>收益周期 *</span><input value={period} onChange={event => setPeriod(event.target.value)} placeholder="YYYY-MM" /></label><label className="field"><span>Record Date *</span><input type="date" value={recordDate} onChange={event => setRecordDate(event.target.value)} /></label></div>
-    <div className="fields two"><label className="field"><span>本期实际净租金（人民币）*</span><input type="number" min="0" value={sourceAmount} onChange={event => setSourceAmount(event.target.value)} /></label><label className="field"><span>演示换算：1 U = 人民币 *</span><input type="number" min="0" value={exchangeRate} onChange={event => setExchangeRate(event.target.value)} /></label><label className="field"><span>费用／扣除 U</span><input type="number" min="0" value={deductions} onChange={event => setDeductions(event.target.value)} /></label></div>
-    <p className="body-copy">1 U = 8 元仅为本住宅案例的手工测试换算，不是生产汇率。</p>
-    <label className="field"><span>Sandbox 测试证明引用</span><select value={proofFile?.id || ""} onChange={event => setProofFile(state.mockEvidenceFiles.find(file => file.id === event.target.value))}><option value="">不使用测试证明；从本地上传 PDF</option>{state.mockEvidenceFiles.map(file => <option key={file.id} value={file.id}>{file.name} · {file.status} · Sandbox Mock</option>)}</select><small>测试证明由独立测试控制区创建，不代表真实租金收款。</small></label>
-    <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setProofFile({ id: `FILE-${Date.now()}`, name: file.name, category: "收益依据", status: "待扫描" }); }} /><small>{proofFile?.name || "未选择文件"} · 上传后在测试控制区执行 Mock 扫描</small></label>
+    <div className="fields two"><label className="field"><span>本期实际净租金（原币）*</span><input type="number" min="0" value={sourceAmount} onChange={event => setSourceAmount(event.target.value)} /></label><label className="field"><span>原币币种 *</span><select value={sourceCurrency} onChange={event => setSelectedCurrency(event.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label><label className="field"><span>手工换算依据：1 U = 原币金额 *</span><input type="number" min="0" value={exchangeRate} onChange={event => setExchangeRate(event.target.value)} /></label><label className="field"><span>费用／扣除 U</span><input type="number" min="0" value={deductions} onChange={event => setDeductions(event.target.value)} /></label></div>
+    <p className="body-copy">请依据实际租金证明填写原币金额，并明确本次换算依据；资产披露的核实净租金不自动作为应付金额或汇率。</p>
+    <label className="field"><span>已有收益证明引用</span><select value={proofFile?.id || ""} onChange={event => setProofFile(state.mockEvidenceFiles.find(file => file.id === event.target.value))}><option value="">不引用已有证明；从本地选择 PDF</option>{state.mockEvidenceFiles.map(file => <option key={file.id} value={file.id}>{file.name} · {file.status}</option>)}</select><small>请核对证明文件与实际收款依据；当前环境记录不代表真实租金收款。</small></label>
+    <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setProofFile({ id: `FILE-${Date.now()}`, name: file.name, category: "收益依据", status: "待扫描" }); }} /><small>{proofFile?.name || "未选择文件"} · 文件须完成核验</small></label>
     <div className="target"><span>本期可分配净额</span><strong>{Number.isFinite(net) && net > 0 ? formatU(net) : "—"}</strong></div>
     <Button onClick={save}>保存租金上报</Button>
   </div>;
@@ -7274,21 +7199,23 @@ function CreateRentBatch({ state, setState, close, toast }: {
 }) {
   const reports = state.rentReports.filter(report => report.status === "已确认");
   const [reportId, setReportId] = useState(reports[0]?.id || "");
+  const [paymentMethod, setPaymentMethod] = useState<"push" | "claim">("push");
   const report = reports.find(row => row.id === reportId);
   const snapshot = state.holderSnapshots.find(row => row.offeringId === report?.offeringId && row.recordDate === report?.recordDate);
   let preview: ReturnType<typeof splitBySnapshot> = [];
   try { if (report && snapshot) preview = splitBySnapshot(report.netU, snapshot.lines); } catch { /* 显示缺失快照 */ }
   const save = () => {
-    const result = createRentBatch(state, reportId, new Date().toISOString());
+    const result = createRentBatch(state, reportId, new Date().toISOString(), paymentMethod);
     if (result.error) return toast(result.error);
-    setState(current => createRentBatch(current, reportId, new Date().toISOString()).state);
+    setState(current => createRentBatch(current, reportId, new Date().toISOString(), paymentMethod).state);
     toast("住宅租金分配批次已计算；请核对明细并确认批次");
     close();
   };
   return <div className="create-form">
     <label className="field"><span>已确认的租金上报 *</span><select value={reportId} onChange={event => setReportId(event.target.value)}>{reports.map(row => <option key={row.id} value={row.id}>{row.id} · {row.offeringId} · {row.period} · {formatU(row.netU)}</option>)}</select></label>
     {!reports.length && <div className="banner warning">尚无已确认的住宅租金上报，请先到「存续管理」完成上报和证明扫描。</div>}
-    <p className="body-copy">Record Date：{report?.recordDate || "—"}；固定快照：{snapshot?.id || "缺失，请在测试控制区固定快照"}。金额保留六位小数，尾差分配给权益最多的持有人。</p>
+    <p className="body-copy">Record Date：{report?.recordDate || "—"}；固定快照：{snapshot?.id || "缺失，请先固定持有人快照"}。金额保留六位小数，尾差分配给权益最多的持有人。</p>
+    <label className="field"><span>本批支付安排 *</span><select value={paymentMethod} onChange={event => setPaymentMethod(event.target.value as "push" | "claim")}><option value="push">直接支付</option><option value="claim">投资者领取</option></select><small>确认批次后锁定。领取批次还须核验备付；未备付不会向投资者显示可领取。</small></label>
     {preview.map(line => <div className="split-row" key={line.holderId}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.basis.toLocaleString()} 权益单位</small></span><b>{formatU6(line.amount)}</b></div>)}
     <Button onClick={save}>创建分配批次</Button>
   </div>;
@@ -7301,6 +7228,7 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
   const debtOfferings = state.offerings.filter(offering => state.instruments.some(instrument =>
     instrument.id === offering.instrumentId && instrument.type === "债权"));
   const [offeringId, setOfferingId] = useState(preferredOfferingId || debtOfferings[0]?.id || "");
+  const [paymentMethod, setPaymentMethod] = useState<"push" | "claim">("push");
   const events = state.debtInterestEvents.filter(event => event.offeringId === offeringId);
   const [selectedEventId, setSelectedEventId] = useState(preferredEventId || "");
   const event = events.find(row => row.id === selectedEventId) || events.find(row =>
@@ -7312,10 +7240,10 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
     ? splitBySnapshot(kind === "interest" ? event!.amount : schedule!.principal, snapshot.lines) : [];
   const save = () => {
     const result = kind === "interest"
-      ? createDebtInterestBatch(state, event?.id || "") : createDebtPrincipalBatch(state, offeringId);
+      ? createDebtInterestBatch(state, event?.id || "", paymentMethod) : createDebtPrincipalBatch(state, offeringId, paymentMethod);
     if (result.error) return toast(result.error);
     setState(current => (kind === "interest"
-      ? createDebtInterestBatch(current, event!.id) : createDebtPrincipalBatch(current, offeringId)).state);
+      ? createDebtInterestBatch(current, event!.id, paymentMethod) : createDebtPrincipalBatch(current, offeringId, paymentMethod)).state);
     toast(kind === "interest" ? "债权月息批次待复核；请进入详情确认" : "到期本金偿还批次待复核；请进入详情确认");
     close();
   };
@@ -7327,9 +7255,10 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
       {events.map(row => <option key={row.id} value={row.id}>{row.period} · {row.days} 天 · {formatU6(row.amount)} · 应付 {row.dueDate}</option>)}
     </select></label>}
     <div className="detail-grid"><D label="固定付息计划" value={schedule?.id || "缺失，请到存续管理生成"} />
-      <D label="Record Date" value={recordDate || "—"} /><D label="持有人快照" value={snapshot?.id || "缺失，请在演示控制台固定"} />
-      <D label="Sandbox 测试日期" value={state.sandboxClock || "未设置"} /></div>
+      <D label="Record Date" value={recordDate || "—"} /><D label="持有人快照" value={snapshot?.id || "缺失，请先固定"} />
+      <D label="当前业务日期" value={state.sandboxClock || "未设置"} /></div>
     {kind === "interest" && event && <p className="body-copy">Actual/365 Fixed：{schedule?.principal.toLocaleString()} U × {schedule?.annualRate}% × {event.days} 天 ÷ 365；{event.accrualFrom} 至 {event.accrualTo}。到期后不生成正常利息。</p>}
+    <label className="field"><span>本批支付安排 *</span><select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as "push" | "claim")}><option value="push">直接支付</option><option value="claim">投资者领取</option></select><small>确认批次后锁定；领取须核验备付及原持有人资格。债权本金仍按固定计划与快照核对。</small></label>
     <div className="target"><span>{kind === "interest" ? "本期应付利息" : "到期应偿本金"}</span><strong>{formatU6(kind === "interest" ? event?.amount || 0 : schedule?.principal || 0)}</strong></div>
     <h3>固定快照分配预览</h3>{preview.map(line => <div className="split-row" key={line.holderId}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.basis.toLocaleString()} 权益单位</small></span><b>{formatU6(line.amount)}</b></div>)}
     <Button onClick={save}>创建{kind === "interest" ? "月息" : "本金偿还"}批次</Button>
@@ -7356,14 +7285,15 @@ function CreateDistribution({
   const [offeringId, setOfferingId] = useState(eligible[0]?.id || state.offerings[0]?.id || "");
   const offering = state.offerings.find((item) => item.id === offeringId);
   const instrument = state.instruments.find((item) => item.id === offering?.instrumentId);
+  const sourceCurrency = String(state.assets.find(item => item.id === offering?.assetId)?.details?.netRentCurrency || state.assets.find(item => item.id === offering?.assetId)?.details?.monthlyRentCurrency || "");
   const debt = instrument?.type === "债权";
   const [eventType, setEventType] = useState<"租金收益" | "债权利息" | "债权本金">(
     debt ? "债权利息" : "租金收益",
   );
   const [period, setPeriod] = useState(debt ? "2026-12" : "2026-11");
   const [recordDate, setRecordDate] = useState(debt ? "2027-01-01" : "2026-11-30");
-  const [sourceAmount, setSourceAmount] = useState("8000");
-  const [exchangeRate, setExchangeRate] = useState("8");
+  const [sourceAmount, setSourceAmount] = useState("");
+  const [exchangeRate, setExchangeRate] = useState("");
   const [deductions, setDeductions] = useState("0");
   const [proofFile, setProofFile] = useState<BusinessFile | undefined>();
   const holders = state.holders.filter(
@@ -7425,6 +7355,8 @@ function CreateDistribution({
     const blockers = [
       !holders.length ? "Record Date 没有有效法定持有人或权益快照" : "",
       eventType === "租金收益" && !proofFile ? "缺少实际租金收入证明" : "",
+      eventType === "租金收益" && !sourceCurrency ? "缺少资产原币币种" : "",
+      eventType === "租金收益" && Number(exchangeRate) <= 0 ? "缺少手工换算依据" : "",
     ].filter(Boolean);
     const totalBasis = holders.reduce((sum, holder) => sum + holder.rights, 0);
     const items = totalBasis
@@ -7456,7 +7388,7 @@ function CreateDistribution({
             eventType,
             instrumentId: instrument?.id,
             sourceAmount: Number(sourceAmount),
-            sourceCurrency: eventType === "租金收益" ? "CNY" : "U",
+            sourceCurrency: eventType === "租金收益" ? sourceCurrency : "U",
             exchangeRate: eventType === "租金收益" ? Number(exchangeRate) : 1,
             proofFile,
             items,
@@ -7537,7 +7469,7 @@ function CreateDistribution({
         <>
           <div className="fields two">
             <label className="field">
-              <span>实际租金收入（人民币）*</span>
+              <span>实际租金收入（{sourceCurrency || "原币待核实"}）*</span>
               <input
                 type="number"
                 value={sourceAmount}
@@ -7545,7 +7477,7 @@ function CreateDistribution({
               />
             </label>
             <label className="field">
-              <span>演示换算：1 U = 人民币 *</span>
+              <span>手工换算依据：1 U = {sourceCurrency || "原币"} 金额 *</span>
               <input
                 type="number"
                 value={exchangeRate}
@@ -7578,21 +7510,8 @@ function CreateDistribution({
                     });
                 }}
               />
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  setProofFile({
-                    id: `FILE-MOCK-${Date.now()}`,
-                    name: "DEMO_Rental_Income_Statement.pdf",
-                    category: "收益依据",
-                    status: "待扫描",
-                  })
-                }
-              >
-                模拟添加文件
-              </Button>
             </div>
-            <small>{proofFile?.name || "未选择；选择后需在 Mock 控制台扫描"}</small>
+            <small>{proofFile?.name || "未选择；请提供证明并等待核验"}</small>
           </label>
         </>
       ) : (
@@ -7661,7 +7580,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
           <b>{state.portal.name || state.company?.name}</b>
         </div>
         <nav>发行项目　资产披露　关于企业</nav>
-        <div className="demo-tag">只读演示站</div>
+        <div className="demo-tag">站点预览</div>
       </header>
       <main>
         <section className="portal-hero">
@@ -7693,7 +7612,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
             <div className="portal-stat">
               <small>当前展示项目</small>
               <b>{state.offerings.filter((o) => ["认购中", "待开始"].includes(o.status)).length}</b>
-              <span>所有数据均为模拟</span>
+              <span>当前环境预览</span>
             </div>
           </div>
         </section>
@@ -7701,7 +7620,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
           <span>
             <ShieldCheck size={20} />
             <b>企业资料</b>
-            <small>模拟 KYB 已通过</small>
+            <small>企业认证记录已通过</small>
           </span>
           <span>
             <FileText size={20} />
@@ -7718,7 +7637,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
           <div className="portal-section-title">
             <span>FEATURED OFFERINGS</span>
             <h2>当前发行项目</h2>
-            <p>以下内容仅用于只读产品演示，不构成投资建议或真实认购邀请。</p>
+            <p>以下内容仅用于只读预览，不构成投资建议或真实认购邀请。</p>
           </div>
           <div className="offering-showcase">
             {state.offerings
@@ -7755,7 +7674,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
                         <b>{formatU(o.price)}</b>
                       </span>
                     </div>
-                    <button onClick={() => alert("只读演示：不提供真实 KYC、支付或认购操作。")}>
+                    <button onClick={() => alert("当前预览不提供 KYC、支付或认购操作。")}>
                       查看项目详情 <ArrowRight size={15} />
                     </button>
                   </div>
@@ -7770,9 +7689,9 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
             <span>{state.portal.logo || "星"}</span>
             <b>{state.portal.name || state.company?.name}</b>
           </div>
-          <p>演示环境 · 非生产服务 · 不构成投资建议</p>
+          <p>预览环境 · 非生产服务 · 不构成投资建议</p>
         </div>
-        <small>Powered by RWA OS · Issuer Sandbox</small>
+        <small>Powered by RWA OS · Issuer Portal Preview</small>
       </footer>
     </div>
   );

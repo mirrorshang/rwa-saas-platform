@@ -7,6 +7,21 @@ export interface BusinessFile {
   category: string;
   status: "待扫描" | "可引用" | "失败";
   version?: number;
+  visibility?: "内部" | "公开" | "授权投资者";
+}
+
+export interface ExistingSpv {
+  id: string;
+  legalName: string;
+  jurisdiction: string;
+  registrationNumber: string;
+  role: "权益发行主体" | "底层资产持有人" | "偿付主体" | "收益责任主体";
+  roles?: ("权益发行主体" | "底层资产持有人" | "偿付主体" | "收益责任主体")[];
+  assetRelationship: string;
+  issuerRelationship: string;
+  registrationFile: BusinessFile;
+  assetAuthorityFile: BusinessFile;
+  rightsFile: BusinessFile;
 }
 
 export interface Asset {
@@ -21,6 +36,9 @@ export interface Asset {
   location?: string;
   address?: string;
   details?: Record<string, string | number>;
+  publicFields?: string[];
+  assetSchemaVersion?: 2;
+  moneySchemaVersion?: 1;
   files?: BusinessFile[];
   missing?: string[];
   version?: number;
@@ -41,6 +59,15 @@ export interface Instrument {
   terms?: Record<string, string | number>;
   files?: BusinessFile[];
   missing?: string[];
+  termsSchemaVersion?: 2;
+  /** New draft writes use a confirmed numeric mapping; absent on frozen historical records. */
+  mappingSchemaVersion?: 2;
+  legalUnitsPerToken?: number;
+  mappingBasisFileId?: string;
+  mappingBasisFileVersion?: number;
+  mappingConfirmedAt?: string;
+  spvMode?: "不涉及" | "已有SPV";
+  spv?: ExistingSpv;
 }
 
 export interface Project {
@@ -54,6 +81,7 @@ export interface Project {
 
 export interface OfferingSnapshot {
   confirmedAt: string;
+  issuer?: { legalName: string; jurisdiction: string; slug?: string };
   asset: Asset;
   instrument: Instrument;
   project: Project;
@@ -61,6 +89,8 @@ export interface OfferingSnapshot {
   walletAddress: string;
   disclosureFiles: BusinessFile[];
   reservedTokens: number;
+  returnDisclosure?: ReturnDisclosure;
+  disclosureSchemaVersion?: 2;
   offeringTerms: {
     name: string;
     round: string;
@@ -69,9 +99,27 @@ export interface OfferingSnapshot {
     start: string;
     end: string;
     summary?: string;
+    riskDisclosure?: string;
     minimum?: number;
   };
 }
+
+export type ReturnDisclosure =
+  | { kind: "未提供" }
+  | {
+      kind: "发行方预期年化收益率" | "发行方预期年化回报率";
+      minPercent: number;
+      maxPercent?: number;
+      priceAtCalculation: number;
+      calculatedAt: string;
+      period: string;
+      incomeBasis: "净收益" | "毛收益";
+      includesAppreciation: boolean;
+      assumptions: string;
+      feesAndTaxes: string;
+      evidence: string;
+      risks: string;
+    };
 
 export interface Offering {
   id: string;
@@ -86,9 +134,12 @@ export interface Offering {
   status: "草稿" | "准备就绪" | "待开始" | "认购中" | "暂停" | "已结束";
   walletId: string;
   summary?: string;
+  riskDisclosure?: string;
   minimum?: number;
   lockDays?: number;
   disclosureFiles?: BusinessFile[];
+  disclosureSchemaVersion?: 2;
+  returnDisclosure?: ReturnDisclosure;
   confirmed?: boolean;
   contractStatus?: "未申请" | "部署处理中" | "模拟已部署" | "部署失败";
   projectId?: string;
@@ -248,13 +299,18 @@ export interface Distribution {
   gross: number;
   status: string;
   recipients: number;
+  /** Absent on historical batches; those retain the original direct-payment path. */
+  paymentMethod?: "push" | "claim";
+  fundingStatus?: "未备付" | "已备付";
+  fundedAt?: string;
   eventType?: "租金收益" | "债权利息" | "债权本金";
   instrumentId?: string;
   sourceAmount?: number;
   sourceCurrency?: string;
   exchangeRate?: number;
   proofFile?: BusinessFile;
-  items?: { holderId: string; investorId: string; basis: number; amount: number; status: string }[];
+  items?: { holderId: string; investorId: string; basis: number; amount: number; status: string;
+    claimRequestId?: string; claimState?: "processing" | "unknown" | "failed" | "paid"; claimAt?: string }[];
   paidAt?: string;
   blockedReason?: string;
   accrualFrom?: string;
@@ -274,7 +330,10 @@ export interface RentReport {
   offeringId: string;
   period: string;
   recordDate: string;
-  sourceAmountCny: number;
+  /** Legacy CNY report only. New reports retain their explicitly selected original currency. */
+  sourceAmountCny?: number;
+  sourceAmount?: number;
+  sourceCurrency?: string;
   exchangeRate: number;
   deductionsU: number;
   netU: number;

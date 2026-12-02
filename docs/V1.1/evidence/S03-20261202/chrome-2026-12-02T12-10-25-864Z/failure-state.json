@@ -1,0 +1,190 @@
+{
+  "company": {
+    "name": "北京朝阳城市资产管理有限公司",
+    "type": "有限责任公司",
+    "country": "中国北京市朝阳区",
+    "registration": "DEMO-CN-BJ-2026-001",
+    "address": "北京市朝阳区测试路88号12层（虚构）",
+    "website": "https://example.com",
+    "industry": "房地产与资产管理",
+    "description": "住宅资产持有运营、房地产租赁管理及依法开展的收益权业务。本企业及资料均为虚构演示。",
+    "representative": "王静 / 执行董事",
+    "contact": "李明",
+    "email": "contact@rwa.example"
+  },
+  "kybStatus": "已通过",
+  "kybStep": 5,
+  "kybApplication": "KYB-S01A-TEST",
+  "kybFiles": [],
+  "plan": "Standard",
+  "billing": "年付",
+  "planEnd": "2027-12-02",
+  "autoRenew": false,
+  "assets": [
+    {
+      "id": "AST-1001",
+      "name": "北京朝阳住宅租金收益项目",
+      "code": "AST-1001",
+      "category": "房地产",
+      "subtype": "住宅物业",
+      "value": 0,
+      "status": "Draft",
+      "updated": "刚刚",
+      "location": "中国北京市朝阳区",
+      "address": "北京市朝阳区虚构测试小区1号1201室",
+      "details": {
+        "address": "北京市朝阳区虚构测试小区1号1201室",
+        "propertyLayout": "两室一厅一卫",
+        "area": "80",
+        "use": "普通住宅",
+        "occupancy": "已出租",
+        "owner": "北京朝阳城市资产管理有限公司",
+        "rightNature": "所有权",
+        "relation": "发行企业直接持有",
+        "operator": "北京朝阳城市资产管理有限公司",
+        "agreedPriceAmount": "2000000",
+        "agreedPriceCurrency": "CNY",
+        "appraisalAmount": "1900000",
+        "appraisalCurrency": "CNY",
+        "appraisalDate": "2026-11-28",
+        "appraiser": "虚构测试估值机构",
+        "monthlyRentAmount": "10000",
+        "monthlyRentCurrency": "CNY",
+        "frequency": "按月",
+        "leaseStart": "2026-10-01",
+        "leaseEnd": "2027-09-30"
+      },
+      "publicFields": [],
+      "assetSchemaVersion": 2,
+      "moneySchemaVersion": 1,
+      "files": [
+        {
+          "id": "FILE-1796213437778-0",
+          "name": "sample-validation.pdf",
+          "category": "权属证明",
+          "status": "待扫描",
+          "version": 1
+        },
+        {
+          "id": "FILE-1796213437836-0",
+          "name": "sample-validation.pdf",
+          "category": "估值依据",
+          "status": "待扫描",
+          "version": 1
+        },
+        {
+          "id": "FILE-1796213437899-0",
+          "name": "sample-validation.pdf",
+          "category": "租赁合同",
+          "status": "待扫描",
+          "version": 1
+        },
+        {
+          "id": "FILE-1796213437962-0",
+          "name": "sample-validation.pdf",
+          "category": "房产图片",
+          "status": "待扫描",
+          "version": 1
+        }
+      ],
+      "version": 1,
+      "missing": [
+        "权属、估值及租赁合同文件须可引用"
+      ]
+    }
+  ],
+  "instruments": [],
+  "projects": [],
+  "offerings": [],
+  "readinessReports": [],
+  "issuanceTasks": [],
+  "publications": [],
+  "sandboxClock": "2026-12-01",
+  "investors": [],
+  "orders": [],
+  "payments": [],
+  "allocations": [],
+  "holders": [],
+  "holderSnapshots": [],
+  "wallets": [
+    {
+      "id": "WAL-MPC-DEMO-CN-BJ-2026-001",
+      "name": "企业 MPC 钱包",
+      "type": "MPC 钱包",
+      "address": "0x1111111111111111111111111111111111111111",
+      "network": "OP Mainnet",
+      "status": "已验证",
+      "isDefault": true
+    }
+  ],
+  "tokens": [],
+  "distributions": [],
+  "rentReports": [],
+  "distributionPayments": [],
+  "investorIncomes": [],
+  "debtSchedules": [],
+  "debtInterestEvents": [],
+  "debtCompletions": [],
+  "mockEvidenceFiles": [],
+  "mockEvents": [
+    {
+      "id": "ISSUER-OUTCOME-1-1796213435090",
+      "offeringId": "KYB-S01A-TEST",
+      "type": "企业服务结果",
+      "result": "已记录",
+      "time": "2026-12-02T12:10:35.090Z",
+      "detail": "原申请或服务对象 KYB-S01A-TEST 的外部结果已回传"
+    },
+    {
+      "id": "ISSUER-OUTCOME-2-1796213435657",
+      "offeringId": "DEMO-CN-BJ-2026-001",
+      "type": "企业服务结果",
+      "result": "已记录",
+      "time": "2026-12-02T12:10:35.657Z",
+      "detail": "原申请或服务对象 DEMO-CN-BJ-2026-001 的外部结果已回传"
+    },
+    {
+      "id": "ISSUER-OUTCOME-3-1796213436222",
+      "offeringId": "WAL-MPC-DEMO-CN-BJ-2026-001",
+      "type": "企业服务结果",
+      "result": "已记录",
+      "time": "2026-12-02T12:10:36.222Z",
+      "detail": "原申请或服务对象 WAL-MPC-DEMO-CN-BJ-2026-001 的外部结果已回传"
+    }
+  ],
+  "portal": {
+    "name": "星河资产投资者门户",
+    "slug": "galaxy-assets",
+    "saved": true,
+    "logo": ""
+  },
+  "activities": [
+    {
+      "id": "ACT-1796213438255-b7l2",
+      "time": "2026-12-2 20:10:38",
+      "module": "资产与发行",
+      "object": "AST-1001",
+      "action": "运行资产资料检查",
+      "result": "未通过"
+    },
+    {
+      "id": "ACT-1796213438076-m546",
+      "time": "2026-12-2 20:10:38",
+      "module": "资产与发行",
+      "object": "AST-1001",
+      "action": "创建资产草稿",
+      "result": "成功"
+    }
+  ],
+  "messages": [
+    {
+      "id": "MSG-001",
+      "title": "欢迎使用 RWA OS",
+      "detail": "请先创建企业并完成 KYB 认证。",
+      "read": false,
+      "target": "company"
+    }
+  ],
+  "scenario": "初始状态",
+  "schemaVersion": 4
+}

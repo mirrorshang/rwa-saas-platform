@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 export const issuerRoot = fileURLToPath(new URL('../../', import.meta.url));
 export const vmRoot = path.resolve(issuerRoot, '../s02-s03-vm');
 export const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-export async function openBrowser(output) {
+export async function openBrowser(output, options = {}) {
   fs.mkdirSync(output, { recursive: true });
   const issuer = path.resolve(issuerRoot, '../s02-s03-build-issuer'), investor = path.resolve(issuerRoot, '../s02-s03-build-vm');
   const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
@@ -22,7 +22,7 @@ export async function openBrowser(output) {
     res.end(fs.readFileSync(file));
   });
   await new Promise(resolve => host.listen(0, '127.0.0.1', resolve));
-  const base = `http://127.0.0.1:${host.address().port}`;
+  const base = options.base || `http://127.0.0.1:${host.address().port}`;
   const profile = path.resolve(issuerRoot, `../s02-s03-chrome-${Date.now()}`);
   const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run',
     '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1440,1000', 'about:blank'], { stdio: 'ignore', windowsHide: true });
@@ -45,7 +45,7 @@ export async function openBrowser(output) {
     if (message.method === 'Network.requestWillBeSent') requests.push(message.params.request.url);
     if (message.method === 'Fetch.requestPaused') {
       const { requestId, request } = message.params;
-      const allowed = request.url.startsWith(base + '/') || /^(data|blob):/.test(request.url);
+      const allowed = [base,...(options.allowedOrigins||[])].some(origin=>request.url.startsWith(origin+'/')) || /^(data|blob):/.test(request.url);
       void send(allowed ? 'Fetch.continueRequest' : 'Fetch.failRequest', allowed ? { requestId } : { requestId, errorReason: 'BlockedByClient' });
     }
   };

@@ -1,3 +1,4 @@
+import { testOrderOutcome, testMpcOutcome } from '../../../s02-s03-vm/apps/investor-portal/src/testConsoleAdapter.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -24,7 +25,7 @@ function consoleSession(item, enabled = true) {
   const context = vm.createContext({
     localStorage: storage(data), sessionStorage: storage(session),
     document: { getElementById: element, createElement: element },
-    window: { addEventListener() {}, confirm() { return true; } },
+    window: { RwaTestAdapter: { testOrderOutcome, testMpcOutcome }, addEventListener() {}, confirm() { return true; } },
     Date, JSON, String, Set, Array, encodeURIComponent,
   });
   vm.runInContext(script, context);

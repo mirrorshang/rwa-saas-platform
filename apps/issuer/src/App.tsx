@@ -1,3 +1,4 @@
+import { internalControlAllowed } from './testHost';
 import { Fragment, useEffect, useRef, useState } from "react";
 import {
   Activity,
@@ -512,7 +513,6 @@ function Restricted({ state, goKyb }: { state: AppState; goKyb: () => void }) {
 
 function App() {
   const initialRoute = parseRoute();
-  const testAssistEntry = ['127.0.0.1', 'localhost'].includes(window.location.hostname) && new URLSearchParams(window.location.search).get('test') === '1';
   const [initialLoad] = useState(() => loadIssuerState(localStorage, emptyState));
   const lastStoredRaw = useRef<string | null>(initialLoad.source === "v4" ? initialLoad.readRaw || null : null);
   const [state, setState] = useState<AppState>(() => refreshSandboxSale(initialLoad.state, initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));
@@ -522,7 +522,6 @@ function App() {
   const [tab, setTab] = useState(initialRoute.tab);
   const [drawer, setDrawer] = useState<Drawer>(null);
   const [workspace, setWorkspace] = useState<Drawer>(initialRoute.workspace);
-  const [demoOpen, setDemoOpen] = useState(false);
   const [messagesOpen, setMessagesOpen] = useState(false);
   const [toast, setToast] = useState("");
   const [collapsed, setCollapsed] = useState(false);
@@ -548,12 +547,6 @@ function App() {
     update();
     window.addEventListener('storage', update);
     return () => window.removeEventListener('storage', update);
-  }, []);
-  useEffect(() => {
-    if (!jointTestEnabled(localStorage, window.location.hostname)) return;
-    const open = () => setDemoOpen(true);
-    window.addEventListener('rwa-v11-open-test-assist', open);
-    return () => window.removeEventListener('rwa-v11-open-test-assist', open);
   }, []);
   useEffect(() => {
     if (!tab) setTab(tabDefaults[module]);
@@ -646,6 +639,10 @@ function App() {
   const restricted = state.kybStatus !== "已通过";
   const activeMeta = nav.find((n) => n.id === module)!;
 
+  if (window.location.pathname === '/test-controls/issuer') {
+    if (!internalControlAllowed()) return <main><h1>页面不可用</h1></main>;
+    return <><DemoConsole state={state} setState={setState} close={() => window.parent.postMessage({type:'rwa-close-controls'},location.origin)} go={go} toast={setToast} />{toast && <p role="status" className="toast">{toast}</p>}</>;
+  }
   if (storageIssue) {
     const exportOriginal = () => {
       const blob = new Blob([storageIssue.raw], { type: "application/json;charset=utf-8" });
@@ -744,13 +741,7 @@ function App() {
           })}
         </nav>
         <div className="sidebar-bottom">
-          {testAssistEntry && <button className="demo-entry" onClick={() => setDemoOpen(true)}>
-            <Sparkles size={17} />
-            <span>
-              <b>演示控制台</b>
-              <small>{state.scenario}</small>
-            </span>
-          </button>}
+
           <div className="user">
             <div className="avatar">DE</div>
             <div>
@@ -808,7 +799,7 @@ function App() {
           ) : (
             <>
               {module === "dashboard" && (
-                <Dashboard state={state} go={go} openDemo={() => setDemoOpen(true)} showTestAssist={testAssistEntry} />
+                <Dashboard state={state} go={go} />
               )}
               {module !== "dashboard" && restricted && module !== "company" ? (
                 <Restricted state={state} goKyb={() => go("company", "企业资料与 KYB")} />
@@ -872,15 +863,6 @@ function App() {
           setState={setState}
           setDrawer={openSurface}
           close={() => setDrawer(null)}
-          go={go}
-          toast={setToast}
-        />
-      )}
-      {demoOpen && (
-        <DemoConsole
-          state={state}
-          setState={setState}
-          close={() => setDemoOpen(false)}
           go={go}
           toast={setToast}
         />
@@ -998,13 +980,9 @@ function WorkspaceRouter({
 function Dashboard({
   state,
   go,
-  openDemo,
-  showTestAssist,
 }: {
   state: AppState;
   go: (m: ModuleId, t?: string) => void;
-  openDemo: () => void;
-  showTestAssist: boolean;
 }) {
   if (!state.company)
     return (
@@ -1026,10 +1004,7 @@ function Dashboard({
               <Button onClick={() => go("company", "企业资料与 KYB")}>
                 创建并认证企业 <ArrowRight size={16} />
               </Button>
-              {showTestAssist && <Button variant="secondary" onClick={openDemo}>
-                <Sparkles size={16} />
-                载入演示场景
-              </Button>}
+
             </div>
             <div className="trust-row">
               <span>
@@ -1148,15 +1123,12 @@ function Dashboard({
   return (
     <div>
       <PageHeader
-        eyebrow={`${showTestAssist ? `${state.scenario} · ` : ""}${new Date().toLocaleDateString("zh-CN")}`}
+        eyebrow={new Date().toLocaleDateString("zh-CN")}
         title={`早上好，${state.company.name}`}
         description="这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。"
         actions={
           <>
-            {showTestAssist && <Button variant="secondary" onClick={openDemo}>
-              <Sparkles size={16} />
-              切换场景
-            </Button>}
+
             <Button onClick={() => go("assets", "发行管理")}>
               <Plus size={16} />
               新建 Offering

@@ -45,3 +45,13 @@ V1.0 两条原闭环、旧版本字段语义和已发布快照保持兼容；新
 - P01～P18 总管理后台已有文档级 UI-Ready 规格，见[现有索引](../PLATFORM-ADMIN/README.md)；本轮不开发 P 前端，也不重写已获确认的 P 端 PRD。生产角色、法域、Provider、计费及指标口径等独立决策门仍保留。
 
 交接后工程师应以当前两个 Draft PR、批准 PRD 和实际服务现状逐项核对；未获产品/法务/安全批准的规则不得从本地模拟结果推定。两 PR 在产品负责人独立验收前保持 Draft/Open/Unmerged。
+
+## 2026-12-02：获批 S02 + S03 新 Goal 交接补充
+
+本节独立于此前 S00～S11 停工交接，不改写历史章节。获批 S01-A-01 已本地提交 afc4f382；原 S02 草稿全部保全后迁入 codex/s02-s03-issuer 与 codex/s02-s03-vm。原 v11-issuer/v11-vm 未提交草稿仍保留，未推送或修改 PR。
+
+S02 已独立提交：Issuer b12b04180a1d2db13db21947fce65b4445e851ab；V/M e70e8bf57601dae9ffdb77d95820f8dbccb26927。S03 统一中心与最终定向证据见 S03-UNIFIED-TEST-CONSOLE-ACCEPTANCE.md、S03-UNIFIED-TEST-CONSOLE-GUIDE.md、S03-OLD-TEST-ENTRY-MIGRATION.md；联合阶段最终提交定位见 S02-S03-JOINT-HANDOFF.md。
+
+最终工程结果：Issuer75/75、V/M92/92；TypeScript与Build0；控制台9/9、入口门控7/7、宿主隔离1/1；原草稿/业务模块/祖先30项保护检查通过。Chrome证据包括双发行2流程19页、统一中心37项、Listing/订单跨端28项、最终页面7页。失败运行保留，不能当作PASS引用。
+
+历史两条SPV隔离保留，合法新发布BLOCKED。真实文件、资金、身份、法律、登记、链上服务NOT VERIFIED。S04全站验收、全部组合异常、生产安全与Provider接入不在本轮。停止在S03联合验收，等待产品负责人审核。

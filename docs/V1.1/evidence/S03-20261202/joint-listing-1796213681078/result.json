@@ -1,0 +1,901 @@
+{
+  "status": "FAIL",
+  "failure": "Error: TypeError: Cannot read properties of null (reading 'click')\n    at <anonymous>:1:44\n    at Object.evaluate (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s02-s03-browser-kit.mjs:60:39)\n    at async file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s03-joint-browser.mjs:42:131",
+  "checks": [
+    {
+      "name": "两份本轮实际发行快照供跨端消费",
+      "result": "PASS"
+    },
+    {
+      "name": "V可见 galaxy-assets--OFF-3001",
+      "result": "PASS"
+    },
+    {
+      "name": "未申请不能显示M galaxy-assets--OFF-3001",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3001 待审核",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3001 未批准",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3001 批准并上架",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3001 暂停",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3001 下架",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3001 上架失败",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3001 批准并上架",
+      "result": "PASS"
+    },
+    {
+      "name": "V可见 galaxy-assets--OFF-3002",
+      "result": "PASS"
+    },
+    {
+      "name": "未申请不能显示M galaxy-assets--OFF-3002",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3002 待审核",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3002 未批准",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3002 批准并上架",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3002 暂停",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3002 下架",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3002 上架失败",
+      "result": "PASS"
+    },
+    {
+      "name": "M决议 galaxy-assets--OFF-3002 批准并上架",
+      "result": "PASS"
+    },
+    {
+      "name": "已发布文件元数据进入四步 v",
+      "result": "PASS"
+    }
+  ],
+  "frames": [],
+  "pages": [
+    {
+      "name": "galaxy-assets--OFF-3001-listed",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3001",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n朝阳住宅租金收益参与权首期\n\nPROJECT DETAILS\n\n朝阳住宅租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n认购中\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n虚构隔离测试：依法披露本期权益\n\n资产类别\n住宅物业\n所在地区\n中国北京市朝阳区\n核实净租金\n未提供\n净租金核算期间\n未提供\n净租金核对日期\n未提供\n底层资产版本：Asset v1\n投资者权益与收益安排\n\n您取得的权益为收益参与权；回报条件、分配方式和退出安排见下方。\n\n份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。\n\n投资者法律权利\n实际租金收益参与权，不转移房屋产权\n每 份额 权益映射\n每 份额 对应 1 份收益参与权益单位\n收益来源\n实际收到的住宅租金\n可分配收益口径\n实际收入扣除约定税费成本后的净收入\n参与比例\n100%\n分配周期\n每月\n退出安排\n到期终止，不承诺本金返还\n查看权益文件 →\n权益条款版本：Instrument v1\n法律主体与权利归属\n发行企业\n北京朝阳城市资产管理有限公司\n投资者权益发行主体\n北京朝阳城市资产管理有限公司\n收益责任主体\n北京朝阳城市资产管理有限公司\n查看主体与权益文件 →\n发行与认购\n项目状态\n认购中\n公开上架\n当前渠道可见\n认购开始 · UTC+8\n2026-12-01\n认购截止 · UTC+8\n2027-02-28\n发行容量\n25000 份\n可售容量\n25000 份\n每份价格\n10.00 U\n最低认购额\n1,000.00 U\n项目披露版本：披露 v1.1 · 资产估值不等于募集额\n北\n发行企业\n北京朝阳城市资产管理有限公司\n\n企业认证不代表资产安全或收益担保。\n\n查看企业信息 →\n法律文件与风险\n\n已发布文件的名称与版本如下；正式文件原件尚未提供，暂不可查看或下载。\n\nsample-validation.pdf\nv1\n查看文件信息 →\nsample-validation.pdf\nv1\n查看文件信息 →\n!\n租金可能波动，投资可能损失，不承诺收益。\n\nINVESTMENT TERMS\n\n认购信息\n认购中\n最低认购额\n1,000.00 U\n期限 / 分配\n2026-10-01 至 2027-09-30 · 每月\n收益来源\n实际收到的住宅租金\n分配周期\n每月\n参与比例\n100%\n\n请核对项目条件与文件后继续。\n\n了解认购流程\n→\n\n确认金额 → 阅读文件 → 付款状态 → 查看进度\n请以页面实际服务状态为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "北京朝阳城市资产管理有限公司 ↗",
+          "href": "/m/issuers/galaxy-assets?from=%2Fm%2Fopportunities%2Fgalaxy-assets--OFF-3001"
+        },
+        {
+          "text": "资产概览",
+          "href": "#overview"
+        },
+        {
+          "text": "权益与收益",
+          "href": "#rights"
+        },
+        {
+          "text": "发行与认购",
+          "href": "#offering"
+        },
+        {
+          "text": "发行企业",
+          "href": "#issuer"
+        },
+        {
+          "text": "法律文件与风险",
+          "href": "#documents"
+        },
+        {
+          "text": "查看权益文件 →",
+          "href": "/m/disclosures/galaxy-assets--OFF-3001/0"
+        },
+        {
+          "text": "查看主体与权益文件 →",
+          "href": "#documents"
+        },
+        {
+          "text": "查看企业信息 →",
+          "href": "/m/issuers/galaxy-assets?from=%2Fm%2Fopportunities%2Fgalaxy-assets--OFF-3001"
+        },
+        {
+          "text": "查看文件信息 →",
+          "href": "/m/disclosures/galaxy-assets--OFF-3001/0"
+        },
+        {
+          "text": "查看文件信息 →",
+          "href": "/m/disclosures/galaxy-assets--OFF-3001/1"
+        },
+        {
+          "text": "了解认购流程 →",
+          "href": "/m/subscribe/galaxy-assets--OFF-3001/quote"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "galaxy-assets--OFF-3002-listed",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3002",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n华北物流投资者债权首期\n\nPROJECT DETAILS\n\n华北物流投资者债权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n认购中\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n未提供预期年化\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n虚构隔离测试：依法披露本期权益\n\n资产类别\n单笔企业借款债权\n所在地区\n中国天津\n底层资产版本：Asset v1\n投资者权益与收益安排\n\n您取得的权益为债权；回报条件、分配方式和退出安排见下方。\n\n份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。\n\n投资者法律权利\n发行企业向投资者承担独立本金及固定利率债权偿付义务\n每 份额 权益映射\n每 份额 对应 100 U 投资者名义债权\n投资者名义本金\n400000\n债务人\n华北物流有限公司（虚构）\n计息规则\nActual/365 Fixed\n付息周期\n每月付息\n本金偿还\n到期一次还本金\n权益到期日\n2027-12-01\n合同固定年利率\n12%（非保证兑付）\n查看权益文件 →\n权益条款版本：Instrument v1\n法律主体与权利归属\n发行企业\n北京朝阳城市资产管理有限公司\n投资者权益发行主体\n北京朝阳城市资产管理有限公司\n底层借款债务人\n华北物流有限公司（虚构）\n投资者债权偿付主体\n北京朝阳城市资产管理有限公司\n查看主体与权益文件 →\n发行与认购\n项目状态\n认购中\n公开上架\n当前渠道可见\n认购开始 · UTC+8\n2026-12-01\n认购截止 · UTC+8\n2027-02-28\n发行容量\n4000 份\n可售容量\n4000 份\n每份价格\n100.00 U\n最低认购额\n1,000.00 U\n项目披露版本：披露 v1.1 · 资产估值不等于募集额\n北\n发行企业\n北京朝阳城市资产管理有限公司\n\n企业认证不代表资产安全或收益担保。\n\n查看企业信息 →\n法律文件与风险\n\n已发布文件的名称与版本如下；正式文件原件尚未提供，暂不可查看或下载。\n\nsample-validation.pdf\nv1\n查看文件信息 →\nsample-validation.pdf\nv1\n查看文件信息 →\n!\n债务人可能违约，本息可能无法按时收回。\n\nINVESTMENT TERMS\n\n认购信息\n认购中\n最低认购额\n1,000.00 U\n期限 / 分配\n2026-12-01 至 2027-12-01 · 每月付息\n合同固定年利率\n12%（非保证兑付）\n付息频率\n每月付息\n到期安排\n到期一次还本金\n\n请核对项目条件与文件后继续。\n\n了解认购流程\n→\n\n确认金额 → 阅读文件 → 付款状态 → 查看进度\n请以页面实际服务状态为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "北京朝阳城市资产管理有限公司 ↗",
+          "href": "/m/issuers/galaxy-assets?from=%2Fm%2Fopportunities%2Fgalaxy-assets--OFF-3002"
+        },
+        {
+          "text": "资产概览",
+          "href": "#overview"
+        },
+        {
+          "text": "权益与收益",
+          "href": "#rights"
+        },
+        {
+          "text": "发行与认购",
+          "href": "#offering"
+        },
+        {
+          "text": "发行企业",
+          "href": "#issuer"
+        },
+        {
+          "text": "法律文件与风险",
+          "href": "#documents"
+        },
+        {
+          "text": "查看权益文件 →",
+          "href": "/m/disclosures/galaxy-assets--OFF-3002/0"
+        },
+        {
+          "text": "查看主体与权益文件 →",
+          "href": "#documents"
+        },
+        {
+          "text": "查看企业信息 →",
+          "href": "/m/issuers/galaxy-assets?from=%2Fm%2Fopportunities%2Fgalaxy-assets--OFF-3002"
+        },
+        {
+          "text": "查看文件信息 →",
+          "href": "/m/disclosures/galaxy-assets--OFF-3002/0"
+        },
+        {
+          "text": "查看文件信息 →",
+          "href": "/m/disclosures/galaxy-assets--OFF-3002/1"
+        },
+        {
+          "text": "了解认购流程 →",
+          "href": "/m/subscribe/galaxy-assets--OFF-3002/quote"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "failure",
+      "url": "http://127.0.0.1:64975/v/galaxy-assets/subscribe/galaxy-assets--OFF-3001/documents",
+      "title": "RWA Invest · 投资机会",
+      "text": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n投资机会\n/\n认购流程\n\nSUBSCRIPTION\n\n朝阳住宅租金收益参与权首期\n\n按四步核对金额、文件、付款与进度。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤查看记录不代表文件签署、付款、配售、登记或交付完成。\n\nSTEP 2 / 04\n\n法律文件确认\n\n请核对文件名称与版本。正式文件原件尚未提供，暂不可查看或下载；确认文件信息不构成阅读原件或法律签署。\n\nsample-validation.pdf\nv1\n查看文件信息\nsample-validation.pdf\nv1\n查看文件信息\n!\n阅读确认不构成有效电子签署或法律同意；请以正式签署文件为准。\n上一步\n确认文件信息并创建待付款订单 →\n\nORDER SUMMARY\n\n认购摘要\n项目\n朝阳住宅租金收益参与权首期\n权益\n收益参与权\n每份价格\n10.00 U\n份数\n100\n认购总额\n1,000.00 U\n\n金额与付款结果以最终核实为准；阅读确认不构成法律签署\n\n北京朝阳城市资产管理有限公司\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "北北京朝阳城市资产管理有限公司",
+          "href": "/v/galaxy-assets"
+        },
+        {
+          "text": "首页",
+          "href": "/v/galaxy-assets"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/galaxy-assets/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/galaxy-assets/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/galaxy-assets/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/galaxy-assets/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/galaxy-assets/account"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/galaxy-assets/opportunities/galaxy-assets--OFF-3001"
+        },
+        {
+          "text": "1确认认购",
+          "href": "/v/galaxy-assets/subscribe/galaxy-assets--OFF-3001/quote"
+        },
+        {
+          "text": "2法律文件确认",
+          "href": "/v/galaxy-assets/subscribe/galaxy-assets--OFF-3001/documents"
+        },
+        {
+          "text": "sample-validation.pdf v1 查看文件信息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "sample-validation.pdf v1 查看文件信息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "上一步",
+          "href": "/v/galaxy-assets/subscribe/galaxy-assets--OFF-3001/quote"
+        },
+        {
+          "text": "确认文件信息并创建待付款订单 →",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/galaxy-assets/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/galaxy-assets/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/galaxy-assets/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/galaxy-assets/privacy"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console?session=REDACTED"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/v/galaxy-assets/opportunities/galaxy-assets--OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/offerings/OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/v/galaxy-assets/opportunities/galaxy-assets--OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/offerings/OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/m/opportunities/galaxy-assets--OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/v/galaxy-assets/account"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/v/galaxy-assets/account/kyc"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:64975/v/galaxy-assets/subscribe/galaxy-assets--OFF-3001/documents"
+    }
+  ],
+  "audit": [
+    [
+      {
+        "at": "2026-12-02T12:14:48.238Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-enabled"
+      },
+      {
+        "at": "2026-12-02T12:14:48.239Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "启用联合测试"
+      },
+      {
+        "at": "2026-12-02T12:14:48.399Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-issuer-state-v4"
+      },
+      {
+        "at": "2026-12-02T12:14:48.506Z",
+        "route": "/issuer",
+        "action": "state-write",
+        "detail": "rwa-issuer-state-v4"
+      },
+      {
+        "at": "2026-12-02T12:14:48.507Z",
+        "route": "/issuer",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-publications"
+      },
+      {
+        "at": "2026-12-02T12:14:48.508Z",
+        "route": "/issuer",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-income"
+      },
+      {
+        "at": "2026-12-02T12:14:48.508Z",
+        "route": "/issuer",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-claim-events"
+      },
+      {
+        "at": "2026-12-02T12:14:48.508Z",
+        "route": "/issuer",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-claim-batches"
+      },
+      {
+        "at": "2026-12-02T12:14:49.097Z",
+        "route": "/offerings/OFF-3001",
+        "action": "state-write",
+        "detail": "rwa-issuer-detail-route"
+      },
+      {
+        "at": "2026-12-02T12:14:49.202Z",
+        "route": "/offerings/OFF-3001",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-applications"
+      },
+      {
+        "at": "2026-12-02T12:14:49.207Z",
+        "route": "/offerings/OFF-3001",
+        "action": "control",
+        "detail": "申请总投资者平台上架"
+      },
+      {
+        "at": "2026-12-02T12:14:49.528Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:49.530Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "待审核"
+      },
+      {
+        "at": "2026-12-02T12:14:49.873Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:49.875Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "未批准"
+      },
+      {
+        "at": "2026-12-02T12:14:50.215Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:50.217Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "批准并上架"
+      },
+      {
+        "at": "2026-12-02T12:14:50.559Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:50.561Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "暂停"
+      },
+      {
+        "at": "2026-12-02T12:14:50.919Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:50.922Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "下架"
+      },
+      {
+        "at": "2026-12-02T12:14:51.265Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:51.267Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "上架失败"
+      },
+      {
+        "at": "2026-12-02T12:14:51.605Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:51.607Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "批准并上架"
+      },
+      {
+        "at": "2026-12-02T12:14:52.288Z",
+        "route": "/offerings/OFF-3002",
+        "action": "state-write",
+        "detail": "rwa-issuer-detail-route"
+      },
+      {
+        "at": "2026-12-02T12:14:52.414Z",
+        "route": "/offerings/OFF-3002",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-applications"
+      },
+      {
+        "at": "2026-12-02T12:14:52.416Z",
+        "route": "/offerings/OFF-3002",
+        "action": "control",
+        "detail": "申请总投资者平台上架"
+      },
+      {
+        "at": "2026-12-02T12:14:52.743Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:52.745Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "待审核"
+      },
+      {
+        "at": "2026-12-02T12:14:53.091Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:53.092Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "未批准"
+      },
+      {
+        "at": "2026-12-02T12:14:53.436Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:53.438Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "批准并上架"
+      },
+      {
+        "at": "2026-12-02T12:14:53.796Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:53.798Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "暂停"
+      },
+      {
+        "at": "2026-12-02T12:14:54.153Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:54.155Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "下架"
+      },
+      {
+        "at": "2026-12-02T12:14:54.496Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:54.498Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "上架失败"
+      },
+      {
+        "at": "2026-12-02T12:14:54.836Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-listings"
+      },
+      {
+        "at": "2026-12-02T12:14:54.838Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "批准并上架"
+      },
+      {
+        "at": "2026-12-02T12:14:55.428Z",
+        "route": "/v/galaxy-assets/account",
+        "action": "control",
+        "detail": "30 秒后可重发"
+      },
+      {
+        "at": "2026-12-02T12:14:55.673Z",
+        "route": "/v/galaxy-assets/account",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fgalaxy-assets:s03-joint-v%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:14:55.673Z",
+        "route": "/v/galaxy-assets/account",
+        "action": "state-write",
+        "detail": "rwa-mock-active:%2Fv%2Fgalaxy-assets"
+      },
+      {
+        "at": "2026-12-02T12:14:55.676Z",
+        "route": "/v/galaxy-assets/account",
+        "action": "control",
+        "detail": "验证并登录"
+      },
+      {
+        "at": "2026-12-02T12:14:56.026Z",
+        "route": "/v/galaxy-assets/account/kyc",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fgalaxy-assets:s03-joint-v%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:14:56.027Z",
+        "route": "/v/galaxy-assets/account/kyc",
+        "action": "control",
+        "detail": "提交身份认证申请"
+      },
+      {
+        "at": "2026-12-02T12:14:56.351Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fgalaxy-assets:s03-joint-v%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:14:56.353Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "审核通过"
+      },
+      {
+        "at": "2026-12-02T12:14:56.507Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fgalaxy-assets:s03-joint-v%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:14:56.508Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "钱包就绪"
+      },
+      {
+        "at": "2026-12-02T12:14:56.710Z",
+        "route": "/v/galaxy-assets/subscribe/galaxy-assets--OFF-3001/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fgalaxy-assets:galaxy-assets:galaxy-assets--OFF-3001:visited"
+      },
+      {
+        "at": "2026-12-02T12:14:56.837Z",
+        "route": "/v/galaxy-assets/subscribe/galaxy-assets--OFF-3001/documents",
+        "action": "control",
+        "detail": "sample-validation.pdf v1 收起"
+      },
+      {
+        "at": "2026-12-02T12:14:56.911Z",
+        "route": "/v/galaxy-assets/subscribe/galaxy-assets--OFF-3001/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fgalaxy-assets:galaxy-assets:galaxy-assets--OFF-3001:documents-read:/v/galaxy-assets:s03-joint-v@example.test"
+      },
+      {
+        "at": "2026-12-02T12:14:56.975Z",
+        "route": "/v/galaxy-assets/subscribe/galaxy-assets--OFF-3001/documents",
+        "action": "control",
+        "detail": "sample-validation.pdf v1 查看文件信息"
+      }
+    ]
+  ],
+  "notVerified": [
+    "生产资金/身份/法律/文件服务",
+    "本次非S04全站验收"
+  ]
+}

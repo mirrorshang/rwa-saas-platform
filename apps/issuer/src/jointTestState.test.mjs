@@ -12,7 +12,7 @@ const publication = { id: 'PUB', offeringId: 'OFF', environment: 'Sandbox', publ
 
 test('only an explicit loopback session enables joint state', () => {
   const enabled = { getItem: key => key === 'rwa-v11-joint-enabled' ? '1' : null };
-  assert.equal(jointTestEnabled(enabled, 'localhost'), true);
+  assert.equal(jointTestEnabled(enabled, 'localhost', true), true);
   assert.equal(jointTestEnabled(enabled, 'example.com'), false);
 });
 

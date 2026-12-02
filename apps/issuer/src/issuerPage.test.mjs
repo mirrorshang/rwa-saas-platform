@@ -6,7 +6,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { initialPageState, consoleOutcome, residentialAssetFields, debtAssetFields, residentialRightFields, debtRightFields } from "./issuerPage.fixture.mjs";
 
 test("正式应用按钮可创建住宅和债权并走到各自发行准备", async () => {
-  const dom = new JSDOM("<!doctype html><html><body><div id='root'></div></body></html>", {
+  const dom = new JSDOM("<!doctype html><html><head><meta name='rwa-test-host' content='isolated-v1'></head><body><div id='root'></div></body></html>", {
     url: "http://127.0.0.1/",
   });
   const previous = {};

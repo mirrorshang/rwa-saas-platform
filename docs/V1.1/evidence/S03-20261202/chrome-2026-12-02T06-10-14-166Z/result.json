@@ -1,0 +1,114 @@
+{
+  "status": "FAIL",
+  "failure": "Error: Error: Missing enabled control: Standard 已开通\n    at <anonymous>:3:19\n    at <anonymous>:5:5\n    at evaluate (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s03-issuance-browser.mjs:41:40)\n    at async press (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s03-issuance-browser.mjs:55:18)\n    at async external (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s03-issuance-browser.mjs:110:35)\n    at async file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s03-issuance-browser.mjs:138:31",
+  "commit": "b12b04180a1d2db13db21947fce65b4445e851ab",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "base": "http://127.0.0.1:53451",
+  "viewport": "1440x1000",
+  "results": [],
+  "errors": [],
+  "pages": [
+    {
+      "name": "00-independent-console",
+      "url": "http://127.0.0.1:53451/test-console",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\nresidential\ndebt\noperations\nexceptions\n进入选定场景\n当前隔离场景：residential\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 1 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n北京朝阳城市资产管理有限公司\n\nKYB 审核中 · 套餐 Free · 企业钱包 0 个\n\nKYB 审核通过\nKYB 未通过\nKYB 待补件\nStandard 已开通\nFree\n宽限期\n已到期\n原文件扫描结果\n\n暂无唯一编号的待扫描文件；请在正常页面选择文件。\n\n原发行任务结果\n\n暂无原发行任务；请先在正常页面完成七组检查并发起。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "failure",
+      "url": "http://127.0.0.1:53451/test-console",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\nresidential\ndebt\noperations\nexceptions\n进入选定场景\n当前隔离场景：residential\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 2 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n北京朝阳城市资产管理有限公司\n\nKYB 审核中 · 套餐 Free · 企业钱包 0 个\n\nKYB 审核通过\nKYB 未通过\nKYB 待补件\nStandard 已开通\nFree\n宽限期\n已到期\n原文件扫描结果\n\n暂无唯一编号的待扫描文件；请在正常页面选择文件。\n\n原发行任务结果\n\n暂无原发行任务；请先在正常页面完成七组检查并发起。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-02T06:10:21.540Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:53451/test-console?session=REDACTED"
+    },
+    {
+      "at": "2026-12-02T06:10:21.777Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:53451/"
+    },
+    {
+      "at": "2026-12-02T06:10:21.779Z",
+      "action": "fixture",
+      "purpose": "虚构企业原 KYB 申请；资产、权益、Offering、任务、发布均为空",
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": "2026-12-02T06:10:22.012Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:53451/test-console"
+    },
+    {
+      "at": "2026-12-02T06:10:22.106Z",
+      "action": "click",
+      "label": "启用联合测试",
+      "route": "http://127.0.0.1:53451/test-console"
+    },
+    {
+      "at": "2026-12-02T06:10:22.167Z",
+      "action": "screenshot",
+      "name": "00-independent-console",
+      "route": "http://127.0.0.1:53451/test-console"
+    },
+    {
+      "at": "2026-12-02T06:10:22.406Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:53451/"
+    },
+    {
+      "at": "2026-12-02T06:10:22.642Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:53451/test-console"
+    },
+    {
+      "at": "2026-12-02T06:10:22.735Z",
+      "action": "click",
+      "label": "KYB 审核通过",
+      "route": "http://127.0.0.1:53451/test-console"
+    },
+    {
+      "at": "2026-12-02T06:10:22.735Z",
+      "action": "original-object-external-result",
+      "label": "KYB 审核通过",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T06:10:22.971Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:53451/"
+    },
+    {
+      "at": "2026-12-02T06:10:23.209Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:53451/test-console"
+    },
+    {
+      "at": "2026-12-02T06:10:23.265Z",
+      "action": "screenshot",
+      "name": "failure",
+      "route": "http://127.0.0.1:53451/test-console"
+    }
+  ],
+  "notVerified": [
+    "真实发布、链上执行、资金、身份、法律文件服务",
+    "V/M 本轮未复测",
+    "两条历史 SPV 记录继续隔离"
+  ]
+}

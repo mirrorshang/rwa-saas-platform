@@ -1,0 +1,1234 @@
+[
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 55,
+    "context": "module",
+    "text": "companyDemo,"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 72,
+    "context": "module",
+    "text": "import { advanceSandboxIssuance, checkIssuanceReadiness, readinessFingerprint, refreshSandboxSale, resolveSandboxIssuance, retryFailedSandboxIssuance, sandboxBusinessDate, submitSandboxIssuance } from \"./issuerModule02\";"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 73,
+    "context": "module",
+    "text": "import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from \"./issuerModule03\";"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 74,
+    "context": "module",
+    "text": "import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, payMockDistributionLine, splitBySnapshot } from \"./issuerModule04\";"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 102,
+    "context": "module",
+    "text": "const paidMock = state.distributionPayments.filter(payment => payment.status === \"已支付\""
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 108,
+    "context": "module",
+    "text": "return paidMock + legacy;"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 161,
+    "context": "module",
+    "text": "action: event.type.replace(/Mock\\s*|模拟/g, \"\"),"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 162,
+    "context": "module",
+    "text": "result: event.result === \"Sandbox Mock\" ? \"已记录\" : event.result,"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 518,
+    "context": "App",
+    "text": "const [state, setState] = useState<AppState>(() => refreshSandboxSale(initialLoad.state, initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 644,
+    "context": "App",
+    "text": "return <><DemoConsole state={state} setState={setState} close={() => window.parent.postMessage({type:'rwa-close-controls'},location.origin)} go={go} toast={setToast} />{toast && <p role=\"status\" className=\"toast\">{toast}</p>}</>;"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 1653,
+    "context": "AssetsPage",
+    "text": "<Status value={o.subscriptionStatus?.replace(/^Sandbox /, \"\") || o.status} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2032,
+    "context": "InvestorsPage",
+    "text": "(filter === \"全部状态\" || h.registration === (filter === \"已清偿\" ? \"模拟已清偿\" : filter)),"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2092,
+    "context": "InvestorsPage",
+    "text": "<Status value={h.registration === \"模拟已清偿\" ? \"已清偿\" : h.registration} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2095,
+    "context": "InvestorsPage",
+    "text": "<Status value={h.registration === \"模拟已清偿\" && h.tokens === 0 ? \"已结束\" : h.lock} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2096,
+    "context": "InvestorsPage",
+    "text": "{h.registration !== \"模拟已清偿\" && <small>至 {h.lockUntil || \"—\"}</small>}"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2368,
+    "context": "TokenPage",
+    "text": "<Status value={o.contractStatus?.replace(/^模拟/, \"\") || \"未申请\"} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2385,
+    "context": "TokenPage",
+    "text": "<b>{o.contractStatus === \"模拟已部署\" ? \"Polygon PoS\" : \"尚未部署\"}</b>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2442,
+    "context": "TokenPage",
+    "text": "<td>{t.operation.replace(/模拟/g, \"\")}</td>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2754,
+    "context": "RevenuePage",
+    "text": "? \"清偿完成\" : state.tokens.some(row => row.offeringId === o.id && row.operation === \"到期模拟处置\")"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2810,
+    "context": "DebtMaturityPanel",
+    "text": "const settled = state.holders.filter(row => row.offeringId === schedule.offeringId && row.registration === \"模拟已清偿\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 2811,
+    "context": "DebtMaturityPanel",
+    "text": "const disposed = state.tokens.filter(row => row.offeringId === schedule.offeringId && row.operation === \"到期模拟处置\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3068,
+    "context": "CompanyPage",
+    "text": "<small>{w.type.replace(/（模拟）|原型/g, \"\")}</small>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3750,
+    "context": "DemoConsole",
+    "text": "function DemoConsole({"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3766,
+    "context": "DemoConsole",
+    "text": "const [sandboxResult, setSandboxResult] = useState<\"success\" | \"failed\" | \"unknown\">(\"success\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3767,
+    "context": "DemoConsole",
+    "text": "const [sandboxDate, setSandboxDate] = useState(state.sandboxClock || sandboxBusinessDate(new Date().toISOString()));"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3768,
+    "context": "DemoConsole",
+    "text": "const [sandboxFailureReason, setSandboxFailureReason] = useState(\"Sandbox 模拟合约部署返回失败（测试注入）\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3776,
+    "context": "DemoConsole",
+    "text": "const executeSandboxTask = () => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3778,
+    "context": "DemoConsole",
+    "text": "const result = advanceSandboxIssuance(current, selectedOfferingId, new Date().toISOString());"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3779,
+    "context": "DemoConsole",
+    "text": "queueMicrotask(() => toast(result.error || \"原 Sandbox 发行任务进入执行中\"));"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3783,
+    "context": "DemoConsole",
+    "text": "const settleSandboxTask = () => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3785,
+    "context": "DemoConsole",
+    "text": "const result = resolveSandboxIssuance(current, selectedOfferingId, sandboxResult, new Date().toISOString(), sandboxFailureReason);"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3786,
+    "context": "DemoConsole",
+    "text": "queueMicrotask(() => toast(result.error || (sandboxResult === \"success\" ? \"Sandbox 模拟发行已核验并生成唯一发布快照\" : sandboxResult === \"unknown\" ? \"原任务结果 Unknown；请查询原任务\" : \"原任务模拟执行失败，未发布\")));"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3797,
+    "context": "DemoConsole",
+    "text": "company: s.company || { ...companyDemo },"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3811,
+    "context": "DemoConsole",
+    "text": "const currentEntity = s.company?.name || companyDemo.name;"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 3817,
+    "context": "DemoConsole",
+    "text": "type: \"MPC 钱包（模拟）\","
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4034,
+    "context": "DemoConsole",
+    "text": "company: s.company || { ...companyDemo },"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4109,
+    "context": "DemoConsole",
+    "text": "result: \"模拟可引用\","
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4134,
+    "context": "DemoConsole",
+    "text": "result: \"模拟已验证\","
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4136,
+    "context": "DemoConsole",
+    "text": "detail: \"完成待处理钱包的模拟 Provider / 签名验证\","
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4141,
+    "context": "DemoConsole",
+    "text": "toast(\"待处理钱包已模拟验证，可供 Offering 选择\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4143,
+    "context": "DemoConsole",
+    "text": "const createMockRentEvidence = () => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4146,
+    "context": "DemoConsole",
+    "text": "queueMicrotask(() => toast(\"Sandbox 收益证明引用已存在，未重复创建\"));"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4159,
+    "context": "DemoConsole",
+    "text": "`当前套餐为 ${state.plan}：Free 仅支持资料准备与内部预览，Mock 认购、资金、部署、Mint 和收益运营需要 Standard`,"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4177,
+    "context": "DemoConsole",
+    "text": "type: title, result: \"Sandbox Mock\", time: \"刚刚\", detail: title }, ...result.state.mockEvents] };"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4191,
+    "context": "DemoConsole",
+    "text": "const createCaseInvestors = () => runScenarioStep(\"创建模拟投资者\", current => applyAll(current, (next, index) => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4193,
+    "context": "DemoConsole",
+    "text": "return createMockInvestor(next, selectedOfferingId, person.name, person.type, `case:${selectedOfferingId}:${index}`);"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4195,
+    "context": "DemoConsole",
+    "text": "const approveCaseKyc = () => runScenarioStep(\"Mock KYC 审核\", current => applyAll(current, (next, index) => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4197,
+    "context": "DemoConsole",
+    "text": "return approveMockInvestorKyc(next, investor?.id || \"\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4199,
+    "context": "DemoConsole",
+    "text": "const createCaseOrders = () => runScenarioStep(\"提交模拟认购订单\", current => applyAll(current, (next, index) => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4202,
+    "context": "DemoConsole",
+    "text": "if (!investor || !offering) return { state: next, changed: false, error: \"请先创建模拟投资者\" };"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4204,
+    "context": "DemoConsole",
+    "text": "return createMockOrder(next, selectedOfferingId, investor.id, quantity, `case-order:${selectedOfferingId}:${index}`, next.sandboxClock);"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4206,
+    "context": "DemoConsole",
+    "text": "const finalMatchPayments = () => runScenarioStep(\"模拟支付结果\", current => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4207,
+    "context": "DemoConsole",
+    "text": "const orders = current.orders.filter(row => row.offeringId === selectedOfferingId && row.environment === \"Sandbox\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4208,
+    "context": "DemoConsole",
+    "text": "if (!orders.length) return { state: current, changed: false, error: \"请先提交模拟订单\" };"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4209,
+    "context": "DemoConsole",
+    "text": "return applyAll(current, (next, index) => recordMockPayment(next, orders[index].id,"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4213,
+    "context": "DemoConsole",
+    "text": "const orders = current.orders.filter(row => row.offeringId === selectedOfferingId && row.environment === \"Sandbox\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4214,
+    "context": "DemoConsole",
+    "text": "if (!orders.length) return { state: current, changed: false, error: \"请先提交模拟订单\" };"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4215,
+    "context": "DemoConsole",
+    "text": "return applyAll(current, (next, index) => allocateMockOrder(next, orders[index].id, `${next.sandboxClock}T12:00:00+08:00`), orders.length);"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4217,
+    "context": "DemoConsole",
+    "text": "const registerHolders = () => runScenarioStep(\"模拟法定登记\", current => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4218,
+    "context": "DemoConsole",
+    "text": "const orders = current.orders.filter(row => row.offeringId === selectedOfferingId && row.environment === \"Sandbox\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4220,
+    "context": "DemoConsole",
+    "text": "return applyAll(current, (next, index) => registerMockHolder(next, orders[index].id, `${next.sandboxClock}T12:00:00+08:00`), orders.length);"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4222,
+    "context": "DemoConsole",
+    "text": "const deliverTokens = () => runScenarioStep(\"模拟 Token 交付\", current => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4223,
+    "context": "DemoConsole",
+    "text": "const orders = current.orders.filter(row => row.offeringId === selectedOfferingId && row.environment === \"Sandbox\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4224,
+    "context": "DemoConsole",
+    "text": "if (!orders.length) return { state: current, changed: false, error: \"请先完成模拟登记\" };"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4225,
+    "context": "DemoConsole",
+    "text": "return applyAll(current, (next, index) => deliverMockTokens(next, orders[index].id, new Date().toISOString()), orders.length);"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4229,
+    "context": "DemoConsole",
+    "text": "const simulateRemainingDebtCoupons = () => runScenarioStep(\"逐期模拟剩余债权月息\", current => {"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4232,
+    "context": "DemoConsole",
+    "text": "if (current.sandboxClock < schedule.maturityDate) return { state: current, changed: false, error: `请先将 Sandbox 测试日期推进至 ${schedule.maturityDate}` };"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4257,
+    "context": "DemoConsole",
+    "text": "const result = payMockDistributionLine(next, batch.id, line.holderId,"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4275,
+    "context": "DemoConsole",
+    "text": "const result = payMockDistributionLine(current, selectedBatch.id, line.holderId,"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4277,
+    "context": "DemoConsole",
+    "text": "queueMicrotask(() => toast(result.error || (result.changed ? `已记录 ${line.holderId} 的 Sandbox 支付结果；请核对批次与投资者收益` : \"已有原支付结果，未重复生成\")));"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4303,
+    "context": "DemoConsole",
+    "text": "result: \"模拟支付完成\","
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4310,
+    "context": "DemoConsole",
+    "text": "toast(`${distribution.eventType || \"收益\"}已逐笔模拟支付；重试不会生成重复付款`);"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4331,
+    "context": "DemoConsole",
+    "text": "以下操作只修改浏览器本地 Mock 数据。资金、登记、支付与链上结果均不代表真实生产执行。"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4380,
+    "context": "DemoConsole",
+    "text": "<span>02</span>KYB 审核模拟"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4388,
+    "context": "DemoConsole",
+    "text": "company: Object.fromEntries(Object.entries(companyDemo).map(([key, value]) => [key, s.company?.[key as keyof typeof companyDemo] || value])) as typeof companyDemo,"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4447,
+    "context": "DemoConsole",
+    "text": "<div className=\"info-note\"><ShieldCheck size={17} /><p>Sandbox 发行测试控制区：只处理当前 Offering 的原发行任务；不会连接生产合约、钱包私钥或资金。</p></div>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4449,
+    "context": "DemoConsole",
+    "text": "<span>Sandbox 测试日期</span>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4450,
+    "context": "DemoConsole",
+    "text": "<input type=\"date\" value={sandboxDate} onChange={(event) => setSandboxDate(event.target.value)} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4453,
+    "context": "DemoConsole",
+    "text": "if (!sandboxDate) return toast(\"请选择 Sandbox 测试日期\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4454,
+    "context": "DemoConsole",
+    "text": "setState((current) => refreshSandboxSale(current, sandboxDate));"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4455,
+    "context": "DemoConsole",
+    "text": "toast(\"Sandbox 认购状态已按测试日期刷新\");"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4456,
+    "context": "DemoConsole",
+    "text": "}}>刷新 Sandbox 认购窗口</Button>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4458,
+    "context": "DemoConsole",
+    "text": "<button onClick={executeSandboxTask}>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4459,
+    "context": "DemoConsole",
+    "text": "<span>发</span><div><b>执行已提交的 Sandbox 任务</b><small>仅将原任务从已提交推进至执行中</small></div>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4463,
+    "context": "DemoConsole",
+    "text": "<span>原任务模拟结果／Unknown 查询结果</span>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4464,
+    "context": "DemoConsole",
+    "text": "<select value={sandboxResult} onChange={(event) => setSandboxResult(event.target.value as typeof sandboxResult)}>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4465,
+    "context": "DemoConsole",
+    "text": "<option value=\"success\">Sandbox 成功并核验</option>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4470,
+    "context": "DemoConsole",
+    "text": "{sandboxResult === \"failed\" && <label className=\"field\"><span>模拟失败原因</span><input value={sandboxFailureReason} onChange={(event) => setSandboxFailureReason(event.target.value)} /></label>}"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4471,
+    "context": "DemoConsole",
+    "text": "<Button variant=\"secondary\" onClick={settleSandboxTask}>记录或查询原任务结果</Button>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4473,
+    "context": "DemoConsole",
+    "text": "const result = retryFailedSandboxIssuance(current, selectedOfferingId, new Date().toISOString());"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4483,
+    "context": "DemoConsole",
+    "text": "<small>模拟 Provider / 签名结果，不请求私钥</small>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4493,
+    "context": "DemoConsole",
+    "text": "<button onClick={createMockRentEvidence}><span>01A</span><div><b>创建 Sandbox 租金证明引用</b><small>仅文件元数据，无真实租金收款；上报时从列表选择</small></div></button>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4497,
+    "context": "DemoConsole",
+    "text": "<b>创建模拟投资者</b>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4504,
+    "context": "DemoConsole",
+    "text": "<b>Mock KYC 审核通过</b>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4505,
+    "context": "DemoConsole",
+    "text": "<small>仅适用于 Sandbox 模拟投资者</small>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4511,
+    "context": "DemoConsole",
+    "text": "<b>提交模拟认购订单</b>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4515,
+    "context": "DemoConsole",
+    "text": "<label className=\"field\"><span>Mock 支付结果</span><select value={paymentOutcome} onChange={event => setPaymentOutcome(event.target.value as typeof paymentOutcome)}><option value=\"success\">最终匹配</option><option value=\"failed\">失败</option><option value=\"unknown\">Unknown（查询原支付意图）</option></select></label>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4520,
+    "context": "DemoConsole",
+    "text": "<b>记录或查询 Mock 支付</b>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4534,
+    "context": "DemoConsole",
+    "text": "<b>模拟持有人登记</b>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4535,
+    "context": "DemoConsole",
+    "text": "<small>按配售结果建立明确标识的 Sandbox 持有人记录</small>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4538,
+    "context": "DemoConsole",
+    "text": "<button onClick={deliverTokens}><span>08</span><div><b>模拟 Token 交付</b><small>与登记分开，按订单逐笔记录并防重复</small></div></button>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4543,
+    "context": "DemoConsole",
+    "text": "<label className=\"field\"><span>Mock 分配支付结果</span><select value={distributionOutcome} onChange={event => setDistributionOutcome(event.target.value as typeof distributionOutcome)}><option value=\"success\">模拟已支付</option><option value=\"failed\">失败</option><option value=\"unknown\">Unknown（查询原意图）</option></select></label>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4548,
+    "context": "DemoConsole",
+    "text": "<b>模拟收益 / 本金支付</b>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4549,
+    "context": "DemoConsole",
+    "text": "<small>仅处理已确认批次；逐笔模拟支付、查询 Unknown 和失败重试</small>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4552,
+    "context": "DemoConsole",
+    "text": "<button onClick={simulateRemainingDebtCoupons}><span>11</span><div><b>逐期模拟剩余债权月息</b><small>仅 Sandbox：逐期固定快照、创建并确认独立批次、逐笔记录模拟到账；已有 Unknown 需先手工查询</small></div></button>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4553,
+    "context": "DemoConsole",
+    "text": "<button onClick={() => runScenarioStep(\"更新债权模拟名册\", current => settleDebtRegistry(current, selectedOfferingId))}><span>12</span><div><b>更新清偿后模拟持有人登记</b><small>全部月息和本金支付完成后，法律权益数量归零</small></div></button>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4554,
+    "context": "DemoConsole",
+    "text": "<button onClick={() => runScenarioStep(\"处置债权模拟 Token\", current => disposeDebtTokens(current, selectedOfferingId, `${current.sandboxClock}T12:00:00+08:00`))}><span>13</span><div><b>模拟到期 Token 处置</b><small>与名册清偿分开，逐持有人留存模拟处置记录</small></div></button>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4555,
+    "context": "DemoConsole",
+    "text": "<button onClick={() => runScenarioStep(\"确认债权模拟清偿\", current => completeDebt(current, selectedOfferingId, `${current.sandboxClock}T12:00:00+08:00`))}><span>14</span><div><b>确认 Sandbox 债权清偿完成</b><small>仅在本息、名册、Token 和所有义务均结清后产生唯一完成记录</small></div></button>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4575,
+    "context": "DemoConsole",
+    "text": "{!state.mockEvents.length && <p>尚未执行 Mock 生产事件。</p>}"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 4693,
+    "context": "DrawerPanel",
+    "text": "const result = submitSandboxIssuance(latest, current.id, declarationFor === current.id, new Date().toISOString());"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5213,
+    "context": "DrawerPanel",
+    "text": "<DetailHero title={off.name} id={`${off.id} · 发行准备`} status={off.publicationStatus?.replace(/^Sandbox /, \"\") || issuanceTask?.status || (off.confirmed ? \"方案已确认\" : \"方案未确认\")} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5259,
+    "context": "DrawerPanel",
+    "text": "<D label=\"发布状态\" value={off.publicationStatus?.replace(/^Sandbox /, \"\") || \"未发布\"} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5260,
+    "context": "DrawerPanel",
+    "text": "<D label=\"合约状态\" value={off.contractStatus?.replace(/^模拟/, \"\") || \"未申请\"} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5262,
+    "context": "DrawerPanel",
+    "text": "<D label=\"认购销售\" value={off.subscriptionStatus?.replace(/^Sandbox /, \"\") || \"未开放\"} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5267,
+    "context": "DrawerPanel",
+    "text": "<p className=\"body-copy\">{!issuanceTask ? \"下一步：完成七组检查并由本人确认责任声明。\" : issuanceTask.status === \"已提交\" ? \"发行任务已提交，等待执行结果。\" : issuanceTask.status === \"执行中\" || issuanceTask.status === \"Unknown\" ? \"请查询原任务结果；结果未知时不要重复提交。\" : issuanceTask.status === \"失败\" ? \"执行失败；保留原任务和原因，待人工核对。\" : off.subscriptionStatus === \"Sandbox 认购中\" ? \"认购窗口已开放。\" : \"发布已完成；请核对认购时间窗口。\"}</p>"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5294,
+    "context": "DrawerPanel",
+    "text": "status={off.subscriptionStatus?.replace(/^Sandbox /, \"\") || off.status}"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5304,
+    "context": "DrawerPanel",
+    "text": "<D label=\"合约状态\" value={off.contractStatus?.replace(/^模拟/, \"\") || \"未申请\"} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5305,
+    "context": "DrawerPanel",
+    "text": "<D label=\"发布状态\" value={off.publicationStatus?.replace(/^Sandbox /, \"\") || \"未发布\"} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5307,
+    "context": "DrawerPanel",
+    "text": "{off.publicationStatus === \"Sandbox 已发布\" && <D label=\"当前业务日期\" value={state.sandboxClock || \"未设置\"} />}"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5602,
+    "context": "DrawerPanel",
+    "text": "<D label=\"持仓状态\" value={holder.registration === \"模拟已清偿\" ? \"已清偿\" : holder.registration} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5607,
+    "context": "DrawerPanel",
+    "text": "<D label=\"锁仓状态\" value={holder.registration === \"模拟已清偿\" && holder.tokens === 0 ? \"已结束\" : holder.lock} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 5698,
+    "context": "DrawerPanel",
+    "text": "<D label=\"操作类型\" value={token.operation.replace(/模拟/g, \"\")} />"
+  },
+  {
+    "tree": "s02-s03-issuer",
+    "file": "apps/issuer/src/App.tsx",
+    "line": 7132,
+    "context": "CreateRentReport",
+    "text": "const offerings = state.offerings.filter(offering => offering.publicationStatus === \"Sandbox 已发布\" && state.instruments.find(row => row.id === offering.instrumentId)?.type === \"收益参与权\");"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/redesign.tsx",
+    "line": 13,
+    "context": "module",
+    "text": "import { DemoBusinessControls, InvestmentsPage, OrderDetailPage, SupportPage, TicketDetailPage } from './OrdersPage';"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/redesign.tsx",
+    "line": 14,
+    "context": "module",
+    "text": "import { DemoDistributionControls, DistributionDetailPage, HoldingDetailPage } from './PostInvestmentPage';"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/redesign.tsx",
+    "line": 39,
+    "context": "module",
+    "text": "const publicVersion = (value?: string) => value ? value.replace(/^Mock\\s*(?:Asset|Rights|Offering)?\\s*/i, '') : '待披露';"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/redesign.tsx",
+    "line": 202,
+    "context": "Demo",
+    "text": "function Demo() {"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/redesign.tsx",
+    "line": 216,
+    "context": "Demo",
+    "text": "const items: [string,string,string][] = [['normal','未登录 · 正常项目','/m/opportunities/residence-01'],['ready','已登录且 KYC 已通过 · Mock','/m/opportunities/residence-01'],['kyc-required','已登录但需 KYC · Mock','/m/subscribe/residence-01/documents'],['upcoming','即将开放','/m/opportunities/residence-01'],['paused','暂停认购','/m/opportunities/residence-01'],['ended','认购已结束','/m/opportunities/residence-01'],['unknown','状态待核实','/m/opportunities/residence-01'],['no-listings','M 无有效 Listing','/m'],['mock-loading','加载状态预览','/m/opportunities'],['mock-error','异常状态预览','/m/opportunities'],['v-asset-harbor','V 海岚 · 四类房地产模板','/v/harbor/opportunities'],['v-asset-cedar','V 杉衡 · 债权及股权模板','/v/cedar/opportunities'],['payment-pending','付款待核实','/m/subscribe/residence-01/progress'],['payment-failed','付款失败','/m/subscribe/residence-01/progress'],['payment-unknown','付款状态未知','/m/subscribe/residence-01/progress'],['registration-pending','法定登记待核实','/m/subscribe/residence-01/progress'],['delivery-pending','Token 交付待核实','/m/subscribe/residence-01/progress']];"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/redesign.tsx",
+    "line": 217,
+    "context": "Demo",
+    "text": "return <main className=\"container inner-page\"><p className=\"eyebrow\">UNIFIED TEST CENTER</p><h1>投资者测试模块</h1><p>只改变本机前端 Mock 场景；不会产生真实登录、KYC、付款或登记事实。</p><div className=\"demo-controls\">{items.map(([value,label,dest]) => <button key={value} onClick={() => set(value,dest)}>{label}</button>)}</div><p>当前页面场景：{scenario}</p><section className=\"content-panel demo-account\"><h2>账户 / KYC / MPC 状态模拟</h2><p>先在对应渠道建立本地示例账户，再在此切换服务结果。状态变化仅影响该渠道账户。</p><div className=\"demo-account-controls\"><label>账户渠道<select value={scope} onChange={event => {sessionStorage.setItem('rwa-v11-joint-control-scope',event.target.value);setScope(event.target.value)}}>{availableScopes.map(value=><option key={value} value={value}>{value}</option>)}</select></label><label>KYC 结果<select value={kyc} onChange={event => setKyc(event.target.value as KycStatus)}>{(['not-started','processing','supplement','approved','failed','expired','unknown'] as KycStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><label>MPC 结果<select value={mpc} onChange={event => setMpc(event.target.value as MpcStatus)}>{(['creating','ready','failed','unknown','service-gated'] as MpcStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><button className=\"button\" type=\"button\" disabled={!demoAccount} onClick={applyAccount}>应用 Mock 结果</button></div><p>{demoAccount ? '当前账户：'+demoAccount.email : '该渠道当前标签未登录。'} <a className=\"text-link\" href={scope + '/account'}>打开本地账户模拟 →</a></p><p><a className=\"text-link\" href={scope + '/subscribe/' + (selected.kind === 'v' && selected.issuerSlug === 'cedar' ? 'debt-01' : 'residence-01') + '/quote'}>打开四步认购模拟 →</a></p></section><TestWalletControls key={scope} channel={selected} /><DemoBusinessControls key={scope} channel={selected} /><DemoDistributionControls key={scope} channel={selected} /><a className=\"text-link\" href=\"/m\">进入 M 首页 →</a></main>;"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/redesign.tsx",
+    "line": 220,
+    "context": "App",
+    "text": "if (path === '/demo' || path === '/test-controls/investor') return path === '/test-controls/investor' && internalControlAllowed() ? <Demo /> : <main className=\"container inner-page\"><h1>页面不可用</h1><p>当前无法访问此页面。</p><a className=\"text-link\" href=\"/m\">返回投资机会 →</a></main>;"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/AccountPage.tsx",
+    "line": 65,
+    "context": "AccountPage",
+    "text": "{section === '/wallets' && <><section className=\"content-panel\"><h2>平台钱包</h2><div className=\"account-status\"><span>分配状态</span><strong>{mpcLabels[account.mpc]}</strong></div>{account.mpcAddress && <p>地址：{account.mpcAddress.replace(/^Mock\\s*/i, '')}</p>}<p className=\"hint\">钱包服务暂未开放。当前地址及状态未经核验，不能用于收付款或保管资产。</p></section><section className=\"content-panel\"><h2>自有钱包</h2><p>真实钱包连接和签名验证尚未开放。输入地址本身不能证明持有权。</p>{account.ownAddress && <p>已记录地址：{account.ownAddress} · {account.ownVerified ? '已记录验证结果' : '未验证'}</p>}</section></>}"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/SubscriptionPage.tsx",
+    "line": 6,
+    "context": "module",
+    "text": "import { advanceFulfillment, beginPayment, orderComplete, orderIsExpired, orderVisibleTo, readAllOrders, remainingUnits, reserveOrder, resolvePayment, saveOrder, type MockOrder } from './subscription.ts';"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/SubscriptionPage.tsx",
+    "line": 14,
+    "context": "module",
+    "text": "const publicVersion = (version:string) => version.replace(/^Mock\\s*/i, '');"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/SubscriptionPage.tsx",
+    "line": 31,
+    "context": "SubscriptionPage",
+    "text": "const [order,setOrder] = useState<MockOrder | null>(() => {"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 5,
+    "context": "module",
+    "text": "import { applyDemoOrderScenario, exceptionStatus, orderDetailUrl, orderStatus, ownOrders, refundStatus, type DemoOrderScenario } from './orders.ts';"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 6,
+    "context": "module",
+    "text": "import { readAllOrders, saveOrder, type MockOrder } from './subscription.ts';"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 7,
+    "context": "module",
+    "text": "import { applyDemoTicketStatus, createTicket, ownTickets, readAllTickets, replyToTicket, saveTicket, ticketCategories, ticketStatusLabel, ticketVisibleTo, type MockTicket, type TicketCategory, type TicketStatus } from './tickets.ts';"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 11,
+    "context": "module",
+    "text": "const publicStatus = (value:string) => value.replace(/^Mock[-\\s]*/i, '').replace(/\\s*·\\s*Mock$/i, '');"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 12,
+    "context": "module",
+    "text": "const publicOrderStatus = (order:MockOrder,now:number) => order.payment==='failed' && order.paymentFailureReason==='余额不足'"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 18,
+    "context": "module",
+    "text": "const ticketLink = (channel:Channel,order?:MockOrder) => basePath(channel)+'/support'+(order?'?order='+encodeURIComponent(order.id):'');"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 36,
+    "context": "OrderDetailPage",
+    "text": "return <main className=\"container inner-page\"><div className=\"breadcrumb\"><a href={root+'/investments'}>我的投资</a><span>/</span><span>订单详情</span></div><div className=\"page-head\"><div><p className=\"eyebrow\">ORDER DETAIL</p><h1>{titleOf(order.offeringId)}</h1><p>{issuerOf(order.offeringId)} · {publicOrderStatus(order,Date.now())}</p></div><a className=\"text-link\" href={ticketLink(channel,order)}>联系支持 →</a></div><div className=\"record-layout\"><section className=\"content-panel\"><h2>订单快照</h2><div className=\"info-grid\"><div><small>订单编号</small><strong>{publicRef(order.id)}</strong></div><div><small>关联项目</small><strong>{titleOf(order.offeringId)}</strong></div><div><small>投资份额</small><strong>{order.units}</strong></div><div><small>认购金额</small><strong>{priceU(order.amountCents)}</strong></div><div><small>单价</small><strong>{priceU(order.priceCents)}</strong></div><div><small>创建时间</small><strong>{formatDate(order.createdAt)}</strong></div><div><small>待付款有效期</small><strong>{formatDate(order.expiresAt)}</strong></div><div><small>文件确认</small><strong>已核对文件信息；原件与有效签署待核实</strong></div></div><h2>业务进度</h2><p className=\"hint\">请逐项核对付款、配售、法定登记与凭证交付状态。</p><div className=\"timeline\"><div><span className=\"timeline-dot\"/><strong>付款</strong><small>{order.payment==='matched'?'实收已匹配':order.payment==='broadcast'?'交易已发起，待核实':order.payment==='failed'?'失败':order.payment==='unknown'?'状态未知':'未发起'}</small></div><div><span className=\"timeline-dot\"/><strong>配售</strong><small>{order.allocation==='confirmed'?'已确认':order.allocation==='unknown'?'待核实':'未开始'}</small></div><div><span className=\"timeline-dot\"/><strong>法定登记</strong><small>{order.registration==='confirmed'?'已登记':order.registration==='unknown'?'待核实':'未开始'}</small></div><div><span className=\"timeline-dot\"/><strong>权益凭证交付</strong><small>{order.delivery==='confirmed'?'已交付':order.delivery==='unknown'?'待核实':'未开始'}</small></div></div><div className=\"info-grid\"><div><small>付款钱包</small><strong>{(order.paymentWallet||'未选择').replace(/^Mock\\s*/i, '')}</strong></div><div><small>权益凭证接收地址</small><strong>{(order.tokenReceiver||'未选择').replace(/^Mock\\s*/i, '')}</strong></div><div><small>原交易引用</small><strong>{order.paymentReference ? publicRef(order.paymentReference) : '尚无'}</strong></div><div><small>异常状态</small><strong>{publicStatus(exceptionStatus(order))}</strong></div><div><small>退款状态查询</small><strong>{publicStatus(refundStatus(order))}</strong></div><div><small>退款引用</small><strong>{order.refundReference ? publicRef(order.refundReference) : '尚无'}</strong></div></div><div className=\"notice\"><span>!</span>退款状态须以正式核对结果为准。付款失败、回滚或待核实均不自动表示退款完成；工单关闭也不改变订单事实。</div></section><aside className=\"summary-card\"><p className=\"eyebrow\">DOCUMENT SNAPSHOT</p><h2>文件版本</h2><div className=\"document-list\">{order.documents.map(item=><div key={item.name}><span>{item.name}</span><small>{publicStatus(item.version)}</small></div>)}</div><a className=\"button button-secondary\" href={ticketLink(channel,order)}>针对本订单提交工单</a></aside></div></main>;"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 71,
+    "context": "TicketDetailPage",
+    "text": "const [current,setCurrent]=useState<MockTicket|undefined>(ticket);"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 78,
+    "context": "DemoBusinessControls",
+    "text": "export function DemoBusinessControls({channel}:{channel:Channel}) {"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 83,
+    "context": "DemoBusinessControls",
+    "text": "const [orderScenario,setOrderScenario]=useState<DemoOrderScenario>('normal');"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 91,
+    "context": "DemoBusinessControls",
+    "text": "const next=applyDemoOrderScenario(order,orderScenario,new Date().toISOString());"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 92,
+    "context": "DemoBusinessControls",
+    "text": "if(next===order){setNote('该模拟结果要求原订单已有已匹配付款；当前状态未改动。');return;}"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 93,
+    "context": "DemoBusinessControls",
+    "text": "saveOrder(next);setNote('已应用订单 Mock 结果：'+orderStatus(next,Date.now()));"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 98,
+    "context": "DemoBusinessControls",
+    "text": "const next=applyDemoTicketStatus(ticket,ticketStatus,new Date().toISOString(),reply);"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 99,
+    "context": "DemoBusinessControls",
+    "text": "saveTicket(next);setNote('已应用工单 Mock 状态：'+ticketStatusLabel(next.status));setReply('');"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/OrdersPage.tsx",
+    "line": 101,
+    "context": "DemoBusinessControls",
+    "text": "return <section className=\"content-panel demo-business\"><h2>订单异常、退款与工单结果模拟</h2><p>仅修改当前账户和渠道的本机 Mock 记录。退款核实到账仅是手动选定的演示结果，不推断生产自动退款。</p><div className=\"demo-account-controls\"><label>本人订单<select value={orderId} onChange={event=>setOrderId(event.target.value)}><option value=\"\">选择订单</option>{orders.map(order=><option key={order.id} value={order.id}>{titleOf(order.offeringId)} · {publicRef(order.id)}</option>)}</select></label><label>异常 / 退款结果<select value={orderScenario} onChange={event=>setOrderScenario(event.target.value as DemoOrderScenario)}><option value=\"normal\">清除异常/退款演示标记</option><option value=\"rollback\">交易回滚，无已收资金</option><option value=\"reorg\">链上结果待核实</option><option value=\"fulfillment-failed\">履约异常，退款未核实</option><option value=\"refund-review\">退款资格待核实</option><option value=\"refund-processing\">退款处理中</option><option value=\"refund-confirmed\">退款已核实到账</option></select></label><button className=\"button\" disabled={!orderId} onClick={applyOrder}>应用订单 Mock 结果</button></div><div className=\"demo-account-controls\"><label>本人工单<select value={ticketId} onChange={event=>setTicketId(event.target.value)}><option value=\"\">选择工单</option>{tickets.map(ticket=><option key={ticket.id} value={ticket.id}>{ticket.category} · {ticket.id}</option>)}</select></label><label>工单处理状态<select value={ticketStatus} onChange={event=>setTicketStatus(event.target.value as TicketStatus)}><option value=\"pending\">待处理</option><option value=\"processing\">处理中</option><option value=\"awaiting-user\">待用户回复</option><option value=\"resolved\">已解决</option></select></label><label>客服回复（可选）<input value={reply} onChange={event=>setReply(event.target.value)} /></label><button className=\"button\" disabled={!ticketId} onClick={applyTicket}>应用工单 Mock 结果</button></div>{note&&<p role=\"status\">{note}</p>}</section>;"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 7,
+    "context": "module",
+    "text": "import { applyDemoDistributionState, startMockClaim, failMockClaim, claimBlockReason, createDemoDistribution, createMockPrincipalBasis, distributionAmounts, distributionKindLabel, distributionStateLabel, holdingNeedsReview, kindForRight, maskedHolder, ownDistributions, ownHoldings, paidPrincipalCents, payMockPrincipal, principalBasisKey, readPrincipalBasis, readAllDistributions, saveDistribution, savePrincipalBasis, type DistributionKind, type DistributionMethod, type DistributionState, type Holding, type MockDistribution } from './postInvestment.ts';"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 12,
+    "context": "module",
+    "text": "const distributionMoney = (item: MockDistribution, cents: number | null | undefined) =>"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 15,
+    "context": "module",
+    "text": "const paidIncomeMicro = (items: MockDistribution[]) => items.filter(item => item.kind !== 'principal' && item.state === 'paid')"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 24,
+    "context": "module",
+    "text": "const publicReason = (reason: string) => reason.replace(/Mock\\s*/gi, '').replace('原领取请求已存在，请查询原请求，不能覆盖或重复发起', '已有领取申请，请先核对原申请结果。');"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 33,
+    "context": "PrincipalSummary",
+    "text": "function PrincipalSummary({ holding, event }: { holding: Holding; event?: MockDistribution }) {"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 36,
+    "context": "PrincipalSummary",
+    "text": "const source = basis?.originalDebtSource.replace(/Mock\\s*/gi, '').trim();"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 109,
+    "context": "DistributionDetailPage",
+    "text": "<section className=\"content-panel\"><h2>当前待办</h2>{item.state === 'claimable' && reason && <p className=\"blocked-note\">{publicReason(reason)}</p>}{item.state === 'failed' && <p className=\"blocked-note\">领取失败，请联系客服核对原申请。{!item.id.startsWith('joint-claim:') && item.failureReason && /[\\u3400-\\u9fff]/.test(item.failureReason) ? `原因：${publicReason(item.failureReason)}` : ''}</p>}{claimFeedback && <p role=\"status\">{claimFeedback}</p>}{item.state === 'claimable' && !reason && <button className=\"button\" onClick={() => { const result = startMockClaim(account, channel, holding.offering, item.id, new Date().toISOString(), () => crypto.randomUUID()); setClaimFeedback(result.error ? publicReason(result.error) : '领取申请已提交，请等待处理结果。'); }}>领取收益</button>}{item.state === 'unknown' && <p>结果尚未核实，请查询原申请。未核实前不要再次发起领取。</p>}<a className=\"button button-secondary\" href={root + '/support?order=' + encodeURIComponent(item.orderId)}>查询原记录或联系支持</a></section>"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 115,
+    "context": "DemoDistributionControls",
+    "text": "export function DemoDistributionControls({ channel }: { channel: Channel }) {"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 128,
+    "context": "DemoDistributionControls",
+    "text": "const [failureReason, setFailureReason] = useState('Mock 领取处理失败');"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 135,
+    "context": "DemoDistributionControls",
+    "text": "const result = createDemoDistribution(activeAccount(channel), channel, fresh, allowed.includes(kind) ? kind : allowed[0], method, cents, 0, new Date().toISOString(), 'mock-dist-' + crypto.randomUUID());"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 137,
+    "context": "DemoDistributionControls",
+    "text": "saveDistribution(result.item); setEventId(result.item.id); setNote('已创建计划待核实的 Mock 事件。');"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 143,
+    "context": "DemoDistributionControls",
+    "text": "const result = createMockPrincipalBasis(activeAccount(channel), channel, fresh, source, parseAmount(principal), new Date().toISOString(), null, readAllDistributions());"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 145,
+    "context": "DemoDistributionControls",
+    "text": "savePrincipalBasis(result.basis); setNote('已建立独立 Mock 测试本金依据，不是法定本金映射。');"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 152,
+    "context": "DemoDistributionControls",
+    "text": "const result = payMockPrincipal(activeAccount(channel), channel, offering, event.id, new Date().toISOString());"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 155,
+    "context": "DemoDistributionControls",
+    "text": "const next = applyDemoDistributionState(event, state, new Date().toISOString());"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 157,
+    "context": "DemoDistributionControls",
+    "text": "saveDistribution(next); setNote('已应用 Mock 事件状态：' + distributionStateLabel(next.state));"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 163,
+    "context": "DemoDistributionControls",
+    "text": "const result = startMockClaim(activeAccount(channel), channel, offering, event.id, new Date().toISOString(), () => crypto.randomUUID());"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 164,
+    "context": "DemoDistributionControls",
+    "text": "setNote(result.error || 'Mock 领取已进入 processing；原请求：' + result.item?.requestId);"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 170,
+    "context": "DemoDistributionControls",
+    "text": "const result = failMockClaim(activeAccount(channel), channel, offering, event.id, new Date().toISOString(), failureReason);"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 171,
+    "context": "DemoDistributionControls",
+    "text": "setNote(result.error || 'Mock Claim 已失败；原请求：' + result.item?.requestId);"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 173,
+    "context": "DemoDistributionControls",
+    "text": "return <section className=\"content-panel demo-business\" data-testid=\"distribution-controls\"><h2>收益与本金事件模拟</h2><p>仅修改当前渠道本机 Mock 记录，不产生真实付款或法定本金依据。</p>"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 174,
+    "context": "DemoDistributionControls",
+    "text": "<div className=\"demo-account-controls\"><label>本人持仓<select id=\"demo-holding\" value={holdingId} onChange={event => { setHoldingId(event.target.value); setKind(kindForRight(holdings.find(item => item.order.id === event.target.value)?.offering.right || '收益参与权')[0]); }}><option value=\"\">选择持仓</option>{holdings.map(item => <option key={item.order.id} value={item.order.id}>{item.offering.title} · {item.order.id}</option>)}</select></label><label>事件类型<select id=\"demo-kind\" value={allowed.includes(kind) ? kind : allowed[0]} onChange={event => setKind(event.target.value as DistributionKind)}>{allowed.map(value => <option key={value} value={value}>{distributionKindLabel(value)}</option>)}</select></label><label>本批路径<select id=\"demo-method\" value={method} onChange={event => setMethod(event.target.value as DistributionMethod)}><option value=\"undecided\">待核实</option><option value=\"claim\">Claim · Mock</option><option value=\"push\">Push · Mock</option><option value=\"external\">外部付款 · Mock</option></select></label><label>演示毛额 U<input id=\"demo-amount\" value={amount} onChange={event => setAmount(event.target.value)} inputMode=\"decimal\" /></label><button className=\"button\" disabled={!holdingId} onClick={create}>创建 Mock 事件</button></div>"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 175,
+    "context": "DemoDistributionControls",
+    "text": "{selected?.offering.right === '债权' && <section className=\"demo-principal\"><h3>独立 Mock 测试本金依据</h3><p>对应债权：{selected.offering.title} · {selected.offering.id}。以下金额必须显式输入，不采用认购金额或原合同金额。</p><div className=\"demo-account-controls\"><label>Mock 原始债权来源<input id=\"demo-principal-source\" value={source} onChange={event => setSource(event.target.value)} /></label><label>Mock 测试本金 U<input id=\"demo-principal-amount\" value={principal} onChange={event => setPrincipal(event.target.value)} inputMode=\"decimal\" /></label><button className=\"button button-secondary\" onClick={createBasis}>建立 Mock 本金依据</button></div><dl><dt>来源</dt><dd>{basis?.originalDebtSource || '待核实'}</dd><dt>应偿 / 已偿 / 剩余本金</dt><dd>{money(basis?.testPrincipalCents)} / {money(basis?.repaidCents)} / {money(basis?.remainingCents)}</dd><dt>最近一次偿还 / 核对时点</dt><dd>{money(basis?.lastRepaymentCents)} / {formatted(basis?.asOf)}</dd></dl></section>}"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 176,
+    "context": "DemoDistributionControls",
+    "text": "<div className=\"demo-account-controls\"><label>本人事件<select id=\"demo-event\" value={eventId} onChange={event => setEventId(event.target.value)}><option value=\"\">选择事件</option>{events.map(item => <option key={item.id} value={item.id}>{distributionKindLabel(item.kind)} · {item.id}</option>)}</select></label><label>结果状态<select id=\"demo-result\" value={state} onChange={event => setState(event.target.value as DistributionState)}>{(['planned', 'confirmed', 'funded', 'claimable', 'processing', 'paid', 'unknown'] as DistributionState[]).map(value => <option key={value} value={value}>{distributionStateLabel(value)}</option>)}</select></label><button className=\"button\" disabled={!eventId} onClick={update}>应用事件 Mock 结果</button><button id=\"demo-claim\" className=\"button button-secondary\" disabled={!eventId} onClick={claim}>执行 Mock Claim</button></div>"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+    "line": 177,
+    "context": "DemoDistributionControls",
+    "text": "<div className=\"demo-account-controls\"><label>Mock Claim 失败原因<input id=\"demo-claim-failure-reason\" value={failureReason} onChange={event => setFailureReason(event.target.value)} /></label><button id=\"demo-claim-fail\" className=\"button button-secondary\" disabled={!eventId} onClick={failClaim}>记录 Mock Claim 失败</button></div>"
+  },
+  {
+    "tree": "s02-s03-vm",
+    "file": "apps/investor-portal/src/InvestorContentPage.tsx",
+    "line": 12,
+    "context": "module",
+    "text": "const publicText = (value:string) => value.replace(/前端 Mock 演示内容|Mock 文本|Mock/gi, '').replaceAll('Offering', '项目').trim();"
+  }
+]

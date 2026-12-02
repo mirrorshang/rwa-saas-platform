@@ -233,3 +233,13 @@
 - **已知具体缺口：**债权本金可领取详情修正文案缺更新后视觉证据；旧 Issuer 显式辅助面板仍含局部测试动作；M 端余额不足同类异常、其他付款 Unknown/失败和 Claim 异常未逐项页面验证；真实文件内容、下载和签署未验。
 - **生产与产品边界：**权威身份/KYB/KYC、权限、文件、钱包、USDT 支付/退款、法定持有人登记、链上部署/交付、分配与 Claim、数据库迁移和 P 真实审批均未接入；Claim 备付、失败/Unknown/重试、法定本金和 AED→U 生产依据须另行决策。本机 localStorage、事件和虚构 PDF 不具法律或交易效力。
 - **正在进行但未完成的工作：**原 S00～S11 总目标已按产品负责人指令停止；无待保全的未提交业务代码或并行任务。后续审计或修复必须由新的单项指令启动。
+
+## 2026-12-02：获批 S02 + S03 新 Goal 交接补充
+
+本节独立于此前 S00～S11 停工交接，不改写历史章节。获批 S01-A-01 已本地提交 afc4f382；原 S02 草稿全部保全后迁入 codex/s02-s03-issuer 与 codex/s02-s03-vm。原 v11-issuer/v11-vm 未提交草稿仍保留，未推送或修改 PR。
+
+S02 已独立提交：Issuer b12b04180a1d2db13db21947fce65b4445e851ab；V/M e70e8bf57601dae9ffdb77d95820f8dbccb26927。S03 统一中心与最终定向证据见 S03-UNIFIED-TEST-CONSOLE-ACCEPTANCE.md、S03-UNIFIED-TEST-CONSOLE-GUIDE.md、S03-OLD-TEST-ENTRY-MIGRATION.md；联合阶段最终提交定位见 S02-S03-JOINT-HANDOFF.md。
+
+最终工程结果：Issuer75/75、V/M92/92；TypeScript与Build0；控制台9/9、入口门控7/7、宿主隔离1/1；原草稿/业务模块/祖先30项保护检查通过。Chrome证据包括双发行2流程19页、统一中心37项、Listing/订单跨端28项、最终页面7页。失败运行保留，不能当作PASS引用。
+
+历史两条SPV隔离保留，合法新发布BLOCKED。真实文件、资金、身份、法律、登记、链上服务NOT VERIFIED。S04全站验收、全部组合异常、生产安全与Provider接入不在本轮。停止在S03联合验收，等待产品负责人审核。

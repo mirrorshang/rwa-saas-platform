@@ -1,0 +1,2725 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "A到G场景目录可选择",
+      "result": "PASS"
+    },
+    {
+      "name": "住宅初始化保留草稿与未审核",
+      "result": "PASS"
+    },
+    {
+      "name": "Issuer 旧模块完整出现",
+      "result": "PASS"
+    },
+    {
+      "name": "原 KYB 与套餐数据准备控件可操作",
+      "result": "PASS"
+    },
+    {
+      "name": "债权初始化保留独立草稿",
+      "result": "PASS"
+    },
+    {
+      "name": "重置清理当前场景",
+      "result": "PASS"
+    },
+    {
+      "name": "债权重置不影响住宅",
+      "result": "PASS"
+    },
+    {
+      "name": "旧入口或独立模块直达不暴露控件 /issuer?test=1",
+      "result": "PASS"
+    },
+    {
+      "name": "旧入口或独立模块直达不暴露控件 /m/account?demo=1",
+      "result": "PASS"
+    },
+    {
+      "name": "旧入口或独立模块直达不暴露控件 /demo",
+      "result": "PASS"
+    },
+    {
+      "name": "旧入口或独立模块直达不暴露控件 /test-controls/issuer",
+      "result": "PASS"
+    },
+    {
+      "name": "旧入口或独立模块直达不暴露控件 /test-controls/investor",
+      "result": "PASS"
+    },
+    {
+      "name": "m四步文件阶段可用",
+      "result": "PASS"
+    },
+    {
+      "name": "m正式页面建立原付款请求",
+      "result": "PASS"
+    },
+    {
+      "name": "mUnknown保留原请求",
+      "result": "PASS"
+    },
+    {
+      "name": "m独立付款配售登记交付",
+      "result": "PASS"
+    },
+    {
+      "name": "v四步文件阶段可用",
+      "result": "PASS"
+    },
+    {
+      "name": "v正式页面建立原付款请求",
+      "result": "PASS"
+    },
+    {
+      "name": "vUnknown保留原请求",
+      "result": "PASS"
+    },
+    {
+      "name": "v独立付款配售登记交付",
+      "result": "PASS"
+    },
+    {
+      "name": "debt四步文件阶段可用",
+      "result": "PASS"
+    },
+    {
+      "name": "debt正式页面建立原付款请求",
+      "result": "PASS"
+    },
+    {
+      "name": "debtUnknown保留原请求",
+      "result": "PASS"
+    },
+    {
+      "name": "debt独立付款配售登记交付",
+      "result": "PASS"
+    },
+    {
+      "name": "投资者旧控制能力完整出现",
+      "result": "PASS"
+    },
+    {
+      "name": "自有钱包挑战、验证和切换保留",
+      "result": "PASS"
+    },
+    {
+      "name": "收益分配可由统一模块准备",
+      "result": "PASS"
+    },
+    {
+      "name": "正常页 Claim 保留原请求",
+      "result": "PASS"
+    },
+    {
+      "name": "Claim失败保留原请求",
+      "result": "PASS"
+    },
+    {
+      "name": "失败 Claim 无静默重试",
+      "result": "PASS"
+    },
+    {
+      "name": "本金偿还 250 保持独立台账",
+      "result": "PASS"
+    },
+    {
+      "name": "本金偿还 750 保持独立台账",
+      "result": "PASS"
+    },
+    {
+      "name": "渠道切换后局部事件仍属于本人",
+      "result": "PASS"
+    },
+    {
+      "name": "Unknown 不再次显示领取按钮",
+      "result": "PASS"
+    },
+    {
+      "name": "原Claim核实已付未改变请求",
+      "result": "PASS"
+    },
+    {
+      "name": "操作与结果日志已记录",
+      "result": "PASS"
+    },
+    {
+      "name": "零运行异常",
+      "result": "PASS"
+    }
+  ],
+  "frames": [
+    {
+      "name": "01-issuer-module",
+      "text": "INTERNAL DEMO TOOLS\n演示控制台\n\n以下操作只修改浏览器本地 Mock 数据。资金、登记、支付与链上结果均不代表真实生产执行。\n\n01\n场景快照\nFree 资料准备\nKYB 通过 · 6 个资产 · 准备资料\nStandard 已激活\n钱包 · 资产 · 权益 · Offering\n推荐\n完整发行运营\n投资者、订单、资金、Token、收益\n异常与降级\n付款差异 · 交付中 · 套餐到期\n新建住宅案例\n导入双资产规格中的住宅资料模板，不创建运营事实\n新建债权案例\n导入借款债权资料模板，不创建运营事实\n两者均导入\n稳定 ID、幂等导入，后续事件仍需逐步执行\n02\nKYB 审核模拟\n填充资料\n审核中\n待补件\n未通过\n已通过\n03\n套餐状态\nFree\nStandard\n宽限期\n已到期\n04\n资料扫描与业务事件\n作用于 Offering\n请选择已创建的 Offering\n\nSandbox 发行测试控制区：只处理当前 Offering 的原发行任务；不会连接生产合约、钱包私钥或资金。\n\nSandbox 测试日期\n刷新 Sandbox 认购窗口\n发\n执行已提交的 Sandbox 任务\n仅将原任务从已提交推进至执行中\n原任务模拟结果／Unknown 查询结果\nSandbox 成功并核验\n执行失败\nUnknown：仍无法核验\n记录或查询原任务结果\n\n当前任务：未发起；发布快照：无\n\n00\n验证待处理钱包\n模拟 Provider / 签名结果，不请求私钥\n01\n扫描当前待处理文件\n更新 Asset / Instrument / 披露文件可引用状态\n01A\n创建 Sandbox 租金证明引用\n仅文件元数据，无真实租金收款；上报时从列表选择\n02\n创建模拟投资者\n住宅 3 人，债权 2 人；新建后 KYC 待审核\n03\nMock KYC 审核通过\n仅适用于 Sandbox 模拟投资者\n04\n提交模拟认购订单\n按已确认价格与当前认购窗口生成固定报价订单\nMock 支付结果\n最终匹配\n失败\nUnknown（查询原支付意图）\n支付意图尝试编号（失败后可递增；Unknown 保持原编号）\n05\n记录或查询 Mock 支付\n付款结果独立记录；Unknown 不创建第二个支付意图\n06\n执行逐笔配售\n最终匹配后生成配售记录；此时尚无持有人\n07\n模拟持有人登记\n按配售结果建立明确标识的 Sandbox 持有人记录\n08\n模拟 Token 交付\n与登记分开，按订单逐笔记录并防重复\n持有人快照 Record Date\n09\n固定持有人快照\n按登记生效时间读取有效持有人，固定本期权益\n待处理分配批次\n选择当前 Offering 最新待支付批次\n逐笔支付对象\n自动选择下一笔待支付明细\nMock 分配支付结果\n模拟已支付\n失败\nUnknown（查询原意图）\n分配支付尝试编号\n10\n模拟收益 / 本金支付\n仅处理已确认批次；逐笔模拟支付、查询 Unknown 和失败重试\n11\n逐期模拟剩余债权月息\n仅 Sandbox：逐期固定快照、创建并确认独立批次、逐笔记录模拟到账；已有 Unknown 需先手工查询\n12\n更新清偿后模拟持有人登记\n全部月息和本金支付完成后，法律权益数量归零\n13\n模拟到期 Token 处置\n与名册清偿分开，逐持有人留存模拟处置记录\n14\n确认 Sandbox 债权清偿完成\n仅在本息、名册、Token 和所有义务均结清后产生唯一完成记录\n05\n事件历史\n\n尚未执行 Mock 生产事件。\n\n06\n当前数据\n1\n资产\n0\nOffering\n0\n投资者\n0\n订单\n0\nToken 记录\n当前：DXB-PROPERTY-A-20261201 虚构资料准备\n刷新页面后仍会保留当前状态\n重置全部数据"
+    },
+    {
+      "name": "03-investor-module",
+      "text": "UNIFIED TEST CENTER\n\n投资者测试模块\n\n只改变本机前端 Mock 场景；不会产生真实登录、KYC、付款或登记事实。\n\n未登录 · 正常项目\n已登录且 KYC 已通过 · Mock\n已登录但需 KYC · Mock\n即将开放\n暂停认购\n认购已结束\n状态待核实\nM 无有效 Listing\n加载状态预览\n异常状态预览\nV 海岚 · 四类房地产模板\nV 杉衡 · 债权及股权模板\n付款待核实\n付款失败\n付款状态未知\n法定登记待核实\nToken 交付待核实\n\n当前页面场景：normal\n\n账户 / KYC / MPC 状态模拟\n\n先在对应渠道建立本地示例账户，再在此切换服务结果。状态变化仅影响该渠道账户。\n\n账户渠道\n/m\n/v/harbor\n/v/cedar\n/v/galaxy-assets\n/v/galaxy-return\n/v/galaxy-return-zero\n/v/galaxy-return-negative\nKYC 结果\nnot-started\nprocessing\nsupplement\napproved\nfailed\nexpired\nunknown\nMPC 结果\ncreating\nready\nfailed\nunknown\nservice-gated\n应用 Mock 结果\n\n当前账户：s03-m@example.test 打开本地账户模拟 →\n\n打开四步认购模拟 →\n\n账户选择与钱包外部结果\n\n仅选择本场景、当前渠道已有账户。新账户由正式登录页建立；本机验证码 246810，不发送邮件。\n\n已有账户\n请选择\ns03-m@example.test\n选定测试账户\n\ns03-m@example.test · MPC ready · 默认钱包 mpc\n\n模拟钱包就绪\n设为示例默认钱包 MPC\n演示钱包地址\n创建演示挑战\n模拟签名验证\n设为示例默认钱包 自有\n\n订单异常、退款与工单结果模拟\n\n仅修改当前账户和渠道的本机 Mock 记录。退款核实到账仅是手动选定的演示结果，不推断生产自动退款。\n\n本人订单\n选择订单\n城市住宅收益参与计划 · O1552H\n异常 / 退款结果\n清除异常/退款演示标记\n交易回滚，无已收资金\n链上结果待核实\n履约异常，退款未核实\n退款资格待核实\n退款处理中\n退款已核实到账\n应用订单 Mock 结果\n本人工单\n选择工单\n工单处理状态\n待处理\n处理中\n待用户回复\n已解决\n客服回复（可选）\n应用工单 Mock 结果\n收益与本金事件模拟\n\n仅修改当前渠道本机 Mock 记录，不产生真实付款或法定本金依据。\n\n本人持仓\n选择持仓\n城市住宅收益参与计划 · mock-9b7a3da6-3910-4281-98d7-1a7392b12334\n事件类型\n收益参与分配\n本批路径\n待核实\nClaim · Mock\nPush · Mock\n外部付款 · Mock\n演示毛额 U\n创建 Mock 事件\n本人事件\n选择事件\n结果状态\n计划待核实\n金额已确认 · Mock\n已注资 · Mock\n可领取 · Mock\n领取/支付处理中 · Mock\n已支付 · Mock\n结果待核实 · Mock\n应用事件 Mock 结果\n执行 Mock Claim\nMock Claim 失败原因\n记录 Mock Claim 失败\n进入 M 首页 →"
+    },
+    {
+      "name": "05-principal-complete",
+      "text": "UNIFIED TEST CENTER\n\n投资者测试模块\n\n只改变本机前端 Mock 场景；不会产生真实登录、KYC、付款或登记事实。\n\n未登录 · 正常项目\n已登录且 KYC 已通过 · Mock\n已登录但需 KYC · Mock\n即将开放\n暂停认购\n认购已结束\n状态待核实\nM 无有效 Listing\n加载状态预览\n异常状态预览\nV 海岚 · 四类房地产模板\nV 杉衡 · 债权及股权模板\n付款待核实\n付款失败\n付款状态未知\n法定登记待核实\nToken 交付待核实\n\n当前页面场景：normal\n\n账户 / KYC / MPC 状态模拟\n\n先在对应渠道建立本地示例账户，再在此切换服务结果。状态变化仅影响该渠道账户。\n\n账户渠道\n/m\n/v/harbor\n/v/cedar\n/v/galaxy-assets\n/v/galaxy-return\n/v/galaxy-return-zero\n/v/galaxy-return-negative\nKYC 结果\nnot-started\nprocessing\nsupplement\napproved\nfailed\nexpired\nunknown\nMPC 结果\ncreating\nready\nfailed\nunknown\nservice-gated\n应用 Mock 结果\n\n当前账户：s03-debt@example.test 打开本地账户模拟 →\n\n打开四步认购模拟 →\n\n账户选择与钱包外部结果\n\n仅选择本场景、当前渠道已有账户。新账户由正式登录页建立；本机验证码 246810，不发送邮件。\n\n已有账户\n请选择\ns03-debt@example.test\n选定测试账户\n\ns03-debt@example.test · MPC ready · 默认钱包 mpc\n\n模拟钱包就绪\n设为示例默认钱包 MPC\n演示钱包地址\n创建演示挑战\n模拟签名验证\n设为示例默认钱包 自有\n\n订单异常、退款与工单结果模拟\n\n仅修改当前账户和渠道的本机 Mock 记录。退款核实到账仅是手动选定的演示结果，不推断生产自动退款。\n\n本人订单\n选择订单\n企业借款债权投资计划 · 4H7B7I\n异常 / 退款结果\n清除异常/退款演示标记\n交易回滚，无已收资金\n链上结果待核实\n履约异常，退款未核实\n退款资格待核实\n退款处理中\n退款已核实到账\n应用订单 Mock 结果\n本人工单\n选择工单\n工单处理状态\n待处理\n处理中\n待用户回复\n已解决\n客服回复（可选）\n应用工单 Mock 结果\n收益与本金事件模拟\n\n仅修改当前渠道本机 Mock 记录，不产生真实付款或法定本金依据。\n\n本人持仓\n选择持仓\n企业借款债权投资计划 · mock-86738a9b-72c2-401b-981f-c4225761b22c\n事件类型\n债权利息\n债权本金偿还\n本批路径\n待核实\nClaim · Mock\nPush · Mock\n外部付款 · Mock\n演示毛额 U\n创建 Mock 事件\n独立 Mock 测试本金依据\n\n对应债权：企业借款债权投资计划 · debt-01。以下金额必须显式输入，不采用认购金额或原合同金额。\n\nMock 原始债权来源\nMock 测试本金 U\n建立 Mock 本金依据\n来源\nS03 explicit fictional debt basis\n应偿 / 已偿 / 剩余本金\n1,000.00 U / 1,000.00 U / 0.00 U\n最近一次偿还 / 核对时点\n750.00 U / 2026/12/2 20:21:57\n本人事件\n选择事件\n债权本金偿还 · mock-dist-63de1841-3f6f-4cb3-b67a-6c56e1a3ddc2\n债权本金偿还 · mock-dist-8846a886-a2f6-4996-a462-486923f66377\n结果状态\n计划待核实\n金额已确认 · Mock\n已注资 · Mock\n可领取 · Mock\n领取/支付处理中 · Mock\n已支付 · Mock\n结果待核实 · Mock\n应用事件 Mock 结果\n执行 Mock Claim\nMock Claim 失败原因\n记录 Mock Claim 失败\n\n当前事件：mock-dist-63de1841-3f6f-4cb3-b67a-6c56e1a3ddc2 · paid · 原请求：无 · 本次金额 750.00 U\n查看投资者页面\n\n本金支付已核对：已偿 1,000.00 U，剩余 0.00 U\n\n进入 M 首页 →"
+    }
+  ],
+  "pages": [
+    {
+      "name": "01-issuer-module",
+      "url": "http://127.0.0.1:65491/test-console",
+      "title": "V1.1 联合测试控制台",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：residential\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 6 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\n草稿已准备。请进入 Issuer 核对并提交；外部审核、发行和认购仍须按顺序操作。\n\nDubai Property A LLC\n\n场景 DXB-PROPERTY-A-20261201 · 企业 TEST-DXB-PROPERTY-A-001 · 资产 AST-DXB-PROPERTY-A-20261201\n\n核对 Issuer 草稿\n下载虚构 PDF；在 Issuer 企业认证页核对资料，通过文件选择器选择注册证明，逐步确认并提交 KYB。\n在独立测试控制台返回原 KYB 申请、钱包与 Standard 结果。\n在资产详情继续编辑草稿，核对字段、选择公开字段；文件核验后手动完成资料检查。\n正常创建权益、确认 Token 映射、保存门户和发行方案，再核对与发行。\n正常申请 M 上架，由本控制台返回独立审批；投资者在 V/M 注册和认购。\n在 Issuer 查看原订单与持有人，再创建分配批次；投资者在本人收益详情申请领取。\n资产原币\tAED；合同月租 10,000，已核净租 8,500，约定价 2,000,000，评估 1,900,000\n净租金依据\t2026-11；核对日期 2026-11-28；公开披露须在正常表单逐项授权\n权益与映射\t收益参与权；法定权益 25,000 份，Token 上限 25,000；1 Token = 1 份\n已有 SPV 多角色样例\tDubai Marina SPV A Ltd（虚构）；Dubai, UAE；TEST-DXB-SPV-A-001；底层资产持有人、收益责任主体。采用时在正常表单同步调整权利人关系及法律责任主体，并上传对应材料。\n发行与认购\t发行 25,000 Token，价格 10 U；最低 100 U；V/M 各认购 100 Token（1,000 U）\n收益输入\tAED 8,500；本机测试人工换算依据 1 U = 4.25 AED → 2,000 U；不得自动换汇\n投资者测试身份\n\nV · alice.residential@example.test — 正常注册、提交 KYC 后由控制台返回通过；使用默认 MPC 钱包认购。\n\nV · bob.residential@example.test — 正常注册，保留未完成 KYC，检查公开浏览与认购前认证门禁。\n\nM · carol.residential@example.test — 正常注册与 KYC；在钱包页绑定测试自有钱包后认购。\n\nM · dana.residential@example.test — 正常注册；用于余额不足、付款失败及异常订单的隔离场景。\n\n虚构证明材料样例\n\n请在下载前确认本机保存位置；按项目约定默认 E 盘。PDF 仅供正式页面文件选择器演示，明确无证明或法律效力。\n\n企业注册证明 PDF\n权属证明 PDF\n估值依据 PDF\n租赁合同 PDF\n权益条款 PDF\nToken映射依据 PDF\n风险披露 PDF\nSPV注册证明 PDF\nSPV资产授权 PDF\nSPV权益文件 PDF\n净租金收入证明 PDF\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\nDubai Property A LLC\n\nKYB 草稿 · 套餐 Free · 企业钱包 0 个\n\nKYB 审核通过\nKYB 未通过\nKYB 待补件\nStandard 已开通\nFree\n宽限期\n已到期\n原文件扫描结果\n\nDXB-PROPERTY-A-20261201-权属证明.pdf · 权属证明 · FILE-DXB-PROPERTY-A-20261201-1\n\n扫描可引用\n扫描失败\n\nDXB-PROPERTY-A-20261201-估值依据.pdf · 估值依据 · FILE-DXB-PROPERTY-A-20261201-2\n\n扫描可引用\n扫描失败\n\nDXB-PROPERTY-A-20261201-租赁合同.pdf · 租赁合同 · FILE-DXB-PROPERTY-A-20261201-3\n\n扫描可引用\n扫描失败\n原发行任务结果\n\n暂无原发行任务；请先在正常页面完成七组检查并发起。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "进入选定场景",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业、资产、发行与投后",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者、钱包、异常与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭模块 / 刷新结果",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "启用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "停用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "进入 Issuer 正常页面",
+          "href": "/issuer"
+        },
+        {
+          "text": "进入 V",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "导出 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重置联测状态",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备住宅关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备债权关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "核对 Issuer 草稿",
+          "href": "/issuer"
+        },
+        {
+          "text": "企业注册证明 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E4%BC%81%E4%B8%9A%E6%B3%A8%E5%86%8C%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "权属证明 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E6%9D%83%E5%B1%9E%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "估值依据 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E4%BC%B0%E5%80%BC%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "租赁合同 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E7%A7%9F%E8%B5%81%E5%90%88%E5%90%8C.pdf"
+        },
+        {
+          "text": "权益条款 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E6%9D%83%E7%9B%8A%E6%9D%A1%E6%AC%BE.pdf"
+        },
+        {
+          "text": "Token映射依据 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-Token%E6%98%A0%E5%B0%84%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "风险披露 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E9%A3%8E%E9%99%A9%E6%8A%AB%E9%9C%B2.pdf"
+        },
+        {
+          "text": "SPV注册证明 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-SPV%E6%B3%A8%E5%86%8C%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "SPV资产授权 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-SPV%E8%B5%84%E4%BA%A7%E6%8E%88%E6%9D%83.pdf"
+        },
+        {
+          "text": "SPV权益文件 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-SPV%E6%9D%83%E7%9B%8A%E6%96%87%E4%BB%B6.pdf"
+        },
+        {
+          "text": "净租金收入证明 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E5%87%80%E7%A7%9F%E9%87%91%E6%94%B6%E5%85%A5%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "KYB 审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "KYB 未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "KYB 待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "Standard 已开通",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "Free",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "宽限期",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "已到期",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "刷新操作记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "02-debt-draft",
+      "url": "http://127.0.0.1:65492/test-console",
+      "title": "V1.1 联合测试控制台",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：debt\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 2 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\n草稿已准备。请进入 Issuer 核对并提交；外部审核、发行和认购仍须按顺序操作。\n\nDubai Debt B LLC\n\n场景 DXB-DEBT-B-20261201 · 企业 TEST-DXB-DEBT-B-001 · 资产 AST-DXB-DEBT-B-20261201\n\n核对 Issuer 草稿\n下载虚构 PDF；在 Issuer 企业认证页核对资料，通过文件选择器选择注册证明，逐步确认并提交 KYB。\n在独立测试控制台返回原 KYB 申请、钱包与 Standard 结果。\n在资产详情继续编辑草稿，核对字段、选择公开字段；文件核验后手动完成资料检查。\n正常创建权益、确认 Token 映射、保存门户和发行方案，再核对与发行。\n正常申请 M 上架，由本控制台返回独立审批；投资者在 V/M 注册和认购。\n在 Issuer 查看原订单与持有人，再创建分配批次；投资者在本人收益详情申请领取。\n底层债权\tDubai Borrower C LLC（虚构）；原始本金及未偿余额各 400,000 U\n投资者法律本金\t独立填写 400,000 U，须引用本金依据；不从认购价格反推\n合同与回报\t合同固定年利率 12%；发行方预期年化回报 8%～10% 独立披露\n计息与期限\tActual/365 Fixed；2026-12-01 起息，2027-12-01 到期；每月付息、到期一次还本\n权益与映射\t债权；法定权益 400,000 U，Token 上限 4,000；1 Token = 100 U 法律本金\n发行与认购\t发行 4,000 Token，价格 100 U；最低 1,000 U；V/M 各认购 2,000 Token（200,000 U）\n投资者测试身份\n\nV · alice.debt@example.test — 正常注册、提交 KYC 后由控制台返回通过；使用默认 MPC 钱包认购。\n\nV · bob.debt@example.test — 正常注册，保留未完成 KYC，检查公开浏览与认购前认证门禁。\n\nM · carol.debt@example.test — 正常注册与 KYC；在钱包页绑定测试自有钱包后认购。\n\nM · dana.debt@example.test — 正常注册；用于余额不足、付款失败及异常订单的隔离场景。\n\n虚构证明材料样例\n\n请在下载前确认本机保存位置；按项目约定默认 E 盘。PDF 仅供正式页面文件选择器演示，明确无证明或法律效力。\n\n企业注册证明 PDF\n借款合同 PDF\n债权证明 PDF\n余额证明 PDF\n估值依据 PDF\n权益条款 PDF\nToken映射依据 PDF\n风险披露 PDF\n投资者本金依据 PDF\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\nDubai Debt B LLC\n\nKYB 草稿 · 套餐 Free · 企业钱包 0 个\n\nKYB 审核通过\nKYB 未通过\nKYB 待补件\nStandard 已开通\nFree\n宽限期\n已到期\n原文件扫描结果\n\nDXB-DEBT-B-20261201-借款合同.pdf · 借款合同 · FILE-DXB-DEBT-B-20261201-1\n\n扫描可引用\n扫描失败\n\nDXB-DEBT-B-20261201-债权证明.pdf · 债权证明 · FILE-DXB-DEBT-B-20261201-2\n\n扫描可引用\n扫描失败\n\nDXB-DEBT-B-20261201-余额证明.pdf · 余额证明 · FILE-DXB-DEBT-B-20261201-3\n\n扫描可引用\n扫描失败\n\nDXB-DEBT-B-20261201-估值依据.pdf · 估值依据 · FILE-DXB-DEBT-B-20261201-4\n\n扫描可引用\n扫描失败\n原发行任务结果\n\n暂无原发行任务；请先在正常页面完成七组检查并发起。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "进入选定场景",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业、资产、发行与投后",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者、钱包、异常与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭模块 / 刷新结果",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "启用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "停用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "进入 Issuer 正常页面",
+          "href": "/issuer"
+        },
+        {
+          "text": "进入 V",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "导出 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重置联测状态",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备住宅关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备债权关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "核对 Issuer 草稿",
+          "href": "/issuer"
+        },
+        {
+          "text": "企业注册证明 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E4%BC%81%E4%B8%9A%E6%B3%A8%E5%86%8C%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "借款合同 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E5%80%9F%E6%AC%BE%E5%90%88%E5%90%8C.pdf"
+        },
+        {
+          "text": "债权证明 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E5%80%BA%E6%9D%83%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "余额证明 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E4%BD%99%E9%A2%9D%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "估值依据 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E4%BC%B0%E5%80%BC%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "权益条款 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E6%9D%83%E7%9B%8A%E6%9D%A1%E6%AC%BE.pdf"
+        },
+        {
+          "text": "Token映射依据 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-Token%E6%98%A0%E5%B0%84%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "风险披露 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E9%A3%8E%E9%99%A9%E6%8A%AB%E9%9C%B2.pdf"
+        },
+        {
+          "text": "投资者本金依据 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E6%8A%95%E8%B5%84%E8%80%85%E6%9C%AC%E9%87%91%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "KYB 审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "KYB 未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "KYB 待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "Standard 已开通",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "Free",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "宽限期",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "已到期",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "刷新操作记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "m-kyc-pending",
+      "url": "http://127.0.0.1:65493/m/account/kyc",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ns03-m@example.test · 总投资者平台\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n身份认证\n当前记录\n认证中\n\n认购前需要核验身份与投资资格。认证服务暂未开放，当前记录仍须通过有效审核结果核对。\n\n提交身份认证申请\n\n申请已提交，请等待审核结果。\n\n返回原项目 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "浏览投资机会 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "账户概览",
+          "href": "/m/account"
+        },
+        {
+          "text": "基本资料",
+          "href": "/m/account/profile"
+        },
+        {
+          "text": "身份认证",
+          "href": "/m/account/kyc"
+        },
+        {
+          "text": "钱包管理",
+          "href": "/m/account/wallets"
+        },
+        {
+          "text": "账户安全",
+          "href": "/m/account/security"
+        },
+        {
+          "text": "我的工单",
+          "href": "/m/account/tickets"
+        },
+        {
+          "text": "提交身份认证申请",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "返回原项目 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-holding",
+      "url": "http://127.0.0.1:65493/m/investments?tab=holdings",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns03-m@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n我的持仓\n\n海岚资产 · 收益参与权\n\n城市住宅收益参与计划\n投资份额\n10\n凭证交付\n交付记录已确认\n当前可核余额\n待核实\n法定权益对账\n待核实\n查看持仓详情 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/m/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查看持仓详情 →",
+          "href": "/m/investments/holdings/mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-kyc-pending",
+      "url": "http://127.0.0.1:65493/v/harbor/account/kyc",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ns03-v@example.test · 海岚资产\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n身份认证\n当前记录\n认证中\n\n认购前需要核验身份与投资资格。认证服务暂未开放，当前记录仍须通过有效审核结果核对。\n\n提交身份认证申请\n\n申请已提交，请等待审核结果。\n\n返回原项目 →\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "浏览投资机会 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "账户概览",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "基本资料",
+          "href": "/v/harbor/account/profile"
+        },
+        {
+          "text": "身份认证",
+          "href": "/v/harbor/account/kyc"
+        },
+        {
+          "text": "钱包管理",
+          "href": "/v/harbor/account/wallets"
+        },
+        {
+          "text": "账户安全",
+          "href": "/v/harbor/account/security"
+        },
+        {
+          "text": "我的工单",
+          "href": "/v/harbor/account/tickets"
+        },
+        {
+          "text": "提交身份认证申请",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "返回原项目 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-holding",
+      "url": "http://127.0.0.1:65493/v/harbor/investments?tab=holdings",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns03-v@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n我的持仓\n\n海岚资产 · 收益参与权\n\n城市住宅收益参与计划\n投资份额\n10\n凭证交付\n交付记录已确认\n当前可核余额\n待核实\n法定权益对账\n待核实\n查看持仓详情 →\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/v/harbor/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/v/harbor/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/v/harbor/investments?tab=returns"
+        },
+        {
+          "text": "查看持仓详情 →",
+          "href": "/v/harbor/investments/holdings/mock-7019b745-8707-46be-8b65-eb78818de652"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "debt-kyc-pending",
+      "url": "http://127.0.0.1:65493/v/cedar/account/kyc",
+      "title": "RWA Invest · 投资机会",
+      "text": "杉\n杉衡资本\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ns03-debt@example.test · 杉衡资本\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n身份认证\n当前记录\n认证中\n\n认购前需要核验身份与投资资格。认证服务暂未开放，当前记录仍须通过有效审核结果核对。\n\n提交身份认证申请\n\n申请已提交，请等待审核结果。\n\n返回原项目 →\n杉衡资本\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "杉杉衡资本",
+          "href": "/v/cedar"
+        },
+        {
+          "text": "首页",
+          "href": "/v/cedar"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/cedar/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/cedar/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/cedar/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/cedar/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/cedar/account"
+        },
+        {
+          "text": "浏览投资机会 →",
+          "href": "/v/cedar/opportunities"
+        },
+        {
+          "text": "账户概览",
+          "href": "/v/cedar/account"
+        },
+        {
+          "text": "基本资料",
+          "href": "/v/cedar/account/profile"
+        },
+        {
+          "text": "身份认证",
+          "href": "/v/cedar/account/kyc"
+        },
+        {
+          "text": "钱包管理",
+          "href": "/v/cedar/account/wallets"
+        },
+        {
+          "text": "账户安全",
+          "href": "/v/cedar/account/security"
+        },
+        {
+          "text": "我的工单",
+          "href": "/v/cedar/account/tickets"
+        },
+        {
+          "text": "提交身份认证申请",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "返回原项目 →",
+          "href": "/v/cedar/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/cedar/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/cedar/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/cedar/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/cedar/privacy"
+        }
+      ]
+    },
+    {
+      "name": "debt-holding",
+      "url": "http://127.0.0.1:65493/v/cedar/investments?tab=holdings",
+      "title": "RWA Invest · 投资机会",
+      "text": "杉\n杉衡资本\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns03-debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n我的持仓\n\n杉衡资本 · 债权\n\n企业借款债权投资计划\n投资份额\n10\n凭证交付\n交付记录已确认\n当前可核余额\n待核实\n法定权益对账\n待核实\n查看持仓详情 →\n杉衡资本\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "杉杉衡资本",
+          "href": "/v/cedar"
+        },
+        {
+          "text": "首页",
+          "href": "/v/cedar"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/cedar/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/cedar/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/cedar/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/cedar/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/cedar/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/v/cedar/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/v/cedar/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/v/cedar/investments?tab=returns"
+        },
+        {
+          "text": "查看持仓详情 →",
+          "href": "/v/cedar/investments/holdings/mock-86738a9b-72c2-401b-981f-c4225761b22c"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/cedar/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/cedar/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/cedar/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/cedar/privacy"
+        }
+      ]
+    },
+    {
+      "name": "03-investor-module",
+      "url": "http://127.0.0.1:65493/test-console",
+      "title": "V1.1 联合测试控制台",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：operations\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 7 项 · 当前标签 15 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n暂无企业草稿；请先准备场景或在 Issuer 页面填写。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\ns03-debt@example.test\n\n/v/cedar:s03-debt@example.test · KYC approved · 钱包 ready\n\n审核待补件\n审核通过\n审核未通过\n审核结果未知\n钱包就绪\n钱包创建失败\n钱包结果未知\ns03-m@example.test\n\n/m:s03-m@example.test · KYC approved · 钱包 ready\n\n审核待补件\n审核通过\n审核未通过\n审核结果未知\n钱包就绪\n钱包创建失败\n钱包结果未知\ns03-v@example.test\n\n/v/harbor:s03-v@example.test · KYC approved · 钱包 ready\n\n审核待补件\n审核通过\n审核未通过\n审核结果未知\n钱包就绪\n钱包创建失败\n钱包结果未知\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n/m · /m:s03-m@example.test\n\nresidence-01 · 10 份 · 付款 matched / 配售 confirmed / 登记 confirmed / 凭证 confirmed\n\n付款核实成功\n付款失败\n余额不足\n付款授权失败\n付款结果未知\n配售结果确认\n登记结果确认\n凭证交付确认\n/v/harbor · /v/harbor:s03-v@example.test\n\nresidence-01 · 10 份 · 付款 matched / 配售 confirmed / 登记 confirmed / 凭证 confirmed\n\n付款核实成功\n付款失败\n余额不足\n付款授权失败\n付款结果未知\n配售结果确认\n登记结果确认\n凭证交付确认\n/v/cedar · /v/cedar:s03-debt@example.test\n\ndebt-01 · 10 份 · 付款 matched / 配售 confirmed / 登记 confirmed / 凭证 confirmed\n\n付款核实成功\n付款失败\n余额不足\n付款授权失败\n付款结果未知\n配售结果确认\n登记结果确认\n凭证交付确认\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "进入选定场景",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业、资产、发行与投后",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者、钱包、异常与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭模块 / 刷新结果",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "启用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "停用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "进入 Issuer 正常页面",
+          "href": "/issuer"
+        },
+        {
+          "text": "进入 V",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "导出 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重置联测状态",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备住宅关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备债权关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "审核待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包就绪",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包创建失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包就绪",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包创建失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包就绪",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包创建失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款核实成功",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "余额不足",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款授权失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "配售结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "登记结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "凭证交付确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款核实成功",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "余额不足",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款授权失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "配售结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "登记结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "凭证交付确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款核实成功",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "余额不足",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款授权失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "配售结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "登记结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "凭证交付确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "刷新操作记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "04-claim-processing",
+      "url": "http://127.0.0.1:65493/m/investments/returns/mock-dist-129fe2af-1b09-4009-97ff-c3e0d546dfd2",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n收益与本金\n/\n分配详情\n\n城市住宅收益参与计划\n\n收益参与分配\n\n处理中\n\n分配金额\n权益类型\n收益参与权\n收益期间\n待核实\n权益登记基准日\n待核实\n应付日或计划日\n待核实\n毛额\n10.00 U\n扣项\n0.00 U\n净应付\n10.00 U\n已备付\n10.00 U\n可领取\n0.00 U\n已支付\n0.00 U\n未支付\n10.00 U\n支付方式\n投资者领取\n\n分配以实际合法可分配金额与有效持有人份额为依据，历史收入不等于应付收益。\n\n当前待办\n\n领取申请已提交，请等待处理结果。\n\n查询原记录或联系支持\n关联记录\n\n查看持仓 →\n\n查看来源订单 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查询原记录或联系支持",
+          "href": "/m/support?order=mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+        },
+        {
+          "text": "查看持仓 →",
+          "href": "/m/investments/holdings/mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+        },
+        {
+          "text": "查看来源订单 →",
+          "href": "/m/investments/orders/mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "05-principal-complete",
+      "url": "http://127.0.0.1:65493/test-console",
+      "title": "V1.1 联合测试控制台",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：operations\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 11 项 · 当前标签 16 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n暂无企业草稿；请先准备场景或在 Issuer 页面填写。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\ns03-debt@example.test\n\n/v/cedar:s03-debt@example.test · KYC approved · 钱包 ready\n\n审核待补件\n审核通过\n审核未通过\n审核结果未知\n钱包就绪\n钱包创建失败\n钱包结果未知\ns03-m@example.test\n\n/m:s03-m@example.test · KYC approved · 钱包 ready\n\n审核待补件\n审核通过\n审核未通过\n审核结果未知\n钱包就绪\n钱包创建失败\n钱包结果未知\ns03-v@example.test\n\n/v/harbor:s03-v@example.test · KYC approved · 钱包 ready\n\n审核待补件\n审核通过\n审核未通过\n审核结果未知\n钱包就绪\n钱包创建失败\n钱包结果未知\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n/m · /m:s03-m@example.test\n\nresidence-01 · 10 份 · 付款 matched / 配售 confirmed / 登记 confirmed / 凭证 confirmed\n\n付款核实成功\n付款失败\n余额不足\n付款授权失败\n付款结果未知\n配售结果确认\n登记结果确认\n凭证交付确认\n/v/harbor · /v/harbor:s03-v@example.test\n\nresidence-01 · 10 份 · 付款 matched / 配售 confirmed / 登记 confirmed / 凭证 confirmed\n\n付款核实成功\n付款失败\n余额不足\n付款授权失败\n付款结果未知\n配售结果确认\n登记结果确认\n凭证交付确认\n/v/cedar · /v/cedar:s03-debt@example.test\n\ndebt-01 · 10 份 · 付款 matched / 配售 confirmed / 登记 confirmed / 凭证 confirmed\n\n付款核实成功\n付款失败\n余额不足\n付款授权失败\n付款结果未知\n配售结果确认\n登记结果确认\n凭证交付确认\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "进入选定场景",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业、资产、发行与投后",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者、钱包、异常与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭模块 / 刷新结果",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "启用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "停用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "进入 Issuer 正常页面",
+          "href": "/issuer"
+        },
+        {
+          "text": "进入 V",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "导出 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重置联测状态",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备住宅关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备债权关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "审核待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包就绪",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包创建失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包就绪",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包创建失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "审核结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包就绪",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包创建失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "钱包结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款核实成功",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "余额不足",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款授权失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "配售结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "登记结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "凭证交付确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款核实成功",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "余额不足",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款授权失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "配售结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "登记结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "凭证交付确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款核实成功",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "余额不足",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款授权失败",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "付款结果未知",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "配售结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "登记结果确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "凭证交付确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "刷新操作记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "06-claim-unknown",
+      "url": "http://127.0.0.1:65493/m/investments/returns/mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n收益与本金\n/\n分配详情\n\n城市住宅收益参与计划\n\n收益参与分配\n\n结果待核实\n\n分配金额\n权益类型\n收益参与权\n收益期间\n待核实\n权益登记基准日\n待核实\n应付日或计划日\n待核实\n毛额\n10.00 U\n扣项\n0.00 U\n净应付\n10.00 U\n已备付\n待核实\n可领取\n0.00 U\n已支付\n待核实\n未支付\n待核实\n支付方式\n投资者领取\n\n分配以实际合法可分配金额与有效持有人份额为依据，历史收入不等于应付收益。\n\n当前待办\n\n结果尚未核实，请查询原申请。未核实前不要再次发起领取。\n\n查询原记录或联系支持\n关联记录\n\n查看持仓 →\n\n查看来源订单 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1424,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查询原记录或联系支持",
+          "href": "/m/support?order=mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+        },
+        {
+          "text": "查看持仓 →",
+          "href": "/m/investments/holdings/mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+        },
+        {
+          "text": "查看来源订单 →",
+          "href": "/m/investments/orders/mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65491/test-console?session=REDACTED"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65492/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65491/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65491/issuer?test=1"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65491/m/account?demo=1"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65491/demo"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65491/test-controls/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65491/test-controls/investor"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/m/account"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/m/account/kyc"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/m/subscribe/residence-01/documents"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/m/investments?tab=holdings"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/v/harbor/account"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/v/harbor/account/kyc"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/v/harbor/subscribe/residence-01/documents"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/v/harbor/investments?tab=holdings"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/v/cedar/account"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/v/cedar/account/kyc"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/v/cedar/subscribe/debt-01/documents"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/v/cedar/investments?tab=holdings"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/m/investments/returns/mock-dist-129fe2af-1b09-4009-97ff-c3e0d546dfd2"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/m/investments/returns/mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/m/investments/returns/mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:65493/test-console"
+    }
+  ],
+  "audit": [
+    [
+      {
+        "at": "2026-12-02T12:21:42.314Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-fixture-mode"
+      },
+      {
+        "at": "2026-12-02T12:21:42.455Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-enabled"
+      },
+      {
+        "at": "2026-12-02T12:21:43.129Z",
+        "route": "/m/account",
+        "action": "control",
+        "detail": "30 秒后可重发"
+      },
+      {
+        "at": "2026-12-02T12:21:43.132Z",
+        "route": "/m/account",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fm:s03-m%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:43.132Z",
+        "route": "/m/account",
+        "action": "state-write",
+        "detail": "rwa-mock-active:%2Fm"
+      },
+      {
+        "at": "2026-12-02T12:21:43.471Z",
+        "route": "/m/account/kyc",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fm:s03-m%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:43.846Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fm:s03-m%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:44.004Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fm:s03-m%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:44.098Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "审核通过"
+      },
+      {
+        "at": "2026-12-02T12:21:44.211Z",
+        "route": "/m/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fm:harbor:residence-01:visited"
+      },
+      {
+        "at": "2026-12-02T12:21:44.399Z",
+        "route": "/m/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fm:harbor:residence-01:documents-read:/m:s03-m@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:44.528Z",
+        "route": "/m/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fm:harbor:residence-01:documents-read:/m:s03-m@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:44.590Z",
+        "route": "/m/subscribe/residence-01/documents",
+        "action": "control",
+        "detail": "认购协议 v1.0 查看文件信息"
+      },
+      {
+        "at": "2026-12-02T12:21:44.655Z",
+        "route": "/m/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fm:harbor:residence-01:documents-read:/m:s03-m@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:44.715Z",
+        "route": "/m/subscribe/residence-01/documents",
+        "action": "control",
+        "detail": "权益条款 v1.0 查看文件信息"
+      },
+      {
+        "at": "2026-12-02T12:21:44.717Z",
+        "route": "/m/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fm:harbor:residence-01:request-id:/m:s03-m@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:44.724Z",
+        "route": "/m/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+      },
+      {
+        "at": "2026-12-02T12:21:44.724Z",
+        "route": "/m/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fm:harbor:residence-01:order-id:/m:s03-m@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:44.770Z",
+        "route": "/m/subscribe/residence-01/payment",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fm:harbor:residence-01:visited"
+      },
+      {
+        "at": "2026-12-02T12:21:44.970Z",
+        "route": "/m/subscribe/residence-01/payment",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+      },
+      {
+        "at": "2026-12-02T12:21:45.017Z",
+        "route": "/m/subscribe/residence-01/progress",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fm:harbor:residence-01:visited"
+      },
+      {
+        "at": "2026-12-02T12:21:45.294Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+      },
+      {
+        "at": "2026-12-02T12:21:45.297Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+      },
+      {
+        "at": "2026-12-02T12:21:45.298Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+      },
+      {
+        "at": "2026-12-02T12:21:45.299Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+      },
+      {
+        "at": "2026-12-02T12:21:45.300Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-9b7a3da6-3910-4281-98d7-1a7392b12334"
+      },
+      {
+        "at": "2026-12-02T12:21:46.041Z",
+        "route": "/v/harbor/account",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fharbor:s03-v%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:46.041Z",
+        "route": "/v/harbor/account",
+        "action": "state-write",
+        "detail": "rwa-mock-active:%2Fv%2Fharbor"
+      },
+      {
+        "at": "2026-12-02T12:21:46.045Z",
+        "route": "/v/harbor/account",
+        "action": "control",
+        "detail": "30 秒后可重发"
+      },
+      {
+        "at": "2026-12-02T12:21:46.364Z",
+        "route": "/v/harbor/account/kyc",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fharbor:s03-v%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:46.723Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fharbor:s03-v%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:46.878Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fharbor:s03-v%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:46.974Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "审核通过"
+      },
+      {
+        "at": "2026-12-02T12:21:47.094Z",
+        "route": "/v/harbor/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:visited"
+      },
+      {
+        "at": "2026-12-02T12:21:47.283Z",
+        "route": "/v/harbor/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:documents-read:/v/harbor:s03-v@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:47.437Z",
+        "route": "/v/harbor/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:documents-read:/v/harbor:s03-v@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:47.458Z",
+        "route": "/v/harbor/subscribe/residence-01/documents",
+        "action": "control",
+        "detail": "认购协议 v1.0 查看文件信息"
+      },
+      {
+        "at": "2026-12-02T12:21:47.576Z",
+        "route": "/v/harbor/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:documents-read:/v/harbor:s03-v@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:47.611Z",
+        "route": "/v/harbor/subscribe/residence-01/documents",
+        "action": "control",
+        "detail": "权益条款 v1.0 查看文件信息"
+      },
+      {
+        "at": "2026-12-02T12:21:47.653Z",
+        "route": "/v/harbor/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:request-id:/v/harbor:s03-v@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:47.656Z",
+        "route": "/v/harbor/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-7019b745-8707-46be-8b65-eb78818de652"
+      },
+      {
+        "at": "2026-12-02T12:21:47.656Z",
+        "route": "/v/harbor/subscribe/residence-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:order-id:/v/harbor:s03-v@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:47.700Z",
+        "route": "/v/harbor/subscribe/residence-01/payment",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:visited"
+      },
+      {
+        "at": "2026-12-02T12:21:47.903Z",
+        "route": "/v/harbor/subscribe/residence-01/payment",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-7019b745-8707-46be-8b65-eb78818de652"
+      },
+      {
+        "at": "2026-12-02T12:21:47.946Z",
+        "route": "/v/harbor/subscribe/residence-01/progress",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fharbor:harbor:residence-01:visited"
+      },
+      {
+        "at": "2026-12-02T12:21:48.242Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-7019b745-8707-46be-8b65-eb78818de652"
+      },
+      {
+        "at": "2026-12-02T12:21:48.245Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-7019b745-8707-46be-8b65-eb78818de652"
+      },
+      {
+        "at": "2026-12-02T12:21:48.246Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-7019b745-8707-46be-8b65-eb78818de652"
+      },
+      {
+        "at": "2026-12-02T12:21:48.247Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-7019b745-8707-46be-8b65-eb78818de652"
+      },
+      {
+        "at": "2026-12-02T12:21:48.248Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-7019b745-8707-46be-8b65-eb78818de652"
+      },
+      {
+        "at": "2026-12-02T12:21:48.991Z",
+        "route": "/v/cedar/account",
+        "action": "control",
+        "detail": "30 秒后可重发"
+      },
+      {
+        "at": "2026-12-02T12:21:48.993Z",
+        "route": "/v/cedar/account",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fcedar:s03-debt%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:48.993Z",
+        "route": "/v/cedar/account",
+        "action": "state-write",
+        "detail": "rwa-mock-active:%2Fv%2Fcedar"
+      },
+      {
+        "at": "2026-12-02T12:21:49.320Z",
+        "route": "/v/cedar/account/kyc",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fcedar:s03-debt%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:49.688Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fcedar:s03-debt%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:49.842Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fv%2Fcedar:s03-debt%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:49.938Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "审核通过"
+      },
+      {
+        "at": "2026-12-02T12:21:50.049Z",
+        "route": "/v/cedar/subscribe/debt-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fcedar:cedar:debt-01:visited"
+      },
+      {
+        "at": "2026-12-02T12:21:50.262Z",
+        "route": "/v/cedar/subscribe/debt-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fcedar:cedar:debt-01:documents-read:/v/cedar:s03-debt@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:50.387Z",
+        "route": "/v/cedar/subscribe/debt-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fcedar:cedar:debt-01:documents-read:/v/cedar:s03-debt@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:50.437Z",
+        "route": "/v/cedar/subscribe/debt-01/documents",
+        "action": "control",
+        "detail": "认购协议 v1.0 查看文件信息"
+      },
+      {
+        "at": "2026-12-02T12:21:50.514Z",
+        "route": "/v/cedar/subscribe/debt-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fcedar:cedar:debt-01:documents-read:/v/cedar:s03-debt@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:50.574Z",
+        "route": "/v/cedar/subscribe/debt-01/documents",
+        "action": "control",
+        "detail": "债权条款 v1.0 查看文件信息"
+      },
+      {
+        "at": "2026-12-02T12:21:50.576Z",
+        "route": "/v/cedar/subscribe/debt-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fcedar:cedar:debt-01:request-id:/v/cedar:s03-debt@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:50.578Z",
+        "route": "/v/cedar/subscribe/debt-01/documents",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:50.578Z",
+        "route": "/v/cedar/subscribe/debt-01/documents",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fcedar:cedar:debt-01:order-id:/v/cedar:s03-debt@example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:50.617Z",
+        "route": "/v/cedar/subscribe/debt-01/payment",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fcedar:cedar:debt-01:visited"
+      },
+      {
+        "at": "2026-12-02T12:21:50.830Z",
+        "route": "/v/cedar/subscribe/debt-01/payment",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:50.868Z",
+        "route": "/v/cedar/subscribe/debt-01/progress",
+        "action": "state-write",
+        "detail": "rwa-dev01-draft:%2Fv%2Fcedar:cedar:debt-01:visited"
+      },
+      {
+        "at": "2026-12-02T12:21:51.156Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:51.159Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:51.160Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:51.161Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:51.162Z",
+        "route": "/test-console",
+        "action": "state-write",
+        "detail": "rwa-mock-order:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:51.815Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "投资者、钱包、异常与分配"
+      },
+      {
+        "at": "2026-12-02T12:21:52.098Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fm:s03-m%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:52.504Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "关闭模块 / 刷新结果"
+      },
+      {
+        "at": "2026-12-02T12:21:52.662Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "投资者、钱包、异常与分配"
+      },
+      {
+        "at": "2026-12-02T12:21:52.773Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fm:s03-m%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:53.186Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "关闭模块 / 刷新结果"
+      },
+      {
+        "at": "2026-12-02T12:21:53.344Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "投资者、钱包、异常与分配"
+      },
+      {
+        "at": "2026-12-02T12:21:53.454Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-account:%2Fm:s03-m%40example.test"
+      },
+      {
+        "at": "2026-12-02T12:21:53.703Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-129fe2af-1b09-4009-97ff-c3e0d546dfd2"
+      },
+      {
+        "at": "2026-12-02T12:21:53.704Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "设为示例默认钱包 自有"
+      },
+      {
+        "at": "2026-12-02T12:21:53.704Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "结果已保存；刷新模块查看最新状态。 / 已创建计划待核实的 Mock 事件。"
+      },
+      {
+        "at": "2026-12-02T12:21:53.954Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-129fe2af-1b09-4009-97ff-c3e0d546dfd2"
+      },
+      {
+        "at": "2026-12-02T12:21:53.955Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "创建 Mock 事件"
+      },
+      {
+        "at": "2026-12-02T12:21:53.955Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "结果已保存；刷新模块查看最新状态。 / 已应用 Mock 事件状态：金额已确认 · Mock"
+      },
+      {
+        "at": "2026-12-02T12:21:54.204Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-129fe2af-1b09-4009-97ff-c3e0d546dfd2"
+      },
+      {
+        "at": "2026-12-02T12:21:54.205Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "应用事件 Mock 结果"
+      },
+      {
+        "at": "2026-12-02T12:21:54.205Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "结果已保存；刷新模块查看最新状态。 / 已应用 Mock 事件状态：已注资 · Mock"
+      },
+      {
+        "at": "2026-12-02T12:21:54.453Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-129fe2af-1b09-4009-97ff-c3e0d546dfd2"
+      },
+      {
+        "at": "2026-12-02T12:21:54.454Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "应用事件 Mock 结果"
+      },
+      {
+        "at": "2026-12-02T12:21:54.455Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "结果已保存；刷新模块查看最新状态。 / 已应用 Mock 事件状态：可领取 · Mock"
+      },
+      {
+        "at": "2026-12-02T12:21:54.801Z",
+        "route": "/m/investments/returns/mock-dist-129fe2af-1b09-4009-97ff-c3e0d546dfd2",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-129fe2af-1b09-4009-97ff-c3e0d546dfd2"
+      },
+      {
+        "at": "2026-12-02T12:21:55.430Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "投资者、钱包、异常与分配"
+      },
+      {
+        "at": "2026-12-02T12:21:55.540Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-129fe2af-1b09-4009-97ff-c3e0d546dfd2"
+      },
+      {
+        "at": "2026-12-02T12:21:55.794Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "记录 Mock Claim 失败"
+      },
+      {
+        "at": "2026-12-02T12:21:55.795Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "原领取请求已存在，请查询原请求，不能覆盖或重复发起"
+      },
+      {
+        "at": "2026-12-02T12:21:55.861Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-control-scope"
+      },
+      {
+        "at": "2026-12-02T12:21:55.952Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "执行 Mock Claim"
+      },
+      {
+        "at": "2026-12-02T12:21:56.220Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "关闭模块 / 刷新结果"
+      },
+      {
+        "at": "2026-12-02T12:21:56.381Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "投资者、钱包、异常与分配"
+      },
+      {
+        "at": "2026-12-02T12:21:56.684Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-principal-basis:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:56.935Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "建立 Mock 本金依据"
+      },
+      {
+        "at": "2026-12-02T12:21:56.935Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "已建立独立 Mock 测试本金依据，不是法定本金映射。"
+      },
+      {
+        "at": "2026-12-02T12:21:57.126Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-8846a886-a2f6-4996-a462-486923f66377"
+      },
+      {
+        "at": "2026-12-02T12:21:57.376Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "创建 Mock 事件"
+      },
+      {
+        "at": "2026-12-02T12:21:57.376Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "已创建计划待核实的 Mock 事件。"
+      },
+      {
+        "at": "2026-12-02T12:21:57.377Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-principal-basis:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:57.377Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-8846a886-a2f6-4996-a462-486923f66377"
+      },
+      {
+        "at": "2026-12-02T12:21:57.628Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "应用事件 Mock 结果"
+      },
+      {
+        "at": "2026-12-02T12:21:57.628Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "本金支付已核对：已偿 250.00 U，剩余 750.00 U"
+      },
+      {
+        "at": "2026-12-02T12:21:57.644Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-63de1841-3f6f-4cb3-b67a-6c56e1a3ddc2"
+      },
+      {
+        "at": "2026-12-02T12:21:57.893Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-principal-basis:mock-86738a9b-72c2-401b-981f-c4225761b22c"
+      },
+      {
+        "at": "2026-12-02T12:21:57.893Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-63de1841-3f6f-4cb3-b67a-6c56e1a3ddc2"
+      },
+      {
+        "at": "2026-12-02T12:21:57.895Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "创建 Mock 事件"
+      },
+      {
+        "at": "2026-12-02T12:21:57.895Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "本金支付已核对：已偿 1,000.00 U，剩余 0.00 U"
+      },
+      {
+        "at": "2026-12-02T12:21:58.155Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "应用事件 Mock 结果"
+      },
+      {
+        "at": "2026-12-02T12:21:58.155Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "本金支付已核对：已偿 1,000.00 U，剩余 0.00 U"
+      },
+      {
+        "at": "2026-12-02T12:21:58.737Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-v11-joint-control-scope"
+      },
+      {
+        "at": "2026-12-02T12:21:58.940Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549"
+      },
+      {
+        "at": "2026-12-02T12:21:59.188Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549"
+      },
+      {
+        "at": "2026-12-02T12:21:59.192Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "创建 Mock 事件"
+      },
+      {
+        "at": "2026-12-02T12:21:59.192Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "已应用 Mock 事件状态：金额已确认 · Mock"
+      },
+      {
+        "at": "2026-12-02T12:21:59.449Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "应用事件 Mock 结果"
+      },
+      {
+        "at": "2026-12-02T12:21:59.449Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "已应用 Mock 事件状态：金额已确认 · Mock"
+      },
+      {
+        "at": "2026-12-02T12:21:59.450Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549"
+      },
+      {
+        "at": "2026-12-02T12:21:59.701Z",
+        "route": "/test-controls/investor",
+        "action": "control",
+        "detail": "应用事件 Mock 结果"
+      },
+      {
+        "at": "2026-12-02T12:21:59.701Z",
+        "route": "/test-controls/investor",
+        "action": "result",
+        "detail": "已应用 Mock 事件状态：已注资 · Mock"
+      },
+      {
+        "at": "2026-12-02T12:21:59.702Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549"
+      },
+      {
+        "at": "2026-12-02T12:22:00.031Z",
+        "route": "/m/investments/returns/mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549"
+      },
+      {
+        "at": "2026-12-02T12:22:00.628Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "投资者、钱包、异常与分配"
+      },
+      {
+        "at": "2026-12-02T12:22:00.926Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549"
+      },
+      {
+        "at": "2026-12-02T12:22:01.737Z",
+        "route": "/test-console",
+        "action": "control",
+        "detail": "投资者、钱包、异常与分配"
+      },
+      {
+        "at": "2026-12-02T12:22:02.018Z",
+        "route": "/test-controls/investor",
+        "action": "state-write",
+        "detail": "rwa-mock-distribution:mock-dist-f7e079b0-48e5-4cf0-abfc-ce6ed5ae1549"
+      }
+    ]
+  ],
+  "notVerified": [
+    "生产资金/身份/法律/文件服务",
+    "本次非S04全站验收"
+  ]
+}

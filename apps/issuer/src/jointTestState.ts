@@ -1,3 +1,4 @@
+import { testHostEnabled } from './testHost.ts';
 import type { AppState, BusinessFile } from './data.ts';
 import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
 import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
@@ -14,8 +15,8 @@ export const JOINT_TEST_CLAIM_FUNDING = 'rwa-v11-joint-claim-funding';
 export const JOINT_TEST_CLAIM_OUTCOMES = 'rwa-v11-joint-claim-outcomes';
 export const JOINT_TEST_ISSUER_OUTCOMES = 'rwa-v11-joint-issuer-outcomes';
 
-export function jointTestEnabled(storage: Pick<Storage, 'getItem'>, hostname: string): boolean {
-  return (hostname === '127.0.0.1' || hostname === 'localhost') && storage.getItem(JOINT_TEST_ENABLED) === '1';
+export function jointTestEnabled(storage: Pick<Storage, 'getItem'>, hostname: string, capability = testHostEnabled()): boolean {
+  return capability && (hostname === '127.0.0.1' || hostname === 'localhost') && storage.getItem(JOINT_TEST_ENABLED) === '1';
 }
 
 export function syncJointIssuerOutcomes(state: AppState, storage: Pick<Storage, 'getItem'>): AppState {

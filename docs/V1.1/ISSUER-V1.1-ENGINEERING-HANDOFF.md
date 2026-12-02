@@ -12,9 +12,9 @@
 | 产品设计补充 | 分支 `codex/v11-final-product-docs-20261130`；[Draft PR #24](https://github.com/mirrorshang/rwa-saas-platform/pull/24)，含 P 端已获确认的 UI-Ready 状态复核与 V1.5 剩余需求原 ID 对照。 |
 | 产品依据 | [V1.1 PRD DELTA](V1.1-PRD-DELTA.md)、[变更清单](V1.1-CHANGELOG.md)、[页面矩阵](V1.1-UI-CHANGE-MATRIX.md)、[字段公开映射](V1.1-PUBLIC-FIELD-MAPPING.md)、[数据结构差异](V1.1-DATA-SCHEMA-DIFF.md)、[API 差异](V1.1-API-DIFF.md)、[候选 OpenAPI](V1.1-OPENAPI.yaml)。PR #21 的 R01～R06 决议及跨端补充 PRD 是本轮批准基线。 |
 
-在现有仓库执行 `git fetch origin` 后，分别检出上述远端分支并查看对应 Draft PR。若 PR 远端 HEAD 与本文件的本地检查点不一致，先以 PR 实际 HEAD 核对变更清单；本文件不宣称尚未推送的本地提交已在 GitHub 可拉取。V1.0 原冻结 SHA、`main` 和历史 PR 不改写。
+在现有仓库执行 `git fetch origin` 后，分别检出上述远端分支并查看对应 Draft PR。以 PR 实际 HEAD 的文件树为准核对变更清单；本地检查点 SHA 只用于追溯，不代替远端取码。V1.0 原冻结 SHA、`main` 和历史 PR 不改写。
 
-**当前取码限制：** Issuer 本轮功能检查点 `834cd833310176bd9893a4f0b0b8dc28e86280c6`（含 `1c0167f` 的 KYB、独立控制台与 PDF 整改；后续文档提交以本地分支最新 HEAD 为准），V/M 余额不足文案本地提交 `61006636c026074e2647a07e905a4d2685a7e8c1`。GitHub HTTPS 查询及推送无响应；2026-12-01 网页只读核对 #22/#23/#24 仍为 Draft/Open/Unmerged，但上述本地提交未确认进入 #22/#23。工程师从远端拉取时须先对照两条 PR 实际 HEAD；本地独立工作树 `.worktrees/v11-issuer`、`.worktrees/v11-vm` 包含本轮提交。#24 的文档工作树未改动。
+**当前取码状态（2026-12-02）：** Issuer 本轮功能、KYB、独立控制台、PDF 样例、余额不足跨端及补件证据已同步至 [PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22)；V/M 余额不足显示与既有投资者手册/PRD 已同步至 [PR #23](https://github.com/mirrorshang/rwa-saas-platform/pull/23)。两条 PR 的最终 HEAD 以 GitHub 页面为准；已核对远端完整文件树分别与本地已测 Issuer/V/M 树一致。#24 文档工作树未改动，三条 PR 均保持 Draft/Open/Unmerged。本地与远端提交 SHA 可因历史同步方式不同而不相同，不影响按 PR 分支取码。
 
 ## 2. V1.1 改了什么
 

@@ -187,3 +187,10 @@
 - 隔离 Chrome 经 Issuer 正常五步表单提交原 KYB 申请，审核中页面只显示禁用的“等待结果”；独立控制台向原申请回传“待补件”。[待补件页面](evidence/joint-kyb-needs-more-20261201/kyb-needs-more.png)保持原申请号并提示补充资料。用户在正常表单更正联系人邮箱、选择一份虚构 PDF 补充材料，再次提交生成不同的新申请号；[再次审核页面](evidence/joint-kyb-needs-more-20261201/kyb-resubmitted.png)显示新邮箱、3 份证明材料和禁用的等待按钮。
 - [运行日志](evidence/joint-kyb-needs-more-20261201/run-log.json)记录两申请号、证明材料 2→3 与状态“待补件→审核中”；3 个页面状态采样为 Console Error 0、横向溢出 0、普通页无测试术语命中。首次尝试使用错误的 `/issuer/company` 直达路由得到 404，脚本改为正式 `/company` 后重跑通过；失败截图未计入证据。
 - 仅证明本机 KYB 补件的页面与原对象状态流；真实审核、文件内容校验、“未通过”更正和已通过后的版本变更仍待验或产品决定。
+
+## Draft PR 远端同步检查点（2026-12-02）
+
+- GitHub 官方 API 实时核对：PR #22、#23、#24 均为 Draft/Open/Unmerged，Base 分别是 `release/v1-engineering-handover-20261116`、`feat/vm-investor-platform-productization`、`docs/vm-issuer-cross-platform-addendum-20261128`；未合并、未发布、未改历史 PR。此前本日志中的“未推送”是当时检查点，不能当作当前状态。
+- V/M 本地通过普通合并接入先前连接器远端历史，合并提交 `3afc259be05363ae1671874a0ea14185646fb9e3` 的文件树与已测本地 `6100663` 完全一致；使用非分块普通 HTTPS 快进推送，PR #23 远端 HEAD 已核为 `3afc259be05363ae1671874a0ea14185646fb9e3`。
+- Issuer 先前远端 `3ce6659` 的完整树与本地旧检查点 `dcdb8ba` 完全一致；本地合并冲突因此统一选取已经含有该树及后续整改的本地版本，合并后文件树与已测本地 `8e1e5f4` 完全一致。普通 HTTPS 推送遇到连接重置/408；随后使用本机已有凭据调用 GitHub 官方 Git 对象 API，30 个差异 blob 均与本地 SHA-1 匹配，生成树 `f86c24e9d35ed25ece2149a22e61a64366756bb8` 与本地树相同，以 `force=false` 快进更新 PR #22。API 再读到远端提交 `64979b9f11255c04ff3ce12f31c00ab1975fafa6`、Draft/Open/Unmerged。凭据只在同步进程内使用，未写入仓库；临时脚本已清除。
+- 本节之后的纯文档更新须再以 PR #22 的最新文件树核对；最终 SHA 以 GitHub PR 页面为准，避免文档对自己的提交 SHA 产生循环引用。全站逐控件验收仍待完成，不因 GitHub 同步而升级为通过。

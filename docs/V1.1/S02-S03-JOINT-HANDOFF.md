@@ -8,7 +8,8 @@
 - S01-A V/M 本地提交：`3757deed239a75383d1606cf88ede342b92ee1f2`。
 - S02 Issuer：`b12b04180a1d2db13db21947fce65b4445e851ab`。
 - S02 V/M：`e70e8bf57601dae9ffdb77d95820f8dbccb26927`。
-- S03 本地提交在本次报告对应的后续提交中记录；未推送、未合并、未修改 PR #22/#23。
+- S03 Issuer 本地提交：`711e10a00fbe2cceb01fa004677c1313d37b2c7d`。
+- S03 V/M 本地提交：`edbd6d244bcf0a7df5bdebc55e898551513d2680`。未推送、未合并、未修改 PR #22/#23。
 
 原 S02 工作树 `v11-issuer`、`v11-vm` 的未提交草稿已完整备份并逐文件校验后迁移。原草稿、S01-A 修复和 V1.0 冻结基线未被覆盖。保护记录见 `docs/V1.1/evidence/JOINT-20261202/preservation-and-business-guards.json`。
 

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-03",
+  "browser": "Codex Chromium browser, actual rendered pages, locator clicks, keyboard input, file chooser; separate S03 loopback origins",
+  "issuerHead": "8a7684cb4851e8526e86943d18e0b89845465ca1",
+  "functionalHead": "711e10a00fbe2cceb01fa004677c1313d37b2c7d",
+  "residentialOrigin": "127.0.0.1:61752",
+  "debtOrigin": "127.0.0.1:61753",
+  "screenshotsShownInConversation": [
+    {"id":"S04-SS-01","page":"住宅 Offering 详情","route":"/assets?tab=发行管理","diskFile":false},
+    {"id":"S04-SS-02","page":"债权 Offering 已发布详情","route":"/assets?tab=发行管理","diskFile":false},
+    {"id":"S04-SS-03","page":"债权投资者门户正式页","route":"/portal","diskFile":false},
+    {"id":"S04-SS-04","page":"普通股权资产详情显示债权估值用语","route":"/assets/AST-1010","diskFile":false}
+  ],
+  "residential": {
+    "company": "Dubai Property A LLC",
+    "kyb": "正式五步页面上传测试 PDF 并提交；控制台返回已通过；正式页复核已通过",
+    "planWallet": "控制台返回 Standard 与钱包已验证；正式页复核",
+    "asset": "AST-DXB-PROPERTY-A-20261201; AED 2,000,000; 估值 AED 1,900,000; 月租 AED 10,000; 三份文件经控制台扫描后，正式页 Ready",
+    "instrument": "INS-de2bb9fc-86ee-4452-9b57-9652dfc76ee6-V1; 25,000/25,000; 24999 的不可整除输入被拒；多角色 SPV 文件四份经核验；调整资产持有人冲突后 Ready",
+    "offering": "OFF-3001; 25,000 Token × 10 U; 公开风险披露文件经扫描；正式确认提示缺少已授权公开的版本化权益文件，未确认、未发布",
+    "blocked": "Ready 权益已被草稿 Offering 引用，详情不允许编辑；配置权益结构页提示现有资产已有当前 Instrument、要求先建新 Asset。未发现当前资产上纠正核心协议公开权限的正式入口。",
+    "dateObservation": "首次通过逐键输入 date 控件产生 100120-02-06 至 93020-02-07，正式详情仍允许权益 Ready；需用原生键盘再复测是否为控件输入/校验问题。"
+  },
+  "debt": {
+    "company": "Dubai Debt B LLC; 正式 KYB 提交后控制台返回通过；Standard 与企业 MPC 钱包已验证",
+    "asset": "AST-DXB-DEBT-B-20261201; 底层借款本金/未偿额 400,000 U，合同利率 12%，四份文件核验，正式页 Ready",
+    "instrument": "INS-b9b49f35-c156-42fd-865a-0637bc18dd98-V1; 投资者本金独立填 400,000 U；12%；Actual/365 Fixed；2026-12-01 至 2027-12-01；4,000 Token × 100 U 法律本金；核心协议公开并扫描，正式页 Ready",
+    "offering": "OFF-3001; 4,000 Token × 100 U = 400,000 U；预期年化回报率 8–10% 独立于合同 12%；公开披露经扫描；Offering r2 固定；七组条件全部通过；任务 ISS-OFF-3001 已提交→执行中→已核验；正式页显示发布状态已发布、Token 未发行",
+    "postIssueRoutes": ["/", "/portal", "/investors", "/investors?tab=认购订单", "/investors?tab=持有人管理", "/funds", "/funds?tab=退款与异常", "/token", "/revenue", "/revenue?tab=收益分配", "/revenue?tab=到期与退出", "/reports", "/company?tab=钱包管理"],
+    "investorRegression": {"account":"alice.debt@example.test", "kyc":"approved via test console", "quote":"10 Token × 100 U = 1,000 U", "order":"ORD-3001; V formal pages quote → documents → payment address confirmation → payment request", "externalResults":["payment matched","allocation confirmed","registration confirmed","certificate confirmed"], "issuerProjection":"order completed; HOL-3001; 1,000 rights units; 10 Token; registration valid; reconciliation consistent", "consoleErrors":0, "screenshots":"Payment and Issuer order screenshots were shown in the live browser conversation but could not be written to the restricted evidence directory."},
+    "postIssueResult": "13 路由可达；V 正式四步创建 ORD-3001（10 Token × 100 U），地址确认后记录付款请求；控制台返回付款 matched、配售 confirmed、登记 confirmed、凭证 confirmed；Issuer 订单变为已完成，持有人页出现 HOL-3001（1,000 权益单位、10 Token、登记有效、一致）。收益分配仍为空，Claim 批次未创建。Console Error 0。"
+  },
+  "otherTemplates": {
+    "origin": "127.0.0.1:61754",
+    "preparation": "控制台用 Free 资料准备建立已通过 KYB 的虚构企业；四个新资产仍分别由正式创建资产表单保存",
+    "formalDrafts": [
+      "AST-1007 写字楼：物业位置、面积、权利人，勾公开并保存 Draft",
+      "AST-1008 商铺：铺位位置，勾公开并保存 Draft",
+      "AST-1009 仓储：设施位置，勾公开并保存 Draft",
+      "AST-1010 普通股权：被投资实体、普通股、股数、比例，勾公开并保存 Draft"
+    ],
+    "guard": "AST-1010 点完成资料检查，提示仅可保存草稿，不可进入认购、登记与投后闭环",
+    "uxObservation": "非债权模板列表显示 0 U 未偿本金口径；股权详情另显示债权估值依据见归档文件",
+    "consoleErrorsObserved": 0
+  },
+  "consoleErrorsObserved": 0,
+  "networkErrors": "本轮 CUA 未单独采集 Network 面板；桌面 Chrome 重跑 requests 见 result.json，未发现 Console Error；生产 /api 被隔离宿主禁止。",
+  "limits": "S04-SS-01～03 的实时截图未落盘；未执行 V/M 投资者建号认购、订单、持有人、收益/本金/Claim 当前全链；住宅正式发行失败。"
+}

@@ -1,0 +1,1583 @@
+{
+  "date": "2026-12-03",
+  "scope": "S04 independent Chrome 1440x1000 preflight and route evidence",
+  "codeHead": "8a7684cb4851e8526e86943d18e0b89845465ca1",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "residential console scenario",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "residential official company",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "residential official no test entry",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "name": "residential official KYB gate before approval",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "residential asset detail",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "debt console scenario",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "debt official company",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "debt official no test entry",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "name": "debt official KYB gate before approval",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "debt asset detail",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "debt route /",
+      "result": "PASS",
+      "heading": "",
+      "gated": false,
+      "overflow": false,
+      "empty": true
+    },
+    {
+      "name": "debt route /assets",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /assets?tab=权益结构",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /assets?tab=发行管理",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /portal",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /investors",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /investors?tab=认购订单",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /investors?tab=持有人管理",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /funds",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /token",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /revenue",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /revenue?tab=收益分配",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /revenue?tab=到期与退出",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /reports",
+      "result": "PASS",
+      "heading": "",
+      "gated": true,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /company?tab=钱包管理",
+      "result": "PASS",
+      "heading": "钱包管理",
+      "gated": false,
+      "overflow": false,
+      "empty": false
+    },
+    {
+      "name": "debt route /company?tab=套餐订阅",
+      "result": "PASS",
+      "heading": "套餐订阅",
+      "gated": false,
+      "overflow": false,
+      "empty": false
+    }
+  ],
+  "pages": [
+    {
+      "name": "residential-01-test-console",
+      "url": "http://127.0.0.1:50618/test-console",
+      "title": "V1.1 联合测试控制台",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：residential\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 2 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\n草稿已准备。请进入 Issuer 核对并提交；外部审核、发行和认购仍须按顺序操作。\n\nDubai Property A LLC\n\n场景 DXB-PROPERTY-A-20261201 · 企业 TEST-DXB-PROPERTY-A-001 · 资产 AST-DXB-PROPERTY-A-20261201\n\n核对 Issuer 草稿\n下载虚构 PDF；在 Issuer 企业认证页核对资料，通过文件选择器选择注册证明，逐步确认并提交 KYB。\n在独立测试控制台返回原 KYB 申请、钱包与 Standard 结果。\n在资产详情继续编辑草稿，核对字段、选择公开字段；文件核验后手动完成资料检查。\n正常创建权益、确认 Token 映射、保存门户和发行方案，再核对与发行。\n正常申请 M 上架，由本控制台返回独立审批；投资者在 V/M 注册和认购。\n在 Issuer 查看原订单与持有人，再创建分配批次；投资者在本人收益详情申请领取。\n资产原币\tAED；合同月租 10,000，已核净租 8,500，约定价 2,000,000，评估 1,900,000\n净租金依据\t2026-11；核对日期 2026-11-28；公开披露须在正常表单逐项授权\n权益与映射\t收益参与权；法定权益 25,000 份，Token 上限 25,000；1 Token = 1 份\n已有 SPV 多角色样例\tDubai Marina SPV A Ltd（虚构）；Dubai, UAE；TEST-DXB-SPV-A-001；底层资产持有人、收益责任主体。采用时在正常表单同步调整权利人关系及法律责任主体，并上传对应材料。\n发行与认购\t发行 25,000 Token，价格 10 U；最低 100 U；V/M 各认购 100 Token（1,000 U）\n收益输入\tAED 8,500；本机测试人工换算依据 1 U = 4.25 AED → 2,000 U；不得自动换汇\n投资者测试身份\n\nV · alice.residential@example.test — 正常注册、提交 KYC 后由控制台返回通过；使用默认 MPC 钱包认购。\n\nV · bob.residential@example.test — 正常注册，保留未完成 KYC，检查公开浏览与认购前认证门禁。\n\nM · carol.residential@example.test — 正常注册与 KYC；在钱包页绑定测试自有钱包后认购。\n\nM · dana.residential@example.test — 正常注册；用于余额不足、付款失败及异常订单的隔离场景。\n\n虚构证明材料样例\n\n请在下载前确认本机保存位置；按项目约定默认 E 盘。PDF 仅供正式页面文件选择器演示，明确无证明或法律效力。\n\n企业注册证明 PDF\n权属证明 PDF\n估值依据 PDF\n租赁合同 PDF\n权益条款 PDF\nToken映射依据 PDF\n风险披露 PDF\nSPV注册证明 PDF\nSPV资产授权 PDF\nSPV权益文件 PDF\n净租金收入证明 PDF\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\nDubai Property A LLC\n\nKYB 草稿 · 套餐 Free · 企业钱包 0 个\n\nKYB 审核通过\nKYB 未通过\nKYB 待补件\nStandard 已开通\nFree\n宽限期\n已到期\n原文件扫描结果\n\nDXB-PROPERTY-A-20261201-权属证明.pdf · 权属证明 · FILE-DXB-PROPERTY-A-20261201-1\n\n扫描可引用\n扫描失败\n\nDXB-PROPERTY-A-20261201-估值依据.pdf · 估值依据 · FILE-DXB-PROPERTY-A-20261201-2\n\n扫描可引用\n扫描失败\n\nDXB-PROPERTY-A-20261201-租赁合同.pdf · 租赁合同 · FILE-DXB-PROPERTY-A-20261201-3\n\n扫描可引用\n扫描失败\n原发行任务结果\n\n暂无原发行任务；请先在正常页面完成七组检查并发起。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "进入选定场景",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业、资产、发行与投后",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者、钱包、异常与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭模块 / 刷新结果",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "启用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "停用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "进入 Issuer 正常页面",
+          "href": "/issuer"
+        },
+        {
+          "text": "进入 V",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "导出 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重置联测状态",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备住宅关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备债权关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "核对 Issuer 草稿",
+          "href": "/issuer"
+        },
+        {
+          "text": "企业注册证明 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E4%BC%81%E4%B8%9A%E6%B3%A8%E5%86%8C%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "权属证明 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E6%9D%83%E5%B1%9E%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "估值依据 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E4%BC%B0%E5%80%BC%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "租赁合同 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E7%A7%9F%E8%B5%81%E5%90%88%E5%90%8C.pdf"
+        },
+        {
+          "text": "权益条款 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E6%9D%83%E7%9B%8A%E6%9D%A1%E6%AC%BE.pdf"
+        },
+        {
+          "text": "Token映射依据 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-Token%E6%98%A0%E5%B0%84%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "风险披露 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E9%A3%8E%E9%99%A9%E6%8A%AB%E9%9C%B2.pdf"
+        },
+        {
+          "text": "SPV注册证明 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-SPV%E6%B3%A8%E5%86%8C%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "SPV资产授权 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-SPV%E8%B5%84%E4%BA%A7%E6%8E%88%E6%9D%83.pdf"
+        },
+        {
+          "text": "SPV权益文件 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-SPV%E6%9D%83%E7%9B%8A%E6%96%87%E4%BB%B6.pdf"
+        },
+        {
+          "text": "净租金收入证明 PDF",
+          "href": "/test-documents/residential/DXB-PROPERTY-A-20261201-%E5%87%80%E7%A7%9F%E9%87%91%E6%94%B6%E5%85%A5%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "KYB 审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "KYB 未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "KYB 待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "Standard 已开通",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "Free",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "宽限期",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "已到期",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "刷新操作记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "residential-02-company",
+      "url": "http://127.0.0.1:50618/company",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n企业资料与 KYB\n钱包管理\n套餐订阅\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n企业管理\n企业资料与 KYB\n帮助\n消息\n1\nCOMPANY ONBOARDING\n继续企业认证\n\n五步完成企业 KYB；草稿自动保存在当前浏览器，可随时返回修改。\n\n1\n步骤 1\n企业基本信息\n2\n步骤 2\n企业业务信息\n3\n步骤 3\n关联人员\n4\n步骤 4\n证明材料\n5\n步骤 5\n预览确认\n01\n企业基本信息\n\n确认企业法定登记信息。\n\n法定企业名称 *\n企业类型 *\n有限公司\n有限责任公司\n股份公司\n合伙\n基金或投资主体\n其他\n注册国家 / 地区 *\n注册编号 *\n注册地址 *\n企业官网（选填）\n保存草稿\n保存并继续",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业资料与 KYB",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "钱包管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "套餐订阅",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息1",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "1步骤 1企业基本信息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "2步骤 2企业业务信息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "3步骤 3关联人员",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "4步骤 4证明材料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "5步骤 5预览确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "保存草稿",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "保存并继续",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "residential-03-assets",
+      "url": "http://127.0.0.1:50618/assets",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n资产管理\n帮助\n消息\n1\n企业准入\n完成企业认证后继续\n\n为保护业务数据，资产发行及运营模块需在企业 KYB 通过后启用。您仍可查看全部导航和当前进度。\n\n创建企业\n2\n提交 KYB\n3\n启用 Free\n继续 KYB 认证",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息1",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "继续 KYB 认证",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "residential-04-asset-detail",
+      "url": "http://127.0.0.1:50618/assets/AST-DXB-PROPERTY-A-20261201",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n资产管理\n帮助\n消息\n1\nRWA ISSUER\n资产详情\nDubai Marina Residence A\n\nAST-DXB-PROPERTY-A-20261201\n\nDraft\n资产类别\n房地产 / 住宅物业\n约定价格 / 债权规模\nAED 2,000,000\n第三方评估价值\nAED 1,900,000\n所在地区\nDubai Marina, Dubai, UAE\n评估日期\n2026-11-28\n评估机构\nDubai Valuation A Ltd（虚构）\n住宅与租约事实\n物业地址\nMarina Walk, Tower A, Unit 1201, Dubai, UAE（虚构测试地址）\n户型 / 面积\n两室一厅一卫 / 80㎡\n权利人\nDubai Property A LLC\n权利性质\n所有权\n资产约定价格\nAED 2,000,000\n第三方评估\nAED 1,900,000\n评估机构\nDubai Valuation A Ltd（虚构）\n合同月租金\nAED 10,000 / 月\n租赁期间\n2026-10-01 至 2027-09-30\n\n资产约定价格、第三方评估、租赁合同金额与 Token 募集额分别记录，不互相替代。\n\n投资者公开字段预览\n\n仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。\n\n暂无获准公开的资产字段；缺失内容保持未披露。\n\n权属与估值\n\n文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。\n\nDXB-PROPERTY-A-20261201-权属证明.pdf\n权属证明 · FILE-DXB-PROPERTY-A-20261201-1\n待扫描\nDXB-PROPERTY-A-20261201-估值依据.pdf\n估值依据 · FILE-DXB-PROPERTY-A-20261201-2\n待扫描\nDXB-PROPERTY-A-20261201-租赁合同.pdf\n租赁合同 · FILE-DXB-PROPERTY-A-20261201-3\n待扫描\n当前缺项\n· 权属证明尚待文件核验\n· 估值依据尚待文件核验\n· 租赁合同尚待文件核验\n完成资料检查\n关联业务\n当前权益结构\n尚未配置\n发行期次\n0 个 Offering\n继续编辑资产草稿\n关闭",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息1",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "完成资料检查",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "当前权益结构尚未配置",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行期次0 个 Offering",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "继续编辑资产草稿",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "debt-01-test-console",
+      "url": "http://127.0.0.1:50619/test-console",
+      "title": "V1.1 联合测试控制台",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：debt\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 2 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\n草稿已准备。请进入 Issuer 核对并提交；外部审核、发行和认购仍须按顺序操作。\n\nDubai Debt B LLC\n\n场景 DXB-DEBT-B-20261201 · 企业 TEST-DXB-DEBT-B-001 · 资产 AST-DXB-DEBT-B-20261201\n\n核对 Issuer 草稿\n下载虚构 PDF；在 Issuer 企业认证页核对资料，通过文件选择器选择注册证明，逐步确认并提交 KYB。\n在独立测试控制台返回原 KYB 申请、钱包与 Standard 结果。\n在资产详情继续编辑草稿，核对字段、选择公开字段；文件核验后手动完成资料检查。\n正常创建权益、确认 Token 映射、保存门户和发行方案，再核对与发行。\n正常申请 M 上架，由本控制台返回独立审批；投资者在 V/M 注册和认购。\n在 Issuer 查看原订单与持有人，再创建分配批次；投资者在本人收益详情申请领取。\n底层债权\tDubai Borrower C LLC（虚构）；原始本金及未偿余额各 400,000 U\n投资者法律本金\t独立填写 400,000 U，须引用本金依据；不从认购价格反推\n合同与回报\t合同固定年利率 12%；发行方预期年化回报 8%～10% 独立披露\n计息与期限\tActual/365 Fixed；2026-12-01 起息，2027-12-01 到期；每月付息、到期一次还本\n权益与映射\t债权；法定权益 400,000 U，Token 上限 4,000；1 Token = 100 U 法律本金\n发行与认购\t发行 4,000 Token，价格 100 U；最低 1,000 U；V/M 各认购 2,000 Token（200,000 U）\n投资者测试身份\n\nV · alice.debt@example.test — 正常注册、提交 KYC 后由控制台返回通过；使用默认 MPC 钱包认购。\n\nV · bob.debt@example.test — 正常注册，保留未完成 KYC，检查公开浏览与认购前认证门禁。\n\nM · carol.debt@example.test — 正常注册与 KYC；在钱包页绑定测试自有钱包后认购。\n\nM · dana.debt@example.test — 正常注册；用于余额不足、付款失败及异常订单的隔离场景。\n\n虚构证明材料样例\n\n请在下载前确认本机保存位置；按项目约定默认 E 盘。PDF 仅供正式页面文件选择器演示，明确无证明或法律效力。\n\n企业注册证明 PDF\n借款合同 PDF\n债权证明 PDF\n余额证明 PDF\n估值依据 PDF\n权益条款 PDF\nToken映射依据 PDF\n风险披露 PDF\n投资者本金依据 PDF\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\nDubai Debt B LLC\n\nKYB 草稿 · 套餐 Free · 企业钱包 0 个\n\nKYB 审核通过\nKYB 未通过\nKYB 待补件\nStandard 已开通\nFree\n宽限期\n已到期\n原文件扫描结果\n\nDXB-DEBT-B-20261201-借款合同.pdf · 借款合同 · FILE-DXB-DEBT-B-20261201-1\n\n扫描可引用\n扫描失败\n\nDXB-DEBT-B-20261201-债权证明.pdf · 债权证明 · FILE-DXB-DEBT-B-20261201-2\n\n扫描可引用\n扫描失败\n\nDXB-DEBT-B-20261201-余额证明.pdf · 余额证明 · FILE-DXB-DEBT-B-20261201-3\n\n扫描可引用\n扫描失败\n\nDXB-DEBT-B-20261201-估值依据.pdf · 估值依据 · FILE-DXB-DEBT-B-20261201-4\n\n扫描可引用\n扫描失败\n原发行任务结果\n\n暂无原发行任务；请先在正常页面完成七组检查并发起。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "进入选定场景",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业、资产、发行与投后",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者、钱包、异常与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭模块 / 刷新结果",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "启用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "停用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "进入 Issuer 正常页面",
+          "href": "/issuer"
+        },
+        {
+          "text": "进入 V",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "导出 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重置联测状态",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备住宅关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备债权关联资料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "核对 Issuer 草稿",
+          "href": "/issuer"
+        },
+        {
+          "text": "企业注册证明 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E4%BC%81%E4%B8%9A%E6%B3%A8%E5%86%8C%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "借款合同 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E5%80%9F%E6%AC%BE%E5%90%88%E5%90%8C.pdf"
+        },
+        {
+          "text": "债权证明 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E5%80%BA%E6%9D%83%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "余额证明 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E4%BD%99%E9%A2%9D%E8%AF%81%E6%98%8E.pdf"
+        },
+        {
+          "text": "估值依据 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E4%BC%B0%E5%80%BC%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "权益条款 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E6%9D%83%E7%9B%8A%E6%9D%A1%E6%AC%BE.pdf"
+        },
+        {
+          "text": "Token映射依据 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-Token%E6%98%A0%E5%B0%84%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "风险披露 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E9%A3%8E%E9%99%A9%E6%8A%AB%E9%9C%B2.pdf"
+        },
+        {
+          "text": "投资者本金依据 PDF",
+          "href": "/test-documents/debt/DXB-DEBT-B-20261201-%E6%8A%95%E8%B5%84%E8%80%85%E6%9C%AC%E9%87%91%E4%BE%9D%E6%8D%AE.pdf"
+        },
+        {
+          "text": "KYB 审核通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "KYB 未通过",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "KYB 待补件",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "Standard 已开通",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "Free",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "宽限期",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "已到期",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "扫描失败",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "刷新操作记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "debt-02-company",
+      "url": "http://127.0.0.1:50619/company",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n企业资料与 KYB\n钱包管理\n套餐订阅\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n企业管理\n企业资料与 KYB\n帮助\n消息\n1\nCOMPANY ONBOARDING\n继续企业认证\n\n五步完成企业 KYB；草稿自动保存在当前浏览器，可随时返回修改。\n\n1\n步骤 1\n企业基本信息\n2\n步骤 2\n企业业务信息\n3\n步骤 3\n关联人员\n4\n步骤 4\n证明材料\n5\n步骤 5\n预览确认\n01\n企业基本信息\n\n确认企业法定登记信息。\n\n法定企业名称 *\n企业类型 *\n有限公司\n有限责任公司\n股份公司\n合伙\n基金或投资主体\n其他\n注册国家 / 地区 *\n注册编号 *\n注册地址 *\n企业官网（选填）\n保存草稿\n保存并继续",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业资料与 KYB",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "钱包管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "套餐订阅",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息1",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "1步骤 1企业基本信息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "2步骤 2企业业务信息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "3步骤 3关联人员",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "4步骤 4证明材料",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "5步骤 5预览确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "保存草稿",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "保存并继续",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "debt-03-assets",
+      "url": "http://127.0.0.1:50619/assets",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n帮助\n消息\n1\n企业准入\n完成企业认证后继续\n\n为保护业务数据，资产发行及运营模块需在企业 KYB 通过后启用。您仍可查看全部导航和当前进度。\n\n创建企业\n2\n提交 KYB\n3\n启用 Free\n继续 KYB 认证",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息1",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "继续 KYB 认证",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "debt-04-asset-detail",
+      "url": "http://127.0.0.1:50619/assets/AST-DXB-DEBT-B-20261201",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n帮助\n消息\n1\nRWA ISSUER\n资产详情\nDubai Business Bay Corporate Loan B\n\nAST-DXB-DEBT-B-20261201\n\nDraft\n资产类别\n债权与应收款 / 单笔企业借款债权\n约定价格 / 债权规模\n400,000 U\n第三方评估价值\n400,000 U\n所在地区\nBusiness Bay, Dubai, UAE\n评估日期\n2026-11-28\n评估机构\n债权估值依据见归档文件\n底层借款债权事实\n合同编号\nTEST-DXB-LOAN-B-2026-001\n债权人 / 债务人\nDubai Debt B LLC / Dubai Borrower C LLC（虚构）\n合同 / 未偿本金\n400,000 U / 400,000 U\n合同利率\n12%\n起息 / 到期\n2026-12-01 / 2027-12-01\n还本与履约\n到期一次还本 · 正常履约\n\n底层债务人及合同利率不会自动成为 Instrument 下发行企业对投资者的债务条款。\n\n投资者公开字段预览\n\n仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。\n\n暂无获准公开的资产字段；缺失内容保持未披露。\n\n权属与估值\n\n文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。\n\nDXB-DEBT-B-20261201-借款合同.pdf\n借款合同 · FILE-DXB-DEBT-B-20261201-1\n待扫描\nDXB-DEBT-B-20261201-债权证明.pdf\n债权证明 · FILE-DXB-DEBT-B-20261201-2\n待扫描\nDXB-DEBT-B-20261201-余额证明.pdf\n余额证明 · FILE-DXB-DEBT-B-20261201-3\n待扫描\nDXB-DEBT-B-20261201-估值依据.pdf\n估值依据 · FILE-DXB-DEBT-B-20261201-4\n待扫描\n当前缺项\n· 借款合同尚待文件核验\n· 债权证明尚待文件核验\n· 余额证明尚待文件核验\n· 估值依据尚待文件核验\n完成资料检查\n关联业务\n当前权益结构\n尚未配置\n发行期次\n0 个 Offering\n继续编辑资产草稿\n关闭",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息1",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "完成资料检查",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "当前权益结构尚未配置",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行期次0 个 Offering",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "继续编辑资产草稿",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "debt-05-portal-boundary",
+      "url": "http://127.0.0.1:50619/portal",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n投资者门户\n帮助\n消息\n1\n企业准入\n完成企业认证后继续\n\n为保护业务数据，资产发行及运营模块需在企业 KYB 通过后启用。您仍可查看全部导航和当前进度。\n\n创建企业\n2\n提交 KYB\n3\n启用 Free\n继续 KYB 认证",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息1",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "继续 KYB 认证",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "requests": [
+    "http://127.0.0.1:50618/test-console",
+    "http://127.0.0.1:50618/test-bridge.js",
+    "http://127.0.0.1:50618/test-center-manifest",
+    "http://127.0.0.1:50618/favicon.ico",
+    "http://127.0.0.1:50618/test-scenarios/residential",
+    "http://127.0.0.1:50618/company",
+    "http://127.0.0.1:50618/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50618/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50618/issuer/favicon.png",
+    "http://127.0.0.1:50618/assets",
+    "http://127.0.0.1:50618/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50618/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50618/issuer/favicon.png",
+    "http://127.0.0.1:50618/assets/AST-DXB-PROPERTY-A-20261201",
+    "http://127.0.0.1:50618/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50618/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50618/issuer/favicon.png",
+    "http://127.0.0.1:50619/test-console",
+    "http://127.0.0.1:50619/test-bridge.js",
+    "http://127.0.0.1:50619/test-center-manifest",
+    "http://127.0.0.1:50619/favicon.ico",
+    "http://127.0.0.1:50619/test-scenarios/debt",
+    "http://127.0.0.1:50619/company",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/assets",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/assets/AST-DXB-DEBT-B-20261201",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/assets",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/assets?tab=%E6%9D%83%E7%9B%8A%E7%BB%93%E6%9E%84",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/assets?tab=%E5%8F%91%E8%A1%8C%E7%AE%A1%E7%90%86",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/portal",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/investors",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/investors?tab=%E8%AE%A4%E8%B4%AD%E8%AE%A2%E5%8D%95",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/investors?tab=%E6%8C%81%E6%9C%89%E4%BA%BA%E7%AE%A1%E7%90%86",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/funds",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/token",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/revenue",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/reports",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/company?tab=%E9%92%B1%E5%8C%85%E7%AE%A1%E7%90%86",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/company?tab=%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png",
+    "http://127.0.0.1:50619/portal",
+    "http://127.0.0.1:50619/issuer/assets/index-D7vD1CtZ.js",
+    "http://127.0.0.1:50619/issuer/assets/index-D3dItVKA.css",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "http://127.0.0.1:50619/issuer/favicon.png"
+  ],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50618/test-console?session=REDACTED"
+    },
+    {
+      "action": "click",
+      "text": "启用联合测试",
+      "route": "http://127.0.0.1:50618/test-console"
+    },
+    {
+      "action": "click",
+      "text": "准备住宅关联资料",
+      "route": "http://127.0.0.1:50618/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50618/company"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50618/assets"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50618/assets/AST-DXB-PROPERTY-A-20261201"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/test-console?session=REDACTED"
+    },
+    {
+      "action": "click",
+      "text": "启用联合测试",
+      "route": "http://127.0.0.1:50619/test-console"
+    },
+    {
+      "action": "click",
+      "text": "准备债权关联资料",
+      "route": "http://127.0.0.1:50619/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/company"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/assets"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/assets/AST-DXB-DEBT-B-20261201"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/assets"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/assets?tab=权益结构"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/assets?tab=发行管理"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/portal"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/investors"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/investors?tab=认购订单"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/investors?tab=持有人管理"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/funds"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/token"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/revenue"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/revenue?tab=收益分配"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/revenue?tab=到期与退出"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/reports"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/company?tab=钱包管理"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/company?tab=套餐订阅"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50619/portal"
+    }
+  ],
+  "note": "Data preparation only through isolated test console; official page business actions are documented separately in the S04 browser acceptance report."
+}

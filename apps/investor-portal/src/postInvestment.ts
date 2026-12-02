@@ -1,12 +1,13 @@
 import { basePath, type Channel, type Offering } from './domain.ts';
 import type { AccountRecord } from './account.ts';
 import { orderVisibleTo, readAllOrders, type MockOrder } from './subscription.ts';
+import { loadJointClaimEvents, loadJointPaidIncomes } from './jointIncome.ts';
 
 export type Holding = { order: MockOrder; offering: Offering };
 export const ownHoldings = (orders: readonly MockOrder[], account: AccountRecord | null, channel: Channel, offerings: readonly Offering[]): Holding[] =>
   account ? orders.filter(order => orderVisibleTo(order, account, channel) && order.registration === 'confirmed').map(order => ({ order, offering: offerings.find(item => item.id === order.offeringId) })).filter((item): item is Holding => !!item.offering).sort((a, b) => b.order.updatedAt.localeCompare(a.order.updatedAt)) : [];
 export const holdingReconciliation = (holding: Holding) =>
-  holding.order.delivery === 'confirmed' ? 'Mock 数量匹配；法定对账待核实' : '登记与 Token 交付待对账';
+  holding.order.delivery === 'confirmed' ? '登记与凭证数量匹配；法定对账待核实' : '登记与凭证交付待对账';
 export const holdingNeedsReview = (holding: Holding) =>
   (!!holding.order.exception && holding.order.exception !== 'none') || (!!holding.order.refund && holding.order.refund !== 'none');
 export const maskedHolder = (account: AccountRecord) => {
@@ -15,19 +16,25 @@ export const maskedHolder = (account: AccountRecord) => {
 };
 
 export type DistributionKind = 'dividend' | 'interest' | 'principal' | 'participation';
-export type DistributionState = 'planned' | 'confirmed' | 'funded' | 'claimable' | 'processing' | 'paid' | 'unknown';
+export type DistributionState = 'planned' | 'confirmed' | 'funded' | 'claimable' | 'processing' | 'failed' | 'paid' | 'unknown';
 export type DistributionMethod = 'undecided' | 'claim' | 'push' | 'external';
 export type MockDistribution = {
   id: string; accountId: string; channelPath: string; orderId: string; offeringId: string; issuerId: string;
   kind: DistributionKind; state: DistributionState; method: DistributionMethod;
   period: string; recordDate?: string; dueDate?: string; actualAt?: string;
   grossCents: number | null; deductionsCents: number | null; legalBasis: string;
+  /** Read-only Issuer payment precision; local investor actions continue to use integer cents. */
+  sourceAmountMicroU?: number;
+  /** Fixed Issuer holder snapshot rights, never inferred from subscription price. */
+  sourcePrincipalBasisMicroU?: number;
+  sourceBatchId?: string; sourceHolderId?: string; sourcePublicationId?: string;
   requestId?: string; transactionReference?: string; principalBasisId?: string; createdAt: string; updatedAt: string;
+  failedAt?: string; failureReason?: string;
 };
 
 export const distributionKey = (id: string) => 'rwa-mock-distribution:' + encodeURIComponent(id);
 export const distributionKindLabel = (kind: DistributionKind) => ({ dividend: '股权股息', interest: '债权利息', principal: '债权本金偿还', participation: '收益参与分配' })[kind];
-export const distributionStateLabel = (state: DistributionState) => ({ planned: '计划待核实', confirmed: '金额已确认 · Mock', funded: '已注资 · Mock', claimable: '可领取 · Mock', processing: '领取/支付处理中 · Mock', paid: '已支付 · Mock', unknown: '结果待核实 · Mock' })[state];
+export const distributionStateLabel = (state: DistributionState) => ({ planned: '计划待核实', confirmed: '金额已确认 · Mock', funded: '已注资 · Mock', claimable: '可领取 · Mock', processing: '领取/支付处理中 · Mock', failed: '领取失败 · Mock', paid: '已支付 · Mock', unknown: '结果待核实 · Mock' })[state];
 export const distributionMethodLabel = (method: DistributionMethod) => ({ undecided: '待核实', claim: 'Claim · Mock', push: 'Push · Mock', external: '外部付款 · Mock' })[method];
 export const kindForRight = (right: string): DistributionKind[] => right === '债权' ? ['interest', 'principal'] : right === '股权' ? ['dividend'] : ['participation'];
 export const distributionVisibleTo = (item: MockDistribution, account: AccountRecord, channel: Channel) => item.accountId === account.id && item.channelPath === basePath(channel);
@@ -77,7 +84,22 @@ export const readAllDistributions = (): MockDistribution[] => {
       } else result.push(item);
     } catch { /* Ignore corrupt local Mock record. */ }
   }
-  return result;
+  const hostname = typeof window === 'undefined' ? '' : window.location.hostname;
+  const orders = readAllOrders();
+  const paid = loadJointPaidIncomes(localStorage, hostname, orders);
+  const sourceClaims = loadJointClaimEvents(localStorage, hostname, orders);
+  const sources = new Set(sourceClaims.map(item => item.id));
+  const local = result.filter(item => !item.id.startsWith('joint-claim:'));
+  const localClaims = new Map(result.filter(item => item.id.startsWith('joint-claim:')).map(item => [item.id, item]));
+  const claims = sourceClaims.map(source => {
+    const own = localClaims.get(source.id);
+    return source.state === 'claimable' && own?.state === 'processing' && own.requestId
+      && own.sourceBatchId === source.sourceBatchId && own.sourceHolderId === source.sourceHolderId
+      && own.sourcePublicationId === source.sourcePublicationId && own.sourceAmountMicroU === source.sourceAmountMicroU
+      && own.accountId === source.accountId && own.channelPath === source.channelPath && own.orderId === source.orderId
+      ? own : source;
+  });
+  return [...local, ...paid.filter(item => !sources.has(item.id)), ...claims];
 };
 export const saveDistribution = (item: MockDistribution) => localStorage.setItem(distributionKey(item.id), JSON.stringify(item));
 export const ownDistributions = (items: readonly MockDistribution[], account: AccountRecord | null, channel: Channel, holdings: readonly Holding[]) =>
@@ -131,7 +153,21 @@ export const startMockClaim = (account: AccountRecord | null, channel: Channel, 
   } finally { activeClaimOperations.delete(lockKey); }
 };
 
+/** Inject an explicit failed outcome for an existing local Mock request; never creates a second request. */
+export const failMockClaim = (account: AccountRecord | null, channel: Channel, offering: Offering, eventId: string, now: string, reason: string): { item?: MockDistribution; error?: string } => {
+  if (eventId.startsWith('joint-claim:')) return { error: '联合领取结果须查询 Issuer 原批次' };
+  const item = readAllDistributions().find(value => value.id === eventId);
+  if (!item || !account || !distributionVisibleTo(item, account, channel) || item.offeringId !== offering.id || item.method !== 'claim' || item.state !== 'processing' || !item.requestId)
+    return { error: '只有处理中的本人 Mock Claim 可以记录失败' };
+  if (!reason.trim()) return { error: '须填写 Mock 失败原因' };
+  const next = { ...item, state: 'failed' as const, failedAt: now, failureReason: reason.trim(), updatedAt: now };
+  saveDistribution(next);
+  return { item: next };
+};
+
 export const applyDemoDistributionState = (item: MockDistribution, state: DistributionState, now: string): MockDistribution => {
+  if (item.id.startsWith('joint-claim:')) return item;
+  if (item.state === 'failed' || state === 'failed') return item;
   if (item.state === 'paid' && state !== 'paid') return item;
   if (item.requestId && state === 'claimable') return item;
   // Principal settlement is only available through payMockPrincipal, which checks the Mock basis ledger.
@@ -141,6 +177,7 @@ export const applyDemoDistributionState = (item: MockDistribution, state: Distri
   return { ...item, state, actualAt: state === 'paid' ? now : undefined, transactionReference: state === 'paid' ? 'Mock-PAY-' + item.id : item.transactionReference, updatedAt: now };
 };
 export const payMockPrincipal = (account: AccountRecord | null, channel: Channel, offering: Offering, eventId: string, now: string): { item?: MockDistribution; basis?: MockPrincipalBasis; error?: string } => {
+  if (eventId.startsWith('joint-claim:')) return { error: '联合债权本金须依据 Issuer 原批次结果' };
   const events = readAllDistributions();
   const item = events.find(value => value.id === eventId);
   if (!item || item.kind !== 'principal' || !account || !distributionVisibleTo(item, account, channel) || item.offeringId !== offering.id || offering.right !== '债权') return { error: '当前账户无有效债权本金事件' };

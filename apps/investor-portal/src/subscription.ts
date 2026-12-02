@@ -7,9 +7,10 @@ export type MockException = 'none' | 'rollback' | 'fulfillment-failed' | 'reorg'
 export type MockRefund = 'none' | 'under-review' | 'processing' | 'confirmed';
 export type MockOrder = {
   id: string; requestId: string; accountId: string; channelPath: string; issuerId: string; offeringId: string;
+  sourcePublicationId?: string;
   units: number; priceCents: number; amountCents: number; createdAt: string; updatedAt: string; expiresAt: string;
   documents: {name:string;version:string}[]; mockConfirmedAt: string; legalSignatureValid: false;
-  payment: MockPayment; paymentWallet?: string; tokenReceiver?: string; paymentReference?: string;
+  payment: MockPayment; paymentWallet?: string; tokenReceiver?: string; paymentReference?: string; paymentFailureReason?: '余额不足';
   allocation: MockStage; registration: MockStage; delivery: MockStage;
   allocatedAt?: string; registeredAt?: string; registrationEvidence?: string; deliveredAt?: string; deliveryReference?: string;
   exception?: MockException; refund?: MockRefund; refundReference?: string;
@@ -38,6 +39,7 @@ export const createOrder = (offering: Offering, account: AccountRecord | null, c
   const createdAt = new Date(now).toISOString();
   return { order: {
     id:'mock-'+requestId, requestId, accountId:account.id, channelPath:basePath(channel), issuerId:offering.issuerId, offeringId:offering.id,
+    ...(offering.sourcePublicationId ? { sourcePublicationId: offering.sourcePublicationId } : {}),
     units, priceCents:offering.priceCents, amountCents:totalCents(String(units),offering), createdAt, updatedAt:createdAt,
     expiresAt:new Date(now+15*60_000).toISOString(), documents:offering.documents.map(document => ({...document})), mockConfirmedAt:createdAt, legalSignatureValid:false,
     payment:'not-started', allocation:'pending', registration:'pending', delivery:'pending', exception:'none', refund:'none'

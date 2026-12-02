@@ -1,0 +1,45 @@
+{
+  "sourceHashes": [
+    "5248418840024f54419c691ff5f5fdddbbaebdba7597a685309f213a36df8676",
+    "94897d5afeb889f32ed9f4776cf3729c78d992f33af287513be11a465f22103c",
+    "4c3157f8a89b025653561a7573522f7d86527550ba037c309de6b743b9ef0443"
+  ],
+  "fixtureNote": "M Listing approval changed only in CDP response",
+  "intercepted": 8,
+  "log": [
+    {
+      "at": "2026-11-29T19:39:16.473Z",
+      "fixture": "Issuer export with browser-only M Listing approval",
+      "sources": [
+        "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\FINAL-FIX-F01\\published-offering-v1.1.json",
+        "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\FINAL-FIX-F02\\published-debt-v1.1.json",
+        "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\FINAL-FIX-SPV\\published-spv-income-v1.1.json"
+      ],
+      "sha256": [
+        "5248418840024f54419c691ff5f5fdddbbaebdba7597a685309f213a36df8676",
+        "94897d5afeb889f32ed9f4776cf3729c78d992f33af287513be11a465f22103c",
+        "4c3157f8a89b025653561a7573522f7d86527550ba037c309de6b743b9ef0443"
+      ],
+      "offeringIds": [
+        "OFF-3001",
+        "OFF-3002",
+        "OFF-3001"
+      ]
+    },
+    {
+      "at": "2026-11-29T19:39:23.835Z",
+      "name": "01-v-spv-detail-1440",
+      "url": "/v/galaxy-spv/opportunities/galaxy-spv--OFF-3001",
+      "checks": {
+        "title": true,
+        "issuer": true,
+        "responsible": true
+      },
+      "returnExcerpt": "北\n北京朝阳城市资产管理有限公司\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n朝阳 SPV 租金收益参与权首期\n\nPROJECT DETAILS\n\n朝阳 SPV 租金收益参与权首期\n\n发行企业 · 北京朝阳城市资产管理有限公司 ↗\n\n即将开放\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1",
+      "overflow": 0,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\FINAL-FIX-SPV\\01-v-spv-detail-1440.png",
+      "intercepted": 7
+    }
+  ]
+}

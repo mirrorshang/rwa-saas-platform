@@ -1,6 +1,6 @@
 # V1.1 最终产品交付执行日志
 
-最后更新：2026-12-01（北京时间）。本文件是 S00～S11 的恢复入口；每阶段只记录实际证据和提交，不以计划代替验收。
+最后更新：2026-12-02（北京时间）。原 S00～S11 Goal 已按产品负责人指令停止自主实施；本文件保留历史检查点，**停工交接状态以文末「终止与成果保全交接」为准**。每阶段只记录实际证据和提交，不以计划代替验收。
 
 | 阶段 | 当前状态 | 已验证证据 / 下一步 |
 | --- | --- | --- |
@@ -194,3 +194,42 @@
 - V/M 本地通过普通合并接入先前连接器远端历史，合并提交 `3afc259be05363ae1671874a0ea14185646fb9e3` 的文件树与已测本地 `6100663` 完全一致；使用非分块普通 HTTPS 快进推送，PR #23 远端 HEAD 已核为 `3afc259be05363ae1671874a0ea14185646fb9e3`。
 - Issuer 先前远端 `3ce6659` 的完整树与本地旧检查点 `dcdb8ba` 完全一致；本地合并冲突因此统一选取已经含有该树及后续整改的本地版本，合并后文件树与已测本地 `8e1e5f4` 完全一致。普通 HTTPS 推送遇到连接重置/408；随后使用本机已有凭据调用 GitHub 官方 Git 对象 API，30 个差异 blob 均与本地 SHA-1 匹配，生成树 `f86c24e9d35ed25ece2149a22e61a64366756bb8` 与本地树相同，以 `force=false` 快进更新 PR #22。API 再读到远端提交 `64979b9f11255c04ff3ce12f31c00ab1975fafa6`、Draft/Open/Unmerged。凭据只在同步进程内使用，未写入仓库；临时脚本已清除。
 - 本节之后的纯文档更新须再以 PR #22 的最新文件树核对；最终 SHA 以 GitHub PR 页面为准，避免文档对自己的提交 SHA 产生循环引用。全站逐控件验收仍待完成，不因 GitHub 同步而升级为通过。
+
+## 终止与成果保全交接（2026-12-02，北京时间）
+
+产品负责人已要求立即终止原 `V1.1 FINAL PRODUCT DELIVERY` Goal 的自主开发、修复、测试和扩展。本节只保存已有成果及真实缺口，不表示 S00～S11 全部通过；后续仅等待独立审计和新的单项指令。原任务的生产后端、P 前端、V1.5/V2.0 功能开发本来就不在范围内。
+
+### 工作树与 GitHub 核对
+
+| 工作树 / PR | 本地分支与提交 | 远端 PR HEAD / 状态 | 文件树与未提交文件 |
+| --- | --- | --- | --- |
+| Issuer / [#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22) | `feat/v1.1-issuer-investment-disclosure-and-spv`；停工前本地 `38c9f4d65b34a56927a11a3f494a6edf2025eef0` | 交接记录写入前 `70f0e01473c5ac2799f1d04989b8b618607223d6`；Draft/Open/Unmerged；Base `release/v1-engineering-handover-20261116` | 双方树均为 `efe377003b2760a5033c8d064d7a5ed2c0e1864a`；记录写入前 `git status --porcelain` 为空。此次只追加本交接日志，提交后的新 HEAD 以 PR 页面为准。 |
+| V/M / [#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) | `feat/v1.1-vm-investment-disclosure-and-spv`；`3afc259be05363ae1671874a0ea14185646fb9e3` | 同本地；Draft/Open/Unmerged；Base `feat/vm-investor-platform-productization` | 双方树均为 `135922cdbabf4d7f2367baacc2b0263d0dcd62b4`；未提交文件 0。 |
+| Docs-only / [#24](https://github.com/mirrorshang/rwa-saas-platform/pull/24) | `codex/v11-final-product-docs-20261130`；`d8c28ce4746dfc0f05152730050a10569c5b6fb7` | 同本地；Draft/Open/Unmerged；Base `docs/vm-issuer-cross-platform-addendum-20261128` | 双方树均为 `a647a2ee42a0fdd782e36c9f98d844a91c824ded`；未提交文件 0。 |
+
+上述远端状态和树由 GitHub 官方 API 只读查询；本地由 `git status --porcelain`、`git rev-parse HEAD` 与 `HEAD^{tree}` 核对。旧历史段落的 HEAD 和「待提交」只代表当时检查点。没有修改 V1.0 冻结基线、`main` 或历史 PR，没有合并或发布。
+
+### S00～S11 停工状态
+
+| 阶段 | 已完成内容 | 已验证内容及证据 | 部分完成与未完成 | 待产品决策 |
+| --- | --- | --- | --- | --- |
+| S00 基线与范围 | 冻结 PRD/DEC、版本边界、三端实际页面和路由基线已梳理；[页面矩阵](S00-S07-PAGE-ACCEPTANCE-MATRIX.md)列出 Issuer 22 个导航/Tab 页、4 类详情及 V/M 页面组。 | 三独立工作树、分支和三 PR 状态本次重新核对；页面矩阵逐页标明已有证据。 | 每个字段、按钮、权限、空错态尚未签收；页面清单不是全站通过证明。 | 冻结需求如需变更，须另行审批；本轮未新增范围。 |
+| S01 FINAL-FIX | 候选 OpenAPI 保留原 75 路径、现 77 候选路径；五份 DTO 结构检查及 Dubai 数据语义整改已有记录。 | `validate-openapi.mjs` 的 784 个引用及 `validate-published-dto.mjs` 结构校验记录见上文 S01 检查点；住宅/债权发布 DTO 和业务日志见[最终报告](FINAL-PRODUCT-DELIVERY-REPORT.md)。 | S01-01 契约和 S01-02 数据样本已有定向证据；S01-03 全部规则异常反例尚未逐项复核。 | Claim 失败/Unknown、法定本金和法律适格性等未决规则不得自行补定。 |
+| S02 正式页面 UX | Issuer 正常页主要示例填充、伪成功按钮和测试入口已处理；V/M 旧演示入口限本机。 | 住宅/债权主路径正常业务页 `Mock`/`MOCK` 命中 0；[住宅](evidence/joint-dubai-20261130/run-log.json)、[债权](evidence/joint-debt-20261130/run-log.json)日志。 | 其他业务页及各种状态未逐页最终核对；构建通过不等于页面验收。 | 对未接入生产服务的入口是否开放，须按后续产品/工程决策处理。 |
+| S03 测试控制台与共享数据 | 独立 `/test-console` 已提供住宅/债权关联草稿、虚构 PDF、主要 Issuer 原对象外部结果、付款 Unknown 核实及余额不足；本机共享状态支持发布、Listing、订单、投后投影。 | 控制台与状态定向测试、Issuer TypeScript/Vite 构建见上文；住宅余额不足[真实跨端日志](evidence/joint-payment-insufficient-20261201/run-log.json)和 KYB 补件[日志](evidence/joint-kyb-needs-more-20261201/run-log.json)。 | 旧 Issuer 辅助面板仍有局部测试动作；新发行控制完整浏览器时序、其他异常注入及一键资料后全流程未全验。 | 真实文件、审核、钱包、支付、链上及 Claim 结果的权威来源属工程/产品后续决定。 |
+| S04 Issuer 浏览器 | 住宅和债权主路径、KYB 待补件与新申请页面已跑通。 | Issuer 主路径 43 张页面状态截图、11 个去重 URL；KYB 补件另有两张截图与 3 个状态采样，详见上述日志。 | 全站其他操作、详情、异常、权限与空错态未覆盖。 | 已通过 KYB 的资料更正版本入口和真实审核规则仍待决定。 |
+| S05 V/M 浏览器 | V/M 主要账户、认购、订单、持仓、收益、披露等当前页面已有主路径证据。 | V 27 张/26 个去重 URL，M 21 张/13 个去重 URL；住宅余额不足 V 进度与订单详情实拍；Claim 证据见 S06。 | 详情、文件逐份阅读、M 同类付款异常、其他失败/Unknown 与权限状态未全验。 | 未授权文件、历史版本及生产签署/支付规则由产品与工程明确。 |
+| S06 同源闭环 | 住宅、债权发行→M Listing→V/M 双订单→持有人→Issuer 直接支付→投资者回显关键路径完成；住宅 Claim 和债权首期利息/本金 Claim 本机完成。 | [住宅主链路](evidence/joint-dubai-20261130/run-log.json)、[债权主链路](evidence/joint-debt-20261130/run-log.json)、[住宅 Claim](evidence/joint-claim-residential-20261201/claim-summary.json)、[债权 Claim](evidence/joint-debt-claim-20261201/claim-summary.json)；余额不足见 S03。 | 其余付款和 Claim 异常、12 期逐笔 Claim、真实服务均未全验；本机模拟不构成真实交易。 | 生产备付、Claim 失败/Unknown/重试和合同效力须专项确定；住宅 AED→U 生产换算依据未批准。 |
+| S07 视觉、字段与控件 | 关键 Issuer 页在 1280/1440/1920 采样；代表页面已目视检查。 | 主链路 94 张页面状态截图未见横向溢出；Claim 分别另采样 44、30 个页面状态，Console Error 和横向溢出均为 0。 | 全站字段、必填、按钮、禁用、弹窗、跳转、持久化、空错态未逐项签收；债权本金详情修正文案后的视觉截图仍缺。 | 无新增视觉规则决策；真实金融/文件信息显示口径依赖已冻结规格与后续审批。 |
+| S08 使用手册 | 沿用 [Issuer V1.0 原手册](../Issuer%20SaaS%20V1.0%20全流程操作手册.md)；已有 [Issuer V1.1 增量交接](ISSUER-V1.1-ENGINEERING-HANDOFF.md)、[控制台指南](V1.1-TEST-CONSOLE-GUIDE.md)、V/M 完整使用手册和开发 PRD。 | 文档入口、工程取码和实际页面证据对应关系见[最终报告](FINAL-PRODUCT-DELIVERY-REPORT.md) D 节；已随代码候选提交。 | 文档为当前候选版本；未验页面和 Claim 异常不能据手册视为已验收。 | 未决 Claim 与生产服务规则确定后需由后续单项任务修订相应章节。 |
+| S09 Platform Admin P | P01～P18 已有逐页 UI-Ready PRD、完整性审计与[索引](../PLATFORM-ADMIN/README.md)，本轮无需重写。 | 2026-11-20 产品设计完整性审计和页面索引已核；P 前端未开发，符合本轮范围。 | 真实审批、权限及指标未工程验收；UI-Ready 只指文档级。 | 角色、法域、Provider、计费、指标/API 与真实审批口径保留决策门。 |
+| S10 V1.5/V2.0 | Docs-only PR #24 已整理原 V1.5 42/42 历史 ID、现行剩余 PRD；V2/V3/TBD 已批准池未改。 | 原 ID 对照和 `git diff --check` 既有记录；本次核对 #24 Draft/Open/Unmerged 与本地树一致。 | 候选文档待产品负责人独立审阅；没有实现后续版本功能。 | 42 项中 9 项标为待产品确认，详见 #24 对照表。 |
+| S11 工程交付 | Issuer #22、V/M #23、Docs-only #24 已为独立 Draft PR；最终报告、手册、泳道图、文件索引和本执行日志已归档。 | 本次核对三 PR 的 HEAD/分支/Draft/Open/Unmerged 和三份远端/本地文件树一致；此前相关定向测试与构建见上述各节。 | 最终全站联合回归和独立产品验收未完成；不合并、不发布、不宣称冻结。 | 由产品负责人独立审计并下达后续单项指令。 |
+
+### 未提交变更、已知问题与停止中的工作
+
+- **停工核对时未提交变更：**三个工作树均为 0 个文件；完成程度为已提交候选，风险是全站验收仍不完整。本节是停工后的唯一新增交接文档变更，作为独立检查点同步 #22；不修改 V/M 或 Docs-only 代码与文档。
+- **仍未完成：**S00/S07 全站逐字段/控件/空错态签收；S01 全部异常反例；S03 新发行控制和其他异常完整浏览器时序；S04/S05 其他详情和权限态；S06 其他付款、12 期 Claim 与真实服务；S11 最终独立验收。以上工作自本指令起停止，不继续自主开发或测试。
+- **已知具体缺口：**债权本金可领取详情修正文案缺更新后视觉证据；旧 Issuer 显式辅助面板仍含局部测试动作；M 端余额不足同类异常、其他付款 Unknown/失败和 Claim 异常未逐项页面验证；真实文件内容、下载和签署未验。
+- **生产与产品边界：**权威身份/KYB/KYC、权限、文件、钱包、USDT 支付/退款、法定持有人登记、链上部署/交付、分配与 Claim、数据库迁移和 P 真实审批均未接入；Claim 备付、失败/Unknown/重试、法定本金和 AED→U 生产依据须另行决策。本机 localStorage、事件和虚构 PDF 不具法律或交易效力。
+- **正在进行但未完成的工作：**原 S00～S11 总目标已按产品负责人指令停止；无待保全的未提交业务代码或并行任务。后续审计或修复必须由新的单项指令启动。

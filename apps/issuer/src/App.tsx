@@ -658,14 +658,14 @@ function App() {
     };
     return (
       <main className="business-workspace" style={{ maxWidth: 780, margin: "64px auto" }}>
-        <PageHeader eyebrow="DATA RECOVERY" title="本地数据需要核对" description="原始记录已保留，当前页面停止业务写入。请导出原始数据，修复冲突后导入有效 JSON。" />
+        <PageHeader eyebrow="DATA RECOVERY" title="账户资料需要核对" description="原始记录已保留，当前暂不能办理业务。请导出记录并联系支持核对；取得修复后的资料文件后再导入。" />
         <div className="card" style={{ padding: 24 }}>
           <p>来源：{storageIssue.source}</p>
           {storageIssue.reasons.map((reason, index) => <p key={index}>· {reason}</p>)}
           {importError && <p className="banner danger">导入失败：{importError}</p>}
           <div className="control-row">
             <Button onClick={exportOriginal} disabled={!storageIssue.raw}>下载原始数据</Button>
-            <Button variant="secondary" onClick={() => window.location.reload()}>重新读取本地数据</Button>
+            <Button variant="secondary" onClick={() => window.location.reload()}>重新读取资料</Button>
             <label className="field">
               <span>导入修复后的数据</span>
               <input type="file" accept=".json,application/json" onChange={async (event) => {
@@ -689,7 +689,7 @@ function App() {
               }} />
             </label>
           </div>
-          <p className="body-copy">旧存储不会自动删除；若原始文件无法修复，请保留导出文件并交由工程师核对。</p>
+          <p className="body-copy">原始记录将继续保留；请保存导出文件，交由支持人员核对。</p>
         </div>
       </main>
     );
@@ -778,11 +778,11 @@ function App() {
               </>
             )}
           </div>
-          <button className="icon-btn help">
-            <HelpCircle size={18} />
+          <button className="icon-btn help" onClick={() => setToast("请在企业管理核对 KYB、套餐和钱包；在资产与发行查看资料缺项。原任务结果未知时，请核对原记录，不要重复提交。")}>
+            帮助
           </button>
           <button className="icon-btn notification" onClick={() => setMessagesOpen(!messagesOpen)}>
-            <Bell size={18} />
+            消息
             {unread > 0 && <em>{unread}</em>}
           </button>
           {messagesOpen && (
@@ -1170,7 +1170,7 @@ function Dashboard({
           <div>
             <b>
               {state.plan === "Free"
-                ? "当前为 Free：可准备资料与内部预览"
+                ? "当前为 Free：可准备企业资料与资产草稿"
                 : `Standard ${state.plan}：历史数据已转为只读`}
             </b>
             <p>Free 套餐可准备企业资料与资产草稿；完成 KYB 并开通 Standard 后，方可使用发行及投资者门户功能。</p>
@@ -1262,7 +1262,7 @@ function Dashboard({
           ) : (
             <Empty
               title="暂无确认到账数据"
-              text="付款完成最终匹配后，此处才会按真实业务记录生成图表；当前不会展示示例数值。"
+              text="尚无可统计的到账记录。请先在收款与对账中核对原付款结果。"
             />
           )}
         </div>
@@ -2506,7 +2506,7 @@ function TokenPage({
       />
       <div className="info-bar">
         <AlertCircle size={17} />
-        <span>当前环境的交易哈希与网络结果尚未经正式链上服务核验，不代表真实链上事实。</span>
+        <span>交易引用与网络结果尚待核验。链上服务暂未开放，请勿将当前记录作为到账或交付凭证。</span>
       </div>
       <div className="card table-card">
         <div className="table-wrap">
@@ -2844,7 +2844,7 @@ function DebtMaturityPanel({ state, setDrawer, toast }: { state: AppState; setDr
         {!completion && <small>下一步：付清全部月息与本金，核对名册更新、Token 处置和清偿确认。{state.sandboxClock < schedule.maturityDate ? `当前业务日期 ${state.sandboxClock} 早于到期日。` : ""}</small>}
       </div>;
     })}
-    <p className="body-copy">本金偿还不计入投资者累计收益；当前环境记录不代表真实资金清偿。</p>
+    <p className="body-copy">本金偿还单独核对，不计入累计收益。资金服务暂未开放，清偿结果须以有效付款凭证为准。</p>
   </div>;
 }
 
@@ -2905,7 +2905,7 @@ function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
                             ? "业务事件"
                             : /^ACT-0\d+$/.test(a.id)
                               ? "初始记录"
-                              : "当前环境操作"}
+                              : "业务操作"}
                         </small>
                       </td>
                     </tr>
@@ -3257,7 +3257,7 @@ function Kyb({
               </span>
               <span>
                 <small>注册编号</small>
-                <b>{state.company?.registration}</b>
+                <b>{state.company?.registration.startsWith("DEMO-") ? "登记编号待核实" : state.company?.registration}</b>
               </span>
               <span>
                 <small>认证状态</small>
@@ -3366,7 +3366,7 @@ function Kyb({
                     "确认企业法定登记信息。",
                     "描述主营业务及监管情况。",
                     "识别授权代表、联系人和最终控制人。",
-                    "选择企业证明材料；当前环境不会提交外部审核服务。",
+                    "选择企业证明材料。审核服务暂未开放，资料提交后仍须等待有效审核结果。",
                     "核对全部资料并完成授权声明。",
                   ][step - 1]
                 }
@@ -3534,7 +3534,7 @@ function Kyb({
                     <span>
                       <b>{f}</b>
                       <small>
-                        {i === 0 ? "企业注册证明 · 必需" : "关联证明材料 · 可选"} · 当前环境文件
+                        {i === 0 ? "企业注册证明 · 必需" : "关联证明材料 · 可选"} · 文件信息
                       </small>
                     </span>
                     <Status value="已选择" />
@@ -3602,7 +3602,7 @@ function Kyb({
                   checked={checks[0]}
                   onChange={(e) => setChecks([e.target.checked, checks[1]])}
                 />
-                <span>我确认已核对以上资料，并知悉当前环境不会提交外部审核服务。</span>
+                <span>我已核对以上资料，并知悉审核服务暂未开放，资料记录不代表认证通过。</span>
               </label>
               <label className="check">
                 <input
@@ -5059,14 +5059,14 @@ function DrawerPanel({
                   </p>
                 </Section>
               )}
-              <Section title="投资者公开字段预览（隔离）">
+              <Section title="投资者公开字段预览">
                 <p className="body-copy">仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。</p>
                 <div className="detail-grid">{publicAssetFacts(asset).map(fact => <D key={fact.key} label={fact.label} value={fact.value} />)}</div>
                 {!publicAssetFacts(asset).length && <p className="body-copy">暂无获准公开的资产字段；缺失内容保持未披露。</p>}
               </Section>
               <Section title="权属与估值">
                 <p className="body-copy">
-                  文件由用户选择；完成文件核验后才能用于资料就绪检查。当前环境不会上传原件到正式文件服务。
+                  文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。
                 </p>
                 {asset.files?.length ? (
                   asset.files.map((file) => (
@@ -5239,7 +5239,7 @@ function DrawerPanel({
           {off && drawer.type === "issuance-readiness" && (
             <>
               <DetailHero title={off.name} id={`${off.id} · 发行准备`} status={off.publicationStatus?.replace(/^Sandbox /, "") || issuanceTask?.status || (off.confirmed ? "方案已确认" : "方案未确认")} />
-              <div className="info-note"><FileText size={17} /><p>确认快照固定资产、权益、项目、钱包和文件引用；当前环境的合约、发布和认购状态均不代表真实链上执行或真实收款。</p></div>
+              <div className="info-note"><FileText size={17} /><p>发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。</p></div>
               {!off.confirmed && <div className="banner warning">请先在 Offering 详情完成内部发行确认。</div>}
               {off.confirmed && !off.confirmationSnapshot && <div className="banner warning">旧版已确认记录缺少历史确认快照；已保留原记录，需核对版本证据后才能继续执行。</div>}
               <Section title="发行对象与固定引用">
@@ -5266,7 +5266,7 @@ function DrawerPanel({
                 {readinessReport?.groups.map((item) => (
                   <div className="file-box" key={item.key}>
                     <ClipboardCheck size={18} />
-                    <span><b>{item.key}. {item.title}</b><small>{item.passed ? "已通过" : item.reasons.join("；")}</small></span>
+                    <span><b>{item.key}. {item.key === 7 ? "执行条件与业务准入" : item.title}</b><small>{item.passed ? "已通过" : item.reasons.join("；")}</small></span>
                     <Status value={readinessStale ? "需重检" : item.passed ? "通过" : "未通过"} />
                     {!item.passed && <Button variant="ghost" onClick={() => {
                       if (item.key === 1) { close(); go("company", "企业资料与 KYB"); }
@@ -5341,7 +5341,7 @@ function DrawerPanel({
                       </div>
                     )}
                     <Section title="投资者视角 · 最终发布预览">
-                      <p className="body-copy">{off.confirmed ? "以下使用已确认的固定版本。" : "以下为草稿预览；确认后才会冻结版本。"} 当前环境展示不代表真实发行或上架。</p>
+                      <p className="body-copy">{off.confirmed ? "以下使用已确认的固定版本。" : "以下为草稿预览；确认后才会冻结版本。"} 公开发行与上架仍须完成相应审核。</p>
                       <div className="detail-grid">
                         <D label="项目及资产" value={`${off.name} · ${previewAsset?.name || "待核实"}`} />
                         <D label="权益类型" value={previewInstrument?.type || "待核实"} />
@@ -5452,9 +5452,9 @@ function DrawerPanel({
                     <div className="info-note">
                       <AlertCircle size={17} />
                       <p>
-                        <b>当前环境提示</b>
+                        <b>业务服务状态</b>
                         <br />
-                        即使 Standard 有效，公开发行、支付、法律登记与链上交易仍未接入生产服务。
+                        Standard 提供发行资料管理能力。公开发行、付款、法定登记和链上交易服务暂未开放，请等待相应业务准入。
                       </p>
                     </div>
                   </>
@@ -5752,7 +5752,7 @@ function DrawerPanel({
                 <AlertCircle size={17} />
                 <div>
                   <b>网络结果记录</b>
-                  <p>当前环境交易标识尚未经正式链上服务核验，不代表真实链部署或资产交付。</p>
+                  <p>交易引用尚待链上服务核验，不能作为合约部署或权益凭证交付的依据。</p>
                 </div>
               </div>
             </>
@@ -5842,7 +5842,7 @@ function DrawerPanel({
               </Section>
               <div className="info-note">
                 <AlertCircle size={17} />
-                <p>当前环境的分配金额供核对，不代表真实资金清偿。</p>
+                <p>分配金额须与实际付款凭证核对；记录分配不代表资金已经支付。</p>
               </div>
             </>
           )}
@@ -7124,7 +7124,7 @@ function CreateWallet({
     <div className="create-form">
       <div className="info-note">
         <LockKeyhole size={17} />
-        <p>当前环境不会请求真实签名、私钥或助记词；钱包地址须等待独立验证结果。</p>
+        <p>钱包验证服务暂未开放。请勿提供私钥或助记词，地址须取得验证结果后方可使用。</p>
       </div>
       <label className="field">
         <span>钱包名称 *</span>
@@ -7609,7 +7609,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
             <div className="portal-stat">
               <small>当前展示项目</small>
               <b>{state.offerings.filter((o) => ["认购中", "待开始"].includes(o.status)).length}</b>
-              <span>当前环境预览</span>
+              <span>门户内容预览</span>
             </div>
           </div>
         </section>
@@ -7686,7 +7686,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
             <span>{state.portal.logo || "星"}</span>
             <b>{state.portal.name || state.company?.name}</b>
           </div>
-          <p>预览环境 · 非生产服务 · 不构成投资建议</p>
+          <p>项目资料以正式披露为准；投资可能损失本金，不构成收益承诺</p>
         </div>
         <small>Powered by RWA OS · Issuer Portal Preview</small>
       </footer>

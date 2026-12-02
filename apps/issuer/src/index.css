@@ -3953,6 +3953,24 @@ td:last-child {
   background: var(--v2-brand-strong);
 }
 
+/* S02: approved orange/black desktop palette; business layout stays intact. */
+:root {
+  --v2-ink: #202020;
+  --v2-bg: #f7f7f6;
+  --v2-brand: #df4818;
+  --v2-brand-strong: #b93810;
+  --v2-brand-soft: #fff0e9;
+}
+.brand-mark, .btn.primary {
+  box-shadow: none;
+}
+.nav-item.active, .nav-item:hover {
+  color: #b93810;
+}
+.nav-item:hover { background: #fff5ef; }
+.detail-hero { background: #232323; }
+.eyebrow, .brand strong span { color: #b93810; }
+
 /* Final QA refinements */
 .plan:not(.featured) {
   color: var(--v2-ink);
@@ -4476,7 +4494,7 @@ tbody tr:hover {
 
 .drawer.inline .detail-hero {
   padding: 22px 24px;
-  background: #302d57;
+  background: #232323;
   border-radius: 11px;
 }
 
@@ -6240,3 +6258,9 @@ td small {
 .btn.primary:hover {
   background: var(--v2-brand-strong);
 }
+
+/* S02 final cascade: shared orange accents and clear text actions. */
+.nav-item.active, .nav-item:hover, .subnav button.active { color: var(--v2-brand-strong); }
+.brand-mark, .btn.primary { box-shadow: none; }
+.topbar .icon-btn.help, .topbar .icon-btn.notification { width: auto; min-width: 48px; padding: 0 12px; font-size: 13px; color: #343434; }
+.drawer.inline .detail-hero { background: #232323; }

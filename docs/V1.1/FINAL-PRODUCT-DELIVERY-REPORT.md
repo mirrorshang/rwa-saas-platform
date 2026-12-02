@@ -1,6 +1,6 @@
 # RWA SaaS V1.1 最终产品与前端交付候选报告
 
-更新：2026-12-01。结论：**候选持续整改，未达到全部 S00～S11 验收通过**。本轮仅交付产品设计、PC UI、隔离本机联测与工程交接；真实服务接入和正式冻结不在本轮。住宅余额不足原付款跨端异常已补证；按剩余事项的粗略工作量估计约 **90%**，这不是验收通过率。
+更新：2026-12-02。结论：**候选持续整改，未达到全部 S00～S11 验收通过**。本轮仅交付产品设计、PC UI、隔离本机联测与工程交接；真实服务接入和正式冻结不在本轮。住宅余额不足原付款跨端异常及 KYB 待补件新申请已补证；按剩余事项的粗略工作量估计约 **90%**，这不是验收通过率。
 
 ## A. S00～S11 完成矩阵
 
@@ -65,8 +65,8 @@ Issuer [KYB 待补件定向日志](evidence/joint-kyb-needs-more-20261201/run-lo
 
 | 范围 | 分支 / PR / Base | 已推送检查点与验证 |
 | --- | --- | --- |
-| Issuer 代码与联测证据 | `feat/v1.1-issuer-investment-disclosure-and-spv` / [#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22) / `release/v1-engineering-handover-20261116` | 本轮本地功能检查点 `834cd833310176bd9893a4f0b0b8dc28e86280c6`，含 KYB 防重复、独立控制台关联资料/外部结果和 PDF 样例；订单详情视觉证据本地提交 `324ef7b6432b722437cdd3f278bd2c02c5804658`，后续文档提交以本地分支最新 HEAD 为准。18/18 定向测试、TypeScript 与 Vite 构建通过。2026-12-01 浏览器只读核对 PR 仍为 Draft/Open/Unmerged、远端最后可见提交 `3ce6659`；Git 远端连接无响应，**本轮本地提交未推送**。此前 Claim 浏览器证据对应远端代码 `cd17da5bf2d668b6ab22fd1da4e80158ac6f33c8`、证据 `a0f79bfb7502ca64d0d565c7bc8856de741da896`。 |
-| V/M 当前前端 | `feat/v1.1-vm-investment-disclosure-and-spv` / [#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) / `feat/vm-investor-platform-productization` | 原 Push 主路径截图对应 `9c7f898`；Claim 定向浏览器使用代码提交 `49fd864a78e09d1dae408d098b5ce7a57b0eadd5`。本金详情文案修正与完整手册远端提交 `47474a585ab9a01644d0b043319c2cf66117400d`；余额不足显示本地提交 `61006636c026074e2647a07e905a4d2685a7e8c1`，尚未推送。TypeScript、Vite 构建及 43 项既有定向测试通过；本金文案修正后的视觉未重拍。 |
+| Issuer 代码与联测证据 | `feat/v1.1-issuer-investment-disclosure-and-spv` / [#22](https://github.com/mirrorshang/rwa-saas-platform/pull/22) / `release/v1-engineering-handover-20261116` | 功能检查点 `834cd833310176bd9893a4f0b0b8dc28e86280c6` 含 KYB 防重复、独立控制台关联资料/外部结果与 PDF 样例；后续补住宅余额不足跨端及 KYB 补件证据。18/18 既有定向测试、TypeScript 与 Vite 构建通过，另有对应浏览器日志。2026-12-02 经 GitHub 官方 API 核对，代码和证据树已同步至 PR #22，远端树与本地已测树 `f86c24e9d35ed25ece2149a22e61a64366756bb8` 相同；最终 HEAD 以 PR 页面为准。 |
+| V/M 当前前端 | `feat/v1.1-vm-investment-disclosure-and-spv` / [#23](https://github.com/mirrorshang/rwa-saas-platform/pull/23) / `feat/vm-investor-platform-productization` | Claim 定向浏览器使用代码提交 `49fd864a78e09d1dae408d098b5ce7a57b0eadd5`；本金详情文案修正与完整手册先前远端提交 `47474a585ab9a01644d0b043319c2cf66117400d`，余额不足显示本地检查点 `61006636c026074e2647a07e905a4d2685a7e8c1`。已通过普通快进推送同步至 PR #23；当前远端 HEAD `3afc259be05363ae1671874a0ea14185646fb9e3`，完整树与本地已测版本一致。TypeScript、Vite 构建及 43 项既有定向测试通过；本金文案修正后的视觉未重拍。 |
 | P 与未来版本文档 | `codex/v11-final-product-docs-20261130` / [#24](https://github.com/mirrorshang/rwa-saas-platform/pull/24) / `docs/vm-issuer-cross-platform-addendum-20261128` | `d8c28ce4746dfc0f05152730050a10569c5b6fb7`；42/42 ID 对照和 `git diff --check` 已通过。 |
 
 本报告与最终文件索引是**后续纯文档提交**；其 SHA 以 PR #22 最新 HEAD 为准，不反向写入已固定的运行证据，避免自引用。

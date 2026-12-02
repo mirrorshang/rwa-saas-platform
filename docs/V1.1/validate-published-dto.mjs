@@ -41,6 +41,33 @@ function errors(value, rule, at = '$') {
 export function validatePublishedDto(dto) {
   const found = errors(dto, schema);
   if (dto?.spv?.roles && dto.spv.role !== dto.spv.roles[0]) found.push('$.spv.role: must equal roles[0]');
+  const nonempty = value => typeof value === 'string' ? value.trim() : '';
+  const issuerName = nonempty(dto?.issuer?.legalName);
+  const legalIssuer = nonempty(dto?.right?.legalIssuer);
+  const responsibleParty = nonempty(dto?.right?.responsibleParty);
+  const spvName = nonempty(dto?.spv?.legalName);
+  const roles = Array.isArray(dto?.spv?.roles) ? dto.spv.roles : dto?.spv?.role ? [dto.spv.role] : [];
+  if (!issuerName) found.push('$.issuer.legalName: legal issuer source required');
+  if (!legalIssuer) found.push('$.right.legalIssuer: legal issuer required');
+  if (dto?.spv == null) {
+    if (issuerName && legalIssuer && legalIssuer !== issuerName)
+      found.push('$.right.legalIssuer: must match issuer.legalName without SPV');
+  } else {
+    if (!spvName) found.push('$.spv.legalName: SPV legal name required');
+    if (!nonempty(dto.spv.assetRelationship)) found.push('$.spv.assetRelationship: asset relation required');
+    if (!nonempty(dto.spv.issuerRelationship)) found.push('$.spv.issuerRelationship: issuer relation required');
+    const expectedIssuer = roles.includes('权益发行主体') ? spvName : issuerName;
+    if (expectedIssuer && legalIssuer && legalIssuer !== expectedIssuer)
+      found.push('$.right.legalIssuer: does not match the rights issuer role');
+    if (roles.includes('收益责任主体') && dto?.right?.type !== '收益参与权')
+      found.push('$.spv.roles: income responsibility role requires participation rights');
+    if (roles.includes('偿付主体') && dto?.right?.type !== '债权')
+      found.push('$.spv.roles: repayment role requires debt rights');
+    if (roles.includes('收益责任主体') || roles.includes('偿付主体')) {
+      if (!responsibleParty || responsibleParty !== spvName)
+        found.push('$.right.responsibleParty: does not match the SPV responsibility role');
+    }
+  }
   for (const fact of dto?.asset?.facts || []) {
     if (/^(agreedPrice|appraisal|monthlyRent|netRent)Amount$/.test(fact.key) && !/^(AED|CNY|USD|EUR|GBP|HKD|SGD) (?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(fact.value)) found.push(`$.asset.facts.${fact.key}: currency and amount required`);
   }

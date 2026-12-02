@@ -16,7 +16,7 @@ const storage = (sale, decisions = [], applications = []) => ({ getItem(key) {
 const images = { residence: 'residence.svg', debt: 'debt.svg' };
 
 test('joint state is restricted to an explicit local browser session', () => {
-  assert.equal(jointTestEnabled(storage({ status: '未开放', capacity: 100 }), '127.0.0.1'), true);
+  assert.equal(jointTestEnabled(storage({ status: '未开放', capacity: 100 }), '127.0.0.1', true), true);
   assert.equal(jointTestEnabled(storage({ status: '未开放', capacity: 100 }), 'example.com'), false);
 });
 
@@ -50,4 +50,10 @@ test('closed or malformed Issuer sale never becomes subscribable', () => {
     assert.notEqual(row.status, '认购中');
   }
   assert.throws(() => loadJointOfferings(storage({ status: 'Sandbox 认购中', capacity: 0 }), images), /销售状态/);
+});
+
+test('local fixtures do not become Issuer publication projections',()=>{
+ const local={getItem:key=>['rwa-v11-joint-enabled','rwa-v11-joint-fixture-mode'].includes(key)?'1':null};
+ assert.equal(jointTestEnabled(local,'127.0.0.1',true),false);
+ assert.equal(jointTestEnabled(storage({status:'未开放',capacity:100}),'127.0.0.1',false),false);
 });

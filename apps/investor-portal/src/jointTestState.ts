@@ -1,3 +1,4 @@
+import { testHostEnabled } from './testHost.ts';
 import type { Offering } from './domain.ts';
 import { loadPublishedDisclosures } from './publishedDisclosure.ts';
 import type { LocalListingDecision } from './localListing.ts';
@@ -9,8 +10,11 @@ export const JOINT_TEST_APPLICATIONS = 'rwa-v11-joint-applications';
 
 export const isLoopbackHost = (hostname: string) => hostname === '127.0.0.1' || hostname === 'localhost';
 
-export const jointTestEnabled = (storage: Pick<Storage, 'getItem'>, hostname: string) =>
-  isLoopbackHost(hostname) && storage.getItem(JOINT_TEST_ENABLED) === '1';
+export const testSessionEnabled = (storage: Pick<Storage, 'getItem'>, hostname: string, capability = testHostEnabled()) =>
+  capability && isLoopbackHost(hostname) && storage.getItem(JOINT_TEST_ENABLED) === '1';
+
+export const jointTestEnabled = (storage: Pick<Storage, 'getItem'>, hostname: string, capability = testHostEnabled()) =>
+  testSessionEnabled(storage,hostname,capability) && storage.getItem('rwa-v11-joint-fixture-mode') !== '1';
 
 type Envelope = { dto: unknown; sale: { status?: string; capacity?: number; businessDate?: string } };
 

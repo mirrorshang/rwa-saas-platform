@@ -1,0 +1,106 @@
+[
+  {
+    "status": "fulfilled",
+    "value": [
+      {
+        "name": "issuer-tests",
+        "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\apps\\issuer",
+        "args": [
+          "--test",
+          "src/assetMoney.test.mjs",
+          "src/issuerKyb.test.mjs",
+          "src/issuerModule01.test.mjs",
+          "src/issuerModule02.test.mjs",
+          "src/issuerModule03.test.mjs",
+          "src/issuerModule04.test.mjs",
+          "src/issuerModule05.test.mjs",
+          "src/issuerPage.test.mjs",
+          "src/jointTestState.test.mjs",
+          "src/v11Disclosure.test.mjs",
+          "src/v11Instrument.test.mjs"
+        ],
+        "startedAt": "2026-12-02T06:00:56.296Z",
+        "endedAt": "2026-12-02T06:00:57.322Z",
+        "exitCode": 1
+      },
+      {
+        "name": "issuer-typecheck",
+        "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\apps\\issuer",
+        "args": [
+          "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\issuer-v1-module01\\apps\\issuer\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\bin\\tsc",
+          "--noEmit"
+        ],
+        "startedAt": "2026-12-02T06:00:57.327Z",
+        "endedAt": "2026-12-02T06:01:02.861Z",
+        "exitCode": 0
+      },
+      {
+        "name": "issuer-build",
+        "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\apps\\issuer",
+        "args": [
+          "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\issuer-v1-module01\\apps\\issuer\\node_modules\\.pnpm\\vite@8.0.5_@types+node@22.19.17_jiti@2.6.1\\node_modules\\vite\\bin\\vite.js",
+          "build",
+          "--base",
+          "/issuer/",
+          "--outDir",
+          "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-build-issuer"
+        ],
+        "startedAt": "2026-12-02T06:01:02.864Z",
+        "endedAt": "2026-12-02T06:01:03.764Z",
+        "exitCode": 0
+      }
+    ]
+  },
+  {
+    "status": "fulfilled",
+    "value": [
+      {
+        "name": "vm-tests",
+        "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-vm\\apps\\investor-portal",
+        "args": [
+          "--test",
+          "src/account.test.mjs",
+          "src/authorizedFile.test.mjs",
+          "src/domain.test.mjs",
+          "src/formalCopy.test.mjs",
+          "src/jointIncome.test.mjs",
+          "src/jointTestState.test.mjs",
+          "src/orders.test.mjs",
+          "src/postInvestment.test.mjs",
+          "src/postInvestmentSafety.test.mjs",
+          "src/publishedDisclosure.test.mjs",
+          "src/subscription.test.mjs"
+        ],
+        "startedAt": "2026-12-02T06:00:56.304Z",
+        "endedAt": "2026-12-02T06:00:57.371Z",
+        "exitCode": 1
+      },
+      {
+        "name": "vm-typecheck",
+        "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-vm\\apps\\investor-portal",
+        "args": [
+          "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\prototypes\\website-ui-preview\\node_modules\\.pnpm\\typescript@5.8.3\\node_modules\\typescript\\bin\\tsc",
+          "--noEmit"
+        ],
+        "startedAt": "2026-12-02T06:00:57.375Z",
+        "endedAt": "2026-12-02T06:00:59.819Z",
+        "exitCode": 2
+      },
+      {
+        "name": "vm-build",
+        "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-vm\\apps\\investor-portal",
+        "args": [
+          "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\prototypes\\website-ui-preview\\node_modules\\.pnpm\\vite@6.4.5_jiti@2.7.0_lightningcss@1.32.0_sass@1.106.1\\node_modules\\vite\\bin\\vite.js",
+          "build",
+          "--base",
+          "/investor/",
+          "--outDir",
+          "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-build-vm"
+        ],
+        "startedAt": "2026-12-02T06:00:59.822Z",
+        "endedAt": "2026-12-02T06:01:01.285Z",
+        "exitCode": 0
+      }
+    ]
+  }
+]

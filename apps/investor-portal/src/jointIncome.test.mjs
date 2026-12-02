@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { JOINT_TEST_CLAIM_EVENTS, loadJointClaimEvents } from './jointIncome.ts';
 import { JOINT_TEST_ENABLED, JOINT_TEST_PUBLICATIONS } from './jointTestState.ts';
 
-test('only the original order and publication can view an Issuer-funded Claim line', () => {
+test('only the original order and publication can view an Issuer-funded Claim line', (t) => {
+  const prior=globalThis.document;
+  globalThis.document={querySelector:()=>({getAttribute:()=> 'isolated-v1'})};
+  t.after(()=>{if(prior===undefined)delete globalThis.document;else globalThis.document=prior});
   const order = { id: 'mock-request-1', requestId: 'request-1', accountId: '/v/dubai:alice@example.test',
     channelPath: '/v/dubai', offeringId: 'dubai--OFF', issuerId: 'dubai', sourcePublicationId: 'PUB',
     payment: 'matched', registration: 'confirmed' };

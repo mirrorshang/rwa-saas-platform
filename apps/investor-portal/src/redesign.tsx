@@ -1,3 +1,5 @@
+import { internalControlAllowed, testHostEnabled } from './testHost';
+import { TestWalletControls } from './TestWalletControls';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { actionState, assetGroup, basePath, canShowCompany, filterOfferings, investmentFacts, investmentPeriod, minimumUnits, parseChannel, priceU, visibleOfferings, type Channel, type Offering, type OpportunityFilters } from './domain';
@@ -20,7 +22,7 @@ import './postInvestment.css';
 const path = location.pathname.replace(/\/$/, '') || '/';
 const channel = parseChannel(path);
 const scenarioKey = 'rwa-investor-dev01-scenario';
-const scenario = sessionStorage.getItem(scenarioKey) || 'normal';
+const scenario = testHostEnabled() ? sessionStorage.getItem(scenarioKey) || 'normal' : 'normal';
 const noListings = scenario === 'no-listings';
 const safeDecode = (value:string) => { try { return decodeURIComponent(value); } catch { return ''; } };
 const identityFor = (c: Channel): 'guest' | 'kyc' | 'ready' => {
@@ -199,22 +201,23 @@ function Placeholder({ c, name }: { c: Channel; name: string }) {
 function NotFound({ c }: { c: Channel }) { return <main className="container inner-page"><Empty c={c} title="页面或资产不可访问" detail="链接无效，或当前渠道未获准公开此内容。" /></main>; }
 function Demo() {
   const set = (value: string, dest = '/m') => { sessionStorage.setItem(scenarioKey,value); location.href = dest; };
-  const [scope,setScope] = useState('/m');
+  const [scope,setScope] = useState(sessionStorage.getItem('rwa-v11-joint-control-scope') || '/m');
   const [kyc,setKyc] = useState<KycStatus>('approved');
   const [mpc,setMpc] = useState<MpcStatus>('ready');
-  const selected: Channel = scope === '/m' ? { kind:'m' } : { kind:'v', issuerSlug:scope === '/v/harbor' ? 'harbor' : 'cedar' };
+  const selected: Channel = scope === '/m' ? { kind:'m' } : { kind:'v', issuerSlug:scope.slice(3) };
+  const availableScopes = [...new Set(['/m','/v/harbor','/v/cedar',...offerings.map(o=>'/v/'+o.issuerSlug)])];
   const demoAccount = activeAccount(selected);
   const applyAccount = () => {
     if (!demoAccount) return;
     const next = mpc === 'ready' ? withMpcResult(demoAccount,'ready') : { ...demoAccount, mpc, defaultWallet:demoAccount.defaultWallet === 'mpc' ? (demoAccount.ownVerified ? 'own' as const : undefined) : demoAccount.defaultWallet, walletVersion:demoAccount.walletVersion + (demoAccount.defaultWallet === 'mpc' ? 1 : 0) };
     saveAccount(selected,{ ...next, kyc, kycUpdatedAt:new Date().toISOString() });
-    location.href = scope + '/account';
+    location.reload();
   };
   const items: [string,string,string][] = [['normal','未登录 · 正常项目','/m/opportunities/residence-01'],['ready','已登录且 KYC 已通过 · Mock','/m/opportunities/residence-01'],['kyc-required','已登录但需 KYC · Mock','/m/subscribe/residence-01/documents'],['upcoming','即将开放','/m/opportunities/residence-01'],['paused','暂停认购','/m/opportunities/residence-01'],['ended','认购已结束','/m/opportunities/residence-01'],['unknown','状态待核实','/m/opportunities/residence-01'],['no-listings','M 无有效 Listing','/m'],['mock-loading','加载状态预览','/m/opportunities'],['mock-error','异常状态预览','/m/opportunities'],['v-asset-harbor','V 海岚 · 四类房地产模板','/v/harbor/opportunities'],['v-asset-cedar','V 杉衡 · 债权及股权模板','/v/cedar/opportunities'],['payment-pending','付款待核实','/m/subscribe/residence-01/progress'],['payment-failed','付款失败','/m/subscribe/residence-01/progress'],['payment-unknown','付款状态未知','/m/subscribe/residence-01/progress'],['registration-pending','法定登记待核实','/m/subscribe/residence-01/progress'],['delivery-pending','Token 交付待核实','/m/subscribe/residence-01/progress']];
-  return <main className="container inner-page"><p className="eyebrow">MOCK CONTROL</p><h1>独立演示控制台</h1><p>只改变本机前端 Mock 场景；不会产生真实登录、KYC、付款或登记事实。</p><div className="demo-controls">{items.map(([value,label,dest]) => <button key={value} onClick={() => set(value,dest)}>{label}</button>)}</div><p>当前页面场景：{scenario}</p><section className="content-panel demo-account"><h2>账户 / KYC / MPC 状态模拟</h2><p>先在对应渠道建立本地示例账户，再在此切换服务结果。状态变化仅影响该渠道账户。</p><div className="demo-account-controls"><label>账户渠道<select value={scope} onChange={event => setScope(event.target.value)}><option value="/m">M 平台</option><option value="/v/harbor">V 海岚</option><option value="/v/cedar">V 杉衡</option></select></label><label>KYC 结果<select value={kyc} onChange={event => setKyc(event.target.value as KycStatus)}>{(['not-started','processing','supplement','approved','failed','expired','unknown'] as KycStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><label>MPC 结果<select value={mpc} onChange={event => setMpc(event.target.value as MpcStatus)}>{(['creating','ready','failed','unknown','service-gated'] as MpcStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><button className="button" type="button" disabled={!demoAccount} onClick={applyAccount}>应用 Mock 结果</button></div><p>{demoAccount ? '当前账户：'+demoAccount.email : '该渠道当前标签未登录。'} <a className="text-link" href={scope + '/account?demo=1'}>打开本地账户模拟 →</a></p><p><a className="text-link" href={scope + '/subscribe/' + (selected.kind === 'v' && selected.issuerSlug === 'cedar' ? 'debt-01' : 'residence-01') + '/quote?demo=1'}>打开四步认购模拟 →</a></p></section><DemoBusinessControls channel={selected} /><DemoDistributionControls channel={selected} /><a className="text-link" href="/m">进入 M 首页 →</a></main>;
+  return <main className="container inner-page"><p className="eyebrow">UNIFIED TEST CENTER</p><h1>投资者测试模块</h1><p>只改变本机前端 Mock 场景；不会产生真实登录、KYC、付款或登记事实。</p><div className="demo-controls">{items.map(([value,label,dest]) => <button key={value} onClick={() => set(value,dest)}>{label}</button>)}</div><p>当前页面场景：{scenario}</p><section className="content-panel demo-account"><h2>账户 / KYC / MPC 状态模拟</h2><p>先在对应渠道建立本地示例账户，再在此切换服务结果。状态变化仅影响该渠道账户。</p><div className="demo-account-controls"><label>账户渠道<select value={scope} onChange={event => {sessionStorage.setItem('rwa-v11-joint-control-scope',event.target.value);setScope(event.target.value)}}>{availableScopes.map(value=><option key={value} value={value}>{value}</option>)}</select></label><label>KYC 结果<select value={kyc} onChange={event => setKyc(event.target.value as KycStatus)}>{(['not-started','processing','supplement','approved','failed','expired','unknown'] as KycStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><label>MPC 结果<select value={mpc} onChange={event => setMpc(event.target.value as MpcStatus)}>{(['creating','ready','failed','unknown','service-gated'] as MpcStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><button className="button" type="button" disabled={!demoAccount} onClick={applyAccount}>应用 Mock 结果</button></div><p>{demoAccount ? '当前账户：'+demoAccount.email : '该渠道当前标签未登录。'} <a className="text-link" href={scope + '/account'}>打开本地账户模拟 →</a></p><p><a className="text-link" href={scope + '/subscribe/' + (selected.kind === 'v' && selected.issuerSlug === 'cedar' ? 'debt-01' : 'residence-01') + '/quote'}>打开四步认购模拟 →</a></p></section><TestWalletControls key={scope} channel={selected} /><DemoBusinessControls key={scope} channel={selected} /><DemoDistributionControls key={scope} channel={selected} /><a className="text-link" href="/m">进入 M 首页 →</a></main>;
 }
 function App() {
-  if (path === '/demo') return isLoopbackHost(location.hostname) ? <Demo /> : <main className="container inner-page"><h1>页面不可用</h1><p>当前无法访问此页面。</p><a className="text-link" href="/m">返回投资机会 →</a></main>;
+  if (path === '/demo' || path === '/test-controls/investor') return path === '/test-controls/investor' && internalControlAllowed() ? <Demo /> : <main className="container inner-page"><h1>页面不可用</h1><p>当前无法访问此页面。</p><a className="text-link" href="/m">返回投资机会 →</a></main>;
   if (!channel) return <main className="container inner-page"><h1>选择投资者平台</h1><div className="entry-links"><Button href="/v/harbor">海岚资产</Button><Button href="/v/cedar" secondary>杉衡资本</Button><Button href="/m" secondary>RWA Invest</Button></div></main>;
   const c = channel;
   const tail = path.slice(root(c).length) || '/';

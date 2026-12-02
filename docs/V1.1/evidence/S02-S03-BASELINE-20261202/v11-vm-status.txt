@@ -1,0 +1,7 @@
+ M apps/investor-portal/src/AccountPage.tsx
+ M apps/investor-portal/src/InvestorContentPage.tsx
+ M apps/investor-portal/src/OrdersPage.tsx
+ M apps/investor-portal/src/PostInvestmentPage.tsx
+ M apps/investor-portal/src/SubscriptionPage.tsx
+ M apps/investor-portal/src/investorContent.ts
+ M apps/investor-portal/src/redesign.tsx

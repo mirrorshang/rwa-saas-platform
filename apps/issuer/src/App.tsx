@@ -778,9 +778,6 @@ function App() {
               </>
             )}
           </div>
-          <div className="environment">
-            <i /> 演示环境 · 非生产
-          </div>
           <button className="icon-btn help">
             <HelpCircle size={18} />
           </button>
@@ -1176,7 +1173,7 @@ function Dashboard({
                 ? "当前为 Free：可准备资料与内部预览"
                 : `Standard ${state.plan}：历史数据已转为只读`}
             </b>
-            <p>对外门户、认购与后续运营须完成企业认证及相应服务开通；当前环境不构成生产权限。</p>
+            <p>Free 套餐可准备企业资料与资产草稿；完成 KYB 并开通 Standard 后，方可使用发行及投资者门户功能。</p>
           </div>
           <button onClick={() => go("company", "套餐订阅")}>
             查看套餐 <ArrowRight size={14} />
@@ -1721,7 +1718,7 @@ function PortalPage({
     !["admin", "api", "login", "support", "system"].includes(form.slug);
   const standard = state.plan === "Standard";
   const save = () => {
-    if (!standard) return toast("当前 Free 套餐仅支持预览；保存公开配置需要 Standard");
+    if (!standard) return toast("开通 Standard 后可保存投资者门户配置");
     if (!form.name || !valid) return toast("请检查必填字段和 URL 前缀");
     setState((s) => ({ ...s, portal: { ...form, saved: true } }));
     setDirty(false);
@@ -1746,7 +1743,7 @@ function PortalPage({
           <div>
             <b>Free 套餐</b>
             <p>
-              您可以编辑并预览，但保存公开配置需要 Standard。预览不提供真实 KYC、支付或持仓操作。
+              Free 套餐可准备企业资料与资产草稿；完成 KYB 并开通 Standard 后，方可保存投资者门户配置。
             </p>
           </div>
         </div>
@@ -2870,7 +2867,7 @@ function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
         <div className="info-bar">
           <ShieldCheck size={17} />
           <span>
-            操作记录来自当前浏览器本地状态。场景预置记录会明确标记，不能作为真实生产审计证据。
+            请核对操作记录的业务来源与处理结果；正式审计凭证以相关服务记录为准。
           </span>
         </div>
         <div className="card table-card">
@@ -3661,7 +3658,7 @@ function Subscription({ state }: { state: AppState }) {
           <h2>{state.plan}</h2>
           <p>
             {state.plan === "Free"
-              ? "资产与发行资料准备 · 内部只读预览"
+              ? "企业资料与资产草稿准备"
               : `有效期至 ${state.planEnd || "—"} · 不会自动扣款`}
           </p>
         </div>
@@ -3672,7 +3669,7 @@ function Subscription({ state }: { state: AppState }) {
           <span>FREE</span>
           <h3>免费开始</h3>
           <p>完成企业认证，建立可审阅的发行准备资料。</p>
-          {["资产 / 权益 / Offering 草稿", "内部只读预览", "文件与版本记录"].map(
+          {["资产与发行方案草稿", "资料预览", "文件与版本记录"].map(
             (x) => (
               <div className="feature" key={x}>
                 <Check size={15} />
@@ -5087,7 +5084,7 @@ function DrawerPanel({
                 ) : (
                   <Empty
                     title="尚未上传资料"
-                    text="当前资产没有任何本地文件记录，不能显示已归档或 Ready。"
+                    text="当前资产尚无文件记录，请补充资料后再检查归档状态。"
                   />
                 )}
                 {asset.missing?.length ? (
@@ -7187,7 +7184,7 @@ function CreateRentReport({ state, setState, close, toast }: {
     <div className="fields two"><label className="field"><span>收益周期 *</span><input value={period} onChange={event => setPeriod(event.target.value)} placeholder="YYYY-MM" /></label><label className="field"><span>Record Date *</span><input type="date" value={recordDate} onChange={event => setRecordDate(event.target.value)} /></label></div>
     <div className="fields two"><label className="field"><span>本期实际净租金（原币）*</span><input type="number" min="0" value={sourceAmount} onChange={event => setSourceAmount(event.target.value)} /></label><label className="field"><span>原币币种 *</span><select value={sourceCurrency} onChange={event => setSelectedCurrency(event.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label><label className="field"><span>手工换算依据：1 U = 原币金额 *</span><input type="number" min="0" value={exchangeRate} onChange={event => setExchangeRate(event.target.value)} /></label><label className="field"><span>费用／扣除 U</span><input type="number" min="0" value={deductions} onChange={event => setDeductions(event.target.value)} /></label></div>
     <p className="body-copy">请依据实际租金证明填写原币金额，并明确本次换算依据；资产披露的核实净租金不自动作为应付金额或汇率。</p>
-    <label className="field"><span>已有收益证明引用</span><select value={proofFile?.id || ""} onChange={event => setProofFile(state.mockEvidenceFiles.find(file => file.id === event.target.value))}><option value="">不引用已有证明；从本地选择 PDF</option>{state.mockEvidenceFiles.map(file => <option key={file.id} value={file.id}>{file.name} · {file.status}</option>)}</select><small>请核对证明文件与实际收款依据；当前环境记录不代表真实租金收款。</small></label>
+    <label className="field"><span>已有收益证明引用</span><select value={proofFile?.id || ""} onChange={event => setProofFile(state.mockEvidenceFiles.find(file => file.id === event.target.value))}><option value="">不引用已有证明；选择 PDF 文件</option>{state.mockEvidenceFiles.map(file => <option key={file.id} value={file.id}>{file.name} · {file.status}</option>)}</select><small>请核对证明文件与实际收款依据；资料记录不等于收款凭证。</small></label>
     <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setProofFile({ id: `FILE-${Date.now()}`, name: file.name, category: "收益依据", status: "待扫描" }); }} /><small>{proofFile?.name || "未选择文件"} · 文件须完成核验</small></label>
     <div className="target"><span>本期可分配净额</span><strong>{Number.isFinite(net) && net > 0 ? formatU(net) : "—"}</strong></div>
     <Button onClick={save}>保存租金上报</Button>

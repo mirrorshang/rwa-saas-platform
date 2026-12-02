@@ -1,0 +1,156 @@
+{
+  "records": [
+    {
+      "file": "apps/issuer/src/App.tsx",
+      "source": "v11-issuer",
+      "destination": "s02-s03-issuer",
+      "originalHash": "b30d6a990ef9ecab9f32dd5fe48a1eac0907b5fda51bfd9927e94f23a5318a9b",
+      "baseHash": "5724268c8f9e14fba7f47f062389a153ed003cb46c75bb2aa43ffd7b4097826b",
+      "currentHash": "0692ce1fc860c35eccefe0a330138b44db16e73e3e213aa2190047078a0ac5a0",
+      "mergeExit": 9,
+      "analysisDir": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-preservation-20261202\\migration\\v11-issuer-0",
+      "applied": true,
+      "normalizedMergeExit": 0,
+      "resultHash": "b30d6a990ef9ecab9f32dd5fe48a1eac0907b5fda51bfd9927e94f23a5318a9b",
+      "exactDraftBytes": true,
+      "resolution": "逐字节一致迁移"
+    },
+    {
+      "file": "apps/investor-portal/src/AccountPage.tsx",
+      "source": "v11-vm",
+      "destination": "s02-s03-vm",
+      "originalHash": "b3852bc26a6f8eef01ebbc3ce7c77bc3f6ef341dfcf44422ec50af02ebbe035c",
+      "baseHash": "2f7040ff593a82561c4b2f9e71bb5522edede5e84cdfe854906892800fd0c6f4",
+      "currentHash": "617dc77e445089a04f120a124c49367a0a6e2272edbe3fa9681656bfb2f95a4e",
+      "mergeExit": 2,
+      "analysisDir": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-preservation-20261202\\migration\\v11-vm-0",
+      "applied": true,
+      "normalizedMergeExit": 0,
+      "resultHash": "b3852bc26a6f8eef01ebbc3ce7c77bc3f6ef341dfcf44422ec50af02ebbe035c",
+      "exactDraftBytes": true,
+      "resolution": "逐字节一致迁移"
+    },
+    {
+      "file": "apps/investor-portal/src/InvestorContentPage.tsx",
+      "source": "v11-vm",
+      "destination": "s02-s03-vm",
+      "originalHash": "ea6aacf4c0697136074b93c647d98e42b0762db7297b6cf65ded28bc11faa450",
+      "baseHash": "1f7c6353e9b37e4ffeaa4cdcd9b7a0a56de5f9033386a5c13b6a9a6acbf87bbb",
+      "currentHash": "fc15fe2cee2b29eb4b9bfed0287066f9ae3039d32661c2ea530b831204891138",
+      "mergeExit": 2,
+      "analysisDir": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-preservation-20261202\\migration\\v11-vm-1",
+      "applied": true,
+      "normalizedMergeExit": 3,
+      "resultHash": "af19a0f176cc13e91b74694ac8fdf638188ada460d027fee2252f089c989ba34",
+      "exactDraftBytes": false,
+      "resolution": "保留S01-A原件授权、版本核对和可用下载路径；合入S02消息文案与空态。原草稿永久禁用文件的临时实现不覆盖已批准修复"
+    },
+    {
+      "file": "apps/investor-portal/src/OrdersPage.tsx",
+      "source": "v11-vm",
+      "destination": "s02-s03-vm",
+      "originalHash": "e315a4aa348b49a89e8848c23c6f5cfd4d092c485cebd1f9681fff642b478d70",
+      "baseHash": "badc070a2491651b159f2870d42e6d7ca3683a543219aa297dc80c2e45beb2d4",
+      "currentHash": "4d85e141454d1fa7db1d2af442667a3c22528c783a832b0f27641fa0c8c4f395",
+      "mergeExit": 3,
+      "analysisDir": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-preservation-20261202\\migration\\v11-vm-2",
+      "applied": true,
+      "normalizedMergeExit": 0,
+      "resultHash": "e315a4aa348b49a89e8848c23c6f5cfd4d092c485cebd1f9681fff642b478d70",
+      "exactDraftBytes": true,
+      "resolution": "逐字节一致迁移"
+    },
+    {
+      "file": "apps/investor-portal/src/PostInvestmentPage.tsx",
+      "source": "v11-vm",
+      "destination": "s02-s03-vm",
+      "originalHash": "fc7a695505bd6e1ed8407eb5ce54284d5bdb40a3d25823ce36dbe65156eb4960",
+      "baseHash": "520077b1659498fcef952d6979887d33d190f17b5aa50ce3505aaea752b3b0fc",
+      "currentHash": "a44f7e9db53493db95ae8ce8b065bb8bdab4c7f4e708655a3ab569eece5adc65",
+      "mergeExit": 3,
+      "analysisDir": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-preservation-20261202\\migration\\v11-vm-3",
+      "applied": true,
+      "normalizedMergeExit": 0,
+      "resultHash": "fc7a695505bd6e1ed8407eb5ce54284d5bdb40a3d25823ce36dbe65156eb4960",
+      "exactDraftBytes": true,
+      "resolution": "逐字节一致迁移"
+    },
+    {
+      "file": "apps/investor-portal/src/SubscriptionPage.tsx",
+      "source": "v11-vm",
+      "destination": "s02-s03-vm",
+      "originalHash": "de61f6f567ec9371817be1d434bf851a271f62800aaad21b108a23c069b5494b",
+      "baseHash": "1638228cc7c8512284fbbd1e1b237847e19ca6cff926e1335d41ab329eb5e8c8",
+      "currentHash": "22e4a1f536b6aa66b4e28f583ade8f168423fee598f4da9420fcb1de07b42ddf",
+      "mergeExit": 3,
+      "analysisDir": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-preservation-20261202\\migration\\v11-vm-4",
+      "applied": true,
+      "normalizedMergeExit": 0,
+      "resultHash": "de61f6f567ec9371817be1d434bf851a271f62800aaad21b108a23c069b5494b",
+      "exactDraftBytes": true,
+      "resolution": "逐字节一致迁移"
+    },
+    {
+      "file": "apps/investor-portal/src/investorContent.ts",
+      "source": "v11-vm",
+      "destination": "s02-s03-vm",
+      "originalHash": "1f1e737132a516acc8cbf063a624aca7ab38fc01d121948200ea08bcba3a9090",
+      "baseHash": "a79b40c1d8a03faf78ca285de4786b45af956e8a633e23d8e6993fbeb64bcc3e",
+      "currentHash": "e91ec6aab1fd136a88ce5b6ec611ffd314d0219bf29000a91c98e7d69cbeabbf",
+      "mergeExit": 2,
+      "analysisDir": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-preservation-20261202\\migration\\v11-vm-5",
+      "applied": true,
+      "normalizedMergeExit": 1,
+      "resultHash": "2a8725329dbb6291ba7f589e537eb5cdc6af771ca089acc102e0f11660d61682",
+      "exactDraftBytes": false,
+      "resolution": "保留S01-A历史版本与账户隔离，合入3条消息标题文案"
+    },
+    {
+      "file": "apps/investor-portal/src/redesign.tsx",
+      "source": "v11-vm",
+      "destination": "s02-s03-vm",
+      "originalHash": "15e9a3cd3c3239cc50b4dff7236562d9fca5d27f3a6eebaffc300b92eb4f16b7",
+      "baseHash": "86f3b94c31b8eff5a04fe0de038611472eaf88ae9cdf222a739997626477aefc",
+      "currentHash": "b38e446461e9ad7b33d9581b85c57b5753b2ed2acda52d88f6820c22c37d750f",
+      "mergeExit": 3,
+      "analysisDir": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-preservation-20261202\\migration\\v11-vm-6",
+      "applied": true,
+      "normalizedMergeExit": 0,
+      "resultHash": "15e9a3cd3c3239cc50b4dff7236562d9fca5d27f3a6eebaffc300b92eb4f16b7",
+      "exactDraftBytes": true,
+      "resolution": "逐字节一致迁移"
+    }
+  ],
+  "preserved": [
+    {
+      "name": "s02-s03-issuer",
+      "file": "docs/V1.1/validate-published-dto.mjs",
+      "result": "identical to approved S01-A"
+    },
+    {
+      "name": "s02-s03-issuer",
+      "file": "docs/V1.1/validate-published-dto.test.mjs",
+      "result": "identical to approved S01-A"
+    },
+    {
+      "name": "s02-s03-vm",
+      "file": "apps/investor-portal/src/authorizedFile.ts",
+      "result": "identical to approved S01-A"
+    },
+    {
+      "name": "s02-s03-vm",
+      "file": "apps/investor-portal/src/authorizedFile.test.mjs",
+      "result": "identical to approved S01-A"
+    },
+    {
+      "name": "s02-s03-vm",
+      "file": "apps/investor-portal/src/publishedDisclosure.ts",
+      "result": "identical to approved S01-A"
+    },
+    {
+      "name": "s02-s03-vm",
+      "file": "apps/investor-portal/src/publishedDisclosure.test.mjs",
+      "result": "identical to approved S01-A"
+    }
+  ]
+}

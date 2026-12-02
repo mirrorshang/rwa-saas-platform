@@ -1,0 +1,1178 @@
+{
+  "status": "PASS",
+  "pages": [
+    {
+      "name": "home-1280",
+      "url": "http://127.0.0.1:51289/issuer",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n帮助\n消息\n2026/12/2\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n2\n2 项已 Ready · 100%\n进行中 Offering\n2\n共 2 个发行期次\n已确认到账\n0\nU · 已完成最终匹配\n有效持有人\n0\n0 项差异待处理\n发行运营概览\n与“已确认到账”使用同一付款数据源\n暂无确认到账数据\n\n尚无可统计的到账记录。请先在收款与对账中核对原付款结果。\n\n需要关注\n0\n暂无运营待办\n\n当前没有异常订单、处理中 Token 或待注资收益批次。\n\n最近动态\n全部记录\n确认 Offering 并预留容量\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:51\n创建 Offering 草稿\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n未通过\n2026-12-2 13:22:48",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "新建 Offering",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "全部记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "company-1280",
+      "url": "http://127.0.0.1:51289/company",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n企业资料与 KYB\n钱包管理\n套餐订阅\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n企业管理\n企业资料与 KYB\n帮助\n消息\nCOMPANY & KYB\n企业资料与 KYB\n\n查看企业主体资料、认证状态与已提交版本。\n\nKYB STATUS\n北京朝阳城市资产管理有限公司\n\n当前记录显示认证已通过，套餐为 Standard。正式认证结果请以审核服务记录为准。\n\n申请编号\nKYB-S01A-TEST\n注册国家 / 地区\n中国北京市朝阳区\n注册编号\n登记编号待核实\n认证状态\n已通过\n已提交资料摘要\n更正版本服务暂未开放\n企业类型\n有限责任公司\n所属行业\n房地产与资产管理\n授权代表\n王静 / 执行董事\n业务联系人\n李明\n注册地址\n北京市朝阳区测试路88号12层（虚构）\n证明材料\n0 份",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业资料与 KYB",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "钱包管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "套餐订阅",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "更正版本服务暂未开放",
+          "href": null,
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "name": "readiness-1280",
+      "url": "http://127.0.0.1:51289/issuance-readiness/OFF-3001",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n帮助\n消息\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已发布\n\n发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重新检查七组条件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "确认并发起发行",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "返回 Offering 详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "home-1440",
+      "url": "http://127.0.0.1:51289/issuer",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n帮助\n消息\n2026/12/2\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n2\n2 项已 Ready · 100%\n进行中 Offering\n2\n共 2 个发行期次\n已确认到账\n0\nU · 已完成最终匹配\n有效持有人\n0\n0 项差异待处理\n发行运营概览\n与“已确认到账”使用同一付款数据源\n暂无确认到账数据\n\n尚无可统计的到账记录。请先在收款与对账中核对原付款结果。\n\n需要关注\n0\n暂无运营待办\n\n当前没有异常订单、处理中 Token 或待注资收益批次。\n\n最近动态\n全部记录\n确认 Offering 并预留容量\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:51\n创建 Offering 草稿\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n未通过\n2026-12-2 13:22:48",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "新建 Offering",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "全部记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "company-1440",
+      "url": "http://127.0.0.1:51289/company",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n企业资料与 KYB\n钱包管理\n套餐订阅\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n企业管理\n企业资料与 KYB\n帮助\n消息\nCOMPANY & KYB\n企业资料与 KYB\n\n查看企业主体资料、认证状态与已提交版本。\n\nKYB STATUS\n北京朝阳城市资产管理有限公司\n\n当前记录显示认证已通过，套餐为 Standard。正式认证结果请以审核服务记录为准。\n\n申请编号\nKYB-S01A-TEST\n注册国家 / 地区\n中国北京市朝阳区\n注册编号\n登记编号待核实\n认证状态\n已通过\n已提交资料摘要\n更正版本服务暂未开放\n企业类型\n有限责任公司\n所属行业\n房地产与资产管理\n授权代表\n王静 / 执行董事\n业务联系人\n李明\n注册地址\n北京市朝阳区测试路88号12层（虚构）\n证明材料\n0 份",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业资料与 KYB",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "钱包管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "套餐订阅",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "更正版本服务暂未开放",
+          "href": null,
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "name": "readiness-1440",
+      "url": "http://127.0.0.1:51289/issuance-readiness/OFF-3001",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n帮助\n消息\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已发布\n\n发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重新检查七组条件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "确认并发起发行",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "返回 Offering 详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "home-1920",
+      "url": "http://127.0.0.1:51289/issuer",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n帮助\n消息\n2026/12/2\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n2\n2 项已 Ready · 100%\n进行中 Offering\n2\n共 2 个发行期次\n已确认到账\n0\nU · 已完成最终匹配\n有效持有人\n0\n0 项差异待处理\n发行运营概览\n与“已确认到账”使用同一付款数据源\n暂无确认到账数据\n\n尚无可统计的到账记录。请先在收款与对账中核对原付款结果。\n\n需要关注\n0\n暂无运营待办\n\n当前没有异常订单、处理中 Token 或待注资收益批次。\n\n最近动态\n全部记录\n确认 Offering 并预留容量\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:51\n创建 Offering 草稿\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n未通过\n2026-12-2 13:22:48",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "新建 Offering",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "全部记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "company-1920",
+      "url": "http://127.0.0.1:51289/company",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n企业资料与 KYB\n钱包管理\n套餐订阅\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n企业管理\n企业资料与 KYB\n帮助\n消息\nCOMPANY & KYB\n企业资料与 KYB\n\n查看企业主体资料、认证状态与已提交版本。\n\nKYB STATUS\n北京朝阳城市资产管理有限公司\n\n当前记录显示认证已通过，套餐为 Standard。正式认证结果请以审核服务记录为准。\n\n申请编号\nKYB-S01A-TEST\n注册国家 / 地区\n中国北京市朝阳区\n注册编号\n登记编号待核实\n认证状态\n已通过\n已提交资料摘要\n更正版本服务暂未开放\n企业类型\n有限责任公司\n所属行业\n房地产与资产管理\n授权代表\n王静 / 执行董事\n业务联系人\n李明\n注册地址\n北京市朝阳区测试路88号12层（虚构）\n证明材料\n0 份",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业资料与 KYB",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "钱包管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "套餐订阅",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "更正版本服务暂未开放",
+          "href": null,
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "name": "readiness-1920",
+      "url": "http://127.0.0.1:51289/issuance-readiness/OFF-3001",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n帮助\n消息\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已发布\n\n发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重新检查七组条件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "确认并发起发行",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "返回 Offering 详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "help-action",
+      "url": "http://127.0.0.1:51289/issuance-readiness/OFF-3001",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n帮助\n消息\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已发布\n\n发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭\n请在企业管理核对 KYB、套餐和钱包；在资产与发行查看资料缺项。原任务结果未知时，请核对原记录，不要重复提交。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重新检查七组条件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "确认并发起发行",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "返回 Offering 详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "messages-action",
+      "url": "http://127.0.0.1:51289/issuance-readiness/OFF-3001",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n帮助\n消息\n消息通知\n全部标为已读\n当前没有与企业状态相关的未处理通知。\n已读仅代表查看，不等于业务处理完成或法定送达。\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已发布\n\n发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭\n请在企业管理核对 KYB、套餐和钱包；在资产与发行查看资料缺项。原任务结果未知时，请核对原记录，不要重复提交。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "全部标为已读",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重新检查七组条件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "确认并发起发行",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "返回 Offering 详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/company"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/issuance-readiness/OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/company"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/issuance-readiness/OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/company"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:51289/issuance-readiness/OFF-3001"
+    },
+    {
+      "action": "click",
+      "text": "帮助",
+      "route": "http://127.0.0.1:51289/issuance-readiness/OFF-3001"
+    },
+    {
+      "action": "click",
+      "text": "消息",
+      "route": "http://127.0.0.1:51289/issuance-readiness/OFF-3001"
+    }
+  ]
+}

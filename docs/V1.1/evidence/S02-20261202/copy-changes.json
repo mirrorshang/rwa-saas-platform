@@ -1,0 +1,200 @@
+[
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "title=\"本地数据需要核对\"",
+    "after": "title=\"账户资料需要核对\"",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "原始记录已保留，当前页面停止业务写入。请导出原始数据，修复冲突后导入有效 JSON。",
+    "after": "原始记录已保留，当前暂不能办理业务。请导出记录并联系支持核对；取得修复后的资料文件后再导入。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "重新读取本地数据",
+    "after": "重新读取资料",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "旧存储不会自动删除；若原始文件无法修复，请保留导出文件并交由工程师核对。",
+    "after": "原始记录将继续保留；请保存导出文件，交由支持人员核对。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "当前为 Free：可准备资料与内部预览",
+    "after": "当前为 Free：可准备企业资料与资产草稿",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "当前环境的交易哈希与网络结果尚未经正式链上服务核验，不代表真实链上事实。",
+    "after": "交易引用与网络结果尚待核验。链上服务暂未开放，请勿将当前记录作为到账或交付凭证。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "本金偿还不计入投资者累计收益；当前环境记录不代表真实资金清偿。",
+    "after": "本金偿还单独核对，不计入累计收益。资金服务暂未开放，清偿结果须以有效付款凭证为准。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "\"当前环境操作\"",
+    "after": "\"业务操作\"",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "选择企业证明材料；当前环境不会提交外部审核服务。",
+    "after": "选择企业证明材料。审核服务暂未开放，资料提交后仍须等待有效审核结果。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "我确认已核对以上资料，并知悉当前环境不会提交外部审核服务。",
+    "after": "我已核对以上资料，并知悉审核服务暂未开放，资料记录不代表认证通过。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "投资者公开字段预览（隔离）",
+    "after": "投资者公开字段预览",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "文件由用户选择；完成文件核验后才能用于资料就绪检查。当前环境不会上传原件到正式文件服务。",
+    "after": "文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "确认快照固定资产、权益、项目、钱包和文件引用；当前环境的合约、发布和认购状态均不代表真实链上执行或真实收款。",
+    "after": "发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "当前环境展示不代表真实发行或上架。",
+    "after": "公开发行与上架仍须完成相应审核。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "<b>当前环境提示</b>",
+    "after": "<b>业务服务状态</b>",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "即使 Standard 有效，公开发行、支付、法律登记与链上交易仍未接入生产服务。",
+    "after": "Standard 提供发行资料管理能力。公开发行、付款、法定登记和链上交易服务暂未开放，请等待相应业务准入。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "当前环境交易标识尚未经正式链上服务核验，不代表真实链部署或资产交付。",
+    "after": "交易引用尚待链上服务核验，不能作为合约部署或权益凭证交付的依据。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "当前环境的分配金额供核对，不代表真实资金清偿。",
+    "after": "分配金额须与实际付款凭证核对；记录分配不代表资金已经支付。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "当前环境不会请求真实签名、私钥或助记词；钱包地址须等待独立验证结果。",
+    "after": "钱包验证服务暂未开放。请勿提供私钥或助记词，地址须取得验证结果后方可使用。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "<span>当前环境预览</span>",
+    "after": "<span>门户内容预览</span>",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "预览环境 · 非生产服务 · 不构成投资建议",
+    "after": "项目资料以正式披露为准；投资可能损失本金，不构成收益承诺",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/src/App.tsx",
+    "before": "<b>{item.key}. {item.title}</b>",
+    "after": "<b>{item.key}. {item.key === 7 ? \"执行条件与业务准入\" : item.title}</b>",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-vm/apps/investor-portal/src/redesign.tsx",
+    "before": "新版发行披露数据无法读取：{publishedDisclosureError}。相关项目已暂时隐藏。",
+    "after": "部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。",
+    "count": 2
+  },
+  {
+    "file": ".worktrees/s02-s03-vm/apps/investor-portal/src/redesign.tsx",
+    "before": "此页面仅供本机预览。",
+    "after": "当前无法访问此页面。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-vm/apps/investor-portal/src/redesign.tsx",
+    "before": "选择投资者平台演示入口",
+    "after": "选择投资者平台",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-vm/apps/investor-portal/src/redesign.tsx",
+    "before": ">V · 海岚资产<",
+    "after": ">海岚资产<",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-vm/apps/investor-portal/src/redesign.tsx",
+    "before": ">V · 杉衡资本<",
+    "after": ">杉衡资本<",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-vm/apps/investor-portal/src/redesign.tsx",
+    "before": ">M · RWA Invest<",
+    "after": ">RWA Invest<",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-vm/apps/investor-portal/src/redesign.tsx",
+    "before": "此功能将在后续阶段实现。当前页面不展示虚构账户或业务数据。",
+    "after": "此项服务暂未开放。您可以返回项目浏览，了解当前公开资料。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-vm/apps/investor-portal/src/AccountPage.tsx",
+    "before": "认证服务尚未接入，当前浏览器记录不能证明真实认证已通过。",
+    "after": "认证服务暂未开放，当前记录仍须通过有效审核结果核对。",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-vm/apps/investor-portal/index.html",
+    "before": "<title>RWA 投资机会 · 演示原型</title>",
+    "after": "<title>RWA Invest · 投资机会</title>",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/index.html",
+    "before": "lang=\"<!-- figma:lang -->\"",
+    "after": "lang=\"zh-CN\"",
+    "count": 1
+  },
+  {
+    "file": ".worktrees/s02-s03-issuer/apps/issuer/index.html",
+    "before": "<title><!-- figma:title --></title>",
+    "after": "<title>RWA OS · 企业发行管理</title>",
+    "count": 1
+  }
+]

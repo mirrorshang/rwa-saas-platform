@@ -1,0 +1,6165 @@
+{
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: [{\"name\":\"issuer-company\",\"type\":\"copy\",\"route\":\"/company\",\"matches\":[\"DEMO-CN-BJ-2026-001\"]}]\n\n1 !== 0\n\n    at file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s02-browser.mjs:85:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "violations": [
+    {
+      "name": "issuer-company",
+      "type": "copy",
+      "route": "/company",
+      "matches": [
+        "DEMO-CN-BJ-2026-001"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "issuer-empty-home",
+      "url": "http://127.0.0.1:50943/issuer",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n尚未创建企业\nRWA Issuer\n工作台首页\n1\n企业管理员\n已登录\nRWA ISSUANCE WORKSPACE\n把真实世界资产，转化为\n清晰、可控的发行流程\n\n从企业认证到资产准备、发行、资金对账与存续管理，在一个工作区建立完整业务链路。\n\n创建并认证企业\n五步 KYB\n进度可追踪\n全链路可追溯\n资金对账\n独立状态\nToken 交付\n独立状态\n权益结构\n精确映射\n开始您的发行旅程\n0 / 4\n01\n创建企业工作空间\n填写企业基本资料，约 2 分钟\n02\n完成企业 KYB\n五步提交，支持补件与重提\n03\n准备首项资产\n选择适用的资产资料模板\n04\n配置权益与 Offering\n精确拆分 Token 授权容量\n当前账户\n待创建企业\n企\n当前身份\n企业管理员\n\n为什么需要企业认证？\n企业 KYB 是进入资产准备与发行模块的必要前置步骤。请先提交资料并等待审核结果。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "1",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "创建并认证企业",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "01创建企业工作空间填写企业基本资料，约 2 分钟",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "02完成企业 KYB五步提交，支持补件与重提",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "03准备首项资产选择适用的资产资料模板",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "04配置权益与 Offering精确拆分 Token 授权容量",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-home",
+      "url": "http://127.0.0.1:50943/issuer",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n2026/12/2\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n2\n2 项已 Ready · 100%\n进行中 Offering\n2\n共 2 个发行期次\n已确认到账\n0\nU · 已完成最终匹配\n有效持有人\n0\n0 项差异待处理\n发行运营概览\n与“已确认到账”使用同一付款数据源\n暂无确认到账数据\n\n付款完成最终匹配后，此处才会按真实业务记录生成图表；当前不会展示示例数值。\n\n需要关注\n0\n暂无运营待办\n\n当前没有异常订单、处理中 Token 或待注资收益批次。\n\n最近动态\n全部记录\n确认 Offering 并预留容量\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:51\n创建 Offering 草稿\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n未通过\n2026-12-2 13:22:48",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "新建 Offering",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "全部记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-assets",
+      "url": "http://127.0.0.1:50943/assets",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\nASSET CATALOG\n资产管理\n\n以独立资产档案沉淀权属、估值、相关方与版本证据。\n\n创建资产\n2 全部资产\n2 Ready\n400,000 U U 债权规模\n查看 7×23 分类目录\n全部状态\nDraft\nReady\n资产\t分类\t资产约定价格 / 债权规模\t第三方评估\t资料状态\t权益结构\tOFFERING\t最近更新\t\n\n华北物流企业借款债权\nAST-1002\n\t债权与应收款\n单笔企业借款债权\n\t\n400,000 U\n未偿本金口径\n\t\n400,000 U\n评估日 2026-11-28\n\t\nReady\t\nReady\t1 个期次\t刚刚\t\n\n\n北京朝阳住宅租金收益项目\nAST-1001\n\t房地产\n住宅物业\n\t\nCNY 2,000,000\n资产原币金额；不自动换算 U\n\t\nCNY 1,900,000\n评估日 2026-11-28\n\t\nReady\t\nReady\t1 个期次\t刚刚\t",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "创建资产",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "查看 7×23 分类目录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-company",
+      "url": "http://127.0.0.1:50943/company",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n企业资料与 KYB\n钱包管理\n套餐订阅\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n企业管理\n企业资料与 KYB\nCOMPANY & KYB\n企业资料与 KYB\n\n查看企业主体资料、认证状态与已提交版本。\n\nKYB STATUS\n北京朝阳城市资产管理有限公司\n\n当前记录显示认证已通过，套餐为 Standard。正式认证结果请以审核服务记录为准。\n\n申请编号\nKYB-S01A-TEST\n注册国家 / 地区\n中国北京市朝阳区\n注册编号\nDEMO-CN-BJ-2026-001\n认证状态\n已通过\n已提交资料摘要\n更正版本服务暂未开放\n企业类型\n有限责任公司\n所属行业\n房地产与资产管理\n授权代表\n王静 / 执行董事\n业务联系人\n李明\n注册地址\n北京市朝阳区测试路88号12层（虚构）\n证明材料\n0 份",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业资料与 KYB",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "钱包管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "套餐订阅",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "更正版本服务暂未开放",
+          "href": null,
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "name": "issuer-portal",
+      "url": "http://127.0.0.1:50943/portal",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n投资者门户\nINVESTOR PORTAL\n投资者门户\n\n配置企业展示信息与平台域名下的专属站点，并进入只读投资者视角预览。\n\n打开完整预览\n网站配置\n\n品牌信息用于本企业的投资者门户预览。\n\n配置已保存\n星\n企业 Logo\nPNG、JPG 或 SVG，建议 1:1\n选择文件\n网站展示名称 *\n企业专属 URL 前缀 *\n.issuer.example\n地址格式有效；实际域名以服务开通结果为准\n取消修改\n保存配置\ngalaxy-assets.issuer.example\n星\n星河资产投资者门户\n发行项目　关于企业\nREAL-WORLD ASSET ACCESS\n发现透明、可追溯的\n真实资产机会\n\n当前门户预览仅用于核对公开信息，不构成投资建议或认购邀请。\n\n认购中\n华北物流投资者债权首期\n募集目标 400,000 U · 已募集 0 U\n认购中\n朝阳住宅租金收益参与权首期\n募集目标 250,000 U · 已募集 0 U\n进入投资者视角完整预览",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "打开完整预览",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "选择文件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "取消修改",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "保存配置",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "进入投资者视角完整预览",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-residential-readiness",
+      "url": "http://127.0.0.1:50943/issuance-readiness/OFF-3001",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已发布\n\n发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重新检查七组条件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "确认并发起发行",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "返回 Offering 详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-debt-readiness",
+      "url": "http://127.0.0.1:50943/issuance-readiness/OFF-3002",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\nRWA ISSUER\n发行准备资料\n华北物流投资者债权首期\n\nOFF-3002 · 发行准备\n\n已发布\n\n发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。\n\n发行对象与固定引用\nOffering\nOFF-3002 · 第 1 期\nProject\n华北物流企业借款债权发行项目\nAsset\n华北物流企业借款债权 · v1\nInstrument\n华北物流投资者债权 · v1\n容量预留\n4000 Token\n确认时间\n2026-12-02T05:22:51.189Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n借款合同 · FILE-1796188965542-0 · v1\n可引用\nsample-validation.pdf\n债权证明 · FILE-1796188965602-0 · v1\n可引用\nsample-validation.pdf\n余额证明 · FILE-1796188965663-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188965724-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188967731 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188969865 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3002 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3002\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重新检查七组条件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "确认并发起发行",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "返回 Offering 详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-offering",
+      "url": "http://127.0.0.1:50943/offerings/OFF-3001",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\nRWA ISSUER\nOffering 详情\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n认购中\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 U\n剩余募集金额\n250,000 U\n最低认购\n1,000 U\n时区\nUTC+8\n合约状态\n已部署\n发布状态\n已发布\nToken\n未发行\n当前业务日期\n2026-12-01\n\n虚构隔离测试：依法披露本期权益\n\n投资者视角 · 最终发布预览\n\n以下使用已确认的固定版本。 公开发行与上架仍须完成相应审核。\n\n项目及资产\n朝阳住宅租金收益参与权首期 · 北京朝阳住宅租金收益项目\n权益类型\n收益参与权\n核心回报指标\n未提供预期年化\n每份价格 / 最低认购\n10 U / 1,000 U\n权益期限\n2026-10-01 至 2027-09-30\n分配 / 付息周期\n每月\nSPV\n不涉及 SPV\n法律权利主体\n北京朝阳城市资产管理有限公司\n退出 / 偿还\n到期终止，不承诺本金返还\n\n已授权公开文件：sample-validation.pdf v1、sample-validation.pdf v1\n\n导出已发布披露数据 JSON\n发行时间\n开始\n2026-12-01\n结束\n2027-02-28\n关联与守卫\n内部 Project北京朝阳住宅租金收益项目发行项目引用版本Asset v1 · Instrument v1 · Offering r2\n资产档案\n北京朝阳住宅租金收益项目\n权益版本\n住宅租金收益参与权\n企业收款钱包\n企业 MPC 钱包\n发行披露\nsample-validation.pdf · 可引用\n最终发行确认\nAsset Ready\nInstrument 固定版本\n唯一容量池\n企业结算钱包\n\n确认只会冻结本期引用并预留授权容量，不会自动部署、收款、配售、登记或 Mint。\n\n已完成内部发行确认进入发行准备\n\n业务服务状态\nStandard 提供发行资料管理能力。公开发行、付款、法定登记和链上交易服务暂未开放，请等待相应业务准入。\n\n关闭",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "导出已发布披露数据 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产档案北京朝阳住宅租金收益项目",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益版本住宅租金收益参与权",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业收款钱包企业 MPC 钱包",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行披露sample-validation.pdf · 可引用",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "已完成内部发行确认",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "进入发行准备",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-income",
+      "url": "http://127.0.0.1:50943/revenue",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n收益与分配\n存续管理\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n认购中\n债权\n华北物流投资者债权首期\n\n每月付息 · 到期一次还本金\n\n存续进度\n24%\n查看存续详情\n认购中\n收益参与权\n朝阳住宅租金收益参与权首期\n\n租金收益参与 · 每月\n\n存续进度\n24%\n查看存续详情\n住宅租金上报\n上报编号\tOFFERING／周期\tRECORD DATE\t可分配净额\t证明\t状态／下一步\n暂无住宅租金上报\n\n先上传实际租金收入证明并上报本期可分配净额。\n\n债权月度付息计划 · Actual/365 Fixed\n\nOFF-3002 · 华北物流投资者债权首期 · 当前：未生成付息计划；下一步：生成固定计划\n\n生成债权付息计划",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "存续管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "到期与退出",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "上报住宅净租金",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "查看存续详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "查看存续详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "生成债权付息计划",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-records",
+      "url": "http://127.0.0.1:50943/reports",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n业务报表\n操作记录\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n数据与报表\n业务报表\nBUSINESS INTELLIGENCE\n业务报表\n\n基于当前企业业务记录聚合，不创建第二份账本。\n\n导出脱敏报表\n全部 Asset\n华北物流企业借款债权\n北京朝阳住宅租金收益项目\n全部 Offering\n华北物流投资者债权首期\n朝阳住宅租金收益参与权首期\n最近 12 个月\nU 债权规模（不含住宅原币价格）\n400,000 U\n2 项资产 · 不等于第三方评估\n目标募资总额\n650,000 U\n2 个期次\n最终匹配资金\n0 U\n有付款证据\n已交付 Token\n0\n最终确认记录\n资产类别分布\n2\n资产\n债权与应收款\n50%\n房地产\n50%\n认购转化漏斗\n提交订单\n0\n付款最终匹配\n0\n完成配售\n0\nToken 最终交付\n0",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "业务报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "操作记录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "导出脱敏报表",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "v-home",
+      "url": "http://127.0.0.1:50943/v/harbor",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nREAL WORLD ASSETS\n\n探索本企业的资产项目\n\n查看本企业公开项目及待开放的资产类型。\n\n浏览项目\n→\n配图仅作示意；实际项目情况以正式披露为准。\n!\n部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。\n按底层资产浏览\n全部资产\n房地产\n\nPROJECTS\n\n当前公开项目\n\n以下项目属于当前企业渠道。\n\n查看全部 →\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\n\nASSET PREVIEW\n\n待开放资产类型\n\n以下为资产方向预览，尚无可认购项目或有效报价。\n\n房地产\n写字楼\nASSET PREVIEW\n资产类型示意\n即将开放\n写字楼收益参与展示案例\n\n房地产 / 写字楼 · 收益参与权 · 中国 · 上海\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n商铺\nASSET PREVIEW\n资产类型示意\n即将开放\n商业铺位收益参与展示案例\n\n房地产 / 商铺 · 收益参与权 · 中国 · 杭州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n工业园/仓储物流\nASSET PREVIEW\n资产类型示意\n即将开放\n工业园仓储物流展示案例\n\n房地产 / 工业园/仓储物流 · 收益参与权 · 中国 · 苏州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n◇\n底层资产\n\n查看资产信息与披露资料\n\n✓\n权益说明\n\n以有效项目文件为准\n\n◌\n风险提示\n\n投资可能导致本金损失\n\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "浏览项目 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "全部资产",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "房地产",
+          "href": "/v/harbor/opportunities?category=%E6%88%BF%E5%9C%B0%E4%BA%A7"
+        },
+        {
+          "text": "查看全部 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "房地产写字楼ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "写字楼收益参与展示案例",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "房地产商铺ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "商业铺位收益参与展示案例",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "房地产工业园/仓储物流ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "工业园仓储物流展示案例",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-list",
+      "url": "http://127.0.0.1:50943/v/harbor/opportunities",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n投资机会\n!\n部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。\n\nPROJECTS\n\n公开项目\n\n按底层资产、权益类型与发行企业浏览当前渠道的公开项目。\n\n1 个项目\n搜索项目或资产\n资产大类\n全部\n房地产\n资产子类\n全部\n住宅物业\n权益类型\n全部\n收益参与权\n地区\n全部\n中国 · 上海\n认购状态\n全部\n认购中\n排序\n最新上架\n认购截止时间\n清空筛选\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\n\nASSET PREVIEW\n\n待开放资产类型\n\n仅作方向介绍，没有有效报价或认购入口。\n\n房地产\n写字楼\nASSET PREVIEW\n资产类型示意\n即将开放\n写字楼收益参与展示案例\n\n房地产 / 写字楼 · 收益参与权 · 中国 · 上海\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n商铺\nASSET PREVIEW\n资产类型示意\n即将开放\n商业铺位收益参与展示案例\n\n房地产 / 商铺 · 收益参与权 · 中国 · 杭州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n工业园/仓储物流\nASSET PREVIEW\n资产类型示意\n即将开放\n工业园仓储物流展示案例\n\n房地产 / 工业园/仓储物流 · 收益参与权 · 中国 · 苏州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "清空筛选",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "房地产写字楼ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "写字楼收益参与展示案例",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "房地产商铺ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "商业铺位收益参与展示案例",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "房地产工业园/仓储物流ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "工业园仓储物流展示案例",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-detail",
+      "url": "http://127.0.0.1:50943/v/harbor/opportunities/residence-01",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n城市住宅收益参与计划\n\nPROJECT DETAILS\n\n城市住宅收益参与计划\n\n发行企业 · 海岚资产 ↗\n\n认购中\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n收益按合同及实际可分配金额确定\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n待正式披露\n\n住宅形态\n待正式披露\n住宅套数\n待披露\n所在地区\n中国 · 上海\n建筑面积\n待正式披露\n使用状态\n待正式披露\n权利性质与权利人关系\n以获准披露的资产文件为准\n估值日期与依据\n待披露；不用于计算收益\n底层资产版本：v1.0\n投资者权益与收益安排\n\n下面四项分别说明：投资什么项目、取得多少份额、支付多少认购金额、获得什么合同权益。\n\n项目\n城市住宅收益参与计划\n发行企业 海岚资产\n投资份额\n10 份起\n每份 100.00 U\n认购金额\n1,000.00 U 起\n认购金额，费用以项目文件为准\n取得的合同权益\n收益参与权\n以有效合同、法定登记与披露文件为准\n\n份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。\n\n权益类型\n收益参与权\n参与比例\n每 份额 对应合同约定的参与份额\n收益来源\n核实后的资产净收益\n分配依据\n实际收入扣除合同约定成本后核实\n参与期限\n以权益文件为准\n分配频率\n按合同约定；不保证分配\n收益责任主体\n以权益文件为准\n权益条款版本：v1.0\n发行与认购\n项目状态\n认购中\n公开上架\n当前渠道可见\n认购开始 · UTC+8\n2026-11-24\n认购截止 · UTC+8\n2027-02-28\n发行容量\n500 份\n可售容量\n500 份\n每份价格\n100.00 U\n最低认购额\n1,000.00 U\n项目披露版本：v1.0 · 资产估值不等于募集额\n海\n发行企业\n海岚资产\n\n企业认证不代表资产安全或收益担保。\n\n查看企业信息 →\n法律文件与风险\n\n正式文件原件尚未提供，暂不可查看或下载。\n\n当前暂无可核对的正式文件原件。\n\n!\n资产经营结果和可分配金额可能波动；估值及历史收入不等于投资收益。\n\nINVESTMENT TERMS\n\n认购信息\n认购中\n最低认购额\n1,000.00 U\n期限 / 分配\n按合同约定；不保证分配\n收益来源\n核实后的资产净收益\n分配周期\n按合同约定；不保证分配\n参与比例\n每 Token 对应合同约定的参与份额\n\n请核对项目条件与文件后继续。\n\n了解认购流程\n→\n\n确认金额 → 阅读文件 → 付款状态 → 查看进度\n请以页面实际服务状态为准。\n\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "海岚资产 ↗",
+          "href": "/v/harbor/issuers/harbor?from=%2Fv%2Fharbor%2Fopportunities%2Fresidence-01"
+        },
+        {
+          "text": "资产概览",
+          "href": "#overview"
+        },
+        {
+          "text": "权益与收益",
+          "href": "#rights"
+        },
+        {
+          "text": "发行与认购",
+          "href": "#offering"
+        },
+        {
+          "text": "发行企业",
+          "href": "#issuer"
+        },
+        {
+          "text": "法律文件与风险",
+          "href": "#documents"
+        },
+        {
+          "text": "查看企业信息 →",
+          "href": "/v/harbor/issuers/harbor?from=%2Fv%2Fharbor%2Fopportunities%2Fresidence-01"
+        },
+        {
+          "text": "了解认购流程 →",
+          "href": "/v/harbor/subscribe/residence-01/quote"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-company",
+      "url": "http://127.0.0.1:50943/v/harbor/issuers/harbor",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n返回来源页面\n/\n企业信息\n海\n\nISSUER PROFILE\n\n海岚资产\n\n待正式披露\n\n企业介绍\n\n待正式披露\n\n注册国家 / 地区\n待正式披露\n业务方向\n待正式披露\n经授权公开资料\n登记与 KYB 材料尚未授权公开\n企业与底层资产权利人\n可能不同；以各项目资产文件为准\n!\n企业认证不代表资产安全或收益担保。\n当前公开项目\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\n待开放资产类型\n房地产\n写字楼\nASSET PREVIEW\n资产类型示意\n即将开放\n写字楼收益参与展示案例\n\n房地产 / 写字楼 · 收益参与权 · 中国 · 上海\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n商铺\nASSET PREVIEW\n资产类型示意\n即将开放\n商业铺位收益参与展示案例\n\n房地产 / 商铺 · 收益参与权 · 中国 · 杭州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n工业园/仓储物流\nASSET PREVIEW\n资产类型示意\n即将开放\n工业园仓储物流展示案例\n\n房地产 / 工业园/仓储物流 · 收益参与权 · 中国 · 苏州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "返回来源页面",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "房地产写字楼ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "写字楼收益参与展示案例",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "房地产商铺ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "商业铺位收益参与展示案例",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "房地产工业园/仓储物流ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "工业园仓储物流展示案例",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-account",
+      "url": "http://127.0.0.1:50943/v/harbor/account",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n海岚资产的账户服务尚未开放。当前暂无法登录或创建账户。\n\n服务暂不可用\n\n您可以继续浏览公开项目。认证和交易服务开放后，登录将在此处提供。\n\n返回项目浏览\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "返回项目浏览",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-support",
+      "url": "http://127.0.0.1:50943/v/harbor/support",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nSUPPORT\n\n帮助与客服\n\n您可就订单、付款、钱包及持仓问题提交工单并查看记录。人工客服处理服务暂未开放，提交后请留意业务状态。\n\n提交工单\n\n登录后可创建当前渠道的独立工单。\n\n前往登录\n处理说明\n\n咨询记录与订单、资金、登记、凭证状态独立。提交工单不会取消认购或申请退款。\n\n付款状态未知时，请先查询原交易并附关联订单；不要重复发起付款。\n\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "前往登录",
+          "href": "/v/harbor/account?from=%2Fv%2Fharbor%2Fsupport"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-messages-empty",
+      "url": "http://127.0.0.1:50943/v/harbor/messages",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nMESSAGES\n\n消息与通知\n\n订单、工单、收益及项目资料更新按当前账户和渠道显示。\n\n请登录查看消息\n前往登录\n!\n已读标记只影响消息展示，不构成电子签署、法定送达或原业务状态变更。\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "前往登录",
+          "href": "/v/harbor/account?from=%2Fv%2Fharbor%2Fmessages"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-disclosures",
+      "url": "http://127.0.0.1:50943/v/harbor/disclosures",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nDISCLOSURES\n\n公告与披露文件\n\n仅展示有发布来源的公开资料；文件名称与版本不等于文件原件。\n\n项目公告\n\n当前暂无已发布公告。\n\n法律与风险文件\n\n当前暂无可访问的已发布文件信息。正式文件原件尚未提供。\n\n!\n文件须经原发布版本与访问权限核验后方可查看或下载；阅读不构成有效签署。\n返回投资机会 →\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "返回投资机会 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-missing-file",
+      "url": "http://127.0.0.1:50943/v/harbor/disclosures/residence-01/0",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n公告与披露\n/\n文件详情\n\nDISCLOSURE RECORD\n\n正式文件原件尚未提供\n\n城市住宅收益参与计划 · v1.0\n\n文件来源\n来源待核实\n原件状态\n文件暂不可查看\n!\n只有原发布版本的授权文件可供查看或下载；阅读和下载不构成有效签署。\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "公告与披露",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-home",
+      "url": "http://127.0.0.1:50943/m",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nREAL WORLD ASSETS\n\n浏览不同企业的资产项目\n\n按发行企业、资产类型与投资者权益比较公开项目。\n\n浏览项目\n→\n配图仅作示意；实际项目情况以正式披露为准。\n!\n部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。\n按底层资产浏览\n全部资产\n房地产\n企业借款\n\nPROJECTS\n\n不同企业的公开项目\n\n比较发行企业、底层资产与权益安排。\n\n查看全部 →\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n发行企业 · 海岚资产\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\n配图仅作示意\n认购中\n企业借款债权投资计划\n\n发行企业 · 杉衡资本\n\n企业借款 / 企业借款债权 · 债权 · 中国 · 深圳\n\n披露最低认购额\n500.00 U\n单价 50.00 U / 投资份额\n核心回报指标\n合同固定年利率 12% · 非保证兑付\n\n期限 / 分配\n12 个月 · 按月付息 · 合同固定年利率 12%（非保证兑付）\n\n查看项目详情\n→\n◇\n底层资产\n\n查看资产信息与披露资料\n\n✓\n权益说明\n\n以有效项目文件为准\n\n◌\n风险提示\n\n投资可能导致本金损失\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "浏览项目 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "全部资产",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "房地产",
+          "href": "/m/opportunities?category=%E6%88%BF%E5%9C%B0%E4%BA%A7"
+        },
+        {
+          "text": "企业借款",
+          "href": "/m/opportunities?category=%E4%BC%81%E4%B8%9A%E5%80%9F%E6%AC%BE"
+        },
+        {
+          "text": "查看全部 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "企业借款债权投资计划",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-list",
+      "url": "http://127.0.0.1:50943/m/opportunities",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n投资机会\n!\n部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。\n\nPROJECTS\n\n公开项目\n\n按底层资产、权益类型与发行企业浏览当前渠道的公开项目。\n\n2 个项目\n搜索项目或资产\n资产大类\n全部\n房地产\n企业借款\n资产子类\n全部\n住宅物业\n企业借款债权\n权益类型\n全部\n收益参与权\n债权\n地区\n全部\n中国 · 上海\n中国 · 深圳\n认购状态\n全部\n认购中\n发行企业\n全部\n海岚资产\n杉衡资本\n排序\n最新上架\n认购截止时间\n清空筛选\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n发行企业 · 海岚资产\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\n配图仅作示意\n认购中\n企业借款债权投资计划\n\n发行企业 · 杉衡资本\n\n企业借款 / 企业借款债权 · 债权 · 中国 · 深圳\n\n披露最低认购额\n500.00 U\n单价 50.00 U / 投资份额\n核心回报指标\n合同固定年利率 12% · 非保证兑付\n\n期限 / 分配\n12 个月 · 按月付息 · 合同固定年利率 12%（非保证兑付）\n\n查看项目详情\n→\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "清空筛选",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "企业借款债权投资计划",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-detail",
+      "url": "http://127.0.0.1:50943/m/opportunities/residence-01",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n城市住宅收益参与计划\n\nPROJECT DETAILS\n\n城市住宅收益参与计划\n\n发行企业 · 海岚资产 ↗\n\n认购中\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n收益按合同及实际可分配金额确定\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n待正式披露\n\n住宅形态\n待正式披露\n住宅套数\n待披露\n所在地区\n中国 · 上海\n建筑面积\n待正式披露\n使用状态\n待正式披露\n权利性质与权利人关系\n以获准披露的资产文件为准\n估值日期与依据\n待披露；不用于计算收益\n底层资产版本：v1.0\n投资者权益与收益安排\n\n下面四项分别说明：投资什么项目、取得多少份额、支付多少认购金额、获得什么合同权益。\n\n项目\n城市住宅收益参与计划\n发行企业 海岚资产\n投资份额\n10 份起\n每份 100.00 U\n认购金额\n1,000.00 U 起\n认购金额，费用以项目文件为准\n取得的合同权益\n收益参与权\n以有效合同、法定登记与披露文件为准\n\n份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。\n\n权益类型\n收益参与权\n参与比例\n每 份额 对应合同约定的参与份额\n收益来源\n核实后的资产净收益\n分配依据\n实际收入扣除合同约定成本后核实\n参与期限\n以权益文件为准\n分配频率\n按合同约定；不保证分配\n收益责任主体\n以权益文件为准\n权益条款版本：v1.0\n发行与认购\n项目状态\n认购中\n公开上架\n当前渠道可见\n认购开始 · UTC+8\n2026-11-24\n认购截止 · UTC+8\n2027-02-28\n发行容量\n500 份\n可售容量\n500 份\n每份价格\n100.00 U\n最低认购额\n1,000.00 U\n项目披露版本：v1.0 · 资产估值不等于募集额\n海\n发行企业\n海岚资产\n\n企业认证不代表资产安全或收益担保。\n\n查看企业信息 →\n法律文件与风险\n\n正式文件原件尚未提供，暂不可查看或下载。\n\n当前暂无可核对的正式文件原件。\n\n!\n资产经营结果和可分配金额可能波动；估值及历史收入不等于投资收益。\n\nINVESTMENT TERMS\n\n认购信息\n认购中\n最低认购额\n1,000.00 U\n期限 / 分配\n按合同约定；不保证分配\n收益来源\n核实后的资产净收益\n分配周期\n按合同约定；不保证分配\n参与比例\n每 Token 对应合同约定的参与份额\n\n请核对项目条件与文件后继续。\n\n了解认购流程\n→\n\n确认金额 → 阅读文件 → 付款状态 → 查看进度\n请以页面实际服务状态为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "海岚资产 ↗",
+          "href": "/m/issuers/harbor?from=%2Fm%2Fopportunities%2Fresidence-01"
+        },
+        {
+          "text": "资产概览",
+          "href": "#overview"
+        },
+        {
+          "text": "权益与收益",
+          "href": "#rights"
+        },
+        {
+          "text": "发行与认购",
+          "href": "#offering"
+        },
+        {
+          "text": "发行企业",
+          "href": "#issuer"
+        },
+        {
+          "text": "法律文件与风险",
+          "href": "#documents"
+        },
+        {
+          "text": "查看企业信息 →",
+          "href": "/m/issuers/harbor?from=%2Fm%2Fopportunities%2Fresidence-01"
+        },
+        {
+          "text": "了解认购流程 →",
+          "href": "/m/subscribe/residence-01/quote"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-company",
+      "url": "http://127.0.0.1:50943/m/issuers/harbor",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n返回来源页面\n/\n企业信息\n海\n\nISSUER PROFILE\n\n海岚资产\n\n待正式披露\n\n企业介绍\n\n待正式披露\n\n注册国家 / 地区\n待正式披露\n业务方向\n待正式披露\n经授权公开资料\n登记与 KYB 材料尚未授权公开\n企业与底层资产权利人\n可能不同；以各项目资产文件为准\n!\n企业认证不代表资产安全或收益担保。\n当前公开项目\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n发行企业 · 海岚资产\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "返回来源页面",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-account",
+      "url": "http://127.0.0.1:50943/m/account",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n总投资者平台的账户服务尚未开放。当前暂无法登录或创建账户。\n\n服务暂不可用\n\n您可以继续浏览公开项目。认证和交易服务开放后，登录将在此处提供。\n\n返回项目浏览\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "返回项目浏览",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-support",
+      "url": "http://127.0.0.1:50943/m/support",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nSUPPORT\n\n帮助与客服\n\n您可就订单、付款、钱包及持仓问题提交工单并查看记录。人工客服处理服务暂未开放，提交后请留意业务状态。\n\n提交工单\n\n登录后可创建当前渠道的独立工单。\n\n前往登录\n处理说明\n\n咨询记录与订单、资金、登记、凭证状态独立。提交工单不会取消认购或申请退款。\n\n付款状态未知时，请先查询原交易并附关联订单；不要重复发起付款。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "前往登录",
+          "href": "/m/account?from=%2Fm%2Fsupport"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-messages-empty",
+      "url": "http://127.0.0.1:50943/m/messages",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nMESSAGES\n\n消息与通知\n\n订单、工单、收益及项目资料更新按当前账户和渠道显示。\n\n请登录查看消息\n前往登录\n!\n已读标记只影响消息展示，不构成电子签署、法定送达或原业务状态变更。\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "前往登录",
+          "href": "/m/account?from=%2Fm%2Fmessages"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-disclosures",
+      "url": "http://127.0.0.1:50943/m/disclosures",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nDISCLOSURES\n\n公告与披露文件\n\n仅展示有发布来源的公开资料；文件名称与版本不等于文件原件。\n\n项目公告\n\n当前暂无已发布公告。\n\n法律与风险文件\n\n当前暂无可访问的已发布文件信息。正式文件原件尚未提供。\n\n!\n文件须经原发布版本与访问权限核验后方可查看或下载；阅读不构成有效签署。\n返回投资机会 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "返回投资机会 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-missing-file",
+      "url": "http://127.0.0.1:50943/m/disclosures/residence-01/0",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n公告与披露\n/\n文件详情\n\nDISCLOSURE RECORD\n\n正式文件原件尚未提供\n\n城市住宅收益参与计划 · v1.0\n\n文件来源\n来源待核实\n原件状态\n文件暂不可查看\n!\n只有原发布版本的授权文件可供查看或下载；阅读和下载不构成有效签署。\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "公告与披露",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-debt-detail",
+      "url": "http://127.0.0.1:50943/v/cedar/opportunities/debt-01",
+      "title": "RWA Invest · 投资机会",
+      "text": "杉\n杉衡资本\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n企业借款债权投资计划\n\nPROJECT DETAILS\n\n企业借款债权投资计划\n\n发行企业 · 杉衡资本 ↗\n\n认购中\n配图仅作示意\n底层资产\n企业借款 · 企业借款债权\n投资者取得的权益\n债权\n最低认购额\n500.00 U\n核心投资回报指标\n合同固定年利率 12% · 非保证兑付\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n待正式披露\n\n底层类型\n单笔企业借款债权\n债务人\n待正式披露\n原合同金额\n待正式披露\n有效未偿本金及核对时点\n待核实；不等于原合同金额\n原债权人及担保\n以获准披露文件为准\n合同日期与到期\n以有效借款合同为准\n合同期限\n待正式披露\n履约状态\n以合同核对结果为准\n底层资产版本：v1.0\n投资者权益与收益安排\n\n下面四项分别说明：投资什么项目、取得多少份额、支付多少认购金额、获得什么合同权益。\n\n项目\n企业借款债权投资计划\n发行企业 杉衡资本\n投资份额\n10 份起\n每份 50.00 U\n认购金额\n500.00 U 起\n认购金额，费用以项目文件为准\n取得的合同权益\n债权\n以有效合同、法定登记与披露文件为准\n\n份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。\n\n权益类型\n债权\n每份对应名义本金\n以权益文件的精准映射为准\n合同固定年利率\n12%（非保证兑付）\n计息规则\n以有效合同为准\n合同期限\n12 个月\n付息方式\n按月付息\n本金偿还\n到期一次还本；本金不计入投资收益\n法律债权主体\n以权益文件为准\n权益条款版本：v1.0\n发行与认购\n项目状态\n认购中\n公开上架\n当前渠道可见\n认购开始 · UTC+8\n2026-11-23\n认购截止 · UTC+8\n2027-01-31\n发行容量\n800 份\n可售容量\n800 份\n每份价格\n50.00 U\n最低认购额\n500.00 U\n项目披露版本：v1.0 · 资产估值不等于募集额\n杉\n发行企业\n杉衡资本\n\n企业认证不代表资产安全或收益担保。\n\n查看企业信息 →\n法律文件与风险\n\n正式文件原件尚未提供，暂不可查看或下载。\n\n当前暂无可核对的正式文件原件。\n\n!\n债务人存在违约或延期风险；底层借款利率不等于投资者合同利率。\n\nINVESTMENT TERMS\n\n认购信息\n认购中\n最低认购额\n500.00 U\n期限 / 分配\n12 个月 · 按月付息\n合同固定年利率\n12%（非保证兑付）\n付息频率\n按月付息\n到期安排\n到期一次还本；本金不计入投资收益\n\n请核对项目条件与文件后继续。\n\n了解认购流程\n→\n\n确认金额 → 阅读文件 → 付款状态 → 查看进度\n请以页面实际服务状态为准。\n\n杉衡资本\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "杉杉衡资本",
+          "href": "/v/cedar"
+        },
+        {
+          "text": "首页",
+          "href": "/v/cedar"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/cedar/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/cedar/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/cedar/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/cedar/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/cedar/account"
+        },
+        {
+          "text": "首页",
+          "href": "/v/cedar"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/cedar/opportunities"
+        },
+        {
+          "text": "杉衡资本 ↗",
+          "href": "/v/cedar/issuers/cedar?from=%2Fv%2Fcedar%2Fopportunities%2Fdebt-01"
+        },
+        {
+          "text": "资产概览",
+          "href": "#overview"
+        },
+        {
+          "text": "权益与收益",
+          "href": "#rights"
+        },
+        {
+          "text": "发行与认购",
+          "href": "#offering"
+        },
+        {
+          "text": "发行企业",
+          "href": "#issuer"
+        },
+        {
+          "text": "法律文件与风险",
+          "href": "#documents"
+        },
+        {
+          "text": "查看企业信息 →",
+          "href": "/v/cedar/issuers/cedar?from=%2Fv%2Fcedar%2Fopportunities%2Fdebt-01"
+        },
+        {
+          "text": "了解认购流程 →",
+          "href": "/v/cedar/subscribe/debt-01/quote"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/cedar/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/cedar/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/cedar/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/cedar/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-template-detail",
+      "url": "http://127.0.0.1:50943/v/harbor/opportunities/office-01",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n首页\n/\n投资机会\n/\n写字楼收益参与展示案例\n\nASSET PREVIEW\n\n写字楼收益参与展示案例\n\n发行企业 · 海岚资产 ↗\n\n即将开放\n房地产\n写字楼\nASSET PREVIEW\n资产类型示意\n底层资产\n房地产 · 写字楼\n投资者取得的权益\n收益参与权\n开放状态\n尚未开放\n!\n此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n写字楼底层资产字段展示案例。当前并非可认购项目，出租率和未来收益均未提供。\n\n资产形态\n待正式披露\n所在地区\n中国 · 上海\n建筑面积\n待披露\n可出租面积\n待披露\n出租率\n未提供；不得推断\n使用状态\n待披露\n权利性质与权利人关系\n待披露\n估值日期与依据\n待披露\n底层资产版本：待披露\n投资者权益与收益安排\n\n下面四项分别说明：投资什么项目、取得多少份额、支付多少认购金额、获得什么合同权益。\n\n项目\n写字楼收益参与展示案例\n发行企业 海岚资产\n投资份额\n待披露\n认购条件未开放\n认购金额\n待披露\n认购金额，费用以项目文件为准\n取得的合同权益\n收益参与权\n以有效合同、法定登记与披露文件为准\n\n份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。\n\n收益来源\n待披露\n分配周期\n待披露\n参与比例\n待披露\n权益条款版本：待披露\n发行与认购\n\n当前仅展示资产类型，认购价格、容量和时间尚未正式披露。\n\n项目披露版本：待披露 · 资产估值不等于募集额\n海\n发行企业\n海岚资产\n\n企业认证不代表资产安全或收益担保。\n\n查看企业信息 →\n法律文件与风险\n\n正式文件原件尚未提供，暂不可查看或下载。\n\n当前暂无可核对的正式文件原件。\n\n!\n出租和运营结果可能变化；无公开租约或出租率时不得推算收益。\n\nPREVIEW\n\n开放状态\n即将开放\n\n项目尚未开放，价格、容量与认购时间待正式披露。\n\n返回公开项目\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "海岚资产 ↗",
+          "href": "/v/harbor/issuers/harbor?from=%2Fv%2Fharbor%2Fopportunities%2Foffice-01"
+        },
+        {
+          "text": "资产概览",
+          "href": "#overview"
+        },
+        {
+          "text": "权益与收益",
+          "href": "#rights"
+        },
+        {
+          "text": "发行与认购",
+          "href": "#offering"
+        },
+        {
+          "text": "发行企业",
+          "href": "#issuer"
+        },
+        {
+          "text": "法律文件与风险",
+          "href": "#documents"
+        },
+        {
+          "text": "查看企业信息 →",
+          "href": "/v/harbor/issuers/harbor?from=%2Fv%2Fharbor%2Fopportunities%2Foffice-01"
+        },
+        {
+          "text": "返回公开项目",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-subscribe-quote",
+      "url": "http://127.0.0.1:50943/m/subscribe/residence-01/quote",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n项目详情\n/\n认购流程\n\nSUBSCRIPTION\n\n城市住宅收益参与计划\n\n认购分为金额确认、文件确认、付款和进度查询四个阶段。当前文件原件与签署服务尚未开放，暂不能提交认购；请返回项目详情关注开放状态。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤 1 / 4\n\n确认认购\n\n先核对项目、权益类型、每份价格和计划认购金额。当前仅供浏览，暂不能提交认购。\n\n项目\n城市住宅收益参与计划\n海岚资产\n投资份额\n10 份起\n每份 100.00 U\n认购金额\n1,000.00 U 起\n可售 待正式披露\n取得的合同权益\n收益参与权\n以有效合同与法定登记为准\n\n份额凭证与链上记录不自动等于完整法律权利；认购金额不等于债权本金或可分配收益，实际应付金额与登记结果以有效文件为准。\n\n了解文件确认 →\n当前状态\n\n真实认购服务暂不可用。您可以返回项目详情查看底层资产、权益安排和风险披露。\n\n返回项目详情 →\n\n查看账户服务 →\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "项目详情",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "1确认认购",
+          "href": "/m/subscribe/residence-01/quote"
+        },
+        {
+          "text": "2法律文件确认",
+          "href": "/m/subscribe/residence-01/documents"
+        },
+        {
+          "text": "3钱包付款",
+          "href": "/m/subscribe/residence-01/payment"
+        },
+        {
+          "text": "4交易进度",
+          "href": "/m/subscribe/residence-01/progress"
+        },
+        {
+          "text": "了解文件确认 →",
+          "href": "/m/subscribe/residence-01/documents"
+        },
+        {
+          "text": "返回项目详情 →",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "查看账户服务 →",
+          "href": "/m/account?from=%2Fm%2Fsubscribe%2Fresidence-01%2Fquote"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-subscribe-documents",
+      "url": "http://127.0.0.1:50943/m/subscribe/residence-01/documents",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n项目详情\n/\n认购流程\n\nSUBSCRIPTION\n\n城市住宅收益参与计划\n\n认购分为金额确认、文件确认、付款和进度查询四个阶段。当前文件原件与签署服务尚未开放，暂不能提交认购；请返回项目详情关注开放状态。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤 2 / 4\n\n法律文件确认\n\n认购前需要阅读有效法律文件，并完成正式电子签署。正式文件尚未开放；阅读记录不构成法律同意或有效签署。\n\n认购协议\n正式版本待披露\n权益条款\n正式版本待披露\n风险披露\n正式版本待披露\n\n签署服务未开放，暂不能创建正式待付款订单。\n\n了解付款阶段 →\n当前状态\n\n真实认购服务暂不可用。您可以返回项目详情查看底层资产、权益安排和风险披露。\n\n返回项目详情 →\n\n查看账户服务 →\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "项目详情",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "1确认认购",
+          "href": "/m/subscribe/residence-01/quote"
+        },
+        {
+          "text": "2法律文件确认",
+          "href": "/m/subscribe/residence-01/documents"
+        },
+        {
+          "text": "3钱包付款",
+          "href": "/m/subscribe/residence-01/payment"
+        },
+        {
+          "text": "4交易进度",
+          "href": "/m/subscribe/residence-01/progress"
+        },
+        {
+          "text": "了解付款阶段 →",
+          "href": "/m/subscribe/residence-01/payment"
+        },
+        {
+          "text": "返回项目详情 →",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "查看账户服务 →",
+          "href": "/m/account?from=%2Fm%2Fsubscribe%2Fresidence-01%2Fdocuments"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-subscribe-payment",
+      "url": "http://127.0.0.1:50943/m/subscribe/residence-01/payment",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n项目详情\n/\n认购流程\n\nSUBSCRIPTION\n\n城市住宅收益参与计划\n\n认购分为金额确认、文件确认、付款和进度查询四个阶段。当前文件原件与签署服务尚未开放，暂不能提交认购；请返回项目详情关注开放状态。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤 3 / 4\n\n钱包付款\n\n正式认购仅支持 OP Mainnet 网络上的 USDT。付款钱包与权益凭证接收地址需要分别确认。\n\n网络\nOP Mainnet\n币种\nUSDT\n收款信息\n待核实\n付款状态\n尚未发起\n\n真实钱包签名与付款服务尚未开放。查看本页不会发送交易或占用资金。\n\n查看交易进度说明 →\n当前状态\n\n真实认购服务暂不可用。您可以返回项目详情查看底层资产、权益安排和风险披露。\n\n返回项目详情 →\n\n查看账户服务 →\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "项目详情",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "1确认认购",
+          "href": "/m/subscribe/residence-01/quote"
+        },
+        {
+          "text": "2法律文件确认",
+          "href": "/m/subscribe/residence-01/documents"
+        },
+        {
+          "text": "3钱包付款",
+          "href": "/m/subscribe/residence-01/payment"
+        },
+        {
+          "text": "4交易进度",
+          "href": "/m/subscribe/residence-01/progress"
+        },
+        {
+          "text": "查看交易进度说明 →",
+          "href": "/m/subscribe/residence-01/progress"
+        },
+        {
+          "text": "返回项目详情 →",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "查看账户服务 →",
+          "href": "/m/account?from=%2Fm%2Fsubscribe%2Fresidence-01%2Fpayment"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-subscribe-progress",
+      "url": "http://127.0.0.1:50943/m/subscribe/residence-01/progress",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n项目详情\n/\n认购流程\n\nSUBSCRIPTION\n\n城市住宅收益参与计划\n\n认购分为金额确认、文件确认、付款和进度查询四个阶段。当前文件原件与签署服务尚未开放，暂不能提交认购；请返回项目详情关注开放状态。\n\n1\n确认认购\n2\n法律文件确认\n3\n钱包付款\n4\n交易进度\n\n步骤 4 / 4\n\n交易进度\n\n付款、配售、法定登记与权益凭证交付分别核对。发起付款不代表收款成功，配售不等于法定登记，登记也不等于凭证交付。\n\n付款\n待核实\n配售\n待核实\n法定登记\n待核实\n权益凭证交付\n待核实\n接下来可以做什么\n\n查看订单确认认购记录，查看有效持仓核对法定登记与凭证交付；如状态异常或待核实，可联系支持查询原记录。\n\n查看订单\n查看有效持仓\n联系支持\n当前状态\n\n真实认购服务暂不可用。您可以返回项目详情查看底层资产、权益安排和风险披露。\n\n返回项目详情 →\n\n查看账户服务 →\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "项目详情",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "1确认认购",
+          "href": "/m/subscribe/residence-01/quote"
+        },
+        {
+          "text": "2法律文件确认",
+          "href": "/m/subscribe/residence-01/documents"
+        },
+        {
+          "text": "3钱包付款",
+          "href": "/m/subscribe/residence-01/payment"
+        },
+        {
+          "text": "4交易进度",
+          "href": "/m/subscribe/residence-01/progress"
+        },
+        {
+          "text": "查看订单",
+          "href": "/m/investments?tab=orders"
+        },
+        {
+          "text": "查看有效持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "联系支持",
+          "href": "/m/support"
+        },
+        {
+          "text": "返回项目详情 →",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "查看账户服务 →",
+          "href": "/m/account?from=%2Fm%2Fsubscribe%2Fresidence-01%2Fprogress"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-account-kyc",
+      "url": "http://127.0.0.1:50943/m/account/kyc",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ns02@example.test · 总投资者平台\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n身份认证\n当前记录\n已通过\n\n认购前需要核验身份与投资资格。认证服务暂未开放，当前记录仍须通过有效审核结果核对。\n\n当前暂无可提交的认证申请。请等待认证服务开放。\n\n返回原项目 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "浏览投资机会 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "账户概览",
+          "href": "/m/account"
+        },
+        {
+          "text": "基本资料",
+          "href": "/m/account/profile"
+        },
+        {
+          "text": "身份认证",
+          "href": "/m/account/kyc"
+        },
+        {
+          "text": "钱包管理",
+          "href": "/m/account/wallets"
+        },
+        {
+          "text": "账户安全",
+          "href": "/m/account/security"
+        },
+        {
+          "text": "我的工单",
+          "href": "/m/account/tickets"
+        },
+        {
+          "text": "返回原项目 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-account-wallets",
+      "url": "http://127.0.0.1:50943/m/account/wallets",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ns02@example.test · 总投资者平台\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n平台钱包\n分配状态\n已就绪\n\n地址：0x1111111111111111111111111111111111111111\n\n钱包服务暂未开放。当前地址及状态未经核验，不能用于收付款或保管资产。\n\n自有钱包\n\n真实钱包连接和签名验证尚未开放。输入地址本身不能证明持有权。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "浏览投资机会 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "账户概览",
+          "href": "/m/account"
+        },
+        {
+          "text": "基本资料",
+          "href": "/m/account/profile"
+        },
+        {
+          "text": "身份认证",
+          "href": "/m/account/kyc"
+        },
+        {
+          "text": "钱包管理",
+          "href": "/m/account/wallets"
+        },
+        {
+          "text": "账户安全",
+          "href": "/m/account/security"
+        },
+        {
+          "text": "我的工单",
+          "href": "/m/account/tickets"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-orders",
+      "url": "http://127.0.0.1:50943/m/investments?tab=orders",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n\n海岚资产\n\n城市住宅收益参与计划\n\n订单编号 8XQ8EY · 创建于 2026/12/2 13:44:18\n\n10 份\n1,000.00 U\n已完成\n查看订单详情 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/m/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查看订单详情 →",
+          "href": "/m/investments/orders/mock-S02-ORDER-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-order-detail",
+      "url": "http://127.0.0.1:50943/m/investments/orders/mock-S02-ORDER-m",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n我的投资\n/\n订单详情\n\nORDER DETAIL\n\n城市住宅收益参与计划\n\n海岚资产 · 已完成\n\n联系支持 →\n订单快照\n订单编号\n8XQ8EY\n关联项目\n城市住宅收益参与计划\n投资份额\n10\n认购金额\n1,000.00 U\n单价\n100.00 U\n创建时间\n2026/12/2 13:44:18\n待付款有效期\n2026/12/2 13:59:18\n文件确认\n已核对文件信息；原件与有效签署待核实\n业务进度\n\n请逐项核对付款、配售、法定登记与凭证交付状态。\n\n付款\n实收已匹配\n配售\n已确认\n法定登记\n已登记\n权益凭证交付\n已交付\n付款钱包\n0x1111111111111111111111111111111111111111\n权益凭证接收地址\n0x1111111111111111111111111111111111111111\n原交易引用\n0J3UKR\n异常状态\n无已记录异常\n退款状态查询\n无已核实退款事实\n退款引用\n尚无\n!\n退款状态须以正式核对结果为准。付款失败、回滚或待核实均不自动表示退款完成；工单关闭也不改变订单事实。\n\nDOCUMENT SNAPSHOT\n\n文件版本\n权益文件\nv1\n针对本订单提交工单\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "联系支持 →",
+          "href": "/m/support?order=mock-S02-ORDER-m"
+        },
+        {
+          "text": "针对本订单提交工单",
+          "href": "/m/support?order=mock-S02-ORDER-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-holdings",
+      "url": "http://127.0.0.1:50943/m/investments?tab=holdings",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n我的持仓\n\n海岚资产 · 收益参与权\n\n城市住宅收益参与计划\n投资份额\n10\n凭证交付\n交付记录已确认\n当前可核余额\n待核实\n法定权益对账\n待核实\n查看持仓详情 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/m/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查看持仓详情 →",
+          "href": "/m/investments/holdings/mock-S02-ORDER-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-holding-detail",
+      "url": "http://127.0.0.1:50943/m/investments/holdings/mock-S02-ORDER-m",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n我的持仓\n/\n持仓详情\n\n海岚资产 · 收益参与权\n\n城市住宅收益参与计划\n法定权益\n持有人\ns0***@example.test\n登记状态\n登记记录已确认；法定登记效力待核实\n投资份额\n10\n记录日期\n2026/12/2 13:44:18\n\n分配以实际合法可分配金额与有效持有人份额为依据，历史收入不等于应付收益。\n\n权益凭证与对账\n\n权益凭证交付与法定登记分别核对；凭证交付记录不自动等于完整法律权益。\n\n凭证交付\n交付记录已确认\n当前可核余额\n待核实\n网络与合约\n待核实\n法定权益对账\n待核实\n锁定安排\n以项目文件为准\n转让限制\n待核实，以有效权益文件为准\n关联收益与偿还\n\n收益参与分配 · 可领取 →\n\n下一步\n\n查看来源订单 →\n\n查看文件与披露 →\n\n联系客户支持\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "收益参与分配 · 可领取 →",
+          "href": "/m/investments/returns/S02-INCOME-m"
+        },
+        {
+          "text": "查看来源订单 →",
+          "href": "/m/investments/orders/mock-S02-ORDER-m"
+        },
+        {
+          "text": "查看文件与披露 →",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "联系客户支持",
+          "href": "/m/support?order=mock-S02-ORDER-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-income",
+      "url": "http://127.0.0.1:50943/m/investments?tab=returns",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n0.00 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\n城市住宅收益参与计划\n\n投资者领取 · 待核实\n\n10.00 U\n可领取\n查看分配详情 →\n债权本金偿还\n\n暂无本金偿还记录。\n\n预计收益不等于应付金额，可领取不等于已到账。请以有效合同、分配依据和实际付款凭证为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/m/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查看分配详情 →",
+          "href": "/m/investments/returns/S02-INCOME-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-claim-detail",
+      "url": "http://127.0.0.1:50943/m/investments/returns/S02-INCOME-m",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n收益与本金\n/\n分配详情\n\n城市住宅收益参与计划\n\n收益参与分配\n\n可领取\n\n分配金额\n权益类型\n收益参与权\n收益期间\n待核实\n权益登记基准日\n待核实\n应付日或计划日\n待核实\n毛额\n10.00 U\n扣项\n0.00 U\n净应付\n10.00 U\n已备付\n10.00 U\n可领取\n10.00 U\n已支付\n0.00 U\n未支付\n10.00 U\n支付方式\n投资者领取\n\n分配以实际合法可分配金额与有效持有人份额为依据，历史收入不等于应付收益。\n\n当前待办\n领取收益查询原记录或联系支持\n关联记录\n\n查看持仓 →\n\n查看来源订单 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "领取收益",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "查询原记录或联系支持",
+          "href": "/m/support?order=mock-S02-ORDER-m"
+        },
+        {
+          "text": "查看持仓 →",
+          "href": "/m/investments/holdings/mock-S02-ORDER-m"
+        },
+        {
+          "text": "查看来源订单 →",
+          "href": "/m/investments/orders/mock-S02-ORDER-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-messages",
+      "url": "http://127.0.0.1:50943/m/messages",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMESSAGES\n\n消息与通知\n\n订单、工单、收益及项目资料更新按当前账户和渠道显示。\n\n订单 · 未读\n\n认购订单状态\n\n已完成\n\n城市住宅收益参与计划 · 更新于 2026-12-02\n查看消息 →\n\n收益 · 未读\n\n收益参与分配状态\n\n可领取 ·\n\n城市住宅收益参与计划 · 更新于 2026-12-02\n查看消息 →\n!\n已读标记只影响消息展示，不构成电子签署、法定送达或原业务状态变更。\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "查看消息 →",
+          "href": "/m/messages/order%3Amock-S02-ORDER-m"
+        },
+        {
+          "text": "查看消息 →",
+          "href": "/m/messages/distribution%3AS02-INCOME-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-tickets",
+      "url": "http://127.0.0.1:50943/m/account/tickets",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ns02@example.test · 总投资者平台\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n我的工单\n\n处理状态只反映客服沟通，不修改原订单、付款或登记结果。\n\n提交工单\n\n当前账户暂无咨询记录。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "浏览投资机会 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "账户概览",
+          "href": "/m/account"
+        },
+        {
+          "text": "基本资料",
+          "href": "/m/account/profile"
+        },
+        {
+          "text": "身份认证",
+          "href": "/m/account/kyc"
+        },
+        {
+          "text": "钱包管理",
+          "href": "/m/account/wallets"
+        },
+        {
+          "text": "账户安全",
+          "href": "/m/account/security"
+        },
+        {
+          "text": "我的工单",
+          "href": "/m/account/tickets"
+        },
+        {
+          "text": "提交工单",
+          "href": "/m/support"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-account-kyc",
+      "url": "http://127.0.0.1:50943/v/harbor/account/kyc",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ns02@example.test · 海岚资产\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n身份认证\n当前记录\n已通过\n\n认购前需要核验身份与投资资格。认证服务暂未开放，当前记录仍须通过有效审核结果核对。\n\n当前暂无可提交的认证申请。请等待认证服务开放。\n\n返回原项目 →\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "浏览投资机会 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "账户概览",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "基本资料",
+          "href": "/v/harbor/account/profile"
+        },
+        {
+          "text": "身份认证",
+          "href": "/v/harbor/account/kyc"
+        },
+        {
+          "text": "钱包管理",
+          "href": "/v/harbor/account/wallets"
+        },
+        {
+          "text": "账户安全",
+          "href": "/v/harbor/account/security"
+        },
+        {
+          "text": "我的工单",
+          "href": "/v/harbor/account/tickets"
+        },
+        {
+          "text": "返回原项目 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-account-wallets",
+      "url": "http://127.0.0.1:50943/v/harbor/account/wallets",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ns02@example.test · 海岚资产\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n平台钱包\n分配状态\n已就绪\n\n地址：0x1111111111111111111111111111111111111111\n\n钱包服务暂未开放。当前地址及状态未经核验，不能用于收付款或保管资产。\n\n自有钱包\n\n真实钱包连接和签名验证尚未开放。输入地址本身不能证明持有权。\n\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "浏览投资机会 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "账户概览",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "基本资料",
+          "href": "/v/harbor/account/profile"
+        },
+        {
+          "text": "身份认证",
+          "href": "/v/harbor/account/kyc"
+        },
+        {
+          "text": "钱包管理",
+          "href": "/v/harbor/account/wallets"
+        },
+        {
+          "text": "账户安全",
+          "href": "/v/harbor/account/security"
+        },
+        {
+          "text": "我的工单",
+          "href": "/v/harbor/account/tickets"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-orders",
+      "url": "http://127.0.0.1:50943/v/harbor/investments?tab=orders",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n\n海岚资产\n\n城市住宅收益参与计划\n\n订单编号 20062N · 创建于 2026/12/2 13:44:18\n\n10 份\n1,000.00 U\n已完成\n查看订单详情 →\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/v/harbor/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/v/harbor/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/v/harbor/investments?tab=returns"
+        },
+        {
+          "text": "查看订单详情 →",
+          "href": "/v/harbor/investments/orders/mock-S02-ORDER-v"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-order-detail",
+      "url": "http://127.0.0.1:50943/v/harbor/investments/orders/mock-S02-ORDER-v",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n我的投资\n/\n订单详情\n\nORDER DETAIL\n\n城市住宅收益参与计划\n\n海岚资产 · 已完成\n\n联系支持 →\n订单快照\n订单编号\n20062N\n关联项目\n城市住宅收益参与计划\n投资份额\n10\n认购金额\n1,000.00 U\n单价\n100.00 U\n创建时间\n2026/12/2 13:44:18\n待付款有效期\n2026/12/2 13:59:18\n文件确认\n已核对文件信息；原件与有效签署待核实\n业务进度\n\n请逐项核对付款、配售、法定登记与凭证交付状态。\n\n付款\n实收已匹配\n配售\n已确认\n法定登记\n已登记\n权益凭证交付\n已交付\n付款钱包\n0x1111111111111111111111111111111111111111\n权益凭证接收地址\n0x1111111111111111111111111111111111111111\n原交易引用\n3109TI\n异常状态\n无已记录异常\n退款状态查询\n无已核实退款事实\n退款引用\n尚无\n!\n退款状态须以正式核对结果为准。付款失败、回滚或待核实均不自动表示退款完成；工单关闭也不改变订单事实。\n\nDOCUMENT SNAPSHOT\n\n文件版本\n权益文件\nv1\n针对本订单提交工单\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "联系支持 →",
+          "href": "/v/harbor/support?order=mock-S02-ORDER-v"
+        },
+        {
+          "text": "针对本订单提交工单",
+          "href": "/v/harbor/support?order=mock-S02-ORDER-v"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-holdings",
+      "url": "http://127.0.0.1:50943/v/harbor/investments?tab=holdings",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n我的持仓\n\n海岚资产 · 收益参与权\n\n城市住宅收益参与计划\n投资份额\n10\n凭证交付\n交付记录已确认\n当前可核余额\n待核实\n法定权益对账\n待核实\n查看持仓详情 →\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/v/harbor/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/v/harbor/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/v/harbor/investments?tab=returns"
+        },
+        {
+          "text": "查看持仓详情 →",
+          "href": "/v/harbor/investments/holdings/mock-S02-ORDER-v"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-holding-detail",
+      "url": "http://127.0.0.1:50943/v/harbor/investments/holdings/mock-S02-ORDER-v",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n我的持仓\n/\n持仓详情\n\n海岚资产 · 收益参与权\n\n城市住宅收益参与计划\n法定权益\n持有人\ns0***@example.test\n登记状态\n登记记录已确认；法定登记效力待核实\n投资份额\n10\n记录日期\n2026/12/2 13:44:18\n\n分配以实际合法可分配金额与有效持有人份额为依据，历史收入不等于应付收益。\n\n权益凭证与对账\n\n权益凭证交付与法定登记分别核对；凭证交付记录不自动等于完整法律权益。\n\n凭证交付\n交付记录已确认\n当前可核余额\n待核实\n网络与合约\n待核实\n法定权益对账\n待核实\n锁定安排\n以项目文件为准\n转让限制\n待核实，以有效权益文件为准\n关联收益与偿还\n\n收益参与分配 · 可领取 →\n\n下一步\n\n查看来源订单 →\n\n查看文件与披露 →\n\n联系客户支持\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/v/harbor/investments?tab=holdings"
+        },
+        {
+          "text": "收益参与分配 · 可领取 →",
+          "href": "/v/harbor/investments/returns/S02-INCOME-v"
+        },
+        {
+          "text": "查看来源订单 →",
+          "href": "/v/harbor/investments/orders/mock-S02-ORDER-v"
+        },
+        {
+          "text": "查看文件与披露 →",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "联系客户支持",
+          "href": "/v/harbor/support?order=mock-S02-ORDER-v"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-income",
+      "url": "http://127.0.0.1:50943/v/harbor/investments?tab=returns",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n0.00 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\n城市住宅收益参与计划\n\n投资者领取 · 待核实\n\n10.00 U\n可领取\n查看分配详情 →\n债权本金偿还\n\n暂无本金偿还记录。\n\n预计收益不等于应付金额，可领取不等于已到账。请以有效合同、分配依据和实际付款凭证为准。\n\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/v/harbor/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/v/harbor/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/v/harbor/investments?tab=returns"
+        },
+        {
+          "text": "查看分配详情 →",
+          "href": "/v/harbor/investments/returns/S02-INCOME-v"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-claim-detail",
+      "url": "http://127.0.0.1:50943/v/harbor/investments/returns/S02-INCOME-v",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n收益与本金\n/\n分配详情\n\n城市住宅收益参与计划\n\n收益参与分配\n\n可领取\n\n分配金额\n权益类型\n收益参与权\n收益期间\n待核实\n权益登记基准日\n待核实\n应付日或计划日\n待核实\n毛额\n10.00 U\n扣项\n0.00 U\n净应付\n10.00 U\n已备付\n10.00 U\n可领取\n10.00 U\n已支付\n0.00 U\n未支付\n10.00 U\n支付方式\n投资者领取\n\n分配以实际合法可分配金额与有效持有人份额为依据，历史收入不等于应付收益。\n\n当前待办\n领取收益查询原记录或联系支持\n关联记录\n\n查看持仓 →\n\n查看来源订单 →\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/v/harbor/investments?tab=returns"
+        },
+        {
+          "text": "领取收益",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "查询原记录或联系支持",
+          "href": "/v/harbor/support?order=mock-S02-ORDER-v"
+        },
+        {
+          "text": "查看持仓 →",
+          "href": "/v/harbor/investments/holdings/mock-S02-ORDER-v"
+        },
+        {
+          "text": "查看来源订单 →",
+          "href": "/v/harbor/investments/orders/mock-S02-ORDER-v"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-messages",
+      "url": "http://127.0.0.1:50943/v/harbor/messages",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMESSAGES\n\n消息与通知\n\n订单、工单、收益及项目资料更新按当前账户和渠道显示。\n\n订单 · 未读\n\n认购订单状态\n\n已完成\n\n城市住宅收益参与计划 · 更新于 2026-12-02\n查看消息 →\n\n收益 · 未读\n\n收益参与分配状态\n\n可领取 ·\n\n城市住宅收益参与计划 · 更新于 2026-12-02\n查看消息 →\n!\n已读标记只影响消息展示，不构成电子签署、法定送达或原业务状态变更。\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "查看消息 →",
+          "href": "/v/harbor/messages/order%3Amock-S02-ORDER-v"
+        },
+        {
+          "text": "查看消息 →",
+          "href": "/v/harbor/messages/distribution%3AS02-INCOME-v"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "v-tickets",
+      "url": "http://127.0.0.1:50943/v/harbor/account/tickets",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ns02@example.test · 海岚资产\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n我的工单\n\n处理状态只反映客服沟通，不修改原订单、付款或登记结果。\n\n提交工单\n\n当前账户暂无咨询记录。\n\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "浏览投资机会 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "账户概览",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "基本资料",
+          "href": "/v/harbor/account/profile"
+        },
+        {
+          "text": "身份认证",
+          "href": "/v/harbor/account/kyc"
+        },
+        {
+          "text": "钱包管理",
+          "href": "/v/harbor/account/wallets"
+        },
+        {
+          "text": "账户安全",
+          "href": "/v/harbor/account/security"
+        },
+        {
+          "text": "我的工单",
+          "href": "/v/harbor/account/tickets"
+        },
+        {
+          "text": "提交工单",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "issuer-home-1280",
+      "url": "http://127.0.0.1:50943/issuer",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n2026/12/2\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n2\n2 项已 Ready · 100%\n进行中 Offering\n2\n共 2 个发行期次\n已确认到账\n0\nU · 已完成最终匹配\n有效持有人\n0\n0 项差异待处理\n发行运营概览\n与“已确认到账”使用同一付款数据源\n暂无确认到账数据\n\n付款完成最终匹配后，此处才会按真实业务记录生成图表；当前不会展示示例数值。\n\n需要关注\n0\n暂无运营待办\n\n当前没有异常订单、处理中 Token 或待注资收益批次。\n\n最近动态\n全部记录\n确认 Offering 并预留容量\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:51\n创建 Offering 草稿\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n未通过\n2026-12-2 13:22:48",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "新建 Offering",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "全部记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-readiness-1280",
+      "url": "http://127.0.0.1:50943/issuance-readiness/OFF-3001",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已发布\n\n发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重新检查七组条件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "确认并发起发行",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "返回 Offering 详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "v-home-1280",
+      "url": "http://127.0.0.1:50943/v/harbor",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nREAL WORLD ASSETS\n\n探索本企业的资产项目\n\n查看本企业公开项目及待开放的资产类型。\n\n浏览项目\n→\n配图仅作示意；实际项目情况以正式披露为准。\n!\n部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。\n按底层资产浏览\n全部资产\n房地产\n\nPROJECTS\n\n当前公开项目\n\n以下项目属于当前企业渠道。\n\n查看全部 →\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\n\nASSET PREVIEW\n\n待开放资产类型\n\n以下为资产方向预览，尚无可认购项目或有效报价。\n\n房地产\n写字楼\nASSET PREVIEW\n资产类型示意\n即将开放\n写字楼收益参与展示案例\n\n房地产 / 写字楼 · 收益参与权 · 中国 · 上海\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n商铺\nASSET PREVIEW\n资产类型示意\n即将开放\n商业铺位收益参与展示案例\n\n房地产 / 商铺 · 收益参与权 · 中国 · 杭州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n工业园/仓储物流\nASSET PREVIEW\n资产类型示意\n即将开放\n工业园仓储物流展示案例\n\n房地产 / 工业园/仓储物流 · 收益参与权 · 中国 · 苏州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n◇\n底层资产\n\n查看资产信息与披露资料\n\n✓\n权益说明\n\n以有效项目文件为准\n\n◌\n风险提示\n\n投资可能导致本金损失\n\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "浏览项目 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "全部资产",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "房地产",
+          "href": "/v/harbor/opportunities?category=%E6%88%BF%E5%9C%B0%E4%BA%A7"
+        },
+        {
+          "text": "查看全部 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "房地产写字楼ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "写字楼收益参与展示案例",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "房地产商铺ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "商业铺位收益参与展示案例",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "房地产工业园/仓储物流ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "工业园仓储物流展示案例",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-home-1280",
+      "url": "http://127.0.0.1:50943/m",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nREAL WORLD ASSETS\n\n浏览不同企业的资产项目\n\n按发行企业、资产类型与投资者权益比较公开项目。\n\n浏览项目\n→\n配图仅作示意；实际项目情况以正式披露为准。\n!\n部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。\n按底层资产浏览\n全部资产\n房地产\n企业借款\n\nPROJECTS\n\n不同企业的公开项目\n\n比较发行企业、底层资产与权益安排。\n\n查看全部 →\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n发行企业 · 海岚资产\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\n配图仅作示意\n认购中\n企业借款债权投资计划\n\n发行企业 · 杉衡资本\n\n企业借款 / 企业借款债权 · 债权 · 中国 · 深圳\n\n披露最低认购额\n500.00 U\n单价 50.00 U / 投资份额\n核心回报指标\n合同固定年利率 12% · 非保证兑付\n\n期限 / 分配\n12 个月 · 按月付息 · 合同固定年利率 12%（非保证兑付）\n\n查看项目详情\n→\n◇\n底层资产\n\n查看资产信息与披露资料\n\n✓\n权益说明\n\n以有效项目文件为准\n\n◌\n风险提示\n\n投资可能导致本金损失\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "浏览项目 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "全部资产",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "房地产",
+          "href": "/m/opportunities?category=%E6%88%BF%E5%9C%B0%E4%BA%A7"
+        },
+        {
+          "text": "企业借款",
+          "href": "/m/opportunities?category=%E4%BC%81%E4%B8%9A%E5%80%9F%E6%AC%BE"
+        },
+        {
+          "text": "查看全部 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "企业借款债权投资计划",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-detail-1280",
+      "url": "http://127.0.0.1:50943/m/opportunities/residence-01",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n首页\n/\n投资机会\n/\n城市住宅收益参与计划\n\nPROJECT DETAILS\n\n城市住宅收益参与计划\n\n发行企业 · 海岚资产 ↗\n\n认购中\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n收益按合同及实际可分配金额确定\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n待正式披露\n\n住宅形态\n待正式披露\n住宅套数\n待披露\n所在地区\n中国 · 上海\n建筑面积\n待正式披露\n使用状态\n待正式披露\n权利性质与权利人关系\n以获准披露的资产文件为准\n估值日期与依据\n待披露；不用于计算收益\n底层资产版本：v1.0\n投资者权益与收益安排\n\n下面四项分别说明：投资什么项目、取得多少份额、支付多少认购金额、获得什么合同权益。\n\n项目\n城市住宅收益参与计划\n发行企业 海岚资产\n投资份额\n10 份起\n每份 100.00 U\n认购金额\n1,000.00 U 起\n认购金额，费用以项目文件为准\n取得的合同权益\n收益参与权\n以有效合同、法定登记与披露文件为准\n\n份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。\n\n权益类型\n收益参与权\n参与比例\n每 份额 对应合同约定的参与份额\n收益来源\n核实后的资产净收益\n分配依据\n实际收入扣除合同约定成本后核实\n参与期限\n以权益文件为准\n分配频率\n按合同约定；不保证分配\n收益责任主体\n以权益文件为准\n权益条款版本：v1.0\n发行与认购\n项目状态\n认购中\n公开上架\n当前渠道可见\n认购开始 · UTC+8\n2026-11-24\n认购截止 · UTC+8\n2027-02-28\n发行容量\n500 份\n可售容量\n480 份\n每份价格\n100.00 U\n最低认购额\n1,000.00 U\n项目披露版本：v1.0 · 资产估值不等于募集额\n海\n发行企业\n海岚资产\n\n企业认证不代表资产安全或收益担保。\n\n查看企业信息 →\n法律文件与风险\n\n正式文件原件尚未提供，暂不可查看或下载。\n\n当前暂无可核对的正式文件原件。\n\n!\n资产经营结果和可分配金额可能波动；估值及历史收入不等于投资收益。\n\nINVESTMENT TERMS\n\n认购信息\n认购中\n最低认购额\n1,000.00 U\n期限 / 分配\n按合同约定；不保证分配\n收益来源\n核实后的资产净收益\n分配周期\n按合同约定；不保证分配\n参与比例\n每 Token 对应合同约定的参与份额\n\n请核对项目条件与文件后继续。\n\n了解认购流程\n→\n\n确认金额 → 阅读文件 → 付款状态 → 查看进度\n请以页面实际服务状态为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "海岚资产 ↗",
+          "href": "/m/issuers/harbor?from=%2Fm%2Fopportunities%2Fresidence-01"
+        },
+        {
+          "text": "资产概览",
+          "href": "#overview"
+        },
+        {
+          "text": "权益与收益",
+          "href": "#rights"
+        },
+        {
+          "text": "发行与认购",
+          "href": "#offering"
+        },
+        {
+          "text": "发行企业",
+          "href": "#issuer"
+        },
+        {
+          "text": "法律文件与风险",
+          "href": "#documents"
+        },
+        {
+          "text": "查看企业信息 →",
+          "href": "/m/issuers/harbor?from=%2Fm%2Fopportunities%2Fresidence-01"
+        },
+        {
+          "text": "了解认购流程 →",
+          "href": "/m/subscribe/residence-01/quote"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-orders-1280",
+      "url": "http://127.0.0.1:50943/m/investments?tab=orders",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n\n海岚资产\n\n城市住宅收益参与计划\n\n订单编号 8XQ8EY · 创建于 2026/12/2 13:44:18\n\n10 份\n1,000.00 U\n已完成\n查看订单详情 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/m/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查看订单详情 →",
+          "href": "/m/investments/orders/mock-S02-ORDER-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-income-1280",
+      "url": "http://127.0.0.1:50943/m/investments?tab=returns",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n0.00 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\n城市住宅收益参与计划\n\n投资者领取 · 待核实\n\n10.00 U\n可领取\n查看分配详情 →\n债权本金偿还\n\n暂无本金偿还记录。\n\n预计收益不等于应付金额，可领取不等于已到账。请以有效合同、分配依据和实际付款凭证为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/m/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查看分配详情 →",
+          "href": "/m/investments/returns/S02-INCOME-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-disclosures-1280",
+      "url": "http://127.0.0.1:50943/m/disclosures",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nDISCLOSURES\n\n公告与披露文件\n\n仅展示有发布来源的公开资料；文件名称与版本不等于文件原件。\n\n项目公告\n\n当前暂无已发布公告。\n\n法律与风险文件\n\n当前暂无可访问的已发布文件信息。正式文件原件尚未提供。\n\n!\n文件须经原发布版本与访问权限核验后方可查看或下载；阅读不构成有效签署。\n返回投资机会 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "返回投资机会 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "issuer-home-1920",
+      "url": "http://127.0.0.1:50943/issuer",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n工作台首页\n2026/12/2\n早上好，北京朝阳城市资产管理有限公司\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n资产总数\n2\n2 项已 Ready · 100%\n进行中 Offering\n2\n共 2 个发行期次\n已确认到账\n0\nU · 已完成最终匹配\n有效持有人\n0\n0 项差异待处理\n发行运营概览\n与“已确认到账”使用同一付款数据源\n暂无确认到账数据\n\n付款完成最终匹配后，此处才会按真实业务记录生成图表；当前不会展示示例数值。\n\n需要关注\n0\n暂无运营待办\n\n当前没有异常订单、处理中 Token 或待注资收益批次。\n\n最近动态\n全部记录\n确认 Offering 并预留容量\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:51\n创建 Offering 草稿\n资产与发行 · OFF-3002\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n成功\n2026-12-2 13:22:49\n运行权益结构检查\n资产与发行 · INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n未通过\n2026-12-2 13:22:48",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "新建 Offering",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "全部记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "issuer-readiness-1920",
+      "url": "http://127.0.0.1:50943/issuance-readiness/OFF-3001",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已发布\n\n发行确认将固定资产、权益、项目、钱包和文件版本。交易与资金服务暂未开放；当前记录不能作为真实发行或收款凭证。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "权益结构",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "发行管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重新检查七组条件",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "确认并发起发行",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "返回 Offering 详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "v-home-1920",
+      "url": "http://127.0.0.1:50943/v/harbor",
+      "title": "RWA Invest · 投资机会",
+      "text": "海\n海岚资产\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nREAL WORLD ASSETS\n\n探索本企业的资产项目\n\n查看本企业公开项目及待开放的资产类型。\n\n浏览项目\n→\n配图仅作示意；实际项目情况以正式披露为准。\n!\n部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。\n按底层资产浏览\n全部资产\n房地产\n\nPROJECTS\n\n当前公开项目\n\n以下项目属于当前企业渠道。\n\n查看全部 →\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\n\nASSET PREVIEW\n\n待开放资产类型\n\n以下为资产方向预览，尚无可认购项目或有效报价。\n\n房地产\n写字楼\nASSET PREVIEW\n资产类型示意\n即将开放\n写字楼收益参与展示案例\n\n房地产 / 写字楼 · 收益参与权 · 中国 · 上海\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n商铺\nASSET PREVIEW\n资产类型示意\n即将开放\n商业铺位收益参与展示案例\n\n房地产 / 商铺 · 收益参与权 · 中国 · 杭州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n房地产\n工业园/仓储物流\nASSET PREVIEW\n资产类型示意\n即将开放\n工业园仓储物流展示案例\n\n房地产 / 工业园/仓储物流 · 收益参与权 · 中国 · 苏州\n\n尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。\n\n了解资产类型\n→\n◇\n底层资产\n\n查看资产信息与披露资料\n\n✓\n权益说明\n\n以有效项目文件为准\n\n◌\n风险提示\n\n投资可能导致本金损失\n\n海岚资产\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "海海岚资产",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "首页",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "投资机会",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/v/harbor/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "消息",
+          "href": "/v/harbor/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/v/harbor/account"
+        },
+        {
+          "text": "浏览项目 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "全部资产",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "房地产",
+          "href": "/v/harbor/opportunities?category=%E6%88%BF%E5%9C%B0%E4%BA%A7"
+        },
+        {
+          "text": "查看全部 →",
+          "href": "/v/harbor/opportunities"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/v/harbor/opportunities/residence-01"
+        },
+        {
+          "text": "房地产写字楼ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "写字楼收益参与展示案例",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/office-01"
+        },
+        {
+          "text": "房地产商铺ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "商业铺位收益参与展示案例",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/shop-01"
+        },
+        {
+          "text": "房地产工业园/仓储物流ASSET PREVIEW资产类型示意即将开放",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "工业园仓储物流展示案例",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "了解资产类型 →",
+          "href": "/v/harbor/opportunities/industrial-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/v/harbor/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/v/harbor/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/v/harbor/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/v/harbor/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-home-1920",
+      "url": "http://127.0.0.1:50943/m",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nREAL WORLD ASSETS\n\n浏览不同企业的资产项目\n\n按发行企业、资产类型与投资者权益比较公开项目。\n\n浏览项目\n→\n配图仅作示意；实际项目情况以正式披露为准。\n!\n部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。\n按底层资产浏览\n全部资产\n房地产\n企业借款\n\nPROJECTS\n\n不同企业的公开项目\n\n比较发行企业、底层资产与权益安排。\n\n查看全部 →\n配图仅作示意\n认购中\n城市住宅收益参与计划\n\n发行企业 · 海岚资产\n\n房地产 / 住宅物业 · 收益参与权 · 中国 · 上海\n\n披露最低认购额\n1,000.00 U\n单价 100.00 U / 投资份额\n核心回报指标\n收益按合同及实际可分配金额确定\n\n期限 / 分配\n按合同约定；不保证分配 · 收益来源 核实后的资产净收益\n\n查看项目详情\n→\n配图仅作示意\n认购中\n企业借款债权投资计划\n\n发行企业 · 杉衡资本\n\n企业借款 / 企业借款债权 · 债权 · 中国 · 深圳\n\n披露最低认购额\n500.00 U\n单价 50.00 U / 投资份额\n核心回报指标\n合同固定年利率 12% · 非保证兑付\n\n期限 / 分配\n12 个月 · 按月付息 · 合同固定年利率 12%（非保证兑付）\n\n查看项目详情\n→\n◇\n底层资产\n\n查看资产信息与披露资料\n\n✓\n权益说明\n\n以有效项目文件为准\n\n◌\n风险提示\n\n投资可能导致本金损失\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "浏览项目 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "全部资产",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "房地产",
+          "href": "/m/opportunities?category=%E6%88%BF%E5%9C%B0%E4%BA%A7"
+        },
+        {
+          "text": "企业借款",
+          "href": "/m/opportunities?category=%E4%BC%81%E4%B8%9A%E5%80%9F%E6%AC%BE"
+        },
+        {
+          "text": "查看全部 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "城市住宅收益参与计划",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/m/opportunities/residence-01"
+        },
+        {
+          "text": "配图仅作示意认购中",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "企业借款债权投资计划",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "查看项目详情 →",
+          "href": "/m/opportunities/debt-01"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-detail-1920",
+      "url": "http://127.0.0.1:50943/m/opportunities/residence-01",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n首页\n/\n投资机会\n/\n城市住宅收益参与计划\n\nPROJECT DETAILS\n\n城市住宅收益参与计划\n\n发行企业 · 海岚资产 ↗\n\n认购中\n配图仅作示意\n底层资产\n房地产 · 住宅物业\n投资者取得的权益\n收益参与权\n最低认购额\n1,000.00 U\n核心投资回报指标\n收益按合同及实际可分配金额确定\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n待正式披露\n\n住宅形态\n待正式披露\n住宅套数\n待披露\n所在地区\n中国 · 上海\n建筑面积\n待正式披露\n使用状态\n待正式披露\n权利性质与权利人关系\n以获准披露的资产文件为准\n估值日期与依据\n待披露；不用于计算收益\n底层资产版本：v1.0\n投资者权益与收益安排\n\n下面四项分别说明：投资什么项目、取得多少份额、支付多少认购金额、获得什么合同权益。\n\n项目\n城市住宅收益参与计划\n发行企业 海岚资产\n投资份额\n10 份起\n每份 100.00 U\n认购金额\n1,000.00 U 起\n认购金额，费用以项目文件为准\n取得的合同权益\n收益参与权\n以有效合同、法定登记与披露文件为准\n\n份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。\n\n权益类型\n收益参与权\n参与比例\n每 份额 对应合同约定的参与份额\n收益来源\n核实后的资产净收益\n分配依据\n实际收入扣除合同约定成本后核实\n参与期限\n以权益文件为准\n分配频率\n按合同约定；不保证分配\n收益责任主体\n以权益文件为准\n权益条款版本：v1.0\n发行与认购\n项目状态\n认购中\n公开上架\n当前渠道可见\n认购开始 · UTC+8\n2026-11-24\n认购截止 · UTC+8\n2027-02-28\n发行容量\n500 份\n可售容量\n480 份\n每份价格\n100.00 U\n最低认购额\n1,000.00 U\n项目披露版本：v1.0 · 资产估值不等于募集额\n海\n发行企业\n海岚资产\n\n企业认证不代表资产安全或收益担保。\n\n查看企业信息 →\n法律文件与风险\n\n正式文件原件尚未提供，暂不可查看或下载。\n\n当前暂无可核对的正式文件原件。\n\n!\n资产经营结果和可分配金额可能波动；估值及历史收入不等于投资收益。\n\nINVESTMENT TERMS\n\n认购信息\n认购中\n最低认购额\n1,000.00 U\n期限 / 分配\n按合同约定；不保证分配\n收益来源\n核实后的资产净收益\n分配周期\n按合同约定；不保证分配\n参与比例\n每 Token 对应合同约定的参与份额\n\n请核对项目条件与文件后继续。\n\n了解认购流程\n→\n\n确认金额 → 阅读文件 → 付款状态 → 查看进度\n请以页面实际服务状态为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "海岚资产 ↗",
+          "href": "/m/issuers/harbor?from=%2Fm%2Fopportunities%2Fresidence-01"
+        },
+        {
+          "text": "资产概览",
+          "href": "#overview"
+        },
+        {
+          "text": "权益与收益",
+          "href": "#rights"
+        },
+        {
+          "text": "发行与认购",
+          "href": "#offering"
+        },
+        {
+          "text": "发行企业",
+          "href": "#issuer"
+        },
+        {
+          "text": "法律文件与风险",
+          "href": "#documents"
+        },
+        {
+          "text": "查看企业信息 →",
+          "href": "/m/issuers/harbor?from=%2Fm%2Fopportunities%2Fresidence-01"
+        },
+        {
+          "text": "了解认购流程 →",
+          "href": "/m/subscribe/residence-01/quote"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-orders-1920",
+      "url": "http://127.0.0.1:50943/m/investments?tab=orders",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n\n海岚资产\n\n城市住宅收益参与计划\n\n订单编号 8XQ8EY · 创建于 2026/12/2 13:44:18\n\n10 份\n1,000.00 U\n已完成\n查看订单详情 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/m/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查看订单详情 →",
+          "href": "/m/investments/orders/mock-S02-ORDER-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-income-1920",
+      "url": "http://127.0.0.1:50943/m/investments?tab=returns",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ns02@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n0.00 U\n\n不含本金偿还\n\n已偿本金\n0.00 U\n\n独立于投资收益\n\n收益分配\n\n收益参与分配\n\n城市住宅收益参与计划\n\n投资者领取 · 待核实\n\n10.00 U\n可领取\n查看分配详情 →\n债权本金偿还\n\n暂无本金偿还记录。\n\n预计收益不等于应付金额，可领取不等于已到账。请以有效合同、分配依据和实际付款凭证为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "认购订单",
+          "href": "/m/investments?tab=orders"
+        },
+        {
+          "text": "我的持仓",
+          "href": "/m/investments?tab=holdings"
+        },
+        {
+          "text": "收益与本金",
+          "href": "/m/investments?tab=returns"
+        },
+        {
+          "text": "查看分配详情 →",
+          "href": "/m/investments/returns/S02-INCOME-m"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "m-disclosures-1920",
+      "url": "http://127.0.0.1:50943/m/disclosures",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nDISCLOSURES\n\n公告与披露文件\n\n仅展示有发布来源的公开资料；文件名称与版本不等于文件原件。\n\n项目公告\n\n当前暂无已发布公告。\n\n法律与风险文件\n\n当前暂无可访问的已发布文件信息。正式文件原件尚未提供。\n\n!\n文件须经原发布版本与访问权限核验后方可查看或下载；阅读不构成有效签署。\n返回投资机会 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "我的账户",
+          "href": "/m/account"
+        },
+        {
+          "text": "返回投资机会 →",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/assets"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/company"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/portal"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/issuance-readiness/OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/issuance-readiness/OFF-3002"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/offerings/OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/revenue"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/reports"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/opportunities"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/opportunities/residence-01"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/issuers/harbor"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/account"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/support"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/messages"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/disclosures"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/disclosures/residence-01/0"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/opportunities"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/opportunities/residence-01"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/issuers/harbor"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/account"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/support"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/messages"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/disclosures"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/disclosures/residence-01/0"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/cedar/opportunities/debt-01"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/opportunities/office-01"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/subscribe/residence-01/quote"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/subscribe/residence-01/documents"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/subscribe/residence-01/payment"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/subscribe/residence-01/progress"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/account/kyc"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/account/wallets"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments?tab=orders"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments/orders/mock-S02-ORDER-m"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments?tab=holdings"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments/holdings/mock-S02-ORDER-m"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments?tab=returns"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments/returns/S02-INCOME-m"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/messages"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/account/tickets"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/account/kyc"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/account/wallets"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/investments?tab=orders"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/investments/orders/mock-S02-ORDER-v"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/investments?tab=holdings"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/investments/holdings/mock-S02-ORDER-v"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/investments?tab=returns"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/investments/returns/S02-INCOME-v"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/messages"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor/account/tickets"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/issuance-readiness/OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/opportunities/residence-01"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments?tab=orders"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments?tab=returns"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/disclosures"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/issuer"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/issuance-readiness/OFF-3001"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/v/harbor"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/opportunities/residence-01"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments?tab=orders"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/investments?tab=returns"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:50943/m/disclosures"
+    }
+  ],
+  "externalRequests": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+  ],
+  "scope": "S02 changed pages, page-state fixtures; not S04 or production service validation"
+}

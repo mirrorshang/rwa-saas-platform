@@ -47,7 +47,7 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     const terms: [string,string][] = right.terms.map((item: unknown) => { const row = object(item); if (!row) throw new Error('权益条款无效'); const label = requiredText(row, 'label'); const value = requiredText(row, 'value'); return [label, label === '参与比例' && /^\d+(?:\.\d+)?$/.test(value) ? `${value}%` : value]; });
     const normalizedTerms = [pair('投资者法律权利', right.description), pair('每 Token 权益映射', right.tokenMapping), ...terms].filter((item): item is [string,string] => item !== null);
     if (type === '债权') normalizedTerms.push(...[pair('合同固定年利率', typeof right.contractFixedAnnualRatePercent === 'number' ? `${right.contractFixedAnnualRatePercent}%（非保证兑付）` : kind === '合同固定年利率' ? `${returned.minPercent}%（非保证兑付）` : null)].filter((item): item is [string,string] => item !== null));
-    const documents = dto.documents.map((item: unknown) => { const row = object(item); if (!row || !Number.isSafeInteger(row.version) || (row.version as number) <= 0) throw new Error('公开文件版本无效'); if (row.visibility !== '公开' || (row.status !== undefined && row.status !== '可引用')) throw new Error('文件未授权公开'); const sourceName = requiredText(row, 'name'); return { id: requiredText(row, 'id'), name: sourceName.startsWith('DEMO_') ? `示例文件：${sourceName.slice(5).replaceAll('_', ' ')}` : sourceName, category: requiredText(row, 'category'), source: requiredText(row, 'source'), version: `v${row.version}` }; });
+    const documents = dto.documents.map((item: unknown) => { const row = object(item); if (!row || !Number.isSafeInteger(row.version) || (row.version as number) <= 0) throw new Error('公开文件版本无效'); if (row.visibility !== '公开' || row.status !== '可引用') throw new Error('文件未授权公开'); return { id: requiredText(row, 'id'), name: requiredText(row, 'name'), category: requiredText(row, 'category'), source: requiredText(row, 'source'), version: `v${row.version}`, status: '可引用', visibility: '公开' }; });
     if (!documents.some(d => d.source === 'Instrument' && d.category === '核心协议') || !documents.some(d => d.source === 'Offering' && d.category === '发行披露')) throw new Error('缺少公开权益或发行文件');
     const returnLine = kind === '未提供' ? '未提供预期年化' : `${kind} ${returned.minPercent}${typeof returned.maxPercent === 'number' ? `–${returned.maxPercent}` : ''}% · ${kind === '合同固定年利率' ? '非保证兑付' : '非承诺'}`;
     const spv = object(dto.spv);
@@ -55,6 +55,17 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
       const allowedRoles = ['底层资产持有人', '权益发行主体', '偿付主体', '收益责任主体'];
       if (!Array.isArray(spv.roles) || !spv.roles.length || spv.roles.some(role => typeof role !== 'string' || !allowedRoles.includes(role)) || new Set(spv.roles).size !== spv.roles.length || spv.role !== spv.roles[0]) throw new Error('SPV 角色无效');
     }
+    const issuerName = requiredText(issuer, 'legalName');
+    const legalIssuer = requiredText(right, 'legalIssuer');
+    const roles = spv ? Array.isArray(spv.roles) ? spv.roles as string[] : [requiredText(spv, 'role')] : [];
+    const spvName = spv ? requiredText(spv, 'legalName') : null;
+    if (spv) { requiredText(spv, 'assetRelationship'); requiredText(spv, 'issuerRelationship'); }
+    const expectedIssuer = roles.includes('权益发行主体') ? spvName : issuerName;
+    if (legalIssuer !== expectedIssuer) throw new Error('权益法律发行主体与发行企业或 SPV 角色不一致');
+    if (roles.includes('收益责任主体') && type !== '收益参与权') throw new Error('SPV 收益责任主体与权益类型不一致');
+    if (roles.includes('偿付主体') && type !== '债权') throw new Error('SPV 偿付主体与权益类型不一致');
+    if ((roles.includes('收益责任主体') || roles.includes('偿付主体')) && requiredText(right, 'responsibleParty') !== spvName)
+      throw new Error('权益责任主体与 SPV 法律角色不一致');
     const schedule = object(right.schedule);
     const approvedListing = localListingDecisions ? locallyListedOnM(id, localListingDecisions) : channels.mListingApproved === true && approvedMListingIds.includes(id);
     return {

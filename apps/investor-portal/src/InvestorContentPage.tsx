@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { activeAccount } from './account.ts';
 import { offerings } from './data.ts';
 import { basePath, type Channel } from './domain.ts';
 import { allowedContentOfferings, announcements, messageReadKey, messagesFor } from './investorContent.ts';
-import { mockDocumentText, samplePublishedRightsText } from './legalDocs.ts';
+import { FILE_UNAVAILABLE, loadAuthorizedFile } from './authorizedFile.ts';
 import { readAllDistributions } from './postInvestment.ts';
 import { readAllOrders } from './subscription.ts';
 import { readAllTickets } from './tickets.ts';
@@ -13,7 +13,6 @@ const publicText = (value:string) => value.replaceAll('前端 Mock 演示内容'
 const publicFileSource = (value?:string) => ({ Asset: '资产资料', Instrument: '权益文件', Offering: '发行文件' })[value as 'Asset'|'Instrument'|'Offering'] || '来源待核实';
 const offeringTitle = (id?:string) => id ? offerings.find(item => item.id === id)?.title || '项目信息待核实' : '账户通知';
 const docUrl = (channel:Channel,offeringId:string,index:number) => basePath(channel)+'/disclosures/'+offeringId+'/'+index;
-const noticeUrl = (channel:Channel,id:string) => basePath(channel)+'/disclosures/announcements/'+id;
 const messageUrl = (channel:Channel,id:string) => basePath(channel)+'/messages/'+encodeURIComponent(id);
 
 export function MessagesPage({channel,noListings=false}:{channel:Channel;noListings?:boolean}) {
@@ -37,32 +36,27 @@ export function MessageDetailPage({channel,id,noListings=false}:{channel:Channel
 export function DisclosuresPage({channel,noListings=false}:{channel:Channel;noListings?:boolean}) {
   const root=basePath(channel),account=activeAccount(channel);
   const visible=allowedContentOfferings(offerings,channel,account,readAllOrders(),noListings);
-  const ids=new Set(visible.map(item=>item.id));
-  const notices=announcements.filter(item=>ids.has(item.offeringId));
-  return <main className="container inner-page"><div className="page-head"><div><p className="eyebrow">DISCLOSURES</p><h1>公告与披露文件</h1><p>仅展示当前渠道公开或本人历史订单可访问的示例资料；版本单独保留。</p></div></div><section className="content-panel"><h2>项目公告</h2>{notices.length?<div className="disclosure-list">{notices.map(item=><div key={item.id}><div><strong>{publicText(item.title)}</strong><small>{offeringTitle(item.offeringId)} · {publicText(item.version)} · 发布 {item.publishedAt}</small></div><a className="text-link" href={noticeUrl(channel,item.id)}>查看公告 →</a></div>)}</div>:<p>当前渠道暂无可访问的项目公告。</p>}</section><section className="content-panel"><h2>法律与风险文件</h2>{visible.length?<div className="disclosure-list">{visible.flatMap(offering=>offering.documents.map((document,index)=><div key={offering.id+':'+index}><div><strong>{offering.title} · {document.name}</strong><small>{publicText(document.version)} · 当前渠道可查看 · 文件版本单独保留</small></div><a className="text-link" href={docUrl(channel,offering.id,index)}>查看文件 →</a></div>))}</div>:<p>当前渠道暂无可访问的示例文件。</p>}</section><div className="notice"><span>!</span>演示文档不是经审核的法律或财务文件；未披露的财务与收益报告不以空白数据推断。</div><a className="text-link" href={root+'/opportunities'}>返回投资机会 →</a></main>;
+  const published=visible.filter(item=>!!item.sourcePublicationId);
+  const files=published.flatMap(offering=>offering.documents.map((document,index)=>({offering,document,index})));
+  return <main className="container inner-page"><div className="page-head"><div><p className="eyebrow">DISCLOSURES</p><h1>公告与披露文件</h1><p>仅展示有发布来源的公开资料；文件名称与版本不等于文件原件。</p></div></div><section className="content-panel"><h2>项目公告</h2><p>当前渠道暂无可访问的已发布公告。</p></section><section className="content-panel"><h2>法律与风险文件</h2>{files.length?<div className="disclosure-list">{files.map(({offering,document,index})=><div key={offering.id+':'+index}><div><strong>{offering.title} · {document.category || '披露文件'}（原件待核验）</strong><small>{publicText(document.version)} · {FILE_UNAVAILABLE}</small></div><a className="text-link" href={docUrl(channel,offering.id,index)}>查看文件信息 →</a></div>)}</div>:<p>当前暂无可访问的已发布文件信息。</p>}</section><div className="notice"><span>!</span>文件须经原发布版本与访问权限核验后方可查看或下载；阅读不构成有效签署。</div><a className="text-link" href={root+'/opportunities'}>返回投资机会 →</a></main>;
 }
 
 export function DisclosureDocumentPage({channel,offeringId,index,noListings=false}:{channel:Channel;offeringId:string;index:number;noListings?:boolean}) {
   const root=basePath(channel),account=activeAccount(channel);
   const offering=allowedContentOfferings(offerings,channel,account,readAllOrders(),noListings).find(item=>item.id===offeringId);
   const document=offering?.documents[index];
+  const [file,setFile]=useState<{url:string;name:string}|null>(null);
+  const [loading,setLoading]=useState(false);
+  const [error,setError]=useState('');
+  useEffect(()=>()=>{if(file) URL.revokeObjectURL(file.url);},[file]);
   if(!offering||!document) return <main className="container inner-page"><div className="empty"><h1>文件不可访问</h1><p>文件不存在，或当前渠道及账户无权查看。</p><a className="button button-secondary" href={root+'/disclosures'}>返回公告与披露</a></div></main>;
-   if(offering.sourcePublicationId) {
-     const isRights = document.source === 'Instrument' && document.category === '核心协议';
-     const lines = isRights ? samplePublishedRightsText(offering, document.version) : [];
-     const filename = (offering.title+'-示例权益说明-'+document.version).replace(/[\\/:*?"<>|]/g,'_')+'.txt';
-     const download = 'data:text/plain;charset=utf-8,'+encodeURIComponent(lines.join('\n\n'));
-     return <main className="container inner-page"><div className="breadcrumb"><a href={root+'/disclosures'}>公告与披露</a><span>/</span><span>文件详情</span></div><section className="content-panel disclosure-detail"><p className="eyebrow">DISCLOSURE RECORD</p><h1>{document.name}</h1><p>{offering.title} · {publicText(document.version)}</p><div className="info-grid"><div><small>文件来源</small><strong>{publicFileSource(document.source)}</strong></div><div><small>当前可查看内容</small><strong>{isRights ? '示例权益说明正文' : '文件名称与版本'}</strong></div></div>{isRights && <><h2>示例权益说明正文</h2>{lines.map((line,i)=><p key={i}>{line}</p>)}<a className="button button-secondary" href={download} download={filename}>下载示例说明文本</a></>}<div className="notice"><span>!</span>{isRights ? '以上为根据公开摘要生成的示例说明，不是正式法律文件；下载不构成签署。正式文件原件仍须由授权文件服务提供。' : '该示例资料尚未提供文件正文或下载。查看文件信息不构成签署；正式文件须由授权文件服务提供。'}</div></section></main>;
-   }
-  const lines=mockDocumentText(offering,document.name);
-  const filename=offering.title+'-'+document.name+'-'+document.version.replace(/Mock\s*/gi,'').replace(/[^a-zA-Z0-9.-]/g,'')+'.txt';
-  const download='data:text/plain;charset=utf-8,'+encodeURIComponent([publicText(offering.title),publicText(document.name+' · '+document.version),...lines.map(publicText)].join('\n\n'));
-  return <main className="container inner-page"><div className="breadcrumb"><a href={root+'/disclosures'}>公告与披露</a><span>/</span><span>文件详情</span></div><section className="content-panel disclosure-detail"><p className="eyebrow">DOCUMENT</p><h1>{document.name}</h1><p>{offering.title} · {publicText(document.version)}</p>{lines.map((line,i)=><p key={i}>{publicText(line)}</p>)}<div className="notice"><span>!</span>查看或下载仅供演示；阅读不代表有效签署或法定送达。</div><a className="button button-secondary" href={download} download={filename}>下载示例文本</a></section></main>;
+  const check=async()=>{setLoading(true);setError('');const result=await loadAuthorizedFile(offering,document,channel);setLoading(false);if('error' in result){setFile(null);setError(result.error);return;}setFile({url:URL.createObjectURL(result.blob),name:result.name});};
+  return <main className="container inner-page"><div className="breadcrumb"><a href={root+'/disclosures'}>公告与披露</a><span>/</span><span>文件详情</span></div><section className="content-panel disclosure-detail"><p className="eyebrow">DISCLOSURE RECORD</p><h1>{file?.name || '文件原件尚未提供'}</h1><p>{offering.title} · {publicText(document.version)}</p><div className="info-grid"><div><small>文件来源</small><strong>{publicFileSource(document.source)}</strong></div><div><small>原件状态</small><strong>{file?'本次已核验可访问':FILE_UNAVAILABLE}</strong></div></div>{offering.sourcePublicationId&&document.id&&document.status==='可引用'&&document.visibility==='公开'&&<button className="button button-secondary" type="button" disabled={loading} onClick={check}>{loading?'正在核验文件':'核验文件访问'}</button>}{error&&<p className="form-error" role="alert">{error}，请稍后重试或联系项目方核对授权文件。</p>}{file&&<div className="message-actions"><a className="button button-secondary" href={file.url} target="_blank" rel="noopener noreferrer">查看文件</a><a className="button" href={file.url} download={file.name}>下载文件</a></div>}<div className="notice"><span>!</span>只有原发布版本的授权文件可供查看或下载；阅读和下载不构成有效签署。</div></section></main>;
 }
 
 export function AnnouncementDetailPage({channel,id,noListings=false}:{channel:Channel;id:string;noListings?:boolean}) {
   const root=basePath(channel),account=activeAccount(channel),visible=allowedContentOfferings(offerings,channel,account,readAllOrders(),noListings);
-  const notice=announcements.find(item=>item.id===id&&visible.some(offering=>offering.id===item.offeringId));
+  const notice=announcements.find(item=>item.id===id&&visible.some(offering=>offering.id===item.offeringId&&offering.sourcePublicationId));
   if(!notice) return <main className="container inner-page"><div className="empty"><h1>公告不可访问</h1><p>公告不存在，或当前渠道无权查看。</p><a className="button button-secondary" href={root+'/disclosures'}>返回公告与披露</a></div></main>;
   return <main className="container inner-page"><div className="breadcrumb"><a href={root+'/disclosures'}>公告与披露</a><span>/</span><span>公告详情</span></div><section className="content-panel disclosure-detail"><p className="eyebrow">ANNOUNCEMENT</p><h1>{publicText(notice.title)}</h1><p>项目 {offeringTitle(notice.offeringId)} · {publicText(notice.version)} · 发布 {notice.publishedAt}</p><p>{publicText(notice.content)}</p><div className="notice"><span>!</span>本演示公告不包含实际财务或募集结果；版本更新不会覆盖历史文件。</div></section></main>;
 }

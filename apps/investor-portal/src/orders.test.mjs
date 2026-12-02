@@ -19,16 +19,16 @@ test('order list and detail scope stay with account and channel',()=>{
   assert.deepEqual(ownOrders([order],account,m).map(item=>item.id),[order.id]);
   assert.deepEqual(ownOrders([order],other,m),[]);
   assert.deepEqual(ownOrders([order],vAccount,v),[]);
-  assert.equal(orderStatus(order,now),'待付款 · Mock');
-  assert.equal(orderStatus(order,now+16*60_000),'已过期 · Mock');
+  assert.equal(orderStatus(order,now),'待付款');
+  assert.equal(orderStatus(order,now+16*60_000),'已过期');
 });
 
 test('payment failure, rollback, unknown and refund remain distinct facts',()=>{
   const broadcast=beginPayment(order,'payer','receiver',stamp).order;
-  assert.equal(orderStatus(broadcast,now),'付款核对中 · Mock');
-  assert.equal(orderStatus(resolvePayment(broadcast,'unknown',stamp),now),'付款状态待核实 · Mock');
+  assert.equal(orderStatus(broadcast,now),'付款核对中');
+  assert.equal(orderStatus(resolvePayment(broadcast,'unknown',stamp),now),'付款状态待核实');
   const failed=resolvePayment(broadcast,'failed',stamp);
-  assert.equal(orderStatus(failed,now),'付款失败 · Mock');
+  assert.equal(orderStatus(failed,now),'付款失败');
   assert.equal(refundStatus(failed),'无已核实退款事实');
   const rollback=applyDemoOrderScenario(broadcast,'rollback',stamp);
   assert.equal(rollback.payment,'failed');
@@ -37,10 +37,10 @@ test('payment failure, rollback, unknown and refund remain distinct facts',()=>{
   assert.equal(applyDemoOrderScenario(failed,'refund-confirmed',stamp),failed);
   const matched=resolvePayment(broadcast,'matched',stamp);
   const processing=applyDemoOrderScenario(matched,'refund-processing',stamp);
-  assert.equal(orderStatus(processing,now),'退款处理中 · Mock');
+  assert.equal(orderStatus(processing,now),'退款处理中');
   assert.equal(orderComplete(processing),false);
   const confirmed=applyDemoOrderScenario(matched,'refund-confirmed',stamp);
-  assert.equal(orderStatus(confirmed,now),'退款已核实到账 · Mock');
+  assert.equal(orderStatus(confirmed,now),'退款已核实到账');
   assert.equal(confirmed.refundReference,'Mock-REF-order-one');
 });
 

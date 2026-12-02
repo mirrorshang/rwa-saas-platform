@@ -11,12 +11,13 @@ const residence={id:'residence-01',issuerId:'harbor',issuerSlug:'harbor',issuerN
 const mAccount={...newAccount(m,'same@example.test','now','op-m'),kyc:'approved'};
 const otherMAccount={...newAccount(m,'other@example.test','now','op-m2'),kyc:'approved'};
 const vAccount={...newAccount(v,'same@example.test','now','op-v'),kyc:'approved'};
-test('readable legal Mock text keeps rights, risks and non-signature semantics',()=>{
+test('document preview keeps rights, risks and non-signature semantics without a false file claim',()=>{
   for(const document of residence.documents){
     const text=mockDocumentText(residence,document.name).join('\n');
     assert.ok(mockDocumentText(residence,document.name).length>=3);
-    assert.match(text,/Mock/);
+    assert.match(text,/文件预览内容|预览/);
     assert.match(text,/不构成|不产生/);
+    assert.doesNotMatch(text,/正式法律文件原件已提供|有效电子签署已完成/);
   }
   assert.match(mockDocumentText(residence,'权益条款').join(''),/核实后的净收益/);
   assert.match(mockDocumentText(residence,'风险披露').join(''),/经营收入存在波动/);

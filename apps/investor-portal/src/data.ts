@@ -88,10 +88,14 @@ const legacyOfferings: Offering[] = [
 const jointMode = typeof window !== 'undefined' && jointTestEnabled(localStorage, location.hostname);
 const published = (() => {
   try {
-    const rows = jointMode
-      ? loadJointOfferings(localStorage, { residence, debt })
-      : loadPublishedDisclosures(publishedSnapshot, { residence, debt });
-    return { offerings: rows, error: '' };
+    if (jointMode) return { offerings: loadJointOfferings(localStorage, { residence, debt }), error: '' };
+    const offerings: Offering[] = [];
+    const rejected: string[] = [];
+    for (const [index, snapshot] of publishedSnapshot.entries()) {
+      try { offerings.push(...loadPublishedDisclosures([snapshot], { residence, debt })); }
+      catch (error) { rejected.push(`第 ${index + 1} 条：${error instanceof Error ? error.message : '披露数据无效'}`); }
+    }
+    return { offerings, error: rejected.join('；') };
   }
   catch (error) { return { offerings: [] as Offering[], error: error instanceof Error ? error.message : '披露数据无效' }; }
 })();

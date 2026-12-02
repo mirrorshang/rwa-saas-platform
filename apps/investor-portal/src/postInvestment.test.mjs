@@ -122,7 +122,14 @@ test('disclosures and messages respect public listing and historical account sco
   assert.ok(messages.some(item=>item.id==='order:'+residenceOrder.id));
   assert.ok(messages.some(item=>item.id==='ticket:ticket-one'));
   assert.ok(messages.some(item=>item.id==='distribution:event-one'));
-  assert.ok(messages.some(item=>item.id==='announcement:'+announcements[0].id));
+  assert.ok(!messages.some(item=>item.id==='announcement:'+announcements[0].id));
   assert.deepEqual(messagesFor(m,other,[residenceOrder],[ticket],[event],[],now),[]);
   assert.notEqual(messageReadKey(m,account,'order:x'),messageReadKey(v,vAccount,'order:x'));
+});
+
+test('a historic order cannot authorize a different publication version of the same offering',()=>{
+  const current={...residence,sourcePublicationId:'PUB-current'};
+  const historic={...residenceOrder,sourcePublicationId:'PUB-old'};
+  assert.deepEqual(allowedContentOfferings([current],m,account,[historic],true),[]);
+  assert.deepEqual(allowedContentOfferings([current],m,account,[{...historic,sourcePublicationId:'PUB-current'}],true).map(item=>item.id),[current.id]);
 });

@@ -1,0 +1,2086 @@
+{
+  "status": "PASS",
+  "commit": "d1dddd0fb401d081c745070500208807d1677cd8",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "base": "http://127.0.0.1:49528",
+  "viewport": "1440x1000",
+  "results": [
+    {
+      "kind": "residential",
+      "assetId": "AST-1001",
+      "instrumentId": "INS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1",
+      "offeringId": "OFF-3001",
+      "taskId": "ISS-OFF-3001",
+      "groups": [
+        {
+          "key": 1,
+          "title": "企业 KYB 与 Standard 演示准入",
+          "passed": true,
+          "reasons": [],
+          "route": "company"
+        },
+        {
+          "key": 2,
+          "title": "Asset 资料、文件与 Ready",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        },
+        {
+          "key": 3,
+          "title": "Instrument 条款、容量与版本",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        },
+        {
+          "key": 4,
+          "title": "Offering 条款、数量、价格与认购时间",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        },
+        {
+          "key": 5,
+          "title": "企业钱包、网络与收款配置",
+          "passed": true,
+          "reasons": [],
+          "route": "company"
+        },
+        {
+          "key": 6,
+          "title": "披露文件、风险说明与责任依据",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        },
+        {
+          "key": 7,
+          "title": "Sandbox 执行与环境安全",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        }
+      ],
+      "taskStatus": "已核验",
+      "publication": {
+        "id": "PUB-OFF-3001",
+        "offeringId": "OFF-3001",
+        "taskId": "ISS-OFF-3001",
+        "environment": "Sandbox",
+        "publishedAt": "2026-12-02T05:22:44.030Z",
+        "confirmedOffering": {
+          "confirmedAt": "2026-12-02T05:22:42.668Z",
+          "issuer": {
+            "legalName": "北京朝阳城市资产管理有限公司",
+            "jurisdiction": "中国北京市朝阳区",
+            "slug": "galaxy-assets"
+          },
+          "asset": {
+            "id": "AST-1001",
+            "name": "北京朝阳住宅租金收益项目",
+            "code": "AST-1001",
+            "category": "房地产",
+            "subtype": "住宅物业",
+            "value": 0,
+            "status": "Ready",
+            "updated": "刚刚",
+            "location": "中国北京市朝阳区",
+            "address": "北京市朝阳区虚构测试小区1号1201室",
+            "details": {
+              "address": "北京市朝阳区虚构测试小区1号1201室",
+              "propertyLayout": "两室一厅一卫",
+              "area": "80",
+              "use": "普通住宅",
+              "occupancy": "已出租",
+              "owner": "北京朝阳城市资产管理有限公司",
+              "rightNature": "所有权",
+              "relation": "发行企业直接持有",
+              "operator": "北京朝阳城市资产管理有限公司",
+              "agreedPriceAmount": "2000000",
+              "agreedPriceCurrency": "CNY",
+              "appraisalAmount": "1900000",
+              "appraisalCurrency": "CNY",
+              "appraisalDate": "2026-11-28",
+              "appraiser": "虚构测试估值机构",
+              "monthlyRentAmount": "10000",
+              "monthlyRentCurrency": "CNY",
+              "frequency": "按月",
+              "leaseStart": "2026-10-01",
+              "leaseEnd": "2027-09-30"
+            },
+            "publicFields": [],
+            "assetSchemaVersion": 2,
+            "moneySchemaVersion": 1,
+            "files": [
+              {
+                "id": "FILE-1796188957002-0",
+                "name": "sample-validation.pdf",
+                "category": "权属证明",
+                "status": "可引用",
+                "version": 1
+              },
+              {
+                "id": "FILE-1796188957064-0",
+                "name": "sample-validation.pdf",
+                "category": "估值依据",
+                "status": "可引用",
+                "version": 1
+              },
+              {
+                "id": "FILE-1796188957125-0",
+                "name": "sample-validation.pdf",
+                "category": "租赁合同",
+                "status": "可引用",
+                "version": 1
+              },
+              {
+                "id": "FILE-1796188957188-0",
+                "name": "sample-validation.pdf",
+                "category": "房产图片",
+                "status": "可引用",
+                "version": 1
+              }
+            ],
+            "version": 1,
+            "missing": []
+          },
+          "instrument": {
+            "id": "INS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1",
+            "assetId": "AST-1001",
+            "name": "住宅租金收益参与权",
+            "type": "收益参与权",
+            "version": "v1",
+            "totalRights": 25000,
+            "unit": "收益权单位",
+            "tokenCap": 25000,
+            "used": 0,
+            "status": "Ready",
+            "termsSchemaVersion": 2,
+            "mappingSchemaVersion": 2,
+            "legalUnitsPerToken": 1,
+            "mappingBasisFileId": "FILE-1796188959176",
+            "mappingBasisFileVersion": 1,
+            "mappingConfirmedAt": "2026-12-02T05:22:39.695Z",
+            "updated": "刚刚",
+            "terms": {
+              "responsibleParty": "北京朝阳城市资产管理有限公司",
+              "rightsDescription": "实际租金收益参与权，不转移房屋产权",
+              "revenueSource": "实际收到的住宅租金",
+              "participationRate": "100",
+              "frequency": "每月",
+              "distributableBasis": "实际收入扣除约定税费成本后的净收入",
+              "expiryArrangement": "到期终止，不承诺本金返还",
+              "startDate": "2026-10-01",
+              "maturityDate": "2027-09-30",
+              "tokenLegalMapping": "每 Token 对应 1 份收益参与权益单位"
+            },
+            "files": [
+              {
+                "id": "FILE-1796188959176",
+                "name": "sample-validation.pdf",
+                "category": "核心协议",
+                "status": "可引用",
+                "version": 1,
+                "visibility": "公开"
+              }
+            ],
+            "spvMode": "不涉及",
+            "missing": []
+          },
+          "project": {
+            "id": "PRJ-8_AST-1001_43_INS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1_2_v1",
+            "assetId": "AST-1001",
+            "instrumentId": "INS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1",
+            "instrumentVersion": "v1",
+            "name": "北京朝阳住宅租金收益项目发行项目",
+            "status": "Ready"
+          },
+          "walletId": "WAL-MPC-DEMO-CN-BJ-2026-001",
+          "walletAddress": "0x1111111111111111111111111111111111111111",
+          "disclosureFiles": [
+            {
+              "id": "FILE-1796188961354",
+              "name": "sample-validation.pdf",
+              "category": "发行披露",
+              "status": "可引用",
+              "version": 1,
+              "visibility": "公开"
+            }
+          ],
+          "reservedTokens": 25000,
+          "returnDisclosure": {
+            "kind": "未提供"
+          },
+          "disclosureSchemaVersion": 2,
+          "offeringTerms": {
+            "name": "朝阳住宅租金收益参与权首期",
+            "round": "第 1 期",
+            "tokens": 25000,
+            "price": 10,
+            "start": "2026-12-01",
+            "end": "2027-02-28",
+            "summary": "虚构隔离测试：依法披露本期权益",
+            "riskDisclosure": "租金可能波动，投资可能损失，不承诺收益。",
+            "minimum": 1000
+          }
+        },
+        "mockContractReference": "SANDBOX-CONTRACT-OFF-3001"
+      },
+      "result": "PASS — local Sandbox only"
+    },
+    {
+      "kind": "debt",
+      "assetId": "AST-1002",
+      "instrumentId": "INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1",
+      "offeringId": "OFF-3002",
+      "taskId": "ISS-OFF-3002",
+      "groups": [
+        {
+          "key": 1,
+          "title": "企业 KYB 与 Standard 演示准入",
+          "passed": true,
+          "reasons": [],
+          "route": "company"
+        },
+        {
+          "key": 2,
+          "title": "Asset 资料、文件与 Ready",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        },
+        {
+          "key": 3,
+          "title": "Instrument 条款、容量与版本",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        },
+        {
+          "key": 4,
+          "title": "Offering 条款、数量、价格与认购时间",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        },
+        {
+          "key": 5,
+          "title": "企业钱包、网络与收款配置",
+          "passed": true,
+          "reasons": [],
+          "route": "company"
+        },
+        {
+          "key": 6,
+          "title": "披露文件、风险说明与责任依据",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        },
+        {
+          "key": 7,
+          "title": "Sandbox 执行与环境安全",
+          "passed": true,
+          "reasons": [],
+          "route": "assets"
+        }
+      ],
+      "taskStatus": "已核验",
+      "publication": {
+        "id": "PUB-OFF-3002",
+        "offeringId": "OFF-3002",
+        "taskId": "ISS-OFF-3002",
+        "environment": "Sandbox",
+        "publishedAt": "2026-12-02T05:22:52.562Z",
+        "confirmedOffering": {
+          "confirmedAt": "2026-12-02T05:22:51.189Z",
+          "issuer": {
+            "legalName": "北京朝阳城市资产管理有限公司",
+            "jurisdiction": "中国北京市朝阳区",
+            "slug": "galaxy-assets"
+          },
+          "asset": {
+            "id": "AST-1002",
+            "name": "华北物流企业借款债权",
+            "code": "AST-1002",
+            "category": "债权与应收款",
+            "subtype": "单笔企业借款债权",
+            "value": 400000,
+            "status": "Ready",
+            "updated": "刚刚",
+            "location": "中国天津",
+            "details": {
+              "contractNumber": "TEST-LOAN-001",
+              "signedDate": "2026-10-01",
+              "creditor": "北京朝阳城市资产管理有限公司",
+              "debtor": "华北物流有限公司（虚构）",
+              "principal": "400000",
+              "outstanding": "400000",
+              "outstandingCheckedAt": "2026-11-28",
+              "annualRate": "12",
+              "interestStart": "2026-12-01",
+              "maturity": "2027-12-01",
+              "repayment": "到期一次还本",
+              "performance": "正常履约",
+              "guarantee": "无",
+              "restriction": "无",
+              "valuation": "400000",
+              "valuationDate": "2026-11-28"
+            },
+            "publicFields": [],
+            "assetSchemaVersion": 2,
+            "files": [
+              {
+                "id": "FILE-1796188965542-0",
+                "name": "sample-validation.pdf",
+                "category": "借款合同",
+                "status": "可引用",
+                "version": 1
+              },
+              {
+                "id": "FILE-1796188965602-0",
+                "name": "sample-validation.pdf",
+                "category": "债权证明",
+                "status": "可引用",
+                "version": 1
+              },
+              {
+                "id": "FILE-1796188965663-0",
+                "name": "sample-validation.pdf",
+                "category": "余额证明",
+                "status": "可引用",
+                "version": 1
+              },
+              {
+                "id": "FILE-1796188965724-0",
+                "name": "sample-validation.pdf",
+                "category": "估值依据",
+                "status": "可引用",
+                "version": 1
+              }
+            ],
+            "version": 1,
+            "missing": []
+          },
+          "instrument": {
+            "id": "INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1",
+            "assetId": "AST-1002",
+            "name": "华北物流投资者债权",
+            "type": "债权",
+            "version": "v1",
+            "totalRights": 400000,
+            "unit": "U 本金",
+            "tokenCap": 4000,
+            "used": 0,
+            "status": "Ready",
+            "termsSchemaVersion": 2,
+            "mappingSchemaVersion": 2,
+            "legalUnitsPerToken": 100,
+            "mappingBasisFileId": "FILE-1796188967731",
+            "mappingBasisFileVersion": 1,
+            "mappingConfirmedAt": "2026-12-02T05:22:48.258Z",
+            "updated": "刚刚",
+            "terms": {
+              "responsibleParty": "北京朝阳城市资产管理有限公司",
+              "rightsDescription": "发行企业向投资者承担独立本金及固定利率债权偿付义务",
+              "principal": "400000",
+              "annualRate": "12",
+              "interestMethod": "Actual/365 Fixed",
+              "frequency": "每月付息",
+              "repayment": "到期一次还本金",
+              "debtor": "华北物流有限公司（虚构）",
+              "startDate": "2026-12-01",
+              "maturityDate": "2027-12-01",
+              "tokenLegalMapping": "每 Token 对应 100 U 投资者名义债权"
+            },
+            "files": [
+              {
+                "id": "FILE-1796188967731",
+                "name": "sample-validation.pdf",
+                "category": "核心协议",
+                "status": "可引用",
+                "version": 1,
+                "visibility": "公开"
+              }
+            ],
+            "spvMode": "不涉及",
+            "missing": []
+          },
+          "project": {
+            "id": "PRJ-8_AST-1002_43_INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1_2_v1",
+            "assetId": "AST-1002",
+            "instrumentId": "INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1",
+            "instrumentVersion": "v1",
+            "name": "华北物流企业借款债权发行项目",
+            "status": "Ready"
+          },
+          "walletId": "WAL-MPC-DEMO-CN-BJ-2026-001",
+          "walletAddress": "0x1111111111111111111111111111111111111111",
+          "disclosureFiles": [
+            {
+              "id": "FILE-1796188969865",
+              "name": "sample-validation.pdf",
+              "category": "发行披露",
+              "status": "可引用",
+              "version": 1,
+              "visibility": "公开"
+            }
+          ],
+          "reservedTokens": 4000,
+          "returnDisclosure": {
+            "kind": "未提供"
+          },
+          "disclosureSchemaVersion": 2,
+          "offeringTerms": {
+            "name": "华北物流投资者债权首期",
+            "round": "第 1 期",
+            "tokens": 4000,
+            "price": 100,
+            "start": "2026-12-01",
+            "end": "2027-02-28",
+            "summary": "虚构隔离测试：依法披露本期权益",
+            "riskDisclosure": "债务人可能违约，本息可能无法按时收回。",
+            "minimum": 1000
+          }
+        },
+        "mockContractReference": "SANDBOX-CONTRACT-OFF-3002"
+      },
+      "result": "PASS — local Sandbox only"
+    }
+  ],
+  "errors": [],
+  "pages": [
+    {
+      "name": "00-independent-console",
+      "url": "http://127.0.0.1:49528/test-console",
+      "text": "V1.1 联合测试控制台\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试可经 显式辅助入口 操作。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 1 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；切换前导出并重置。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n北京朝阳城市资产管理有限公司\n\nKYB 审核中 · 套餐 Free · 企业钱包 0 个\n\nKYB 审核通过\nKYB 未通过\nKYB 待补件\nStandard 已开通\nFree\n宽限期\n已到期\n原文件扫描结果\n\n暂无唯一编号的待扫描文件；请在正常页面选择文件。\n\n原发行任务结果\n\n暂无原发行任务；请先在正常页面完成七组检查并发起。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-01-asset-form",
+      "url": "http://127.0.0.1:49528/assets",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n创建资产\n\n选择资产模板并建立权属、估值和业务资料\n\n1 分类\n2 资料\n3 法律/估值\n4 预览\n\nV1 支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种资料模板。请按实际文件填写，尚未开放发行闭环的模板只能保存草稿。\n\n资产类别 *\n房地产\n企业股权\n债权与应收款\n开放模板 *\n住宅物业\n写字楼\n商业商铺\n工业园/仓储物流物业\n资产名称 *\n所在地 *\n物业与租赁资料\nAsset 记录合同事实，不记录每月实际收租\n物业详细地址 *\n户型 *\n建筑面积（㎡）*\n住宅用途 *\n当前使用状态 *\n请选择\n已出租\n空置\n自用\n登记权利人 *\n权利性质 *\n与发行企业关系 *\n运营方 *\n价格、估值与租约\n资产价格、估值、合同租金和 Token 募集额分别记录\n资产约定价格 *\n资产约定价格币种 *\n请选择\nAED\nCNY\nUSD\nEUR\nGBP\nHKD\nSGD\n第三方评估金额 *\n第三方评估币种 *\n请选择\nAED\nCNY\nUSD\nEUR\nGBP\nHKD\nSGD\n评估日期 *\n估值机构 *\n合同月租金 *\n合同月租金币种 *\n请选择\nAED\nCNY\nUSD\nEUR\nGBP\nHKD\nSGD\n核实净租金\n核实净租金币种\n未提供\nAED\nCNY\nUSD\nEUR\nGBP\nHKD\nSGD\n净租金核算期间\n净租金核对日期\n租金频率 *\n请选择\n按月\n租约开始 *\n租约结束 *\n房产权属证明 *\nsample-validation.pdf\n第三方估值依据 *\nsample-validation.pdf\n租赁合同 *\nsample-validation.pdf\n房产图片\nsample-validation.pdf\n获准公开的资产字段\n仅勾选有依据且允许披露的事实；未勾选字段不进入投资者数据\n 物业位置 · 北京市朝阳区虚构测试小区1号1201室\n 户型 · 两室一厅一卫\n 建筑面积（㎡） · 80\n 用途 · 普通住宅\n 使用状态 · 已出租\n 资产权利人 · 北京朝阳城市资产管理有限公司\n 权利性质 · 所有权\n 权利人关系 · 发行企业直接持有\n 运营方 · 北京朝阳城市资产管理有限公司\n 资产约定价格 · 2000000\n 第三方评估金额 · 1900000\n 合同月租金 · 10000\n 核实净租金 · 待填写\n 第三方评估（人民币） · 待填写\n 估值日期 · 2026-11-28\n 估值机构 · 虚构测试估值机构\n 合同月租金（人民币） · 待填写\n 核实净租金（人民币） · 待填写\n 净租金核算期间 · 待填写\n 净租金核对日期 · 待填写\n 租金周期 · 按月\n 租约开始 · 2026-10-01\n 租约结束 · 2027-09-30\n保存资产草稿\n请至少填写资产名称和所在地后保存草稿",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-02-pending-files",
+      "url": "http://127.0.0.1:49528/assets/AST-1001",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER\n资产详情\n北京朝阳住宅租金收益项目\n\nAST-1001\n\nDraft\n资产类别\n房地产 / 住宅物业\n约定价格 / 债权规模\nCNY 2,000,000\n第三方评估价值\nCNY 1,900,000\n所在地区\n中国北京市朝阳区\n评估日期\n2026-11-28\n评估机构\n虚构测试估值机构\n住宅与租约事实\n物业地址\n北京市朝阳区虚构测试小区1号1201室\n户型 / 面积\n两室一厅一卫 / 80㎡\n权利人\n北京朝阳城市资产管理有限公司\n权利性质\n所有权\n资产约定价格\nCNY 2,000,000\n第三方评估\nCNY 1,900,000\n评估机构\n虚构测试估值机构\n合同月租金\nCNY 10,000 / 月\n租赁期间\n2026-10-01 至 2027-09-30\n\n资产约定价格、第三方评估、租赁合同金额与 Token 募集额分别记录，不互相替代。\n\n投资者公开字段预览（隔离）\n\n仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。\n\n暂无获准公开的资产字段；缺失内容保持未披露。\n\n权属与估值\n\n文件由用户选择；完成文件核验后才能用于资料就绪检查。当前环境不会上传原件到正式文件服务。\n\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0\n待扫描\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0\n待扫描\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0\n待扫描\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0\n待扫描\n当前缺项\n· 权属、估值及租赁合同文件须可引用\n完成资料检查\n关联业务\n当前权益结构\n尚未配置\n发行期次\n0 个 Offering\n继续编辑资产草稿\n关闭\n资料检查未通过：权属、估值及租赁合同文件须可引用",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-03-asset-ready",
+      "url": "http://127.0.0.1:49528/assets/AST-1001",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER\n资产详情\n北京朝阳住宅租金收益项目\n\nAST-1001\n\nReady\n资产类别\n房地产 / 住宅物业\n约定价格 / 债权规模\nCNY 2,000,000\n第三方评估价值\nCNY 1,900,000\n所在地区\n中国北京市朝阳区\n评估日期\n2026-11-28\n评估机构\n虚构测试估值机构\n住宅与租约事实\n物业地址\n北京市朝阳区虚构测试小区1号1201室\n户型 / 面积\n两室一厅一卫 / 80㎡\n权利人\n北京朝阳城市资产管理有限公司\n权利性质\n所有权\n资产约定价格\nCNY 2,000,000\n第三方评估\nCNY 1,900,000\n评估机构\n虚构测试估值机构\n合同月租金\nCNY 10,000 / 月\n租赁期间\n2026-10-01 至 2027-09-30\n\n资产约定价格、第三方评估、租赁合同金额与 Token 募集额分别记录，不互相替代。\n\n投资者公开字段预览（隔离）\n\n仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。\n\n暂无获准公开的资产字段；缺失内容保持未披露。\n\n权属与估值\n\n文件由用户选择；完成文件核验后才能用于资料就绪检查。当前环境不会上传原件到正式文件服务。\n\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0\n可引用\n完成资料检查\n关联业务\n当前权益结构\n尚未配置\n发行期次\n0 个 Offering\n配置该资产的权益结构\n继续编辑资产草稿\n关闭\n资产资料检查通过，状态已更新为 Ready",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-04-right-form",
+      "url": "http://127.0.0.1:49528/assets/AST-1001",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n配置权益结构\n\n定义投资者取得的法律权利、现金流与 Token 映射\n\n选择已有 Asset *\n北京朝阳住宅租金收益项目 · 住宅物业\n权益模板 *\n股权\n整数股精确映射\n债权\n本金、利率与到期\n收益参与权\n按合法收益口径参与\n权益结构名称 *\n法律权利与现金流条款\n不得把底层 Asset 事实自动复制为投资者权利\n法律责任 / 偿付主体 *\n投资者取得的权利描述 *\n收益来源 *\n收益参与比例（%）*\n分配频率 *\n请选择\n每月\n可分配收益计算口径 *\n到期安排 *\n\nToken 与法律权益映射由授权权益总量和 Token 份数生成：每 Token 对应 1 份收益参与权益单位。认购金额不用于推算债权本金。\n\n 企业已依据核心权益文件核对授权总量、Token 数量和上述映射\n法律主体与 SPV\n仅配置已有 SPV；主体关系须有文件依据\n是否涉及已有 SPV *\n待核实，请明确选择\n不涉及 SPV\n涉及已有 SPV\n投资者权益起始日 *\n投资者权益到期日 *\n法定权益总量 *\nToken 最大份数 *\n每 Token 对应权益量\n1 份权益\n精确可整除\n收益参与核心协议 *\nsample-validation.pdf\n内部\n公开\n授权投资者\n保存权益草稿\n权益总量必须能被 Token 份数精确整除",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-05-right-ready",
+      "url": "http://127.0.0.1:49528/instruments/INS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER\n权益结构详情\n住宅租金收益参与权\n\nINS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1\n\nReady\n权益类型\n收益参与权\n当前版本\nv1\n权益总量\n25,000 收益权单位\nToken 最大份数\n25,000\n容量分配\n已占用 0\n剩余 25,000\n每 Token 对应权益\n1 收益权单位\n精确可整除\n法律权利与现金流条款\n责任 / 偿付主体\n北京朝阳城市资产管理有限公司\n权益期间\n2026-10-01 至 2027-09-30\n收益参与比例\n100%\n分配 / 付息频率\n每月\n可分配收益口径\n实际收入扣除约定税费成本后的净收入\nToken 与法律权益映射\n每 Token 对应 1 份收益参与权益单位\n\n实际租金收益参与权，不转移房屋产权\n\nSPV 与法律主体\n\n本权益结构不涉及 SPV。\n\n版本守卫\n\n历史 Offering 已冻结引用 v1。创建新版本不会静默覆盖既有订单、条款或交易快照。\n\nsample-validation.pdf\n核心协议\n可引用\n完成权益检查\n关闭\n权益结构检查通过，状态已更新为 Ready",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-06-confirmation-blocked",
+      "url": "http://127.0.0.1:49528/offerings/OFF-3001",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\nOffering 详情\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n草稿\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 U\n剩余募集金额\n250,000 U\n最低认购\n1,000 U\n时区\nUTC+8\n合约状态\n未申请\n发布状态\n未发布\nToken\n未发行\n\n虚构隔离测试：依法披露本期权益\n\n投资者视角 · 最终发布预览\n\n以下为草稿预览；确认后才会冻结版本。 当前环境展示不代表真实发行或上架。\n\n项目及资产\n朝阳住宅租金收益参与权首期 · 北京朝阳住宅租金收益项目\n权益类型\n收益参与权\n核心回报指标\n未提供预期年化\n每份价格 / 最低认购\n10 U / 1,000 U\n权益期限\n2026-10-01 至 2027-09-30\n分配 / 付息周期\n每月\nSPV\n不涉及 SPV\n法律权利主体\n北京朝阳城市资产管理有限公司\n退出 / 偿还\n到期终止，不承诺本金返还\n\n已授权公开文件：sample-validation.pdf v1\n\n发行时间\n开始\n2026-12-01\n结束\n2027-02-28\n关联与守卫\n内部 Project北京朝阳住宅租金收益项目发行项目引用版本Asset v1 · Instrument v1 · Offering r1\n资产档案\n北京朝阳住宅租金收益项目\n权益版本\n住宅租金收益参与权\n企业收款钱包\n企业 MPC 钱包\n发行披露\nsample-validation.pdf · 待扫描\n最终发行确认\nAsset Ready\nInstrument 固定版本\n唯一容量池\n企业结算钱包\n\n确认只会冻结本期引用并预留授权容量，不会自动部署、收款、配售、登记或 Mint。\n\n确认发行并运行准入检查\n编辑 Offering 草稿\n\n当前环境提示\n即使 Standard 有效，公开发行、支付、法律登记与链上交易仍未接入生产服务。\n\n关闭\n无法确认发行：发行披露文件不可引用、缺少已授权公开的版本化发行披露文件",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-07-confirmed",
+      "url": "http://127.0.0.1:49528/offerings/OFF-3001",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\nOffering 详情\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 第 1 期\n\n准备就绪\nToken 发行份数\n25,000\n每 Token 价格\n10 U\n募集目标\n250,000 U\n已募集金额\n0 U\n剩余募集金额\n250,000 U\n最低认购\n1,000 U\n时区\nUTC+8\n合约状态\n未申请\n发布状态\n未发布\nToken\n未发行\n\n虚构隔离测试：依法披露本期权益\n\n投资者视角 · 最终发布预览\n\n以下使用已确认的固定版本。 当前环境展示不代表真实发行或上架。\n\n项目及资产\n朝阳住宅租金收益参与权首期 · 北京朝阳住宅租金收益项目\n权益类型\n收益参与权\n核心回报指标\n未提供预期年化\n每份价格 / 最低认购\n10 U / 1,000 U\n权益期限\n2026-10-01 至 2027-09-30\n分配 / 付息周期\n每月\nSPV\n不涉及 SPV\n法律权利主体\n北京朝阳城市资产管理有限公司\n退出 / 偿还\n到期终止，不承诺本金返还\n\n已授权公开文件：sample-validation.pdf v1、sample-validation.pdf v1\n\n发行时间\n开始\n2026-12-01\n结束\n2027-02-28\n关联与守卫\n内部 Project北京朝阳住宅租金收益项目发行项目引用版本Asset v1 · Instrument v1 · Offering r2\n资产档案\n北京朝阳住宅租金收益项目\n权益版本\n住宅租金收益参与权\n企业收款钱包\n企业 MPC 钱包\n发行披露\nsample-validation.pdf · 可引用\n最终发行确认\nAsset Ready\nInstrument 固定版本\n唯一容量池\n企业结算钱包\n\n确认只会冻结本期引用并预留授权容量，不会自动部署、收款、配售、登记或 Mint。\n\n已完成内部发行确认进入发行准备\n\n当前环境提示\n即使 Standard 有效，公开发行、支付、法律登记与链上交易仍未接入生产服务。\n\n关闭\n已完成内部发行确认并预留容量；请进入发行准备",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-08-submitted",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3001",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已提交\n\n确认快照固定资产、权益、项目、钱包和文件引用；当前环境的合约、发布和认购状态均不代表真实链上执行或真实收款。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. Sandbox 执行与环境安全\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已提交\n发布状态\n未发布\n合约状态\n未申请\nToken\n未发行\n认购销售\n未开放\n当前业务日期\n2026-12-01\n发布快照\n无\n\n发行任务已提交，等待执行结果。\n\n返回 Offering 详情\n关闭\n发行任务已提交，请等待并查询原任务结果",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-09-local-published",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3001",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\n发行准备资料\n朝阳住宅租金收益参与权首期\n\nOFF-3001 · 发行准备\n\n已发布\n\n确认快照固定资产、权益、项目、钱包和文件引用；当前环境的合约、发布和认购状态均不代表真实链上执行或真实收款。\n\n发行对象与固定引用\nOffering\nOFF-3001 · 第 1 期\nProject\n北京朝阳住宅租金收益项目发行项目\nAsset\n北京朝阳住宅租金收益项目 · v1\nInstrument\n住宅租金收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-02T05:22:42.668Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n权属证明 · FILE-1796188957002-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188957064-0 · v1\n可引用\nsample-validation.pdf\n租赁合同 · FILE-1796188957125-0 · v1\n可引用\nsample-validation.pdf\n房产图片 · FILE-1796188957188-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188959176 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188961354 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. Sandbox 执行与环境安全\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "debt-01-asset-form",
+      "url": "http://127.0.0.1:49528/assets",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n创建资产\n\n选择资产模板并建立权属、估值和业务资料\n\n1 分类\n2 资料\n3 法律/估值\n4 预览\n\nV1 支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种资料模板。请按实际文件填写，尚未开放发行闭环的模板只能保存草稿。\n\n资产类别 *\n房地产\n企业股权\n债权与应收款\n开放模板 *\n单笔企业借款债权\n资产名称 *\n所在地 *\n借款合同与债权事实\n底层合同条款不自动成为投资者权益条款\n合同编号 *\n合同签订日 *\n当前债权权利人 *\n债务人 *\n合同本金 U *\n未偿本金 U *\n未偿余额核对时点\n固定年利率（%）*\n起息日 *\n底层合同到期日 *\n还本方式 *\n请选择\n到期一次还本\n履约状态 *\n请选择\n正常履约\n逾期\n争议中\n担保情况\n转让 / 质押限制\n债权估值 U *\n估值基准日 *\n借款合同 *\nsample-validation.pdf\n债权权利证明 *\nsample-validation.pdf\n未偿余额证明 *\nsample-validation.pdf\n债权估值依据 *\nsample-validation.pdf\n获准公开的资产字段\n仅勾选有依据且允许披露的事实；未勾选字段不进入投资者数据\n 底层债务人 · 华北物流有限公司（虚构）\n 底层债权权利人 · 北京朝阳城市资产管理有限公司\n 底层合同原始本金（U） · 400000\n 底层核实未偿本金（U） · 400000\n 余额核对时点 · 2026-11-28\n 底层合同固定年利率（%） · 12\n 底层起息日 · 2026-12-01\n 底层合同到期日 · 2027-12-01\n 底层还本方式 · 到期一次还本\n 履约状态 · 正常履约\n 担保披露状态 · 无\n 转让及质押限制 · 无\n 债权估值（U） · 400000\n 估值基准日 · 2026-11-28\n保存资产草稿\n请至少填写资产名称和所在地后保存草稿",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "debt-02-pending-files",
+      "url": "http://127.0.0.1:49528/assets/AST-1002",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER\n资产详情\n华北物流企业借款债权\n\nAST-1002\n\nDraft\n资产类别\n债权与应收款 / 单笔企业借款债权\n约定价格 / 债权规模\n400,000 U\n第三方评估价值\n400,000 U\n所在地区\n中国天津\n评估日期\n2026-11-28\n评估机构\n债权估值依据见归档文件\n底层借款债权事实\n合同编号\nTEST-LOAN-001\n债权人 / 债务人\n北京朝阳城市资产管理有限公司 / 华北物流有限公司（虚构）\n合同 / 未偿本金\n400,000 U / 400,000 U\n合同利率\n12%\n起息 / 到期\n2026-12-01 / 2027-12-01\n还本与履约\n到期一次还本 · 正常履约\n\n底层债务人及合同利率不会自动成为 Instrument 下发行企业对投资者的债务条款。\n\n投资者公开字段预览（隔离）\n\n仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。\n\n暂无获准公开的资产字段；缺失内容保持未披露。\n\n权属与估值\n\n文件由用户选择；完成文件核验后才能用于资料就绪检查。当前环境不会上传原件到正式文件服务。\n\nsample-validation.pdf\n借款合同 · FILE-1796188965542-0\n待扫描\nsample-validation.pdf\n债权证明 · FILE-1796188965602-0\n待扫描\nsample-validation.pdf\n余额证明 · FILE-1796188965663-0\n待扫描\nsample-validation.pdf\n估值依据 · FILE-1796188965724-0\n待扫描\n当前缺项\n· 借款合同、债权、余额及估值文件须可引用\n完成资料检查\n关联业务\n当前权益结构\n尚未配置\n发行期次\n0 个 Offering\n继续编辑资产草稿\n关闭\n资料检查未通过：借款合同、债权、余额及估值文件须可引用",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "debt-03-asset-ready",
+      "url": "http://127.0.0.1:49528/assets/AST-1002",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\nRWA ISSUER\n资产详情\n华北物流企业借款债权\n\nAST-1002\n\nReady\n资产类别\n债权与应收款 / 单笔企业借款债权\n约定价格 / 债权规模\n400,000 U\n第三方评估价值\n400,000 U\n所在地区\n中国天津\n评估日期\n2026-11-28\n评估机构\n债权估值依据见归档文件\n底层借款债权事实\n合同编号\nTEST-LOAN-001\n债权人 / 债务人\n北京朝阳城市资产管理有限公司 / 华北物流有限公司（虚构）\n合同 / 未偿本金\n400,000 U / 400,000 U\n合同利率\n12%\n起息 / 到期\n2026-12-01 / 2027-12-01\n还本与履约\n到期一次还本 · 正常履约\n\n底层债务人及合同利率不会自动成为 Instrument 下发行企业对投资者的债务条款。\n\n投资者公开字段预览（隔离）\n\n仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。\n\n暂无获准公开的资产字段；缺失内容保持未披露。\n\n权属与估值\n\n文件由用户选择；完成文件核验后才能用于资料就绪检查。当前环境不会上传原件到正式文件服务。\n\nsample-validation.pdf\n借款合同 · FILE-1796188965542-0\n可引用\nsample-validation.pdf\n债权证明 · FILE-1796188965602-0\n可引用\nsample-validation.pdf\n余额证明 · FILE-1796188965663-0\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188965724-0\n可引用\n完成资料检查\n关联业务\n当前权益结构\n尚未配置\n发行期次\n0 个 Offering\n配置该资产的权益结构\n继续编辑资产草稿\n关闭\n资产资料检查通过，状态已更新为 Ready",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "debt-04-right-form",
+      "url": "http://127.0.0.1:49528/assets/AST-1002",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n 演示环境 · 非生产\n返回列表\n业务工作区\n配置权益结构\n\n定义投资者取得的法律权利、现金流与 Token 映射\n\n选择已有 Asset *\n华北物流企业借款债权 · 单笔企业借款债权\n权益模板 *\n股权\n整数股精确映射\n债权\n本金、利率与到期\n收益参与权\n按合法收益口径参与\n权益结构名称 *\n法律权利与现金流条款\n不得把底层 Asset 事实自动复制为投资者权利\n法律责任 / 偿付主体 *\n投资者取得的权利描述 *\n投资者本金总额 U *\n固定年利率（%）*\n计息方式 *\n请选择\nActual/365 Fixed\n付息频率 *\n请选择\n每月付息\n本金偿还方式 *\n请选择\n到期一次还本金\n债务人 *\n\nToken 与法律权益映射由授权权益总量和 Token 份数生成：每 Token 对应 100 U 投资者名义债权。认购金额不用于推算债权本金。\n\n 企业已依据核心权益文件核对授权总量、Token 数量和上述映射\n法律主体与 SPV\n仅配置已有 SPV；主体关系须有文件依据\n是否涉及已有 SPV *\n待核实，请明确选择\n不涉及 SPV\n涉及已有 SPV\n投资者权益起始日 *\n投资者权益到期日 *\n法定权益总量 *\nToken 最大份数 *\n每 Token 对应权益量\n100 U 本金\n精确可整除\n投资者债权核心协议 *\nsample-validation.pdf\n内部\n公开\n授权投资者\n保存权益草稿\n权益总量必须能被 Token 份数精确整除",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "debt-05-right-ready",
+      "url": "http://127.0.0.1:49528/instruments/INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n权益结构\n 演示环境 · 非生产\nRWA ISSUER\n权益结构详情\n华北物流投资者债权\n\nINS-b6293923-f566-4e43-b773-9d3f67f7a872-V1\n\nReady\n权益类型\n债权\n当前版本\nv1\n权益总量\n400,000 U 本金\nToken 最大份数\n4,000\n容量分配\n已占用 0\n剩余 4,000\n每 Token 对应权益\n100 U 本金\n精确可整除\n法律权利与现金流条款\n责任 / 偿付主体\n北京朝阳城市资产管理有限公司\n权益期间\n2026-12-01 至 2027-12-01\n固定年利率\n12%\n分配 / 付息频率\n每月付息\nToken 与法律权益映射\n每 Token 对应 100 U 投资者名义债权\n\n发行企业向投资者承担独立本金及固定利率债权偿付义务\n\nSPV 与法律主体\n\n本权益结构不涉及 SPV。\n\n版本守卫\n\n历史 Offering 已冻结引用 v1。创建新版本不会静默覆盖既有订单、条款或交易快照。\n\nsample-validation.pdf\n核心协议\n可引用\n完成权益检查\n关闭\n权益结构检查通过，状态已更新为 Ready",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "debt-06-confirmation-blocked",
+      "url": "http://127.0.0.1:49528/offerings/OFF-3002",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\nOffering 详情\n华北物流投资者债权首期\n\nOFF-3002 · 第 1 期\n\n草稿\nToken 发行份数\n4,000\n每 Token 价格\n100 U\n募集目标\n400,000 U\n已募集金额\n0 U\n剩余募集金额\n400,000 U\n最低认购\n1,000 U\n时区\nUTC+8\n合约状态\n未申请\n发布状态\n未发布\nToken\n未发行\n\n虚构隔离测试：依法披露本期权益\n\n投资者视角 · 最终发布预览\n\n以下为草稿预览；确认后才会冻结版本。 当前环境展示不代表真实发行或上架。\n\n项目及资产\n华北物流投资者债权首期 · 华北物流企业借款债权\n权益类型\n债权\n核心回报指标\n合同固定年利率 12% · 非保证兑付\n每份价格 / 最低认购\n100 U / 1,000 U\n权益期限\n2026-12-01 至 2027-12-01\n分配 / 付息周期\n每月付息\nSPV\n不涉及 SPV\n法律权利主体\n北京朝阳城市资产管理有限公司\n退出 / 偿还\n到期一次还本金\n\n已授权公开文件：sample-validation.pdf v1\n\n发行时间\n开始\n2026-12-01\n结束\n2027-02-28\n关联与守卫\n内部 Project华北物流企业借款债权发行项目引用版本Asset v1 · Instrument v1 · Offering r1\n资产档案\n华北物流企业借款债权\n权益版本\n华北物流投资者债权\n企业收款钱包\n企业 MPC 钱包\n发行披露\nsample-validation.pdf · 待扫描\n最终发行确认\nAsset Ready\nInstrument 固定版本\n唯一容量池\n企业结算钱包\n\n确认只会冻结本期引用并预留授权容量，不会自动部署、收款、配售、登记或 Mint。\n\n确认发行并运行准入检查\n编辑 Offering 草稿\n\n当前环境提示\n即使 Standard 有效，公开发行、支付、法律登记与链上交易仍未接入生产服务。\n\n关闭\n无法确认发行：发行披露文件不可引用、缺少已授权公开的版本化发行披露文件",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "debt-07-confirmed",
+      "url": "http://127.0.0.1:49528/offerings/OFF-3002",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\nOffering 详情\n华北物流投资者债权首期\n\nOFF-3002 · 第 1 期\n\n准备就绪\nToken 发行份数\n4,000\n每 Token 价格\n100 U\n募集目标\n400,000 U\n已募集金额\n0 U\n剩余募集金额\n400,000 U\n最低认购\n1,000 U\n时区\nUTC+8\n合约状态\n未申请\n发布状态\n未发布\nToken\n未发行\n\n虚构隔离测试：依法披露本期权益\n\n投资者视角 · 最终发布预览\n\n以下使用已确认的固定版本。 当前环境展示不代表真实发行或上架。\n\n项目及资产\n华北物流投资者债权首期 · 华北物流企业借款债权\n权益类型\n债权\n核心回报指标\n合同固定年利率 12% · 非保证兑付\n每份价格 / 最低认购\n100 U / 1,000 U\n权益期限\n2026-12-01 至 2027-12-01\n分配 / 付息周期\n每月付息\nSPV\n不涉及 SPV\n法律权利主体\n北京朝阳城市资产管理有限公司\n退出 / 偿还\n到期一次还本金\n\n已授权公开文件：sample-validation.pdf v1、sample-validation.pdf v1\n\n发行时间\n开始\n2026-12-01\n结束\n2027-02-28\n关联与守卫\n内部 Project华北物流企业借款债权发行项目引用版本Asset v1 · Instrument v1 · Offering r2\n资产档案\n华北物流企业借款债权\n权益版本\n华北物流投资者债权\n企业收款钱包\n企业 MPC 钱包\n发行披露\nsample-validation.pdf · 可引用\n最终发行确认\nAsset Ready\nInstrument 固定版本\n唯一容量池\n企业结算钱包\n\n确认只会冻结本期引用并预留授权容量，不会自动部署、收款、配售、登记或 Mint。\n\n已完成内部发行确认进入发行准备\n\n当前环境提示\n即使 Standard 有效，公开发行、支付、法律登记与链上交易仍未接入生产服务。\n\n关闭\n已完成内部发行确认并预留容量；请进入发行准备",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "debt-08-submitted",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3002",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\n发行准备资料\n华北物流投资者债权首期\n\nOFF-3002 · 发行准备\n\n已提交\n\n确认快照固定资产、权益、项目、钱包和文件引用；当前环境的合约、发布和认购状态均不代表真实链上执行或真实收款。\n\n发行对象与固定引用\nOffering\nOFF-3002 · 第 1 期\nProject\n华北物流企业借款债权发行项目\nAsset\n华北物流企业借款债权 · v1\nInstrument\n华北物流投资者债权 · v1\n容量预留\n4000 Token\n确认时间\n2026-12-02T05:22:51.189Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n借款合同 · FILE-1796188965542-0 · v1\n可引用\nsample-validation.pdf\n债权证明 · FILE-1796188965602-0 · v1\n可引用\nsample-validation.pdf\n余额证明 · FILE-1796188965663-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188965724-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188967731 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188969865 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. Sandbox 执行与环境安全\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3002 · 已提交\n发布状态\n未发布\n合约状态\n未申请\nToken\n未发行\n认购销售\n未开放\n当前业务日期\n2026-12-01\n发布快照\n无\n\n发行任务已提交，等待执行结果。\n\n返回 Offering 详情\n关闭\n发行任务已提交，请等待并查询原任务结果",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "debt-09-local-published",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3002",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n发行管理\n 演示环境 · 非生产\nRWA ISSUER\n发行准备资料\n华北物流投资者债权首期\n\nOFF-3002 · 发行准备\n\n已发布\n\n确认快照固定资产、权益、项目、钱包和文件引用；当前环境的合约、发布和认购状态均不代表真实链上执行或真实收款。\n\n发行对象与固定引用\nOffering\nOFF-3002 · 第 1 期\nProject\n华北物流企业借款债权发行项目\nAsset\n华北物流企业借款债权 · v1\nInstrument\n华北物流投资者债权 · v1\n容量预留\n4000 Token\n确认时间\n2026-12-02T05:22:51.189Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nsample-validation.pdf\n借款合同 · FILE-1796188965542-0 · v1\n可引用\nsample-validation.pdf\n债权证明 · FILE-1796188965602-0 · v1\n可引用\nsample-validation.pdf\n余额证明 · FILE-1796188965663-0 · v1\n可引用\nsample-validation.pdf\n估值依据 · FILE-1796188965724-0 · v1\n可引用\nsample-validation.pdf\n核心协议 · FILE-1796188967731 · v1\n可引用\nsample-validation.pdf\n发行披露 · FILE-1796188969865 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. Sandbox 执行与环境安全\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3002 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n认购中\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3002\n\n认购窗口已开放。\n\n返回 Offering 详情\n关闭",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-02T05:22:33.398Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/"
+    },
+    {
+      "at": "2026-12-02T05:22:33.399Z",
+      "action": "fixture",
+      "purpose": "虚构企业原 KYB 申请；资产、权益、Offering、任务、发布均为空",
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": "2026-12-02T05:22:33.629Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:33.721Z",
+      "action": "click",
+      "label": "启用联合测试",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:33.764Z",
+      "action": "screenshot",
+      "name": "00-independent-console",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:33.998Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/"
+    },
+    {
+      "at": "2026-12-02T05:22:34.231Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:34.323Z",
+      "action": "click",
+      "label": "KYB 审核通过",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:34.323Z",
+      "action": "original-object-external-result",
+      "label": "KYB 审核通过",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:34.603Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/"
+    },
+    {
+      "at": "2026-12-02T05:22:34.839Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:34.933Z",
+      "action": "click",
+      "label": "Standard 已开通",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:34.933Z",
+      "action": "original-object-external-result",
+      "label": "Standard 已开通",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:35.183Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/"
+    },
+    {
+      "at": "2026-12-02T05:22:35.421Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:35.516Z",
+      "action": "click",
+      "label": "钱包已验证",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:35.516Z",
+      "action": "original-object-external-result",
+      "label": "钱包已验证",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:35.751Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/"
+    },
+    {
+      "at": "2026-12-02T05:22:35.844Z",
+      "action": "click",
+      "label": "投资者门户",
+      "route": "http://127.0.0.1:49528/portal"
+    },
+    {
+      "at": "2026-12-02T05:22:35.889Z",
+      "action": "field",
+      "label": "网站展示名称",
+      "value": "星河资产投资者门户"
+    },
+    {
+      "at": "2026-12-02T05:22:35.921Z",
+      "action": "field",
+      "label": "企业专属 URL 前缀",
+      "value": "galaxy-assets"
+    },
+    {
+      "at": "2026-12-02T05:22:36.015Z",
+      "action": "click",
+      "label": "保存配置",
+      "route": "http://127.0.0.1:49528/portal"
+    },
+    {
+      "at": "2026-12-02T05:22:36.108Z",
+      "action": "click",
+      "label": "资产与发行",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:36.202Z",
+      "action": "click",
+      "label": "创建资产",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:36.297Z",
+      "action": "click",
+      "label": "保存资产草稿",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:36.327Z",
+      "action": "field",
+      "label": "资产名称",
+      "value": "北京朝阳住宅租金收益项目"
+    },
+    {
+      "at": "2026-12-02T05:22:36.359Z",
+      "action": "field",
+      "label": "所在地",
+      "value": "中国北京市朝阳区"
+    },
+    {
+      "at": "2026-12-02T05:22:36.407Z",
+      "action": "field",
+      "label": "物业详细地址",
+      "value": "北京市朝阳区虚构测试小区1号1201室"
+    },
+    {
+      "at": "2026-12-02T05:22:36.437Z",
+      "action": "field",
+      "label": "户型",
+      "value": "两室一厅一卫"
+    },
+    {
+      "at": "2026-12-02T05:22:36.468Z",
+      "action": "field",
+      "label": "建筑面积",
+      "value": "80"
+    },
+    {
+      "at": "2026-12-02T05:22:36.499Z",
+      "action": "field",
+      "label": "住宅用途",
+      "value": "普通住宅"
+    },
+    {
+      "at": "2026-12-02T05:22:36.531Z",
+      "action": "field",
+      "label": "当前使用状态",
+      "value": "已出租"
+    },
+    {
+      "at": "2026-12-02T05:22:36.562Z",
+      "action": "field",
+      "label": "登记权利人",
+      "value": "北京朝阳城市资产管理有限公司"
+    },
+    {
+      "at": "2026-12-02T05:22:36.594Z",
+      "action": "field",
+      "label": "权利性质",
+      "value": "所有权"
+    },
+    {
+      "at": "2026-12-02T05:22:36.625Z",
+      "action": "field",
+      "label": "与发行企业关系",
+      "value": "发行企业直接持有"
+    },
+    {
+      "at": "2026-12-02T05:22:36.656Z",
+      "action": "field",
+      "label": "运营方",
+      "value": "北京朝阳城市资产管理有限公司"
+    },
+    {
+      "at": "2026-12-02T05:22:36.687Z",
+      "action": "field",
+      "label": "资产约定价格",
+      "value": "2000000"
+    },
+    {
+      "at": "2026-12-02T05:22:36.717Z",
+      "action": "field",
+      "label": "资产约定价格币种",
+      "value": "CNY"
+    },
+    {
+      "at": "2026-12-02T05:22:36.749Z",
+      "action": "field",
+      "label": "第三方评估金额",
+      "value": "1900000"
+    },
+    {
+      "at": "2026-12-02T05:22:36.780Z",
+      "action": "field",
+      "label": "第三方评估币种",
+      "value": "CNY"
+    },
+    {
+      "at": "2026-12-02T05:22:36.811Z",
+      "action": "field",
+      "label": "评估日期",
+      "value": "2026-11-28"
+    },
+    {
+      "at": "2026-12-02T05:22:36.843Z",
+      "action": "field",
+      "label": "估值机构",
+      "value": "虚构测试估值机构"
+    },
+    {
+      "at": "2026-12-02T05:22:36.873Z",
+      "action": "field",
+      "label": "合同月租金",
+      "value": "10000"
+    },
+    {
+      "at": "2026-12-02T05:22:36.904Z",
+      "action": "field",
+      "label": "合同月租金币种",
+      "value": "CNY"
+    },
+    {
+      "at": "2026-12-02T05:22:36.935Z",
+      "action": "field",
+      "label": "租金频率",
+      "value": "按月"
+    },
+    {
+      "at": "2026-12-02T05:22:36.967Z",
+      "action": "field",
+      "label": "租约开始",
+      "value": "2026-10-01"
+    },
+    {
+      "at": "2026-12-02T05:22:36.998Z",
+      "action": "field",
+      "label": "租约结束",
+      "value": "2027-09-30"
+    },
+    {
+      "at": "2026-12-02T05:22:37.061Z",
+      "action": "file-picker",
+      "index": 0,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:37.123Z",
+      "action": "file-picker",
+      "index": 1,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:37.185Z",
+      "action": "file-picker",
+      "index": 2,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:37.246Z",
+      "action": "file-picker",
+      "index": 3,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:37.307Z",
+      "action": "screenshot",
+      "name": "residential-01-asset-form",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:37.402Z",
+      "action": "click",
+      "label": "保存资产草稿",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:37.498Z",
+      "action": "open-row",
+      "name": "北京朝阳住宅租金收益项目"
+    },
+    {
+      "at": "2026-12-02T05:22:37.592Z",
+      "action": "click",
+      "label": "完成资料检查",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:37.653Z",
+      "action": "screenshot",
+      "name": "residential-02-pending-files",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:37.891Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:37.985Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:38.081Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:38.175Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:38.268Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:38.268Z",
+      "action": "original-object-external-result",
+      "label": "扫描可引用",
+      "count": 4
+    },
+    {
+      "at": "2026-12-02T05:22:38.517Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:38.608Z",
+      "action": "click",
+      "label": "完成资料检查",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:38.707Z",
+      "action": "screenshot",
+      "name": "residential-03-asset-ready",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:38.798Z",
+      "action": "click",
+      "label": "配置该资产的权益结构",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:38.828Z",
+      "action": "field",
+      "label": "权益结构名称",
+      "value": "住宅租金收益参与权"
+    },
+    {
+      "at": "2026-12-02T05:22:38.858Z",
+      "action": "field",
+      "label": "法律责任 / 偿付主体",
+      "value": "北京朝阳城市资产管理有限公司"
+    },
+    {
+      "at": "2026-12-02T05:22:38.890Z",
+      "action": "field",
+      "label": "投资者取得的权利描述",
+      "value": "实际租金收益参与权，不转移房屋产权"
+    },
+    {
+      "at": "2026-12-02T05:22:38.921Z",
+      "action": "field",
+      "label": "收益来源",
+      "value": "实际收到的住宅租金"
+    },
+    {
+      "at": "2026-12-02T05:22:38.951Z",
+      "action": "field",
+      "label": "收益参与比例",
+      "value": "100"
+    },
+    {
+      "at": "2026-12-02T05:22:38.983Z",
+      "action": "field",
+      "label": "分配频率",
+      "value": "每月"
+    },
+    {
+      "at": "2026-12-02T05:22:39.014Z",
+      "action": "field",
+      "label": "可分配收益计算口径",
+      "value": "实际收入扣除约定税费成本后的净收入"
+    },
+    {
+      "at": "2026-12-02T05:22:39.046Z",
+      "action": "field",
+      "label": "到期安排",
+      "value": "到期终止，不承诺本金返还"
+    },
+    {
+      "at": "2026-12-02T05:22:39.078Z",
+      "action": "field",
+      "label": "投资者权益起始日",
+      "value": "2026-10-01"
+    },
+    {
+      "at": "2026-12-02T05:22:39.110Z",
+      "action": "field",
+      "label": "投资者权益到期日",
+      "value": "2027-09-30"
+    },
+    {
+      "at": "2026-12-02T05:22:39.141Z",
+      "action": "field",
+      "label": "法定权益总量",
+      "value": "25000"
+    },
+    {
+      "at": "2026-12-02T05:22:39.173Z",
+      "action": "field",
+      "label": "Token 最大份数",
+      "value": "25000"
+    },
+    {
+      "at": "2026-12-02T05:22:39.236Z",
+      "action": "file-picker",
+      "index": 0,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:39.298Z",
+      "action": "public-permission",
+      "label": "权益文件公开权限"
+    },
+    {
+      "at": "2026-12-02T05:22:39.330Z",
+      "action": "field",
+      "label": "是否涉及已有 SPV",
+      "value": "不涉及"
+    },
+    {
+      "at": "2026-12-02T05:22:39.391Z",
+      "action": "mapping-confirmation"
+    },
+    {
+      "at": "2026-12-02T05:22:39.422Z",
+      "action": "field",
+      "label": "Token 最大份数",
+      "value": "24999"
+    },
+    {
+      "at": "2026-12-02T05:22:39.514Z",
+      "action": "click",
+      "label": "保存权益草稿",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:39.544Z",
+      "action": "field",
+      "label": "Token 最大份数",
+      "value": "25000"
+    },
+    {
+      "at": "2026-12-02T05:22:39.575Z",
+      "action": "field",
+      "label": "是否涉及已有 SPV",
+      "value": "不涉及"
+    },
+    {
+      "at": "2026-12-02T05:22:39.637Z",
+      "action": "mapping-confirmation"
+    },
+    {
+      "at": "2026-12-02T05:22:39.693Z",
+      "action": "screenshot",
+      "name": "residential-04-right-form",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:39.778Z",
+      "action": "click",
+      "label": "保存权益草稿",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:39.871Z",
+      "action": "click",
+      "label": "权益结构",
+      "route": "http://127.0.0.1:49528/assets?tab=%E6%9D%83%E7%9B%8A%E7%BB%93%E6%9E%84"
+    },
+    {
+      "at": "2026-12-02T05:22:39.967Z",
+      "action": "open-row",
+      "name": "北京朝阳住宅租金收益项目"
+    },
+    {
+      "at": "2026-12-02T05:22:40.060Z",
+      "action": "click",
+      "label": "完成权益检查",
+      "route": "http://127.0.0.1:49528/instruments/INS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1"
+    },
+    {
+      "at": "2026-12-02T05:22:40.312Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:40.406Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:40.406Z",
+      "action": "original-object-external-result",
+      "label": "扫描可引用",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:40.681Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/instruments/INS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1"
+    },
+    {
+      "at": "2026-12-02T05:22:40.775Z",
+      "action": "click",
+      "label": "完成权益检查",
+      "route": "http://127.0.0.1:49528/instruments/INS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1"
+    },
+    {
+      "at": "2026-12-02T05:22:40.887Z",
+      "action": "screenshot",
+      "name": "residential-05-right-ready",
+      "route": "http://127.0.0.1:49528/instruments/INS-952a2417-0cf1-4cad-906f-4d4ebded3f2a-V1"
+    },
+    {
+      "at": "2026-12-02T05:22:40.978Z",
+      "action": "click",
+      "label": "资产管理",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:41.071Z",
+      "action": "open-row",
+      "name": "北京朝阳住宅租金收益项目"
+    },
+    {
+      "at": "2026-12-02T05:22:41.165Z",
+      "action": "click",
+      "label": "新建该资产的 Offering",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:41.196Z",
+      "action": "field",
+      "label": "Offering 名称",
+      "value": "朝阳住宅租金收益参与权首期"
+    },
+    {
+      "at": "2026-12-02T05:22:41.227Z",
+      "action": "field",
+      "label": "投资者展示摘要",
+      "value": "虚构隔离测试：依法披露本期权益"
+    },
+    {
+      "at": "2026-12-02T05:22:41.258Z",
+      "action": "field",
+      "label": "主要发行风险",
+      "value": "租金可能波动，投资可能损失，不承诺收益。"
+    },
+    {
+      "at": "2026-12-02T05:22:41.289Z",
+      "action": "field",
+      "label": "发行 Token 份数",
+      "value": "25000"
+    },
+    {
+      "at": "2026-12-02T05:22:41.320Z",
+      "action": "field",
+      "label": "每 Token 价格 U",
+      "value": "10"
+    },
+    {
+      "at": "2026-12-02T05:22:41.351Z",
+      "action": "field",
+      "label": "单笔最低认购金额 U",
+      "value": "1000"
+    },
+    {
+      "at": "2026-12-02T05:22:41.414Z",
+      "action": "file-picker",
+      "index": 0,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:41.476Z",
+      "action": "public-permission",
+      "label": "发行文件公开权限"
+    },
+    {
+      "at": "2026-12-02T05:22:41.569Z",
+      "action": "click",
+      "label": "保存 Offering 草稿",
+      "route": "http://127.0.0.1:49528/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T05:22:41.664Z",
+      "action": "click",
+      "label": "发行管理",
+      "route": "http://127.0.0.1:49528/assets?tab=%E5%8F%91%E8%A1%8C%E7%AE%A1%E7%90%86"
+    },
+    {
+      "at": "2026-12-02T05:22:41.757Z",
+      "action": "open-row",
+      "name": "朝阳住宅租金收益参与权首期"
+    },
+    {
+      "at": "2026-12-02T05:22:41.851Z",
+      "action": "click",
+      "label": "确认发行并运行准入检查",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:41.944Z",
+      "action": "click",
+      "label": "运行检查并确认",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:42.006Z",
+      "action": "screenshot",
+      "name": "residential-06-confirmation-blocked",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:42.245Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:42.339Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:42.339Z",
+      "action": "original-object-external-result",
+      "label": "扫描可引用",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:42.571Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/offerings/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:42.667Z",
+      "action": "click",
+      "label": "确认发行并运行准入检查",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:42.759Z",
+      "action": "click",
+      "label": "运行检查并确认",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:42.871Z",
+      "action": "screenshot",
+      "name": "residential-07-confirmed",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:42.964Z",
+      "action": "click",
+      "label": "进入发行准备",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:43.058Z",
+      "action": "click",
+      "label": "重新检查七组条件",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:43.065Z",
+      "action": "responsibility-declaration",
+      "offeringId": "OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:43.154Z",
+      "action": "click",
+      "label": "确认并发起发行",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:43.221Z",
+      "action": "screenshot",
+      "name": "residential-08-submitted",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:43.451Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:43.545Z",
+      "action": "click",
+      "label": "任务执行中",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:43.545Z",
+      "action": "original-object-external-result",
+      "label": "任务执行中",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:43.794Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:44.027Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:44.120Z",
+      "action": "click",
+      "label": "核验成功",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:44.120Z",
+      "action": "original-object-external-result",
+      "label": "核验成功",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:44.351Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:44.422Z",
+      "action": "screenshot",
+      "name": "residential-09-local-published",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:44.659Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3001"
+    },
+    {
+      "at": "2026-12-02T05:22:44.751Z",
+      "action": "click",
+      "label": "资产管理",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:44.843Z",
+      "action": "click",
+      "label": "创建资产",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:44.874Z",
+      "action": "field",
+      "label": "资产类别",
+      "value": "债权与应收款"
+    },
+    {
+      "at": "2026-12-02T05:22:44.966Z",
+      "action": "click",
+      "label": "保存资产草稿",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:45.012Z",
+      "action": "field",
+      "label": "资产名称",
+      "value": "华北物流企业借款债权"
+    },
+    {
+      "at": "2026-12-02T05:22:45.043Z",
+      "action": "field",
+      "label": "所在地",
+      "value": "中国天津"
+    },
+    {
+      "at": "2026-12-02T05:22:45.073Z",
+      "action": "field",
+      "label": "合同编号",
+      "value": "TEST-LOAN-001"
+    },
+    {
+      "at": "2026-12-02T05:22:45.104Z",
+      "action": "field",
+      "label": "合同签订日",
+      "value": "2026-10-01"
+    },
+    {
+      "at": "2026-12-02T05:22:45.134Z",
+      "action": "field",
+      "label": "当前债权权利人",
+      "value": "北京朝阳城市资产管理有限公司"
+    },
+    {
+      "at": "2026-12-02T05:22:45.165Z",
+      "action": "field",
+      "label": "债务人",
+      "value": "华北物流有限公司（虚构）"
+    },
+    {
+      "at": "2026-12-02T05:22:45.196Z",
+      "action": "field",
+      "label": "合同本金 U",
+      "value": "400000"
+    },
+    {
+      "at": "2026-12-02T05:22:45.228Z",
+      "action": "field",
+      "label": "未偿本金 U",
+      "value": "400000"
+    },
+    {
+      "at": "2026-12-02T05:22:45.260Z",
+      "action": "field",
+      "label": "未偿余额核对时点",
+      "value": "2026-11-28"
+    },
+    {
+      "at": "2026-12-02T05:22:45.292Z",
+      "action": "field",
+      "label": "固定年利率",
+      "value": "12"
+    },
+    {
+      "at": "2026-12-02T05:22:45.322Z",
+      "action": "field",
+      "label": "起息日",
+      "value": "2026-12-01"
+    },
+    {
+      "at": "2026-12-02T05:22:45.354Z",
+      "action": "field",
+      "label": "底层合同到期日",
+      "value": "2027-12-01"
+    },
+    {
+      "at": "2026-12-02T05:22:45.384Z",
+      "action": "field",
+      "label": "还本方式",
+      "value": "到期一次还本"
+    },
+    {
+      "at": "2026-12-02T05:22:45.415Z",
+      "action": "field",
+      "label": "履约状态",
+      "value": "正常履约"
+    },
+    {
+      "at": "2026-12-02T05:22:45.446Z",
+      "action": "field",
+      "label": "担保情况",
+      "value": "无"
+    },
+    {
+      "at": "2026-12-02T05:22:45.478Z",
+      "action": "field",
+      "label": "转让 / 质押限制",
+      "value": "无"
+    },
+    {
+      "at": "2026-12-02T05:22:45.508Z",
+      "action": "field",
+      "label": "债权估值 U",
+      "value": "400000"
+    },
+    {
+      "at": "2026-12-02T05:22:45.539Z",
+      "action": "field",
+      "label": "估值基准日",
+      "value": "2026-11-28"
+    },
+    {
+      "at": "2026-12-02T05:22:45.600Z",
+      "action": "file-picker",
+      "index": 0,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:45.660Z",
+      "action": "file-picker",
+      "index": 1,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:45.722Z",
+      "action": "file-picker",
+      "index": 2,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:45.784Z",
+      "action": "file-picker",
+      "index": 3,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:45.842Z",
+      "action": "screenshot",
+      "name": "debt-01-asset-form",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:45.936Z",
+      "action": "click",
+      "label": "保存资产草稿",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:46.029Z",
+      "action": "open-row",
+      "name": "华北物流企业借款债权"
+    },
+    {
+      "at": "2026-12-02T05:22:46.123Z",
+      "action": "click",
+      "label": "完成资料检查",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:46.206Z",
+      "action": "screenshot",
+      "name": "debt-02-pending-files",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:46.434Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:46.527Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:46.620Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:46.714Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:46.807Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:46.807Z",
+      "action": "original-object-external-result",
+      "label": "扫描可引用",
+      "count": 4
+    },
+    {
+      "at": "2026-12-02T05:22:47.055Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:47.148Z",
+      "action": "click",
+      "label": "完成资料检查",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:47.237Z",
+      "action": "screenshot",
+      "name": "debt-03-asset-ready",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:47.320Z",
+      "action": "click",
+      "label": "配置该资产的权益结构",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:47.350Z",
+      "action": "field",
+      "label": "权益结构名称",
+      "value": "华北物流投资者债权"
+    },
+    {
+      "at": "2026-12-02T05:22:47.382Z",
+      "action": "field",
+      "label": "法律责任 / 偿付主体",
+      "value": "北京朝阳城市资产管理有限公司"
+    },
+    {
+      "at": "2026-12-02T05:22:47.414Z",
+      "action": "field",
+      "label": "投资者取得的权利描述",
+      "value": "发行企业向投资者承担独立本金及固定利率债权偿付义务"
+    },
+    {
+      "at": "2026-12-02T05:22:47.446Z",
+      "action": "field",
+      "label": "投资者本金总额 U",
+      "value": "400000"
+    },
+    {
+      "at": "2026-12-02T05:22:47.478Z",
+      "action": "field",
+      "label": "固定年利率",
+      "value": "12"
+    },
+    {
+      "at": "2026-12-02T05:22:47.510Z",
+      "action": "field",
+      "label": "计息方式",
+      "value": "Actual/365 Fixed"
+    },
+    {
+      "at": "2026-12-02T05:22:47.540Z",
+      "action": "field",
+      "label": "付息频率",
+      "value": "每月付息"
+    },
+    {
+      "at": "2026-12-02T05:22:47.571Z",
+      "action": "field",
+      "label": "本金偿还方式",
+      "value": "到期一次还本金"
+    },
+    {
+      "at": "2026-12-02T05:22:47.601Z",
+      "action": "field",
+      "label": "债务人",
+      "value": "华北物流有限公司（虚构）"
+    },
+    {
+      "at": "2026-12-02T05:22:47.633Z",
+      "action": "field",
+      "label": "投资者权益起始日",
+      "value": "2026-12-01"
+    },
+    {
+      "at": "2026-12-02T05:22:47.665Z",
+      "action": "field",
+      "label": "投资者权益到期日",
+      "value": "2027-12-01"
+    },
+    {
+      "at": "2026-12-02T05:22:47.696Z",
+      "action": "field",
+      "label": "法定权益总量",
+      "value": "400000"
+    },
+    {
+      "at": "2026-12-02T05:22:47.727Z",
+      "action": "field",
+      "label": "Token 最大份数",
+      "value": "4000"
+    },
+    {
+      "at": "2026-12-02T05:22:47.789Z",
+      "action": "file-picker",
+      "index": 0,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:47.852Z",
+      "action": "public-permission",
+      "label": "权益文件公开权限"
+    },
+    {
+      "at": "2026-12-02T05:22:47.884Z",
+      "action": "field",
+      "label": "是否涉及已有 SPV",
+      "value": "不涉及"
+    },
+    {
+      "at": "2026-12-02T05:22:47.946Z",
+      "action": "mapping-confirmation"
+    },
+    {
+      "at": "2026-12-02T05:22:47.977Z",
+      "action": "field",
+      "label": "Token 最大份数",
+      "value": "3999"
+    },
+    {
+      "at": "2026-12-02T05:22:48.070Z",
+      "action": "click",
+      "label": "保存权益草稿",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:48.102Z",
+      "action": "field",
+      "label": "Token 最大份数",
+      "value": "4000"
+    },
+    {
+      "at": "2026-12-02T05:22:48.134Z",
+      "action": "field",
+      "label": "是否涉及已有 SPV",
+      "value": "不涉及"
+    },
+    {
+      "at": "2026-12-02T05:22:48.198Z",
+      "action": "mapping-confirmation"
+    },
+    {
+      "at": "2026-12-02T05:22:48.257Z",
+      "action": "screenshot",
+      "name": "debt-04-right-form",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:48.353Z",
+      "action": "click",
+      "label": "保存权益草稿",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:48.449Z",
+      "action": "click",
+      "label": "权益结构",
+      "route": "http://127.0.0.1:49528/assets?tab=%E6%9D%83%E7%9B%8A%E7%BB%93%E6%9E%84"
+    },
+    {
+      "at": "2026-12-02T05:22:48.544Z",
+      "action": "open-row",
+      "name": "华北物流企业借款债权"
+    },
+    {
+      "at": "2026-12-02T05:22:48.638Z",
+      "action": "click",
+      "label": "完成权益检查",
+      "route": "http://127.0.0.1:49528/instruments/INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1"
+    },
+    {
+      "at": "2026-12-02T05:22:48.876Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:48.969Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:48.969Z",
+      "action": "original-object-external-result",
+      "label": "扫描可引用",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:49.203Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/instruments/INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1"
+    },
+    {
+      "at": "2026-12-02T05:22:49.297Z",
+      "action": "click",
+      "label": "完成权益检查",
+      "route": "http://127.0.0.1:49528/instruments/INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1"
+    },
+    {
+      "at": "2026-12-02T05:22:49.394Z",
+      "action": "screenshot",
+      "name": "debt-05-right-ready",
+      "route": "http://127.0.0.1:49528/instruments/INS-b6293923-f566-4e43-b773-9d3f67f7a872-V1"
+    },
+    {
+      "at": "2026-12-02T05:22:49.487Z",
+      "action": "click",
+      "label": "资产管理",
+      "route": "http://127.0.0.1:49528/assets"
+    },
+    {
+      "at": "2026-12-02T05:22:49.582Z",
+      "action": "open-row",
+      "name": "华北物流企业借款债权"
+    },
+    {
+      "at": "2026-12-02T05:22:49.675Z",
+      "action": "click",
+      "label": "新建该资产的 Offering",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:49.706Z",
+      "action": "field",
+      "label": "Offering 名称",
+      "value": "华北物流投资者债权首期"
+    },
+    {
+      "at": "2026-12-02T05:22:49.737Z",
+      "action": "field",
+      "label": "投资者展示摘要",
+      "value": "虚构隔离测试：依法披露本期权益"
+    },
+    {
+      "at": "2026-12-02T05:22:49.768Z",
+      "action": "field",
+      "label": "主要发行风险",
+      "value": "债务人可能违约，本息可能无法按时收回。"
+    },
+    {
+      "at": "2026-12-02T05:22:49.800Z",
+      "action": "field",
+      "label": "发行 Token 份数",
+      "value": "4000"
+    },
+    {
+      "at": "2026-12-02T05:22:49.830Z",
+      "action": "field",
+      "label": "每 Token 价格 U",
+      "value": "100"
+    },
+    {
+      "at": "2026-12-02T05:22:49.862Z",
+      "action": "field",
+      "label": "单笔最低认购金额 U",
+      "value": "1000"
+    },
+    {
+      "at": "2026-12-02T05:22:49.924Z",
+      "action": "file-picker",
+      "index": 0,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T05:22:49.986Z",
+      "action": "public-permission",
+      "label": "发行文件公开权限"
+    },
+    {
+      "at": "2026-12-02T05:22:50.080Z",
+      "action": "click",
+      "label": "保存 Offering 草稿",
+      "route": "http://127.0.0.1:49528/assets/AST-1002"
+    },
+    {
+      "at": "2026-12-02T05:22:50.173Z",
+      "action": "click",
+      "label": "发行管理",
+      "route": "http://127.0.0.1:49528/assets?tab=%E5%8F%91%E8%A1%8C%E7%AE%A1%E7%90%86"
+    },
+    {
+      "at": "2026-12-02T05:22:50.265Z",
+      "action": "open-row",
+      "name": "华北物流投资者债权首期"
+    },
+    {
+      "at": "2026-12-02T05:22:50.359Z",
+      "action": "click",
+      "label": "确认发行并运行准入检查",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:50.451Z",
+      "action": "click",
+      "label": "运行检查并确认",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:50.539Z",
+      "action": "screenshot",
+      "name": "debt-06-confirmation-blocked",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:50.767Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:50.861Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:50.861Z",
+      "action": "original-object-external-result",
+      "label": "扫描可引用",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:51.096Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/offerings/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:51.187Z",
+      "action": "click",
+      "label": "确认发行并运行准入检查",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:51.283Z",
+      "action": "click",
+      "label": "运行检查并确认",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:51.403Z",
+      "action": "screenshot",
+      "name": "debt-07-confirmed",
+      "route": "http://127.0.0.1:49528/offerings/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:51.502Z",
+      "action": "click",
+      "label": "进入发行准备",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:51.596Z",
+      "action": "click",
+      "label": "重新检查七组条件",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:51.603Z",
+      "action": "responsibility-declaration",
+      "offeringId": "OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:51.690Z",
+      "action": "click",
+      "label": "确认并发起发行",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:51.754Z",
+      "action": "screenshot",
+      "name": "debt-08-submitted",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:52.001Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:52.094Z",
+      "action": "click",
+      "label": "任务执行中",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:52.094Z",
+      "action": "original-object-external-result",
+      "label": "任务执行中",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:52.327Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:52.559Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:52.654Z",
+      "action": "click",
+      "label": "核验成功",
+      "route": "http://127.0.0.1:49528/test-console"
+    },
+    {
+      "at": "2026-12-02T05:22:52.654Z",
+      "action": "original-object-external-result",
+      "label": "核验成功",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T05:22:52.889Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:52.957Z",
+      "action": "screenshot",
+      "name": "debt-09-local-published",
+      "route": "http://127.0.0.1:49528/issuance-readiness/OFF-3002"
+    },
+    {
+      "at": "2026-12-02T05:22:53.187Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:49528/issuance-readiness/OFF-3002"
+    }
+  ],
+  "notVerified": [
+    "真实发布、链上执行、资金、身份、法律文件服务",
+    "V/M 本轮未复测",
+    "两条历史 SPV 记录继续隔离"
+  ]
+}

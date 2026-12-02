@@ -1,0 +1,78 @@
+[
+  {
+    "name": "issuer-tests",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\apps\\issuer",
+    "executable": "C:\\Users\\82623\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "args": [
+      "--test",
+      "src/assetMoney.test.mjs",
+      "src/issuerKyb.test.mjs",
+      "src/issuerModule01.test.mjs",
+      "src/issuerModule02.test.mjs",
+      "src/issuerModule03.test.mjs",
+      "src/issuerModule04.test.mjs",
+      "src/issuerModule05.test.mjs",
+      "src/issuerPage.test.mjs",
+      "src/jointTestState.test.mjs",
+      "src/v11Disclosure.test.mjs",
+      "src/v11Instrument.test.mjs"
+    ],
+    "startedAt": "2026-12-02T05:19:19.515Z",
+    "endedAt": "2026-12-02T05:19:22.836Z",
+    "exitCode": 0,
+    "signal": null
+  },
+  {
+    "name": "issuer-gate",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\",
+    "executable": "C:\\Users\\82623\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "args": [
+      "docs/V1.1/s01a-01-gate-check.mjs"
+    ],
+    "startedAt": "2026-12-02T05:19:22.838Z",
+    "endedAt": "2026-12-02T05:19:25.095Z",
+    "exitCode": 0,
+    "signal": null
+  },
+  {
+    "name": "issuer-console",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\",
+    "executable": "C:\\Users\\82623\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "args": [
+      "--test",
+      "docs/V1.1/joint-test-console.test.mjs"
+    ],
+    "startedAt": "2026-12-02T05:19:25.095Z",
+    "endedAt": "2026-12-02T05:19:25.313Z",
+    "exitCode": 0,
+    "signal": null
+  },
+  {
+    "name": "issuer-typecheck",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\apps\\issuer",
+    "executable": "C:\\Users\\82623\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "args": [
+      "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\issuer-v1-module01\\apps\\issuer\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\bin\\tsc",
+      "--noEmit"
+    ],
+    "startedAt": "2026-12-02T05:19:25.313Z",
+    "endedAt": "2026-12-02T05:19:30.312Z",
+    "exitCode": 0,
+    "signal": null
+  },
+  {
+    "name": "issuer-build",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-issuer\\apps\\issuer",
+    "executable": "C:\\Users\\82623\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "args": [
+      "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\issuer-v1-module01\\apps\\issuer\\node_modules\\.pnpm\\vite@8.0.5_@types+node@22.19.17_jiti@2.6.1\\node_modules\\vite\\bin\\vite.js",
+      "build",
+      "--outDir",
+      "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s01a-01-final-build-issuer-20261202"
+    ],
+    "startedAt": "2026-12-02T05:19:30.313Z",
+    "endedAt": "2026-12-02T05:19:31.259Z",
+    "exitCode": 0,
+    "signal": null
+  }
+]

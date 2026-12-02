@@ -1,0 +1,21 @@
+✔ existing claim gets one external result while retaining the original request (8.1022ms)
+✔ backup restore and reset affect only managed test keys and never re-enable the session (1.8332ms)
+✔ disabled session and ineligible claim cannot inject an outcome (2.8115ms)
+✔ scenario drafts match the application schema without approving or completing business actions (6.4235ms)
+✔ sample PDFs are genuine PDF files and remain visibly invalid evidence (2.2912ms)
+✔ scenario preparation rejects disabled sessions and completed records before writing (1.5967ms)
+✔ independent Issuer outcome controls require an original request and cannot overwrite a result (1.9439ms)
+✔ file and issuance controls require unique original objects and preserve business actions (1.8235ms)
+✔ Unknown payment query settles the same original request and cannot overwrite a terminal result (1.6455ms)
+✔ submitted residential, debt and real dual-role SPV disclosures preserve approved legal parties (2.9409ms)
+✔ without SPV, unknown, different or missing legal issuer is rejected (0.9253ms)
+✔ real dual-role SPV rejects wrong or missing rights issuer and income responsible party (2.0184ms)
+✔ SPV role and subject relation fields cannot be empty or contradictory (0.8398ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.5178

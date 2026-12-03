@@ -400,6 +400,17 @@ export function nextNumericId(prefix: string, rows: { id: string }[], floor: num
 
 export type ConfirmResult = { state: AppState; error?: string; changed: boolean };
 
+/**
+ * An Instrument remains editable while every Offering that references it is
+ * still a draft. Confirmation creates the immutable snapshot boundary; a
+ * draft Offering must not accidentally create that boundary early.
+ */
+export function canEditInstrument(state: AppState, instrumentId: string): boolean {
+  const instrument = state.instruments.find((item) => item.id === instrumentId);
+  const hasDraftOffering = state.offerings.some((item) => item.instrumentId === instrumentId && !item.confirmed);
+  return Boolean(instrument && (instrument.status === "Draft" || hasDraftOffering) && !state.offerings.some((item) => item.instrumentId === instrumentId && item.confirmed));
+}
+
 export function confirmIssuerOffering(state: AppState, id: string, expectedRevision: number, confirmedAt: string): ConfirmResult {
   const offering = state.offerings.find((item) => item.id === id);
   if (!offering) return { state, error: "Offering 不存在", changed: false };

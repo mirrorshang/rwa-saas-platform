@@ -2,6 +2,11 @@ import type { Asset, ExistingSpv, Instrument } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
 
 const has = (value: unknown) => typeof value === "string" ? value.trim().length > 0 : value !== undefined && value !== null && value !== "";
+export const isValidIsoDate = (value: unknown): value is string => {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+};
 export const spvRoleOptions = ["底层资产持有人", "权益发行主体", "偿付主体", "收益责任主体"] as const;
 export const spvRoles = (spv: ExistingSpv): string[] => Array.isArray(spv.roles) ? spv.roles : spv.role ? [spv.role] : [];
 
@@ -42,6 +47,9 @@ export function v11InstrumentMissing(instrument: Instrument, asset?: Asset): str
   if (instrument.type === "收益参与权" && v11) fields.push(["distributableBasis", "可分配收益口径"], ["tokenLegalMapping", "Token 与法律权益映射"]);
   if (instrument.type === "股权" && !v11) fields.push(["maturityDate", "权益到期日"], ["revenueSource", "历史收益来源"], ["participationRate", "历史参与比例"], ["frequency", "历史分配频率"], ["expiryArrangement", "历史到期安排"]);
   const missing = fields.filter(([key]) => !has(terms[key])).map(([, label]) => label);
+  for (const [key, label] of [["startDate", "权益起始日"], ["maturityDate", "权益到期日"]] as const) {
+    if (has(terms[key]) && !isValidIsoDate(terms[key])) missing.push(`${label}格式无效`);
+  }
   if (!asset || asset.status !== "Ready") missing.push("上游 Asset 尚未 Ready");
   if (!instrument.files?.some(file => file.category === "核心协议" && file.status === "可引用")) missing.push("核心协议须可引用");
   if (!Number.isSafeInteger(instrument.totalRights) || !Number.isSafeInteger(instrument.tokenCap) ||

@@ -78,3 +78,10 @@ test("one SPV can hold asset and issue rights; invalid multi-role records cannot
   assert.ok(v11InstrumentMissing(ready, asset).some(x => x.includes("资产持有人")));
   assert.ok(v11InstrumentMissing({ ...ready, terms: { ...ready.terms, responsibleParty: "其他主体" } }, { ...asset, details: { owner: spv.legalName } }).some(x => x.includes("不一致")));
 });
+
+test("日期控件写入非 ISO 值时不得进入 Ready", () => {
+  const row = base("收益参与权", { maturityDate: "93020-02-07", revenueSource: "租金", distributableBasis: "净额", participationRate: "50", frequency: "每月", expiryArrangement: "到期终止" });
+  const reasons = v11InstrumentMissing({ ...row, terms: { ...row.terms, startDate: "100120-02-06" } }, asset);
+  assert.ok(reasons.some(reason => reason.includes("权益起始日格式无效")));
+  assert.ok(reasons.some(reason => reason.includes("权益到期日格式无效")));
+});

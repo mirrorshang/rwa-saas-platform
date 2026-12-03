@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { emptyState } from "./data.ts";
-import { confirmIssuerOffering, ensureProjects, parseIssuerState, serializeIssuerState, validateIssuerState } from "./issuerModule01.ts";
+import { canEditInstrument, confirmIssuerOffering, ensureProjects, parseIssuerState, serializeIssuerState, validateIssuerState } from "./issuerModule01.ts";
 import { advanceSandboxIssuance, checkIssuanceReadiness, refreshSandboxSale, resolveSandboxIssuance, submitSandboxIssuance } from "./issuerModule02.ts";
 import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from "./issuerModule03.ts";
 
@@ -103,6 +103,15 @@ test("失败支付可用新意图重试，Unknown 只能核对原意图", () => 
   assert.equal(state.orders[0].payment, "最终匹配");
   assert.equal(recordMockPayment(state, "ORD-3001", "attempt-3", "success", "2026-12-15").changed, false);
   assert.deepEqual(validateIssuerState(state), []);
+});
+
+test("未确认 Offering 引用的权益可修正，确认快照后的权益不可覆盖", () => {
+  let state = structuredClone(emptyState);
+  state.instruments = [{ id: "INS-1", assetId: "AST-1", status: "Ready" }];
+  state.offerings = [{ id: "OFF-1", instrumentId: "INS-1", confirmed: false }];
+  assert.equal(canEditInstrument(state, "INS-1"), true);
+  state.offerings[0].confirmed = true;
+  assert.equal(canEditInstrument(state, "INS-1"), false);
 });
 
 test("损坏的配售和快照数据隔离并保留原始字节", () => {

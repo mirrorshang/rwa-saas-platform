@@ -60,6 +60,7 @@ import {
 import {
   ISSUER_STORAGE_KEY,
   confirmIssuerOffering,
+  canEditInstrument,
   ensureProjects,
   loadIssuerState,
   nextNumericId,
@@ -73,7 +74,7 @@ import { advanceSandboxIssuance, checkIssuanceReadiness, readinessFingerprint, r
 import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from "./issuerModule03";
 import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
-import { canonicalTokenMapping, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
+import { canonicalTokenMapping, isValidIsoDate, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
@@ -135,12 +136,29 @@ const visibleMessages = (state: AppState) =>
 const assetAgreedValueU = (asset: Asset) =>
   asset.subtype === "住宅物业"
     ? 0
-    : Number(asset.details?.outstanding || asset.value || 0);
+    : asset.subtype === "单笔企业借款债权"
+      ? Number(asset.details?.outstanding || asset.value || 0)
+      : Number(asset.value || asset.details?.valuation || 0);
+
+const assetAmountLabel = (asset: Asset) =>
+  asset.subtype === "住宅物业"
+    ? "资产约定价格"
+    : asset.subtype === "单笔企业借款债权"
+      ? "未偿本金"
+      : "资产价值 / 规模";
+
+const assetAmountDisplay = (asset: Asset) => {
+  if (asset.subtype === "住宅物业") return formatResidentialMoney(asset, "agreedPrice");
+  const amount = assetAgreedValueU(asset);
+  return amount > 0 ? formatU(amount) : "未提供";
+};
 
 const assetAppraisalLabel = (asset: Asset) =>
   asset.subtype === "住宅物业"
     ? formatResidentialMoney(asset, "appraisal")
-    : formatU(Number(asset.details?.valuation || asset.value || 0));
+    : Number(asset.details?.valuation || asset.value || 0) > 0
+      ? formatU(Number(asset.details?.valuation || asset.value))
+      : "未提供";
 
 const offeringRaised = (state: AppState, offeringId: string) => {
   const orderIds = state.orders
@@ -1367,7 +1385,7 @@ function AssetsPage({
             <b>{state.assets.filter((a) => a.status === "Ready").length}</b> Ready
           </span>
           <span>
-            <b>{formatU(state.assets.reduce((n, a) => n + assetAgreedValueU(a), 0))}</b> U 债权规模
+            <b>{formatU(state.assets.filter((a) => a.subtype === "单笔企业借款债权").reduce((n, a) => n + assetAgreedValueU(a), 0))}</b> U 债权规模
           </span>
           <button onClick={() => setDrawer({ type: "catalog" })}>
             查看 7×23 分类目录 <ArrowRight size={14} />
@@ -1388,7 +1406,7 @@ function AssetsPage({
                   <tr>
                     <th>资产</th>
                     <th>分类</th>
-                    <th>资产约定价格 / 债权规模</th>
+                    <th>资产金额 / 规模</th>
                     <th>第三方评估</th>
                     <th>资料状态</th>
                     <th>权益结构</th>
@@ -1412,11 +1430,9 @@ function AssetsPage({
                           <small>{a.subtype}</small>
                         </td>
                         <td>
-                          <b>{a.subtype === "住宅物业" ? formatResidentialMoney(a, "agreedPrice") : formatU(assetAgreedValueU(a))}</b>
+                          <b>{assetAmountDisplay(a)}</b>
                           <small>
-                            {a.subtype === "住宅物业"
-                              ? "资产原币金额；不自动换算 U"
-                              : "未偿本金口径"}
+                            {a.subtype === "住宅物业" ? "资产原币金额；不自动换算 U" : assetAmountLabel(a)}
                           </small>
                         </td>
                         <td>
@@ -2955,9 +2971,9 @@ function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
         <div className="metric">
           <span>U 债权规模（不含住宅原币价格）</span>
           <strong>
-            {formatU(state.assets.reduce((n, asset) => n + assetAgreedValueU(asset), 0))}
+            {formatU(state.assets.filter((asset) => asset.subtype === "单笔企业借款债权").reduce((n, asset) => n + assetAgreedValueU(asset), 0))}
           </strong>
-          <small>{state.assets.length} 项资产 · 不等于第三方评估</small>
+          <small>{state.assets.filter((asset) => asset.subtype === "单笔企业借款债权").length} 项债权资产 · 不等于第三方评估</small>
         </div>
         <div className="metric">
           <span>目标募资总额</span>
@@ -4957,7 +4973,7 @@ function DrawerPanel({
               <DetailHero title={asset.name} id={asset.code} status={asset.status} />
               <div className="detail-grid">
                 <D label="资产类别" value={`${asset.category} / ${asset.subtype}`} />
-                <D label="约定价格 / 债权规模" value={asset.subtype === "住宅物业" ? formatResidentialMoney(asset, "agreedPrice") : formatU(assetAgreedValueU(asset))} />
+                <D label={assetAmountLabel(asset)} value={assetAmountDisplay(asset)} />
                 <D label="第三方评估价值" value={assetAppraisalLabel(asset)} />
                 <D label="所在地区" value={asset.location || "不适用"} />
                 <D
@@ -4968,7 +4984,7 @@ function DrawerPanel({
                 />
                 <D
                   label="评估机构"
-                  value={String(asset.details?.appraiser || "债权估值依据见归档文件")}
+                  value={String(asset.details?.appraiser || (asset.subtype === "单笔企业借款债权" ? "债权估值依据见归档文件" : "未提供"))}
                 />
               </div>
               {asset.subtype === "住宅物业" && asset.details && (
@@ -5203,8 +5219,8 @@ function DrawerPanel({
                   <ClipboardCheck size={15} />
                   完成权益检查
                 </Button>
-                {ins.status === "Draft" && !state.offerings.some(item => item.instrumentId === ins.id) && <Button variant="secondary" onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>继续编辑权益草稿</Button>}
-                {state.offerings.some(item => item.instrumentId === ins.id) && <p className="body-copy">该权益版本已被发行方案引用，不能原地修改法律条款。</p>}
+                {canEditInstrument(state, ins.id) && state.offerings.some(item => item.instrumentId === ins.id && !item.confirmed) && <Button variant="secondary" onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>修正当前权益草稿</Button>}
+                {state.offerings.some(item => item.instrumentId === ins.id && item.confirmed) && <p className="body-copy">该权益版本已被已确认发行方案引用，不能原地修改法律条款。</p>}
               </Section>
             </>
           )}
@@ -6470,7 +6486,7 @@ function CreateInstrument({
   };
   const save = () => {
     if (!assetId) return toast("每项 Asset 只能有一套当前有效 Instrument");
-    if (existing && (existing.status !== "Draft" || state.offerings.some(item => item.instrumentId === existing.id))) return toast("仅未被发行方案引用的权益草稿可编辑；已引用版本不得覆盖");
+    if (existing && !canEditInstrument(state, existing.id)) return toast("已确认或已发布 Offering 引用该权益版本，不能覆盖；请保留历史版本");
     if (!spvMode) return toast("请根据文件明确确认是否涉及已有 SPV；未知不等于不涉及");
     if (
       !Number.isSafeInteger(Number(total)) || Number(total) <= 0 ||
@@ -6505,7 +6521,7 @@ function CreateInstrument({
     i.missing = instrumentMissing(i, a);
     setState((s) => {
       const current = existing && s.instruments.find(item => item.id === existing.id);
-      if (existing ? (!current || current.status !== "Draft" || current.version !== existing.version || s.offerings.some(item => item.instrumentId === existing.id)) : s.instruments.some((item) => item.id === i.id || item.assetId === assetId)) {
+      if (existing ? (!current || current.version !== existing.version || !canEditInstrument(s, existing.id)) : s.instruments.some((item) => item.id === i.id || item.assetId === assetId)) {
         queueMicrotask(() => toast(existing ? "权益草稿状态已变化或被发行引用，请刷新后核对" : "该资产已有权益结构草稿，未重复创建"));
         return s;
       }

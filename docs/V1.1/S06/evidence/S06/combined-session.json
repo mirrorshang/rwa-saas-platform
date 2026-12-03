@@ -4222,6 +4222,15 @@
         "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n发行管理\n帮助\n消息\n返回列表\n业务工作区\n创建发行方案\n\n配置本期发行参数、认购规则、钱包与披露资料\n\nReady Instrument *\nOffering 名称 *\n投资者展示摘要 *\n主要发行风险 *\n发行 Token 份数 *\n可用授权容量 0\n每 Token 价格 U *\n计划募资目标\n100,000 U\n投资回报披露\n合同债息取自确定权益版本；预期回报不参与实际收益计算\n发行方预期回报\n未提供\n发行方预期年化收益率\n发行方预期年化回报率\n单笔最低认购金额 U *\n对应最少 10 Token，按整数份向上取整。\n企业收款钱包 *\n请选择有效钱包\n企业 MPC 钱包 · 0x111111…\n开放时间\n结束时间\n发行风险披露文件 *\n未选择；草稿可保存，确认发行前必须可引用\n\n系统将固定 Asset / Instrument 版本、条款与钱包快照。创建后历史订单不会随编辑静默变化。\n\n取消\n保存 Offering 草稿",
         "frameText": ""
       }
+    },
+    {
+      "at": "2026-12-03T10:39:00.293Z",
+      "step": "close",
+      "state": {
+        "url": "http://127.0.0.1:59327/assets?tab=%E5%8F%91%E8%A1%8C%E7%AE%A1%E7%90%86",
+        "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n发行管理\n帮助\n消息\n返回列表\n业务工作区\n创建发行方案\n\n配置本期发行参数、认购规则、钱包与披露资料\n\nReady Instrument *\nOffering 名称 *\n投资者展示摘要 *\n主要发行风险 *\n发行 Token 份数 *\n可用授权容量 0\n每 Token 价格 U *\n计划募资目标\n100,000 U\n投资回报披露\n合同债息取自确定权益版本；预期回报不参与实际收益计算\n发行方预期回报\n未提供\n发行方预期年化收益率\n发行方预期年化回报率\n单笔最低认购金额 U *\n对应最少 10 Token，按整数份向上取整。\n企业收款钱包 *\n请选择有效钱包\n企业 MPC 钱包 · 0x111111…\n开放时间\n结束时间\n发行风险披露文件 *\n未选择；草稿可保存，确认发行前必须可引用\n\n系统将固定 Asset / Instrument 版本、条款与钱包快照。创建后历史订单不会随编辑静默变化。\n\n取消\n保存 Offering 草稿",
+        "frameText": ""
+      }
     }
   ],
   "consoleErrors": [

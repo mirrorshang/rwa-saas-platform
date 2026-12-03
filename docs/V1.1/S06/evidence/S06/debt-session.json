@@ -1493,6 +1493,15 @@
         "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n帮助\n消息\nRWA ISSUER\n资产详情\nDubai Business Bay Corporate Loan B\n\nAST-DXB-DEBT-B-20261201\n\nDraft\n资产类别\n债权与应收款 / 单笔企业借款债权\n未偿本金\n400,000 U\n第三方评估价值\n400,000 U\n所在地区\nBusiness Bay, Dubai, UAE\n评估日期\n2026-11-28\n评估机构\n债权估值依据见归档文件\n底层借款债权事实\n合同编号\nTEST-DXB-LOAN-B-2026-001\n债权人 / 债务人\nDubai Debt B LLC / Dubai Borrower C LLC（虚构）\n合同 / 未偿本金\n400,000 U / 400,000 U\n合同利率\n12%\n起息 / 到期\n2026-12-01 / 2027-12-01\n还本与履约\n到期一次还本 · 正常履约\n\n底层债务人及合同利率不会自动成为 Instrument 下发行企业对投资者的债务条款。\n\n投资者公开字段预览\n\n仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。\n\n暂无获准公开的资产字段；缺失内容保持未披露。\n\n权属与估值\n\n文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。\n\nDXB-DEBT-B-20261201-借款合同.pdf\n借款合同 · FILE-DXB-DEBT-B-20261201-1\n可引用\nDXB-DEBT-B-20261201-债权证明.pdf\n债权证明 · FILE-DXB-DEBT-B-20261201-2\n待扫描\nDXB-DEBT-B-20261201-余额证明.pdf\n余额证明 · FILE-DXB-DEBT-B-20261201-3\n可引用\nDXB-DEBT-B-20261201-估值依据.pdf\n估值依据 · FILE-DXB-DEBT-B-20261201-4\n待扫描\n当前缺项\n· 借款合同、债权、余额及估值文件须可引用\n完成资料检查\n关联业务\n当前权益结构\n尚未配置\n发行期次\n0 个 Offering\n继续编辑资产草稿\n关闭\n资料检查未通过：借款合同、债权、余额及估值文件须可引用",
         "frameText": ""
       }
+    },
+    {
+      "at": "2026-12-03T10:38:50.089Z",
+      "step": "close",
+      "state": {
+        "url": "http://127.0.0.1:63136/assets/AST-DXB-DEBT-B-20261201",
+        "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n资产与发行\n资产管理\n帮助\n消息\nRWA ISSUER\n资产详情\nDubai Business Bay Corporate Loan B\n\nAST-DXB-DEBT-B-20261201\n\nDraft\n资产类别\n债权与应收款 / 单笔企业借款债权\n未偿本金\n400,000 U\n第三方评估价值\n400,000 U\n所在地区\nBusiness Bay, Dubai, UAE\n评估日期\n2026-11-28\n评估机构\n债权估值依据见归档文件\n底层借款债权事实\n合同编号\nTEST-DXB-LOAN-B-2026-001\n债权人 / 债务人\nDubai Debt B LLC / Dubai Borrower C LLC（虚构）\n合同 / 未偿本金\n400,000 U / 400,000 U\n合同利率\n12%\n起息 / 到期\n2026-12-01 / 2027-12-01\n还本与履约\n到期一次还本 · 正常履约\n\n底层债务人及合同利率不会自动成为 Instrument 下发行企业对投资者的债务条款。\n\n投资者公开字段预览\n\n仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。\n\n暂无获准公开的资产字段；缺失内容保持未披露。\n\n权属与估值\n\n文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。\n\nDXB-DEBT-B-20261201-借款合同.pdf\n借款合同 · FILE-DXB-DEBT-B-20261201-1\n可引用\nDXB-DEBT-B-20261201-债权证明.pdf\n债权证明 · FILE-DXB-DEBT-B-20261201-2\n待扫描\nDXB-DEBT-B-20261201-余额证明.pdf\n余额证明 · FILE-DXB-DEBT-B-20261201-3\n可引用\nDXB-DEBT-B-20261201-估值依据.pdf\n估值依据 · FILE-DXB-DEBT-B-20261201-4\n待扫描\n当前缺项\n· 借款合同、债权、余额及估值文件须可引用\n完成资料检查\n关联业务\n当前权益结构\n尚未配置\n发行期次\n0 个 Offering\n继续编辑资产草稿\n关闭",
+        "frameText": ""
+      }
     }
   ],
   "consoleErrors": [

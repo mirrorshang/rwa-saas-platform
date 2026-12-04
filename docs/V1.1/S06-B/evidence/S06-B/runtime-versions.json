@@ -1,0 +1,15 @@
+{
+  "node": "v24.22.3",
+  "issuer": {
+    "typescript": "5.9.3",
+    "vite": "8.0.5",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "vm": {
+    "typescript": "5.8.3",
+    "vite": "6.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "name": "vm-tests",
+    "command": "node --test src/account.test.mjs src/authorizedFile.test.mjs src/domain.test.mjs src/formalCopy.test.mjs src/jointIncome.test.mjs src/jointTestState.test.mjs src/orders.test.mjs src/postInvestment.test.mjs src/postInvestmentSafety.test.mjs src/publishedDisclosure.test.mjs src/subscription.test.mjs src/testConsoleAdapter.test.mjs src/testHost.test.mjs",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-vm-regression\\apps\\investor-portal",
+    "exitCode": 0,
+    "tests": 92,
+    "pass": 92,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  {
+    "name": "vm-typescript",
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-vm-regression\\apps\\investor-portal",
+    "exitCode": 0,
+    "tests": 0,
+    "pass": 0,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  {
+    "name": "vm-build",
+    "command": "node node_modules/vite/bin/vite.js build",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-vm-regression\\apps\\investor-portal",
+    "exitCode": 0,
+    "tests": 0,
+    "pass": 0,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  }
+]

@@ -32,7 +32,7 @@ test("S06-B transfer before/after Record Date conserves seller and buyer entitle
   s=principal(s);assert.deepEqual(s.distributions[0].items.map(l=>l.amount),[100000,300000]);assert.equal(s.distributions[0].gross,400000);
 });
 test("S06-B native post-date delivery is absent from historical tokens; frozen snapshot survives reload",()=>{
-  let s=fixture(true);s.tokens=[];s.holders[0].tokens=0;s.orders[0].delivery="未开始";
+  let s=fixture(true);s.tokens=[];s.holders[0].tokens=0;s.orders[0].delivery="未开始";s.orders[0].status="待交付";
   const before=snapshot(s,"2026-12-31").holderSnapshots[0];
   const d=deliverMockTokens(s,s.orders[0].id,"2027-01-02T00:00:00Z");assert.equal(d.changed,true,d.error);
   const rebuilt=snapshot(d.state,"2026-12-31").holderSnapshots[0];assert.equal(rebuilt.lines[0].tokens,0);assert.deepEqual(rebuilt.lines,before.lines);
@@ -89,5 +89,20 @@ test("S06-B original sole 400000 holder transfers 200000 to a newly registered h
  s.tokens.push({id:"TRANSFER-NEW",offeringId:"OFF-3001",orderId:sellerOrder,sourceHolderId:seller.id,targetHolderId:buyer.id,sequence:1,operation:"Transfer / 转让",amount:2000,status:"模拟确认",time:buyer.effectiveAt,tx:"SANDBOX-LEGAL-TRANSFER"});
  const pre=snapshot(s,"2027-05-31").holderSnapshots[0];assert.equal(pre.lines.length,1);assert.equal(pre.lines[0].rights,400000);
  const post=principal(s);assert.deepEqual(post.distributions[0].items.map(l=>l.amount),[200000,200000]);
+  let life=s;
+ for(const e of life.debtInterestEvents){life=snapshot(life,e.recordDate);life=createDebtInterestBatch(life,e.id).state;const b=life.distributions.at(-1);life=confirmDebtBatch(life,b.id).state;for(const l of b.items)life=payMockDistributionLine(life,b.id,l.holderId,b.id+":"+l.holderId,"success","2027-12-01").state;}
+ life=principal(life);const b=life.distributions.at(-1);life=confirmDebtBatch(life,b.id).state;for(const l of b.items)life=payMockDistributionLine(life,b.id,l.holderId,b.id+":"+l.holderId,"success","2027-12-01").state;
+ life=settleDebtRegistry(life,"OFF-3001").state;const d=disposeDebtTokens(life,"OFF-3001","2027-12-01");assert.equal(d.changed,true,d.error);life=completeDebt(d.state,"OFF-3001","2027-12-01").state;
+ assert.equal(parseIssuerState(serializeIssuerState(life),"v4",emptyState).source,"v4","新受让人完整清偿与Token处置后必须可重载");
+ assert.equal(disposeDebtTokens(life,"OFF-3001","2027-12-01").changed,false);
  const noEvidence=structuredClone(s);delete noEvidence.holders[1].registrationEventId;assert.equal(createHolderSnapshot(noEvidence,"OFF-3001","2027-12-01","2027-12-01").changed,false);
+});
+
+test("S06-B independent review: partial history loss rejects snapshot and unpaid batch",()=>{
+ let s=fixture();const lost=s.holders[1].orderId;
+ const fixed=snapshot(s);
+ const lose=x=>{x.holders=x.holders.filter(h=>h.orderId!==lost);x.tokens=x.tokens.filter(t=>t.orderId!==lost);return x};
+ s=lose(s);const r=createHolderSnapshot(s,"OFF-3001","2027-12-01","2027-12-01");assert.equal(r.changed,false);assert.match(r.error,/缺少唯一有效登记历史/);
+ assert.equal(createDebtPrincipalBatch(lose(fixed),"OFF-3001").changed,false);
+ s=fixture();s.tokens=s.tokens.filter(t=>t.orderId!==lost);s.holders[1].tokens=0;assert.match(createHolderSnapshot(s,"OFF-3001","2027-12-01","2027-12-01").error,/缺少唯一最终交付历史/);
 });

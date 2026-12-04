@@ -149,6 +149,7 @@ export function disposeDebtTokens(state: AppState, offeringId: string, at: strin
     if (tokens.some(row => row.orderId === holder.orderId && row.operation === "到期模拟处置"))
       return noChange(state, "存在重复 Token 处置记录");
     tokens = [...tokens, { id: nextNumericId("TOK", tokens, 3000), offeringId, orderId: holder.orderId,
+      holderId: holder.id, registrationEventId: holder.registrationEventId,
       operation: "到期模拟处置", amount: holder.tokens, status: "模拟完成", time: at,
       tx: `SANDBOX-DISPOSE-${holder.orderId}` }];
   }

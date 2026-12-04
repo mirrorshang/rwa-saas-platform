@@ -288,6 +288,8 @@ export interface Wallet {
 }
 
 export interface TokenRecord {
+  holderId?: string;
+  registrationEventId?: string;
   /** Confirmed external transfer evidence; no secondary trading workflow is created here. */
   sourceHolderId?: string;
   targetHolderId?: string;

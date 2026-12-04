@@ -1,3 +1,4 @@
+import { transferRegistrationFor } from "./holderHistory.ts";
 import { debtBatchError } from "./debtEntitlements.ts";
 import type { AppState, Asset, BusinessFile, Instrument, Offering, Project } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
@@ -172,7 +173,7 @@ export function validateIssuerState(state: AppState): string[] {
   for (const holder of state.holders) {
     if (holderOrders.has(holder.orderId)) reasons.push(`${holder.orderId} 重复持有人登记`);
     holderOrders.add(holder.orderId);
-    if (holder.environment === "Sandbox" && !state.tokens.some(t => t.id === holder.registrationEventId && t.targetHolderId === holder.id && t.operation === "Transfer / 转让" && t.status === "模拟确认") && !state.allocations.some(row => row.id === holder.allocationId && row.orderId === holder.orderId)) reasons.push(`${holder.id} 缺少配售来源`);
+    if (holder.environment === "Sandbox" && !transferRegistrationFor(state, holder) && !state.allocations.some(row => row.id === holder.allocationId && row.orderId === holder.orderId)) reasons.push(`${holder.id} 缺少配售来源`);
   }
   const deliveredOrders = new Set<string>();
   for (const token of state.tokens.filter(row => row.operation === "Mint / 交付")) {
@@ -243,8 +244,11 @@ export function validateIssuerState(state: AppState): string[] {
   }
   for (const order of state.orders) if (!offeringIds.has(order.offeringId)) reasons.push(`${order.id} 的 Offering 不存在`);
   for (const payment of state.payments) if (!orderIds.has(payment.orderId)) reasons.push(`${payment.id} 的订单不存在`);
-  for (const holder of state.holders) if ((!orderIds.has(holder.orderId) && !state.tokens.some(t => t.id === holder.registrationEventId && t.targetHolderId === holder.id && t.operation === "Transfer / 转让" && t.status === "模拟确认")) || !offeringIds.has(holder.offeringId)) reasons.push(`${holder.id} 的订单或 Offering 不存在`);
-  for (const token of state.tokens) if (!orderIds.has(token.orderId) || !offeringIds.has(token.offeringId)) reasons.push(`${token.id} 的订单或 Offering 不存在`);
+  for (const holder of state.holders) if ((!orderIds.has(holder.orderId) && !transferRegistrationFor(state, holder)) || !offeringIds.has(holder.offeringId)) reasons.push(`${holder.id} 的订单或 Offering 不存在`);
+  for (const token of state.tokens) {
+    const transferredHolder = token.operation === "到期模拟处置" && state.holders.find(h => h.id === token.holderId && h.offeringId === token.offeringId && h.orderId === token.orderId && h.registrationEventId === token.registrationEventId && transferRegistrationFor(state, h));
+    if ((!orderIds.has(token.orderId) && !transferredHolder) || !offeringIds.has(token.offeringId)) reasons.push(token.id + " 的订单、转让登记或 Offering 不存在");
+  }
   for (const distribution of state.distributions) if (!offeringIds.has(distribution.offeringId)) reasons.push(`${distribution.id} 的 Offering 不存在`);
   for (const instrument of state.instruments) {
     const confirmed = state.offerings.filter((item) => item.instrumentId === instrument.id && item.confirmed).reduce((sum, item) => sum + item.tokens, 0);

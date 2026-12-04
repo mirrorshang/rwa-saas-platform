@@ -79,14 +79,19 @@ test("S06-B discounted subscription does not alter contractual principal",()=>{
  const r=createDebtSchedule(s,"OFF-3001","2026-12-04");assert.equal(r.changed,true,r.error);assert.equal(r.state.debtSchedules[0].principal,400000);
 });
 
-test("S06-B original sole 400000 holder transfers 200000 to a newly registered holder",()=>{
+function soleTransfer(amount) {
  const s=fixture();const [seller,buyer]=s.holders;const sellerOrder=seller.orderId;
  s.orders=s.orders.filter(o=>o.id===sellerOrder);s.payments=s.payments.filter(p=>p.orderId===sellerOrder);s.allocations=s.allocations.filter(a=>a.orderId===sellerOrder);s.tokens=s.tokens.filter(t=>t.orderId===sellerOrder);
  Object.assign(s.orders[0],{requested:4000,confirmed:4000,amount:400000});Object.assign(s.payments[0],{expected:400000,received:400000});
  Object.assign(s.allocations[0],{quantity:4000,rights:400000});s.tokens[0].amount=4000;
- Object.assign(seller,{rights:200000,tokens:2000});
- Object.assign(buyer,{orderId:"TRANSFER-NEW",allocationId:undefined,registrationEventId:"TRANSFER-NEW",effectiveAt:"2027-06-01T12:00:00+08:00",rights:200000,tokens:2000});
- s.tokens.push({id:"TRANSFER-NEW",offeringId:"OFF-3001",orderId:sellerOrder,sourceHolderId:seller.id,targetHolderId:buyer.id,sequence:1,operation:"Transfer / 转让",amount:2000,status:"模拟确认",time:buyer.effectiveAt,tx:"SANDBOX-LEGAL-TRANSFER"});
+ Object.assign(seller,{rights:400000-amount*100,tokens:4000-amount});
+ Object.assign(buyer,{orderId:"TRANSFER-NEW",allocationId:undefined,registrationEventId:"TRANSFER-NEW",effectiveAt:"2027-06-01T12:00:00+08:00",rights:amount*100,tokens:amount});
+ s.tokens.push({id:"TRANSFER-NEW",offeringId:"OFF-3001",orderId:sellerOrder,sourceHolderId:seller.id,targetHolderId:buyer.id,sequence:1,operation:"Transfer / 转让",amount,status:"模拟确认",time:buyer.effectiveAt,tx:"SANDBOX-LEGAL-TRANSFER"});
+ return s;
+}
+
+test("S06-B original sole 400000 holder transfers 200000 to a newly registered holder",()=>{
+ const s=soleTransfer(2000);
  const pre=snapshot(s,"2027-05-31").holderSnapshots[0];assert.equal(pre.lines.length,1);assert.equal(pre.lines[0].rights,400000);
  const post=principal(s);assert.deepEqual(post.distributions[0].items.map(l=>l.amount),[200000,200000]);
   let life=s;
@@ -105,4 +110,14 @@ test("S06-B independent review: partial history loss rejects snapshot and unpaid
  s=lose(s);const r=createHolderSnapshot(s,"OFF-3001","2027-12-01","2027-12-01");assert.equal(r.changed,false);assert.match(r.error,/缺少唯一有效登记历史/);
  assert.equal(createDebtPrincipalBatch(lose(fixed),"OFF-3001").changed,false);
  s=fixture();s.tokens=s.tokens.filter(t=>t.orderId!==lost);s.holders[1].tokens=0;assert.match(createHolderSnapshot(s,"OFF-3001","2027-12-01","2027-12-01").error,/缺少唯一最终交付历史/);
+});
+
+test("S06-B independent review: full transfer keeps zero-balance history and disposes only actual holder",()=>{
+  let life=soleTransfer(4000);
+ for(const e of life.debtInterestEvents){life=snapshot(life,e.recordDate);life=createDebtInterestBatch(life,e.id).state;const b=life.distributions.at(-1);life=confirmDebtBatch(life,b.id).state;for(const l of b.items)life=payMockDistributionLine(life,b.id,l.holderId,b.id+":"+l.holderId,"success","2027-12-01").state;}
+ life=principal(life);const b=life.distributions.at(-1);life=confirmDebtBatch(life,b.id).state;for(const l of b.items)life=payMockDistributionLine(life,b.id,l.holderId,b.id+":"+l.holderId,"success","2027-12-01").state;
+ life=settleDebtRegistry(life,"OFF-3001").state;const d=disposeDebtTokens(life,"OFF-3001","2027-12-01");assert.equal(d.changed,true,d.error);life=completeDebt(d.state,"OFF-3001","2027-12-01").state;
+ assert.equal(parseIssuerState(serializeIssuerState(life),"v4",emptyState).source,"v4","新受让人完整清偿与Token处置后必须可重载");
+ assert.equal(disposeDebtTokens(life,"OFF-3001","2027-12-01").changed,false);
+ assert.equal(life.holders.length,2);assert.deepEqual(life.holders.map(h=>h.tokens),[0,0]);assert.equal(life.tokens.filter(t=>t.operation==="到期模拟处置").length,1);assert.equal(life.debtCompletions.length,1);
 });

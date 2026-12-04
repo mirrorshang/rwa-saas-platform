@@ -139,13 +139,26 @@ export function settleDebtRegistry(state: AppState, offeringId: string): MockRes
     ? { ...row, rights: 0, settledAt: state.sandboxClock, registration: "模拟已清偿", reconciliation: "待 Token 处置" } : row) });
 }
 
+function tokensBeforeDisposal(state: AppState, holder: AppState["holders"][number]) {
+  return state.tokens.filter(t => t.offeringId === holder.offeringId && t.status === "模拟确认").reduce((balance, t) => balance + (t.operation === "Mint / 交付" && t.orderId === holder.orderId ? t.amount : t.operation === "Transfer / 转让" ? (t.targetHolderId === holder.id ? t.amount : 0) - (t.sourceHolderId === holder.id ? t.amount : 0) : 0), 0);
+}
+
+function disposalComplete(state: AppState, holder: AppState["holders"][number]) {
+  const required = tokensBeforeDisposal(state, holder);
+  const records = state.tokens.filter(t => t.offeringId === holder.offeringId && t.orderId === holder.orderId && t.operation === "到期模拟处置" && t.status === "模拟完成");
+  return Number.isSafeInteger(required) && required >= 0 && (required === 0 ? records.length === 0 : records.length === 1 && records[0].amount === required);
+}
+
 export function disposeDebtTokens(state: AppState, offeringId: string, at: string): MockResult {
   const holders = state.holders.filter(row => row.offeringId === offeringId && row.environment === "Sandbox");
-  if (!holders.length || holders.some(row => row.registration !== "模拟已清偿" || row.tokens <= 0))
+  if (!holders.length || holders.some(row => row.registration !== "模拟已清偿" || !Number.isSafeInteger(row.tokens) || row.tokens < 0))
     return noChange(state, "请先结清本息并更新模拟持有人登记");
   if (hasUnsettledDebtObligation(state, offeringId) || !state.distributions.some(b => b.offeringId === offeringId && b.eventType === "债权本金" && b.status === "支付完成")) return noChange(state, "本息尚未结清，不能处置 Token");
+  const pending = holders.filter(h => h.tokens > 0);
+  if (!pending.length) return noChange(state, "没有待处置 Token，不能重复处置");
+  if (holders.some(h => h.tokens > 0 ? h.tokens !== tokensBeforeDisposal(state, h) : !disposalComplete(state, h))) return noChange(state, "Token 数量与历史交付、转让或处置依据不一致");
   let tokens = state.tokens;
-  for (const holder of holders) {
+  for (const holder of pending) {
     if (tokens.some(row => row.orderId === holder.orderId && row.operation === "到期模拟处置"))
       return noChange(state, "存在重复 Token 处置记录");
     tokens = [...tokens, { id: nextNumericId("TOK", tokens, 3000), offeringId, orderId: holder.orderId,
@@ -167,7 +180,7 @@ export function completeDebt(state: AppState, offeringId: string, at: string): M
     .some(batch => batch.interestEventId === event.id && batch.status === "支付完成")))
     return noChange(state, "仍有未支付的月度利息义务");
   if (!holders.length || holders.some(row => row.registration !== "模拟已清偿" || row.rights !== 0 || row.tokens !== 0
-    || !state.tokens.some(token => token.orderId === row.orderId && token.operation === "到期模拟处置" && token.status === "模拟完成")))
+    || !disposalComplete(state, row)))
     return noChange(state, "模拟持有人登记或 Token 后续处置未完成");
   if (hasUnsettledDebtObligation(state, offeringId))
     return noChange(state, "仍有未结分配批次");

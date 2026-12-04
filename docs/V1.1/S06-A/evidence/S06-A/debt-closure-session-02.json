@@ -6144,6 +6144,222 @@
         "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n帮助\n消息\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态\t资金执行\tTOKEN 处置\n\nS06A Dubai Debt B 首期\n债权\n\t到期还本付息\t2027-12-01\t400,000 U\t400,000 U\t\n0 U\n\t\n已结清\t已结清\t清偿完成\n独立本金偿还与清偿\nOFF-3001 · 到期 2027-12-01 · 本金 400,000 U · 本金批次 DST-1013／支付完成／支付完成 · 名册已更新 2 人 · Token 已处置 2 笔 · 清偿完成\n查看本金批次\n\n本金偿还单独核对，不计入累计收益。资金服务暂未开放，清偿结果须以有效付款凭证为准。",
         "frameText": ""
       }
+    },
+    {
+      "at": "2026-12-04T03:14:26.286Z",
+      "step": "goto",
+      "command": {
+        "op": "goto",
+        "url": "{debt}/v/dubai-debt-b/account"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/account",
+        "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n当前为 企业投资者平台独立账户。请使用当前渠道账户登录。\n\n邮箱地址\n获取验证码\n\n未登录仍可浏览公开项目。验证成功将返回原项目或认购页面。\n\nDubai Debt B LLC\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:26.349Z",
+      "step": "fill",
+      "command": {
+        "op": "fill",
+        "label": "邮箱地址",
+        "value": "alice.debt@example.test"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/account",
+        "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n当前为 企业投资者平台独立账户。请使用当前渠道账户登录。\n\n邮箱地址\n获取验证码\n\n未登录仍可浏览公开项目。验证成功将返回原项目或认购页面。\n\nDubai Debt B LLC\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:26.396Z",
+      "step": "role",
+      "command": {
+        "op": "role",
+        "role": "button",
+        "name": "获取验证码"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/account",
+        "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n当前为 企业投资者平台独立账户。请使用当前渠道账户登录。\n\n邮箱地址\n30 秒后可重发\n\n请填写已取得的验证码。\n\n六位验证码\n首次建号时确认已查看必要协议与隐私政策\n\n当前阅读确认不构成有效法律签署。\n\n验证并登录\n\n未登录仍可浏览公开项目。验证成功将返回原项目或认购页面。\n\nDubai Debt B LLC\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:26.414Z",
+      "step": "fill",
+      "command": {
+        "op": "fill",
+        "label": "六位验证码",
+        "value": "246810"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/account",
+        "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n当前为 企业投资者平台独立账户。请使用当前渠道账户登录。\n\n邮箱地址\n30 秒后可重发\n\n请填写已取得的验证码。\n\n六位验证码\n首次建号时确认已查看必要协议与隐私政策\n\n当前阅读确认不构成有效法律签署。\n\n验证并登录\n\n未登录仍可浏览公开项目。验证成功将返回原项目或认购页面。\n\nDubai Debt B LLC\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:26.481Z",
+      "step": "role",
+      "command": {
+        "op": "role",
+        "role": "button",
+        "name": "验证并登录"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/account",
+        "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\nalice.debt@example.test · 企业投资者平台\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n账户概览\n登录邮箱\nalice.debt@example.test\n身份认证\n已通过\n平台钱包\n已就绪\n默认钱包\n平台钱包\n\n浏览项目无需身份认证；提交真实认购前须完成身份与投资资格核验。账户与认证状态请以正式服务核验结果为准。\n\n查看认证状态 →\nDubai Debt B LLC\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:26.811Z",
+      "step": "wait",
+      "command": {
+        "op": "wait",
+        "ms": 300
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/account",
+        "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\nalice.debt@example.test · 企业投资者平台\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n账户概览\n登录邮箱\nalice.debt@example.test\n身份认证\n已通过\n平台钱包\n已就绪\n默认钱包\n平台钱包\n\n浏览项目无需身份认证；提交真实认购前须完成身份与投资资格核验。账户与认证状态请以正式服务核验结果为准。\n\n查看认证状态 →\nDubai Debt B LLC\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:26.849Z",
+      "step": "goto",
+      "command": {
+        "op": "goto",
+        "url": "{debt}/v/dubai-debt-b/investments?tab=returns"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/investments?tab=returns",
+        "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\nalice.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n23,999.999994 U\n\n不含本金偿还\n\n已偿本金\n200,000.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-01\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-02\n\n1,841.09589 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-03\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-04\n\n1,972.602739 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-05\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-06\n\n1,972.602739 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-07\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-08\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-09\n\n1,972.602739 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-10\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-11\n\n1,972.602739 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n投资者领取 · 2026-12\n\n2,038.356164 U\n已支付\n查看分配详情 →\n债权本金偿还\n债权本金偿还\n\n发行企业已记录本次本金支付；法定债权及付款凭证仍须以正式文件核实。\n\n关联债权\nS06A Dubai Debt B 首期\n原始债权来源\n发行企业固定债权计划与持有人快照\n快照本金\n200,000.00 U\n已偿还\n200,000.00 U\n剩余本金\n0.00 U\n本次偿还\n200,000.00 U\n核对时点\n2027/12/1 12:00:00\n依据状态\n付款记录已登记，法律效力待核实\n\n债权本金偿还\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-12\n\n200,000.00 U\n已支付\n查看分配详情 →\n\n预计收益不等于应付金额，可领取不等于已到账。请以有效合同、分配依据和实际付款凭证为准。\n\nDubai Debt B LLC\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:27.066Z",
+      "step": "screenshot",
+      "command": {
+        "op": "screenshot",
+        "name": "S06A-24-v-principal-paid"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/investments?tab=returns",
+        "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\nalice.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n23,999.999994 U\n\n不含本金偿还\n\n已偿本金\n200,000.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-01\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-02\n\n1,841.09589 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-03\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-04\n\n1,972.602739 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-05\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-06\n\n1,972.602739 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-07\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-08\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-09\n\n1,972.602739 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-10\n\n2,038.356164 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-11\n\n1,972.602739 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n投资者领取 · 2026-12\n\n2,038.356164 U\n已支付\n查看分配详情 →\n债权本金偿还\n债权本金偿还\n\n发行企业已记录本次本金支付；法定债权及付款凭证仍须以正式文件核实。\n\n关联债权\nS06A Dubai Debt B 首期\n原始债权来源\n发行企业固定债权计划与持有人快照\n快照本金\n200,000.00 U\n已偿还\n200,000.00 U\n剩余本金\n0.00 U\n本次偿还\n200,000.00 U\n核对时点\n2027/12/1 12:00:00\n依据状态\n付款记录已登记，法律效力待核实\n\n债权本金偿还\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-12\n\n200,000.00 U\n已支付\n查看分配详情 →\n\n预计收益不等于应付金额，可领取不等于已到账。请以有效合同、分配依据和实际付款凭证为准。\n\nDubai Debt B LLC\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:35.234Z",
+      "step": "goto",
+      "command": {
+        "op": "goto",
+        "url": "{debt}/m/account"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/m/account",
+        "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n当前为 总投资者平台独立账户。请使用当前渠道账户登录。\n\n邮箱地址\n获取验证码\n\n未登录仍可浏览公开项目。验证成功将返回原项目或认购页面。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:35.288Z",
+      "step": "fill",
+      "command": {
+        "op": "fill",
+        "label": "邮箱地址",
+        "value": "carol.debt@example.test"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/m/account",
+        "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n当前为 总投资者平台独立账户。请使用当前渠道账户登录。\n\n邮箱地址\n获取验证码\n\n未登录仍可浏览公开项目。验证成功将返回原项目或认购页面。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:35.344Z",
+      "step": "role",
+      "command": {
+        "op": "role",
+        "role": "button",
+        "name": "获取验证码"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/m/account",
+        "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n当前为 总投资者平台独立账户。请使用当前渠道账户登录。\n\n邮箱地址\n30 秒后可重发\n\n请填写已取得的验证码。\n\n六位验证码\n首次建号时确认已查看必要协议与隐私政策\n\n当前阅读确认不构成有效法律签署。\n\n验证并登录\n\n未登录仍可浏览公开项目。验证成功将返回原项目或认购页面。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:35.365Z",
+      "step": "fill",
+      "command": {
+        "op": "fill",
+        "label": "六位验证码",
+        "value": "246810"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/m/account",
+        "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n当前为 总投资者平台独立账户。请使用当前渠道账户登录。\n\n邮箱地址\n30 秒后可重发\n\n请填写已取得的验证码。\n\n六位验证码\n首次建号时确认已查看必要协议与隐私政策\n\n当前阅读确认不构成有效法律签署。\n\n验证并登录\n\n未登录仍可浏览公开项目。验证成功将返回原项目或认购页面。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:35.423Z",
+      "step": "role",
+      "command": {
+        "op": "role",
+        "role": "button",
+        "name": "验证并登录"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/m/account",
+        "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ncarol.debt@example.test · 总投资者平台\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n账户概览\n登录邮箱\ncarol.debt@example.test\n身份认证\n已通过\n平台钱包\n已就绪\n默认钱包\n平台钱包\n\n浏览项目无需身份认证；提交真实认购前须完成身份与投资资格核验。账户与认证状态请以正式服务核验结果为准。\n\n查看认证状态 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:35.755Z",
+      "step": "wait",
+      "command": {
+        "op": "wait",
+        "ms": 300
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/m/account",
+        "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nACCOUNT\n\n我的账户\n\ncarol.debt@example.test · 总投资者平台\n\n浏览投资机会 →\n账户概览\n基本资料\n身份认证\n钱包管理\n账户安全\n我的工单\n账户概览\n登录邮箱\ncarol.debt@example.test\n身份认证\n已通过\n平台钱包\n已就绪\n默认钱包\n平台钱包\n\n浏览项目无需身份认证；提交真实认购前须完成身份与投资资格核验。账户与认证状态请以正式服务核验结果为准。\n\n查看认证状态 →\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:35.807Z",
+      "step": "goto",
+      "command": {
+        "op": "goto",
+        "url": "{debt}/m/investments?tab=returns"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/m/investments?tab=returns",
+        "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ncarol.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n24,000.000006 U\n\n不含本金偿还\n\n已偿本金\n200,000.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-01\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-02\n\n1,841.095891 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-03\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-04\n\n1,972.60274 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-05\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-06\n\n1,972.60274 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-07\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-08\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-09\n\n1,972.60274 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-10\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-11\n\n1,972.60274 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n投资者领取 · 2026-12\n\n2,038.356165 U\n已支付\n查看分配详情 →\n债权本金偿还\n债权本金偿还\n\n发行企业已记录本次本金支付；法定债权及付款凭证仍须以正式文件核实。\n\n关联债权\nS06A Dubai Debt B 首期\n原始债权来源\n发行企业固定债权计划与持有人快照\n快照本金\n200,000.00 U\n已偿还\n200,000.00 U\n剩余本金\n0.00 U\n本次偿还\n200,000.00 U\n核对时点\n2027/12/1 12:00:00\n依据状态\n付款记录已登记，法律效力待核实\n\n债权本金偿还\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-12\n\n200,000.00 U\n已支付\n查看分配详情 →\n\n预计收益不等于应付金额，可领取不等于已到账。请以有效合同、分配依据和实际付款凭证为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
+    },
+    {
+      "at": "2026-12-04T03:14:36.010Z",
+      "step": "screenshot",
+      "command": {
+        "op": "screenshot",
+        "name": "S06A-25-m-principal-paid"
+      },
+      "state": {
+        "url": "http://127.0.0.1:60196/m/investments?tab=returns",
+        "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n\nMY INVESTMENTS\n\n我的投资\n\ncarol.debt@example.test · 当前渠道独立记录\n\n认购订单\n我的持仓\n收益与本金\n已支付收益\n24,000.000006 U\n\n不含本金偿还\n\n已偿本金\n200,000.00 U\n\n独立于投资收益\n\n收益分配\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-01\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-02\n\n1,841.095891 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-03\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-04\n\n1,972.60274 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-05\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-06\n\n1,972.60274 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-07\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-08\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-09\n\n1,972.60274 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-10\n\n2,038.356165 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-11\n\n1,972.60274 U\n已支付\n查看分配详情 →\n\n债权利息\n\nS06A Dubai Debt B 首期\n\n投资者领取 · 2026-12\n\n2,038.356165 U\n已支付\n查看分配详情 →\n债权本金偿还\n债权本金偿还\n\n发行企业已记录本次本金支付；法定债权及付款凭证仍须以正式文件核实。\n\n关联债权\nS06A Dubai Debt B 首期\n原始债权来源\n发行企业固定债权计划与持有人快照\n快照本金\n200,000.00 U\n已偿还\n200,000.00 U\n剩余本金\n0.00 U\n本次偿还\n200,000.00 U\n核对时点\n2027/12/1 12:00:00\n依据状态\n付款记录已登记，法律效力待核实\n\n债权本金偿还\n\nS06A Dubai Debt B 首期\n\n直接支付 · 2027-12\n\n200,000.00 U\n已支付\n查看分配详情 →\n\n预计收益不等于应付金额，可领取不等于已到账。请以有效合同、分配依据和实际付款凭证为准。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+        "frameText": ""
+      }
     }
   ],
   "consoleErrors": [

@@ -45,6 +45,8 @@ export interface Asset {
 }
 
 export interface Instrument {
+  /** Draft-only terms retained per template; omitted from confirmed snapshots. */
+  templateDrafts?: Partial<Record<Instrument["type"], Record<string, string | number>>>;
   id: string;
   assetId: string;
   name: string;
@@ -258,9 +260,14 @@ export interface Holder {
   source?: string;
   effectiveAt?: string;
   allocationId?: string;
+  settledAt?: string;
+  /** External legal registration tied to an evidenced transfer, not a new subscription. */
+  registrationEventId?: string;
 }
 
 export interface HolderSnapshot {
+  snapshotVersion?: 2;
+  eventEvidence?: string[];
   id: string;
   offeringId: string;
   recordDate: string;
@@ -281,6 +288,10 @@ export interface Wallet {
 }
 
 export interface TokenRecord {
+  /** Confirmed external transfer evidence; no secondary trading workflow is created here. */
+  sourceHolderId?: string;
+  targetHolderId?: string;
+  sequence?: number;
   id: string;
   offeringId: string;
   orderId: string;

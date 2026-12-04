@@ -2,7 +2,7 @@ import type { AppState, DebtInterestEvent, DebtSchedule, Distribution } from "./
 import { ACTUAL_365_FIXED, actual365MonthlyInterest } from "./actual365.ts";
 import { nextNumericId } from "./issuerModule01.ts";
 import type { MockResult } from "./issuerModule03.ts";
-import { splitBySnapshot } from "./issuerModule04.ts";
+import { fixedDebtBasis, debtItems, debtBatchError } from "./debtEntitlements.ts";
 
 const noChange = (state: AppState, error?: string): MockResult => ({ state, changed: false, error });
 const yesChange = (state: AppState): MockResult => ({ state, changed: true });
@@ -13,22 +13,7 @@ const nextMonth = (period: string) => {
 };
 
 function fixedDebt(state: AppState, offeringId: string) {
-  const offering = state.offerings.find(row => row.id === offeringId);
-  const instrument = offering?.confirmationSnapshot?.instrument;
-  if (!offering || !offering.confirmed || offering.publicationStatus !== "Sandbox 已发布"
-    || !instrument || instrument.type !== "债权" || instrument.id !== offering.instrumentId
-    || instrument.version !== offering.instrumentVersion) return undefined;
-  const terms = instrument.terms;
-  const principal = Number(terms?.principal);
-  const annualRate = Number(terms?.annualRate);
-  const startDate = String(terms?.startDate || "");
-  const maturityDate = String(terms?.maturityDate || "");
-  if (terms?.interestMethod !== ACTUAL_365_FIXED || terms?.frequency !== "每月付息"
-    || !String(terms?.repayment || "").includes("到期一次还本")
-    || !Number.isFinite(principal) || principal <= 0 || !Number.isFinite(annualRate) || annualRate <= 0
-    || principal !== offering.tokens * offering.price || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)
-    || !/^\d{4}-\d{2}-\d{2}$/.test(maturityDate) || startDate >= maturityDate) return undefined;
-  return { offering, instrument, principal, annualRate, startDate, maturityDate };
+  try { return fixedDebtBasis(state, offeringId); } catch { return undefined; }
 }
 
 export function createDebtSchedule(state: AppState, offeringId: string, at: string): MockResult {
@@ -96,11 +81,11 @@ export function createDebtInterestBatch(state: AppState, eventId: string, paymen
   const snapshot = fixedSnapshot(state, event.offeringId, event.recordDate, schedule.instrumentVersion);
   if (!snapshot) return noChange(state, `请先固定 ${event.recordDate} 的持有人快照`);
   let items: NonNullable<Distribution["items"]>;
-  try { items = splitBySnapshot(event.amount, snapshot.lines); }
+  try { items = debtItems(state, snapshot, event.amount); }
   catch (error) { return noChange(state, String(error)); }
   const batch: Distribution = { id: nextNumericId("DST", state.distributions, 1000),
     offeringId: event.offeringId, period: event.period, recordDate: event.recordDate,
-    gross: event.amount, status: "待复核", recipients: items.length, eventType: "债权利息",
+    gross: items.reduce((sum, line) => sum + Math.round(line.amount * 1e6), 0) / 1e6, status: "待复核", recipients: items.length, eventType: "债权利息",
     instrumentId: schedule.instrumentId, holderSnapshotId: snapshot.id, debtScheduleId: schedule.id,
     interestEventId: event.id, calculationStatus: "已计算", paymentStatus: "未发起",
     paymentMethod, ...(paymentMethod === "claim" ? { fundingStatus: "未备付" as const } : {}),
@@ -121,11 +106,11 @@ export function createDebtPrincipalBatch(state: AppState, offeringId: string, pa
   const snapshot = fixedSnapshot(state, offeringId, schedule.maturityDate, schedule.instrumentVersion);
   if (!snapshot) return noChange(state, `请先固定到期日 ${schedule.maturityDate} 的持有人快照`);
   let items: NonNullable<Distribution["items"]>;
-  try { items = splitBySnapshot(schedule.principal, snapshot.lines); }
+  try { items = debtItems(state, snapshot, schedule.principal); }
   catch (error) { return noChange(state, String(error)); }
   const batch: Distribution = { id: nextNumericId("DST", state.distributions, 1000), offeringId,
     period: schedule.maturityDate.slice(0, 7), recordDate: schedule.maturityDate,
-    gross: schedule.principal, status: "待复核", recipients: items.length, eventType: "债权本金",
+    gross: items.reduce((sum, line) => sum + Math.round(line.amount * 1e6), 0) / 1e6, status: "待复核", recipients: items.length, eventType: "债权本金",
     instrumentId: schedule.instrumentId, holderSnapshotId: snapshot.id, debtScheduleId: schedule.id,
     calculationStatus: "已计算", paymentStatus: "未发起", sourceCurrency: "U", items,
     paymentMethod, ...(paymentMethod === "claim" ? { fundingStatus: "未备付" as const } : {}) };
@@ -136,19 +121,8 @@ export function confirmDebtBatch(state: AppState, batchId: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
   if (!batch || !["债权利息", "债权本金"].includes(batch.eventType || "") || !batch.debtScheduleId
     || !batch.holderSnapshotId || batch.status !== "待复核") return noChange(state, "债权批次不存在或不可确认");
-  const schedule = state.debtSchedules.find(row => row.id === batch.debtScheduleId);
-  const snapshot = state.holderSnapshots.find(row => row.id === batch.holderSnapshotId);
-  const event = batch.eventType === "债权利息" ? state.debtInterestEvents.find(row => row.id === batch.interestEventId) : undefined;
-  if (!schedule || !snapshot || snapshot.offeringId !== batch.offeringId || snapshot.recordDate !== batch.recordDate
-    || snapshot.instrumentVersion !== schedule.instrumentVersion || schedule.offeringId !== batch.offeringId
-    || (event && (event.amount !== batch.gross || event.period !== batch.period || event.recordDate !== batch.recordDate))
-    || (batch.eventType === "债权利息" && !event)
-    || (batch.eventType === "债权本金" && batch.gross !== schedule.principal)
-    || !batch.items?.length || batch.items.length !== snapshot.lines.length
-    || batch.items.some(line => !snapshot.lines.some(holder => holder.holderId === line.holderId
-      && holder.investorId === line.investorId && holder.rights === line.basis))
-    || Math.round(batch.items.reduce((sum, line) => sum + line.amount, 0) * 1e6) !== Math.round(batch.gross * 1e6))
-    return noChange(state, "债权计划、固定快照或分配明细不一致");
+  const error = debtBatchError(state, batch);
+  if (error) return noChange(state, error);
   return yesChange({ ...state, distributions: state.distributions.map(row => row.id === batchId
     ? { ...row, status: "已确认", items: row.items?.map(line => ({ ...line, status: "待支付" })) } : row) });
 }
@@ -162,13 +136,14 @@ export function settleDebtRegistry(state: AppState, offeringId: string): MockRes
   const holders = state.holders.filter(row => row.offeringId === offeringId && row.environment === "Sandbox");
   if (!holders.length || holders.some(row => row.registration !== "登记有效")) return noChange(state, "模拟名册未处于可结清状态");
   return yesChange({ ...state, holders: state.holders.map(row => row.offeringId === offeringId
-    ? { ...row, rights: 0, registration: "模拟已清偿", reconciliation: "待 Token 处置" } : row) });
+    ? { ...row, rights: 0, settledAt: state.sandboxClock, registration: "模拟已清偿", reconciliation: "待 Token 处置" } : row) });
 }
 
 export function disposeDebtTokens(state: AppState, offeringId: string, at: string): MockResult {
   const holders = state.holders.filter(row => row.offeringId === offeringId && row.environment === "Sandbox");
   if (!holders.length || holders.some(row => row.registration !== "模拟已清偿" || row.tokens <= 0))
     return noChange(state, "请先结清本息并更新模拟持有人登记");
+  if (hasUnsettledDebtObligation(state, offeringId) || !state.distributions.some(b => b.offeringId === offeringId && b.eventType === "债权本金" && b.status === "支付完成")) return noChange(state, "本息尚未结清，不能处置 Token");
   let tokens = state.tokens;
   for (const holder of holders) {
     if (tokens.some(row => row.orderId === holder.orderId && row.operation === "到期模拟处置"))

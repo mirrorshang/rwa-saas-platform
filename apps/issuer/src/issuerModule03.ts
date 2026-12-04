@@ -1,3 +1,4 @@
+import { reconstructHolders } from "./holderHistory.ts";
 import type { AppState, Investor } from "./data";
 import { nextNumericId } from "./issuerModule01.ts";
 
@@ -92,7 +93,8 @@ export function allocateMockOrder(state: AppState, orderId: string, at: string):
   const allocated = state.allocations.filter(row => row.offeringId === order.offeringId).reduce((sum, row) => sum + row.quantity, 0);
   if (allocated + order.requested > offering.tokens) return unchanged(state, "配售超过本期发行容量");
   const id = nextNumericId("ALL", state.allocations, 3000);
-  const rights = order.requested * instrument.totalRights / instrument.tokenCap;
+  const fixedInstrument = offering.confirmationSnapshot.instrument;
+  const rights = order.requested * fixedInstrument.totalRights / fixedInstrument.tokenCap;
   return changed({ ...state,
     allocations: [...state.allocations, { id, orderId, offeringId: order.offeringId, investorId: order.investorId,
       quantity: order.requested, rights, status: "已配售", environment: "Sandbox", createdAt: at }],
@@ -143,11 +145,10 @@ export function createHolderSnapshot(state: AppState, offeringId: string, record
   if (state.holderSnapshots.some(row => row.offeringId === offeringId && row.recordDate === recordDate)) return unchanged(state);
   if (state.holders.some(row => row.offeringId === offeringId && row.registration === "模拟已清偿"))
     return unchanged(state, "债权名册已模拟清偿；请查询先前固定的快照，不能事后补建历史 Record Date");
-  const lines = state.holders.filter(row => row.offeringId === offeringId && row.registration === "登记有效"
-    && row.environment === "Sandbox" && Boolean(row.effectiveAt) && row.effectiveAt!.slice(0, 10) <= recordDate)
-    .map(row => ({ holderId: row.id, investorId: row.investorId, orderId: row.orderId, rights: row.rights, tokens: row.tokens }));
-  if (!lines.length) return unchanged(state, "Record Date 没有有效模拟持有人");
+  let history;
+  try { history = reconstructHolders(state, offeringId, recordDate); }
+  catch (error) { return unchanged(state, String(error)); }
   const id = nextNumericId("HSP", state.holderSnapshots, 3000);
   return changed({ ...state, holderSnapshots: [...state.holderSnapshots, { id, offeringId, recordDate,
-    environment: "Sandbox", createdAt: at, instrumentVersion: offering.instrumentVersion || "", lines }] });
+    environment: "Sandbox", createdAt: at, instrumentVersion: offering.instrumentVersion || "", ...history }] });
 }

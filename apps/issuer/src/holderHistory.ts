@@ -1,0 +1,82 @@
+import type { AppState, HolderSnapshot } from "./data.ts";
+import { isValidIsoDate } from "./v11Instrument.ts";
+
+/** Business dates use Asia/Shanghai. A date-only source denotes that business day. */
+export function businessDay(at: string): string {
+  if (isValidIsoDate(at)) return at;
+  if (!/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/.test(at) || !Number.isFinite(Date.parse(at))) throw Error("缺少有效事件时间及所在时区");
+  return new Date(Date.parse(at) + 8 * 3600000).toISOString().slice(0, 10);
+}
+
+/** Reconstruct from source records, never from today's quantities. Unsupported changes fail closed. */
+export function reconstructHolders(state: AppState, offeringId: string, recordDate: string) {
+  if (!isValidIsoDate(recordDate)) throw Error("Record Date 日期无效");
+  const off = state.offerings.find(o => o.id === offeringId);
+  const fixed = off?.confirmationSnapshot;
+  if (!off || !fixed || fixed.instrument.version !== off.instrumentVersion) throw Error("缺少固定 Offering/权益版本");
+  const unit = fixed.instrument.totalRights / fixed.instrument.tokenCap;
+  if (!(unit > 0) || !Number.isFinite(unit)) throw Error("缺少有效法律权益映射");
+  const holders = state.holders.filter(h => h.offeringId === offeringId);
+  if (holders.some(h => h.environment !== "Sandbox")) throw Error("缺少可验证的历史登记环境");
+  const instant = (at: string) => { businessDay(at); return Date.parse(at.length === 10 ? at + "T00:00:00+08:00" : at); };
+  const evidence: string[] = [];
+  const rows = new Map<string, { holderId: string; investorId: string; orderId: string; rights: number; tokens: number; day: string }>();
+  const historic = new Map<string, { holderId: string; investorId: string; orderId: string; rights: number; tokens: number }>();
+  for (const h of holders) {
+    const a = state.allocations.find(a => a.id === h.allocationId && a.orderId === h.orderId && a.offeringId === offeringId && a.investorId === h.investorId);
+    const order = state.orders.find(o => o.id === h.orderId && o.offeringId === offeringId && o.investorId === h.investorId);
+    const registration = h.registrationEventId && state.tokens.find(t => t.id === h.registrationEventId && t.offeringId === offeringId && t.operation === "Transfer / 转让" && t.targetHolderId === h.id && t.status === "模拟确认" && t.tx);
+    if (!h.effectiveAt || (!registration && (!a || !order || a.environment !== "Sandbox" || !Number.isSafeInteger(a.quantity) || a.quantity <= 0 || a.rights !== a.quantity * unit || order.confirmed !== a.quantity || order.payment !== "最终匹配" || !state.payments.some(p => p.orderId === order.id && p.status === "最终匹配" && p.expected === order.amount && p.received === order.amount) || instant(a.createdAt) > instant(h.effectiveAt))) || (registration && instant(registration.time) !== instant(h.effectiveAt))) throw Error(h.id + " 缺少一致的配售/转让登记、有效时间或法律权益映射依据");
+    if (rows.has(h.id) || [...rows.values()].some(r => r.orderId === h.orderId)) throw Error("重复持有人或登记订单");
+    const row = { holderId: h.id, investorId: h.investorId, orderId: h.orderId, rights: registration ? 0 : a!.rights, tokens: 0, day: businessDay(h.effectiveAt) };
+    rows.set(h.id, row);
+    if (row.day <= recordDate) { historic.set(h.id, { holderId: h.id, investorId: h.investorId, orderId: h.orderId, rights: row.rights, tokens: 0 }); evidence.push(registration ? registration.id + "@registration" : a!.id, h.id + "@" + h.effectiveAt); }
+  }
+  const events = state.tokens.filter(t => t.offeringId === offeringId);
+  if (new Set(events.map(t => t.id)).size !== events.length) throw Error("重复历史事件 ID");
+  const sequenceKeys = events.filter(t => t.operation === "Transfer / 转让").map(t => instant(t.time) + ":" + t.sequence);
+  if (new Set(sequenceKeys).size !== sequenceKeys.length) throw Error("转让事件的时间/顺序冲突");
+  const minted = new Set<string>();
+  for (const t of [...events].sort((a,b) => instant(a.time) - instant(b.time) || (a.sequence || 0) - (b.sequence || 0) || a.id.localeCompare(b.id))) {
+    const day = businessDay(t.time);
+    if (!t.tx || !Number.isSafeInteger(t.amount) || t.amount <= 0) throw Error(t.id + " 缺少有效事件数量或凭据");
+    if (t.operation === "Transfer / 转让") {
+      const from = rows.get(t.sourceHolderId || ""), to = rows.get(t.targetHolderId || "");
+      if (t.status !== "模拟确认" || !from || !to || from === to || !Number.isSafeInteger(t.sequence) || !t.sequence || instant(holders.find(h => h.id === from.holderId)!.effectiveAt!) > instant(t.time) || instant(holders.find(h => h.id === to.holderId)!.effectiveAt!) > instant(t.time) || from.tokens < t.amount || from.rights < t.amount * unit) throw Error(t.id + " 缺少有效转让双方、顺序或余额依据");
+      from.tokens -= t.amount; from.rights -= t.amount * unit; to.tokens += t.amount; to.rights += t.amount * unit;
+      if (day <= recordDate) { const f=historic.get(from.holderId)!, r=historic.get(to.holderId)!; f.tokens -= t.amount; f.rights -= t.amount * unit; r.tokens += t.amount; r.rights += t.amount * unit; evidence.push(t.id); }
+    } else {
+      const row = [...rows.values()].find(r => r.orderId === t.orderId);
+      if (!row || instant(holders.find(h => h.id === row.holderId)!.effectiveAt!) > instant(t.time)) throw Error(t.id + " 缺少事件对应的有效登记");
+      if (t.operation === "Mint / 交付") {
+        const a = state.allocations.find(a => a.orderId === t.orderId)!;
+        if (t.status !== "模拟确认" || minted.has(t.orderId) || t.amount !== a.quantity) throw Error(t.id + " 重复或不一致的 Token 交付");
+        minted.add(t.orderId); row.tokens += t.amount;
+        if (day <= recordDate) { historic.get(row.holderId)!.tokens += t.amount; evidence.push(t.id); }
+      } else if (t.operation === "到期模拟处置") {
+        if (t.status !== "模拟完成" || row.tokens !== t.amount) throw Error(t.id + " 处置数量或状态不一致");
+        row.tokens = 0;
+        if (day <= recordDate) { historic.get(row.holderId)!.tokens = 0; evidence.push(t.id); }
+      } else throw Error(t.id + " 缺少受支持的历史事件类型依据");
+    }
+  }
+  for (const h of holders) {
+    const row = rows.get(h.id)!;
+    if (h.registration === "模拟已清偿") {
+      if (!h.settledAt || h.rights !== 0) throw Error(h.id + " 缺少名册清偿有效时间，不能事后补建历史 Record Date");
+      if (businessDay(h.settledAt) <= recordDate) { historic.get(h.id)!.rights = 0; evidence.push(h.id + "@settled:" + h.settledAt); }
+    } else if (h.registration !== "登记有效" || h.rights !== row.rights) throw Error(h.id + " 当前名册与历史权益事件不一致，缺少转让或注销依据");
+    if (h.tokens !== row.tokens) throw Error(h.id + " 当前 Token 与历史交付/转让/处置事件不一致");
+  }
+  const lines = [...historic.values()].filter(r => r.rights > 0).sort((a,b) => a.holderId.localeCompare(b.holderId));
+  if (!lines.length) throw Error("Record Date 没有有效模拟持有人");
+  if (lines.reduce((n,r) => n+r.rights,0) > fixed.instrument.totalRights || lines.reduce((n,r) => n+r.tokens,0) > fixed.offeringTerms.tokens) throw Error("历史权益或 Token 超出授权容量");
+  return { lines, eventEvidence: evidence, snapshotVersion: 2 as const };
+}
+
+export function verifyHolderSnapshot(state: AppState, snapshot: HolderSnapshot): void {
+  const expected = reconstructHolders(state, snapshot.offeringId, snapshot.recordDate);
+  const canonical = (lines: HolderSnapshot["lines"]) => JSON.stringify([...lines].sort((a,b) => a.holderId.localeCompare(b.holderId)));
+  if (canonical(snapshot.lines) !== canonical(expected.lines)) throw Error("固定快照与 Record Date 历史依据不一致");
+  if (snapshot.snapshotVersion === 2 && JSON.stringify(snapshot.eventEvidence) !== JSON.stringify(expected.eventEvidence)) throw Error("固定快照的事件依据已变化");
+}

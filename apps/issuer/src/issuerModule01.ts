@@ -1,3 +1,4 @@
+import { debtBatchError } from "./debtEntitlements.ts";
 import type { AppState, Asset, BusinessFile, Instrument, Offering, Project } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
 import { v11DisclosureIssues } from "./v11Disclosure.ts";
@@ -131,6 +132,7 @@ export function validateIssuerState(state: AppState): string[] {
       || (batch.eventType === "债权利息" && !state.debtInterestEvents.some(row => row.id === batch.interestEventId && row.scheduleId === batch.debtScheduleId)))
       reasons.push(`${batch.id} 的债权计划、事件或快照引用无效`);
   }
+  for (const batch of state.distributions.filter(b => ["债权本金", "债权利息"].includes(b.eventType || "") && b.status !== "支付完成" && b.status !== "已作废")) { const error = debtBatchError(state, batch); if (error) reasons.push(batch.id + " " + error); }
   const rentPeriods = new Set<string>();
   for (const report of state.rentReports) {
     const key = `${report.offeringId}:${report.period}`;
@@ -170,7 +172,7 @@ export function validateIssuerState(state: AppState): string[] {
   for (const holder of state.holders) {
     if (holderOrders.has(holder.orderId)) reasons.push(`${holder.orderId} 重复持有人登记`);
     holderOrders.add(holder.orderId);
-    if (holder.environment === "Sandbox" && !state.allocations.some(row => row.id === holder.allocationId && row.orderId === holder.orderId)) reasons.push(`${holder.id} 缺少配售来源`);
+    if (holder.environment === "Sandbox" && !state.tokens.some(t => t.id === holder.registrationEventId && t.targetHolderId === holder.id && t.operation === "Transfer / 转让" && t.status === "模拟确认") && !state.allocations.some(row => row.id === holder.allocationId && row.orderId === holder.orderId)) reasons.push(`${holder.id} 缺少配售来源`);
   }
   const deliveredOrders = new Set<string>();
   for (const token of state.tokens.filter(row => row.operation === "Mint / 交付")) {
@@ -241,7 +243,7 @@ export function validateIssuerState(state: AppState): string[] {
   }
   for (const order of state.orders) if (!offeringIds.has(order.offeringId)) reasons.push(`${order.id} 的 Offering 不存在`);
   for (const payment of state.payments) if (!orderIds.has(payment.orderId)) reasons.push(`${payment.id} 的订单不存在`);
-  for (const holder of state.holders) if (!orderIds.has(holder.orderId) || !offeringIds.has(holder.offeringId)) reasons.push(`${holder.id} 的订单或 Offering 不存在`);
+  for (const holder of state.holders) if ((!orderIds.has(holder.orderId) && !state.tokens.some(t => t.id === holder.registrationEventId && t.targetHolderId === holder.id && t.operation === "Transfer / 转让" && t.status === "模拟确认")) || !offeringIds.has(holder.offeringId)) reasons.push(`${holder.id} 的订单或 Offering 不存在`);
   for (const token of state.tokens) if (!orderIds.has(token.orderId) || !offeringIds.has(token.offeringId)) reasons.push(`${token.id} 的订单或 Offering 不存在`);
   for (const distribution of state.distributions) if (!offeringIds.has(distribution.offeringId)) reasons.push(`${distribution.id} 的 Offering 不存在`);
   for (const instrument of state.instruments) {
@@ -445,7 +447,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
   const snapshot = {
     confirmedAt,
     issuer: state.company ? { legalName: state.company.name, jurisdiction: state.company.country, slug: state.portal.slug || undefined } : undefined,
-    asset: structuredClone(asset!), instrument: structuredClone(instrument!), project: structuredClone(project!),
+    asset: structuredClone(asset!), instrument: structuredClone({ ...instrument!, templateDrafts: undefined }), project: structuredClone(project!),
     walletId: wallet!.id, walletAddress: wallet!.address,
     disclosureFiles: structuredClone(offering.disclosureFiles || []), reservedTokens: offering.tokens,
     returnDisclosure: offering.returnDisclosure ? structuredClone(offering.returnDisclosure) : undefined,

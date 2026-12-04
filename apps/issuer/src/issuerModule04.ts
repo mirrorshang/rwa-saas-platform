@@ -1,3 +1,4 @@
+import { debtBatchError } from "./debtEntitlements.ts";
 import type { AppState, BusinessFile, Distribution, RentReport } from "./data.ts";
 import { nextNumericId } from "./issuerModule01.ts";
 import type { MockResult } from "./issuerModule03.ts";
@@ -115,6 +116,7 @@ export function confirmRentBatch(state: AppState, batchId: string): MockResult {
 /** External funding result for an existing Claim batch; no investor event or payment is created here. */
 export function fundClaimBatch(state: AppState, batchId: string, at: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
+  if (batch) { const error = debtBatchError(state, batch); if (error) return noChange(state, error); }
   const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId);
   if (!batch || batch.paymentMethod !== "claim" || batch.status !== "已确认" || batch.fundingStatus !== "未备付"
     || batch.paymentStatus !== "未发起" || !Number.isFinite(Date.parse(at))
@@ -132,6 +134,7 @@ export function fundClaimBatch(state: AppState, batchId: string, at: string): Mo
 /** The original investor request is recorded once; later outcomes resolve that same request. */
 export function recordClaimRequest(state: AppState, batchId: string, holderId: string, requestId: string, at: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
+  if (batch) { const error = debtBatchError(state, batch); if (error) return noChange(state, error); }
   const line = batch?.items?.find(row => row.holderId === holderId);
   const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId && row.offeringId === batch?.offeringId && row.recordDate === batch?.recordDate);
   if (!batch || !line || !snapshot || batch.paymentMethod !== "claim" || batch.fundingStatus !== "已备付"
@@ -148,6 +151,7 @@ export function recordClaimRequest(state: AppState, batchId: string, holderId: s
 export function recordClaimOutcome(state: AppState, batchId: string, holderId: string, requestId: string,
   outcome: "paid" | "failed" | "unknown", at: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
+  if (batch) { const error = debtBatchError(state, batch); if (error) return noChange(state, error); }
   const line = batch?.items?.find(row => row.holderId === holderId);
   if (!batch || !line || batch.paymentMethod !== "claim" || batch.fundingStatus !== "已备付"
     || !["已确认", "支付完成"].includes(batch.status) || line.claimRequestId !== requestId || !requestId.trim()
@@ -184,9 +188,11 @@ export function recordClaimOutcome(state: AppState, batchId: string, holderId: s
 export function payMockDistributionLine(state: AppState, batchId: string, holderId: string,
   intentId: string, outcome: "success" | "failed" | "unknown", at: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
+  if (batch) { const error = debtBatchError(state, batch); if (error) return noChange(state, error); }
   const line = batch?.items?.find(row => row.holderId === holderId);
   if (!batch || !line || !["已确认", "支付完成"].includes(batch.status)) return noChange(state, "批次尚未确认或收款明细不存在");
   if (batch.paymentMethod === "claim") return noChange(state, "领取批次须处理投资者原 Claim 请求，不能执行直接支付");
+  if (state.distributionPayments.some(row => row.batchId === batchId && row.holderId === holderId && row.status === "已支付")) return noChange(state);
   if (line.status === "支付完成" || state.investorIncomes.some(row => row.batchId === batchId && row.holderId === holderId)) return noChange(state);
   if (!intentId.trim()) return noChange(state, "支付意图编号不能为空");
   const previous = state.distributionPayments.find(row => row.batchId === batchId && row.holderId === holderId && row.intentId === intentId);

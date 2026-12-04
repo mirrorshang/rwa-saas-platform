@@ -1,3 +1,4 @@
+import { debtItems } from "./debtEntitlements.ts";
 import { internalControlAllowed } from './testHost';
 import { Fragment, useEffect, useRef, useState } from "react";
 import {
@@ -2821,6 +2822,7 @@ function DebtLifecyclePanel({ state, setState, setDrawer, toast }: {
 }
 
 function DebtMaturityPanel({ state, setState, setDrawer, toast }: { state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>; setDrawer: (d: Drawer) => void; toast: (s: string) => void }) {
+  const [disposalPreview, setDisposalPreview] = useState<{ offeringId: string; holders: { id: string; tokens: number; registration: string }[] }>();
   const debts = state.debtSchedules;
   if (!debts.length) return null;
   return <div className="card table-card mt-5 p-5">
@@ -2838,9 +2840,11 @@ function DebtMaturityPanel({ state, setState, setDrawer, toast }: { state: AppSt
           return result.state;
         })}>固定到期日持有人快照</Button>}{!batch ? <Button variant="secondary" onClick={() => setDrawer({ type: "debt-principal-create", id: schedule.offeringId })}>创建到期本金偿还批次</Button>
           : <Button variant="secondary" onClick={() => setDrawer({ type: "distribution-detail", id: batch.id })}>查看本金批次</Button>}</div>
+        <div className="control-row"><Button variant="secondary" disabled={Boolean(completion) || settled.length > 0} onClick={() => setState(current => { const result = settleDebtRegistry(current, schedule.offeringId); queueMicrotask(() => toast(result.error || "本息已核对，名册清偿已更新")); return result.state; })}>核对并更新清偿名册</Button><Button variant="secondary" disabled={!settled.length || Boolean(completion) || disposed.length > 0} onClick={() => setDisposalPreview({ offeringId: schedule.offeringId, holders: state.holders.filter(h => h.offeringId === schedule.offeringId).map(h => ({ id: h.id, tokens: h.tokens, registration: h.registration })) })}>核对 Token 处置</Button><Button variant="secondary" disabled={Boolean(completion) || !disposed.length} onClick={() => setState(current => { const result = completeDebt(current, schedule.offeringId, current.sandboxClock); queueMicrotask(() => toast(result.error || "清偿已完成")); return result.state; })}>确认清偿完成</Button></div>
         {!completion && <small>下一步：付清全部月息与本金，核对名册更新、Token 处置和清偿确认。{state.sandboxClock < schedule.maturityDate ? `当前业务日期 ${state.sandboxClock} 早于到期日。` : ""}</small>}
       </div>;
     })}
+    {disposalPreview && <section role="dialog" aria-label="核对到期 Token 处置" className="card p-5"><h3>核对到期 Token 处置</h3><p>{disposalPreview.offeringId} · 以下操作仅记录 Sandbox 处置结果。</p>{disposalPreview.holders.map(h => <p key={h.id}>{h.id} · {h.registration} · {h.tokens} Token</p>)}<Button onClick={() => { const preview = disposalPreview; setState(current => { const holders = current.holders.filter(h => h.offeringId === preview.offeringId).map(h => ({ id: h.id, tokens: h.tokens, registration: h.registration })); if (JSON.stringify(holders) !== JSON.stringify(preview.holders)) { queueMicrotask(() => toast("名册已变化，请重新核对处置数量")); return current; } const result = disposeDebtTokens(current, preview.offeringId, current.sandboxClock); queueMicrotask(() => { toast(result.error || "Token 处置已记录；原持有人和历史快照保留"); if (result.changed) setDisposalPreview(undefined); }); return result.state; }); }}>确认处置所列 Token</Button><Button variant="secondary" onClick={() => setDisposalPreview(undefined)}>取消</Button></section>}
     <p className="body-copy">本金偿还单独核对，不计入累计收益。资金服务暂未开放，清偿结果须以有效付款凭证为准。</p>
   </div>;
 }
@@ -6462,6 +6466,7 @@ function CreateInstrument({
   const [total, setTotal] = useState(existing ? String(existing.totalRights) : "");
   const [cap, setCap] = useState(existing ? String(existing.tokenCap) : "");
   const [terms, setTerms] = useState<Record<string, string>>(Object.fromEntries(Object.entries(existing?.terms || {}).map(([key,value]) => [key,String(value)])));
+  const [templateDrafts, setTemplateDrafts] = useState<NonNullable<Instrument["templateDrafts"]>>(existing?.templateDrafts || {});
   const [files, setFiles] = useState<BusinessFile[]>(existing?.files?.map(file => ({ ...file })) || []);
   const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.mappingBasisFileVersion === existing?.files?.find(file => file.category === "核心协议")?.version && existing?.legalUnitsPerToken === existing?.totalRights / existing?.tokenCap));
   const [spvMode, setSpvMode] = useState<Instrument["spvMode"]>(existing?.spvMode);
@@ -6522,6 +6527,7 @@ function CreateInstrument({
       mappingBasisFileVersion: files.find(file => file.category === "核心协议")?.version,
       mappingConfirmedAt: mappingConfirmed ? new Date().toISOString() : undefined,
       updated: "刚刚",
+      templateDrafts: { ...templateDrafts, [type]: { ...terms } },
       terms: { ...terms, tokenLegalMapping: canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) },
       files,
       spvMode,
@@ -6570,7 +6576,7 @@ function CreateInstrument({
             <span>权益模板 *</span>
             <div className="choice-cards">
               {(["股权", "债权", "收益参与权"] as const).map((x) => (
-                <button className={type === x ? "active" : ""} onClick={() => { setType(x); setMappingConfirmed(false); setTerms(current => ({ responsibleParty: current.responsibleParty || "", rightsDescription: current.rightsDescription || "", startDate: current.startDate || "" })); }} key={x}>
+                <button className={type === x ? "active" : ""} onClick={() => { if (x === type) return; setTemplateDrafts(current => ({ ...current, [type]: { ...terms } })); setType(x); setMappingConfirmed(false); setTerms(Object.fromEntries(Object.entries(templateDrafts[x] || { responsibleParty: terms.responsibleParty || "", rightsDescription: terms.rightsDescription || "", startDate: terms.startDate || "" }).map(([key, value]) => [key, String(value)]))); toast("已保留原模板条款；切回可恢复，当前模板须重新确认映射"); }} key={x}>
                   <b>{x}</b>
                   <small>
                     {x === "股权"
@@ -7230,8 +7236,10 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
   const schedule = state.debtSchedules.find(row => row.offeringId === offeringId);
   const recordDate = kind === "interest" ? event?.recordDate : schedule?.maturityDate;
   const snapshot = state.holderSnapshots.find(row => row.offeringId === offeringId && row.recordDate === recordDate);
-  const preview = snapshot && (kind === "interest" ? event?.amount : schedule?.principal)
-    ? splitBySnapshot(kind === "interest" ? event!.amount : schedule!.principal, snapshot.lines) : [];
+  let preview: ReturnType<typeof debtItems> = [];
+  let previewError = "";
+  try { if (snapshot && schedule) preview = debtItems(state, snapshot, kind === "interest" ? event?.amount || 0 : schedule.principal); }
+  catch (error) { previewError = String(error); }
   const save = () => {
     const result = kind === "interest"
       ? createDebtInterestBatch(state, event?.id || "", paymentMethod) : createDebtPrincipalBatch(state, offeringId, paymentMethod);
@@ -7253,9 +7261,10 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
       <D label="当前业务日期" value={state.sandboxClock || "未设置"} /></div>
     {kind === "interest" && event && <p className="body-copy">Actual/365 Fixed：{schedule?.principal.toLocaleString()} U × {schedule?.annualRate}% × {event.days} 天 ÷ 365；{event.accrualFrom} 至 {event.accrualTo}。到期后不生成正常利息。</p>}
     <label className="field"><span>本批支付安排 *</span><select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as "push" | "claim")}><option value="push">直接支付</option><option value="claim">投资者领取</option></select><small>确认批次后锁定；领取须核验备付及原持有人资格。债权本金仍按固定计划与快照核对。</small></label>
-    <div className="target"><span>{kind === "interest" ? "本期应付利息" : "到期应偿本金"}</span><strong>{formatU6(kind === "interest" ? event?.amount || 0 : schedule?.principal || 0)}</strong></div>
+    <div className="target"><span>{kind === "interest" ? "本期应付利息" : "到期应偿本金"}</span><strong>{formatU6(preview.reduce((sum, line) => sum + Math.round(line.amount * 1e6), 0) / 1e6)}</strong></div>
+    {previewError && <div role="alert" className="banner warning">{previewError}</div>}
     <h3>固定快照分配预览</h3>{preview.map(line => <div className="split-row" key={line.holderId}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.basis.toLocaleString()} 权益单位</small></span><b>{formatU6(line.amount)}</b></div>)}
-    <Button onClick={save}>创建{kind === "interest" ? "月息" : "本金偿还"}批次</Button>
+    <Button disabled={!preview.length || Boolean(previewError)} onClick={save}>创建{kind === "interest" ? "月息" : "本金偿还"}批次</Button>
   </div>;
 }
 

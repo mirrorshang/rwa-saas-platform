@@ -11,11 +11,11 @@
 | M order / holder | S2RS2Z / HOL-3001 |
 | Interest schedule / snapshot | DSC-OFF-3001 / HSP-3001 |
 | Interest batch | DST-1001；4,076.712329 U；已备付 |
-| Principal batch | DST-1013；400,000 U；已确认未支付 |
+| Principal batch | DST-1013；400,000 U；已支付；两名持有人各 200,000 U |
 | Alice Claim | e48eee85-e2a3-456b-b743-2888aa61e705；已支付 |
 | Carol Claim | 处理中/已提交；其后正式页面显示已支付 2,038.356165 U |
 | Principal snapshot | HSP-3003；2027-12-01；400,000 U；各 200,000 U 预览 |
 
-本金不由认购价格推导；本轮仅验证了正式来源、快照和分配预览，未声称生产偿还完成。
+本金不由认购价格推导；Sandbox 页面已核对正式来源、快照、分配、支付与清偿；生产偿还仍未验证。
 | V principal | 200,000 U；已支付 200,000 U；剩余 0 U；直接支付；法律效力待核实 |
 | M principal | 200,000 U；已支付 200,000 U；剩余 0 U；直接支付；法律效力待核实 |

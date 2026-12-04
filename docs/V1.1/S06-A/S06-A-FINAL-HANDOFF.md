@@ -14,6 +14,6 @@
 
 ## 证据
 
-`evidence/S06-A/debt-closure-session-02.json`、`S06A-05` 至 `S06A-20` PNG，以及 `s06a-test-host.mjs`。Chrome profile 不纳入提交。
+`evidence/S06-A/debt-closure-session-02.json`、`S06A-05` 至 `S06A-25` PNG，以及 `s06a-test-host.mjs`。Chrome profile 不纳入提交。
 
 **范围限制**：首期权益与披露文件通过正式文件控件上传；资产四份基础文件来自 S03 场景准备，未在本轮从正式新建资产表单重新上传。扫描失败和本金 Claim 方式未完成浏览器补验，故不能将本轮结论扩展为全部异常场景 PASS。

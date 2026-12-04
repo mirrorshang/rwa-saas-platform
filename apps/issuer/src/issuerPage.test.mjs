@@ -199,6 +199,13 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     await setPublicPermission("权益文件公开权限");
     await confirmMappingAndSpv();
     await clickButton("保存权益草稿");
+    await clickButton("权益结构");
+    const editableDebtDraft = [...document.querySelectorAll("table tbody tr")].find((row) => row.textContent.includes("华北物流"));
+    assert.ok(editableDebtDraft);
+    await click(editableDebtDraft);
+    await clickButton("修正当前权益草稿");
+    assert.match(document.body.textContent, /配置权益结构/);
+    await clickButton("保存权益草稿修改");
     await scanFiles(readState().instruments.find((instrument) => instrument.type === "债权").files);
     await clickButton("权益结构");
     const debtInstrumentRow = [...document.querySelectorAll("table tbody tr")].find((row) => row.textContent.includes("华北物流"));

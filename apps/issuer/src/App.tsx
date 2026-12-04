@@ -2776,7 +2776,7 @@ function RevenuePage({
           </table>
         </div>
       </div>
-      <DebtMaturityPanel state={state} setDrawer={setDrawer} toast={toast} />
+      <DebtMaturityPanel state={state} setState={setState} setDrawer={setDrawer} toast={toast} />
     </div>
   );
 }
@@ -2785,6 +2785,11 @@ function DebtLifecyclePanel({ state, setState, setDrawer, toast }: {
   state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>;
   setDrawer: (d: Drawer) => void; toast: (s: string) => void;
 }) {
+  const fixSnapshot = (offeringId: string, recordDate: string) => setState(current => {
+    const result = createHolderSnapshot(current, offeringId, recordDate, new Date().toISOString());
+    queueMicrotask(() => toast(result.error || (result.changed ? "Record Date 持有人快照已固定" : "该日期快照已有记录")));
+    return result.state;
+  });
   const debts = state.offerings.filter(offering => state.instruments.some(instrument =>
     instrument.id === offering.instrumentId && instrument.type === "债权"));
   if (!debts.length) return null;
@@ -2805,7 +2810,7 @@ function DebtLifecyclePanel({ state, setState, setDrawer, toast }: {
             const batch = state.distributions.find(row => row.interestEventId === event.id);
             const snapshot = state.holderSnapshots.find(row => row.offeringId === offering.id && row.recordDate === event.recordDate);
             return <tr key={event.id}><td>{event.period} · {event.days} 天</td><td>{event.dueDate}<small>Record Date {event.recordDate}</small></td>
-              <td>{formatU6(event.amount)}</td><td>{snapshot?.id || "未固定"}</td><td>{batch ? `${batch.id} · ${batch.status} · ${batch.paymentStatus || "未发起"}` : "尚无批次"}</td>
+              <td>{formatU6(event.amount)}</td><td>{snapshot?.id || <Button variant="secondary" disabled={state.sandboxClock < event.recordDate} onClick={() => fixSnapshot(offering.id, event.recordDate)}>固定 Record Date 快照</Button>}</td><td>{batch ? `${batch.id} · ${batch.status} · ${batch.paymentStatus || "未发起"}` : "尚无批次"}</td>
               <td>{batch ? <Button variant="secondary" onClick={() => setDrawer({ type: "distribution-detail", id: batch.id })}>查看批次</Button>
                 : <Button variant="secondary" onClick={() => setDrawer({ type: "debt-interest-create", id: offering.id, eventId: event.id })}>创建月息批次</Button>}</td></tr>;
           })}
@@ -2815,7 +2820,7 @@ function DebtLifecyclePanel({ state, setState, setDrawer, toast }: {
   </div>;
 }
 
-function DebtMaturityPanel({ state, setDrawer, toast }: { state: AppState; setDrawer: (d: Drawer) => void; toast: (s: string) => void }) {
+function DebtMaturityPanel({ state, setState, setDrawer, toast }: { state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>; setDrawer: (d: Drawer) => void; toast: (s: string) => void }) {
   const debts = state.debtSchedules;
   if (!debts.length) return null;
   return <div className="card table-card mt-5 p-5">
@@ -2827,7 +2832,11 @@ function DebtMaturityPanel({ state, setDrawer, toast }: { state: AppState; setDr
       const disposed = state.tokens.filter(row => row.offeringId === schedule.offeringId && row.operation === "到期模拟处置");
       return <div key={schedule.id} className="body-copy mt-4">
         <b>{schedule.offeringId}</b> · 到期 {schedule.maturityDate} · 本金 {formatU6(schedule.principal)} · 本金批次 {batch ? `${batch.id}／${batch.status}／${batch.paymentStatus || "未发起"}` : "未创建"} · 名册已更新 {settled.length} 人 · Token 已处置 {disposed.length} 笔 · {completion ? "清偿完成" : "尚有未结事项"}
-        <div className="control-row">{!batch ? <Button variant="secondary" onClick={() => setDrawer({ type: "debt-principal-create", id: schedule.offeringId })}>创建到期本金偿还批次</Button>
+        <div className="control-row">{!state.holderSnapshots.some(row => row.offeringId === schedule.offeringId && row.recordDate === schedule.maturityDate) && <Button variant="secondary" disabled={state.sandboxClock < schedule.maturityDate} onClick={() => setState(current => {
+          const result = createHolderSnapshot(current, schedule.offeringId, schedule.maturityDate, new Date().toISOString());
+          queueMicrotask(() => toast(result.error || (result.changed ? "到期日持有人快照已固定" : "该日期快照已有记录")));
+          return result.state;
+        })}>固定到期日持有人快照</Button>}{!batch ? <Button variant="secondary" onClick={() => setDrawer({ type: "debt-principal-create", id: schedule.offeringId })}>创建到期本金偿还批次</Button>
           : <Button variant="secondary" onClick={() => setDrawer({ type: "distribution-detail", id: batch.id })}>查看本金批次</Button>}</div>
         {!completion && <small>下一步：付清全部月息与本金，核对名册更新、Token 处置和清偿确认。{state.sandboxClock < schedule.maturityDate ? `当前业务日期 ${state.sandboxClock} 早于到期日。` : ""}</small>}
       </div>;
@@ -5219,7 +5228,7 @@ function DrawerPanel({
                   <ClipboardCheck size={15} />
                   完成权益检查
                 </Button>
-                {canEditInstrument(state, ins.id) && state.offerings.some(item => item.instrumentId === ins.id && !item.confirmed) && <Button variant="secondary" onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>修正当前权益草稿</Button>}
+                {canEditInstrument(state, ins.id) && (ins.status === "Draft" || state.offerings.some(item => item.instrumentId === ins.id && !item.confirmed)) && <Button variant="secondary" onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>修正当前权益草稿</Button>}
                 {state.offerings.some(item => item.instrumentId === ins.id && item.confirmed) && <p className="body-copy">该权益版本已被已确认发行方案引用，不能原地修改法律条款。</p>}
               </Section>
             </>

@@ -1,0 +1,1870 @@
+[
+  {
+    "file": "docs/V1.1/S06/evidence/S06/combined-session.json",
+    "actions": 313,
+    "first": "2026-12-03T08:59:56.201Z",
+    "last": "2026-12-03T10:39:00.293Z",
+    "consoleCounts": [
+      [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        15
+      ],
+      [
+        "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+        28
+      ],
+      [
+        "Refused to apply style from 'http://127.0.0.1:57638/test-controls/assets/index-D3dItVKA.css' because its MIME type ('text/plain') is not a supported stylesheet MIME type, and strict MIME checking is enabled.",
+        6
+      ]
+    ],
+    "httpErrors": [
+      {
+        "at": "2026-12-03T09:02:19.402Z",
+        "status": 404,
+        "url": "http://127.0.0.1:57638/favicon.png"
+      },
+      {
+        "at": "2026-12-03T09:06:52.013Z",
+        "status": 404,
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-BblCrIjy.js"
+      },
+      {
+        "at": "2026-12-03T09:08:00.175Z",
+        "status": 404,
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-BblCrIjy.js"
+      },
+      {
+        "at": "2026-12-03T09:08:00.188Z",
+        "status": 404,
+        "url": "http://127.0.0.1:57638/test-controls/favicon.png"
+      },
+      {
+        "at": "2026-12-03T09:11:10.160Z",
+        "status": 404,
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-BblCrIjy.js"
+      },
+      {
+        "at": "2026-12-03T09:11:10.168Z",
+        "status": 404,
+        "url": "http://127.0.0.1:57638/favicon.png"
+      },
+      {
+        "at": "2026-12-03T09:11:59.272Z",
+        "status": 404,
+        "url": "http://127.0.0.1:57638/favicon.png"
+      },
+      {
+        "at": "2026-12-03T09:17:59.323Z",
+        "status": 404,
+        "url": "http://127.0.0.1:57638/favicon.png"
+      },
+      {
+        "at": "2026-12-03T09:30:34.190Z",
+        "status": 404,
+        "url": "http://127.0.0.1:59327/favicon.png"
+      }
+    ],
+    "failedRequests": [
+      {
+        "at": "2026-12-03T09:02:19.320Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:03:22.286Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:06:52.012Z",
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-D3dItVKA.css",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "at": "2026-12-03T09:06:52.013Z",
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-BblCrIjy.js",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "at": "2026-12-03T09:06:52.015Z",
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-D3dItVKA.css",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "at": "2026-12-03T09:08:00.175Z",
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-D3dItVKA.css",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "at": "2026-12-03T09:08:00.175Z",
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-BblCrIjy.js",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "at": "2026-12-03T09:08:00.178Z",
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-D3dItVKA.css",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "at": "2026-12-03T09:11:10.159Z",
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-D3dItVKA.css",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "at": "2026-12-03T09:11:10.160Z",
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-BblCrIjy.js",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "at": "2026-12-03T09:11:10.162Z",
+        "url": "http://127.0.0.1:57638/test-controls/assets/index-D3dItVKA.css",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "at": "2026-12-03T09:11:59.220Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:13:27.025Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:17:59.244Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:18:09.343Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:20:02.882Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:20:03.022Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:21:34.289Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:22:07.737Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:22:15.678Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:22:24.354Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:22:35.637Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:23:47.017Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:24:34.570Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:24:42.567Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:26:20.315Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:28:11.562Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:29:03.880Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:30:34.124Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:31:33.225Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:31:50.408Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:34:13.281Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:44:30.602Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:45:05.302Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:51:49.742Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:52:46.420Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T09:53:49.159Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      }
+    ],
+    "selected": [
+      {
+        "index": 4,
+        "at": "2026-12-03T09:00:43.586Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "06-v-residential-list-live"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/opportunities"
+      },
+      {
+        "index": 6,
+        "at": "2026-12-03T09:01:02.808Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "07-v-residential-detail"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/opportunities/dubai-property-a--OFF-3001"
+      },
+      {
+        "index": 8,
+        "at": "2026-12-03T09:01:58.149Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "08-m-before-listing"
+        },
+        "url": "http://127.0.0.1:57638/m/opportunities"
+      },
+      {
+        "index": 12,
+        "at": "2026-12-03T09:02:19.651Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "09-issuer-listing-entry"
+        },
+        "url": "http://127.0.0.1:57638/offerings/OFF-3001"
+      },
+      {
+        "index": 14,
+        "at": "2026-12-03T09:02:32.717Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "10-listing-application"
+        },
+        "url": "http://127.0.0.1:57638/offerings/OFF-3001"
+      },
+      {
+        "index": 16,
+        "at": "2026-12-03T09:02:46.916Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "11-m-pending-hidden"
+        },
+        "url": "http://127.0.0.1:57638/m/opportunities"
+      },
+      {
+        "index": 18,
+        "at": "2026-12-03T09:02:47.177Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "12-platform-admin-pending"
+        },
+        "url": "http://127.0.0.1:57638/test-console"
+      },
+      {
+        "index": 20,
+        "at": "2026-12-03T09:03:08.655Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "13-platform-admin-rejected"
+        },
+        "url": "http://127.0.0.1:57638/test-console"
+      },
+      {
+        "index": 22,
+        "at": "2026-12-03T09:03:08.783Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "14-m-rejected-hidden"
+        },
+        "url": "http://127.0.0.1:57638/m/opportunities"
+      },
+      {
+        "index": 26,
+        "at": "2026-12-03T09:03:22.526Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "15-issuer-listing-rejected"
+        },
+        "url": "http://127.0.0.1:57638/offerings/OFF-3001"
+      },
+      {
+        "index": 29,
+        "at": "2026-12-03T09:04:02.620Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "16-platform-admin-approved"
+        },
+        "url": "http://127.0.0.1:57638/test-console"
+      },
+      {
+        "index": 31,
+        "at": "2026-12-03T09:04:02.826Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "17-m-approved-list"
+        },
+        "url": "http://127.0.0.1:57638/m/opportunities"
+      },
+      {
+        "index": 33,
+        "at": "2026-12-03T09:04:11.159Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "18-m-approved-detail"
+        },
+        "url": "http://127.0.0.1:57638/m/opportunities/dubai-property-a--OFF-3001"
+      },
+      {
+        "index": 51,
+        "at": "2026-12-03T09:13:43.529Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "19-v-residential-open-after-sandbox-date"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/opportunities/dubai-property-a--OFF-3001"
+      },
+      {
+        "index": 64,
+        "at": "2026-12-03T09:16:03.222Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "20-v-alice-kyc-submitted"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/account/kyc"
+      },
+      {
+        "index": 68,
+        "at": "2026-12-03T09:16:17.473Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "21-v-alice-external-kyc-wallet"
+        },
+        "url": "http://127.0.0.1:57638/test-console"
+      },
+      {
+        "index": 78,
+        "at": "2026-12-03T09:16:50.300Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "22-v-residential-document-metadata-confirmed"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/subscribe/dubai-property-a--OFF-3001/documents"
+      },
+      {
+        "index": 81,
+        "at": "2026-12-03T09:17:12.457Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "23-v-alice-residential-order-created"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/subscribe/dubai-property-a--OFF-3001/payment"
+      },
+      {
+        "index": 84,
+        "at": "2026-12-03T09:17:20.073Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "24-v-alice-residential-payment-pending"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/subscribe/dubai-property-a--OFF-3001/progress"
+      },
+      {
+        "index": 91,
+        "at": "2026-12-03T09:17:59.393Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "25-issuer-residential-order-reconciled"
+        },
+        "url": "http://127.0.0.1:57638/investors?tab=%E8%AE%A4%E8%B4%AD%E8%AE%A2%E5%8D%95"
+      },
+      {
+        "index": 93,
+        "at": "2026-12-03T09:18:09.483Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "26-issuer-residential-holder-reconciled"
+        },
+        "url": "http://127.0.0.1:57638/investors?tab=%E6%8C%81%E6%9C%89%E4%BA%BA%E7%AE%A1%E7%90%86"
+      },
+      {
+        "index": 95,
+        "at": "2026-12-03T09:18:22.269Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "27-m-residential-open-after-v-order"
+        },
+        "url": "http://127.0.0.1:57638/m/opportunities/dubai-property-a--OFF-3001"
+      },
+      {
+        "index": 119,
+        "at": "2026-12-03T09:19:29.038Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "28-m-carol-residential-payment-pending"
+        },
+        "url": "http://127.0.0.1:57638/m/subscribe/dubai-property-a--OFF-3001/progress"
+      },
+      {
+        "index": 126,
+        "at": "2026-12-03T09:20:02.995Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "29-issuer-v-m-residential-orders"
+        },
+        "url": "http://127.0.0.1:57638/investors?tab=%E8%AE%A4%E8%B4%AD%E8%AE%A2%E5%8D%95"
+      },
+      {
+        "index": 128,
+        "at": "2026-12-03T09:20:03.136Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "30-issuer-v-m-residential-holders"
+        },
+        "url": "http://127.0.0.1:57638/investors?tab=%E6%8C%81%E6%9C%89%E4%BA%BA%E7%AE%A1%E7%90%86"
+      },
+      {
+        "index": 132,
+        "at": "2026-12-03T09:21:10.892Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "31-m-paused-hidden"
+        },
+        "url": "http://127.0.0.1:57638/m/opportunities"
+      },
+      {
+        "index": 134,
+        "at": "2026-12-03T09:21:19.211Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "32-m-paused-order-history-preserved"
+        },
+        "url": "http://127.0.0.1:57638/m/investments"
+      },
+      {
+        "index": 136,
+        "at": "2026-12-03T09:21:26.993Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "33-v-unaffected-by-m-pause"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/opportunities"
+      },
+      {
+        "index": 139,
+        "at": "2026-12-03T09:22:07.618Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "34-issuer-residential-rent-report-form"
+        },
+        "url": "http://127.0.0.1:57638/revenue"
+      },
+      {
+        "index": 147,
+        "at": "2026-12-03T09:22:24.470Z",
+        "step": "frameClick",
+        "command": {
+          "op": "frameClick",
+          "selector": "button:has-text(\"扫描当前待处理文件\")"
+        },
+        "url": "http://127.0.0.1:57638/test-console"
+      },
+      {
+        "index": 159,
+        "at": "2026-12-03T09:23:29.130Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "35-issuer-residential-rent-data-entered"
+        },
+        "url": "http://127.0.0.1:57638/revenue"
+      },
+      {
+        "index": 162,
+        "at": "2026-12-03T09:23:38.413Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "36-issuer-residential-rent-report-confirmed"
+        },
+        "url": "http://127.0.0.1:57638/revenue"
+      },
+      {
+        "index": 172,
+        "at": "2026-12-03T09:24:51.919Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "37-issuer-residential-batch-allocation"
+        },
+        "url": "http://127.0.0.1:57638/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D"
+      },
+      {
+        "index": 175,
+        "at": "2026-12-03T09:25:08.588Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "38-issuer-residential-claim-batch-preconfirm"
+        },
+        "url": "http://127.0.0.1:57638/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D"
+      },
+      {
+        "index": 177,
+        "at": "2026-12-03T09:25:08.765Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "39-issuer-residential-claim-batch-confirmed"
+        },
+        "url": "http://127.0.0.1:57638/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D"
+      },
+      {
+        "index": 179,
+        "at": "2026-12-03T09:25:24.402Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "40-issuer-residential-batch-confirmed-unfunded"
+        },
+        "url": "http://127.0.0.1:57638/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D"
+      },
+      {
+        "index": 182,
+        "at": "2026-12-03T09:25:52.677Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "41-v-residential-unfunded-hidden"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/investments?tab=returns"
+      },
+      {
+        "index": 185,
+        "at": "2026-12-03T09:26:09.516Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "42-residential-claim-funding-mock"
+        },
+        "url": "http://127.0.0.1:57638/test-console"
+      },
+      {
+        "index": 188,
+        "at": "2026-12-03T09:26:20.489Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "43-issuer-residential-claim-funded"
+        },
+        "url": "http://127.0.0.1:57638/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D"
+      },
+      {
+        "index": 191,
+        "at": "2026-12-03T09:26:27.763Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "44-v-alice-claimable-residential"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/investments/returns/joint-claim%3ADST-1001%3AHOL-3001"
+      },
+      {
+        "index": 193,
+        "at": "2026-12-03T09:26:44.254Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "45-v-alice-claim-processing"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/investments/returns/joint-claim%3ADST-1001%3AHOL-3001"
+      },
+      {
+        "index": 197,
+        "at": "2026-12-03T09:26:53.551Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "46-v-alice-claim-unknown"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/investments/returns/joint-claim%3ADST-1001%3AHOL-3001"
+      },
+      {
+        "index": 201,
+        "at": "2026-12-03T09:27:21.600Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "47-v-alice-claim-paid"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/investments/returns/joint-claim%3ADST-1001%3AHOL-3001"
+      },
+      {
+        "index": 205,
+        "at": "2026-12-03T09:27:51.186Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "48-m-carol-claim-processing"
+        },
+        "url": "http://127.0.0.1:57638/m/investments/returns/joint-claim%3ADST-1001%3AHOL-3002"
+      },
+      {
+        "index": 209,
+        "at": "2026-12-03T09:28:11.534Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "49-m-carol-residential-claim-paid"
+        },
+        "url": "http://127.0.0.1:57638/m/investments/returns/joint-claim%3ADST-1001%3AHOL-3002"
+      },
+      {
+        "index": 212,
+        "at": "2026-12-03T09:28:11.723Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "50-issuer-residential-claim-reconcile"
+        },
+        "url": "http://127.0.0.1:57638/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D"
+      },
+      {
+        "index": 214,
+        "at": "2026-12-03T09:28:45.985Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "51-m-carol-claim-after-issuer-sync"
+        },
+        "url": "http://127.0.0.1:57638/m/investments/returns/joint-claim%3ADST-1001%3AHOL-3002"
+      },
+      {
+        "index": 219,
+        "at": "2026-12-03T09:29:14.656Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "52-issuer-residential-claim-all-paid"
+        },
+        "url": "http://127.0.0.1:57638/revenue?tab=%E6%94%B6%E7%9B%8A%E5%88%86%E9%85%8D"
+      },
+      {
+        "index": 221,
+        "at": "2026-12-03T09:29:14.802Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "53-v-alice-claim-paid-after-original-query"
+        },
+        "url": "http://127.0.0.1:57638/v/dubai-property-a/investments/returns/joint-claim%3ADST-1001%3AHOL-3001"
+      },
+      {
+        "index": 225,
+        "at": "2026-12-03T09:29:53.101Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "54-debt-scenario-prepared"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 234,
+        "at": "2026-12-03T09:31:10.251Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "55-debt-issuer-kyb-submitted"
+        },
+        "url": "http://127.0.0.1:59327/company"
+      },
+      {
+        "index": 246,
+        "at": "2026-12-03T09:32:35.502Z",
+        "step": "error",
+        "command": {
+          "op": "role",
+          "role": "button",
+          "name": "扫描可引用"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 247,
+        "at": "2026-12-03T09:32:35.520Z",
+        "step": "error",
+        "command": {
+          "op": "role",
+          "role": "button",
+          "name": "扫描可引用"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 248,
+        "at": "2026-12-03T09:32:35.536Z",
+        "step": "error",
+        "command": {
+          "op": "role",
+          "role": "button",
+          "name": "扫描可引用"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 249,
+        "at": "2026-12-03T09:32:35.554Z",
+        "step": "error",
+        "command": {
+          "op": "role",
+          "role": "button",
+          "name": "扫描可引用"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 250,
+        "at": "2026-12-03T09:32:54.978Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\") >> nth=0"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 251,
+        "at": "2026-12-03T09:33:04.992Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\") >> nth=0"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 252,
+        "at": "2026-12-03T09:33:15.009Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\") >> nth=0"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 253,
+        "at": "2026-12-03T09:33:25.027Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\") >> nth=0"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 254,
+        "at": "2026-12-03T09:33:25.762Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=0"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 255,
+        "at": "2026-12-03T09:33:25.811Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=0"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 256,
+        "at": "2026-12-03T09:33:25.861Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=0"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 259,
+        "at": "2026-12-03T09:34:13.550Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "56-debt-asset-ready"
+        },
+        "url": "http://127.0.0.1:59327/assets/AST-DXB-DEBT-B-20261201"
+      },
+      {
+        "index": 291,
+        "at": "2026-12-03T09:42:58.402Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "57-debt-instrument-draft-saved"
+        },
+        "url": "http://127.0.0.1:59327/assets/AST-DXB-DEBT-B-20261201"
+      },
+      {
+        "index": 293,
+        "at": "2026-12-03T09:44:30.567Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=0"
+        },
+        "url": "http://127.0.0.1:59327/test-console"
+      },
+      {
+        "index": 303,
+        "at": "2026-12-03T09:49:01.891Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "58-debt-instrument-check"
+        },
+        "url": "http://127.0.0.1:59327/instruments/INS-02dff69a-0650-4bd0-adad-232eea6a5376-V1"
+      }
+    ]
+  },
+  {
+    "file": "docs/V1.1/S06/evidence/S06/debt-session.json",
+    "actions": 109,
+    "first": "2026-12-03T10:01:51.286Z",
+    "last": "2026-12-03T10:44:05.645Z",
+    "consoleCounts": [
+      [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        6
+      ],
+      [
+        "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+        4
+      ]
+    ],
+    "httpErrors": [
+      {
+        "at": "2026-12-03T10:09:31.378Z",
+        "status": 404,
+        "url": "http://127.0.0.1:63136/favicon.png"
+      },
+      {
+        "at": "2026-12-03T10:43:06.584Z",
+        "status": 404,
+        "url": "http://127.0.0.1:65151/favicon.png"
+      }
+    ],
+    "failedRequests": [
+      {
+        "at": "2026-12-03T10:09:31.293Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T10:13:32.976Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T10:31:19.137Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T10:43:06.494Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      }
+    ],
+    "selected": [
+      {
+        "index": 85,
+        "at": "2026-12-03T10:28:53.204Z",
+        "step": "upload",
+        "command": {
+          "op": "upload",
+          "selector": "input[type=file] >> nth=0",
+          "file": "fictional-rights.pdf"
+        },
+        "url": "http://127.0.0.1:63136/assets"
+      },
+      {
+        "index": 86,
+        "at": "2026-12-03T10:28:53.217Z",
+        "step": "upload",
+        "command": {
+          "op": "upload",
+          "selector": "input[type=file] >> nth=1",
+          "file": "fictional-rights.pdf"
+        },
+        "url": "http://127.0.0.1:63136/assets"
+      },
+      {
+        "index": 87,
+        "at": "2026-12-03T10:28:53.232Z",
+        "step": "upload",
+        "command": {
+          "op": "upload",
+          "selector": "input[type=file] >> nth=2",
+          "file": "fictional-rights.pdf"
+        },
+        "url": "http://127.0.0.1:63136/assets"
+      },
+      {
+        "index": 88,
+        "at": "2026-12-03T10:28:53.241Z",
+        "step": "upload",
+        "command": {
+          "op": "upload",
+          "selector": "input[type=file] >> nth=3",
+          "file": "fictional-rights.pdf"
+        },
+        "url": "http://127.0.0.1:63136/assets"
+      },
+      {
+        "index": 92,
+        "at": "2026-12-03T10:30:59.604Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=0"
+        },
+        "url": "http://127.0.0.1:63136/test-console"
+      },
+      {
+        "index": 93,
+        "at": "2026-12-03T10:30:59.654Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=1"
+        },
+        "url": "http://127.0.0.1:63136/test-console"
+      },
+      {
+        "index": 94,
+        "at": "2026-12-03T10:30:59.703Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=2"
+        },
+        "url": "http://127.0.0.1:63136/test-console"
+      },
+      {
+        "index": 95,
+        "at": "2026-12-03T10:30:59.754Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=3"
+        },
+        "url": "http://127.0.0.1:63136/test-console"
+      },
+      {
+        "index": 98,
+        "at": "2026-12-03T10:31:19.421Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "59-debt-asset-ready-s06"
+        },
+        "url": "http://127.0.0.1:63136/assets/AST-DXB-DEBT-B-20261201"
+      },
+      {
+        "index": 102,
+        "at": "2026-12-03T10:42:36.423Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=0"
+        },
+        "url": "http://127.0.0.1:65151/test-console"
+      },
+      {
+        "index": 103,
+        "at": "2026-12-03T10:42:46.433Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=1"
+        },
+        "url": "http://127.0.0.1:65151/test-console"
+      },
+      {
+        "index": 104,
+        "at": "2026-12-03T10:42:56.444Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=2"
+        },
+        "url": "http://127.0.0.1:65151/test-console"
+      },
+      {
+        "index": 105,
+        "at": "2026-12-03T10:43:06.464Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=3"
+        },
+        "url": "http://127.0.0.1:65151/test-console"
+      }
+    ]
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/debt-closure-session.json",
+    "actions": 141,
+    "first": "2026-12-03T17:50:31.728Z",
+    "last": "2026-12-04T02:04:19.264Z",
+    "consoleCounts": [
+      [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        7
+      ],
+      [
+        "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+        8
+      ]
+    ],
+    "httpErrors": [
+      {
+        "at": "2026-12-03T17:53:39.961Z",
+        "status": 404,
+        "url": "http://127.0.0.1:49663/favicon.png"
+      },
+      {
+        "at": "2026-12-04T02:02:14.552Z",
+        "status": 404,
+        "url": "http://127.0.0.1:58966/favicon.png"
+      }
+    ],
+    "failedRequests": [
+      {
+        "at": "2026-12-03T17:53:39.871Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T18:01:37.305Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T18:02:46.673Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T18:04:26.228Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T18:13:50.985Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T18:17:15.402Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-03T18:27:46.052Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:02:14.458Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      }
+    ],
+    "selected": [
+      {
+        "index": 27,
+        "at": "2026-12-03T17:58:14.950Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=0"
+        },
+        "url": "http://127.0.0.1:49663/test-console"
+      },
+      {
+        "index": 36,
+        "at": "2026-12-03T18:03:41.688Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=0"
+        },
+        "url": "http://127.0.0.1:49663/test-console"
+      },
+      {
+        "index": 37,
+        "at": "2026-12-03T18:04:06.156Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=1"
+        },
+        "url": "http://127.0.0.1:49663/test-console"
+      },
+      {
+        "index": 38,
+        "at": "2026-12-03T18:04:16.175Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=2"
+        },
+        "url": "http://127.0.0.1:49663/test-console"
+      },
+      {
+        "index": 39,
+        "at": "2026-12-03T18:04:26.191Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results button:has-text(\"扫描可引用\"):not([disabled]) >> nth=3"
+        },
+        "url": "http://127.0.0.1:49663/test-console"
+      },
+      {
+        "index": 42,
+        "at": "2026-12-03T18:06:35.253Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results p:has-text(\"FILE-DXB-DEBT-B-20261201-3\") + div button:has-text(\"扫描可引用\")"
+        },
+        "url": "http://127.0.0.1:49663/test-console"
+      },
+      {
+        "index": 44,
+        "at": "2026-12-03T18:13:07.653Z",
+        "step": "error",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results p:has-text(\"FILE-DXB-DEBT-B-20261201-3\") + div button:has-text(\"扫描可引用\")"
+        },
+        "url": "http://127.0.0.1:49663/test-console"
+      },
+      {
+        "index": 121,
+        "at": "2026-12-03T18:26:23.913Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results p:has-text(\"FILE-1796322120123\") + div button:has-text(\"扫描可引用\")"
+        },
+        "url": "http://127.0.0.1:49663/test-console"
+      }
+    ]
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/debt-closure-session-02.json",
+    "actions": 475,
+    "first": "2026-12-04T02:11:20.030Z",
+    "last": "2026-12-04T03:14:36.010Z",
+    "consoleCounts": [
+      [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        11
+      ],
+      [
+        "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+        39
+      ]
+    ],
+    "httpErrors": [
+      {
+        "at": "2026-12-04T02:14:06.515Z",
+        "status": 404,
+        "url": "http://127.0.0.1:60196/favicon.png"
+      },
+      {
+        "at": "2026-12-04T02:29:12.113Z",
+        "status": 404,
+        "url": "http://127.0.0.1:60196/wallets"
+      },
+      {
+        "at": "2026-12-04T02:42:17.753Z",
+        "status": 404,
+        "url": "http://127.0.0.1:60196/distributions"
+      },
+      {
+        "at": "2026-12-04T02:49:10.815Z",
+        "status": 404,
+        "url": "http://127.0.0.1:60196/favicon.png"
+      },
+      {
+        "at": "2026-12-04T02:59:05.316Z",
+        "status": 404,
+        "url": "http://127.0.0.1:60196/favicon.png"
+      }
+    ],
+    "failedRequests": [
+      {
+        "at": "2026-12-04T02:14:06.407Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:25:46.469Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:28:20.263Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:29:50.274Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:31:57.514Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:34:40.005Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:35:21.579Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:37:32.153Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:37:39.975Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:37:40.168Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:42:37.311Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:42:46.358Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:43:25.088Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:44:10.783Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:49:10.724Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:49:45.753Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:51:25.946Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:51:44.067Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:52:02.953Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:52:39.702Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:56:54.833Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:56:55.135Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:59:05.215Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:59:56.866Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:59:57.671Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T02:59:58.450Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:00:20.408Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:00:21.181Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:00:21.963Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:00:46.261Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:00:47.099Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:00:47.888Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:04:44.389Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:05:30.431Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:11:14.021Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:11:33.070Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:12:31.980Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:12:58.019Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      },
+      {
+        "at": "2026-12-04T03:13:11.672Z",
+        "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+        "error": "csp"
+      }
+    ],
+    "selected": [
+      {
+        "index": 74,
+        "at": "2026-12-04T02:30:58.541Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results p:has-text(\"FILE-DXB-DEBT-B-20261201-1\") + div button:has-text(\"扫描可引用\")"
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 75,
+        "at": "2026-12-04T02:30:58.574Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results p:has-text(\"FILE-DXB-DEBT-B-20261201-2\") + div button:has-text(\"扫描可引用\")"
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 76,
+        "at": "2026-12-04T02:30:58.607Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results p:has-text(\"FILE-DXB-DEBT-B-20261201-3\") + div button:has-text(\"扫描可引用\")"
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 77,
+        "at": "2026-12-04T02:30:58.640Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results p:has-text(\"FILE-DXB-DEBT-B-20261201-4\") + div button:has-text(\"扫描可引用\")"
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 112,
+        "at": "2026-12-04T02:34:39.978Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results p:has-text(\"FILE-1796351645690\") + div button:has-text(\"扫描可引用\")"
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 116,
+        "at": "2026-12-04T02:34:40.238Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-02-instrument-ready"
+        },
+        "url": "http://127.0.0.1:60196/instruments/INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1"
+      },
+      {
+        "index": 132,
+        "at": "2026-12-04T02:35:10.056Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-03-disclosure-pending-block"
+        },
+        "url": "http://127.0.0.1:60196/offerings/OFF-3001"
+      },
+      {
+        "index": 134,
+        "at": "2026-12-04T02:35:21.543Z",
+        "step": "click",
+        "command": {
+          "op": "click",
+          "selector": "#issuer-results p:has-text(\"FILE-1796351696424\") + div button:has-text(\"扫描可引用\")"
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 140,
+        "at": "2026-12-04T02:35:30.238Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-04-readiness"
+        },
+        "url": "http://127.0.0.1:60196/issuance-readiness/OFF-3001"
+      },
+      {
+        "index": 149,
+        "at": "2026-12-04T02:37:40.146Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-05-published"
+        },
+        "url": "http://127.0.0.1:60196/issuance-readiness/OFF-3001"
+      },
+      {
+        "index": 155,
+        "at": "2026-12-04T02:37:53.849Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-06-v-publication"
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 158,
+        "at": "2026-12-04T02:38:13.141Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-07-v-debt-project"
+        },
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/opportunities/dubai-debt-b--OFF-3001"
+      },
+      {
+        "index": 193,
+        "at": "2026-12-04T02:40:57.041Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-08-v-order-complete"
+        },
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/subscribe/dubai-debt-b--OFF-3001/progress"
+      },
+      {
+        "index": 207,
+        "at": "2026-12-04T02:41:47.188Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-09-m-listed"
+        },
+        "url": "http://127.0.0.1:60196/m/opportunities/dubai-debt-b--OFF-3001"
+      },
+      {
+        "index": 226,
+        "at": "2026-12-04T02:42:17.742Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-10-m-order-complete"
+        },
+        "url": "http://127.0.0.1:60196/m/subscribe/dubai-debt-b--OFF-3001/progress"
+      },
+      {
+        "index": 230,
+        "at": "2026-12-04T02:42:37.551Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-11-interest-schedule"
+        },
+        "url": "http://127.0.0.1:60196/revenue"
+      },
+      {
+        "index": 242,
+        "at": "2026-12-04T02:43:45.078Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-12-interest-batch"
+        },
+        "url": "http://127.0.0.1:60196/revenue"
+      },
+      {
+        "index": 249,
+        "at": "2026-12-04T02:44:10.993Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-13-interest-funded"
+        },
+        "url": "http://127.0.0.1:60196/revenue"
+      },
+      {
+        "index": 275,
+        "at": "2026-12-04T02:49:54.005Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-14-v-interest-claimable"
+        },
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/investments/returns/joint-claim%3ADST-1001%3AHOL-3002"
+      },
+      {
+        "index": 281,
+        "at": "2026-12-04T02:50:35.188Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-15-v-claim-unknown"
+        },
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/investments/returns/joint-claim%3ADST-1001%3AHOL-3002"
+      },
+      {
+        "index": 290,
+        "at": "2026-12-04T02:51:44.273Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-16-v-interest-paid"
+        },
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/investments/returns/joint-claim%3ADST-1001%3AHOL-3002"
+      },
+      {
+        "index": 305,
+        "at": "2026-12-04T02:52:03.166Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-17-m-interest-paid"
+        },
+        "url": "http://127.0.0.1:60196/m/investments?tab=returns"
+      },
+      {
+        "index": 311,
+        "at": "2026-12-04T02:52:39.935Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-17-m-interest-paid"
+        },
+        "url": "http://127.0.0.1:60196/m/investments?tab=returns"
+      },
+      {
+        "index": 318,
+        "at": "2026-12-04T02:57:02.887Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-18-formal-snapshot"
+        },
+        "url": "http://127.0.0.1:60196/revenue"
+      },
+      {
+        "index": 320,
+        "at": "2026-12-04T02:57:03.024Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-19-maturity-block"
+        },
+        "url": "http://127.0.0.1:60196/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA"
+      },
+      {
+        "index": 323,
+        "at": "2026-12-04T02:57:18.832Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-20-principal-preview"
+        },
+        "url": "http://127.0.0.1:60196/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA"
+      },
+      {
+        "index": 434,
+        "at": "2026-12-04T03:05:50.868Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-21-principal-confirmed"
+        },
+        "url": "http://127.0.0.1:60196/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA"
+      },
+      {
+        "index": 438,
+        "at": "2026-12-04T03:06:01.781Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-21-principal-confirmed"
+        },
+        "url": "http://127.0.0.1:60196/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA"
+      },
+      {
+        "index": 441,
+        "at": "2026-12-04T03:11:14.139Z",
+        "step": "frameRole",
+        "command": {
+          "op": "frameRole",
+          "role": "button",
+          "name": "逐期模拟剩余债权月息",
+          "exact": false
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 450,
+        "at": "2026-12-04T03:12:32.078Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-22-principal-paid"
+        },
+        "url": "http://127.0.0.1:60196/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA"
+      },
+      {
+        "index": 453,
+        "at": "2026-12-04T03:12:58.141Z",
+        "step": "frameRole",
+        "command": {
+          "op": "frameRole",
+          "role": "button",
+          "name": "更新清偿后模拟持有人登记",
+          "exact": false
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 454,
+        "at": "2026-12-04T03:12:58.212Z",
+        "step": "frameRole",
+        "command": {
+          "op": "frameRole",
+          "role": "button",
+          "name": "模拟到期 Token 处置",
+          "exact": false
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 455,
+        "at": "2026-12-04T03:12:58.281Z",
+        "step": "frameRole",
+        "command": {
+          "op": "frameRole",
+          "role": "button",
+          "name": "确认 Sandbox 债权清偿完成",
+          "exact": false
+        },
+        "url": "http://127.0.0.1:60196/test-console"
+      },
+      {
+        "index": 458,
+        "at": "2026-12-04T03:13:11.796Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-23-debt-complete"
+        },
+        "url": "http://127.0.0.1:60196/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA"
+      },
+      {
+        "index": 466,
+        "at": "2026-12-04T03:14:27.066Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-24-v-principal-paid"
+        },
+        "url": "http://127.0.0.1:60196/v/dubai-debt-b/investments?tab=returns"
+      },
+      {
+        "index": 474,
+        "at": "2026-12-04T03:14:36.010Z",
+        "step": "screenshot",
+        "command": {
+          "op": "screenshot",
+          "name": "S06A-25-m-principal-paid"
+        },
+        "url": "http://127.0.0.1:60196/m/investments?tab=returns"
+      }
+    ]
+  }
+]

@@ -1,6 +1,11 @@
 {
-  "generatedAt": "2026-12-05T10:46:08.295Z",
+  "generatedAt": "2026-12-05T10:47:35.050Z",
   "files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 47,
+      "sha256": "920781736b28385b1c3625f2a8a187763ea8facb06daa3f6bb319bee46182807"
+    },
     {
       "file": "build-provenance-before-principal-label.json",
       "bytes": 1565,
@@ -127,6 +132,11 @@
       "sha256": "55fad78a53a8d70121f425cc27a9307dd50f0fb61f6fb3ac051a753dc2af6da4"
     },
     {
+      "file": "integration-proof.json",
+      "bytes": 611,
+      "sha256": "4e4b1d7055a7afa90ff3faaac89eb2bbd47896a4c3b203edd335df47a7abc2da"
+    },
+    {
       "file": "issuer-build.log",
       "bytes": 1224,
       "sha256": "26265b964a4e40ae53d6d7b03078e13c88164e012fead1964e73400b0250f76a"
@@ -158,8 +168,8 @@
     },
     {
       "file": "residential-browser.mjs",
-      "bytes": 9047,
-      "sha256": "660beab6d388322d3ee3952ca73ef8d71f68537da7082173e45cc88a81bb4e8a"
+      "bytes": 9044,
+      "sha256": "b6098a97c274906f2deb70f32f11765856774cdd3fefae132c6807c9ce787add"
     },
     {
       "file": "residential-issuer-reconciled.png",

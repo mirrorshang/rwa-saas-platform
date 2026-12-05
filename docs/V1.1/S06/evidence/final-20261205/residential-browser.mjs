@@ -143,4 +143,3 @@ try{
   await host.close();
   console.log(JSON.stringify({status:result.status,assertions:result.assertions,failure:result.failure}));
 }
-

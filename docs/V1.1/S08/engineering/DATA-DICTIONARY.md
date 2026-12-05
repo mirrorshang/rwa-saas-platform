@@ -1,0 +1,59 @@
+# V1.1 字段字典
+
+类型为“候选服务端”时，表示服务端实施需要确认，不表示当前已有数据库字段。
+
+## 1. 核心对象
+
+| 对象/字段 | 含义 | 类型/单位 | 必填与校验 | 可编辑 | 来源 |
+|---|---|---|---|---|---|
+| `assetSchemaVersion` | 资产结构版本 | 整数 | 新建 V1.1 为 `2` | 否，版本化 | Asset |
+| `publicFields` | 获准公开的资产字段白名单 | 字符串数组 | 只能引用有值且获授权字段 | 是，生成新版本 | 企业逐项授权 |
+| `assetVersion` | 资产事实版本 | 整数 | 发布时固定 | 草稿可编辑 | AssetVersion |
+| `moneySchemaVersion` | 原币金额结构版本 | 整数 | 住宅新金额为 `1` | 否 | 资产模板 |
+| `agreedPrice` | 住宅约定价原币金额 | 十进制字符串 | 与币种成对；不得由估值推断 | 是，草稿 | 资产事实 |
+| `appraisal` | 住宅估值原币金额 | 十进制字符串 | 与币种成对 | 是，草稿 | 估值资料 |
+| `monthlyRent` | 月租原币金额 | 十进制字符串 | 与币种成对 | 是，草稿 | 合同/资料 |
+| `netRent` | 月净租原币金额 | 十进制字符串 | 允许显式 `0`；无依据留空 | 是，草稿 | 核验记录 |
+| `currency` | 金额币种 | 枚举 | 不从地址推断 | 是，草稿 | 企业输入/证明 |
+| `netRentPeriod` | 净租核验期间 | 字符串 | 有净租时应有期间 | 是，草稿 | 核验记录 |
+| `netRentCheckedAt` | 净租核验时间 | ISO 时间 | 有净租时应记录 | 否 | 服务端审计 |
+| `termsSchemaVersion` | 权益结构版本 | 整数 | V1.1 新结构为 `2` | 否 | Instrument |
+| `type` | 权益类型 | `股权/债权/收益参与权` | 只能三选一 | 草稿可变 | 企业选择 |
+| `totalRights` | 法律权益总量 | 正整数 | 与 Token 数精确整除 | 修改需重核 | 权益文件 |
+| `tokenCap` | Token 总量 | 正整数 | 与总权益精确整除 | 修改需重核 | 发行结构 |
+| `legalUnitsPerToken` | 每 Token 法律单位 | 正整数 | 必须等于总量/Token 数 | 否 | 数值映射 |
+| `mappingBasisFileId` | 映射依据文件 ID | 字符串 | 必须是可引用核心协议 | 否 | 文件快照 |
+| `mappingBasisFileVersion` | 映射依据版本 | 正整数 | 必须匹配当前文件版本 | 否 | 文件快照 |
+| `mappingConfirmedAt` | 映射确认时间 | ISO 时间 | 企业确认后生成 | 否 | 审计 |
+| `spvMode` | SPV 模式 | `不涉及/已有SPV` | V1.1 新记录必选 | 草稿可选 | 企业确认 |
+| `spv.roles` | SPV 角色 | 枚举数组 | 至少一项，不重复 | 草稿可变 | 法律主体资料 |
+| `visibility` | 文件可见性 | `内部/公开/授权投资者` | 公开必须可引用且有版本 | 草稿可变 | 文件授权 |
+
+## 2. 权益类型字段
+
+| 类型 | 字段 | 说明 |
+|---|---|---|
+| 股权 | `shareIssuer`、`shareClass`、`shareCount` | 股份主体、类别、数量；`shareCount` 应等于 `totalRights` |
+| 股权 | `votingRights`、`dividendRights`、`liquidationRights` | 表决、股息、清算安排 |
+| 股权 | `exitArrangement`、`termArrangement`、`maturityDate` | 退出安排和固定/无固定期限 |
+| 债权 | `debtor`、`principal`、`annualRate` | 债务人、投资者名义本金、合同固定年利率 |
+| 债权 | `interestMethod`、`frequency`、`repayment` | `Actual/365 Fixed`、每月付息、到期一次还本金 |
+| 收益参与权 | `revenueSource`、`distributableBasis`、`participationRate` | 收益来源、可分配口径、参与比例 |
+
+## 3. Offering 与投后字段
+
+| 字段 | 含义 | 关键规则 |
+|---|---|---|
+| `price` | 每 Token 发行价格，单位 U | 数量×价格形成报价；改价后重核回报 |
+| `minimum` | 最低认购额，单位 U | 可为空；不得在消费端代填 |
+| `returnDisclosure` | 发行方预期回报披露 | 可为“未提供”；不得进入实际收益账 |
+| `contractFixedAnnualRatePercent` | 债权合同固定利率 | 来自 Ready 债权版本，不等于预期回报 |
+| `Record Date` | 持有人快照日期 | 固定批次依据，不等于当前持仓 |
+| `currentHolding` | 当前登记持仓 | 动态数据，不替代历史快照 |
+| `principal` | 债权本金 | 独立本金批次；不计入收益 |
+| `claimStatus` | Claim 状态 | `可领取/处理中/已付/失败/Unknown/不可领取` |
+| `network`、`asset` | 付款网络和币种 | 当前展示 `OP Mainnet`/`USDT`，生产能力未验证 |
+
+## 4. 缺失值规则
+
+缺失、空字符串、`null` 和显式零值必须区分。旧字段缺失不能推断为公开、无 SPV、零本金、零净租或已支付。所有服务端 DTO 应明确 nullable、来源版本和审计时间。

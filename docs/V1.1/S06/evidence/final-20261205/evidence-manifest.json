@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T10:47:35.050Z",
+  "generatedAt": "2026-12-05T10:55:22.978Z",
   "files": [
     {
       "file": ".gitattributes",
@@ -122,6 +122,21 @@
       "sha256": "0b3fa705068a4fe238a2fddf4417d1b37c49883c2880f323f0ba1dbd97ee0782"
     },
     {
+      "file": "final-source-verification.json",
+      "bytes": 4775,
+      "sha256": "1c25a58100d83034c889122b28347a7f10361585aee9c7be5d6e3d0f2cd33d15"
+    },
+    {
+      "file": "git-delivery-attempts.json",
+      "bytes": 1398,
+      "sha256": "950bc2b85c70bcf8c1c3c35856dada484d403f895b86f26e8ea518d052990ac7"
+    },
+    {
+      "file": "github-state-after-delivery.json",
+      "bytes": 1584,
+      "sha256": "45438d332566d19cb650135c06a93f3c9bf9d43be5e270ec4884a97a18093488"
+    },
+    {
       "file": "github-state.json",
       "bytes": 951,
       "sha256": "8e0eaddca0127868e089aa73cae19b4e98a2249014f90a2c6862ec0506b9e704"
@@ -145,6 +160,11 @@
       "file": "issuer-initial-failures.log",
       "bytes": 12970,
       "sha256": "01c0cbd109e820bf1743ab466869e7a569148e63cf256a16d4c8b0954e82e1a7"
+    },
+    {
+      "file": "issuer-push.log",
+      "bytes": 116,
+      "sha256": "bffeddb9aac188a0348649e112661ca3be651f2572ad5c5f329b1545911a18a7"
     },
     {
       "file": "issuer-tests.log",
@@ -200,6 +220,11 @@
       "file": "vm-build.log",
       "bytes": 1224,
       "sha256": "b18d5c37822a3b1f7668d8ea2f2f855bfa226d6bb380052b3509b1541b96372a"
+    },
+    {
+      "file": "vm-push.log",
+      "bytes": 105,
+      "sha256": "31393ec5d8fcd2f1d837275f6cb871ddc8c58234578e3f7e9711248c9bfc2c60"
     },
     {
       "file": "vm-tests.log",

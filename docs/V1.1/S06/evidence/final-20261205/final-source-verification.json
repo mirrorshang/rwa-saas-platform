@@ -1,0 +1,142 @@
+{
+  "at": "2026-12-05T10:55:22.765Z",
+  "localIssuerHeadBeforeDocumentationCommit": "9957368f6a418118ded430bc646905b5cdaf5012",
+  "issuerTestedSource": "95fb0ce2ee0c7beead55a1ce96d16ed0d7e384f6",
+  "issuerSourceDiff": "",
+  "vmHead": "08a26590cbef9122e40f8342a77ec299284bb3af",
+  "preserved": [
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS",
+      "unchanged": true
+    },
+    {
+      "path": "C:/Users/82623/.codex/worktrees/s05-vm-audit/RWA SAAS",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/issuer-v1-module01",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s01a-issuer",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s01a-vm",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s02-s03-issuer",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s02-s03-vm",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s04-issuer-audit",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s04a-issuer-fix",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06-cross-platform-closure-audit",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06a-debt-closure-remediation",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06a-independent-audit",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-final-audit-vm",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-final-product-audit",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-independent-review",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-independent-review-r2",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-independent-review-r3",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-principal-record-date-fix",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-vm-regression",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06c-unified-distribution-safety",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v1.5-issuer-frontend",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-product-docs",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-vm",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-dev-00-local",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-dev-00-publish",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-dev-01-e-style",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-platform-productization",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-ux-audit-20261127",
+      "unchanged": true
+    },
+    {
+      "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-post-investment-safety-dev09",
+      "unchanged": true
+    },
+    {
+      "path": "D:/RWA-SAAS-Backup/RWA-SaaS-V1-github-delivery-20261116/handover-worktree",
+      "unchanged": true
+    },
+    {
+      "path": "D:/RWA-SAAS-DEV-03-04-P1-Audit",
+      "unchanged": true
+    },
+    {
+      "path": "D:/RWA-SAAS-Issuer-R2",
+      "unchanged": true
+    }
+  ],
+  "pass": true
+}

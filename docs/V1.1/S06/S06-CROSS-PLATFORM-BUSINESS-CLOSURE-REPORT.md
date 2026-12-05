@@ -2,7 +2,7 @@
 
 ## 2026-12-05 最终核验更新（优先于下方历史结论）
 
-**最终建议：PARTIAL，暂不正式关闭 S06。** 本机 V1.1 关键业务及本轮资金修复通过。仍保留两项明确边界：来源损坏后投资者历史可见性恢复未完整闭环；两条旧单角色 SPV 样本重新合法发布尚待产品/法律确认。不能把这两项写为 PASS。Git 连接已经恢复，PR 集成与最终远端状态见下文及 `github-state-after-delivery.json`，不再沿用早期网络阻断结论。
+**最终建议：PARTIAL，暂不正式关闭 S06。** 本机 V1.1 关键业务及本轮资金修复通过。尚未完成：来源损坏后投资者历史可见性恢复；两条旧单角色 SPV 样本重新合法发布；向现有 #22/#23 推送本轮成果。Git 拉取一度恢复，祖先关系已核清；后续普通推送均因网络失败，GitHub 连接器最终回读确认远端未更新。不能把本地 PASS 或本地历史对齐写成远端交付完成。
 
 最终业务源码：
 
@@ -25,7 +25,7 @@
 | S06-05 P1-C旧5项红灯 | V/M V1.1 | PASS | 四项旧文案断言，一项原S02草稿影响；按S01-A修复规格复核，当前92/92，未再次改测试制造PASS |
 | C剩余资金安全漏洞 | Issuer/V/M V1.1 | PASS | 原5e4cd7f两反例都实际产生已支付；95fb0ce全部拒绝。30种类型/反例组合×6入口，另3类Unknown及缺源重载测试 |
 | 原付款事实恢复 | Issuer/V/M V1.1 | PARTIAL | Issuer在缺Mint/快照/报告/计划/事件时保留原processing/Unknown/paid；来源/身份不足时V/M投影可能暂时不显示。没有恢复为新claimable；完整恢复提示仍待工程处理 |
-| GitHub集成 | Issuer/V/M V1.1 | 以最终交付回读为准 | 初查网络BLOCKED已解除；以`github-state-after-delivery.json`及`integration-proof.json`确认是否快进更新到两个现有PR，PR保持Draft/Open/Unmerged |
+| GitHub集成 | Issuer/V/M V1.1 | BLOCKED | 本地祖先对齐完成，普通推送网络失败，连接器回读确认远端HEAD未更新；见`github-state-after-delivery.json`、`integration-proof.json`和`git-delivery-attempts.json`。三个PR保持Draft/Open/Unmerged |
 | 生产Provider | 全端 | NOT VERIFIED | 文件原件/授权服务、真实KYC/KYB、钱包签名、实收与支付、登记、链上操作、后台幂等及跨进程并发 |
 
 初查矩阵见 [S06-REMAINING-MATRIX.md](S06-REMAINING-MATRIX.md)。上述PASS均限定已列场景，不把旧PARTIAL直接升级成全覆盖PASS。
@@ -68,13 +68,23 @@ Issuer生产文件：`holderHistory.ts`、新`distributionAmounts.ts`、新`dist
 
 交付前API实查：#21 `630fa4b99c6b14aca430c4d3ea7b1c19d6f94981`；#22 `47ed1aeee29ac3a42ada8109445e0100dbf00452`；#23 `3afc259be05363ae1671874a0ea14185646fb9e3`；均Draft/Open/Unmerged，具体时间见`github-state.json`。
 
-#22分支`feat/v1.1-issuer-investment-disclosure-and-spv`的初查远端HEAD与本地旧HEAD `b5a6765…`不同，但tree均为`829976ab179425e5a6080e500f6d2656b377072b`。早期Git fetch失败；18:41后重新拉取成功，实际确认b5a6765是本轮候选祖先，远端所有文件内容已完整包含于该基线。为保留双方提交身份，以文件树等价证明进行仅历史对齐的合并，集成后的源码/文档文件树必须与已验收候选一致，再普通快进推送到现有#22分支。不是覆盖原工作树或合并PR。#23初查远端是08a2659的祖先，可普通快进接入。最终结果与完整SHA见交付回读证据；不强推、不重置、不合并或关闭PR。
+#22分支`feat/v1.1-issuer-investment-disclosure-and-spv`的初查远端HEAD与本地旧HEAD `b5a6765…`不同，但tree均为`829976ab179425e5a6080e500f6d2656b377072b`。早期Git fetch失败；18:41后重新拉取成功，实际确认b5a6765是本轮候选祖先，远端所有文件内容已完整包含于该基线。以文件树等价证明完成仅历史对齐的本地合并`8883612b73eced2f9542358d5b4cf88b1c9cb980`，前后完整树均为`f4c17d0df9c2c3bac29c997c025a91732a42b1e6`。不是覆盖原工作树或合并PR。#23远端是08a2659的祖先，可普通快进接入。
+
+最终普通推送均失败：Issuer为连接重置/443连接失败，V/M为Empty reply或长时间无返回。最后一次两端退出码均128，已保存完整日志；未强推或改用重写远端历史。直接API最终回读遇到限流，改用已连接GitHub插件`_fetch`成功读取三PR，确认仍为上列旧HEAD及Draft/Open/Unmerged。本地报告提交与已验证源码完整保留，远端交付仍BLOCKED。不存在“推送成功但未记录”的推断。
 
 原S02草稿仍在`.worktrees/v11-issuer/apps/issuer/src/App.tsx`和`.worktrees/v11-vm`七文件（AccountPage、InvestorContentPage、OrdersPage、PostInvestmentPage、SubscriptionPage、investorContent、redesign）。S02/S03专用树干净；S06-A/B/C原树未改。根prototype脏文件保留；V1.0 Frozen、Website及P前端无变更。全工作树HEAD/status及差异哈希见`worktree-and-source-state.json`。
 
 ### 停止点与S07范围
 
-已完成当前可验证的S06必要资金整改与本机关键验收；**S06仍为PARTIAL**。来源损坏后的投资者历史可见性属于V1.1恢复边界，应保留在工程问题清单；两条旧SPV重新发布等待产品/法律确认。不能把这些改称PASS，也不能推迟为S07视觉任务。GitHub交付状态单独按最终回读记录，不再用早期网络失败代替最终结果。
+已完成当前可验证的S06必要资金整改与本机关键验收；**S06仍为PARTIAL**。以下保留在V1.1/S06，不能转给S07视觉任务：
+
+| 待办 | 负责人/处理要求 | 状态与验收条件 |
+| --- | --- | --- |
+| 缺源后的投资者原付款历史显示 | Issuer/V/M工程师：恢复来源或提供明确待核实记录，原request和支付事实不可丢失，不新增领取资格 | PARTIAL；Issuer事实保留与支付阻断已通过；投资者完整恢复显示尚未通过 |
+| 两条旧SPV披露重新公开 | 产品/法律确认后由有权主体形成新发布版本，禁止改写旧快照 | BLOCKED；`generated/published-offerings.json`第3、4条：星河住宅持有有限公司（INS-283dab1e-4a84-4ef9-9a49-f3fd8e4d33f9-V1）与星河债权偿付有限公司（INS-da76709f-5b61-4686-a1a1-cdf361ea3977-V1），各PUB-OFF-3001、v1；旧版本继续隔离 |
+| 本轮成果进入现有PR | 工程交付：网络恢复后重新核对远端HEAD，再普通快进推送两端独立提交 | BLOCKED；本地已满足祖先关系，最终远端仍未更新 |
+
+生产Provider另列NOT VERIFIED，不作为本轮要求真实服务上线的阻断。没有发现最终已覆盖本机路径仍能产生原反例中的新增超额付款；这不等于未覆盖数据损坏/跨进程并发均已证明安全。
 
 S07仅在产品负责人另行批准后处理PC页面视觉、间距/排版、控件一致性、信息层级与交互反馈；不承接资金安全漏洞，不做真实后端/Provider，不扩展移动端或P后台，不进入S08/S10/S11，不重写手册。本轮已停止开发，等待审核。
 

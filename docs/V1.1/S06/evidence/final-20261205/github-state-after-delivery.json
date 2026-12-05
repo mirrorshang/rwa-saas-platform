@@ -1,0 +1,41 @@
+{
+  "checkedLocalDate": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "source": "GitHub connector _fetch: GET /repos/mirrorshang/rwa-saas-platform/pulls/21, /22, /23, after bounded failed pushes",
+  "directApiAttempt": {
+    "at": "2026-12-05T18:52:03.3549032+08:00",
+    "status": "FAILED",
+    "reason": "Unauthenticated REST API rate limit exceeded; subsequent GitHub connector reads succeeded"
+  },
+  "delivery": "BLOCKED",
+  "note": "All three connector responses independently confirmed the same remote heads as the pre-push reads. No local changes were delivered by the failed normal pushes. This is an extraction of observed response fields, not a raw HTTP response.",
+  "pullRequests": [
+    {
+      "number": 21,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "630fa4b99c6b14aca430c4d3ea7b1c19d6f94981",
+      "branch": "docs/vm-issuer-cross-platform-addendum-20261128",
+      "base": "052eb0416898346cd1b94d28b87f1cdea1924809"
+    },
+    {
+      "number": 22,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "47ed1aeee29ac3a42ada8109445e0100dbf00452",
+      "branch": "feat/v1.1-issuer-investment-disclosure-and-spv",
+      "base": "48e3e0b65b125d301975f7f25c3bb4c9321977d5"
+    },
+    {
+      "number": 23,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "3afc259be05363ae1671874a0ea14185646fb9e3",
+      "branch": "feat/v1.1-vm-investment-disclosure-and-spv",
+      "base": "052eb0416898346cd1b94d28b87f1cdea1924809"
+    }
+  ]
+}

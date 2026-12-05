@@ -9,7 +9,9 @@ import { readAllOrders } from './subscription.ts';
 import { readAllTickets } from './tickets.ts';
 
 const date = (value:string) => value.slice(0,10);
-const publicText = (value:string) => value.replace(/前端 Mock 演示内容|Mock 文本|Mock/gi, '').replaceAll('Offering', '项目').trim();
+const publicText = (value:string) => value.replace(/前端 Mock 演示内容|Mock 文本|Mock|Sandbox/gi, '').replaceAll('Offering', '项目').trim();
+const publicDocumentName = (document:{ id?:string; status?:string; visibility?:string }) =>
+  document.id && document.status === '可引用' && document.visibility === '公开' ? '已发布文件（原件待核验）' : '文件资料（原件待核验）';
 const publicFileSource = (value?:string) => ({ Asset: '资产资料', Instrument: '权益文件', Offering: '发行文件' })[value as 'Asset'|'Instrument'|'Offering'] || '来源待核实';
 const offeringTitle = (id?:string) => id ? offerings.find(item => item.id === id)?.title || '项目信息待核实' : '账户通知';
 const docUrl = (channel:Channel,offeringId:string,index:number) => basePath(channel)+'/disclosures/'+offeringId+'/'+index;
@@ -38,7 +40,7 @@ export function DisclosuresPage({channel,noListings=false}:{channel:Channel;noLi
   const visible=allowedContentOfferings(offerings,channel,account,readAllOrders(),noListings);
   const published=visible.filter(item=>!!item.sourcePublicationId);
   const files=published.flatMap(offering=>offering.documents.map((document,index)=>({offering,document,index})));
-  return <main className="container inner-page"><div className="page-head"><div><p className="eyebrow">DISCLOSURES</p><h1>公告与披露文件</h1><p>仅展示有发布来源的公开资料；文件名称与版本不等于文件原件。</p></div></div><section className="content-panel"><h2>项目公告</h2><p>当前暂无已发布公告。</p></section><section className="content-panel"><h2>法律与风险文件</h2>{files.length?<div className="disclosure-list">{files.map(({offering,document,index})=><div key={offering.id+':'+index}><div><strong>{offering.title} · {document.category || '披露文件'}（原件待核验）</strong><small>{publicText(document.version)} · {FILE_UNAVAILABLE}</small></div><a className="text-link" href={docUrl(channel,offering.id,index)}>查看文件信息 →</a></div>)}</div>:<p>当前暂无可访问的已发布文件信息。正式文件原件尚未提供。</p>}</section><div className="notice"><span>!</span>文件须经原发布版本与访问权限核验后方可查看或下载；阅读不构成有效签署。</div><a className="text-link" href={root+'/opportunities'}>返回投资机会 →</a></main>;
+  return <main className="container inner-page"><div className="page-head"><div><p className="eyebrow">DISCLOSURES</p><h1>公告与披露文件</h1><p>仅展示有发布来源的公开资料；文件名称与版本不等于文件原件。</p></div></div><section className="content-panel"><h2>项目公告</h2><p>当前暂无已发布公告。</p></section><section className="content-panel"><h2>法律与风险文件</h2>{files.length?<div className="disclosure-list">{files.map(({offering,document,index})=><div key={offering.id+':'+index}><div><strong>{offering.title} · {publicDocumentName(document)}</strong><small>{publicText(document.version)} · {FILE_UNAVAILABLE}</small></div><a className="text-link" href={docUrl(channel,offering.id,index)}>查看文件信息 →</a></div>)}</div>:<p>当前暂无可访问的已发布文件信息。正式文件原件尚未提供。</p>}</section><div className="notice"><span>!</span>文件须经原发布版本与访问权限核验后方可查看或下载；阅读不构成有效签署。</div><a className="text-link" href={root+'/opportunities'}>返回投资机会 →</a></main>;
 }
 
 export function DisclosureDocumentPage({channel,offeringId,index,noListings=false}:{channel:Channel;offeringId:string;index:number;noListings?:boolean}) {

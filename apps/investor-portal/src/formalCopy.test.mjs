@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { formalFact, formalServiceError } from './formalCopy.ts';
 
 test('unverified fixture values remain undisclosed rather than becoming financial facts', () => {
-  for (const value of ['500,000 U（演示）', '演示企业 A', '本页企业信息为示例内容。', '仅用于模板检查', 'M Listing 未生效']) {
+  for (const value of ['500,000 U（演示）', 'Sandbox 企业债权', '演示企业 A', '本页企业信息为示例内容。', '仅用于模板检查', 'M Listing 未生效']) {
     assert.equal(formalFact(value), '待正式披露');
   }
   assert.equal(formalFact('合同固定年利率 12% · 非保证兑付'), '合同固定年利率 12% · 非保证兑付');

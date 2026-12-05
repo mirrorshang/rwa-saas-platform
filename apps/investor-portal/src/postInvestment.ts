@@ -28,6 +28,8 @@ export type MockDistribution = {
   /** Fixed Issuer holder snapshot rights, never inferred from subscription price. */
   sourcePrincipalBasisMicroU?: number;
   sourceBatchId?: string; sourceHolderId?: string; sourcePublicationId?: string;
+  /** Original authorized facts are readable; incomplete calculation sources never grant Claim eligibility. */
+  historyUnavailable?: boolean;
   requestId?: string; transactionReference?: string; principalBasisId?: string; createdAt: string; updatedAt: string;
   failedAt?: string; failureReason?: string;
 };
@@ -114,9 +116,10 @@ export const createDemoDistribution = (account: AccountRecord | null, channel: C
 };
 export const distributionAmounts = (item: MockDistribution) => {
   const net = item.grossCents == null || item.deductionsCents == null ? null : item.grossCents - item.deductionsCents;
+  if (item.historyUnavailable) return { net, confirmed: null, funded: null, claimable: null, paid: item.state === 'paid' ? net : null, unpaid: null };
   const confirmed = item.state === 'planned' ? null : net;
   const funded = item.state === 'unknown' ? null : ['funded', 'claimable', 'processing', 'paid'].includes(item.state) ? net : 0;
-  const claimable = item.state === 'claimable' && item.method === 'claim' ? net : 0;
+  const claimable = item.state === 'unknown' ? null : item.state === 'claimable' && item.method === 'claim' ? net : 0;
   const paid = item.state === 'paid' ? net : item.state === 'unknown' ? null : 0;
   const unpaid = confirmed == null || paid == null ? null : confirmed - paid;
   return { net, confirmed, funded, claimable, paid, unpaid };
@@ -124,6 +127,7 @@ export const distributionAmounts = (item: MockDistribution) => {
 
 export const claimBlockReason = (item: MockDistribution, account: AccountRecord | null, channel: Channel, holding: Holding | undefined): string | null => {
   if (!account || !distributionVisibleTo(item, account, channel) || !holding || !orderVisibleTo(holding.order, account, channel) || holding.order.id !== item.orderId || holding.offering.id !== item.offeringId || holding.order.offeringId !== item.offeringId) return '当前账户或渠道无关联有效 Mock 持仓';
+  if (item.historyUnavailable) return '历史计算依据暂不可用，请核对原申请与付款记录；暂不能领取。';
   if (holding.order.payment !== 'matched' || holding.order.registration !== 'confirmed') return '原订单付款或法定登记状态待核实，不能领取';
   if (holdingNeedsReview(holding)) return '原订单存在异常或退款待核状态，分配资格待核实，不能领取';
   if (item.grossCents == null || item.deductionsCents == null || !Number.isSafeInteger(item.grossCents) || !Number.isSafeInteger(item.deductionsCents) || item.deductionsCents < 0 || item.grossCents <= item.deductionsCents) return '领取金额无效或待核实，不能领取';

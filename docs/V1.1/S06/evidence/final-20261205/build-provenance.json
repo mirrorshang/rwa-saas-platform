@@ -1,0 +1,50 @@
+{
+  "issuerSource": "95fb0ce2ee0c7beead55a1ce96d16ed0d7e384f6",
+  "vmSource": "08a26590cbef9122e40f8342a77ec299284bb3af",
+  "assets": [
+    {
+      "end": "issuer",
+      "file": "index.html",
+      "sha256": "ce1b83f166ac6b37f87995bfdb82a302011981e6cb6af3c15df66ac10aa1c71b"
+    },
+    {
+      "end": "issuer",
+      "file": "index-DpdZL2m6.js",
+      "bytes": 550075,
+      "sha256": "4a4a26205c766205d59e5d1188d7efb13c8139f90f19622948d426cc7f176dfe"
+    },
+    {
+      "end": "issuer",
+      "file": "index-D3dItVKA.css",
+      "bytes": 80856,
+      "sha256": "e0fa8edaed12e0757a0792572c53af2254aeed39c363e2050978eb891d8e5846"
+    },
+    {
+      "end": "vm",
+      "file": "index.html",
+      "sha256": "9e81528cfbfa3c4ef702d12c76e24957db48a7bae78a4279f0d6e02e52ff1968"
+    },
+    {
+      "end": "vm",
+      "file": "index-DYgavdxY.js",
+      "bytes": 412578,
+      "sha256": "f2ae5120f5af9e83d6913589d8269547205e9465e6194ab8a29539c74082717e"
+    },
+    {
+      "end": "vm",
+      "file": "index-VawQlT8u.css",
+      "bytes": 26496,
+      "sha256": "88d1f84610e2443840d01048723754a95b9b76aa3ece7679785bfbbd8fc32d61"
+    }
+  ],
+  "residentialEvidenceSource": {
+    "issuer": "95fb0ce2ee0c7beead55a1ce96d16ed0d7e384f6",
+    "vm": "30e3468ab19a1f709dc128f2b8246dce53865a42"
+  },
+  "debtEvidenceSource": {
+    "issuer": "95fb0ce2ee0c7beead55a1ce96d16ed0d7e384f6",
+    "vm": "08a26590cbef9122e40f8342a77ec299284bb3af"
+  },
+  "residentialReuseDiff": "diff --git a/apps/investor-portal/src/PostInvestmentPage.tsx b/apps/investor-portal/src/PostInvestmentPage.tsx\nindex b3fd4c5..0e5d717 100644\n--- a/apps/investor-portal/src/PostInvestmentPage.tsx\n+++ b/apps/investor-portal/src/PostInvestmentPage.tsx\n@@ -106,7 +106,7 @@ export function DistributionDetailPage({ channel, id }: { channel: Channel; id:\n   return <main className=\"container inner-page\"><div className=\"breadcrumb\"><a href={root + '/investments?tab=returns'}>收益与本金</a><span>/</span><span>分配详情</span></div><div className=\"page-head\"><div><p className=\"eyebrow\">{holding.offering.title}</p><h1>{distributionKindLabel(item.kind)}</h1><p>{item.state === 'claimable' && reason ? '待核实 · 分配资格受限' : stateLabel(item.state)}</p></div></div><ExampleNotice />\n     <div className=\"record-layout\"><div><section className=\"content-panel\"><h2>分配金额</h2><div className=\"info-grid\"><Metric label=\"权益类型\">{holding.offering.right}</Metric><Metric label=\"收益期间\">{item.period}</Metric><Metric label=\"权益登记基准日\">{item.recordDate || '待核实'}</Metric><Metric label=\"应付日或计划日\">{item.dueDate || '待核实'}</Metric><Metric label=\"毛额\">{distributionMoney(item, item.grossCents)}</Metric><Metric label=\"扣项\">{money(item.deductionsCents)}</Metric><Metric label=\"净应付\">{distributionMoney(item, amounts.confirmed)}</Metric><Metric label=\"已备付\">{distributionMoney(item, amounts.funded)}</Metric><Metric label=\"可领取\">{money(reason ? 0 : amounts.claimable)}</Metric><Metric label=\"已支付\">{distributionMoney(item, amounts.paid)}</Metric><Metric label=\"未支付\">{money(amounts.unpaid)}</Metric><Metric label=\"支付方式\">{methodLabel(item.method)}</Metric></div><p>{rightGuidance(holding.offering.right)}</p></section>\n       {item.kind === 'principal' && <PrincipalSummary holding={holding} event={item} />}\n-      <section className=\"content-panel\"><h2>当前待办</h2>{item.state === 'claimable' && reason && <p className=\"blocked-note\">{publicReason(reason)}</p>}{item.state === 'failed' && <p className=\"blocked-note\">领取失败，请联系客服核对原申请。{!item.id.startsWith('joint-claim:') && item.failureReason && /[\\u3400-\\u9fff]/.test(item.failureReason) ? `原因：${publicReason(item.failureReason)}` : ''}</p>}{claimFeedback && <p role=\"status\">{claimFeedback}</p>}{item.state === 'claimable' && !reason && <button className=\"button\" onClick={() => { const result = startMockClaim(account, channel, holding.offering, item.id, new Date().toISOString(), () => crypto.randomUUID()); setClaimFeedback(result.error ? publicReason(result.error) : '领取申请已提交，请等待处理结果。'); }}>领取收益</button>}{item.state === 'unknown' && <p>结果尚未核实，请查询原申请。未核实前不要再次发起领取。</p>}<a className=\"button button-secondary\" href={root + '/support?order=' + encodeURIComponent(item.orderId)}>查询原记录或联系支持</a></section>\n+      <section className=\"content-panel\"><h2>当前待办</h2>{item.state === 'claimable' && reason && <p className=\"blocked-note\">{publicReason(reason)}</p>}{item.state === 'failed' && <p className=\"blocked-note\">领取失败，请联系客服核对原申请。{!item.id.startsWith('joint-claim:') && item.failureReason && /[\\u3400-\\u9fff]/.test(item.failureReason) ? `原因：${publicReason(item.failureReason)}` : ''}</p>}{claimFeedback && <p role=\"status\">{claimFeedback}</p>}{item.state === 'claimable' && !reason && <button className=\"button\" onClick={() => { const result = startMockClaim(account, channel, holding.offering, item.id, new Date().toISOString(), () => crypto.randomUUID()); setClaimFeedback(result.error ? publicReason(result.error) : '领取申请已提交，请等待处理结果。'); }}>{item.kind === 'principal' ? '领取本金' : '领取收益'}</button>}{item.state === 'unknown' && <p>结果尚未核实，请查询原申请。未核实前不要再次发起领取。</p>}<a className=\"button button-secondary\" href={root + '/support?order=' + encodeURIComponent(item.orderId)}>查询原记录或联系支持</a></section>\n     </div><aside className=\"summary-card\"><h2>关联记录</h2><p><a className=\"text-link\" href={holdingUrl(channel, item.orderId)}>查看持仓 →</a></p><a className=\"text-link\" href={orderDetailUrl(channel, item.orderId)}>查看来源订单 →</a></aside></div>\n   </main>;\n }",
+  "note": "Residential evidence remains bound to its original SHA. Final VM differs only in principal button label; current debt browser and VM tests cover the final commit. VM logs correspond to checks-followup.json."
+}

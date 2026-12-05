@@ -1,0 +1,56 @@
+{
+  "issuerHead": "95fb0ce2ee0c7beead55a1ce96d16ed0d7e384f6",
+  "issuerDiff": "docs/V1.1/S06-C/S06-C-BROWSER-REGRESSION.md        |  6 ++\n docs/V1.1/S06-C/S06-C-FINAL-HANDOFF.md             |  2 +\n docs/V1.1/S06-C/S06-C-INDEPENDENT-AUDIT.md         | 20 ++++++\n .../S06-CROSS-PLATFORM-BUSINESS-CLOSURE-REPORT.md  | 78 ++++++++++++++++++++++\n 4 files changed, 106 insertions(+)",
+  "vmHead": "08a26590cbef9122e40f8342a77ec299284bb3af",
+  "results": [
+    {
+      "name": "vm-tests",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-vm-closure/apps/investor-portal",
+      "args": [
+        "--test",
+        "src/account.test.mjs",
+        "src/authorizedFile.test.mjs",
+        "src/domain.test.mjs",
+        "src/formalCopy.test.mjs",
+        "src/jointIncome.test.mjs",
+        "src/jointTestState.test.mjs",
+        "src/orders.test.mjs",
+        "src/postInvestment.test.mjs",
+        "src/postInvestmentSafety.test.mjs",
+        "src/publishedDisclosure.test.mjs",
+        "src/subscription.test.mjs",
+        "src/testConsoleAdapter.test.mjs",
+        "src/testHost.test.mjs"
+      ],
+      "started": "2026-12-05T10:40:28.680Z",
+      "finished": "2026-12-05T10:40:29.411Z",
+      "exit": 0
+    },
+    {
+      "name": "vm-ts",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-vm-closure/apps/investor-portal",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-b"
+      ],
+      "started": "2026-12-05T10:40:29.413Z",
+      "finished": "2026-12-05T10:40:31.772Z",
+      "exit": 0
+    },
+    {
+      "name": "vm-build",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-vm-closure/apps/investor-portal",
+      "args": [
+        "node_modules/vite/bin/vite.js",
+        "build",
+        "--base",
+        "/investor/",
+        "--outDir",
+        "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure\\docs\\V1.1\\S06\\evidence\\final-20261205/build/vm"
+      ],
+      "started": "2026-12-05T10:40:31.772Z",
+      "finished": "2026-12-05T10:40:33.434Z",
+      "exit": 0
+    }
+  ]
+}

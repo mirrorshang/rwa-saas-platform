@@ -1,5 +1,7 @@
 # S06-C 最终交接
 
+> 2026-12-05更正：下方是原5e4cd7f历史交付，不是当前最终状态。原“代码修复已完成”过度；独立复现仍有住宅金额错配和全缺史放行。现由Issuer95fb0ce修复，最终VM08a2659补本金按钮文案；Issuer125/125、控制台9/9、V/M92/92，住宅Chrome7/7（VM30e3468，复用边界有代码证明）、债权Chrome16/16（VM08a2659），双端TS/build均exit0。旧住宅错误SHA记录和未完成债权记录保留并降级，新证据位于`../S06/evidence/final-20261205/`。最终S06为PARTIAL，原因是明确的恢复/法律数据边界；Git网络阻断已解除，PR交付以最终回读为准。详见[当前总报告](../S06/S06-CROSS-PLATFORM-BUSINESS-CLOSURE-REPORT.md)。
+
 ## 交付范围
 
 当前分支：`codex/s06c-unified-distribution-safety`。修复提交 SHA 以交付时 `git rev-parse HEAD` 为准。S06-B 基线：`984af912d304be5e38724a3e17bbf5c21b3a9bd2`。

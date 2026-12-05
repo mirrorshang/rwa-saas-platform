@@ -1,5 +1,4 @@
 import { transferRegistrationFor } from "./holderHistory.ts";
-import { debtBatchError } from "./debtEntitlements.ts";
 import type { AppState, Asset, BusinessFile, Instrument, Offering, Project } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
 import { v11DisclosureIssues } from "./v11Disclosure.ts";
@@ -133,7 +132,8 @@ export function validateIssuerState(state: AppState): string[] {
       || (batch.eventType === "债权利息" && !state.debtInterestEvents.some(row => row.id === batch.interestEventId && row.scheduleId === batch.debtScheduleId)))
       reasons.push(`${batch.id} 的债权计划、事件或快照引用无效`);
   }
-  for (const batch of state.distributions.filter(b => ["债权本金", "债权利息"].includes(b.eventType || "") && b.status !== "支付完成" && b.status !== "已作废")) { const error = debtBatchError(state, batch); if (error) reasons.push(batch.id + " " + error); }
+  // Financial source checks belong at money mutations. Loading a structurally valid
+  // ledger must retain original processing/Unknown/paid facts even if history needs review.
   const rentPeriods = new Set<string>();
   for (const report of state.rentReports) {
     const key = `${report.offeringId}:${report.period}`;

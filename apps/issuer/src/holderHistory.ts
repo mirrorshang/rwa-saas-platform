@@ -1,5 +1,6 @@
 import type { AppState, Distribution, Holder, HolderSnapshot } from "./data.ts";
 import { isValidIsoDate } from "./v11Instrument.ts";
+import { allocateByRights } from "./distributionAmounts.ts";
 
 /** Business dates use Asia/Shanghai. A date-only source denotes that business day. */
 export function businessDay(at: string): string {
@@ -94,14 +95,40 @@ export function verifyHolderSnapshot(state: AppState, snapshot: HolderSnapshot):
 export function distributionHistoryError(state: AppState, batch: Distribution): string | undefined {
   const snapshot = state.holderSnapshots.find(row => row.id === batch.holderSnapshotId && row.offeringId === batch.offeringId && row.recordDate === batch.recordDate);
   if (!snapshot) return "缺少可验证的 Record Date 快照";
-  const sourceBacked = state.holders.some(row => row.offeringId === batch.offeringId)
-    || state.orders.some(row => row.offeringId === batch.offeringId)
-    || state.allocations.some(row => row.offeringId === batch.offeringId)
-    || state.tokens.some(row => row.offeringId === batch.offeringId);
-  if (!sourceBacked) return undefined;
   try {
     if (snapshot.snapshotVersion !== 2 || !Array.isArray(snapshot.eventEvidence)) throw Error("快照缺少历史事件依据");
     verifyHolderSnapshot(state, snapshot);
+    const offering = state.offerings.find(row => row.id === batch.offeringId);
+    const instrument = offering?.confirmationSnapshot?.instrument;
+    if (!offering?.confirmed || offering.publicationStatus !== "Sandbox 已发布" || !instrument
+      || instrument.id !== batch.instrumentId || instrument.version !== snapshot.instrumentVersion
+      || offering.instrumentVersion !== snapshot.instrumentVersion || snapshot.environment !== "Sandbox")
+      throw Error("分配缺少已发布的固定权益版本");
+    if (batch.eventType === "租金收益") {
+      const report = state.rentReports.find(row => row.id === batch.reportId);
+      if (instrument.type !== "收益参与权" || !report || report.status !== "已确认" || report.environment !== "Sandbox"
+        || report.offeringId !== batch.offeringId || report.period !== batch.period || report.recordDate !== batch.recordDate
+        || report.proofFile.status !== "可引用" || report.proofFile.category !== "收益依据"
+        || !Number.isFinite(report.exchangeRate) || report.exchangeRate <= 0
+        || !Number.isFinite(report.deductionsU) || report.deductionsU < 0)
+        throw Error("收益分配缺少已确认的原始收入依据");
+      const sourceAmount = report.sourceAmount ?? report.sourceAmountCny;
+      const expectedNet = Math.round(((sourceAmount || 0) / report.exchangeRate - report.deductionsU + Number.EPSILON) * 1e6) / 1e6;
+      if (!Number.isFinite(sourceAmount) || !sourceAmount || sourceAmount <= 0 || report.netU !== expectedNet
+        || batch.gross !== report.netU || batch.sourceAmount !== sourceAmount
+        || batch.sourceCurrency !== (report.sourceCurrency ?? "CNY") || batch.exchangeRate !== report.exchangeRate)
+        throw Error("收益分配金额与原始收入依据不一致");
+      const expected = allocateByRights(report.netU, snapshot.lines);
+      if (!batch.items || batch.items.length !== expected.length || new Set(batch.items.map(row => row.holderId)).size !== expected.length
+        || batch.items.some(row => !expected.some(line => line.holderId === row.holderId && line.investorId === row.investorId
+          && line.basis === row.basis && line.amount === row.amount)))
+        throw Error("收益分配金额与历史权益比例不一致");
+      if (state.distributions.some(row => row.id !== batch.id && row.offeringId === batch.offeringId
+        && row.eventType === batch.eventType && row.period === batch.period
+        && (row.status !== "已作废" || state.distributionPayments.some(payment => payment.batchId === row.id
+          && ["已支付", "Unknown"].includes(payment.status)))))
+        throw Error("同一期收益已有有效批次或未结清付款");
+    } else if (!["债权本金", "债权利息"].includes(batch.eventType || "")) throw Error("不支持的资金义务类型");
     if (!batch.items?.length || batch.items.length !== snapshot.lines.length) throw Error("分配明细与历史快照不一致");
     for (const line of batch.items) {
       const holder = snapshot.lines.find(row => row.holderId === line.holderId);
@@ -116,7 +143,7 @@ export function distributionHistoryError(state: AppState, batch: Distribution): 
       seenPayments.add(payment.id);
       const line = batch.items.find(row => row.holderId === payment.holderId);
       if (!line || payment.amount !== line.amount) throw Error("支付金额与应付明细不一致");
-      if (["已支付", "Unknown"].includes(payment.status) && state.distributionPayments.filter(row => row.batchId === batch.id && row.holderId === payment.holderId && row.status === payment.status).length > 1)
+      if (["已支付", "Unknown"].includes(payment.status) && state.distributionPayments.filter(row => row.batchId === batch.id && row.holderId === payment.holderId && ["已支付", "Unknown"].includes(row.status)).length > 1)
         throw Error("存在重复支付结果");
     }
   } catch (error) { return String(error); }

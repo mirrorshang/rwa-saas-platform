@@ -149,7 +149,7 @@ test('M application is idempotent and bound to an immutable publication ID', () 
 test('V order enters Issuer only through guarded investor, order, payment and holder transitions', () => {
   const state = structuredClone(emptyState);
   state.assets = [asset]; state.instruments = [instrument]; state.publications = [publication];
-  state.offerings = [{ ...publication.confirmedOffering.offeringTerms, id: 'OFF', assetId: 'AST', instrumentId: 'INS', publicationStatus: 'Sandbox 已发布', subscriptionStatus: 'Sandbox 认购中', contractStatus: '模拟已部署', confirmationSnapshot: publication.confirmedOffering, assetVersion: 2, instrumentVersion: 'v2', revision: 1 }];
+  state.offerings = [{ ...publication.confirmedOffering.offeringTerms, id: 'OFF', assetId: 'AST', instrumentId: 'INS', confirmed: true, publicationStatus: 'Sandbox 已发布', subscriptionStatus: 'Sandbox 认购中', contractStatus: '模拟已部署', confirmationSnapshot: publication.confirmedOffering, assetVersion: 2, instrumentVersion: 'v2', revision: 1 }];
   state.sandboxClock = '2026-12-01';
   const channelPath = '/v/dubai-issuer', email = 'alice@example.test', accountId = `${channelPath}:${email}`;
   const order = { id: 'mock-request-1', requestId: 'request-1', accountId, channelPath, offeringId: 'dubai-issuer--OFF', sourcePublicationId: 'PUB', units: 2, priceCents: 10000, amountCents: 20000, createdAt: '2026-12-01T09:00:00Z', payment: 'not-started', allocation: 'pending', registration: 'pending', delivery: 'pending' };
@@ -171,12 +171,16 @@ test('V order enters Issuer only through guarded investor, order, payment and ho
   assert.equal(complete.orders[0].status, '已完成');
   assert.equal(syncJointOrders(complete, storage).holders.length, 1);
   const claimState = { ...complete,
-    holderSnapshots: [{ id: 'HSP-CLAIM', offeringId: 'OFF', recordDate: '2026-12-31', instrumentVersion: 'v2', snapshotVersion: 2,
+    rentReports: [{ id: 'RPT-CLAIM', offeringId: 'OFF', period: '2026-12', recordDate: '2026-12-31',
+      status: '已确认', environment: 'Sandbox', sourceAmount: 10, sourceCurrency: 'AED', exchangeRate: 1, deductionsU: 0, netU: 10,
+      proofFile: file('RENT', '收益依据') }],
+    holderSnapshots: [{ id: 'HSP-CLAIM', offeringId: 'OFF', recordDate: '2026-12-31', instrumentVersion: 'v2', snapshotVersion: 2, environment: 'Sandbox',
       eventEvidence: [complete.allocations[0].id, `${complete.holders[0].id}@${complete.holders[0].effectiveAt}`, complete.tokens.find(row => row.orderId === complete.orders[0].id).id],
       lines: [
         { holderId: complete.holders[0].id, investorId: complete.investors[0].id, orderId: complete.orders[0].id, rights: complete.holders[0].rights, tokens: complete.holders[0].tokens },
       ] }],
     distributions: [{ id: 'DST-CLAIM', offeringId: 'OFF', eventType: '租金收益', period: '2026-12', recordDate: '2026-12-31',
+      instrumentId: 'INS', reportId: 'RPT-CLAIM', sourceAmount: 10, sourceCurrency: 'AED', exchangeRate: 1,
       status: '已确认', paymentMethod: 'claim', fundingStatus: '已备付', fundedAt: '2027-01-01T00:00:00Z', holderSnapshotId: 'HSP-CLAIM',
       items: [{ holderId: complete.holders[0].id, investorId: complete.investors[0].id, basis: complete.holders[0].rights, amount: 10, status: '待支付' }] }] };
   assert.equal(jointClaimEvents({ ...claimState, distributions: claimState.distributions.map(row => ({ ...row, fundingStatus: '未备付' })) }).length, 0);

@@ -1,5 +1,5 @@
-import { debtBatchError } from "./debtEntitlements.ts";
-import { distributionHistoryError } from "./holderHistory.ts";
+import { distributionSafetyError } from "./distributionSafety.ts";
+import { allocateByRights } from "./distributionAmounts.ts";
 import type { AppState, BusinessFile, Distribution, RentReport } from "./data.ts";
 import { nextNumericId } from "./issuerModule01.ts";
 import type { MockResult } from "./issuerModule03.ts";
@@ -57,17 +57,7 @@ export function confirmRentReport(state: AppState, reportId: string, at: string)
 }
 
 export function splitBySnapshot(amount: number, lines: { holderId: string; investorId: string; rights: number }[]) {
-  const totalMicro = Math.round(amount * 1_000_000);
-  const totalRights = lines.reduce((sum, line) => sum + line.rights, 0);
-  if (!Number.isSafeInteger(totalMicro) || totalMicro <= 0 || !Number.isFinite(totalRights) || totalRights <= 0 || lines.some(line => !Number.isFinite(line.rights) || line.rights <= 0))
-    throw new Error("金额或快照权益无效");
-  const shares = lines.map(line => Math.floor(totalMicro * line.rights / totalRights));
-  const remainder = totalMicro - shares.reduce((sum, value) => sum + value, 0);
-  const winner = lines.map((line, index) => ({ index, rights: line.rights, id: line.holderId }))
-    .sort((a, b) => b.rights - a.rights || a.id.localeCompare(b.id))[0].index;
-  shares[winner] += remainder;
-  return lines.map((line, index) => ({ holderId: line.holderId, investorId: line.investorId,
-    basis: line.rights, amount: shares[index] / 1_000_000, status: "待确认" }));
+  return allocateByRights(amount, lines);
 }
 
 export function createRentBatch(state: AppState, reportId: string, at: string, paymentMethod: "push" | "claim" = "push"): MockResult {
@@ -90,14 +80,14 @@ export function createRentBatch(state: AppState, reportId: string, at: string, p
     paymentMethod, ...(paymentMethod === "claim" ? { fundingStatus: "未备付" as const } : {}),
     sourceAmount: report.sourceAmount ?? report.sourceAmountCny, sourceCurrency: report.sourceCurrency ?? "CNY", exchangeRate: report.exchangeRate,
     proofFile: structuredClone(report.proofFile), items };
-  const historyError = distributionHistoryError(state, batch);
+  const historyError = distributionSafetyError(state, batch);
   if (historyError) return noChange(state, historyError);
   return yesChange({ ...state, distributions: [...state.distributions, batch] });
 }
 
 export function confirmRentBatch(state: AppState, batchId: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
-  if (batch) { const historyError = distributionHistoryError(state, batch); if (historyError) return noChange(state, historyError); }
+  if (batch) { const historyError = distributionSafetyError(state, batch); if (historyError) return noChange(state, historyError); }
   if (!batch || batch.eventType !== "租金收益" || !batch.reportId || !batch.holderSnapshotId) return noChange(state, "住宅租金批次不存在");
   if (batch.status === "已确认" || batch.status === "支付完成") return noChange(state);
   if (batch.status !== "待复核") return noChange(state, "批次状态不允许确认");
@@ -120,8 +110,7 @@ export function confirmRentBatch(state: AppState, batchId: string): MockResult {
 /** External funding result for an existing Claim batch; no investor event or payment is created here. */
 export function fundClaimBatch(state: AppState, batchId: string, at: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
-  if (batch) { const historyError = distributionHistoryError(state, batch); if (historyError) return noChange(state, historyError); }
-  if (batch) { const error = debtBatchError(state, batch); if (error) return noChange(state, error); }
+  if (batch) { const error = distributionSafetyError(state, batch); if (error) return noChange(state, error); }
   const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId);
   if (!batch || batch.paymentMethod !== "claim" || batch.status !== "已确认" || batch.fundingStatus !== "未备付"
     || batch.paymentStatus !== "未发起" || !Number.isFinite(Date.parse(at))
@@ -139,8 +128,7 @@ export function fundClaimBatch(state: AppState, batchId: string, at: string): Mo
 /** The original investor request is recorded once; later outcomes resolve that same request. */
 export function recordClaimRequest(state: AppState, batchId: string, holderId: string, requestId: string, at: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
-  if (batch) { const historyError = distributionHistoryError(state, batch); if (historyError) return noChange(state, historyError); }
-  if (batch) { const error = debtBatchError(state, batch); if (error) return noChange(state, error); }
+  if (batch) { const error = distributionSafetyError(state, batch); if (error) return noChange(state, error); }
   const line = batch?.items?.find(row => row.holderId === holderId);
   const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId && row.offeringId === batch?.offeringId && row.recordDate === batch?.recordDate);
   if (!batch || !line || !snapshot || batch.paymentMethod !== "claim" || batch.fundingStatus !== "已备付"
@@ -157,8 +145,7 @@ export function recordClaimRequest(state: AppState, batchId: string, holderId: s
 export function recordClaimOutcome(state: AppState, batchId: string, holderId: string, requestId: string,
   outcome: "paid" | "failed" | "unknown", at: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
-  if (batch) { const historyError = distributionHistoryError(state, batch); if (historyError) return noChange(state, historyError); }
-  if (batch) { const error = debtBatchError(state, batch); if (error) return noChange(state, error); }
+  if (batch) { const error = distributionSafetyError(state, batch); if (error) return noChange(state, error); }
   const line = batch?.items?.find(row => row.holderId === holderId);
   if (!batch || !line || batch.paymentMethod !== "claim" || batch.fundingStatus !== "已备付"
     || !["已确认", "支付完成"].includes(batch.status) || line.claimRequestId !== requestId || !requestId.trim()
@@ -195,8 +182,7 @@ export function recordClaimOutcome(state: AppState, batchId: string, holderId: s
 export function payMockDistributionLine(state: AppState, batchId: string, holderId: string,
   intentId: string, outcome: "success" | "failed" | "unknown", at: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
-  if (batch) { const historyError = distributionHistoryError(state, batch); if (historyError) return noChange(state, historyError); }
-  if (batch) { const error = debtBatchError(state, batch); if (error) return noChange(state, error); }
+  if (batch) { const error = distributionSafetyError(state, batch); if (error) return noChange(state, error); }
   const line = batch?.items?.find(row => row.holderId === holderId);
   if (!batch || !line || !["已确认", "支付完成"].includes(batch.status)) return noChange(state, "批次尚未确认或收款明细不存在");
   if (batch.paymentMethod === "claim") return noChange(state, "领取批次须处理投资者原 Claim 请求，不能执行直接支付");

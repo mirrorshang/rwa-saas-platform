@@ -2,7 +2,8 @@ import type { AppState, DebtInterestEvent, DebtSchedule, Distribution } from "./
 import { ACTUAL_365_FIXED, actual365MonthlyInterest } from "./actual365.ts";
 import { nextNumericId } from "./issuerModule01.ts";
 import type { MockResult } from "./issuerModule03.ts";
-import { fixedDebtBasis, debtItems, debtBatchError } from "./debtEntitlements.ts";
+import { fixedDebtBasis, debtItems } from "./debtEntitlements.ts";
+import { distributionSafetyError } from "./distributionSafety.ts";
 
 const noChange = (state: AppState, error?: string): MockResult => ({ state, changed: false, error });
 const yesChange = (state: AppState): MockResult => ({ state, changed: true });
@@ -91,6 +92,8 @@ export function createDebtInterestBatch(state: AppState, eventId: string, paymen
     paymentMethod, ...(paymentMethod === "claim" ? { fundingStatus: "未备付" as const } : {}),
     accrualFrom: event.accrualFrom, accrualTo: event.accrualTo, interestDays: event.days,
     dayCountBasis: ACTUAL_365_FIXED, sourceCurrency: "U", items };
+  const error = distributionSafetyError(state, batch);
+  if (error) return noChange(state, error);
   return yesChange({ ...state, distributions: [...state.distributions, batch] });
 }
 
@@ -114,6 +117,8 @@ export function createDebtPrincipalBatch(state: AppState, offeringId: string, pa
     instrumentId: schedule.instrumentId, holderSnapshotId: snapshot.id, debtScheduleId: schedule.id,
     calculationStatus: "已计算", paymentStatus: "未发起", sourceCurrency: "U", items,
     paymentMethod, ...(paymentMethod === "claim" ? { fundingStatus: "未备付" as const } : {}) };
+  const error = distributionSafetyError(state, batch);
+  if (error) return noChange(state, error);
   return yesChange({ ...state, distributions: [...state.distributions, batch] });
 }
 
@@ -121,7 +126,7 @@ export function confirmDebtBatch(state: AppState, batchId: string): MockResult {
   const batch = state.distributions.find(row => row.id === batchId);
   if (!batch || !["债权利息", "债权本金"].includes(batch.eventType || "") || !batch.debtScheduleId
     || !batch.holderSnapshotId || batch.status !== "待复核") return noChange(state, "债权批次不存在或不可确认");
-  const error = debtBatchError(state, batch);
+  const error = distributionSafetyError(state, batch);
   if (error) return noChange(state, error);
   return yesChange({ ...state, distributions: state.distributions.map(row => row.id === batchId
     ? { ...row, status: "已确认", items: row.items?.map(line => ({ ...line, status: "待支付" })) } : row) });

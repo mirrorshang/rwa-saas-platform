@@ -4,6 +4,7 @@ import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
 import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
 import { advanceSandboxIssuance, resolveSandboxIssuance } from './issuerModule02.ts';
 import { ensureProjects } from './issuerModule01.ts';
+import { distributionSafetyError } from './distributionSafety.ts';
 
 export const JOINT_TEST_ENABLED = 'rwa-v11-joint-enabled';
 export const JOINT_TEST_PUBLICATIONS = 'rwa-v11-joint-publications';
@@ -211,7 +212,9 @@ export function jointClaimEvents(state: AppState) {
     const slug = publication?.confirmedOffering?.issuer?.slug;
     const schedule = batch.eventType === '债权本金' ? state.debtSchedules.find(row => row.id === batch.debtScheduleId && row.offeringId === batch.offeringId && row.instrumentVersion === snapshot?.instrumentVersion) : undefined;
     if (!snapshot || !publication || !slug || (batch.eventType === '债权本金' && !schedule)) return [];
+    const safetyError = distributionSafetyError(state, batch);
     return batch.items.flatMap(line => {
+      if (safetyError && !line.claimRequestId) return [];
       const fixed = snapshot.lines.find(row => row.holderId === line.holderId && row.investorId === line.investorId && row.rights === line.basis);
       const holder = state.holders.find(row => row.id === line.holderId && row.investorId === line.investorId && row.orderId === fixed?.orderId && row.offeringId === batch.offeringId && ['登记有效', '模拟已清偿'].includes(row.registration));
       const order = state.orders.find(row => row.id === holder?.orderId && row.investorId === line.investorId && row.offeringId === batch.offeringId && row.status === '已完成' && row.requestKey);

@@ -4,7 +4,7 @@
 
 | 端 | 分支 | 最终本地 HEAD | 提交 |
 | --- | --- | --- | --- |
-| Issuer V1.1 | `codex/s07-issuer-ux-final` | `63250da`（当前分支 HEAD） | 业务源码 `27f9416`；文档/证据 `81ebcc2`、`63250da` |
+| Issuer V1.1 | `codex/s07-issuer-ux-final` | `111f79a`（当前分支 HEAD） | 业务源码 `27f9416`；文档/证据 `81ebcc2`、`63250da`、`111f79a` |
 | V/M V1.1 | `codex/s07-vm-ux-final` | `f12bb057b47b71cb03be285036cdfc35141f1c9e` | S07-00 历史展示 + 正式页面文案/文件状态整改 |
 
 Issuer 当前分支 HEAD 包含上述业务源码和文档/证据；V/M 当前分支保持业务代码提交。后续仅新增本目录文档和验收证据，不改变业务代码。

@@ -161,6 +161,14 @@ for (const kind of ["rent", "interest", "principal"]) {
       assert.deepEqual(loaded.state.distributionPayments, current.distributionPayments);
       assert.deepEqual(loaded.state.distributions, JSON.parse(JSON.stringify(current.distributions)));
       assert.equal(jointClaimEvents(current).some(row => row.state === "claimable"), false);
+      for (const collection of ["holderSnapshots", "rentReports", "debtSchedules", "debtInterestEvents"]) {
+        const missing = structuredClone(current); missing[collection] = [];
+        const recovered = parseIssuerState(JSON.stringify(missing), "v4", emptyState);
+        assert.equal(recovered.source, "v4", `${collection}: ${recovered.issue?.reasons?.join(";")}`);
+        assert.deepEqual(recovered.state.distributionPayments, missing.distributionPayments);
+        assert.deepEqual(recovered.state.distributions, JSON.parse(JSON.stringify(missing.distributions)));
+        assert.equal(recordClaimOutcome(recovered.state, "DST-1001", "HOL-3001", "FINAL-ORIGINAL", "paid", at).changed, false);
+      }
     }
   });
 }

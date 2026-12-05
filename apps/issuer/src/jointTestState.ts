@@ -214,7 +214,8 @@ export function jointClaimEvents(state: AppState) {
     if (!snapshot || !publication || !slug || (batch.eventType === '债权本金' && !schedule)) return [];
     const safetyError = distributionSafetyError(state, batch);
     return batch.items.flatMap(line => {
-      if (safetyError && !line.claimRequestId) return [];
+      if (safetyError && (!line.claimRequestId || !["processing", "unknown", "failed", "paid"].includes(line.claimState || ""))) return [];
+      if (line.claimRequestId && !["processing", "unknown", "failed", "paid"].includes(line.claimState || "")) return [];
       const fixed = snapshot.lines.find(row => row.holderId === line.holderId && row.investorId === line.investorId && row.rights === line.basis);
       const holder = state.holders.find(row => row.id === line.holderId && row.investorId === line.investorId && row.orderId === fixed?.orderId && row.offeringId === batch.offeringId && ['登记有效', '模拟已清偿'].includes(row.registration));
       const order = state.orders.find(row => row.id === holder?.orderId && row.investorId === line.investorId && row.offeringId === batch.offeringId && row.status === '已完成' && row.requestKey);

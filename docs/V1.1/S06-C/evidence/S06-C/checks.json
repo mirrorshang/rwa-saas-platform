@@ -1,0 +1,39 @@
+{
+  "baseCommit": "984af912d304be5e38724a3e17bbf5c21b3a9bd2",
+  "fixCommit": "recorded by final git rev-parse HEAD",
+  "branch": "codex/s06c-unified-distribution-safety",
+  "issuer": {
+    "tests": 92,
+    "pass": 92,
+    "fail": 0,
+    "typescript": "pass",
+    "viteBuild": "pass"
+  },
+  "s06cSafety": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0
+  },
+  "console": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0
+  },
+  "vm": {
+    "tests": 92,
+    "pass": 92,
+    "fail": 0,
+    "typescript": "pass",
+    "viteBuild": "pass"
+  },
+  "browser": {
+    "residential": "pass",
+    "debtCurrentBuild": "not-verified",
+    "debtReason": "legacy wrapper depends on old joint-dubai-browser.mjs layout"
+  },
+  "production": {
+    "provider": "not-verified",
+    "chainBurn": "not-verified",
+    "databaseConcurrency": "not-verified"
+  }
+}

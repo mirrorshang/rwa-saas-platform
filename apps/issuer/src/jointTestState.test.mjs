@@ -171,13 +171,16 @@ test('V order enters Issuer only through guarded investor, order, payment and ho
   assert.equal(complete.orders[0].status, '已完成');
   assert.equal(syncJointOrders(complete, storage).holders.length, 1);
   const claimState = { ...complete,
-    holderSnapshots: [{ id: 'HSP-CLAIM', offeringId: 'OFF', recordDate: '2026-12-31', instrumentVersion: 'v2', lines: [
-      { holderId: complete.holders[0].id, investorId: complete.investors[0].id, orderId: complete.orders[0].id, rights: complete.holders[0].rights },
-    ] }],
+    holderSnapshots: [{ id: 'HSP-CLAIM', offeringId: 'OFF', recordDate: '2026-12-31', instrumentVersion: 'v2', snapshotVersion: 2,
+      eventEvidence: [complete.allocations[0].id, `${complete.holders[0].id}@${complete.holders[0].effectiveAt}`, complete.tokens.find(row => row.orderId === complete.orders[0].id).id],
+      lines: [
+        { holderId: complete.holders[0].id, investorId: complete.investors[0].id, orderId: complete.orders[0].id, rights: complete.holders[0].rights, tokens: complete.holders[0].tokens },
+      ] }],
     distributions: [{ id: 'DST-CLAIM', offeringId: 'OFF', eventType: '租金收益', period: '2026-12', recordDate: '2026-12-31',
       status: '已确认', paymentMethod: 'claim', fundingStatus: '已备付', fundedAt: '2027-01-01T00:00:00Z', holderSnapshotId: 'HSP-CLAIM',
       items: [{ holderId: complete.holders[0].id, investorId: complete.investors[0].id, basis: complete.holders[0].rights, amount: 10, status: '待支付' }] }] };
   assert.equal(jointClaimEvents({ ...claimState, distributions: claimState.distributions.map(row => ({ ...row, fundingStatus: '未备付' })) }).length, 0);
+  claimState.distributions[0].gross = 10;
   assert.equal(jointClaimEvents(claimState).length, 1);
   publishJointState({ getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }, claimState);
   assert.equal(JSON.parse(values.get(JOINT_TEST_CLAIM_EVENTS))[0].publicationId, 'PUB');

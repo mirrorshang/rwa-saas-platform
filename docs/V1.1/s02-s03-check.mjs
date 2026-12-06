@@ -4,11 +4,14 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 
-const issuerRoot = fileURLToPath(new URL('../../', import.meta.url));
-const vmRoot = path.resolve(issuerRoot, '../s02-s03-vm');
+const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
+const appRoots = {
+  issuer: path.join(repoRoot, 'apps', 'issuer'),
+  investor: path.join(repoRoot, 'apps', 'investor-portal'),
+};
 const stage = process.argv[2] || 'S02';
 if (!['S02', 'S03', 'JOINT'].includes(stage)) throw Error('Unknown verification stage');
-const output = path.join(issuerRoot, `docs/V1.1/evidence/${stage}-20261202`);
+const output = path.join(repoRoot, `docs/V1.1/evidence/${stage}-20261202`);
 fs.mkdirSync(output, { recursive: true });
 function run(name, cwd, args) {
   return new Promise(resolve => {
@@ -25,15 +28,14 @@ function run(name, cwd, args) {
     });
   });
 }
-const results = await Promise.allSettled([['issuer', issuerRoot, 'issuer'], ['vm', vmRoot, 'investor-portal']].map(async ([name, root, app]) => {
-  const cwd = path.join(root, 'apps', app);
+const results = await Promise.allSettled([['issuer', appRoots.issuer], ['vm', appRoots.investor]].map(async ([name, cwd]) => {
   const require = createRequire(path.join(cwd, 'package.json'));
   const tests = fs.readdirSync(path.join(cwd, 'src')).filter(name => name.endsWith('.test.mjs')).map(name => 'src/' + name);
   const records = [];
   records.push(await run(name + '-tests', cwd, ['--test', ...tests]));
   records.push(await run(name + '-typecheck', cwd, [require.resolve('typescript/bin/tsc'), '--noEmit']));
   records.push(await run(name + '-build', cwd, [path.join(path.dirname(require.resolve('vite/package.json')), 'bin/vite.js'), 'build',
-    '--base', name === 'issuer' ? '/issuer/' : '/investor/', '--outDir', path.resolve(root, '../s02-s03-build-' + name)]));
+    '--base', name === 'issuer' ? '/issuer/' : '/investor/', '--outDir', path.join(cwd, 'dist')]));
   return records;
 }));
 fs.writeFileSync(path.join(output, 'commands.json'), JSON.stringify(results, null, 2));

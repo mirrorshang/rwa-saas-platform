@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createJointScenario } from './joint-test-scenarios.mjs';
 import { samplePdf } from './joint-test-pdf.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url));
-const workspace=path.resolve(here,'../../..');
+const workspace=path.resolve(here,'../..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};
 const bootstrap=`<meta name="rwa-test-host" content="isolated-v1"><script>
 (()=>{const key='rwa-v11-joint-audit',set=Storage.prototype.setItem,remove=Storage.prototype.removeItem;
@@ -18,10 +18,10 @@ window.addEventListener('error',e=>log('error',e.message));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)setTimeout(()=>{log('control',b.textContent.trim().slice(0,160));const result=[...document.querySelectorAll('[role=status],.toast,.form-error,.banner.danger')].map(e=>e.textContent.trim()).filter(Boolean).join(' / ');if(result)log('result',result.slice(0,1200))},250)},true);
 window.rwaTestLog=log;})();</script>`;
 
-export async function startTestCenter({enabled=false, issuerDist=path.join(workspace,'s02-s03-build-issuer'), vmDist=path.join(workspace,'s02-s03-build-vm')}={}) {
+export async function startTestCenter({enabled=false, issuerDist=path.join(workspace,'apps','issuer','dist'), vmDist=path.join(workspace,'apps','investor-portal','dist')}={}) {
  if(!enabled)throw Error('Explicit local-test opt-in required');
  for(const dir of [issuerDist,vmDist])if(!fs.existsSync(path.join(dir,'index.html')))throw Error('Missing independent build: '+dir);
- const require=createRequire(path.join(workspace,'s02-s03-vm/apps/investor-portal/package.json'));
+ const require=createRequire(path.join(workspace,'apps','investor-portal/package.json'));
  const {build}=await import(pathToFileURL(require.resolve('vite')).href);
  const bundle=await build({configFile:false,logLevel:'error',root:workspace,build:{write:false,minify:false,lib:{entry:path.join(here,'s03-console-bridge.ts'),formats:['iife'],name:'RwaBridge'}}});
  const bridge=(Array.isArray(bundle)?bundle[0]:bundle).output.find(item=>item.type==='chunk').code;

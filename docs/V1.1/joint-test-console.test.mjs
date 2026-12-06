@@ -1,4 +1,4 @@
-import { testOrderOutcome, testMpcOutcome } from '../../../s02-s03-vm/apps/investor-portal/src/testConsoleAdapter.ts';
+import { testOrderOutcome, testMpcOutcome } from '../../apps/investor-portal/src/testConsoleAdapter.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';

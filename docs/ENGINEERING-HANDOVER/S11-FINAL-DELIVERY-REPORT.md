@@ -1,6 +1,6 @@
 # S11 最终工程交付报告
 
-日期：2026-12-06  
+日期：2026-12-06
 仓库：`mirrorshang/rwa-saas-platform`
 
 ## 1. 交付版本
@@ -16,7 +16,7 @@
 
 ## 2. Git 交付
 
-本地最终提交 SHA 在本文件提交后填写；远端 SHA、Tag 和各原始成果分支的推送结果以 S11 完成后的实际查询为准。
+S11 整合提交：`c3bdfc5528cacb4351715db1fd0a233b36c9aa53`。本报告更新提交和 Tag 会在本报告完成后产生，最终远端 HEAD 以 Tag `handover-v1.1-20261206` 的实际核验为准。
 
 原始成果分支：
 
@@ -26,6 +26,15 @@
 - `codex/s07-vm-ux-final`：`f12bb057b47b71cb03be285036cdfc35141f1c9e`
 - `codex/s08-engineering-handover`：`e8745e3ed5e3d745f99b30fd0ccf4a32e4148635`
 - `codex/s10-version-documentation-final`：`c6d539a5d31b7c99392faefdf85b16928b2754a8`
+
+| 远端分支 | 本地/远端 SHA | 推送 |
+| --- | --- | --- |
+| `codex/s06-final-issuer-closure` | `fa14af6e71b1c16fb2268b66af497aeb265e1a4f` | PASS |
+| `codex/s06-final-vm-closure` | `08a26590cbef9122e40f8342a77ec299284bb3af` | PASS |
+| `codex/s07-issuer-ux-final` | `955641f7ec8bbf30ebb51a53ae45da8f41351afd` | PASS |
+| `codex/s07-vm-ux-final` | `f12bb057b47b71cb03be285036cdfc35141f1c9e` | PASS |
+| `codex/s08-engineering-handover` | `e8745e3ed5e3d745f99b30fd0ccf4a32e4148635` | PASS |
+| `codex/s10-version-documentation-final` | `c6d539a5d31b7c99392faefdf85b16928b2754a8` | PASS |
 
 V1.0 正式基线已重新核验为远端 `release/v1-engineering-handover-20261116` @ `48e3e0b65b125d301975f7f25c3bb4c9321977d5`。S11 从该远端基线建立，没有用本地落后的 `8785e8e` 覆盖远端。
 
@@ -54,15 +63,15 @@ Tag：`handover-v1.1-20261206`，注释说明为 V1.1 工程师交付基线；�
 | Website Vite Build | PASS |
 | 统一测试控制台与隔离宿主 | 10/10 PASS |
 | `git diff --check` | PASS |
-| Markdown 相对链接 | S11 提交前检查 |
+| Markdown 相对链接 | 统一交接目录检查 PASS |
 
 S11 将旧联测脚本中的兄弟工作树路径改为当前仓库路径，确保工程师克隆后可运行；没有改变业务规则。依赖安装使用 lockfile，三应用的 `node_modules` 和构建产物均不进入 Git。
 
 ## 5. GitHub 与 PR 状态
 
-GitHub 仓库默认分支为 `main`。PR #8、#21、#22、#23、#24 在 S11 开始时实查均为 `Draft/Open/Unmerged`；本轮不合并、不关闭、不改变目标分支和审查状态。
+GitHub 仓库默认分支为 `main`。PR #8、#21、#22、#23、#24 在 S11 开始和推送后复核均为 `Draft/Open/Unmerged`；本轮不合并、不关闭、不改变目标分支和审查状态。
 
-原始分支、正式交付分支和 Tag 的远端 SHA 必须在推送后再次 `git ls-remote` 核对；若普通推送受到权限、网络或安全审批阻断，报告应保留 `BLOCKED` 和实际错误，不得以本地 SHA 宣称远端已交付。
+原始六条成果分支均已普通推送并与本地 SHA 一致。正式交付分支已普通推送到 `origin/release/v1.1-engineering-handover-20261206`，当前远端 SHA 为 `c3bdfc5528cacb4351715db1fd0a233b36c9aa53`；报告更新提交后将再次核对。若后续普通推送受到权限、网络或安全审批阻断，报告应保留 `BLOCKED` 和实际错误，不得以本地 SHA 宣称远端已交付。
 
 ## 6. 未完成事项
 

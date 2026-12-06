@@ -1,7 +1,7 @@
 # Platform Admin｜V1.1 兼容性增量 UI-Ready PRD
 
 日期：2026-12-06  
-文档状态：Draft — 产品负责人审核候选；继承已批准的 V1.0 UI-Ready 规格及 R01～R06，不替代原批准记录。  
+文档状态：Approved — 2026-12-06 产品负责人已批准 PA-R41～PA-R46 全部推荐方案 A；[正式 DEC](DEC-PLATFORM-ADMIN-PA-R41-R46-20261206.md)。继承已批准的 V1.0 UI-Ready 规格及 R01～R06，不替代原批准记录。  
 实施状态：PRODUCT_DESIGN_ONLY；P 前端、服务端、Provider 和生产跨端联调均未实施/NOT VERIFIED。  
 适用基线：`release/v1.1-engineering-handover-20261206` @ `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`，Tag `handover-v1.1-20261206`。
 
@@ -16,7 +16,7 @@ P 端保留 V1.0 九个一级导航及 P-01～P-18 编号。这里的 V1.1 是�
 - [S08 字段字典](../V1.1/S08/engineering/DATA-DICTIONARY.md)、[前后端映射](../V1.1/S08/engineering/FRONTEND-BACKEND-MAPPING.md)、[候选 API 契约](../V1.1/S08/engineering/API-AND-DATA-CONTRACT.md)、[状态机](../V1.1/S08/engineering/BUSINESS-STATE-MACHINES.md)、[服务端待办](../V1.1/S08/engineering/BACKEND-IMPLEMENTATION-BACKLOG.md)。
 - [S06 最终跨端报告](../V1.1/S06/S06-CROSS-PLATFORM-BUSINESS-CLOSURE-REPORT.md)、[S07 回归](../V1.1/S07/S07-REGRESSION-REPORT.md)、[S11 最终交付报告](../ENGINEERING-HANDOVER/S11-FINAL-DELIVERY-REPORT.md)、[S10 待决事项](../S10/CROSS-PRODUCT-DECISIONS.md)。
 
-原 P 详细 PRD 继续定义未变的导航、组件、列表字段、角色逻辑、状态和按钮；本文件仅列增量。原 DEC/SCOPE、193 项历史首次版本归属、V1.0 Frozen 不改。本文的中文 UI 字段和设计验收为拟议补充，不是既有 API 字段名、数据库定义、实际权限码或生产许可；用户批准后作为增量规格使用。发现上游缺字段时显示待接入/待核实并列入技术待办，禁止虚构来源。
+原 P 详细 PRD 继续定义未变的导航、组件、列表字段、角色逻辑、状态和按钮；本文件仅列增量。原 DEC/SCOPE、193 项历史首次版本归属、V1.0 Frozen 不改。本文的中文 UI 字段和设计验收为已批准的增量产品规格，不是既有 API 字段名、数据库定义、实际权限码或生产许可。发现上游缺字段时显示待接入/待核实并列入技术待办，禁止虚构来源。
 
 不新增独立发行审批、资产主账、SPV 管理系统、投资者资格引擎、资金/收益/本金/Token 主账、跨企业投资者库、独立 CRM、二级交易、复杂权限流程、P 金融汇总报表或新一级导航。不修改 Issuer、V、M、Website 源码和冻结产品规则；不把测试控制台当成 P 正式后台。平台只管理 SaaS 商业准入、M 渠道展示准入、M 账户服务以及已授权的平台运营协作。
 
@@ -264,9 +264,9 @@ V1.1 现有本机 Listing 状态为简化模拟，不能直接代替以上完整
 
 ## 12. 产品审核项与未决门
 
-以下是本轮建议提交审核的兼容性细化，不改变之前 R01～R40、Issuer/V/M R01～R06；如无新增意见，可整体审核，无需重复 18 组原设计。
+2026-12-06 产品负责人已整体批准以下六项推荐方案 A，无额外补充意见。正式结果见 [DEC](DEC-PLATFORM-ADMIN-PA-R41-R46-20261206.md)；不改变之前 R01～R40、Issuer/V/M R01～R06。
 
-| 编号 | 建议采用的增量 |
+| 编号 | 已批准的增量（全部 A / Approved） |
 |---|---|
 | PA-R41 | 保留 P-01～P-18 和九导航，新增仅为兼容字段/交互 |
 | PA-R42 | P-15 只读新版六模板、三权益、SPV、回报和固定披露；审核与发行合法性分离 |
@@ -277,4 +277,4 @@ V1.1 现有本机 Listing 状态为简化模拟，不能直接代替以上完整
 
 保留开放：实际角色码、RBAC/职责分离、地区与受众合法性及枚举、Free/Standard 价格配额、Provider 选型与凭证/健康参数、指标字典及隐私阈值、文件授权与电子签署、真实服务端接口及持久化/幂等/并发、历史 SPV 法律确认。无息/复杂偿还/二级转让等不因本文件获得批准；保留原 V1.5/V2/V3/TBD 归属。S06 历史 PARTIAL 与生产 NOT VERIFIED 原样保留；S07 已验证的本机历史保护及 S11 远端交付不等于 P 测试通过。
 
-结论：P 原 V1.0 产品设计已 UI-Ready。本增量完成 V1.1 兼容性规格候选，待产品负责人批准后与原 PRD 联合使用，可作为 P 前端实现的产品依据；真实 P 与 I/V/M 的服务端集成、UI 测试、生产准入另行验收。此 PRD 不授权修改已有前端、开始开发或合并 PR。
+结论：P 原 V1.0 产品设计已 UI-Ready。本增量 V1.1 兼容性规格已获产品负责人批准，与原 PRD 联合使用，可作为 P 前端实现的产品依据；真实 P 与 I/V/M 的服务端集成、UI 测试、生产准入另行验收。此 PRD 不授权修改已有前端、开始开发或合并 PR。

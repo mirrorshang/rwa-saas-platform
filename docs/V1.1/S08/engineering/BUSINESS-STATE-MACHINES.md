@@ -1,0 +1,79 @@
+# V1.1 业务状态机
+
+以下状态根据当前源码和已批准产品规则整理。未出现于代码或既有规则的状态不在本文件新增。
+
+## 1. 资产、权益和 Offering
+
+```text
+Asset: Draft → Ready
+       Ready → Draft（仅在服务端允许新版本编辑时生成新版本）
+
+Instrument: Draft → Ready
+
+Offering: 草稿 → 准备就绪 → 待开始 → 认购中 → 已结束
+                         ↘ 暂停 ↗
+```
+
+Ready 的前提是上游对象、字段、文件、授权和版本检查通过。已引用版本不得原地覆盖。
+
+## 2. 发行与发布
+
+```text
+IssuanceTask: 已提交 → 执行中 → 已核验
+                         ├→ 失败
+                         └→ Unknown → 查询原任务
+
+PublicationSnapshot: 不存在 → Sandbox 已发布
+```
+
+失败可按产品规则用新尝试编号重试；Unknown 不得重复创建任务。只有已核验任务能生成发布快照。
+
+## 3. M Listing
+
+```text
+ListingApplication: 未申请 → 待审核 → 已批准/未批准
+Listing: 未创建 → 上架成功/上架失败 → 已暂停/已下架
+```
+
+M 只展示发布来源有效、申请批准且 Listing 上架成功的项目。Issuer 发布不等于 M 上架。
+
+## 4. KYC、钱包和认购
+
+```text
+KYC: not-started → processing → approved
+                         ├→ supplement → processing
+                         ├→ failed
+                         ├→ expired
+                         └→ unknown → 查询原申请
+
+MPC: creating → ready
+              ├→ failed
+              ├→ unknown
+              └→ service-gated
+
+Order: 草稿/待付款 → 付款观察中 → 付款已匹配/失败/Unknown
+                                  ↓
+                         配售待确认 → 已配售
+                                  ↓
+                         登记待确认 → 已登记
+                                  ↓
+                         Token 待交付 → 已交付
+```
+
+任一阶段失败或 Unknown 都不能推导整体完成。服务端必须保存每个阶段的独立结果和外部引用。
+
+## 5. 收益、本金和 Claim
+
+```text
+Batch: 草稿 → 待确认 → 已确认 → 已备付 → 可领取
+                                  ├→ 处理中
+                                  ├→ 已付
+                                  ├→ 失败
+                                  └→ Unknown
+```
+
+住宅收益和债权利息使用收益批次；债权本金使用独立本金批次。Claim 只能关联一个已确认批次、一个账户/持仓和一个幂等键。Unknown 查询原请求，失败重试不得覆盖原结果。
+
+## 6. 客服和消息
+
+工单状态以当前页面实现为准，属于沟通状态，不改变订单、支付、登记、持仓或 Claim 的金融状态。消息已读不等于法律送达。

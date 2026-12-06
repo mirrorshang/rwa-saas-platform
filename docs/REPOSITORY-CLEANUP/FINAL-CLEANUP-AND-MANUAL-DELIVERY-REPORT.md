@@ -25,7 +25,7 @@
 | 工作树 | 干净 |
 | 文件变更 | 14 个文档文件，业务源码和业务测试差异为 0 |
 | 分支推送 | 已推送到 `origin` |
-| PR | 已按目标分支创建或待通过 GitHub UI 完成 Draft PR 核对；不合并 |
+| PR | [#25](https://github.com/mirrorshang/rwa-saas-platform/pull/25)，`Open/Draft/Unmerged` |
 
 ## 3. 仓库文件盘点
 
@@ -106,5 +106,9 @@ PR 源分支：
 PR 目标分支：
 
 `release/v1.1-engineering-handover-20261206`
+
+PR 地址：
+
+https://github.com/mirrorshang/rwa-saas-platform/pull/25
 
 PR 应保持 `Draft/Open/Unmerged`，完成审查后再由维护者决定是否合并。

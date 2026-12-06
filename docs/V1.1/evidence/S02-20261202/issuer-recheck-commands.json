@@ -1,0 +1,33 @@
+[
+  {
+    "name": "issuer-recheck-page",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\apps\\issuer",
+    "args": [
+      "--test",
+      "src/issuerPage.test.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "issuer-recheck-typecheck",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\apps\\issuer",
+    "args": [
+      "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\issuer-v1-module01\\apps\\issuer\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\bin\\tsc",
+      "--noEmit"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "issuer-recheck-build",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\apps\\issuer",
+    "args": [
+      "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\issuer-v1-module01\\apps\\issuer\\node_modules\\.pnpm\\vite@8.0.5_@types+node@22.19.17_jiti@2.6.1\\node_modules\\vite\\bin\\vite.js",
+      "build",
+      "--base",
+      "/issuer/",
+      "--outDir",
+      "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-build-issuer"
+    ],
+    "exitCode": 0
+  }
+]

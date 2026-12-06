@@ -1,0 +1,54 @@
+[
+  {
+    "name": "issuer-tests",
+    "command": "node --test src/assetMoney.test.mjs src/issuerKyb.test.mjs src/issuerModule01.test.mjs src/issuerModule02.test.mjs src/issuerModule03.test.mjs src/issuerModule04.test.mjs src/issuerModule05.test.mjs src/issuerPage.test.mjs src/jointTestState.test.mjs src/s06bSafety.test.mjs src/testHost.test.mjs src/v11Disclosure.test.mjs src/v11Instrument.test.mjs",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-principal-record-date-fix\\apps\\issuer",
+    "startedAt": "2026-12-04T16:31:48.077Z",
+    "exitCode": 1,
+    "tests": 87,
+    "pass": 86,
+    "fail": 1,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  {
+    "name": "console-tests",
+    "command": "node --test docs/V1.1/joint-test-console.test.mjs",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-principal-record-date-fix",
+    "startedAt": "2026-12-04T16:31:51.641Z",
+    "exitCode": 0,
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  {
+    "name": "typescript",
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-principal-record-date-fix\\apps\\issuer",
+    "startedAt": "2026-12-04T16:31:51.885Z",
+    "exitCode": 0,
+    "tests": 0,
+    "pass": 0,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  {
+    "name": "build",
+    "command": "node node_modules/vite/bin/vite.js build",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-principal-record-date-fix\\apps\\issuer",
+    "startedAt": "2026-12-04T16:31:57.089Z",
+    "exitCode": 0,
+    "tests": 0,
+    "pass": 0,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  }
+]

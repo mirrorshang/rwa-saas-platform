@@ -1,0 +1,182 @@
+[
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS",
+    "head": "8ac986f56c2eadce641bd3661349e4a2c43c28c6",
+    "branch": "refs/heads/ui/issuer-asset-issuance-complete-v1",
+    "status": "M prototypes/website-ui-preview/src/DemoControlPanel.tsx\n M prototypes/website-ui-preview/src/IssuerFilePanel.tsx\n M prototypes/website-ui-preview/src/IssuerSidebarNav.tsx\n M prototypes/website-ui-preview/src/demoControls.ts\n D prototypes/website-ui-preview/src/instruments.scss\n M prototypes/website-ui-preview/src/issuerAssets.ts\n M prototypes/website-ui-preview/src/issuerDemo.ts\n M prototypes/website-ui-preview/src/issuerFiles.ts\n M prototypes/website-ui-preview/src/issuerInstruments.ts\n M prototypes/website-ui-preview/src/issuerIssuance.ts\n M prototypes/website-ui-preview/src/issuerNavigation.ts\n M prototypes/website-ui-preview/src/main.tsx\n M prototypes/website-ui-preview/src/pages/FreeOnboarding.tsx\n D prototypes/website-ui-preview/src/pages/IssuerAssets.tsx\n D prototypes/website-ui-preview/src/pages/IssuerInstruments.tsx\n M prototypes/website-ui-preview/src/pages/IssuerIssuance.tsx\n M prototypes/website-ui-preview/src/pages/IssuerSettings.tsx\n M prototypes/website-ui-preview/src/pages/IssuerWorkspace.tsx\n M prototypes/website-ui-preview/src/pages/Login.tsx\n M prototypes/website-ui-preview/src/pages/Organizations.tsx\n M prototypes/website-ui-preview/src/site.tsx\n?? .worktrees/\n?? ISSUER-V1-AUTONOMOUS-DELIVERY-STATUS.md\n?? R2-04-Issuer-UX-Current-State-Audit.md\n?? design-exploration/\n?? \"docs/Issuer SaaS V1.0 \\345\\205\\250\\346\\265\\201\\347\\250\\213\\346\\223\\215\\344\\275\\234\\346\\211\\213\\345\\206\\214.md\"\n?? \"docs/Issuer SaaS V1.0 \\346\\240\\270\\345\\277\\203\\344\\270\\232\\345\\212\\241\\351\\227\\255\\347\\216\\257\\344\\277\\256\\345\\244\\215\\345\\256\\236\\346\\226\\275\\346\\226\\271\\346\\241\\210.md\"\n?? \"docs/RWA \\345\\233\\233\\347\\253\\257\\344\\270\\232\\345\\212\\241\\346\\265\\201\\347\\250\\213\\346\\263\\263\\351\\201\\223\\345\\233\\276.md\"\n?? prototypes/website-ui-preview/screenshots/asset-v1-list.jpg\n?? prototypes/website-ui-preview/screenshots/instrument-v1-desktop.jpg\n?? prototypes/website-ui-preview/screenshots/issuer-access-home-1440.jpg\n?? prototypes/website-ui-preview/screenshots/issuer-access-login-1440.jpg\n?? prototypes/website-ui-preview/screenshots/issuer-access-review-1440.jpg\n?? prototypes/website-ui-preview/screenshots/issuer-home-r2-1440.jpg\n?? prototypes/website-ui-preview/screenshots/issuer-home-r2-390.jpg\n?? prototypes/website-ui-preview/screenshots/issuer-kyb-inpage-review.jpg\n?? prototypes/website-ui-preview/screenshots/issuer-kyb-integrated-step1.jpg\n?? prototypes/website-ui-preview/screenshots/offering-v1-desktop.jpg\n?? prototypes/website-ui-preview/src/assetTaxonomyV1.ts\n?? prototypes/website-ui-preview/src/c08.scss\n?? prototypes/website-ui-preview/src/design-system/\n?? prototypes/website-ui-preview/src/instrumentDomain.test.mjs\n?? prototypes/website-ui-preview/src/instrumentDomain.ts\n?? prototypes/website-ui-preview/src/instrumentModel.test.mjs\n?? prototypes/website-ui-preview/src/issuerAllocationV1.scss\n?? prototypes/website-ui-preview/src/issuerAllocationV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerAllocationV1.ts\n?? prototypes/website-ui-preview/src/issuerEntitlementLifecycle.test.mjs\n?? prototypes/website-ui-preview/src/issuerFundsV1.scss\n?? prototypes/website-ui-preview/src/issuerFundsV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerFundsV1.ts\n?? prototypes/website-ui-preview/src/issuerInvestorsV1.scss\n?? prototypes/website-ui-preview/src/issuerInvestorsV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerInvestorsV1.ts\n?? prototypes/website-ui-preview/src/issuerIssuance.test.mjs\n?? prototypes/website-ui-preview/src/issuerKybFlow.ts\n?? prototypes/website-ui-preview/src/issuerNavigation.test.mjs\n?? prototypes/website-ui-preview/src/issuerOperationalScenarioFlow.test.mjs\n?? prototypes/website-ui-preview/src/issuerOperationalScenarioV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerOperationalScenarioV1.ts\n?? prototypes/website-ui-preview/src/issuerOrdersV1.scss\n?? prototypes/website-ui-preview/src/issuerOrdersV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerOrdersV1.ts\n?? prototypes/website-ui-preview/src/issuerPortalV1.scss\n?? prototypes/website-ui-preview/src/issuerPortalV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerPortalV1.ts\n?? prototypes/website-ui-preview/src/issuerPortfolioV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerPortfolioV1.ts\n?? prototypes/website-ui-preview/src/issuerReadiness.test.mjs\n?? prototypes/website-ui-preview/src/issuerReadiness.ts\n?? prototypes/website-ui-preview/src/issuerSettlementV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerSettlementV1.ts\n?? prototypes/website-ui-preview/src/issuerSharedWorkV1.scss\n?? prototypes/website-ui-preview/src/issuerSharedWorkV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerSharedWorkV1.ts\n?? prototypes/website-ui-preview/src/issuerShellR2.css\n?? prototypes/website-ui-preview/src/issuerTokenV1.scss\n?? prototypes/website-ui-preview/src/issuerTokenV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerTokenV1.ts\n?? prototypes/website-ui-preview/src/issuerYieldDraftV1.test.mjs\n?? prototypes/website-ui-preview/src/issuerYieldDraftV1.ts\n?? prototypes/website-ui-preview/src/issuerYieldV1.scss\n?? prototypes/website-ui-preview/src/offeringDomain.test.mjs\n?? prototypes/website-ui-preview/src/offeringDomain.ts\n?? prototypes/website-ui-preview/src/pages/AssetTaxonomyV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerAllocationV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerAssetDetailV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerAssetRecordsV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerAssetsR2.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerCompanySharedV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerCorporateAssetV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerDashboard.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerDataV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerInstrumentsR2.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerInvestorsV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerKybWizard.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerOfferingV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerOrdersV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerPortalV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerPortfolioRouteV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerPortfolioV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerReadiness.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerReceiptsV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerRefundsV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerRightsV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerSettlementV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerSharedWorkV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerTokenV1.tsx\n?? prototypes/website-ui-preview/src/pages/IssuerYieldV1.tsx\n?? prototypes/website-ui-preview/src/pages/LocalPreviewControls.tsx\n?? prototypes/website-ui-preview/src/pages/useIssuerFundsScenario.ts\n?? prototypes/website-ui-preview/src/portfolioV1.scss\n?? prototypes/website-ui-preview/src/readiness.scss"
+  },
+  {
+    "path": "C:/Users/82623/.codex/worktrees/s05-vm-audit/RWA SAAS",
+    "head": "91b2a94d31c91561293e4cb98c91d6a509438204",
+    "branch": "refs/heads/codex/s05-vm-full-browser-audit",
+    "status": "?? .audit-build/"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/issuer-v1-module01",
+    "head": "ef74264566f1945546750bf08fd066daf4a3e904",
+    "branch": "refs/heads/codex/issuer-v1-module01",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s01a-issuer",
+    "head": "afc4f3829eaf69d4f4d7287df53027bf415c6a66",
+    "branch": "refs/heads/codex/s01a-issuer-p1",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s01a-vm",
+    "head": "3757deed239a75383d1606cf88ede342b92ee1f2",
+    "branch": "refs/heads/codex/s01a-vm-p1",
+    "status": "?? docs/V1.1/S01-A-01-VM-EVIDENCE.md\n?? docs/V1.1/evidence/S01-A-01-20261202/"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s02-s03-issuer",
+    "head": "8a7684cb4851e8526e86943d18e0b89845465ca1",
+    "branch": "refs/heads/codex/s02-s03-issuer",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s02-s03-vm",
+    "head": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+    "branch": "refs/heads/codex/s02-s03-vm",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s04-issuer-audit",
+    "head": "3be5f0e3602c3aafeb5b62160338dbc1a26418d0",
+    "branch": "refs/heads/codex/s04-issuer-audit",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s04a-issuer-fix",
+    "head": "9194fec4b081cb46899aae167796810e5f690220",
+    "branch": "refs/heads/codex/s04a-issuer-fix",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06-cross-platform-closure-audit",
+    "head": "045f72d5711d5f4ba33a9b49d67b23d5f381b160",
+    "branch": "refs/heads/codex/s06-cross-platform-closure-audit",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06a-debt-closure-remediation",
+    "head": "be5338b32b508fca1163ec554e950d29d0b2bc62",
+    "branch": "refs/heads/codex/s06a-debt-closure-remediation",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06a-independent-audit",
+    "head": "1ca22497202cdbf048ca4fa8bb65622bd94467b7",
+    "branch": "refs/heads/codex/s06a-independent-audit",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-independent-review",
+    "head": "32fb946bcce52d42b6cf0d9f8a21b826a995ef30",
+    "branch": "detached",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-independent-review-r2",
+    "head": "8d6b2b89695a31030e8dc96428a1c8d78d4242e4",
+    "branch": "detached",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-independent-review-r3",
+    "head": "0fde6b2c49fed99b0570558df98635927b029036",
+    "branch": "detached",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-principal-record-date-fix",
+    "head": "0fde6b2c49fed99b0570558df98635927b029036",
+    "branch": "refs/heads/codex/s06b-principal-record-date-fix",
+    "status": "?? docs/V1.1/S06-B/"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-vm-regression",
+    "head": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+    "branch": "detached",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v1.5-issuer-frontend",
+    "head": "1888c966f0bae376f1b5dcc57ab8243df1f22d1c",
+    "branch": "refs/heads/feat/v1.5-issuer-frontend",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-issuer",
+    "head": "b5a67656c7806d9ea977f6dcc9ad2be603b5ab1d",
+    "branch": "refs/heads/feat/v1.1-issuer-investment-disclosure-and-spv",
+    "status": "M apps/issuer/src/App.tsx"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-product-docs",
+    "head": "d8c28ce4746dfc0f05152730050a10569c5b6fb7",
+    "branch": "refs/heads/codex/v11-final-product-docs-20261130",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/v11-vm",
+    "head": "3afc259be05363ae1671874a0ea14185646fb9e3",
+    "branch": "refs/heads/feat/v1.1-vm-investment-disclosure-and-spv",
+    "status": "M apps/investor-portal/src/AccountPage.tsx\n M apps/investor-portal/src/InvestorContentPage.tsx\n M apps/investor-portal/src/OrdersPage.tsx\n M apps/investor-portal/src/PostInvestmentPage.tsx\n M apps/investor-portal/src/SubscriptionPage.tsx\n M apps/investor-portal/src/investorContent.ts\n M apps/investor-portal/src/redesign.tsx"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-dev-00-local",
+    "head": "58695df9273597ad5b1531496a2ceb847c28a563",
+    "branch": "refs/heads/codex/vm-investor-dev-00-local-20261124",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-dev-00-publish",
+    "head": "139d0f5a467ddf15978ed5b7cbe271ce3f952426",
+    "branch": "refs/heads/codex/vm-investor-dev-00-20261124",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-dev-01-e-style",
+    "head": "b4fc70db4d76dfa3559884b58e35ecb7d3fd1f6d",
+    "branch": "refs/heads/codex/vm-investor-dev-01-e-style-20261125",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-platform-productization",
+    "head": "052eb0416898346cd1b94d28b87f1cdea1924809",
+    "branch": "refs/heads/feat/vm-investor-platform-productization",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-investor-ux-audit-20261127",
+    "head": "f08389df5981592731c5868ba3854477857dfa5d",
+    "branch": "refs/heads/codex/vm-investor-ux-audit-20261127",
+    "status": ""
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/vm-post-investment-safety-dev09",
+    "head": "2c609ef589f4511813c8fe7f2ccbaeb289e41be4",
+    "branch": "refs/heads/fix/vm-post-investment-safety-dev09",
+    "status": ""
+  },
+  {
+    "path": "D:/RWA-SAAS-Backup/RWA-SaaS-V1-github-delivery-20261116/handover-worktree",
+    "head": "8785e8eaa4f03075849746d664d0d90631d73c8c",
+    "branch": "refs/heads/release/v1-engineering-handover-20261116",
+    "status": ""
+  },
+  {
+    "path": "D:/RWA-SAAS-DEV-03-04-P1-Audit",
+    "head": "82dac7fd897242c5b3c9140ee3dab3b5a74f540c",
+    "branch": "refs/heads/audit/dev-03-04-p1-review-2026-11-08",
+    "status": ""
+  },
+  {
+    "path": "D:/RWA-SAAS-Issuer-R2",
+    "head": "39e200c7df40647eed66eb579b4cc7e164e28acd",
+    "branch": "refs/heads/feat/issuer-r2-rebuild",
+    "status": "M prototypes/website-ui-preview/src/issuer-r2/AssetPages.tsx\n M prototypes/website-ui-preview/src/issuer-r2/InstrumentPage.tsx\n M prototypes/website-ui-preview/src/issuer-r2/MockBusinessControls.tsx\n M prototypes/website-ui-preview/src/issuer-r2/R2App.tsx\n M prototypes/website-ui-preview/src/issuer-r2/data/instruments.ts\n M prototypes/website-ui-preview/src/main.tsx\n?? \"RWA Issuer SaaS \\345\\216\\237\\345\\236\\213.zip\"\n?? evidence/dev-02b-r1/direct-pdf-chrome.png\n?? evidence/dev-02b-r1/direct-test.pdf\n?? evidence/dev-02b-r1/kyb-test-document.pdf\n?? evidence/dev-02b-r1/mpc-address.txt\n?? evidence/dev-02b-r1/pdf-render-probe.cjs\n?? evidence/dev-02b-r1/probe-embed.png\n?? evidence/dev-02b-r1/probe-iframe.png\n?? evidence/dev-02b-r1/probe-object.png\n?? evidence/dev-02d/debug-legacy.png\n?? evidence/dev-02d/debug-preview.png\n?? evidence/dev-03-04-p1-fix-2026-11-08/\n?? evidence/dev-05-2026-11-09-final-v2/\n?? evidence/dev-05-2026-11-09-final-v3/\n?? evidence/dev-05-2026-11-09-final-v4/\n?? evidence/dev-05-2026-11-09-final/\n?? evidence/dev-05-2026-11-09-r2/\n?? evidence/dev-05-2026-11-09-r3/\n?? evidence/dev-05-2026-11-09/\n?? evidence/dev-05-closeout-2026-11-09-r2/\n?? evidence/dev-05-closeout-2026-11-09-r3/\n?? evidence/dev-05-closeout-2026-11-09-r4/\n?? evidence/dev-05-closeout-2026-11-09-r5/\n?? evidence/dev-05-closeout-2026-11-09-r6/\n?? evidence/dev-05-closeout-2026-11-09-r7/\n?? evidence/dev-05-closeout-2026-11-09-r8/\n?? evidence/dev-05-closeout-2026-11-09-r9/\n?? evidence/dev-05-closeout-2026-11-09/\n?? prototypes/website-ui-preview/src/issuer-r2/MockOrderControls.tsx\n?? prototypes/website-ui-preview/src/issuer-r2/OfferingPage.tsx\n?? prototypes/website-ui-preview/src/issuer-r2/data/offeringMock.ts\n?? prototypes/website-ui-preview/src/issuer-r2/data/offerings.ts\n?? prototypes/website-ui-preview/src/issuer-r2/styles/offerings.scss"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "chrome": "158.0.8127.91",
+  "origin": "http://127.0.0.1:51141",
+  "actions": [
+    {
+      "step": "open-original-console",
+      "url": "http://127.0.0.1:51141/test-console"
+    },
+    {
+      "step": "inspect-publication-card",
+      "hasOffering": true,
+      "excerpt": "已发布项目及独立 M Listing 决议\nDubai Marina A 住宅收益参与发行 03\n\nDubai Marina, Dubai, UAE · 收益参与权 · 未开放 · 总量 25000\n\nV：已发布；M：未申请 / 未上架；披露版本 1.1.0\n\n请先在 Issuer 已发布 Offering 详情提交 M 上架申请。\n查看 V 项目\n"
+    },
+    {
+      "step": "inspect-original-issuer-publication",
+      "url": "http://127.0.0.1:51141/issuance-readiness/OFF-3001",
+      "hasPublication": true,
+      "excerpt": "ubai Marina Residence A · v2\nInstrument\nDubai Marina A 收益参与权 · v1\n容量预留\n25000 Token\n确认时间\n2026-12-03T06:56:02.340Z\n收款钱包\n0x1111111111111111111111111111111111111111\n固定文件引用\nDXB-PROPERTY-A-20261201-权属证明.pdf\n权属证明 · FILE-DXB-PROPERTY-A-20261201-1 · v1\n可引用\nDXB-PROPERTY-A-20261201-估值依据.pdf\n估值依据 · FILE-DXB-PROPERTY-A-20261201-2 · v1\n可引用\nDXB-PROPERTY-A-20261201-租赁合同.pdf\n租赁合同 · FILE-DXB-PROPERTY-A-20261201-3 · v1\n可引用\nfictional-rights.pdf\n核心协议 · FILE-1796280893512 · v1\n可引用\nfictional-risk.pdf\n发行披露 · FILE-1796280744463 · v1\n可引用\n七组发行准备检查\n\n逐组核对当前业务数据。资料或版本变化后，原检查结果作废，需重新检查。\n\n重新检查七组条件\n1. 企业 KYB 与 Standard 演示准入\n已通过\n通过\n2. Asset 资料、文件与 Ready\n已通过\n通过\n3. Instrument 条款、容量与版本\n已通过\n通过\n4. Offering 条款、数量、价格与认购时间\n已通过\n通过\n5. 企业钱包、网络与收款配置\n已通过\n通过\n6. 披露文件、风险说明与责任依据\n已通过\n通过\n7. 执行条件与业务准入\n已通过\n通过\n责任确认与发行\n\n当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。\n\n 我已阅读并确认本期发行资料、风险披露及发行责任\n确认并发起发行\n执行任务\nISS-OFF-3001 · 已核验\n发布状态\n已发布\n合约状态\n已部署\nToken\n未发行\n认购销售\n未开放\n当前业务日期\n2026-12-01\n发布快照\nPUB-OFF-3001\n\n发布已完成；请核对认购时间窗口。\n\n返回 Offering 详情\n关闭"
+    },
+    {
+      "step": "visible-ui-export",
+      "file": "residential-export.json",
+      "bytes": 85893
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failedRequests": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+      "error": "csp"
+    }
+  ]
+}

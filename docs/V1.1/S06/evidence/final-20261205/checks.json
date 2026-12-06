@@ -1,0 +1,115 @@
+{
+  "issuerHead": "95fb0ce2ee0c7beead55a1ce96d16ed0d7e384f6",
+  "issuerDiff": "",
+  "vmHead": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+  "results": [
+    {
+      "name": "issuer-tests",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure/apps/issuer",
+      "args": [
+        "--test",
+        "src/assetMoney.test.mjs",
+        "src/issuerKyb.test.mjs",
+        "src/issuerModule01.test.mjs",
+        "src/issuerModule02.test.mjs",
+        "src/issuerModule03.test.mjs",
+        "src/issuerModule04.test.mjs",
+        "src/issuerModule05.test.mjs",
+        "src/issuerPage.test.mjs",
+        "src/jointTestState.test.mjs",
+        "src/s06bSafety.test.mjs",
+        "src/s06cSafety.test.mjs",
+        "src/testHost.test.mjs",
+        "src/v11Disclosure.test.mjs",
+        "src/v11Instrument.test.mjs"
+      ],
+      "started": "2026-12-05T10:26:44.588Z",
+      "finished": "2026-12-05T10:26:48.333Z",
+      "exit": 0
+    },
+    {
+      "name": "console-tests",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure",
+      "args": [
+        "--test",
+        "docs/V1.1/joint-test-console.test.mjs"
+      ],
+      "started": "2026-12-05T10:26:48.334Z",
+      "finished": "2026-12-05T10:26:48.543Z",
+      "exit": 0
+    },
+    {
+      "name": "vm-tests",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-vm-closure/apps/investor-portal",
+      "args": [
+        "--test",
+        "src/account.test.mjs",
+        "src/authorizedFile.test.mjs",
+        "src/domain.test.mjs",
+        "src/formalCopy.test.mjs",
+        "src/jointIncome.test.mjs",
+        "src/jointTestState.test.mjs",
+        "src/orders.test.mjs",
+        "src/postInvestment.test.mjs",
+        "src/postInvestmentSafety.test.mjs",
+        "src/publishedDisclosure.test.mjs",
+        "src/subscription.test.mjs",
+        "src/testConsoleAdapter.test.mjs",
+        "src/testHost.test.mjs"
+      ],
+      "started": "2026-12-05T10:26:48.544Z",
+      "finished": "2026-12-05T10:26:49.096Z",
+      "exit": 0
+    },
+    {
+      "name": "issuer-ts",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure/apps/issuer",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-b"
+      ],
+      "started": "2026-12-05T10:26:49.096Z",
+      "finished": "2026-12-05T10:26:54.301Z",
+      "exit": 0
+    },
+    {
+      "name": "vm-ts",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-vm-closure/apps/investor-portal",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "-b"
+      ],
+      "started": "2026-12-05T10:26:54.301Z",
+      "finished": "2026-12-05T10:26:56.555Z",
+      "exit": 0
+    },
+    {
+      "name": "issuer-build",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure/apps/issuer",
+      "args": [
+        "node_modules/vite/bin/vite.js",
+        "build",
+        "--outDir",
+        "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure\\docs\\V1.1\\S06\\evidence\\final-20261205/build/issuer"
+      ],
+      "started": "2026-12-05T10:26:56.555Z",
+      "finished": "2026-12-05T10:26:57.457Z",
+      "exit": 0
+    },
+    {
+      "name": "vm-build",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-vm-closure/apps/investor-portal",
+      "args": [
+        "node_modules/vite/bin/vite.js",
+        "build",
+        "--base",
+        "/investor/",
+        "--outDir",
+        "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure\\docs\\V1.1\\S06\\evidence\\final-20261205/build/vm"
+      ],
+      "started": "2026-12-05T10:26:57.457Z",
+      "finished": "2026-12-05T10:26:58.824Z",
+      "exit": 0
+    }
+  ]
+}

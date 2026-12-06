@@ -1,0 +1,122 @@
+{
+  "scenario": "residential-issuer-v-m-claim",
+  "runAt": "2026-12-01",
+  "browser": "Chrome headless 1440",
+  "priorSteps": "Same-origin Issuer publication, independent M listing, two investor orders and fixed holder snapshot were completed through normal pages before Claim.",
+  "pageCount": 6,
+  "allPagesInFullRun": 44,
+  "allPageConsoleErrors": [],
+  "allPageOverflowCount": 0,
+  "claim": {
+    "stage": "claim-browser-complete",
+    "batchId": "DST-1001",
+    "vRequestId": "474b5baa-4c8a-4676-8173-1c45b91848c0",
+    "mRequestId": "9eefdf51-4f9a-4926-8fbd-0929bc8afa0b",
+    "payments": [
+      {
+        "id": "DPA-3001",
+        "holderId": "HOL-3001",
+        "status": "已支付",
+        "intentId": "claim:474b5baa-4c8a-4676-8173-1c45b91848c0"
+      },
+      {
+        "id": "DPA-3002",
+        "holderId": "HOL-3002",
+        "status": "失败",
+        "intentId": "claim:9eefdf51-4f9a-4926-8fbd-0929bc8afa0b"
+      }
+    ],
+    "incomes": 1,
+    "consoleErrors": []
+  },
+  "pages": [
+    {
+      "name": "35-issuer-claim-funded",
+      "url": "/issuer?test=1",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n初始状态 · 2026/12/1\n早上好，Dubai Property A LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n切换场景\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n",
+      "consoleErrors": [],
+      "file": "35-issuer-claim-funded.png"
+    },
+    {
+      "name": "36-v-claimable",
+      "url": "/v/dubai-property-a/investments/returns/joint-claim%3ADST-1001%3AHOL-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Marina 住宅租金收益参与权首期\n\n收益参与分配\n\n可领取\n\n分配金额\n权益类型\n收益参与权\n收益期间\n2026-12\n权益登记基准日\n2026-12-31\n应付日或计划日\n待核实\n毛额\n1,000.00 U\n扣项\n0.00 U\n净应付\n1,000.00 U\n已备付\n1,000.00 U\n可领取\n1,000.00 U\n已支付\n0.00 U\n未支付\n1,000.00 U\n支付方式\n投资者领",
+      "consoleErrors": [],
+      "file": "36-v-claimable.png"
+    },
+    {
+      "name": "37-v-claim-unknown",
+      "url": "/v/dubai-property-a/investments/returns/joint-claim%3ADST-1001%3AHOL-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Marina 住宅租金收益参与权首期\n\n收益参与分配\n\n结果待核实\n\n分配金额\n权益类型\n收益参与权\n收益期间\n2026-12\n权益登记基准日\n2026-12-31\n应付日或计划日\n待核实\n毛额\n1,000.00 U\n扣项\n0.00 U\n净应付\n1,000.00 U\n已备付\n待核实\n可领取\n0.00 U\n已支付\n待核实\n未支付\n待核实\n支付方式\n投资者领取\n\n分配以实际合法可分配金额与有效持",
+      "consoleErrors": [],
+      "file": "37-v-claim-unknown.png"
+    },
+    {
+      "name": "38-v-claim-paid",
+      "url": "/v/dubai-property-a/investments/returns/joint-claim%3ADST-1001%3AHOL-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Property A LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Marina 住宅租金收益参与权首期\n\n收益参与分配\n\n已支付\n\n分配金额\n权益类型\n收益参与权\n收益期间\n2026-12\n权益登记基准日\n2026-12-31\n应付日或计划日\n待核实\n毛额\n1,000.00 U\n扣项\n0.00 U\n净应付\n1,000.00 U\n已备付\n1,000.00 U\n可领取\n0.00 U\n已支付\n1,000.00 U\n未支付\n0.00 U\n支付方式\n投资者领取\n\n分",
+      "consoleErrors": [],
+      "file": "38-v-claim-paid.png"
+    },
+    {
+      "name": "39-m-claimable",
+      "url": "/m/investments/returns/joint-claim%3ADST-1001%3AHOL-3002",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Marina 住宅租金收益参与权首期\n\n收益参与分配\n\n可领取\n\n分配金额\n权益类型\n收益参与权\n收益期间\n2026-12\n权益登记基准日\n2026-12-31\n应付日或计划日\n待核实\n毛额\n1,000.00 U\n扣项\n0.00 U\n净应付\n1,000.00 U\n已备付\n1,000.00 U\n可领取\n1,000.00 U\n已支付\n0.00 U\n未支付\n1,000.00 U\n支付方式\n投资者领取\n\n分配以实际合法可分",
+      "consoleErrors": [],
+      "file": "39-m-claimable.png"
+    },
+    {
+      "name": "40-m-claim-failed",
+      "url": "/m/investments/returns/joint-claim%3ADST-1001%3AHOL-3002",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Marina 住宅租金收益参与权首期\n\n收益参与分配\n\n领取失败\n\n分配金额\n权益类型\n收益参与权\n收益期间\n2026-12\n权益登记基准日\n2026-12-31\n应付日或计划日\n待核实\n毛额\n1,000.00 U\n扣项\n0.00 U\n净应付\n1,000.00 U\n已备付\n0.00 U\n可领取\n0.00 U\n已支付\n0.00 U\n未支付\n1,000.00 U\n支付方式\n投资者领取\n\n分配以实际合法可分配金额与有效持",
+      "consoleErrors": [],
+      "file": "40-m-claim-failed.png"
+    }
+  ],
+  "publicDtoSha256": "c0187717407d03f6652090d8ec5abcb95891f24b025ea25218707e80a31bc903",
+  "publicationId": "PUB-OFF-3001",
+  "offeringId": "OFF-3001",
+  "orders": {
+    "stage": "two-channel-orders-returned",
+    "vOrderId": "ORD-3001",
+    "mOrderId": "ORD-3002",
+    "totalHolders": 2,
+    "totalTokens": 200
+  },
+  "claimFunding": {
+    "stage": "claim-funded",
+    "batchId": "DST-1001",
+    "events": [
+      {
+        "id": "joint-claim:DST-1001:HOL-3001",
+        "accountId": "/v/dubai-property-a:alice@example.test",
+        "amountU": 1000
+      },
+      {
+        "id": "joint-claim:DST-1001:HOL-3002",
+        "accountId": "/m:carol@example.test",
+        "amountU": 1000
+      }
+    ]
+  }
+}

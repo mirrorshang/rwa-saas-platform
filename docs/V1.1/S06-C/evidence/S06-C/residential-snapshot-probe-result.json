@@ -1,0 +1,191 @@
+{
+  "note": "只读内存探针；不写原始账本或业务源码",
+  "results": [
+    {
+      "kind": "missing-mint-history",
+      "source": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06c-unified-distribution-safety/docs/V1.1/S06-C/evidence/S06-C/residential-browser-result.json",
+      "offeringId": "OFF-3001",
+      "recordDate": "2026-12-15",
+      "originalLines": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "orderId": "ORD-3001",
+          "rights": 100,
+          "tokens": 100
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "orderId": "ORD-3002",
+          "rights": 100,
+          "tokens": 100
+        }
+      ],
+      "corruptedLines": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "orderId": "ORD-3001",
+          "rights": 100,
+          "tokens": 100
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "orderId": "ORD-3002",
+          "rights": 100,
+          "tokens": 100
+        }
+      ],
+      "checks": [
+        {
+          "name": "create snapshot",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "verifyHolderSnapshot",
+          "accepted": false,
+          "error": "Error: ORD-3001 缺少唯一最终交付历史"
+        },
+        {
+          "name": "parse after corruption",
+          "source": "v4",
+          "issue": null
+        },
+        {
+          "name": "create rent report",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "confirm rent report",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "create rent batch",
+          "changed": false,
+          "error": "Error: ORD-3001 缺少唯一最终交付历史"
+        },
+        {
+          "name": "confirm rent batch",
+          "changed": false,
+          "error": "住宅租金批次不存在"
+        },
+        {
+          "name": "fund claim batch",
+          "changed": false,
+          "error": "领取批次未确认、快照不一致或已有支付记录，不能备付"
+        },
+        {
+          "name": "claim request",
+          "changed": false,
+          "error": "原领取请求与已备付批次不匹配"
+        },
+        {
+          "name": "claim paid",
+          "changed": false,
+          "error": "领取结果须对应原处理中的请求"
+        }
+      ],
+      "payments": [],
+      "incomes": [],
+      "validation": []
+    },
+    {
+      "kind": "corrupted-snapshot",
+      "source": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06c-unified-distribution-safety/docs/V1.1/S06-C/evidence/S06-C/residential-browser-result.json",
+      "offeringId": "OFF-3001",
+      "recordDate": "2026-12-15",
+      "originalLines": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "orderId": "ORD-3001",
+          "rights": 100,
+          "tokens": 100
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "orderId": "ORD-3002",
+          "rights": 100,
+          "tokens": 100
+        }
+      ],
+      "corruptedLines": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "orderId": "ORD-3001",
+          "rights": 150000,
+          "tokens": 100
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "orderId": "ORD-3002",
+          "rights": 50000,
+          "tokens": 100
+        }
+      ],
+      "checks": [
+        {
+          "name": "create snapshot",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "verifyHolderSnapshot",
+          "accepted": false,
+          "error": "Error: 固定快照与 Record Date 历史依据不一致"
+        },
+        {
+          "name": "parse after corruption",
+          "source": "v4",
+          "issue": null
+        },
+        {
+          "name": "create rent report",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "confirm rent report",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "create rent batch",
+          "changed": false,
+          "error": "Error: 固定快照与 Record Date 历史依据不一致"
+        },
+        {
+          "name": "confirm rent batch",
+          "changed": false,
+          "error": "住宅租金批次不存在"
+        },
+        {
+          "name": "fund claim batch",
+          "changed": false,
+          "error": "领取批次未确认、快照不一致或已有支付记录，不能备付"
+        },
+        {
+          "name": "claim request",
+          "changed": false,
+          "error": "原领取请求与已备付批次不匹配"
+        },
+        {
+          "name": "claim paid",
+          "changed": false,
+          "error": "领取结果须对应原处理中的请求"
+        }
+      ],
+      "payments": [],
+      "incomes": [],
+      "validation": []
+    }
+  ]
+}

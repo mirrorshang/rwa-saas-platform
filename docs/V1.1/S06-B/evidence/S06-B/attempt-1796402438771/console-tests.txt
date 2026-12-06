@@ -1,0 +1,17 @@
+✔ existing claim gets one external result while retaining the original request (6.6142ms)
+✔ backup restore and reset affect only managed test keys and never re-enable the session (2.0132ms)
+✔ disabled session and ineligible claim cannot inject an outcome (2.5256ms)
+✔ scenario drafts match the application schema without approving or completing business actions (5.9008ms)
+✔ sample PDFs are genuine PDF files and remain visibly invalid evidence (1.2914ms)
+✔ scenario preparation rejects disabled sessions and completed records before writing (1.7089ms)
+✔ independent Issuer outcome controls require an original request and cannot overwrite a result (1.9207ms)
+✔ file and issuance controls require unique original objects and preserve business actions (2.2285ms)
+✔ Unknown payment query settles the same original request and cannot overwrite a terminal result (1.1717ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185.3566

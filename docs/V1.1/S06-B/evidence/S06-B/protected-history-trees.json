@@ -1,0 +1,18 @@
+{
+  "docs/V1.0": {
+    "base": "edf44844ff2a33a191b3edfb40e885a2d53aa892",
+    "current": "edf44844ff2a33a191b3edfb40e885a2d53aa892"
+  },
+  "docs/V1.1/S06": {
+    "base": "1c188cabe5b881075cbaf0b60cf7ad9e853dcd6a",
+    "current": "1c188cabe5b881075cbaf0b60cf7ad9e853dcd6a"
+  },
+  "docs/V1.1/S06-A": {
+    "base": "4ba390f3f0f8dfd42d8bac343a79020cb3ac4b35",
+    "current": "4ba390f3f0f8dfd42d8bac343a79020cb3ac4b35"
+  },
+  "docs/V1.1/S06-A-AUDIT": {
+    "base": "2e0349b01650d86f9e2cecc6d108608c00aa2653",
+    "current": "2e0349b01650d86f9e2cecc6d108608c00aa2653"
+  }
+}

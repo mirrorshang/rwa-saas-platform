@@ -1,0 +1,188 @@
+✔ new residential amounts preserve explicit currencies without conversion or location inference (66.8704ms)
+✔ zero and missing net rent differ; missing does not inherit contract rent (0.9825ms)
+✔ historical CNY fields retain their exact CNY meaning (0.8552ms)
+✔ KYB cannot skip mandatory steps by jumping to confirmation (8.7564ms)
+✔ KYB repeated submissions preserve original application and reviewed company data (0.8866ms)
+✔ 损坏 JSON 保留原字节且不写入或删除 (5.182ms)
+✔ 关键集合缺失被隔离，不静默清空订单 (4.3382ms)
+✔ 旧 v3 迁移、重复装载均保留 ID、文件和唯一 Project (5.3862ms)
+✔ 优先读取 v4，v4 损坏时不退回旧数据并覆写 (0.7471ms)
+✔ 写入失败保留原有 v4 字节，调用方可阻断后续写入 (1.1516ms)
+✔ 多标签页写入版本冲突时不覆盖较新的记录 (0.716ms)
+✔ 重复 ID 与断裂引用必须隔离 (1.081ms)
+✔ Offering 与 Project 的权益版本不一致时停止迁移 (1.0637ms)
+✔ 资产编号冲突被隔离，不生成替代编号覆盖旧记录 (1.3523ms)
+✔ 上游资料重新检查后，内部 Project 状态随之更新 (5.1949ms)
+✔ 损坏的集合成员被隔离而不会令页面初始化崩溃 (0.9832ms)
+✔ 损坏的钱包状态被隔离，确认按钮不会因非字符串状态崩溃 (0.6446ms)
+✔ 正式应用现有四种演示场景仍可迁移且保留业务记录 (24.3604ms)
+✔ 重复确认幂等，确认快照与容量保持一致 (1.595ms)
+✔ 已确认条款被静默改写时，重新载入会隔离冲突 (1.1728ms)
+✔ 不同 Offering 共享容量时拒绝超额且失败不留预留 (1.0944ms)
+✔ Offering 版本冲突和上游版本冲突均不确认 (0.3991ms)
+✔ Actual/365 Fixed 按实际 31 天计算，年分母固定 365 (3.4426ms)
+✔ 到期后的正常月息为零 (0.4389ms)
+✔ 七组真实条件通过且每组给出返回入口 (43.3415ms)
+✔ KYB、版本、文件、钱包和环境异常分别阻断 (2.727ms)
+✔ 过期 Standard 和缺失核心协议阻断发行准备 (2.8744ms)
+✔ 认购日期按 UTC+8，而非 UTC 自然日 (0.8322ms)
+✔ 声明、唯一任务、唯一发布快照和认购时间窗口 (3.4056ms)
+✔ Unknown 查询原任务，失败不发布且不得创建第二任务 (3.8181ms)
+✔ 提交后关键资料变化时原任务不得执行或核验发布 (2.0372ms)
+✔ 即使版本号未变，已确认的资产和权益条款内容变化也需阻断 (1.251ms)
+✔ 旧 v4 记录补充模块 02 集合但不删除原数据 (10.1015ms)
+✔ 损坏或重复的执行记录隔离并保留原始字节 (2.3395ms)
+✔ Sandbox 投资者、KYC 和订单逐步生成，报价和容量固定 (84.921ms)
+✔ Unknown 支付须查询原意图；付款、配售、登记、交付各有独立记录 (8.1856ms)
+✔ Record Date 固定快照且本地旧版本安全补齐新集合 (13.8565ms)
+✔ 失败支付可用新意图重试，Unknown 只能核对原意图 (3.9331ms)
+✔ 未确认 Offering 引用的权益可修正，确认快照后的权益不可覆盖 (0.8139ms)
+✔ 损坏的配售和快照数据隔离并保留原始字节 (3.9854ms)
+✖ 住宅租金按固定快照形成 1000 U 和 500/300/200 U (5.4302ms)
+✖ 按批次选择 Claim 后保留金额与快照，不能误走直接支付 (0.9266ms)
+✖ AED 租金保留原币并仅按明确输入的测试依据换算，缺币种不推断 (0.8322ms)
+✔ 六位小数与尾差之和严格等于净额 (17.1381ms)
+✖ 租金批次确认前重新核对报告与固定名册 (4.76ms)
+✖ 逐笔模拟支付区分部分成功、Unknown、失败与最终到账且防重 (1.4189ms)
+✔ 旧 v4 补齐租金与支付集合；损坏的新记录隔离 (4.2911ms)
+✔ Actual/365 Fixed 固定 24 期；首期 31 天、到期后不再计息 (87.2091ms)
+✔ 所有月息和本金独立支付；本金不计收益，名册与 Token 处置后才能完成 (44.0038ms)
+✔ 未付款、Unknown、引用篡改不能推进债权批次和清偿 (3.4814ms)
+✔ 旧状态安全补齐债权集合，损坏计划保留原始字节 (3.6755ms)
+✔ 债权重复事件、批次和清偿引用在装载前隔离 (1.9745ms)
+18:18:37 [vite] (client) Re-optimizing dependencies because vite config has changed
+18:18:38 [vite] (client) [optimizer] bundling dependencies...
+✔ 正式应用按钮可创建住宅和债权并走到各自发行准备 (4317.482ms)
+✔ only an explicit loopback session enables joint state (5.8081ms)
+✔ independent Issuer results follow the original KYB application, plan and wallet requests (2.7034ms)
+✔ Issuer adverse outcomes do not forge approvals or completed wallets (0.8904ms)
+✔ independent scan changes only the original pending file, retaining the asset draft (1.1004ms)
+✔ original issuance task accepts processing, Unknown query and one published result (41.6403ms)
+✔ published DTO and sale capacity are exported from Issuer state, not fixture values (8.1346ms)
+✔ M application is idempotent and bound to an immutable publication ID (0.9579ms)
+✖ V order enters Issuer only through guarded investor, order, payment and holder transitions (10.1569ms)
+✔ S06-B original 400000 and partial issuance 200000 never normalize to full principal (28.7745ms)
+✔ S06-B partial interest uses authorized denominator and preserves six decimals (2.9398ms)
+✔ S06-B transfer before/after Record Date conserves seller and buyer entitlement (3.6647ms)
+✔ S06-B native post-date delivery is absent from historical tokens; frozen snapshot survives reload (6.4619ms)
+✔ S06-B missing events, mapping, unknown changes and over-allocation fail closed (5.0906ms)
+✔ S06-B old overpaid preview rejected at confirm/funding/Claim/push and tampered paid status cannot repay (3.4675ms)
+✔ S06-B principal Claim resolves original Unknown once; token changes after Record Date retain entitlement (2.8022ms)
+✔ S06-B 12 interest periods 48000, two principals 200000, settlement and two disposals (14.0237ms)
+✔ S06-B discounted subscription does not alter contractual principal (1.1808ms)
+✔ S06-B original sole 400000 holder transfers 200000 to a newly registered holder (11.8044ms)
+✔ S06-B independent review: partial history loss rejects snapshot and unpaid batch (1.2498ms)
+✔ S06-B independent review: full transfer keeps zero-balance history and disposes only actual holder (8.157ms)
+✔ S06-C missing-mint blocks every distribution mutation (34.0423ms)
+✔ S06-C tampered-snapshot blocks every distribution mutation (6.6051ms)
+✔ S06-C valid residential distribution remains payable once (2.3727ms)
+✔ storage flag and query cannot enable test mode without an isolated host capability (3.7125ms)
+✔ 无预期回报可披露；未公开或未版本化文件阻断确认 (4.5648ms)
+✔ 预期回报数值、依据及改价失效均阻断确认 (0.8335ms)
+✔ 预期年化允许有依据的零和负值，缺值与无效区间仍拒绝 (0.6883ms)
+✔ 公开 DTO 只含授权字段与文件，且冻结后不随原对象变化 (7.4407ms)
+✔ 六类资产模板公开字段取白名单且未经授权不外泄 (0.539ms)
+✔ 六类资产重要估值、经营、租金和债权字段仅按逐项授权展示 (0.8168ms)
+✔ Offering 确认二次复核 V1.1 权益、公开文件和回报，并冻结快照 (2.6787ms)
+✔ 新版普通股不以收益参与比例或到期日代替股权条款 (6.6288ms)
+✔ 债权仍须有效投资者本金、利率、计息与精准映射 (0.7354ms)
+✔ 已有 SPV 缺法律主体或证明时不能 Ready (0.898ms)
+✔ 旧权益记录保留原校验语义且不推断新版股权字段 (0.4631ms)
+✔ 新版数值映射须由已确认授权量生成，手工矛盾和更换文件不能 Ready (4.3341ms)
+✔ 固定期限股权须有有效到期日，SPV 角色须与法律主体一致 (1.1307ms)
+✔ one SPV can hold asset and issue rights; invalid multi-role records cannot become Ready (1.2544ms)
+✔ 日期控件写入非 ISO 值时不得进入 Ready (0.3238ms)
+ℹ tests 92
+ℹ suites 0
+ℹ pass 86
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19244.6629
+
+✖ failing tests:
+
+test at src\issuerModule04.test.mjs:27:1
+✖ 住宅租金按固定快照形成 1000 U 和 500/300/200 U (5.4302ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'items')
+      at TestContext.<anonymous> (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s06-final-issuer-closure/apps/issuer/src/issuerModule04.test.mjs:38:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at src\issuerModule04.test.mjs:46:1
+✖ 按批次选择 Claim 后保留金额与快照，不能误走直接支付 (0.9266ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'paymentMethod')
+      at TestContext.<anonymous> (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s06-final-issuer-closure/apps/issuer/src/issuerModule04.test.mjs:52:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at src\issuerModule04.test.mjs:60:1
+✖ AED 租金保留原币并仅按明确输入的测试依据换算，缺币种不推断 (0.8322ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'sourceCurrency')
+      at TestContext.<anonymous> (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s06-final-issuer-closure/apps/issuer/src/issuerModule04.test.mjs:73:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src\issuerModule04.test.mjs:85:1
+✖ 租金批次确认前重新核对报告与固定名册 (4.76ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s06-final-issuer-closure/apps/issuer/src/issuerModule04.test.mjs:93:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src\issuerModule04.test.mjs:96:1
+✖ 逐笔模拟支付区分部分成功、Unknown、失败与最终到账且防重 (1.4189ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'status')
+      at TestContext.<anonymous> (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s06-final-issuer-closure/apps/issuer/src/issuerModule04.test.mjs:99:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at src\jointTestState.test.mjs:149:1
+✖ V order enters Issuer only through guarded investor, order, payment and holder transitions (10.1569ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s06-final-issuer-closure/apps/issuer/src/jointTestState.test.mjs:184:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,11 @@
+{
+  "candidate": "2cc94cd48de6b40ee872b20e257f37b47a5e104d",
+  "remoteBefore": "47ed1aeee29ac3a42ada8109445e0100dbf00452",
+  "equivalentPreservedBaseline": "b5a67656c7806d9ea977f6dcc9ad2be603b5ab1d",
+  "baselineTree": "829976ab179425e5a6080e500f6d2656b377072b",
+  "candidateTree": "f4c17d0df9c2c3bac29c997c025a91732a42b1e6",
+  "integrated": "8883612b73eced2f9542358d5b4cf88b1c9cb980",
+  "integratedTree": "f4c17d0df9c2c3bac29c997c025a91732a42b1e6",
+  "identical": true,
+  "strategy": "ours, justified by identical complete remote/baseline trees and preserved baseline ancestry; no files discarded"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "entry-gates",
+    "args": [
+      "docs/V1.1/s01a-01-gate-check.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "console-regression",
+    "args": [
+      "--test",
+      "docs/V1.1/joint-test-console.test.mjs"
+    ],
+    "exitCode": 0
+  }
+]

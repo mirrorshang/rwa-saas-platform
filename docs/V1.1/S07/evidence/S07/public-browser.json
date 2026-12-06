@@ -1,0 +1,222 @@
+{
+  "started": "2026-12-05T12:11:46.266Z",
+  "pages": [
+    {
+      "label": "V-home",
+      "route": "/v/harbor",
+      "width": 1440,
+      "screenshot": "public-01-V-home-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "V-opportunities",
+      "route": "/v/harbor/opportunities",
+      "width": 1440,
+      "screenshot": "public-02-V-opportunities-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "V-residence-detail",
+      "route": "/v/harbor/opportunities/residence-01",
+      "width": 1440,
+      "screenshot": "public-03-V-residence-detail-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "V-subscription-quote",
+      "route": "/v/harbor/subscribe/residence-01/quote",
+      "width": 1440,
+      "screenshot": "public-04-V-subscription-quote-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "V-subscription-documents",
+      "route": "/v/harbor/subscribe/residence-01/documents",
+      "width": 1440,
+      "screenshot": "public-05-V-subscription-documents-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "V-subscription-payment",
+      "route": "/v/harbor/subscribe/residence-01/payment",
+      "width": 1440,
+      "screenshot": "public-06-V-subscription-payment-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "V-subscription-progress",
+      "route": "/v/harbor/subscribe/residence-01/progress",
+      "width": 1440,
+      "screenshot": "public-07-V-subscription-progress-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "V-preview-office",
+      "route": "/v/harbor/opportunities/office-01",
+      "width": 1440,
+      "screenshot": "public-08-V-preview-office-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "V-core",
+      "route": "/v/harbor",
+      "width": 1280,
+      "screenshot": "public-09-V-core-1280.png",
+      "scroll": 1280
+    },
+    {
+      "label": "V-core",
+      "route": "/v/harbor/opportunities",
+      "width": 1280,
+      "screenshot": "public-10-V-core-1280.png",
+      "scroll": 1280
+    },
+    {
+      "label": "V-core",
+      "route": "/v/harbor/opportunities/residence-01",
+      "width": 1280,
+      "screenshot": "public-11-V-core-1280.png",
+      "scroll": 1280
+    },
+    {
+      "label": "V-core",
+      "route": "/v/harbor",
+      "width": 1920,
+      "screenshot": "public-12-V-core-1920.png",
+      "scroll": 1920
+    },
+    {
+      "label": "V-core",
+      "route": "/v/harbor/opportunities",
+      "width": 1920,
+      "screenshot": "public-13-V-core-1920.png",
+      "scroll": 1920
+    },
+    {
+      "label": "V-core",
+      "route": "/v/harbor/opportunities/residence-01",
+      "width": 1920,
+      "screenshot": "public-14-V-core-1920.png",
+      "scroll": 1920
+    },
+    {
+      "label": "M-home",
+      "route": "/m",
+      "width": 1440,
+      "screenshot": "public-15-M-home-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "M-opportunities",
+      "route": "/m/opportunities",
+      "width": 1440,
+      "screenshot": "public-16-M-opportunities-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "M-residence-detail",
+      "route": "/m/opportunities/residence-01",
+      "width": 1440,
+      "screenshot": "public-17-M-residence-detail-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "M-subscription-quote",
+      "route": "/m/subscribe/residence-01/quote",
+      "width": 1440,
+      "screenshot": "public-18-M-subscription-quote-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "M-subscription-documents",
+      "route": "/m/subscribe/residence-01/documents",
+      "width": 1440,
+      "screenshot": "public-19-M-subscription-documents-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "M-subscription-payment",
+      "route": "/m/subscribe/residence-01/payment",
+      "width": 1440,
+      "screenshot": "public-20-M-subscription-payment-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "M-subscription-progress",
+      "route": "/m/subscribe/residence-01/progress",
+      "width": 1440,
+      "screenshot": "public-21-M-subscription-progress-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "M-preview-office",
+      "route": "/m/opportunities/office-01",
+      "width": 1440,
+      "screenshot": "public-22-M-preview-office-1440.png",
+      "scroll": 1440
+    },
+    {
+      "label": "M-core",
+      "route": "/m",
+      "width": 1280,
+      "screenshot": "public-23-M-core-1280.png",
+      "scroll": 1280
+    },
+    {
+      "label": "M-core",
+      "route": "/m/opportunities",
+      "width": 1280,
+      "screenshot": "public-24-M-core-1280.png",
+      "scroll": 1280
+    },
+    {
+      "label": "M-core",
+      "route": "/m/opportunities/residence-01",
+      "width": 1280,
+      "screenshot": "public-25-M-core-1280.png",
+      "scroll": 1280
+    },
+    {
+      "label": "M-core",
+      "route": "/m",
+      "width": 1920,
+      "screenshot": "public-26-M-core-1920.png",
+      "scroll": 1920
+    },
+    {
+      "label": "M-core",
+      "route": "/m/opportunities",
+      "width": 1920,
+      "screenshot": "public-27-M-core-1920.png",
+      "scroll": 1920
+    },
+    {
+      "label": "M-core",
+      "route": "/m/opportunities/residence-01",
+      "width": 1920,
+      "screenshot": "public-28-M-core-1920.png",
+      "scroll": 1920
+    }
+  ],
+  "checks": [
+    {
+      "channel": "/v/harbor",
+      "case": "public pages omit internal fixture labels and synthetic file links",
+      "pass": true
+    },
+    {
+      "channel": "/m",
+      "case": "public pages omit internal fixture labels and synthetic file links",
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "httpErrors": [],
+  "failedRequests": [],
+  "status": "PASS",
+  "chrome": "158.0.8127.108",
+  "finished": "2026-12-05T12:11:55.883Z"
+}

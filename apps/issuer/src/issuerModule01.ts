@@ -1,5 +1,9 @@
+import { transferRegistrationFor } from "./holderHistory.ts";
 import type { AppState, Asset, BusinessFile, Instrument, Offering, Project } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
+import { v11DisclosureIssues } from "./v11Disclosure.ts";
+import { v11InstrumentMissing } from "./v11Instrument.ts";
+import { closedLoopSubtype } from "./v11AssetTemplates.ts";
 
 export const ISSUER_STORAGE_KEY = "rwa-issuer-state-v4";
 export const LEGACY_ISSUER_STORAGE_KEY = "rwa-issuer-state-v3";
@@ -109,25 +113,23 @@ export function validateIssuerState(state: AppState): string[] {
     const key = `${event.offeringId}:${event.period}`;
     if (debtPeriods.has(key)) reasons.push(`${key} 重复债权应付利息事件`);
     debtPeriods.add(key);
-    if (!state.debtSchedules.some(row => row.id === event.scheduleId && row.offeringId === event.offeringId)) reasons.push(`${event.id} 的债权计划引用无效`);
+    // A missing calculation source blocks new money operations, not ledger recovery.
   }
   const completedDebts = new Set<string>();
   for (const completion of state.debtCompletions) {
     if (completedDebts.has(completion.offeringId)) reasons.push(`${completion.offeringId} 重复债权清偿记录`);
     completedDebts.add(completion.offeringId);
-    if (!state.debtSchedules.some(row => row.id === completion.scheduleId && row.offeringId === completion.offeringId)
-      || !state.distributions.some(row => row.id === completion.principalBatchId && row.eventType === "债权本金" && row.status === "支付完成")) reasons.push(`${completion.id} 的清偿引用无效`);
+    // Preserve the recorded completion if a referenced source needs recovery.
   }
   const debtBatches = new Set<string>();
   for (const batch of state.distributions.filter(row => row.debtScheduleId && row.status !== "已作废")) {
     const key = `${batch.offeringId}:${batch.eventType}:${batch.period}`;
     if (debtBatches.has(key)) reasons.push(`${key} 重复债权批次`);
     debtBatches.add(key);
-    if (!state.debtSchedules.some(row => row.id === batch.debtScheduleId && row.offeringId === batch.offeringId)
-      || !state.holderSnapshots.some(row => row.id === batch.holderSnapshotId && row.offeringId === batch.offeringId)
-      || (batch.eventType === "债权利息" && !state.debtInterestEvents.some(row => row.id === batch.interestEventId && row.scheduleId === batch.debtScheduleId)))
-      reasons.push(`${batch.id} 的债权计划、事件或快照引用无效`);
+    // Source availability is checked by distributionSafetyError at each mutation.
   }
+  // Financial source checks belong at money mutations. Loading a structurally valid
+  // ledger must retain original processing/Unknown/paid facts even if history needs review.
   const rentPeriods = new Set<string>();
   for (const report of state.rentReports) {
     const key = `${report.offeringId}:${report.period}`;
@@ -140,7 +142,6 @@ export function validateIssuerState(state: AppState): string[] {
     const key = `${batch.offeringId}:${batch.period}`;
     if (rentBatches.has(key)) reasons.push(`${key} 重复租金批次`);
     rentBatches.add(key);
-    if (!state.rentReports.some(row => row.id === batch.reportId) || !state.holderSnapshots.some(row => row.id === batch.holderSnapshotId)) reasons.push(`${batch.id} 缺少收益上报或持有人快照`);
   }
   const incomeLines = new Set<string>();
   for (const income of state.investorIncomes) {
@@ -167,7 +168,7 @@ export function validateIssuerState(state: AppState): string[] {
   for (const holder of state.holders) {
     if (holderOrders.has(holder.orderId)) reasons.push(`${holder.orderId} 重复持有人登记`);
     holderOrders.add(holder.orderId);
-    if (holder.environment === "Sandbox" && !state.allocations.some(row => row.id === holder.allocationId && row.orderId === holder.orderId)) reasons.push(`${holder.id} 缺少配售来源`);
+    if (holder.environment === "Sandbox" && !transferRegistrationFor(state, holder) && !state.allocations.some(row => row.id === holder.allocationId && row.orderId === holder.orderId)) reasons.push(`${holder.id} 缺少配售来源`);
   }
   const deliveredOrders = new Set<string>();
   for (const token of state.tokens.filter(row => row.operation === "Mint / 交付")) {
@@ -238,8 +239,11 @@ export function validateIssuerState(state: AppState): string[] {
   }
   for (const order of state.orders) if (!offeringIds.has(order.offeringId)) reasons.push(`${order.id} 的 Offering 不存在`);
   for (const payment of state.payments) if (!orderIds.has(payment.orderId)) reasons.push(`${payment.id} 的订单不存在`);
-  for (const holder of state.holders) if (!orderIds.has(holder.orderId) || !offeringIds.has(holder.offeringId)) reasons.push(`${holder.id} 的订单或 Offering 不存在`);
-  for (const token of state.tokens) if (!orderIds.has(token.orderId) || !offeringIds.has(token.offeringId)) reasons.push(`${token.id} 的订单或 Offering 不存在`);
+  for (const holder of state.holders) if ((!orderIds.has(holder.orderId) && !transferRegistrationFor(state, holder)) || !offeringIds.has(holder.offeringId)) reasons.push(`${holder.id} 的订单或 Offering 不存在`);
+  for (const token of state.tokens) {
+    const transferredHolder = token.operation === "到期模拟处置" && state.holders.find(h => h.id === token.holderId && h.offeringId === token.offeringId && h.orderId === token.orderId && h.registrationEventId === token.registrationEventId && transferRegistrationFor(state, h));
+    if ((!orderIds.has(token.orderId) && !transferredHolder) || !offeringIds.has(token.offeringId)) reasons.push(token.id + " 的订单、转让登记或 Offering 不存在");
+  }
   for (const distribution of state.distributions) if (!offeringIds.has(distribution.offeringId)) reasons.push(`${distribution.id} 的 Offering 不存在`);
   for (const instrument of state.instruments) {
     const confirmed = state.offerings.filter((item) => item.instrumentId === instrument.id && item.confirmed).reduce((sum, item) => sum + item.tokens, 0);
@@ -397,6 +401,17 @@ export function nextNumericId(prefix: string, rows: { id: string }[], floor: num
 
 export type ConfirmResult = { state: AppState; error?: string; changed: boolean };
 
+/**
+ * An Instrument remains editable while every Offering that references it is
+ * still a draft. Confirmation creates the immutable snapshot boundary; a
+ * draft Offering must not accidentally create that boundary early.
+ */
+export function canEditInstrument(state: AppState, instrumentId: string): boolean {
+  const instrument = state.instruments.find((item) => item.id === instrumentId);
+  const hasDraftOffering = state.offerings.some((item) => item.instrumentId === instrumentId && !item.confirmed);
+  return Boolean(instrument && (instrument.status === "Draft" || hasDraftOffering) && !state.offerings.some((item) => item.instrumentId === instrumentId && item.confirmed));
+}
+
 export function confirmIssuerOffering(state: AppState, id: string, expectedRevision: number, confirmedAt: string): ConfirmResult {
   const offering = state.offerings.find((item) => item.id === id);
   if (!offering) return { state, error: "Offering 不存在", changed: false };
@@ -410,8 +425,11 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
   const blockers = [
     state.kybStatus !== "已通过" ? "KYB 未通过" : "",
     state.plan !== "Standard" ? "Mock Standard 未生效" : "",
+    offering.disclosureSchemaVersion === 2 && !state.portal.slug ? "投资者门户标识未配置" : "",
     asset?.status !== "Ready" ? "Asset 未 Ready" : "",
+    asset && !closedLoopSubtype(asset.subtype) ? "该资产模板尚未完成发行及投后闭环" : "",
     instrument?.status !== "Ready" ? "Instrument 未 Ready" : "",
+    offering.disclosureSchemaVersion === 2 && instrument && (instrument.termsSchemaVersion !== 2 || instrument.mappingSchemaVersion !== 2 || !instrument.spvMode || v11InstrumentMissing(instrument, asset).length) ? "新版 Instrument 条款、映射或 SPV 证明未通过复核" : "",
     instrument?.type === "债权" && instrument.terms?.interestMethod !== ACTUAL_365_FIXED ? "债权计息方式须为 Actual/365 Fixed" : "",
     !project || project.assetId !== asset?.id || project.instrumentId !== instrument?.id || project.instrumentVersion !== instrument?.version ? "Project 关联或版本冲突" : "",
     project?.status !== "Ready" ? "Project 未 Ready" : "",
@@ -422,16 +440,20 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     !Number.isFinite(offering.price) || offering.price <= 0 || !Number.isFinite(offering.minimum) || (offering.minimum || 0) <= 0 ? "价格或最低认购金额无效" : "",
     !offering.start || !offering.end || offering.start >= offering.end ? "认购时间窗口无效" : "",
     instrument && offering.tokens > instrument.tokenCap - instrument.used ? "授权容量不足" : "",
+    ...v11DisclosureIssues(offering, instrument),
   ].filter(Boolean);
   if (blockers.length) return { state, error: blockers.join("、"), changed: false };
   const snapshot = {
     confirmedAt,
-    asset: structuredClone(asset!), instrument: structuredClone(instrument!), project: structuredClone(project!),
+    issuer: state.company ? { legalName: state.company.name, jurisdiction: state.company.country, slug: state.portal.slug || undefined } : undefined,
+    asset: structuredClone(asset!), instrument: structuredClone({ ...instrument!, templateDrafts: undefined }), project: structuredClone(project!),
     walletId: wallet!.id, walletAddress: wallet!.address,
     disclosureFiles: structuredClone(offering.disclosureFiles || []), reservedTokens: offering.tokens,
+    returnDisclosure: offering.returnDisclosure ? structuredClone(offering.returnDisclosure) : undefined,
+    disclosureSchemaVersion: offering.disclosureSchemaVersion,
     offeringTerms: {
       name: offering.name, round: offering.round, tokens: offering.tokens, price: offering.price,
-      start: offering.start, end: offering.end, summary: offering.summary, minimum: offering.minimum,
+      start: offering.start, end: offering.end, summary: offering.summary, riskDisclosure: offering.riskDisclosure, minimum: offering.minimum,
     },
   };
   return {

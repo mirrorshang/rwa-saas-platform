@@ -15,6 +15,11 @@ function fixture() {
   state.assets = [asset]; state.instruments = [instrument]; state.projects = [project];
   state.offerings = [{ id: "OFF-3002", assetId: asset.id, instrumentId: instrument.id, projectId: project.id, instrumentVersion: "v1", assetVersion: 1, name: "企业债权首期", round: "1", tokens: 4000, price: 100, start: "2026-12-01", end: "2027-02-28", status: "认购中", walletId: "WAL-1", confirmed: true, revision: 2, publicationStatus: "Sandbox 已发布", subscriptionStatus: "Sandbox 认购中", confirmationSnapshot: { reservedTokens: 4000, offeringTerms: { name: "企业债权首期", round: "1", tokens: 4000, price: 100, start: "2026-12-01", end: "2027-02-28" }, asset, instrument, project, walletId: "WAL-1", walletAddress: "0x1", disclosureFiles: [], confirmedAt: "2026-11-19" } }];
   state.holders = [{ id: "HOL-4", investorId: "INV-4", orderId: "ORD-4", offeringId: "OFF-3002", rights: 250000, tokens: 2500, registration: "登记有效", lock: "锁定中", lockUntil: "", reconciliation: "一致", environment: "Sandbox", effectiveAt: "2026-12-15T12:00:00+08:00" }, { id: "HOL-5", investorId: "INV-5", orderId: "ORD-5", offeringId: "OFF-3002", rights: 150000, tokens: 1500, registration: "登记有效", lock: "锁定中", lockUntil: "", reconciliation: "一致", environment: "Sandbox", effectiveAt: "2026-12-15T12:00:00+08:00" }];
+  state.orders = state.holders.map(h => ({ id:h.orderId, investorId:h.investorId, offeringId:h.offeringId, confirmed:h.tokens, requested:h.tokens, amount:h.rights, payment:"最终匹配", status:"已完成", delivery:"模拟最终交付" }));
+  state.payments = state.orders.map(o => ({ id:"PAY-"+o.id, orderId:o.id, expected:o.amount, received:o.amount, status:"最终匹配", environment:"Sandbox", time:"2026-12-15" }));
+  state.allocations = state.holders.map(h => ({ id:"ALL-"+h.id, orderId:h.orderId, investorId:h.investorId, offeringId:h.offeringId, quantity:h.tokens, rights:h.rights, environment:"Sandbox", status:"已配售", createdAt:h.effectiveAt }));
+  state.tokens = state.holders.map(h => ({ id:"TOK-"+h.id, offeringId:h.offeringId, orderId:h.orderId, amount:h.tokens, operation:"Mint / 交付", status:"模拟确认", time:h.effectiveAt, tx:"SANDBOX-"+h.id }));
+  state.holders=state.holders.map(h=>({...h,allocationId:"ALL-"+h.id}));
   return state;
 }
 
@@ -104,7 +109,7 @@ test("未付款、Unknown、引用篡改不能推进债权批次和清偿", () =
 
 test("旧状态安全补齐债权集合，损坏计划保留原始字节", () => {
   const old = fixture();
-  old.holders = [];
+  old.holders = []; old.allocations = []; old.orders = []; old.tokens = []; old.payments = [];
   delete old.debtSchedules; delete old.debtInterestEvents; delete old.debtCompletions;
   const parsed = parseIssuerState(serializeIssuerState(old), "v4", emptyState);
   assert.equal(parsed.source, "v4");

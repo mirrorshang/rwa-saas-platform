@@ -20,6 +20,10 @@ S08 是产品与前端原型完成后的工程交接文档包。本目录描述�
 
 | 交付物 | 文件 |
 |---|---|
+| 三端完整使用手册索引 | [USER-MANUALS-INDEX.md](USER-MANUALS-INDEX.md) |
+| Issuer V1.1 完整使用手册 | [issuer/ISSUER-V1.1-USER-MANUAL.md](issuer/ISSUER-V1.1-USER-MANUAL.md) |
+| V 企业投资者 V1.1 完整使用手册 | [investor/V-INVESTOR-V1.1-USER-MANUAL.md](investor/V-INVESTOR-V1.1-USER-MANUAL.md) |
+| M 总投资者 V1.1 完整使用手册 | [investor/M-INVESTOR-V1.1-USER-MANUAL.md](investor/M-INVESTOR-V1.1-USER-MANUAL.md) |
 | Issuer V1.0 原手册引用 | [issuer/ISSUER-V1.0-GUIDE-REFERENCE.md](issuer/ISSUER-V1.0-GUIDE-REFERENCE.md) |
 | Issuer V1.1 增量操作手册 | [issuer/ISSUER-V1.1-OPERATION-GUIDE.md](issuer/ISSUER-V1.1-OPERATION-GUIDE.md) |
 | V 企业投资者手册 | [investor/V-INVESTOR-OPERATION-GUIDE.md](investor/V-INVESTOR-OPERATION-GUIDE.md) |
@@ -36,9 +40,9 @@ S08 是产品与前端原型完成后的工程交接文档包。本目录描述�
 
 ## 3. 阅读顺序
 
-1. 先读 [工程师总交接指南](engineering/ENGINEERING-HANDOVER.md)，确认版本边界、工作树和生产能力边界。
-2. 实施 Issuer 时先读 V1.0 原手册，再读 V1.1 增量手册。
-3. 实施 V/M 时分别读 V、M 手册；共用流程不能替代 M 的独立 Listing 和账户边界。
+1. 先读 [三端完整使用手册索引](USER-MANUALS-INDEX.md)，确认页面入口和截图来源。
+2. 实施 Issuer 时读 [Issuer V1.1 完整手册](issuer/ISSUER-V1.1-USER-MANUAL.md)，必要时回看 V1.0 原手册。
+3. 实施 V/M 时分别读 [V 手册](investor/V-INVESTOR-V1.1-USER-MANUAL.md) 和 [M 手册](investor/M-INVESTOR-V1.1-USER-MANUAL.md)；共用组件不能替代 M 的独立 Listing 和账户边界。
 4. 以字段字典和状态机建立服务端领域模型。
 5. 以 API 契约区分现有 V1.0、V1.1 候选接口和仅存在于前端 Sandbox 的能力。
 6. 用后端开发待办安排真实服务、权限、持久化、幂等和安全校验。

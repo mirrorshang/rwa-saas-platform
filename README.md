@@ -1,4 +1,32 @@
-# RWA SaaS V1.0 工程交付与产品文档
+# RWA SaaS V1.1 工程交付与产品文档
+
+## 当前正式入口（2026-12-06）
+
+正式交付候选基线为 `release/v1.1-engineering-handover-20261206`，预期 HEAD 为 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`，正式 Tag 为 `handover-v1.1-20261206`。
+
+新工程师应先阅读：
+
+1. [统一工程交接入口](docs/ENGINEERING-HANDOVER/README.md)
+2. [三端使用手册索引](docs/V1.1/S08/USER-MANUALS-INDEX.md)
+3. [仓库清理盘点](docs/REPOSITORY-CLEANUP/REPOSITORY-FILE-INVENTORY.md)
+4. [V1.5/V2.0 版本规划](docs/S10/VERSION-ROADMAP-MATRIX.md)
+
+正式代码位置：
+
+| 端 | 位置 |
+|---|---|
+| Website | `apps/website` |
+| Issuer | `apps/issuer` |
+| V 企业投资者 | `apps/investor-portal` 的 `/v/*` |
+| M 总投资者 | `apps/investor-portal` 的 `/m/*` |
+| P 总管理后台 | `docs/PLATFORM-ADMIN` 的 UI-Ready 产品设计，当前没有 P 业务前端 |
+
+当前真实能力边界：
+
+- Issuer、V、M 的页面、表单、状态和本机联测能力已纳入 V1.1 工程基线。
+- 真实数据库、认证、KYB/KYC、电子签署、MPC 钱包、USDT 付款、文件服务、法定登记、链上 Token、生产收益/本金支付和 Claim 仍为 `NOT VERIFIED`。
+- Sandbox、Mock、本机测试控制台和“最终确认”页面状态不能当作生产事实。
+- V1.0 文件、DEC/SCOPE、193 项追溯、S06/S07 安全证据和历史验收记录继续保留，不在本任务删除。
 
 工程交付分支 `release/v1-engineering-handover-20261116` 最初基于前端固定提交 `05bda87a32de34e0324f480901b9024ab676f3d7`。2026-11-20 已合并 Issuer V1.0 五模块 Sandbox Mock 闭环（PR #12）及 Platform Admin V1.0 UI-Ready 产品设计与审计（PR #13 → PR #10）。当前正式交付包括 Web 官网演示入口、`apps/issuer` 的 Mock 业务闭环及 Platform Admin 文档；生产后端、独立 V/M/P 前台尚未开发。源码中的 Mock 数据、验证码、钱包、资金、登记、Token 和收益状态不得当作真实业务事实。
 

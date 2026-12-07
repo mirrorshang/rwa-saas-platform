@@ -18,14 +18,14 @@
 
 ## C. 杉衡资本预置项目
 
-| 项目 | 资产 | 初始状态 | 发行份数 × 单价 | 展示 | 可体验 |
-|---|---|---|---|---|---|
-| 深圳安居住宅租金收益首期 | 住宅 | 认购中 | 500 × 100 U | V、M | 认购、租金分配 |
-| 华南物流企业借款债权首期 | 单笔企业借款债权 | 认购中 | 400 × 100 U | V、M | 认购、利息分配 |
-| 前海住宅租金收益运营期 | 住宅 | 存续中 | 300 × 100 U | V、M | 历史持仓及租金 |
-| 南山企业借款付息期 | 单笔企业借款债权 | 存续中 | 300 × 100 U | V、M | 利息 |
-| 宝安企业借款到期兑付 | 单笔企业借款债权 | 待偿还本金 | 300 × 100 U | V、M | 本金偿还，预置到期日 2026-12-31 |
-| 杉衡住宅租金专属项目 | 住宅 | 认购中 | 200 × 200 U | 仅 V | 渠道差异、认购 |
+| 项目（均属杉衡资本） | 资产 | 初始状态 | 发行份数 × 单价 | 展示 | 可体验 | 演示日期依据 |
+|---|---|---|---|---|---|---|
+| 深圳安居住宅租金收益首期 | 住宅 | 认购中 | 500 × 100 U | V、M | 认购、租金分配 | 每月分配；具体下一期由演示业务日期及批次确定 |
+| 华南物流企业借款债权首期 | 单笔企业借款债权 | 认购中 | 400 × 100 U | V、M | 认购、利息分配 | 每月付息；到期日 2027-12-31 |
+| 前海住宅租金收益运营期 | 住宅 | 存续中 | 300 × 100 U | V、M | 历史持仓及租金 | 每月分配；具体下一期由演示业务日期及批次确定 |
+| 南山企业借款付息期 | 单笔企业借款债权 | 存续中 | 300 × 100 U | V、M | 利息 | 每月付息；到期日 2027-12-31 |
+| 宝安企业借款到期兑付 | 单笔企业借款债权 | 待偿还本金 | 300 × 100 U | V、M | 本金偿还 | 到期日 2026-12-31 |
+| 杉衡住宅租金专属项目 | 住宅 | 认购中 | 200 × 200 U | 仅 V | 渠道差异、认购 | 每月分配；具体下一期由演示业务日期及批次确定 |
 
 收益、利息的演示日期可在右下角演示助手调整；实际日期及资格以对应项目页面和业务规则显示为准。
 
@@ -43,12 +43,30 @@
 | 投资者端本轮抽检 | 内置浏览器核对债权详情显示“合同固定年利率 8% · 非保证兑付”、“立即认购”、完整资产字段；演示文件详情显示摘要。订单和持仓字段通过类型检查与现有自动化测试，浏览器人工确认待产品负责人完成 |
 | Chrome 逐项人工验收 | 待产品负责人按本机地址验收，包括六类资产填充、异常付款、领取、数据重置及跨标签页更新 |
 
+### D.1 原始验收清单逐项状态
+
+以下“此前抽检”仅指本项目此前记录的内置浏览器操作，不等于本次 Chrome 全量验收。
+
+| 验收项目 | 当前证据与状态 |
+|---|---|
+| 新企业邮箱登录、五步 KYB 及状态切换、Standard 订阅 | 此前内置浏览器走通过新企业流程；逐步 Chrome 复核待进行 |
+| 杉衡资本快捷进入 | 本轮隔离页面实际点击，进入预置企业并看到六项 Ready 资产、五名有效持有人 |
+| 新资产模拟发行、企业投资者门户预览 | 此前内置浏览器走通住宅发行与 V/M 展示；其余资产遵循当前已批准的草稿范围 |
+| V 登录及 KYC、V 住宅模拟认购 | 此前内置浏览器走通；当前账户重新走完整流程待人工验收 |
+| M 登录及 KYC、M 债权模拟认购 | 此前内置浏览器走通；当前账户重新走完整流程待人工验收 |
+| Issuer 认购订单、持有人及募集进度联动、V/M 容量同步 | 此前浏览器联动抽检；逐项核数及跨标签页刷新待人工验收 |
+| 模拟业务日期切换 | 已有共享业务日期逻辑与页面控件；日期影响各业务条件的完整 Chrome 复核待进行 |
+| 住宅收益、债权利息、本金偿还及领取 | 此前内置浏览器走过模拟领取；当前账户金额与资格的逐项 Chrome 核对待进行 |
+| 悬浮助手 | 本轮隔离页面打开并实际填充债权资产、保存草稿；六类资产和三类权益逐类浏览器核验待进行 |
+| 数据保持及重置 | 本轮用已有订单、账户地址和可售容量验证升级保留；重置及异常状态的逐项页面验收待进行 |
+| 无独立测试后台正常操作 | 本轮三端地址和主要入口可直接打开；完整业务流程仍待人工验收 |
+
 推荐人工顺序：Issuer 快捷进入杉衡资本 → V 新邮箱登录、KYC、钱包、住宅认购 → Issuer 查看订单、募集进度和持有人 → M 查看同项目容量 → 调整演示日期，在 Issuer 收益页面创建并发放批次 → V 领取并核对余额。M 债权认购、付息和到期本金可按同一方式单独检查。右下角悬浮助手提供日期、状态及演示数据准备；正常业务在正式页面办理。
 
 ## E. GitHub 与待办
 
-整改分支：`feat/v1.1-unified-interactive-demo`，基于 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`。原型代码提交：`53229fd2589a470024373010b4ec695a18fd7ac2`；最终分支 HEAD 以 [Draft PR #27](https://github.com/mirrorshang/rwa-saas-platform/pull/27/commits) 顶部提交为准。PR 目标为 `release/v1.1-engineering-handover-20261206`，保持 Draft，不合并。
+整改分支：`feat/v1.1-unified-interactive-demo`，基于 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`。本地最新代码提交为 `7b81b80`（文档更新将另行提交）。[Draft PR #27](https://github.com/mirrorshang/rwa-saas-platform/pull/27/commits) 目标为 `release/v1.1-engineering-handover-20261206`，保持 Draft，不合并。2026-12-07 GitHub HTTPS 连接被重置，最近两次本地提交未能推送；远端 HEAD 暂无法核验。
 
-本轮修复文件：Issuer `cedarDemoState.ts`；Investor Portal `DemoDocumentPreview.tsx`、`InvestorContentPage.tsx`、`OrdersPage.tsx`、`PostInvestmentPage.tsx`、`SubscriptionPage.tsx`、`data.ts`、`formalCopy.ts`、`formalCopy.test.mjs`、`postInvestment.css`、`publishedDisclosure.ts`、`publishedDisclosure.test.mjs`、`redesign.tsx`、`redesign.css`；本目录 `demo-host.mjs`、本报告。此前完整变更见 Draft PR。
+本轮修复文件：Issuer `App.tsx`、`QuickTestAssistant.tsx`、`cedarDemoState.ts`；Investor Portal `DemoDocumentPreview.tsx`、`InvestorContentPage.tsx`、`OrdersPage.tsx`、`PostInvestmentPage.tsx`、`SubscriptionPage.tsx`、`data.ts`、`formalCopy.ts`、`formalCopy.test.mjs`、`postInvestment.css`、`publishedDisclosure.ts`、`publishedDisclosure.test.mjs`、`redesign.tsx`、`redesign.css`；本目录 `demo-host.mjs`、本报告。此前完整变更见 Draft PR。
 
 尚未完成：产品负责人 Chrome 全量人工验收；六类资产及三类权益的一键填充尚未逐类完成浏览器验收；异常结果及重置的逐项页面验证；根据反馈修复问题。本机地址不是公网部署。

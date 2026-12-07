@@ -44,4 +44,8 @@
 
 ## E. GitHub 与待办
 
-整改工作树分支：`feat/v1.1-unified-interactive-demo`，基于 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`。截至本次本机交接，修改仍在工作树中，尚未提交、推送或创建 Draft PR。待产品负责人完成 Chrome 人工验收、反馈问题后再定稿交付；不能将本机地址视为公网部署。
+整改分支：`feat/v1.1-unified-interactive-demo`，基于 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`。原型代码提交：`53229fd2589a470024373010b4ec695a18fd7ac2`；最终分支 HEAD 以 [Draft PR #27](https://github.com/mirrorshang/rwa-saas-platform/pull/27/commits) 顶部提交为准。PR 目标为 `release/v1.1-engineering-handover-20261206`，保持 Draft，不合并。
+
+变更文件：Issuer 的 `App.tsx`、`IssuerDemoAccess.tsx`、`QuickTestAssistant.tsx`、`cedarDemoState.ts`、`jointTestState.ts`、`testHost.ts`、`index.css`、`issuerPage.test.mjs`；Investor Portal 的 `AccountPage.tsx`、`QuickTestAssistant.tsx`、`SubscriptionPage.tsx`、`account.ts`、`data.ts`、`demoBalance.ts`、`jointTestState.ts`、`jointTestState.test.mjs`、`testHost.ts`、`redesign.tsx`、`redesign.css`；以及本目录的报告、`demo-host.mjs`、`start-demo.ps1`。
+
+尚未完成：产品负责人 Chrome 全量人工验收；六类资产模板及异常结果的逐项页面验证；根据反馈修复问题。本机地址不是公网部署。

@@ -58,7 +58,7 @@
 | 模拟业务日期切换 | 已有共享业务日期逻辑与页面控件；日期影响各业务条件的完整 Chrome 复核待进行 |
 | 住宅收益、债权利息、本金偿还及领取 | 此前内置浏览器走过模拟领取；当前账户金额与资格的逐项 Chrome 核对待进行 |
 | 悬浮助手 | 隔离页面逐类核对六种资产模板字段与演示文件；三类权益分别在匹配资产上实际填充，错配时显示提示。新建住宅、债权资产及对应收益参与权、债权权益均实际通过资料或权益检查进入 Ready；其他四类资产按现有产品范围保留草稿能力 |
-| 数据保持及重置 | 本轮用已有订单、账户地址和可售容量验证升级保留；重置及异常状态的逐项页面验收待进行 |
+| 数据保持及重置 | 本轮用已有订单、账户地址和可售容量验证升级保留；隔离端口创建三项新资产后点击恢复演示场景，Issuer 资产数从 9 恢复为预置 6 项。异常状态的逐项页面验收待进行 |
 | 无独立测试后台正常操作 | 本轮三端地址和主要入口可直接打开；完整业务流程仍待人工验收 |
 
 推荐人工顺序：Issuer 快捷进入杉衡资本 → V 新邮箱登录、KYC、钱包、住宅认购 → Issuer 查看订单、募集进度和持有人 → M 查看同项目容量 → 调整演示日期，在 Issuer 收益页面创建并发放批次 → V 领取并核对余额。M 债权认购、付息和到期本金可按同一方式单独检查。右下角悬浮助手提供日期、状态及演示数据准备；正常业务在正式页面办理。
@@ -69,4 +69,4 @@
 
 本轮修复文件：Issuer `App.tsx`、`QuickTestAssistant.tsx`、`cedarDemoState.ts`；Investor Portal `DemoDocumentPreview.tsx`、`InvestorContentPage.tsx`、`OrdersPage.tsx`、`PostInvestmentPage.tsx`、`SubscriptionPage.tsx`、`data.ts`、`formalCopy.ts`、`formalCopy.test.mjs`、`postInvestment.css`、`publishedDisclosure.ts`、`publishedDisclosure.test.mjs`、`redesign.tsx`、`redesign.css`；本目录 `demo-host.mjs`、本报告。此前完整变更见 Draft PR。
 
-尚未完成：产品负责人 Chrome 全量人工验收；异常结果及重置的逐项页面验证；根据反馈修复问题。本机地址不是公网部署。
+尚未完成：产品负责人 Chrome 全量人工验收；异常付款、领取及跨端重置影响的逐项页面验证；根据反馈修复问题。本机地址不是公网部署。

@@ -65,7 +65,7 @@
 
 ## E. GitHub 与待办
 
-整改分支：`feat/v1.1-unified-interactive-demo`，基于 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`。本地整改提交见分支历史；最终 SHA 待 GitHub 同步后填写。[Draft PR #27](https://github.com/mirrorshang/rwa-saas-platform/pull/27/commits) 目标为 `release/v1.1-engineering-handover-20261206`，保持 Draft，不合并。2026-12-07 GitHub HTTPS 间歇连通，远端分支曾读到 `c3c4047`，本地后续提交尚未推送。
+整改分支：`feat/v1.1-unified-interactive-demo`，基于 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`。整改代码已推送至 `f33865bf09c011e379c3b959aacca0b371230429`。[Draft PR #27](https://github.com/mirrorshang/rwa-saas-platform/pull/27/commits) 目标为 `release/v1.1-engineering-handover-20261206`；2026-12-07 GitHub API 核对状态为 Open、Draft，未合并。本报告修订另行提交到同一分支。
 
 本轮修复文件：Issuer `App.tsx`、`QuickTestAssistant.tsx`、`cedarDemoState.ts`；Investor Portal `DemoDocumentPreview.tsx`、`InvestorContentPage.tsx`、`OrdersPage.tsx`、`PostInvestmentPage.tsx`、`SubscriptionPage.tsx`、`data.ts`、`formalCopy.ts`、`formalCopy.test.mjs`、`postInvestment.css`、`publishedDisclosure.ts`、`publishedDisclosure.test.mjs`、`redesign.tsx`、`redesign.css`；本目录 `demo-host.mjs`、本报告。此前完整变更见 Draft PR。
 

@@ -48,4 +48,4 @@
 
 变更文件：Issuer 的 `App.tsx`、`IssuerDemoAccess.tsx`、`QuickTestAssistant.tsx`、`cedarDemoState.ts`、`jointTestState.ts`、`testHost.ts`、`index.css`、`issuerPage.test.mjs`；Investor Portal 的 `AccountPage.tsx`、`QuickTestAssistant.tsx`、`SubscriptionPage.tsx`、`account.ts`、`data.ts`、`demoBalance.ts`、`jointTestState.ts`、`jointTestState.test.mjs`、`testHost.ts`、`redesign.tsx`、`redesign.css`；以及本目录的报告、`demo-host.mjs`、`start-demo.ps1`。
 
-尚未完成：产品负责人 Chrome 全量人工验收；六类资产模板及异常结果的逐项页面验证；根据反馈修复问题。本机地址不是公网部署。
+尚未完成：产品负责人 Chrome 全量人工验收；六类资产的一键填充尚未全覆盖（当前演示助手仅有住宅资产和收益参与权快捷填充）；异常结果及重置的逐项页面验证；根据反馈修复问题。本机地址不是公网部署。

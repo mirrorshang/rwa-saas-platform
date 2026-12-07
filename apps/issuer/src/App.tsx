@@ -6586,9 +6586,11 @@ function CreateInstrument({
     if (!demoHostEnabled() || existing) return;
     const fillDemo = () => {
       if (!selectedAsset) return toast('请先选择资产');
+      const requiredSubtype = type === '股权' ? '非上市企业普通股权' : type === '债权' ? '单笔企业借款债权' : '住宅物业';
+      if (selectedAsset.subtype !== requiredSubtype) return toast(`请先选择${requiredSubtype}资产，再填充${type}演示条款`);
       const owner = state.company?.name || '演示发行企业';
       const common = { responsibleParty: owner, rightsDescription: `${selectedAsset.name}对应的模拟合同权益`, startDate: '2026-10-01' };
-      const equity = { ...common, shareIssuer: owner, shareClass: '普通股', shareCount: '100000', votingRights: '按持股比例行使', dividendRights: '依法按可分配利润及有效决议分配', liquidationRights: '按有效股份及清偿顺序分配', exitArrangement: '转让须符合股东协议', termArrangement: '无固定期限' };
+      const equity = { ...common, shareIssuer: String(selectedAsset.details?.investee || owner), shareClass: '普通股', shareCount: '100000', votingRights: '按持股比例行使', dividendRights: '依法按可分配利润及有效决议分配', liquidationRights: '按有效股份及清偿顺序分配', exitArrangement: '转让须符合股东协议', termArrangement: '无固定期限' };
       const debt = { ...common, maturityDate: '2027-12-31', principal: '500000', annualRate: '8', interestMethod: 'Actual/365 Fixed', frequency: '每月付息', repayment: '到期一次还本金', debtor: String(selectedAsset.details?.debtor || '演示制造有限公司') };
       const revenue = { ...common, maturityDate: '2027-09-30',
         revenueSource: '实际收到的住宅租金', participationRate: '100', frequency: '每月',

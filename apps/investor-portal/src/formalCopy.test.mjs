@@ -9,6 +9,7 @@ test('unverified fixture values remain undisclosed rather than becoming financia
   assert.equal(formalFact('合同固定年利率 12% · 非保证兑付'), '合同固定年利率 12% · 非保证兑付');
   assert.equal(formalFact('核实净租金 AED -1200'), '核实净租金 AED -1200');
   assert.equal(formalFact('每 Token 名义本金'), '每份对应名义本金');
+  assert.equal(formalFact('杉衡演示债务人 2', true), '杉衡演示债务人 2');
 });
 
 test('form errors retain the exact blocking cause without internal test instructions',()=>{

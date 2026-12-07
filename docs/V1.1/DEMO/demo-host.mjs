@@ -16,7 +16,45 @@ const seedValues = new Map();
 const seedStorage = { getItem: key => seedValues.get(key) || null, setItem: (key, value) => seedValues.set(key, value) };
 seedCedarMListings(seedStorage);
 publishJointState(seedStorage, baseline);
-const bootstrap = `<script>(function(){try{const seed=${JSON.stringify(Object.fromEntries(seedValues))};for(const [key,value] of Object.entries(seed)){const current=localStorage.getItem(key);if(!current||key==='rwa-v11-joint-publications'&&current==='[]')localStorage.setItem(key,value)}const old=JSON.parse(localStorage.getItem('rwa-v11-demo-issuer:cedar-demo')||'null');if(!old||old.scenario==='杉衡资本预置演示'&&!old.publications?.length){localStorage.setItem('rwa-v11-demo-issuer:cedar-demo',${JSON.stringify(serializeIssuerState(baseline))});if(localStorage.getItem('rwa-v11-demo-issuer-active')==='cedar-demo')localStorage.setItem('rwa-issuer-state-v4',${JSON.stringify(serializeIssuerState(baseline))});}}catch(error){console.error('演示数据准备失败',error)}})();</script>`;
+const bootstrap = `<script>(function(){try{
+  const seed=${JSON.stringify(Object.fromEntries(seedValues))};
+  const baseline=JSON.parse(${JSON.stringify(serializeIssuerState(baseline))});
+  for(const [key,value] of Object.entries(seed)){
+    const current=localStorage.getItem(key);
+    if(!current||key==='rwa-v11-joint-publications'&&current==='[]')localStorage.setItem(key,value);
+  }
+  const tenantKey='rwa-v11-demo-issuer:cedar-demo';
+  const old=JSON.parse(localStorage.getItem(tenantKey)||'null');
+  if(!old||old.scenario==='杉衡资本预置演示'&&!old.publications?.length){
+    localStorage.setItem(tenantKey,JSON.stringify(baseline));
+    if(localStorage.getItem('rwa-v11-demo-issuer-active')==='cedar-demo')localStorage.setItem('rwa-issuer-state-v4',JSON.stringify(baseline));
+  }
+  if(localStorage.getItem('rwa-v11-demo-cedar-disclosure-version')!=='3'){
+    const assetById=new Map(baseline.assets.map(asset=>[asset.id,asset]));
+    const publicationById=new Map(baseline.publications.map(publication=>[publication.id,publication]));
+    const upgrade=value=>{
+      if(!value||!value.publications?.some(row=>publicationById.has(row.id)))return value;
+      return {...value,
+        assets:value.assets.map(asset=>{const fresh=assetById.get(asset.id);return fresh?{...asset,value:fresh.value,details:{...asset.details,...fresh.details},publicFields:[...new Set([...(fresh.publicFields||[]),...(asset.publicFields||[])])],assetSchemaVersion:2,moneySchemaVersion:fresh.moneySchemaVersion,files:fresh.files}:asset}),
+        offerings:value.offerings.map(offering=>{const fresh=baseline.offerings.find(row=>row.id===offering.id);return fresh&&offering.confirmationSnapshot?{...offering,confirmationSnapshot:{...offering.confirmationSnapshot,asset:fresh.confirmationSnapshot.asset}}:offering}),
+        publications:value.publications.map(publication=>{const fresh=publicationById.get(publication.id);return fresh?{...publication,confirmedOffering:{...publication.confirmedOffering,asset:fresh.confirmedOffering.asset}}:publication})};
+    };
+    for(const key of [tenantKey,...(localStorage.getItem('rwa-v11-demo-issuer-active')==='cedar-demo'?['rwa-issuer-state-v4']:[])]){
+      const saved=JSON.parse(localStorage.getItem(key)||'null');
+      if(saved)localStorage.setItem(key,JSON.stringify(upgrade(saved)));
+    }
+    const key='rwa-v11-joint-publications';
+    const current=JSON.parse(localStorage.getItem(key)||'[]');
+    const fresh=JSON.parse(seed[key]||'[]');
+    const byOffering=new Map(fresh.map(row=>[row.dto?.source?.offeringId,row]));
+    const upgraded=current.map(row=>{
+      const replacement=row.dto?.issuer?.slug==='cedar'?byOffering.get(row.dto?.source?.offeringId):null;
+      return replacement?{...row,dto:replacement.dto}:row;
+    });
+    localStorage.setItem(key,JSON.stringify([...upgraded,...fresh.filter(row=>!upgraded.some(old=>old.dto?.source?.offeringId===row.dto?.source?.offeringId&&old.dto?.issuer?.slug==='cedar'))]));
+    localStorage.setItem('rwa-v11-demo-cedar-disclosure-version','3');
+  }
+}catch(error){console.error('演示数据准备失败',error)}})();</script>`;
 const mime = { '.js':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.ico':'image/x-icon', '.woff2':'font/woff2', '.json':'application/json' };
 for (const dir of [issuerDist, investorDist]) {
   if (!fs.existsSync(path.join(dir, 'index.html'))) throw new Error(`缺少构建文件：${dir}。请先运行 start-demo.ps1`);

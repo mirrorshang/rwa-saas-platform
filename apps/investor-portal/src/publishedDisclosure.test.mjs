@@ -24,7 +24,7 @@ test('债权合同利率与发行方预期回报分列，缺失最低认购额�
   item.offering.minimumU = null;
   const [row] = loadPublishedDisclosures([item], images);
   assert.deepEqual(row.terms.find(([key]) => key === '合同固定年利率'), ['合同固定年利率', '12%（非保证兑付）']);
-  assert.match(row.yieldLine, /未提供预期年化/);
+  assert.equal(row.yieldLine, '合同固定年利率 12% · 非保证兑付');
   assert.equal(row.minimumCents, null);
   assert.deepEqual(row.features.filter(([key]) => key.includes('净租金')).map(([, value]) => value), ['未提供', '未提供', '未提供']);
   assert.throws(() => loadPublishedDisclosures([{ ...item, right: { ...item.right, contractFixedAnnualRatePercent: 0 } }], images), /合同固定利率/);
@@ -119,7 +119,7 @@ test('有依据的正、零、负预期年化与未提供严格区分', () => {
     const [row] = loadPublishedDisclosures([item], images);
     assert.match(row.yieldLine, new RegExp(String(value)));
   }
-  assert.match(loadPublishedDisclosures([base], images)[0].yieldLine, /未提供/);
+  assert.equal(loadPublishedDisclosures([base], images)[0].yieldLine, '核实净收入 · 每月分配');
   for (const value of [NaN, Infinity, -Infinity]) assert.throws(() => loadPublishedDisclosures([{ ...base, return: { kind: '发行方预期年化收益率', minPercent: value, methodology } }], images), /回报数值/);
   assert.throws(() => loadPublishedDisclosures([{ ...base, return: { kind: '发行方预期年化收益率', minPercent: 2, maxPercent: -1, methodology } }], images), /回报数值/);
   assert.throws(() => loadPublishedDisclosures([{ ...base, return: { kind: '合同固定年利率', minPercent: 0 } }], images), /合同固定利率/);

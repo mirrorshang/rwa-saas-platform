@@ -19,13 +19,44 @@ const seeds: ProjectSeed[] = [
 
 function makeAsset(seed: ProjectSeed): Asset {
   const id = `CEDAR-AST-${seed.id}`;
+  const nominalU = seed.price * seed.units;
+  const maturity = seed.id === 5 ? '2026-12-31' : '2027-12-31';
+  const home = ({
+    1: { address: '深圳市南山区杉衡演示住宅 1 号', area: 85, price: 6_400_000, appraisal: 6_200_000, rent: 18_000, netRent: 15_000 },
+    3: { address: '深圳市前海杉衡演示住宅 3 号', area: 92, price: 7_400_000, appraisal: 7_200_000, rent: 21_000, netRent: 17_500 },
+    6: { address: '深圳市宝安区杉衡演示住宅 6 号', area: 76, price: 5_400_000, appraisal: 5_200_000, rent: 14_000, netRent: 11_800 },
+  } as Record<number, { address: string; area: number; price: number; appraisal: number; rent: number; netRent: number }>)[seed.id];
+  const residentialDetails = {
+    address: home?.address, propertyLayout: '两室一厅', area: home?.area,
+    use: '住宅出租', occupancy: '已出租（演示）', owner: legalName,
+    rightNature: '住宅物业权利（模拟）', relation: '发行企业持有（演示）', operator: legalName,
+    agreedPriceAmount: home?.price, agreedPriceCurrency: 'CNY',
+    appraisalAmount: home?.appraisal, appraisalCurrency: 'CNY',
+    monthlyRentAmount: home?.rent, monthlyRentCurrency: 'CNY', netRentAmount: home?.netRent, netRentCurrency: 'CNY',
+    appraisalDate: '2026-11-30', appraiser: '杉衡演示估值机构',
+    netRentPeriod: '2026-11', netRentCheckedAt: '2026-12-01', frequency: '每月',
+    leaseStart: '2026-01-01', leaseEnd: '2027-12-31',
+  };
+  const debtDetails = {
+    contractNumber: `DEMO-CEDAR-LOAN-${seed.id}`, signedDate: '2025-12-20',
+    debtor: `杉衡演示债务人 ${seed.id}`, creditor: legalName,
+    principal: nominalU, outstanding: nominalU, outstandingCheckedAt: '2026-12-01',
+    annualRate: 8, interestStart: '2026-01-01', maturity, repayment: '到期一次还本',
+    performance: '正常履约（演示）', guarantee: '无担保（演示）', restriction: '转让须符合权益文件',
+    valuation: nominalU, valuationDate: '2026-12-01',
+  };
+  const details = seed.type === '债权' ? debtDetails : residentialDetails;
+  const publicFields = seed.type === '债权'
+    ? ['debtor', 'creditor', 'principal', 'outstanding', 'outstandingCheckedAt', 'annualRate', 'interestStart', 'maturity', 'repayment', 'performance', 'guarantee', 'restriction', 'valuation', 'valuationDate']
+    : ['address', 'propertyLayout', 'area', 'use', 'occupancy', 'owner', 'rightNature', 'relation', 'operator', 'agreedPriceAmount', 'appraisalAmount', 'monthlyRentAmount', 'netRentAmount', 'appraisalDate', 'appraiser', 'netRentPeriod', 'netRentCheckedAt', 'frequency', 'leaseStart', 'leaseEnd'];
+  const evidence = seed.type === '债权'
+    ? ['借款合同', '债权证明', '余额证明', '估值依据']
+    : ['权属证明', '估值依据', '租赁合同'];
   return { id, name: seed.name.replace(/首期|运营期|付息期|到期兑付|私享项目/g, ''), code: id, category: seed.category, subtype: seed.subtype,
-    value: seed.price * seed.units * 10, status: 'Ready', updated: businessDate, location: seed.location, version: 1,
-    details: seed.type === '债权' ? { debtor: `杉衡演示债务人 ${seed.id}`, creditor: legalName, principal: seed.price * seed.units } :
-      seed.type === '股权' ? { company: '杉衡科技有限公司（演示）', ownershipPercent: 2, ownershipDenominator: '全部已发行普通股', ownershipHolder: legalName } :
-      { address: `深圳市演示路 ${seed.id} 号`, owner: legalName, netRentAmount: 15000, netRentCurrency: 'CNY' },
-    publicFields: seed.type === '债权' ? ['debtor', 'creditor'] : seed.type === '股权' ? ['ownershipPercent', 'ownershipDenominator', 'ownershipHolder'] : ['address', 'owner', 'netRentAmount'],
-    files: [file(`CEDAR-AF-${seed.id}`, '权属证明')] };
+    value: seed.type === '债权' ? nominalU : home.appraisal, status: 'Ready', updated: businessDate, location: seed.location, version: 1,
+    assetSchemaVersion: 2, moneySchemaVersion: seed.type === '债权' ? undefined : 1,
+    details, publicFields,
+    files: evidence.map((category, index) => file(`CEDAR-AF-${seed.id}-${index + 1}`, category)) };
 }
 
 function makeInstrument(seed: ProjectSeed, asset: Asset): Instrument {

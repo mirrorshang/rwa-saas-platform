@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { activeAccount, type AccountRecord } from './account.ts';
 import { offerings } from './data.ts';
 import { jointHistoryUnavailable } from './jointIncome.ts';
-import { basePath, priceU, type Channel } from './domain.ts';
+import { basePath, priceU, publicRef, type Channel, type Offering } from './domain.ts';
 import { orderDetailUrl } from './orders.ts';
 import { readAllOrders } from './subscription.ts';
 import { applyDemoDistributionState, startMockClaim, failMockClaim, claimBlockReason, createDemoDistribution, createMockPrincipalBasis, distributionAmounts, distributionKindLabel, distributionStateLabel, holdingNeedsReview, kindForRight, maskedHolder, ownDistributions, ownHoldings, paidPrincipalCents, payMockPrincipal, principalBasisKey, readPrincipalBasis, readAllDistributions, saveDistribution, savePrincipalBasis, type DistributionKind, type DistributionMethod, type DistributionState, type Holding, type MockDistribution } from './postInvestment.ts';
@@ -20,6 +20,8 @@ const distributionUrl = (channel: Channel, id: string) => basePath(channel) + '/
 const holdingsFor = (channel: Channel, account: AccountRecord | null) => ownHoldings(readAllOrders(), account, channel, offerings);
 const distributionsFor = (channel: Channel, account: AccountRecord | null, holdings: Holding[]) => ownDistributions(readAllDistributions(), account, channel, holdings);
 const rightGuidance = (right: string) => right === '债权' ? '利息依据有效合同与实际未偿本金核算；本金偿还单独记录，不计入收益。' : right === '股权' ? '股息以有效决议、可分配利润与法律权益为依据，不保证分配。' : '分配以实际合法可分配金额与有效持有人份额为依据，历史收入不等于应付收益。';
+const rightMapping = (offering: Offering) => offering.terms.find(([label]) => label === '每 Token 权益映射')?.[1]
+  ?.replace(/每\s*Token\s*对应/, '每份对应').replaceAll('Token', '份额') || `${offering.right}；具体权益见项目披露版本`;
 const stateLabel = (state: DistributionState) => ({ planned: '计划待核实', confirmed: '应付金额已确认', funded: '资金已备付', claimable: '可领取', processing: '处理中', failed: '领取失败', paid: '已支付', unknown: '结果待核实' })[state] || '待核实';
 const methodLabel = (method: DistributionMethod) => ({ undecided: '待核实', claim: '投资者领取', push: '直接支付', external: '外部付款' })[method];
 const publicReason = (reason: string) => reason.replace(/Mock\s*/gi, '').replace('原领取请求已存在，请查询原请求，不能覆盖或重复发起', '已有领取申请，请先核对原申请结果。');
@@ -71,7 +73,8 @@ export function HoldingsPanel({ channel, account }: { channel: Channel; account:
     {holdings.length ? <div className="record-list">{holdings.map(holding => <article className="content-panel holding-card" key={holding.order.id}>
       <p className="eyebrow">{holding.offering.issuerName} · {holding.offering.right}</p><h2>{holding.offering.title}</h2>
       {holdingNeedsReview(holding) && <p className="blocked-note">原订单有未决异常，当前权益和分配资格待核实。请查看订单或联系客服。</p>}
-      <div className="holding-metrics"><Metric label="投资份额">{holding.order.units}</Metric><Metric label="凭证交付">{holding.order.delivery === 'confirmed' ? '交付记录已确认' : '待核实'}</Metric><Metric label="当前可核余额">待核实</Metric><Metric label="法定权益对账">待核实</Metric></div>
+      <div className="holding-metrics"><Metric label="已登记持仓">{holding.order.units} 份</Metric><Metric label="项目权益">{holding.offering.right}</Metric><Metric label="认购金额">{priceU(holding.order.amountCents)}</Metric><Metric label="凭证交付">{holding.order.delivery === 'confirmed' ? `${holding.order.units} 份已模拟交付` : '尚未交付'}</Metric></div>
+      <div className="holding-rights-note">权益映射：{rightMapping(holding.offering)}</div>
       <a className="text-link" href={holdingUrl(channel, holding.order.id)}>查看持仓详情 →</a>
     </article>)}</div> : <Empty title="暂无持仓" detail="完成法定权益登记后，您可在这里查看持仓。付款和凭证交付不能代替登记。" href={basePath(channel) + '/investments?tab=orders'} action="查看认购订单" />}
   </section>;
@@ -86,8 +89,8 @@ export function HoldingDetailPage({ channel, id }: { channel: Channel; id: strin
   return <main className="container inner-page"><div className="breadcrumb"><a href={root + '/investments?tab=holdings'}>我的持仓</a><span>/</span><span>持仓详情</span></div>
     <div className="page-head"><div><p className="eyebrow">{offering.issuerName} · {offering.right}</p><h1>{offering.title}</h1></div></div><HistoryNotice />
     {holdingNeedsReview(holding) && <p className="blocked-note">原订单存在异常或退款待核状态，暂不能领取收益。历史记录保留供核查；客服工单关闭不会改变权益状态。</p>}
-    <div className="record-layout"><div><section className="content-panel"><h2>法定权益</h2><div className="info-grid"><Metric label="持有人">{maskedHolder(account)}</Metric><Metric label="登记状态">登记记录已确认；法定登记效力待核实</Metric><Metric label="投资份额">{order.units}</Metric><Metric label="记录日期">{formatted(order.registeredAt)}</Metric></div><p>{rightGuidance(offering.right)}</p></section>
-      <section className="content-panel"><h2>权益凭证与对账</h2><p>权益凭证交付与法定登记分别核对；凭证交付记录不自动等于完整法律权益。</p><div className="info-grid"><Metric label="凭证交付">{order.delivery === 'confirmed' ? '交付记录已确认' : '待核实'}</Metric><Metric label="当前可核余额">待核实</Metric><Metric label="网络与合约">待核实</Metric><Metric label="法定权益对账">待核实</Metric><Metric label="锁定安排">{offering.lockup || '以项目文件为准'}</Metric><Metric label="转让限制">待核实，以有效权益文件为准</Metric></div></section>
+    <div className="record-layout"><div><section className="content-panel"><h2>持仓与项目权益</h2><div className="info-grid"><Metric label="持有人">{maskedHolder(account)}</Metric><Metric label="登记状态">模拟登记已确认</Metric><Metric label="持仓数量">{order.units} 份</Metric><Metric label="认购金额">{priceU(order.amountCents)}</Metric><Metric label="项目权益">{offering.right}</Metric><Metric label="每份权益映射">{rightMapping(offering)}</Metric><Metric label="登记日期">{formatted(order.registeredAt)}</Metric></div><p>{rightGuidance(offering.right)}</p></section>
+      <section className="content-panel"><h2>权益凭证记录</h2><p>以下为本机演示的登记与交付记录，不代表真实链上余额或法律登记证明。</p><div className="info-grid"><Metric label="凭证交付">{order.delivery === 'confirmed' ? `${order.units} 份已模拟交付` : '尚未交付'}</Metric><Metric label="接收地址">{order.tokenReceiver || '尚未选择'}</Metric><Metric label="交付记录">{order.deliveryReference ? publicRef(order.deliveryReference) : '尚未生成'}</Metric><Metric label="锁定安排">{offering.lockup || '以项目文件为准'}</Metric><Metric label="转让限制">以项目权益文件为准</Metric></div></section>
       {offering.right === '债权' && <PrincipalSummary holding={holding} event={events.find(value => value.kind === 'principal' && value.state === 'paid') || events.find(value => value.kind === 'principal' && value.id.startsWith('joint-claim:'))} />}
       <section className="content-panel"><h2>关联收益与偿还</h2>{events.length ? events.map(event => <p key={event.id}><a className="text-link" href={distributionUrl(channel, event.id)}>{distributionKindLabel(event.kind)} · {stateLabel(event.state)} →</a></p>) : <p>暂无关联分配记录。后续以有效分配依据为准。</p>}</section>
     </div><aside className="summary-card"><h2>下一步</h2><p><a className="text-link" href={orderDetailUrl(channel, order.id)}>查看来源订单 →</a></p><p><a className="text-link" href={root + '/disclosures'}>查看文件与披露 →</a></p><a className="button button-secondary" href={root + '/support?order=' + encodeURIComponent(order.id)}>联系客户支持</a></aside></div>

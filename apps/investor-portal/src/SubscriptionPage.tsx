@@ -6,6 +6,7 @@ import { basePath, draftStorageKey, minimumUnits, priceU, publicRef, quantityErr
 import { advanceFulfillment, beginPayment, orderComplete, orderIsExpired, orderVisibleTo, readAllOrders, remainingUnits, reserveOrder, resolvePayment, saveOrder, type MockOrder } from './subscription.ts';
 import { isLoopbackHost, jointTestEnabled, testSessionEnabled } from './jointTestState';
 import { chargeDemoWallet } from './demoBalance';
+import { DemoDocumentPreview } from './DemoDocumentPreview';
 
 const names = ['确认认购','法律文件确认','钱包付款','交易进度'] as const;
 const slugs = ['quote','documents','payment','progress'] as const;
@@ -15,17 +16,6 @@ const kycLabel: Record<string,string> = { 'not-started':'未开始', processing:
 const publicVersion = (version:string) => version.replace(/^Mock\s*/i, '');
 const publicDocumentName = (document:{ name:string; id?:string; status?:string; visibility?:string }) =>
   document.name || '项目文件';
-
-function DemoDocumentPreview({ document, offering }: { document: { name:string; version:string }; offering:Offering }) {
-  const risk = /风险|披露/.test(document.name);
-  return <div className="demo-document-preview">
-    <strong>{document.name} · {publicVersion(document.version)}</strong>
-    <p>演示文件摘要，供本地原型认购流程核对；正式权利义务以发行方有效文件为准。</p>
-    <dl><dt>发行企业</dt><dd>{offering.issuerName}</dd><dt>项目</dt><dd>{offering.title}</dd>
-      <dt>{risk ? '主要风险' : '投资者权益'}</dt><dd>{risk ? '底层资产收入、偿付及流动性可能不及预期，投资可能发生损失。' : offering.right}</dd>
-      <dt>每份价格</dt><dd>{priceU(offering.priceCents)}</dd></dl>
-  </div>;
-}
 
 export function SubscriptionPage({ channel, offering, step, scenario }: { channel:Channel; offering:Offering; step:number; scenario:string }) {
   const jointMode = jointTestEnabled(localStorage, location.hostname);

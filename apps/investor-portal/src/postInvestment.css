@@ -5,6 +5,7 @@
 .holding-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;min-width:360px}
 .holding-metrics small,.return-summary small{display:block;color:#777;font-size:11px;margin-bottom:5px}
 .holding-metrics strong{font-size:12px}
+.holding-rights-note{grid-column:1/-1;color:#555;font-size:12px;line-height:1.6}
 .return-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px;margin-bottom:30px}
 .return-summary>div{background:#fff;border:1px solid #e8e6e3;border-radius:8px;padding:22px}
 .return-summary strong{font-size:26px}

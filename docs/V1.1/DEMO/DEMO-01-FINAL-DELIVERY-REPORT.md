@@ -1,6 +1,6 @@
 # RWA SaaS V1.1 本机演示与人工验收
 
-状态：本机演示已启动；完成轻量技术验收，产品负责人浏览器验收待进行。本文不宣称最终验收通过。
+状态：本机演示已启动；完成轻量技术验收与投资者端问题修复，产品负责人浏览器验收待进行。本文不宣称最终验收通过。
 
 ## A. 整改范围
 
@@ -31,6 +31,8 @@
 
 ## D. 本轮验证结果
 
+投资者端本轮修复：债权项目将 8% 展示为“合同固定年利率”，与“发行方预期年化”区分；可认购项目按钮统一为“立即认购”；六个杉衡项目的模拟资产披露补齐地址、估值、租金、债权余额、日期等字段。演示文件在本机展示摘要，正式原件仍明确标注未提供。认购订单列出时间、购买份额、认购金额及已匹配付款；持仓列出登记数量、认购金额、项目权益和每份权益映射。既有浏览器数据会升级杉衡静态披露，保留原订单、账户地址与可售容量。
+
 | 检查 | 结果与依据 |
 |---|---|
 | 三端地址及资源 | 2026-12-07 本机 HTTP 检查：三个页面与静态资源均返回 200，演示标记存在 |
@@ -38,6 +40,7 @@
 | Vite 构建 | 两端均构建成功；Issuer 存在大块文件警告，不影响本机打开 |
 | 自动化业务测试 | Issuer 128/128、Investor Portal 93/93 通过 |
 | 页面操作抽检 | 先前在内置浏览器走通新企业住宅发行与 V/M 展示、杉衡资本 V 住宅及 M 债权购买和 Issuer 联动、租金/利息/本金领取；并检查了演示文件摘要。此次简版验收未在 Chrome 重走全部流程 |
+| 投资者端本轮抽检 | 内置浏览器核对债权详情显示“合同固定年利率 8% · 非保证兑付”、“立即认购”、完整资产字段；演示文件详情显示摘要。订单和持仓字段通过类型检查与现有自动化测试，浏览器人工确认待产品负责人完成 |
 | Chrome 逐项人工验收 | 待产品负责人按本机地址验收，包括六类资产填充、异常付款、领取、数据重置及跨标签页更新 |
 
 推荐人工顺序：Issuer 快捷进入杉衡资本 → V 新邮箱登录、KYC、钱包、住宅认购 → Issuer 查看订单、募集进度和持有人 → M 查看同项目容量 → 调整演示日期，在 Issuer 收益页面创建并发放批次 → V 领取并核对余额。M 债权认购、付息和到期本金可按同一方式单独检查。右下角悬浮助手提供日期、状态及演示数据准备；正常业务在正式页面办理。
@@ -46,6 +49,6 @@
 
 整改分支：`feat/v1.1-unified-interactive-demo`，基于 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`。原型代码提交：`53229fd2589a470024373010b4ec695a18fd7ac2`；最终分支 HEAD 以 [Draft PR #27](https://github.com/mirrorshang/rwa-saas-platform/pull/27/commits) 顶部提交为准。PR 目标为 `release/v1.1-engineering-handover-20261206`，保持 Draft，不合并。
 
-变更文件：Issuer 的 `App.tsx`、`IssuerDemoAccess.tsx`、`QuickTestAssistant.tsx`、`cedarDemoState.ts`、`jointTestState.ts`、`testHost.ts`、`index.css`、`issuerPage.test.mjs`；Investor Portal 的 `AccountPage.tsx`、`QuickTestAssistant.tsx`、`SubscriptionPage.tsx`、`account.ts`、`data.ts`、`demoBalance.ts`、`jointTestState.ts`、`jointTestState.test.mjs`、`testHost.ts`、`redesign.tsx`、`redesign.css`；以及本目录的报告、`demo-host.mjs`、`start-demo.ps1`。
+本轮修复文件：Issuer `cedarDemoState.ts`；Investor Portal `DemoDocumentPreview.tsx`、`InvestorContentPage.tsx`、`OrdersPage.tsx`、`PostInvestmentPage.tsx`、`SubscriptionPage.tsx`、`data.ts`、`formalCopy.ts`、`formalCopy.test.mjs`、`postInvestment.css`、`publishedDisclosure.ts`、`publishedDisclosure.test.mjs`、`redesign.tsx`、`redesign.css`；本目录 `demo-host.mjs`、本报告。此前完整变更见 Draft PR。
 
 尚未完成：产品负责人 Chrome 全量人工验收；六类资产的一键填充尚未全覆盖（当前演示助手仅有住宅资产和收益参与权快捷填充）；异常结果及重置的逐项页面验证；根据反馈修复问题。本机地址不是公网部署。

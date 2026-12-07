@@ -49,7 +49,14 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     if (type === '债权') normalizedTerms.push(...[pair('合同固定年利率', typeof right.contractFixedAnnualRatePercent === 'number' ? `${right.contractFixedAnnualRatePercent}%（非保证兑付）` : kind === '合同固定年利率' ? `${returned.minPercent}%（非保证兑付）` : null)].filter((item): item is [string,string] => item !== null));
     const documents = dto.documents.map((item: unknown) => { const row = object(item); if (!row || !Number.isSafeInteger(row.version) || (row.version as number) <= 0) throw new Error('公开文件版本无效'); if (row.visibility !== '公开' || row.status !== '可引用') throw new Error('文件未授权公开'); return { id: requiredText(row, 'id'), name: requiredText(row, 'name'), category: requiredText(row, 'category'), source: requiredText(row, 'source'), version: `v${row.version}`, status: '可引用', visibility: '公开' }; });
     if (!documents.some(d => d.source === 'Instrument' && d.category === '核心协议') || !documents.some(d => d.source === 'Offering' && d.category === '发行披露')) throw new Error('缺少公开权益或发行文件');
-    const returnLine = kind === '未提供' ? '未提供预期年化' : `${kind} ${returned.minPercent}${typeof returned.maxPercent === 'number' ? `–${returned.maxPercent}` : ''}% · ${kind === '合同固定年利率' ? '非保证兑付' : '非承诺'}`;
+    const fixedRate = typeof right.contractFixedAnnualRatePercent === 'number' ? right.contractFixedAnnualRatePercent : null;
+    const revenueSource = terms.find(([label]) => label === '收益来源')?.[1];
+    const frequency = terms.find(([label]) => label === '分配周期')?.[1];
+    const returnLine = kind === '未提供'
+      ? type === '债权' && fixedRate !== null ? `合同固定年利率 ${fixedRate}% · 非保证兑付`
+        : type === '收益参与权' && revenueSource && frequency ? `${revenueSource} · ${frequency}分配`
+          : '未提供预期年化'
+      : `${kind} ${returned.minPercent}${typeof returned.maxPercent === 'number' ? `–${returned.maxPercent}` : ''}% · ${kind === '合同固定年利率' ? '非保证兑付' : '非承诺'}`;
     const spv = object(dto.spv);
     if (spv && spv.roles !== undefined) {
       const allowedRoles = ['底层资产持有人', '权益发行主体', '偿付主体', '收益责任主体'];

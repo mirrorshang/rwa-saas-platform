@@ -1,5 +1,6 @@
 import type { AppState, Asset, Instrument, ReadinessGroup, ReadinessReport } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
+import { SPV_EQUITY_EVIDENCE, spvEquityOfferingMissing } from "./spvEquity.ts";
 
 export type IssuanceResult = { state: AppState; changed: boolean; error?: string };
 
@@ -43,7 +44,8 @@ export function checkIssuanceReadiness(state: AppState, id: string, checkedAt: s
   const wallet = state.wallets.find(item => item.id === off?.walletId);
   const snap = off?.confirmationSnapshot;
   const assetFiles = asset?.subtype === "住宅物业" ? ["权属证明", "估值依据", "租赁合同"]
-    : asset?.subtype === "单笔企业借款债权" ? ["借款合同", "债权证明", "余额证明", "估值依据"] : [];
+    : asset?.subtype === "单笔企业借款债权" ? ["借款合同", "债权证明", "余额证明", "估值依据"]
+    : asset?.subtype === "非上市企业普通股权" ? [...SPV_EQUITY_EVIDENCE] : [];
   const groups = [
     group(1, "企业 KYB 与 Standard 演示准入", [
       state.kybStatus !== "已通过" ? "KYB 尚未通过" : "",
@@ -66,12 +68,13 @@ export function checkIssuanceReadiness(state: AppState, id: string, checkedAt: s
       !project || project.id !== snap?.project.id || project.instrumentVersion !== instrument?.version ? "Project 关联或版本不一致" : "",
       !instrument || !off || instrument.used < off.tokens || instrument.used > instrument.tokenCap ? "权益容量预留不一致或超额" : "",
       instrument?.type === "债权" && instrument.terms?.interestMethod !== ACTUAL_365_FIXED ? "债权计息口径必须为 Actual/365 Fixed" : "",
+      ...(off ? spvEquityOfferingMissing(off, asset, instrument) : []),
     ].filter(Boolean), "assets"),
     group(4, "Offering 条款、数量、价格与认购时间", [
       !off?.confirmed || !snap ? "Offering 尚未确认或缺少确认快照" : "",
       !off || !Number.isInteger(off.tokens) || off.tokens <= 0 || !Number.isFinite(off.price) || off.price <= 0 ? "发行数量或价格无效" : "",
       !off?.start || !off?.end || off.start >= off.end || Number.isNaN(Date.parse(off.start)) || Number.isNaN(Date.parse(off.end)) ? "认购时间窗口无效" : "",
-      !snap || !off || JSON.stringify(snap.offeringTerms) !== JSON.stringify({ name: off.name, round: off.round, tokens: off.tokens, price: off.price, start: off.start, end: off.end, summary: off.summary, riskDisclosure: off.riskDisclosure, minimum: off.minimum }) ? "Offering 条款与固定版本不一致" : "",
+      !snap || !off || JSON.stringify(snap.offeringTerms) !== JSON.stringify({ name: off.name, round: off.round, tokens: off.tokens, price: off.price, start: off.start, end: off.end, summary: off.summary, riskDisclosure: off.riskDisclosure, minimum: off.minimum, equityProceedsRecipient: off.equityProceedsRecipient }) ? "Offering 条款与固定版本不一致" : "",
     ].filter(Boolean), "assets"),
     group(5, "企业钱包、网络与收款配置", [
       !wallet || !wallet.status.includes("已验证") ? "收款钱包未验证" : "",

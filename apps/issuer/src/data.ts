@@ -103,6 +103,7 @@ export interface OfferingSnapshot {
     summary?: string;
     riskDisclosure?: string;
     minimum?: number;
+    equityProceedsRecipient?: string;
   };
 }
 
@@ -138,6 +139,7 @@ export interface Offering {
   summary?: string;
   riskDisclosure?: string;
   minimum?: number;
+  equityProceedsRecipient?: string;
   lockDays?: number;
   disclosureFiles?: BusinessFile[];
   disclosureSchemaVersion?: 2;

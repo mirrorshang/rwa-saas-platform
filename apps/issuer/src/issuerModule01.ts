@@ -4,6 +4,7 @@ import { ACTUAL_365_FIXED } from "./actual365.ts";
 import { v11DisclosureIssues } from "./v11Disclosure.ts";
 import { v11InstrumentMissing } from "./v11Instrument.ts";
 import { closedLoopSubtype } from "./v11AssetTemplates.ts";
+import { spvEquityOfferingMissing } from "./spvEquity.ts";
 
 export const ISSUER_STORAGE_KEY = "rwa-issuer-state-v4";
 export const LEGACY_ISSUER_STORAGE_KEY = "rwa-issuer-state-v3";
@@ -440,6 +441,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     !Number.isFinite(offering.price) || offering.price <= 0 || !Number.isFinite(offering.minimum) || (offering.minimum || 0) <= 0 ? "价格或最低认购金额无效" : "",
     !offering.start || !offering.end || offering.start >= offering.end ? "认购时间窗口无效" : "",
     instrument && offering.tokens > instrument.tokenCap - instrument.used ? "授权容量不足" : "",
+    ...spvEquityOfferingMissing(offering, asset, instrument),
     ...v11DisclosureIssues(offering, instrument),
   ].filter(Boolean);
   if (blockers.length) return { state, error: blockers.join("、"), changed: false };
@@ -454,6 +456,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     offeringTerms: {
       name: offering.name, round: offering.round, tokens: offering.tokens, price: offering.price,
       start: offering.start, end: offering.end, summary: offering.summary, riskDisclosure: offering.riskDisclosure, minimum: offering.minimum,
+      equityProceedsRecipient: offering.equityProceedsRecipient,
     },
   };
   return {

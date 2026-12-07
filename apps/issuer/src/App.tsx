@@ -77,6 +77,7 @@ import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport,
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
 import { canonicalTokenMapping, isValidIsoDate, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
+import { spvEquityAssetMissing, SPV_EQUITY_SUBTYPE, SPV_COLLECTION_EVIDENCE } from "./spvEquity";
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
 import { assetCurrencies, formatResidentialMoney, normalizedResidentialDetails, residentialMoneyIssue } from "./assetMoney";
@@ -249,6 +250,7 @@ const requiredFileReady = (files: BusinessFile[] | undefined, categories: string
 
 function assetMissing(asset: Asset): string[] {
   const details = asset.details || {};
+  if (asset.subtype === SPV_EQUITY_SUBTYPE) return spvEquityAssetMissing(asset);
   if (asset.assetSchemaVersion === 2 && !closedLoopSubtype(asset.subtype)) return ["该资产模板尚未完成认购、登记与投后闭环，仅可保存资料草稿"];
   if (asset.subtype === "住宅物业") {
     const fields: [string, string][] = [
@@ -6044,7 +6046,7 @@ function CreateAsset({
         '写字楼': { ...commonProperty, officeType: '甲级写字楼', occupancyRate: '92', occupancyAsOf: '2026-11-30', operatingStatus: '多租户正常出租（演示）' },
         '商业商铺': { ...commonProperty, businessType: '社区底商', leaseStatus: '租约有效（演示）', operatingStatus: '正常营业（演示）' },
         '工业园/仓储物流物业': { ...commonProperty, facilityType: '标准仓储物流设施', operatingStatus: '整租运营（演示）' },
-        '非上市企业普通股权': { investee: '演示科技有限公司', business: '企业软件服务', shareClass: '普通股', shareCount: '100000', ownershipPercent: '2', ownershipDenominator: '全部已发行普通股', ownershipHolder: owner, restrictions: '转让须符合股东协议', valuation: '1000000', valuationDate: '2026-11-30', valuationBasis: '演示估值报告' },
+        '非上市企业普通股权': { investee: '演示科技有限公司', investeeJurisdiction: '中国 · 深圳', investeeRegistration: 'DEMO-TECH-001', business: '企业软件服务', shareClass: '普通股', shareCount: '100000', issuedShares: '5000000', ownershipPercent: '2', ownershipDenominator: '该类别已发行股份', ownershipHolder: '演示科技股权SPV有限公司', shareRegisterDate: '2026-11-30', acquisitionMode: '原股东转让', sourceShareholder: owner, restrictions: '股东协议转让条款已核验', restrictionStatus: '已核验可持有', valuation: '1000000', valuationCurrency: 'U', valuationDate: '2026-11-30', valuationBasis: '演示估值报告' },
         '单笔企业借款债权': { contractNumber: 'DEMO-LOAN-2026-001', signedDate: '2025-12-20', debtor: '演示制造有限公司', creditor: owner, principal: '500000', outstanding: '500000', outstandingCheckedAt: '2026-12-01', annualRate: '8', interestStart: '2026-01-01', maturity: '2027-12-31', repayment: '到期一次还本', performance: '正常履约', guarantee: '无担保（演示）', restriction: '转让须符合债权协议', valuation: '500000', valuationDate: '2026-11-30' },
       };
       setForm(current => {
@@ -6065,7 +6067,16 @@ function CreateAsset({
     return () => window.removeEventListener('rwa-demo-fill-asset', fillDemo);
   }, [existing, newAssetId, state.company?.name, state.company?.country, toast]);
   const setDetail = (key: string, value: string) =>
-    setForm((current) => ({ ...current, details: { ...current.details, [key]: value } }));
+    setForm((current) => {
+      const details = { ...current.details, [key]: value };
+      if (current.subtype === SPV_EQUITY_SUBTYPE && (key === 'shareCount' || key === 'issuedShares')) {
+        const held = Number(details.shareCount);
+        const issued = Number(details.issuedShares);
+        details.ownershipPercent = held > 0 && issued > 0 ? String(Number((held / issued * 100).toFixed(6))) : '';
+        details.ownershipDenominator = '该类别已发行股份';
+      }
+      return { ...current, details };
+    });
   const addFiles = (category: string, list: FileList | null) => {
     if (!list?.length) return;
     const next = Array.from(list).map((file, index) => ({
@@ -6137,6 +6148,7 @@ function CreateAsset({
   };
   const residential = form.subtype === "住宅物业";
   const debt = form.subtype === "单笔企业借款债权";
+  const equity = form.subtype === SPV_EQUITY_SUBTYPE;
   const upload = (label: string, category: string, required = true) => (
     <div className="field file-upload-field">
       <span>
@@ -6532,8 +6544,8 @@ function CreateAsset({
         </>
       )}
       {!residential && !debt && <>
-        <div className="info-note"><AlertCircle size={17} /><p>该模板可配置资料与公开字段，尚未完成认购和投后闭环，不可进入正式发行确认。</p></div>
-        {Object.entries(assetTemplates[form.subtype as AssetTemplateName]?.fields || {}).map(([key, label]) => <label className="field" key={key}><span>{label}</span><input value={form.details[key] || ""} onChange={(e) => setDetail(key, e.target.value)} /></label>)}
+        <div className="info-note"><AlertCircle size={17} /><p>{equity ? '底层股份须已登记在现有 SPV 名下。投资者随后认购的是 SPV 新发行的股权，不直接取得被投企业股份。' : '该模板可配置资料与公开字段，尚未完成认购和投后闭环，不可进入正式发行确认。'}</p></div>
+        {Object.entries(assetTemplates[form.subtype as AssetTemplateName]?.fields || {}).map(([key, label]) => <label className="field" key={key}><span>{label}</span>{equity && key === 'acquisitionMode' ? <select value={form.details[key] || ''} onChange={(e) => setDetail(key, e.target.value)}><option value="">请选择</option><option>被投企业新发行</option><option>原股东转让</option></select> : equity && key === 'restrictionStatus' ? <select value={form.details[key] || ''} onChange={(e) => setDetail(key, e.target.value)}><option value="">待核验</option><option>已核验可持有</option><option>限制待解除</option></select> : <input type={equity && ['shareCount', 'issuedShares', 'valuation'].includes(key) ? 'number' : equity && ['shareRegisterDate', 'valuationDate'].includes(key) ? 'date' : 'text'} readOnly={equity && ['ownershipPercent', 'ownershipDenominator'].includes(key)} value={form.details[key] || ""} onChange={(e) => setDetail(key, e.target.value)} />}</label>)}
         {(assetTemplates[form.subtype as AssetTemplateName]?.evidence || []).map(category => <Fragment key={category}>{upload(category, category, false)}</Fragment>)}
       </>}
       <div className="form-section-title"><b>获准公开的资产字段</b><small>仅勾选有依据且允许披露的事实；未勾选字段不进入投资者数据</small></div>
@@ -6590,19 +6602,21 @@ function CreateInstrument({
       if (selectedAsset.subtype !== requiredSubtype) return toast(`请先选择${requiredSubtype}资产，再填充${type}演示条款`);
       const owner = state.company?.name || '演示发行企业';
       const common = { responsibleParty: owner, rightsDescription: `${selectedAsset.name}对应的模拟合同权益`, startDate: '2026-10-01' };
-      const equity = { ...common, shareIssuer: String(selectedAsset.details?.investee || owner), shareClass: '普通股', shareCount: '100000', votingRights: '按持股比例行使', dividendRights: '依法按可分配利润及有效决议分配', liquidationRights: '按有效股份及清偿顺序分配', exitArrangement: '转让须符合股东协议', termArrangement: '无固定期限' };
+      const spvName = String(selectedAsset.details?.ownershipHolder || '演示科技股权SPV有限公司');
+      const equity = { ...common, responsibleParty: spvName, equityStructure: 'SPV股权', shareIssuer: spvName, shareClass: 'SPV普通股', shareCount: '1000', rightsDescription: `取得${spvName}普通股权益；底层被投企业股份由 SPV 持有`, votingRights: '按 SPV 股权协议约定行使', dividendRights: 'SPV 有合法可分配利润及有效决议时按股数分配', liquidationRights: '按 SPV 股权协议和清偿顺序分配', exitArrangement: '转让须符合 SPV 股权协议', termArrangement: '无固定期限' };
       const debt = { ...common, maturityDate: '2027-12-31', principal: '500000', annualRate: '8', interestMethod: 'Actual/365 Fixed', frequency: '每月付息', repayment: '到期一次还本金', debtor: String(selectedAsset.details?.debtor || '演示制造有限公司') };
       const revenue = { ...common, maturityDate: '2027-09-30',
         revenueSource: '实际收到的住宅租金', participationRate: '100', frequency: '每月',
         distributableBasis: '实际收入扣除约定税费成本后的净收入', expiryArrangement: '到期终止，不承诺本金返还' };
       const terms = type === '股权' ? equity : type === '债权' ? debt : revenue;
       setName(`${selectedAsset.name}${type}`);
-      setTotal(type === '股权' ? '100000' : type === '债权' ? '500000' : '25000');
-      setCap(type === '债权' ? '5000' : type === '股权' ? '100000' : '25000');
+      setTotal(type === '股权' ? '1000' : type === '债权' ? '500000' : '25000');
+      setCap(type === '债权' ? '5000' : type === '股权' ? '1000' : '25000');
       setTerms(terms);
       setFiles([{ id: `DEMO-CORE-${newInstrumentId}`, name: `演示${type}核心协议.pdf`, category: '核心协议',
         status: '可引用', version: 1, visibility: '公开' }]);
-      setSpvMode('不涉及');
+      setSpvMode(type === '股权' ? '已有SPV' : '不涉及');
+      if (type === '股权') setSpv({ id: `DEMO-SPV-${newInstrumentId}`, legalName: spvName, jurisdiction: '中国 · 深圳', registrationNumber: 'DEMO-SPV-001', role: '底层资产持有人', roles: ['底层资产持有人', '权益发行主体'], assetRelationship: `已在股东名册登记持有${selectedAsset.details?.shareCount || '100000'}股${selectedAsset.details?.shareClass || '普通股'}`, issuerRelationship: `${owner}受 SPV 授权运营演示发行`, registrationFile: { id: `DEMO-SPV-REG-${newInstrumentId}`, name: '演示SPV注册证明.pdf', category: 'SPV 注册证明', status: '可引用', version: 1, visibility: '公开' }, assetAuthorityFile: { id: `DEMO-SPV-ASSET-${newInstrumentId}`, name: '演示SPV持股证明.pdf', category: 'SPV 资产持有或授权证明', status: '可引用', version: 1, visibility: '公开' }, rightsFile: { id: `DEMO-SPV-RIGHTS-${newInstrumentId}`, name: '演示SPV股权协议.pdf', category: 'SPV 权益法律文件', status: '可引用', version: 1, visibility: '公开' } });
       setMappingConfirmed(true);
       toast(`已填充${type}演示条款；请核对条款与映射后保存`);
     };
@@ -6660,7 +6674,7 @@ function CreateInstrument({
       mappingConfirmedAt: mappingConfirmed ? new Date().toISOString() : undefined,
       updated: "刚刚",
       templateDrafts: { ...templateDrafts, [type]: { ...terms } },
-      terms: { ...terms, tokenLegalMapping: canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) },
+      terms: { ...terms, ...(type === '股权' && spvMode === '已有SPV' ? { equityStructure: 'SPV股权' } : {}), tokenLegalMapping: canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms: { ...terms, ...(type === '股权' && spvMode === '已有SPV' ? { equityStructure: 'SPV股权' } : {}) } }) },
       files,
       spvMode,
       spv: spvMode === "已有SPV" ? { ...spv, role: (spv.roles?.[0] || spv.role), roles: spvRoles(spv) as ExistingSpv["roles"] } : undefined,
@@ -6843,12 +6857,14 @@ function CreateInstrument({
             </>
           ) : (
             <>
+              <div className="info-note"><ShieldCheck size={17} /><p>投资者认购 SPV 新发行的普通股。此处股数属于 SPV，不能填写底层被投企业股数；请在下方选“涉及已有 SPV”并核对登记持有人。</p></div>
               <div className="fields two">
-                <label className="field"><span>股份发行主体 *</span><input value={terms.shareIssuer || ""} onChange={(e) => setTerm("shareIssuer", e.target.value)} /></label>
-                <label className="field"><span>股份类别 *</span><input value={terms.shareClass || ""} onChange={(e) => setTerm("shareClass", e.target.value)} /></label>
-                <label className="field"><span>股份数量 *</span><input type="number" value={terms.shareCount || ""} onChange={(e) => setTerm("shareCount", e.target.value)} /></label>
+                <label className="field"><span>SPV 股份发行主体 *</span><input value={terms.shareIssuer || ""} onChange={(e) => setTerm("shareIssuer", e.target.value)} /></label>
+                <label className="field"><span>SPV 股份类别 *</span><input value={terms.shareClass || ""} onChange={(e) => setTerm("shareClass", e.target.value)} /></label>
+                <label className="field"><span>SPV 股份数量 *</span><input type="number" value={terms.shareCount || ""} onChange={(e) => setTerm("shareCount", e.target.value)} /></label>
                 <label className="field"><span>权益期限 *</span><select value={terms.termArrangement || ""} onChange={(e) => setTerms(current => ({ ...current, termArrangement: e.target.value, maturityDate: e.target.value === "无固定期限" ? "" : current.maturityDate }))}><option value="">请选择</option><option>无固定期限</option><option>固定期限</option></select></label>
               </div>
+              <label className="field"><span>投资者取得的法律权益 *</span><select value={terms.equityStructure || ""} onChange={(e) => setTerm("equityStructure", e.target.value)}><option value="">请选择</option><option>SPV股权</option></select></label>
               <label className="field"><span>表决权 *</span><textarea rows={2} value={terms.votingRights || ""} onChange={(e) => setTerm("votingRights", e.target.value)} /></label>
               <label className="field"><span>股息安排 *</span><textarea rows={2} value={terms.dividendRights || ""} onChange={(e) => setTerm("dividendRights", e.target.value)} /></label>
               <label className="field"><span>清算安排 *</span><textarea rows={2} value={terms.liquidationRights || ""} onChange={(e) => setTerm("liquidationRights", e.target.value)} /></label>
@@ -6950,6 +6966,9 @@ function CreateOffering({
   const [instrumentId, setInstrumentId] = useState(existing?.instrumentId || ready.find((item) => item.assetId === preferredAssetId)?.id || ready[0]?.id || "");
   const [newOfferingId] = useState(() => nextNumericId("OFF", state.offerings, 3000));
   const ins = ready.find((i) => i.id === instrumentId);
+  const selectedEquityAsset = ins ? state.assets.find(asset => asset.id === ins.assetId) : undefined;
+  const isSpvEquity = selectedEquityAsset?.subtype === SPV_EQUITY_SUBTYPE && ins?.type === '股权';
+  const [equityProceedsRecipient, setEquityProceedsRecipient] = useState(existing?.equityProceedsRecipient || (isSpvEquity ? String(ins?.spv?.legalName || '') : ''));
   const [name, setName] = useState(existing?.name || "");
   const [tokens, setTokens] = useState(String(existing?.tokens || 1000));
   const [price, setPrice] = useState(String(existing?.price || 100));
@@ -7012,6 +7031,7 @@ function CreateOffering({
     minimum !== String(existing?.minimum || 1000) ||
     start !== (existing?.start || "2026-12-01") ||
     end !== (existing?.end || "2027-02-28") ||
+    equityProceedsRecipient !== (existing?.equityProceedsRecipient || (isSpvEquity ? String(ins?.spv?.legalName || '') : '')) ||
     walletId !== (existing?.walletId || state.wallets.find((w) => w.isDefault)?.id || "") ||
     JSON.stringify(disclosureFiles) !== JSON.stringify(existing?.disclosureFiles || []) ||
     JSON.stringify(returnDisclosure) !== JSON.stringify(existing?.returnDisclosure || { kind: "未提供" });
@@ -7053,6 +7073,7 @@ function CreateOffering({
       summary,
       riskDisclosure,
       minimum: Number(minimum),
+      equityProceedsRecipient: isSpvEquity ? equityProceedsRecipient : undefined,
       disclosureFiles,
       disclosureSchemaVersion: 2,
       returnDisclosure,
@@ -7182,6 +7203,11 @@ function CreateOffering({
             ))}
         </select>
       </label>
+      {isSpvEquity && <>
+        <div className="info-note"><ShieldCheck size={17} /><p>投资者认购的是 SPV 新发行股权。发行款收款主体必须是 SPV；被投企业新股或原股东转让的底层股份不是本次投资者认购的标的。</p></div>
+        <label className="field"><span>SPV 股权发行收款主体 *</span><input value={equityProceedsRecipient} onChange={e => setEquityProceedsRecipient(e.target.value)} placeholder="必须与 SPV 法定名称一致" /></label>
+        <label className="field file-upload-field"><span>SPV 收款授权文件 *</span><input type="file" accept=".pdf" onChange={e => { const file=e.target.files?.[0]; if(file) setDisclosureFiles(current => [...current.filter(item => item.category !== SPV_COLLECTION_EVIDENCE), { id:`FILE-${Date.now()}`, name:file.name, category:SPV_COLLECTION_EVIDENCE, status:'待扫描', version:1, visibility:'内部' }]); }} /><small>{disclosureFiles.find(file => file.category === SPV_COLLECTION_EVIDENCE)?.name || '未选择；确认发行前必须可引用'}</small></label>
+      </>}
       <div className="fields two">
         <label className="field">
           <span>开放时间</span>
@@ -7201,7 +7227,7 @@ function CreateOffering({
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (file)
-                setDisclosureFiles([
+                setDisclosureFiles(current => [...current.filter(item => item.category !== "发行披露"),
                   {
                     id: `FILE-${Date.now()}`,
                     name: file.name,

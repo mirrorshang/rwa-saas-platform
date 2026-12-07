@@ -1,5 +1,6 @@
 import type { Asset, ExistingSpv, Instrument } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
+import { spvEquityInstrumentMissing } from "./spvEquity.ts";
 
 const has = (value: unknown) => typeof value === "string" ? value.trim().length > 0 : value !== undefined && value !== null && value !== "";
 export const isValidIsoDate = (value: unknown): value is string => {
@@ -13,7 +14,12 @@ export const spvRoles = (spv: ExistingSpv): string[] => Array.isArray(spv.roles)
 export function canonicalTokenMapping(instrument: Pick<Instrument, "type" | "totalRights" | "tokenCap" | "terms">): string {
   const units = instrument.totalRights / instrument.tokenCap;
   if (instrument.type === "债权") return `每 Token 对应 ${units} U 投资者名义债权`;
-  if (instrument.type === "股权") return `每 Token 对应 ${units} 股${String(instrument.terms?.shareClass || "").trim()}`;
+  if (instrument.type === "股权") {
+    const issuer = String(instrument.terms?.shareIssuer || "").trim();
+    return instrument.terms?.equityStructure === 'SPV股权'
+      ? `每 Token 对应 ${units} 股${String(instrument.terms?.shareClass || "").trim()}（${issuer}发行）`
+      : `每 Token 对应 ${units} 股${String(instrument.terms?.shareClass || "").trim()}`;
+  }
   return `每 Token 对应 ${units} 份收益参与权益单位`;
 }
 
@@ -70,6 +76,7 @@ export function v11InstrumentMissing(instrument: Instrument, asset?: Asset): str
       missing.push("股份数量必须是正整数且与法律权益总量一致");
     if (terms.termArrangement === "固定期限" && !has(terms.maturityDate)) missing.push("固定期限股权须填写权益到期日");
     if (terms.termArrangement === "无固定期限" && has(terms.maturityDate)) missing.push("无固定期限股权不得保留到期日");
+    missing.push(...spvEquityInstrumentMissing(instrument, asset));
   }
   if (instrument.type === "债权") {
     if (!(Number(terms.principal) > 0) || Number(terms.principal) !== instrument.totalRights) missing.push("投资者名义本金必须与债权权益总量一致");

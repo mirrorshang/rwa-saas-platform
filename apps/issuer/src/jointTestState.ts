@@ -1,4 +1,4 @@
-import { testHostEnabled } from './testHost.ts';
+import { demoHostEnabled, testHostEnabled } from './testHost.ts';
 import type { AppState, BusinessFile } from './data.ts';
 import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
 import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
@@ -18,7 +18,7 @@ export const JOINT_TEST_CLAIM_OUTCOMES = 'rwa-v11-joint-claim-outcomes';
 export const JOINT_TEST_ISSUER_OUTCOMES = 'rwa-v11-joint-issuer-outcomes';
 
 export function jointTestEnabled(storage: Pick<Storage, 'getItem'>, hostname: string, capability = testHostEnabled()): boolean {
-  return capability && (hostname === '127.0.0.1' || hostname === 'localhost') && storage.getItem(JOINT_TEST_ENABLED) === '1';
+  return demoHostEnabled() || (capability && (hostname === '127.0.0.1' || hostname === 'localhost') && storage.getItem(JOINT_TEST_ENABLED) === '1');
 }
 
 export function syncJointIssuerOutcomes(state: AppState, storage: Pick<Storage, 'getItem'>): AppState {
@@ -114,7 +114,7 @@ export function jointPublications(state: AppState) {
     try {
       return [{ dto: buildPublishedOfferingDisclosure(publication), sale: {
         status: offering.subscriptionStatus,
-        capacity: offering.tokens,
+        capacity: Math.max(0, offering.tokens - state.orders.filter(order => order.offeringId === offering.id && order.status !== '已取消' && !state.investors.find(investor => investor.id === order.investorId)?.requestKey?.startsWith('joint:')).reduce((sum, order) => sum + order.requested, 0)),
         businessDate: state.sandboxClock,
       } }];
     } catch {
@@ -124,14 +124,23 @@ export function jointPublications(state: AppState) {
 }
 
 export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>, state: AppState): void {
-  const raw = JSON.stringify(jointPublications(state));
+  const slug = state.publications[0]?.confirmedOffering?.issuer?.slug || state.portal.slug;
+  const previous = (key: string): any[] => {
+    try { const rows = JSON.parse(storage.getItem(key) || '[]'); return Array.isArray(rows) ? rows : []; }
+    catch { return []; }
+  };
+  const preserve = (key: string) => previous(key).filter(row => row?.issuerId !== slug);
+  const raw = JSON.stringify([
+    ...previous(JOINT_TEST_PUBLICATIONS).filter(row => row?.dto?.issuer?.slug !== slug),
+    ...jointPublications(state),
+  ]);
   if (storage.getItem(JOINT_TEST_PUBLICATIONS) !== raw) storage.setItem(JOINT_TEST_PUBLICATIONS, raw);
   const incomeRows = jointPaidIncomes(state), claimRows = jointClaimEvents(state);
-  const income = JSON.stringify(incomeRows);
+  const income = JSON.stringify([...preserve(JOINT_TEST_INCOME), ...incomeRows]);
   if (storage.getItem(JOINT_TEST_INCOME) !== income) storage.setItem(JOINT_TEST_INCOME, income);
-  const claims = JSON.stringify(claimRows);
+  const claims = JSON.stringify([...preserve(JOINT_TEST_CLAIM_EVENTS), ...claimRows]);
   if (storage.getItem(JOINT_TEST_CLAIM_EVENTS) !== claims) storage.setItem(JOINT_TEST_CLAIM_EVENTS, claims);
-  const batches = JSON.stringify(jointClaimBatches(state));
+  const batches = JSON.stringify([...preserve(JOINT_TEST_CLAIM_BATCHES), ...jointClaimBatches(state)]);
   if (storage.getItem(JOINT_TEST_CLAIM_BATCHES) !== batches) storage.setItem(JOINT_TEST_CLAIM_BATCHES, batches);
   const visiblePayments = new Set([...incomeRows.map(row => row.paymentId), ...claimRows.map(row => row.transactionReference)]);
   const visibleClaims = new Set(claimRows.map(row => row.id));
@@ -148,6 +157,7 @@ export function jointClaimBatches(state: AppState) {
     const publication = state.publications.find(row => row.offeringId === batch.offeringId);
     if (!publication) return [];
     return [{ batchId: batch.id, offeringId: batch.offeringId, publicationId: publication.id,
+      issuerId: publication.confirmedOffering?.issuer?.slug,
       eventType: batch.eventType, status: batch.status, fundingStatus: batch.fundingStatus || '未备付',
       amountU: batch.gross, recipients: batch.items.length }];
   });
@@ -206,6 +216,15 @@ export function syncJointClaimRequests(state: AppState, storage: Pick<Storage, '
     if (match) {
       const result = recordClaimOutcome(next, source.batchId, source.holderId, item.requestId, match.action, match.at);
       if (result.changed) next = result.state;
+    } else if (demoHostEnabled()) {
+      const key = `rwa-demo-claim-outcome:${source.accountId}`;
+      const chosen = storage.getItem(key);
+      const action = chosen === 'failed' || chosen === 'unknown' ? chosen : 'paid';
+      const result = recordClaimOutcome(next, source.batchId, source.holderId, item.requestId, action, new Date().toISOString());
+      if (result.changed) {
+        next = result.state;
+        if ('removeItem' in storage && typeof storage.removeItem === 'function') storage.removeItem(key);
+      }
     }
   }
   return next;
@@ -380,7 +399,15 @@ export function submitJointListingApplication(storage: Pick<Storage, 'getItem' |
   const id = `${issuerSlug}--${offeringId}`;
   const raw = JSON.parse(storage.getItem(JOINT_TEST_APPLICATIONS) || '[]') as unknown;
   if (!Array.isArray(raw) || !publicationId || !offeringId || !issuerSlug) return false;
-  if (raw.some(row => row?.offeringId === id && row?.publicationId === publicationId)) return false;
-  storage.setItem(JOINT_TEST_APPLICATIONS, JSON.stringify([...raw, { offeringId: id, publicationId, requestedAt: at }]));
-  return true;
+  const exists = raw.some(row => row?.offeringId === id && row?.publicationId === publicationId);
+  if (!exists) storage.setItem(JOINT_TEST_APPLICATIONS, JSON.stringify([...raw, { offeringId: id, publicationId, requestedAt: at }]));
+  if (demoHostEnabled()) {
+    const decisions = JSON.parse(storage.getItem('rwa-v11-joint-listings') || '[]') as unknown;
+    if (Array.isArray(decisions) && !decisions.some(row => row?.offeringId === id && row?.publicationId === publicationId)) {
+      storage.setItem('rwa-v11-joint-listings', JSON.stringify([...decisions, {
+        offeringId: id, publicationId, channel: 'M', review: '已批准', publication: '已上架', reviewedAt: at,
+      }]));
+    }
+  }
+  return !exists;
 }

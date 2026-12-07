@@ -1,4 +1,4 @@
-import { testHostEnabled } from './testHost.ts';
+import { demoHostEnabled, testHostEnabled } from './testHost.ts';
 import type { Offering } from './domain.ts';
 import { loadPublishedDisclosures } from './publishedDisclosure.ts';
 import type { LocalListingDecision } from './localListing.ts';
@@ -11,10 +11,10 @@ export const JOINT_TEST_APPLICATIONS = 'rwa-v11-joint-applications';
 export const isLoopbackHost = (hostname: string) => hostname === '127.0.0.1' || hostname === 'localhost';
 
 export const testSessionEnabled = (storage: Pick<Storage, 'getItem'>, hostname: string, capability = testHostEnabled()) =>
-  capability && isLoopbackHost(hostname) && storage.getItem(JOINT_TEST_ENABLED) === '1';
+  demoHostEnabled() || (capability && isLoopbackHost(hostname) && storage.getItem(JOINT_TEST_ENABLED) === '1');
 
 export const jointTestEnabled = (storage: Pick<Storage, 'getItem'>, hostname: string, capability = testHostEnabled()) =>
-  testSessionEnabled(storage,hostname,capability) && storage.getItem('rwa-v11-joint-fixture-mode') !== '1';
+  testSessionEnabled(storage,hostname,capability) && (demoHostEnabled() || storage.getItem('rwa-v11-joint-fixture-mode') !== '1');
 
 type Envelope = { dto: unknown; sale: { status?: string; capacity?: number; businessDate?: string } };
 
@@ -33,10 +33,12 @@ export function loadJointOfferings(storage: Pick<Storage, 'getItem'>, images: { 
         applications.some(application => application?.offeringId === decision.offeringId && application?.publicationId === dto.source?.publicationId);
     }));
   const rows = loadPublishedDisclosures(envelopes.map(row => row.dto), images, [], eligibleDecisions);
+  const businessDate = storage.getItem('rwa-v11-demo-business-date');
   return rows.map((row, index) => {
     const sale = envelopes[index]?.sale;
-    if (!sale || !Number.isSafeInteger(sale.capacity) || (sale.capacity as number) <= 0 || !['未开放', 'Sandbox 认购中', '已结束'].includes(sale.status || '')) throw new Error('联合测试销售状态无效');
-    const open = sale.status === 'Sandbox 认购中';
-    return { ...row, status: open ? '认购中' : sale.status === '已结束' ? '已结束' : '即将开放', maxUnits: open ? sale.capacity! : 0, availableUnits: open ? sale.capacity! : 0 };
+    if (!sale || !Number.isSafeInteger(sale.capacity) || (sale.capacity as number) < 0 || !['未开放', 'Sandbox 认购中', '已结束'].includes(sale.status || '')) throw new Error('联合测试销售状态无效');
+    const status = businessDate && row.opensAt && row.closesAt ? businessDate < row.opensAt ? '未开放' : businessDate > row.closesAt ? '已结束' : 'Sandbox 认购中' : sale.status;
+    const open = status === 'Sandbox 认购中' && sale.capacity! > 0;
+    return { ...row, status: open ? '认购中' : status === '已结束' ? '已结束' : sale.capacity === 0 ? '已售罄' : '即将开放', maxUnits: open ? sale.capacity! : 0, availableUnits: open ? sale.capacity! : 0 };
   });
 }

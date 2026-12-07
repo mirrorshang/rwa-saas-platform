@@ -49,7 +49,9 @@ test('closed or malformed Issuer sale never becomes subscribable', () => {
     assert.equal(row.maxUnits, 0);
     assert.notEqual(row.status, '认购中');
   }
-  assert.throws(() => loadJointOfferings(storage({ status: 'Sandbox 认购中', capacity: 0 }), images), /销售状态/);
+  const [soldOut] = loadJointOfferings(storage({ status: 'Sandbox 认购中', capacity: 0 }), images);
+  assert.equal(soldOut.status, '已售罄');
+  assert.equal(soldOut.maxUnits, 0);
 });
 
 test('local fixtures do not become Issuer publication projections',()=>{

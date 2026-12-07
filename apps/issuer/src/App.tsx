@@ -73,7 +73,7 @@ import {
 import { ACTUAL_365_FIXED, actual365MonthlyInterest } from "./actual365";
 import { advanceSandboxIssuance, checkIssuanceReadiness, readinessFingerprint, refreshSandboxSale, resolveSandboxIssuance, retryFailedSandboxIssuance, sandboxBusinessDate, submitSandboxIssuance } from "./issuerModule02";
 import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from "./issuerModule03";
-import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
+import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, fundClaimBatch, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
 import { canonicalTokenMapping, isValidIsoDate, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
@@ -83,6 +83,9 @@ import { assetCurrencies, formatResidentialMoney, normalizedResidentialDetails, 
 import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
 import { syncJointOrders } from "./jointOrderSync";
 import { submitKybApplication } from "./issuerKyb";
+import { QuickTestAssistant } from "./QuickTestAssistant";
+import { activeDemoIssuer, IssuerDemoAccess, leaveDemoIssuer } from "./IssuerDemoAccess";
+import { demoHostEnabled } from "./testHost";
 
 type ModuleId =
   | "dashboard"
@@ -534,7 +537,7 @@ function App() {
   const initialRoute = parseRoute();
   const [initialLoad] = useState(() => loadIssuerState(localStorage, emptyState));
   const lastStoredRaw = useRef<string | null>(initialLoad.source === "v4" ? initialLoad.readRaw || null : null);
-  const [state, setState] = useState<AppState>(() => refreshSandboxSale(initialLoad.state, initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));
+  const [state, setState] = useState<AppState>(() => refreshSandboxSale(initialLoad.state, localStorage.getItem('rwa-v11-demo-business-date') || initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));
   const [storageIssue, setStorageIssue] = useState<StorageIssue | undefined>(initialLoad.issue);
   const [importError, setImportError] = useState("");
   const [module, setModule] = useState<ModuleId>(initialRoute.module);
@@ -561,7 +564,9 @@ function App() {
   useEffect(() => {
     if (!jointTestEnabled(localStorage, window.location.hostname)) return;
     const update = () => setState(current => jointTestEnabled(localStorage, window.location.hostname)
-      ? syncJointClaimRequests(syncJointClaimFunding(syncJointOrders(syncJointIssuerOutcomes(current, localStorage), localStorage), localStorage), localStorage)
+      ? syncJointClaimRequests(syncJointClaimFunding(syncJointOrders(syncJointIssuerOutcomes(
+          localStorage.getItem('rwa-v11-demo-business-date') && localStorage.getItem('rwa-v11-demo-business-date') !== current.sandboxClock
+            ? refreshSandboxSale(current, localStorage.getItem('rwa-v11-demo-business-date')!) : current, localStorage), localStorage), localStorage), localStorage)
       : current);
     update();
     window.addEventListener('storage', update);
@@ -791,6 +796,7 @@ function App() {
           <button className="icon-btn help" onClick={() => setToast("请在企业管理核对 KYB、套餐和钱包；在资产与发行查看资料缺项。原任务结果未知时，请核对原记录，不要重复提交。")}>
             帮助
           </button>
+          <button className="icon-btn" onClick={leaveDemoIssuer}>退出演示企业</button>
           <button className="icon-btn notification" onClick={() => setMessagesOpen(!messagesOpen)}>
             消息
             {unread > 0 && <em>{unread}</em>}
@@ -892,6 +898,7 @@ function App() {
           {toast}
         </div>
       )}
+      <QuickTestAssistant state={state} setState={setState} toast={setToast} />
       {mobileNav && <div className="backdrop mobile" onClick={() => setMobileNav(false)} />}
     </div>
   );
@@ -2644,6 +2651,16 @@ function RevenuePage({
             </Button>
           }
         />
+        {state.rentReports.filter(report => report.status === '已确认').map(report => {
+          const snapshot = state.holderSnapshots.find(row => row.offeringId === report.offeringId && row.recordDate === report.recordDate);
+          return <div className="card p-5" key={report.id}><strong>{state.offerings.find(row => row.id === report.offeringId)?.name} · {report.period}</strong>
+            <p className="body-copy">Record Date {report.recordDate} · {snapshot ? `持有人快照 ${snapshot.id} 已固定` : '待固定持有人快照'}</p>
+            {!snapshot && <Button variant="secondary" disabled={Boolean(state.sandboxClock && state.sandboxClock < report.recordDate)} onClick={() => setState(current => {
+              const result = createHolderSnapshot(current, report.offeringId, report.recordDate, new Date().toISOString());
+              queueMicrotask(() => toast(result.error || 'Record Date 持有人快照已固定'));
+              return result.state;
+            })}>固定 Record Date 快照</Button>}</div>;
+        })}
         <div className="card table-card">
           <div className="table-wrap">
             <table>
@@ -3160,7 +3177,7 @@ function CompanyPage({
         </div>
       </div>
     );
-  return <Subscription state={state} />;
+  return <Subscription state={state} setState={setState} />;
 }
 
 function Kyb({
@@ -3224,7 +3241,16 @@ function Kyb({
     setState((s) => {
       const result = submitKybApplication(s, company, checks, `KYB-DEMO-${Date.now()}`);
       queueMicrotask(() => toast(result.error || "KYB 申请已提交，请等待审核结果"));
-      return result.changed ? { ...result.state, activities: [
+      let reviewed = result.state;
+      if (result.changed && demoHostEnabled()) {
+        const at = new Date().toISOString();
+        const outcome = (rows: unknown[]) => ({ getItem: (key: string) => key === 'rwa-v11-joint-issuer-outcomes' ? JSON.stringify(rows) : null });
+        reviewed = syncJointIssuerOutcomes(reviewed, outcome([{ id: `demo-kyb-${reviewed.kybApplication}`, action: 'kyb', targetId: reviewed.kybApplication, result: 'approved', at }]));
+        const wallet = reviewed.wallets.find(item => item.status === '生成中');
+        if (wallet) reviewed = syncJointIssuerOutcomes(reviewed, outcome([{ id: `demo-wallet-${wallet.id}`, action: 'wallet', targetId: wallet.id, result: 'ready', at }]));
+        queueMicrotask(() => toast('演示 KYB 已通过，企业 MPC 钱包已就绪'));
+      }
+      return result.changed ? { ...reviewed, activities: [
         newActivity("企业管理", company.registration, "提交 KYB 申请", "审核中"), ...s.activities,
       ] } : s;
     });
@@ -3645,13 +3671,22 @@ function Kyb({
   );
 }
 
-function Subscription({ state }: { state: AppState }) {
+function Subscription({ state, setState }: { state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>> }) {
+  const demo = demoHostEnabled();
+  const subscribe = () => setState(current => {
+    if (!demo || current.kybStatus !== '已通过' || !current.company || current.plan === 'Standard') return current;
+    const at = new Date().toISOString();
+    return syncJointIssuerOutcomes(current, { getItem: key => key === 'rwa-v11-joint-issuer-outcomes' ? JSON.stringify([{
+      id: `demo-plan-${current.company?.registration}`, action: 'plan', targetId: current.company?.registration,
+      expectedPlan: current.plan, result: 'standard', at,
+    }]) : null });
+  });
   return (
     <div>
       <PageHeader
         eyebrow="PLANS & BILLING"
         title="套餐订阅"
-        description="查看当前套餐与可用范围。订阅服务尚未接入，当前页面不会产生扣款。"
+        description={demo ? "查看当前套餐与可用范围；演示订阅自动完成模拟付款。" : "查看当前套餐与可用范围。订阅服务尚未接入，当前页面不会产生扣款。"}
       />
       <div className="current-plan">
         <div>
@@ -3686,7 +3721,7 @@ function Subscription({ state }: { state: AppState }) {
           <div className="popular">推荐</div>
           <span>STANDARD</span>
           <h3>完整业务服务</h3>
-          <p>开放发行及投后相关能力。当前订阅服务尚未接入。</p>
+          <p>{demo ? "演示订阅成功后开放发行及投后能力。" : "开放发行及投后相关能力。当前订阅服务尚未接入。"}</p>
           {["企业门户配置与预览", "投资者 / 订单 / 资金联动", "Token 与收益记录"].map(
             (x) => (
               <div className="feature" key={x}>
@@ -3695,8 +3730,8 @@ function Subscription({ state }: { state: AppState }) {
               </div>
             ),
           )}
-          <Button disabled>
-            {state.plan === "Standard" ? "已激活 Standard" : "订阅服务暂未开放"}
+          <Button disabled={!demo || state.plan === 'Standard' || state.kybStatus !== '已通过'} onClick={subscribe}>
+            {state.plan === "Standard" ? "已激活 Standard" : demo ? state.kybStatus !== '已通过' ? '请先完成 KYB' : '模拟订阅 Standard' : "订阅服务暂未开放"}
             <ArrowRight size={15} />
           </Button>
         </div>
@@ -4720,10 +4755,32 @@ function DrawerPanel({
   const submitReadiness = (current: Offering) => {
     setState((latest) => {
       const result = submitSandboxIssuance(latest, current.id, declarationFor === current.id, new Date().toISOString());
-      queueMicrotask(() => toast(result.error || "发行任务已提交，请等待并查询原任务结果"));
-      return result.state;
+      if (!demoHostEnabled() || result.error) {
+        queueMicrotask(() => toast(result.error || "发行任务已提交，请等待并查询原任务结果"));
+        return result.state;
+      }
+      const executing = advanceSandboxIssuance(result.state, current.id, new Date().toISOString());
+      if (executing.error) {
+        queueMicrotask(() => toast(executing.error || '发行执行未完成'));
+        return result.state;
+      }
+      const published = resolveSandboxIssuance(executing.state, current.id, 'success', new Date().toISOString());
+      queueMicrotask(() => toast(published.error || '演示发行完成，已生成发布快照'));
+      return published.state;
     });
   };
+  const completeDemoIssuance = (current: Offering) => setState(latest => {
+    if (!demoHostEnabled()) return latest;
+    const task = latest.issuanceTasks.find(item => item.offeringId === current.id);
+    if (!task || !['已提交', '执行中'].includes(task.status)) return latest;
+    const executing = task.status === '已提交'
+      ? advanceSandboxIssuance(latest, current.id, new Date().toISOString())
+      : { state: latest, error: undefined };
+    if (executing.error) { queueMicrotask(() => toast(executing.error || '执行未完成')); return latest; }
+    const published = resolveSandboxIssuance(executing.state, current.id, 'success', new Date().toISOString());
+    queueMicrotask(() => toast(published.error || '演示发行完成，已生成发布快照'));
+    return published.state;
+  });
   const investor = state.investors.find((x) => x.id === drawer.id);
   const order = state.orders.find((x) => x.id === drawer.id);
   const holder = state.holders.find((x) => x.id === drawer.id);
@@ -5283,6 +5340,7 @@ function DrawerPanel({
                 <p className="body-copy">当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。</p>
                 <label className="field"><span><input type="checkbox" checked={declarationFor === off.id} onChange={(event) => setDeclarationFor(event.target.checked ? off.id : "")} /> 我已阅读并确认本期发行资料、风险披露及发行责任</span></label>
                 <Button onClick={() => submitReadiness(off)} disabled={!!issuanceTask || !!publication || !readinessReport || readinessStale || !readinessReport.groups.every((item) => item.passed) || declarationFor !== off.id}>确认并发起发行</Button>
+                {demoHostEnabled() && issuanceTask && ['已提交', '执行中'].includes(issuanceTask.status) && <Button onClick={() => completeDemoIssuance(off)}>完成演示发行</Button>}
                 <div className="detail-grid">
                   <D label="执行任务" value={issuanceTask ? `${issuanceTask.id} · ${issuanceTask.status}` : "未发起"} />
                   <D label="发布状态" value={off.publicationStatus?.replace(/^Sandbox /, "") || "未发布"} />
@@ -5838,7 +5896,13 @@ function DrawerPanel({
                   <Button variant="secondary" onClick={() => setConfirmAction("distribution")} disabled={dist.status === "已确认" || dist.status === "支付完成"}>
                     确认合法批次
                   </Button>
-                  <Button disabled>{dist.paymentMethod === "claim" ? "等待备付与投资者领取" : "等待付款服务结果"}</Button>
+                  {dist.paymentMethod === "claim" && dist.status === "已确认" && dist.fundingStatus === "未备付"
+                    ? <Button onClick={() => setState(current => {
+                      const result = fundClaimBatch(current, dist.id, new Date().toISOString());
+                      queueMicrotask(() => toast(result.error || '模拟备付已完成，投资者可领取'));
+                      return result.state;
+                    })}>模拟备付</Button>
+                    : <Button disabled>{dist.paymentMethod === "claim" ? "等待投资者领取" : "等待付款服务结果"}</Button>}
                 </div>
               </Section>
               <div className="info-note">
@@ -5959,6 +6023,34 @@ function CreateAsset({
     files: existing?.files?.map((file) => ({ ...file })) || ([] as BusinessFile[]),
     publicFields: existing?.publicFields || ([] as string[]),
   });
+  useEffect(() => {
+    if (!demoHostEnabled() || existing) return;
+    const fillDemo = () => {
+      const owner = state.company?.name || '演示发行企业';
+      const details = {
+        address: '北京市朝阳区演示住宅 1201 室', propertyLayout: '两室一厅', area: '80',
+        use: '普通住宅', occupancy: '已出租', owner, rightNature: '所有权',
+        relation: '发行企业直接持有', operator: owner,
+        agreedPriceAmount: '2000000', agreedPriceCurrency: 'CNY',
+        appraisalAmount: '1900000', appraisalCurrency: 'CNY', appraisalDate: '2026-11-28',
+        appraiser: '演示估值机构', monthlyRentAmount: '10000', monthlyRentCurrency: 'CNY',
+        frequency: '按月', leaseStart: '2026-10-01', leaseEnd: '2027-09-30',
+      };
+      const files = ['权属证明', '估值依据', '租赁合同'].map((category, index) => ({
+        id: `DEMO-ASSET-${newAssetId}-${index}`, name: `演示${category}.pdf`, category,
+        status: '可引用' as const, version: 1,
+      }));
+      setForm(current => ({ ...current, category: '房地产', subtype: '住宅物业',
+        name: current.name || '北京朝阳住宅租金收益项目',
+        location: current.location || '中国北京市朝阳区',
+        details: { ...current.details, ...details }, files,
+        publicFields: Object.keys(assetTemplates['住宅物业'].fields).filter(key => !!details[key as keyof typeof details]),
+      }));
+      toast('已填充住宅资产演示资料；请在正式表单核对并保存');
+    };
+    window.addEventListener('rwa-demo-fill-asset', fillDemo);
+    return () => window.removeEventListener('rwa-demo-fill-asset', fillDemo);
+  }, [existing, newAssetId, state.company?.name, toast]);
   const setDetail = (key: string, value: string) =>
     setForm((current) => ({ ...current, details: { ...current.details, [key]: value } }));
   const addFiles = (category: string, list: FileList | null) => {
@@ -6477,6 +6569,28 @@ function CreateInstrument({
     assetAuthorityFile: { id: "", name: "", category: "SPV 资产持有或授权证明", status: "待扫描", version: 1 },
     rightsFile: { id: "", name: "", category: "SPV 权益法律文件", status: "待扫描", version: 1 },
   });
+  useEffect(() => {
+    if (!demoHostEnabled() || existing) return;
+    const fillDemo = () => {
+      if (selectedAsset?.subtype !== '住宅物业') return toast('请先选择 Ready 的住宅资产');
+      const owner = state.company?.name || '演示发行企业';
+      setType('收益参与权');
+      setName('住宅租金收益参与权');
+      setTotal('25000');
+      setCap('25000');
+      setTerms({ responsibleParty: owner, rightsDescription: '依据演示核心协议享有住宅实际租金净收益参与权，不转移房屋产权',
+        revenueSource: '实际收到的住宅租金', participationRate: '100', frequency: '每月',
+        distributableBasis: '实际收入扣除约定税费成本后的净收入', expiryArrangement: '到期终止，不承诺本金返还',
+        startDate: '2026-10-01', maturityDate: '2027-09-30' });
+      setFiles([{ id: `DEMO-CORE-${newInstrumentId}`, name: '演示收益参与核心协议.pdf', category: '核心协议',
+        status: '可引用', version: 1, visibility: '公开' }]);
+      setSpvMode('不涉及');
+      setMappingConfirmed(true);
+      toast('已填充收益参与权；请核对条款与映射后保存');
+    };
+    window.addEventListener('rwa-demo-fill-instrument', fillDemo);
+    return () => window.removeEventListener('rwa-demo-fill-instrument', fillDemo);
+  }, [existing, newInstrumentId, selectedAsset?.subtype, state.company?.name, toast]);
   const setSpvFile = (key: "registrationFile" | "assetAuthorityFile" | "rightsFile", name: string) =>
     setSpv(current => ({ ...current, [key]: { ...current[key], id: `FILE-MOCK-${crypto.randomUUID()}`, name, status: "待扫描", visibility: "内部" } }));
   const setTerm = (key: string, value: string) => {
@@ -6850,6 +6964,26 @@ function CreateOffering({
   const [walletId, setWalletId] = useState(
     existing?.walletId || state.wallets.find((w) => w.isDefault)?.id || "",
   );
+  useEffect(() => {
+    if (!demoHostEnabled() || existing) return;
+    const fillDemo = () => {
+      if (!ins) return toast('请先准备 Ready 的权益结构');
+      setName('北京朝阳住宅租金收益首期');
+      setTokens('500');
+      setPrice('100');
+      setMinimum('100');
+      setSummary('参与演示住宅项目实际租金净收益分配；以已披露的权益条款及每期实收记录为依据。');
+      setRiskDisclosure('租金可能波动或中断，净收益及本金均不保证；权属、运营和流动性存在风险。');
+      setStart('2026-12-07');
+      setEnd('2027-02-28');
+      setWalletId(state.wallets.find(wallet => wallet.isDefault && wallet.status === '已验证')?.id || '');
+      setDisclosureFiles([{ id: `DEMO-DISCLOSURE-${newOfferingId}`, name: '演示发行风险披露.pdf',
+        category: '发行披露', status: '可引用', version: 1, visibility: '公开' }]);
+      toast('已填充发行方案；请核对后保存草稿');
+    };
+    window.addEventListener('rwa-demo-fill-offering', fillDemo);
+    return () => window.removeEventListener('rwa-demo-fill-offering', fillDemo);
+  }, [existing, ins, newOfferingId, state.wallets, toast]);
   const remaining = ins ? ins.tokenCap - ins.used : 0;
   const dirty =
     name !== (existing?.name || "") ||
@@ -7188,7 +7322,7 @@ function CreateRentReport({ state, setState, close, toast }: {
     <div className="fields two"><label className="field"><span>本期实际净租金（原币）*</span><input type="number" min="0" value={sourceAmount} onChange={event => setSourceAmount(event.target.value)} /></label><label className="field"><span>原币币种 *</span><select value={sourceCurrency} onChange={event => setSelectedCurrency(event.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label><label className="field"><span>手工换算依据：1 U = 原币金额 *</span><input type="number" min="0" value={exchangeRate} onChange={event => setExchangeRate(event.target.value)} /></label><label className="field"><span>费用／扣除 U</span><input type="number" min="0" value={deductions} onChange={event => setDeductions(event.target.value)} /></label></div>
     <p className="body-copy">请依据实际租金证明填写原币金额，并明确本次换算依据；资产披露的核实净租金不自动作为应付金额或汇率。</p>
     <label className="field"><span>已有收益证明引用</span><select value={proofFile?.id || ""} onChange={event => setProofFile(state.mockEvidenceFiles.find(file => file.id === event.target.value))}><option value="">不引用已有证明；选择 PDF 文件</option>{state.mockEvidenceFiles.map(file => <option key={file.id} value={file.id}>{file.name} · {file.status}</option>)}</select><small>请核对证明文件与实际收款依据；资料记录不等于收款凭证。</small></label>
-    <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setProofFile({ id: `FILE-${Date.now()}`, name: file.name, category: "收益依据", status: "待扫描" }); }} /><small>{proofFile?.name || "未选择文件"} · 文件须完成核验</small></label>
+    <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setProofFile({ id: `FILE-${Date.now()}`, name: file.name, category: "收益依据", status: demoHostEnabled() ? "可引用" : "待扫描", version: 1 }); }} /><small>{proofFile?.name || "未选择文件"} · {demoHostEnabled() ? '演示文件自动核验' : '文件须完成核验'}</small></label>
     <div className="target"><span>本期可分配净额</span><strong>{Number.isFinite(net) && net > 0 ? formatU(net) : "—"}</strong></div>
     <Button onClick={save}>保存租金上报</Button>
   </div>;
@@ -7700,4 +7834,6 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
   );
 }
 
-export default App;
+export default function IssuerDemoApp() {
+  return activeDemoIssuer() ? <App /> : <IssuerDemoAccess />;
+}

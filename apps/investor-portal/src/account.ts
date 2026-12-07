@@ -5,6 +5,7 @@ export type MpcStatus = 'creating' | 'ready' | 'failed' | 'unknown' | 'service-g
 export type WalletChoice = 'mpc' | 'own';
 export type AccountRecord = {
   id: string; email: string; createdAt: string; kyc: KycStatus; kycUpdatedAt?: string;
+  kycProfile?: { fullName: string; nationality: string; documentType: string; documentNumber: string; documentFile: string };
   mpc: MpcStatus; mpcOperationId: string; mpcAddress?: string;
   ownAddress?: string; ownVerified: boolean; defaultWallet?: WalletChoice; walletVersion: number;
 };

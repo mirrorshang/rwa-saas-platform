@@ -12,6 +12,9 @@ import { SubscriptionPage } from './SubscriptionPage';
 import { readAllOrders, remainingUnits } from './subscription.ts';
 import { DemoBusinessControls, InvestmentsPage, OrderDetailPage, SupportPage, TicketDetailPage } from './OrdersPage';
 import { DemoDistributionControls, DistributionDetailPage, HoldingDetailPage } from './PostInvestmentPage';
+import { QuickTestAssistant } from './QuickTestAssistant';
+import { JOINT_TEST_CLAIM_EVENTS, loadJointClaimEvents } from './jointIncome';
+import { creditDemoWallet } from './demoBalance';
 import { AnnouncementDetailPage, DisclosureDocumentPage, DisclosuresPage, MessageDetailPage, MessagesPage } from './InvestorContentPage';
 import heroImage from './assets/dev01r-hero.png';
 import residenceImage from './assets/dev01r-residence.png';
@@ -255,9 +258,18 @@ function App() {
   else if (tail === '/disclosures') content = <DisclosuresPage channel={c} noListings={noListings} />;
   else if (['/terms','/privacy'].includes(tail)) content = <Placeholder c={c} name={{ '/terms':'使用条款','/privacy':'隐私政策' }[tail]!} />;
   else content = <NotFound c={c} />;
-  return <><Header c={c} />{content}<Footer c={c} /></>;
+  return <><Header c={c} />{content}<Footer c={c} /><QuickTestAssistant channel={c} /></>;
 }
-if (jointTestEnabled(localStorage, location.hostname)) window.addEventListener('storage', event => {
-  if (event.key === JOINT_TEST_PUBLICATIONS || event.key === JOINT_TEST_LISTINGS || event.key === JOINT_TEST_APPLICATIONS) location.reload();
-});
+function applyPaidClaimCredits() {
+  for (const item of loadJointClaimEvents(localStorage, location.hostname, readAllOrders()))
+    if (item.state === 'paid' && item.accountId && typeof item.grossCents === 'number' && Number.isSafeInteger(item.grossCents))
+      creditDemoWallet(item.accountId, item.id, item.grossCents);
+}
+if (jointTestEnabled(localStorage, location.hostname)) {
+  applyPaidClaimCredits();
+  window.addEventListener('storage', event => {
+    if (event.key === JOINT_TEST_CLAIM_EVENTS) applyPaidClaimCredits();
+    if ([JOINT_TEST_PUBLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_APPLICATIONS, JOINT_TEST_CLAIM_EVENTS, 'rwa-v11-joint-income', 'rwa-v11-demo-business-date'].includes(event.key || '')) location.reload();
+  });
+}
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

@@ -6027,26 +6027,38 @@ function CreateAsset({
     if (!demoHostEnabled() || existing) return;
     const fillDemo = () => {
       const owner = state.company?.name || '演示发行企业';
-      const details = {
+      const residential = {
         address: '北京市朝阳区演示住宅 1201 室', propertyLayout: '两室一厅', area: '80',
         use: '普通住宅', occupancy: '已出租', owner, rightNature: '所有权',
         relation: '发行企业直接持有', operator: owner,
         agreedPriceAmount: '2000000', agreedPriceCurrency: 'CNY',
         appraisalAmount: '1900000', appraisalCurrency: 'CNY', appraisalDate: '2026-11-28',
         appraiser: '演示估值机构', monthlyRentAmount: '10000', monthlyRentCurrency: 'CNY',
+        netRentAmount: '8500', netRentCurrency: 'CNY', netRentPeriod: '2026-11', netRentCheckedAt: '2026-12-01',
         frequency: '按月', leaseStart: '2026-10-01', leaseEnd: '2027-09-30',
       };
-      const files = ['权属证明', '估值依据', '租赁合同'].map((category, index) => ({
-        id: `DEMO-ASSET-${newAssetId}-${index}`, name: `演示${category}.pdf`, category,
-        status: '可引用' as const, version: 1,
-      }));
-      setForm(current => ({ ...current, category: '房地产', subtype: '住宅物业',
-        name: current.name || '北京朝阳住宅租金收益项目',
-        location: current.location || '中国北京市朝阳区',
-        details: { ...current.details, ...details }, files,
-        publicFields: Object.keys(assetTemplates['住宅物业'].fields).filter(key => !!details[key as keyof typeof details]),
-      }));
-      toast('已填充住宅资产演示资料；请在正式表单核对并保存');
+      const commonProperty = { address: '北京市朝阳区演示物业 1 号', area: '1200', lettableArea: '1100', owner, rightNature: '所有权', valuation: '12000000', valuationDate: '2026-11-30', valuationBasis: '演示第三方评估报告' };
+      const fixtures: Record<keyof typeof assetTemplates, Record<string, string>> = {
+        '住宅物业': residential,
+        '写字楼': { ...commonProperty, officeType: '甲级写字楼', occupancyRate: '92', occupancyAsOf: '2026-11-30', operatingStatus: '多租户正常出租（演示）' },
+        '商业商铺': { ...commonProperty, businessType: '社区底商', leaseStatus: '租约有效（演示）', operatingStatus: '正常营业（演示）' },
+        '工业园/仓储物流物业': { ...commonProperty, facilityType: '标准仓储物流设施', operatingStatus: '整租运营（演示）' },
+        '非上市企业普通股权': { investee: '演示科技有限公司', business: '企业软件服务', shareClass: '普通股', shareCount: '100000', ownershipPercent: '2', ownershipDenominator: '全部已发行普通股', ownershipHolder: owner, restrictions: '转让须符合股东协议', valuation: '1000000', valuationDate: '2026-11-30', valuationBasis: '演示估值报告' },
+        '单笔企业借款债权': { contractNumber: 'DEMO-LOAN-2026-001', signedDate: '2025-12-20', debtor: '演示制造有限公司', creditor: owner, principal: '500000', outstanding: '500000', outstandingCheckedAt: '2026-12-01', annualRate: '8', interestStart: '2026-01-01', maturity: '2027-12-31', repayment: '到期一次还本', performance: '正常履约', guarantee: '无担保（演示）', restriction: '转让须符合债权协议', valuation: '500000', valuationDate: '2026-11-30' },
+      };
+      setForm(current => {
+        const subtype = current.subtype as keyof typeof assetTemplates;
+        const details = fixtures[subtype] || residential;
+        const files = assetTemplates[subtype].evidence.map((category, index) => ({
+          id: `DEMO-ASSET-${newAssetId}-${index}`, name: `演示${category}.pdf`, category,
+          status: '可引用' as const, version: 1,
+        }));
+        return { ...current, name: current.name || `演示${subtype}资产`, location: current.location || '中国北京市',
+          details: { ...current.details, ...details }, files,
+          publicFields: Object.keys(assetTemplates[subtype].fields).filter(key => !!details[key]),
+        };
+      });
+      toast('已填充当前资产模板演示资料；请在正式表单核对并保存');
     };
     window.addEventListener('rwa-demo-fill-asset', fillDemo);
     return () => window.removeEventListener('rwa-demo-fill-asset', fillDemo);
@@ -6572,25 +6584,28 @@ function CreateInstrument({
   useEffect(() => {
     if (!demoHostEnabled() || existing) return;
     const fillDemo = () => {
-      if (selectedAsset?.subtype !== '住宅物业') return toast('请先选择 Ready 的住宅资产');
+      if (!selectedAsset) return toast('请先选择资产');
       const owner = state.company?.name || '演示发行企业';
-      setType('收益参与权');
-      setName('住宅租金收益参与权');
-      setTotal('25000');
-      setCap('25000');
-      setTerms({ responsibleParty: owner, rightsDescription: '依据演示核心协议享有住宅实际租金净收益参与权，不转移房屋产权',
+      const common = { responsibleParty: owner, rightsDescription: `${selectedAsset.name}对应的模拟合同权益`, startDate: '2026-10-01' };
+      const equity = { ...common, shareIssuer: owner, shareClass: '普通股', shareCount: '100000', votingRights: '按持股比例行使', dividendRights: '依法按可分配利润及有效决议分配', liquidationRights: '按有效股份及清偿顺序分配', exitArrangement: '转让须符合股东协议', termArrangement: '无固定期限' };
+      const debt = { ...common, maturityDate: '2027-12-31', principal: '500000', annualRate: '8', interestMethod: 'Actual/365 Fixed', frequency: '每月付息', repayment: '到期一次还本金', debtor: String(selectedAsset.details?.debtor || '演示制造有限公司') };
+      const revenue = { ...common, maturityDate: '2027-09-30',
         revenueSource: '实际收到的住宅租金', participationRate: '100', frequency: '每月',
-        distributableBasis: '实际收入扣除约定税费成本后的净收入', expiryArrangement: '到期终止，不承诺本金返还',
-        startDate: '2026-10-01', maturityDate: '2027-09-30' });
-      setFiles([{ id: `DEMO-CORE-${newInstrumentId}`, name: '演示收益参与核心协议.pdf', category: '核心协议',
+        distributableBasis: '实际收入扣除约定税费成本后的净收入', expiryArrangement: '到期终止，不承诺本金返还' };
+      const terms = type === '股权' ? equity : type === '债权' ? debt : revenue;
+      setName(`${selectedAsset.name}${type}`);
+      setTotal(type === '股权' ? '100000' : type === '债权' ? '500000' : '25000');
+      setCap(type === '债权' ? '5000' : type === '股权' ? '100000' : '25000');
+      setTerms(terms);
+      setFiles([{ id: `DEMO-CORE-${newInstrumentId}`, name: `演示${type}核心协议.pdf`, category: '核心协议',
         status: '可引用', version: 1, visibility: '公开' }]);
       setSpvMode('不涉及');
       setMappingConfirmed(true);
-      toast('已填充收益参与权；请核对条款与映射后保存');
+      toast(`已填充${type}演示条款；请核对条款与映射后保存`);
     };
     window.addEventListener('rwa-demo-fill-instrument', fillDemo);
     return () => window.removeEventListener('rwa-demo-fill-instrument', fillDemo);
-  }, [existing, newInstrumentId, selectedAsset?.subtype, state.company?.name, toast]);
+  }, [existing, newInstrumentId, selectedAsset, state.company?.name, toast, type]);
   const setSpvFile = (key: "registrationFile" | "assetAuthorityFile" | "rightsFile", name: string) =>
     setSpv(current => ({ ...current, [key]: { ...current[key], id: `FILE-MOCK-${crypto.randomUUID()}`, name, status: "待扫描", visibility: "内部" } }));
   const setTerm = (key: string, value: string) => {

@@ -6027,8 +6027,9 @@ function CreateAsset({
     if (!demoHostEnabled() || existing) return;
     const fillDemo = () => {
       const owner = state.company?.name || '演示发行企业';
+      const demoLocation = state.company?.country || '中国 · 深圳';
       const residential = {
-        address: '北京市朝阳区演示住宅 1201 室', propertyLayout: '两室一厅', area: '80',
+        address: `${demoLocation} · 演示住宅 1201 室`, propertyLayout: '两室一厅', area: '80',
         use: '普通住宅', occupancy: '已出租', owner, rightNature: '所有权',
         relation: '发行企业直接持有', operator: owner,
         agreedPriceAmount: '2000000', agreedPriceCurrency: 'CNY',
@@ -6037,7 +6038,7 @@ function CreateAsset({
         netRentAmount: '8500', netRentCurrency: 'CNY', netRentPeriod: '2026-11', netRentCheckedAt: '2026-12-01',
         frequency: '按月', leaseStart: '2026-10-01', leaseEnd: '2027-09-30',
       };
-      const commonProperty = { address: '北京市朝阳区演示物业 1 号', area: '1200', lettableArea: '1100', owner, rightNature: '所有权', valuation: '12000000', valuationDate: '2026-11-30', valuationBasis: '演示第三方评估报告' };
+      const commonProperty = { address: `${demoLocation} · 演示物业 1 号`, area: '1200', lettableArea: '1100', owner, rightNature: '所有权', valuation: '12000000', valuationDate: '2026-11-30', valuationBasis: '演示第三方评估报告' };
       const fixtures: Record<keyof typeof assetTemplates, Record<string, string>> = {
         '住宅物业': residential,
         '写字楼': { ...commonProperty, officeType: '甲级写字楼', occupancyRate: '92', occupancyAsOf: '2026-11-30', operatingStatus: '多租户正常出租（演示）' },
@@ -6053,7 +6054,7 @@ function CreateAsset({
           id: `DEMO-ASSET-${newAssetId}-${index}`, name: `演示${category}.pdf`, category,
           status: '可引用' as const, version: 1,
         }));
-        return { ...current, name: current.name || `演示${subtype}资产`, location: current.location || '中国北京市',
+        return { ...current, name: !current.name || /^演示.*资产$/.test(current.name) ? `演示${subtype}资产` : current.name, location: current.location || demoLocation,
           details: { ...current.details, ...details }, files,
           publicFields: Object.keys(assetTemplates[subtype].fields).filter(key => !!details[key]),
         };
@@ -6062,7 +6063,7 @@ function CreateAsset({
     };
     window.addEventListener('rwa-demo-fill-asset', fillDemo);
     return () => window.removeEventListener('rwa-demo-fill-asset', fillDemo);
-  }, [existing, newAssetId, state.company?.name, toast]);
+  }, [existing, newAssetId, state.company?.name, state.company?.country, toast]);
   const setDetail = (key: string, value: string) =>
     setForm((current) => ({ ...current, details: { ...current.details, [key]: value } }));
   const addFiles = (category: string, list: FileList | null) => {

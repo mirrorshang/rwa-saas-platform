@@ -14,3 +14,5 @@
 | 跨版本规划与决策追溯 | [S10 入口](../S10/README.md)、[版本矩阵](../S10/VERSION-ROADMAP-MATRIX.md)、[决策追溯](../S10/DECISION-TRACEABILITY.md) |
 
 V1.0 的 [193 项需求追溯主表](../V1.0/V1.0-FEATURE-TRACEABILITY-MATRIX.csv)在当前树中保留；[DEC-017 原文](https://github.com/mirrorshang/rwa-saas-platform/blob/ae9762cf48f5130846f57edc6b64e3e4416ad271/decisions/DEC-017-step03-r01-06-approved-193-release-assignments.md)与[历史 SCOPE/DEC 目录](https://github.com/mirrorshang/rwa-saas-platform/tree/ae9762cf48f5130846f57edc6b64e3e4416ad271/decisions)由 `archive/docs-before-final-handover-20261116` 分支长期保留。该归档分支远端 HEAD 已核对为 `ae9762cf48f5130846f57edc6b64e3e4416ad271`；本页不改原始批准状态。
+
+历史版本归属依据：[2026-11-18 SaaS 版本归属决策记录](https://github.com/mirrorshang/rwa-saas-platform/blob/b37b5d5932c318a79dd3fb0b33b1ea81d35cb1ac/docs/V1.0/SAAS-VERSION-ALIGNMENT-DECISIONS-2026-11-18.md)保留于 PR #11 的固定提交；它是当时 Website/Issuer 范围的决策快照，当前执行范围仍以本页所列 V1.1/V1.5/V2 原文为准。

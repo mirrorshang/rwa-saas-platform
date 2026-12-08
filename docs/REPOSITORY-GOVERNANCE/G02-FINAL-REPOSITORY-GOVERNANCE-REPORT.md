@@ -1,17 +1,17 @@
 # G02 全仓库治理状态报告
 
-> **未完成，未进入 main（2026-12-09）。** 本报告位于治理候选分支 `codex/g02-v11-governance-20261209`，记录可审阅的整合内容与远端阻断。不能据此宣称 main 已治理完成或业务验收通过。
+> **主线整合已完成，后续治理仍在进行（2026-12-09）。** PR #30 已将 V1.1 三端统一演示候选及必要文档合入 `main`。本报告记录合并后的核验结果；业务人工验收、部分旧 PR 和历史文件归档仍待完成。
 
 ## 正式基线与代码
 
-- GitHub 默认分支 `main` 当前远端 HEAD：`f8d65ef52576ebb2b0a9bd38e829a7ecabc3a81f`；与 V1.1 候选 `0c3112f302259f8497a7c40df06ad4de0fb78809` 的提交差距为 0/306，main 无独有提交。
+- GitHub 默认分支 `main` 已通过 [PR #30](https://github.com/mirrorshang/rwa-saas-platform/pull/30) 合并，基线合并提交：`15bc2af4faae1e7bb382f5b03868a5ce7ba763bc`，父提交为原 `main` `f8d65ef52576ebb2b0a9bd38e829a7ecabc3a81f` 与治理分支 `d6ebdd4a3962b31636d7b1835e8d2cc55eefbb5f`。本报告写作时远端 `main` 指向该合并提交；后续文档更新会产生新的 HEAD。
 - `handover-v1.1-20261206` 解引用为 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`，是候选基线祖先。该 Tag 保留。
-- 候选基线来自 PR #27，包含 `apps/website`、`apps/issuer`、共用 V/M 路由的 `apps/investor-portal`。P 端仅有 `docs/PLATFORM-ADMIN` 产品设计。直接股权 WIP 提交 `02540854e8567dd96a754f00f1f16a1e70e58677` 不是候选基线祖先。
+- 三端统一演示基线来自 PR #27，包含 `apps/website`、`apps/issuer`、共用 V/M 路由的 `apps/investor-portal`。P 端仅有 `docs/PLATFORM-ADMIN` 产品设计。直接股权 WIP 提交 `02540854e8567dd96a754f00f1f16a1e70e58677` 不在该三端统一演示基线的祖先链中。
 - 本轮未运行新的业务 Build、单测、浏览器验收；PR #27 的人工验收仍待完成。
 
 ## 文档选择性整合
 
-| 来源 | 本地候选内容 |
+| 来源 | 已纳入 main 的内容 |
 |---|---|
 | PR #25 | Issuer/V/M 完整使用手册、索引、仓库分类 CSV 与盘点、相应入口 |
 | PR #26 | P 端兼容性正式 DEC、UI-Ready PRD 与索引；PRODUCT_DESIGN_ONLY |
@@ -19,13 +19,13 @@
 | PR #29 | 直接股权范围 DEC、UI-Ready PRD，SPV V1.5 范围和 S10 索引；无股权 WIP 代码 |
 | G02 | `docs/ROADMAP/README.md` 只导航，不复制需求 |
 
-PR #26/#29 的八个来源文件本地 Git blob SHA 与 GitHub 源文件完全一致。三端手册在 `docs/V1.1/S08/`；S08 服务端文档在 `docs/V1.1/S08/engineering/`；S11 统一交接在 `docs/ENGINEERING-HANDOVER/`。
+PR #26/#29 的八个来源文件在 `main` 中与 GitHub 源文件 Git blob SHA 完全一致；PR #25 的七份新增清理台账与三端手册也逐份一致。三端手册在 `docs/V1.1/S08/`；S08 服务端文档在 `docs/V1.1/S08/engineering/`；S11 统一交接在 `docs/ENGINEERING-HANDOVER/`。
 
 ## 未来版本及历史依据
 
 - V1.5 四份原件完整保留：`docs/V1.5/README.md`、`V1.5-REMAINING-SCOPE-PRD.md`、`V1.0-V1.1-V1.5-REQUIREMENT-RECONCILIATION.md`、`V1.5-REQUIREMENTS-AND-ACCEPTANCE.md`。SPV 股权 EQ-SPV-01 属 V1.5。
 - `docs/V2/V2-UNIFIED-REQUIREMENTS-POOL.md` 的原始 47 项仍分配 V2.0 22、V3.0 20、TBD 5；未重分配 ID。
-- `docs/S10/` 十份规划文件保留。V1.0 冻结资料、193 项需求主表及 S06/S07 证据在候选基线中；DEC-017 与历史 SCOPE 不在候选树内，原件保留于远端 `archive/docs-before-final-handover-20261116` @ `ae9762cf48f5130846f57edc6b64e3e4416ad271`，从 [ROADMAP 入口](../ROADMAP/README.md)可直接访问。未移动或改写历史原件。
+- `docs/S10/` 十份规划文件保留。V1.0 冻结资料、193 项需求主表及 S06/S07 证据在 `main` 中；DEC-017 与历史 SCOPE 不在 `main` 文件树内，原件保留于远端 `archive/docs-before-final-handover-20261116` @ `ae9762cf48f5130846f57edc6b64e3e4416ad271`，从 [ROADMAP 入口](../ROADMAP/README.md)可直接访问。未移动或改写历史原件。
 
 ## 成果保全与安全阻断
 
@@ -43,10 +43,12 @@ S04 完成全部唯一图片人工核验后，原命令复审获准。S05 原完
 
 ## PR、分支、文件处置
 
-远端现有 25 个 Open PR。治理候选已通过 [PR #30](https://github.com/mirrorshang/rwa-saas-platform/pull/30) 提交到 `main` 审阅；2026-12-09 已从 Draft 转为待审查，尚未合并；该 PR 因 main 仍停在旧基线，显示 309 个提交、2242 个变动文件，须整体验证后才能合并。PR #25～#29 仍为 Open/Draft，原目标均是 `release/v1.1-engineering-handover-20261206`。PR #21～#24 的 HEAD 是候选基线祖先；PR #8 的 HEAD 不是，必须继续保留并核查。逐项核对 PR HEAD 后，#16、#17、#20～#24、#27 共 8 个已在候选分支祖先链中；#25、#26、#28、#29 共 4 个已选择性整合必要文档，但原 PR 提交本身不是候选祖先；#2～#9、#11、#15、#18、#19 共 12 个不在候选祖先链中，必须保留并核查独有成果；#30 为当前治理候选。此分类只证明提交祖先关系，不等同于业务内容完整等价，也不能据此直接关闭 PR。本轮合并 0、关闭 0、创建 1；归档/删除分支 0；删除文件 0、移动归档文件 0。候选基线 2229 个跟踪文件；本地治理整合修改 11、增加 15，候选总数 2244。主工作区浏览器用户数据与临时文件未上传。
+PR #30 已合并。逐项用 GitHub compare 验证 #16、#17、#20～#24、#27 的 HEAD 均是现行 `main` 的祖先（behind 0）；这八个重复 PR 已注明“经 PR #30 吸收”后关闭，其中 #27 的备注明确保留“人工产品验收未完成”。#25、#26、#29 的关键文档已按 Git blob 或完整文件内容核实进入 `main`，也已注明后关闭。共关闭 11 个重复 PR，未删除源分支或 Git 历史。
 
-## 本地验证与远端未完成项
+PR #28 的永久 BUG 台账文件在 `main` 中与源文件 Git blob 相同；其 README 中关于“人工测试期间统一登记、测试结束后集中整改”的流程说明尚缺于 PR #30 合并提交，本次后续文档更新已补入，待进入 `main` 后再判断关闭。仍有 12 个非祖先历史 PR（#2～#9、#11、#15、#18、#19），均未关闭。逐项按 PR 变动文件与 `main` Git blob 核对：#3、#5、#6、#8 的 HEAD 已被归档分支 `archive/docs-before-final-handover-20261116` 包含；#2 的竞品研究及截图、#4 的早期 DEC、#7 的 C08 文档仍有原路径缺项；#9 的 V1.5 历史详细 PRD 已从 V1.5 README 保留直达链接；#11 的版本归属决策已从 ROADMAP 链接到固定提交。#15 的债权守卫/CI、#18 的 V/M UX 证据、#19 的投后安全代码与截图仍需按新旧业务口径和图片安全边界核查，不能仅凭路径差异判定已吸收或废弃。上述处置后远端还有 13 个 Open PR（含 #28），另有 PR #30 已合并。归档/删除分支 0；删除文件 0、移动归档文件 0。PR #30 基线文件树含 2244 个文件；相对三端候选基线新增 15、修改 11 个文档文件，未改业务源码。
 
-本地核对了 Tag 祖先关系、main 无独有提交、三端目录、V1.5/V2/S10 原件与来源文档 SHA。新增/修改 Markdown 的 337 个相对链接执行了路径检查，未发现断链。分类台账中 ARCHIVE 1305、KEEP 604、REVIEW 311；ARCHIVE 中 1123 项位于 `docs/V1.1/`。只按当前 Markdown 相对链接核查，发现 43 份文档对 144 个拟归档文件有 238 处引用，因此批量移动或删除前需核查链接闭包与归档副本。本轮没有业务测试或浏览器复测。
+## 远端核验与剩余事项
 
-**GitHub 最终核验未通过：**main 仍是旧 HEAD；G02 候选分支已远端核验，PR #30 已转为待审查；自动安全审核拒绝此次合并，理由是先前禁止合并指令与 G02 授权的关系未能在审核上下文中确认，当前需要产品负责人明确批准具体合并操作；ROADMAP、BUG 入口及所选 PR 文档尚未进入远端 main。完成 PR 审核、main 更新后，必须重新读取远端 main、文件、备份 SHA、PR 状态、Tag，并更新本报告的最终 HEAD、处置数量与风险。S05/R2 的原带图历史保留在本地，若需完整异地保全应使用经过批准的非公开目的地。
+已在 GitHub 重新核验 `main` 合并提交的两个父提交、三端应用目录、V1.5 四份原件、V2 原始需求池、S10 十份文件、ROADMAP、BUG 台账、三端手册、P 端产品文档及工程交接入口；远端文件树 2244 项，未截断。交接 Tag 保留并解引用到 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`。两个股权备份及 S05 文字备份远端 HEAD 未变。此前对新增/修改 Markdown 的 337 个相对链接进行了路径检查，未发现断链；本轮未运行新的业务 Build、单测或浏览器验收。
+
+分类台账中 ARCHIVE 1305、KEEP 604、REVIEW 311；ARCHIVE 中 1123 项位于 `docs/V1.1/`。只按 Markdown 相对链接核查，已有 43 份文档对 144 个拟归档文件产生 238 处引用。因此未批量移动或删除，后续须先核查链接闭包与归档副本。#2～#9、#11、#15、#18、#19 的独有历史成果仍待逐项决策。PR #27 的完整人工产品验收未完成，正式主线入库不能视作业务验收通过。S05/R2 的原带图历史仍仅本地；如需完整异地保全，须使用经过批准的非公开目的地。

@@ -1,7 +1,8 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { createRootRoute, createRoute, createRouter, RouterProvider } from '@tanstack/react-router';
+import { createRootRoute, createRoute, createRouter, RouterProvider, Outlet } from '@tanstack/react-router';
 import { App } from './site';
+import { R2App } from './issuer-r2/R2App';
 import { Home } from './pages/Home';
 import { Features } from './pages/Features';
 import { Solutions } from './pages/Solutions';
@@ -21,7 +22,17 @@ import './utilities.css';
 import './styles.scss';
 import './issuer.scss';
 
-const rootRoute = createRootRoute({ component: App });
+function RootApp() { return location.pathname.startsWith('/issuer-r2') ? <Outlet /> : <App />; }
+const rootRoute = createRootRoute({ component: RootApp });
+const r2HomeRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer-r2', component: R2App });
+const r2LoginRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer-r2/login', component: R2App });
+const r2SectionRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer-r2/$section', component: R2App });
+const r2SettingsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer-r2/settings/$tab', component: R2App });
+const r2AssetNewRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer-r2/assets/new', component: R2App });
+const r2AssetDetailRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer-r2/assets/$assetId', component: R2App });
+const r2AssetEditRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer-r2/assets/$assetId/edit', component: R2App });
+const r2InstrumentRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer-r2/assets/$assetId/instrument', component: R2App });
+const r2OfferingRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer-r2/assets/$assetId/offerings/$offeringId', component: R2App });
 const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: Home });
 const featuresRoute = createRoute({ getParentRoute: () => rootRoute, path: '/features', component: Features });
 const solutionsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/solutions', component: Solutions });
@@ -63,7 +74,7 @@ const issuerKybReviewRoute = createRoute({ getParentRoute: () => rootRoute, path
 const issuerContractRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer/contract', component: IssuerWorkspace });
 const issuerPaymentRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer/payment', component: IssuerWorkspace });
 const issuerBillingRoute = createRoute({ getParentRoute: () => rootRoute, path: '/issuer/billing', component: IssuerWorkspace });
-const routeTree = rootRoute.addChildren([homeRoute, featuresRoute, solutionsRoute, pricingRoute, investorPlatformRoute, helpRoute, contactRoute, policiesRoute, policyRoute, registerRoute, verifyRoute, loginRoute, onboardingRoute, organizationsRoute, upgradeRoute, issuerRoute, issuerNavigationShellRoute, issuerAssetsRoute, issuerAssetNewRoute, issuerAssetDetailRoute, issuerAssetEditRoute, issuerInstrumentsRoute, issuerInstrumentNewRoute, issuerInstrumentDetailRoute, issuerInstrumentEditRoute, issuerProjectNewRoute, issuerProjectDetailRoute, issuerProjectEditRoute, issuerOfferingNewRoute, issuerOfferingDetailRoute, issuerOfferingEditRoute, issuerCheckRoute, issuerSettingsRoute, issuerProfileRoute, issuerSubscriptionRoute, issuerUpgradeRoute, issuerKybRoute, issuerKybReviewRoute, issuerContractRoute, issuerPaymentRoute, issuerBillingRoute]);
+const routeTree = rootRoute.addChildren([r2HomeRoute, r2LoginRoute, r2SectionRoute, r2SettingsRoute, r2AssetNewRoute, r2AssetDetailRoute, r2AssetEditRoute, r2InstrumentRoute, r2OfferingRoute, homeRoute, featuresRoute, solutionsRoute, pricingRoute, investorPlatformRoute, helpRoute, contactRoute, policiesRoute, policyRoute, registerRoute, verifyRoute, loginRoute, onboardingRoute, organizationsRoute, upgradeRoute, issuerRoute, issuerNavigationShellRoute, issuerAssetsRoute, issuerAssetNewRoute, issuerAssetDetailRoute, issuerAssetEditRoute, issuerInstrumentsRoute, issuerInstrumentNewRoute, issuerInstrumentDetailRoute, issuerInstrumentEditRoute, issuerProjectNewRoute, issuerProjectDetailRoute, issuerProjectEditRoute, issuerOfferingNewRoute, issuerOfferingDetailRoute, issuerOfferingEditRoute, issuerCheckRoute, issuerSettingsRoute, issuerProfileRoute, issuerSubscriptionRoute, issuerUpgradeRoute, issuerKybRoute, issuerKybReviewRoute, issuerContractRoute, issuerPaymentRoute, issuerBillingRoute]);
 const router = createRouter({ routeTree });
 
 declare module '@tanstack/react-router' {

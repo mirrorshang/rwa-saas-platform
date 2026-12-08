@@ -1,0 +1,21 @@
+.r2-offering-page {
+  .r2-instrument-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .r2-asset-step { margin-top: 20px; }
+  .r2-type-switch { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 12px 0; }
+  .r2-type-switch label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .r2-type-switch input { width: 18px; height: 18px; accent-color: #0b899a; }
+  .r2-reference-list { margin: 18px 0; }
+  .r2-reference-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid rgba(144,169,199,.25); border-radius: 11px; padding: 13px 16px; margin: 8px 0; }
+  .r2-reference-row span, .r2-reference-row small, .r2-reference-row strong { display: block; }
+  .r2-reference-row small { color: #526b80; margin-top: 5px; }
+  .r2-readiness-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 22px; }
+  .r2-readiness-grid > div { border: 1px solid rgba(144,169,199,.25); border-radius: 13px; padding: 18px; overflow-wrap: anywhere; }
+  .r2-readiness-grid button { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 10px; border: 1px solid rgba(144,169,199,.25); border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+  .r2-asset-heading h2, .r2-summary-grid strong { overflow-wrap: anywhere; }
+}
+.r2-offering-preview { width: min(960px, calc(100vw - 32px)); max-width: none; max-height: min(90vh, 1000px); overflow: auto; }
+.r2-offering-preview-body { padding: 22px; }
+.r2-offering-preview-body h3, .r2-offering-preview-body h4 { margin: 22px 0 8px; }
+.r2-offering-investor-card { border: 1px solid rgba(144,169,199,.3); border-radius: 15px; padding: 22px; margin: 16px 0; background: linear-gradient(130deg,rgba(20,55,84,.9),rgba(15,95,105,.65)); color: #fff; }
+.r2-offering-investor-card h2 { margin: 8px 0; }
+@media (max-width: 680px) { .r2-offering-page .r2-readiness-grid { grid-template-columns: 1fr; } .r2-offering-preview-body { padding: 14px; } .r2-offering-preview .r2-summary-grid { grid-template-columns: 1fr; } }

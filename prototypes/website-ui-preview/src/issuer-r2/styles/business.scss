@@ -1,0 +1,66 @@
+.r2-business-stack { display:grid; gap:22px; }
+.r2-business-card { background:#fff; border:1px solid #dbe7ed; border-radius:14px; box-shadow:0 16px 45px #183f5910; padding:clamp(22px,3vw,36px); min-width:0; }
+.r2-business-card h2 { font-size:24px; margin:8px 0 10px; }
+.r2-business-card h3 { font-size:18px; margin:0 0 16px; }
+.r2-business-card p { color:#617e8e; font-size:13px; line-height:1.8; }
+.r2-card-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
+.r2-card-heading p { margin:0 0 16px; max-width:680px; }
+.r2-plan-badge,.r2-pill { display:inline-block; width:max-content; border-radius:99px; background:#e9f5f8; color:#08708e; padding:6px 10px; font-size:11px; white-space:nowrap; }
+.r2-pill.good { background:#e1f5e8; color:#207458; }
+.r2-muted { color:#6d8794!important; }
+.r2-info-banner { margin:20px 0; padding:14px 18px; border-left:3px solid #0a8eaa; background:#eff8fa; color:#245a6c!important; border-radius:4px; }
+.r2-row-actions,.r2-modal-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.r2-row-actions button:not(.r2-primary):not(.r2-secondary) { border:0; background:none; color:#087e9f; font-size:12px; padding:8px 0; }
+.r2-wallet-list { display:grid; gap:12px; margin-top:20px; }
+.r2-wallet-row { display:grid; grid-template-columns:minmax(145px,1fr) auto; gap:12px 20px; align-items:center; border:1px solid #dce8ee; border-radius:10px; padding:18px; background:#fcfefe; }
+.r2-wallet-row strong,.r2-wallet-row small { display:block; }
+.r2-wallet-row strong { font-size:14px; }
+.r2-wallet-row small { font-size:11px; color:#738e9b; margin-top:6px; }
+.r2-wallet-row > div:nth-child(2) { display:flex; gap:6px; justify-content:flex-end; }
+.r2-wallet-row code { overflow-wrap:anywhere; font-size:12px; color:#376175; }
+.r2-wallet-row .r2-row-actions { justify-content:flex-end; }
+.r2-history-row,.r2-reminders > div { display:flex; justify-content:space-between; gap:15px; padding:12px 0; border-top:1px solid #e2ebef; font-size:12px; overflow-wrap:anywhere; }
+.r2-renew-settings { display:flex; justify-content:space-between; align-items:center; gap:20px; border-top:1px solid #e2ebef; margin-top:22px; padding-top:22px; }
+.r2-renew-settings strong { font-size:13px; }
+.r2-renew-settings p { margin:6px 0; }
+.r2-switch { display:flex; align-items:center; gap:8px; white-space:nowrap; font-size:12px; }
+.r2-order-list { display:grid; gap:12px; }
+.r2-order-row { border:1px solid #dce8ee; border-radius:9px; padding:18px; display:grid; grid-template-columns:1fr auto; gap:8px; }
+.r2-order-row strong,.r2-order-row small { display:block; }
+.r2-order-row small { color:#718c9a; font-size:11px; margin-top:5px; }
+.r2-order-row p { grid-column:1/-1; margin:3px 0; }
+.r2-order-row button { grid-column:1/-1; justify-self:start; }
+.r2-entitlements { overflow:auto; border:1px solid #dce8ee; border-radius:9px; }
+.r2-entitlements table { border-collapse:collapse; width:100%; min-width:640px; font-size:12px; }
+.r2-entitlements th,.r2-entitlements td { text-align:left; vertical-align:top; padding:13px 16px; border-bottom:1px solid #e5edf1; line-height:1.6; }
+.r2-entitlements thead { background:#f0f8fa; }
+.r2-entitlements tbody th { width:25%; }
+.r2-business-modal { position:fixed; inset:0; z-index:80; background:#071a2d99; display:grid; place-items:center; padding:18px; overflow:auto; }
+.r2-business-modal.top { z-index:90; }
+.r2-business-modal > section { width:min(100%,560px); max-height:calc(100vh - 36px); overflow:auto; background:white; color:#17394d; border-radius:13px; padding:clamp(22px,4vw,34px); box-shadow:0 24px 75px #0017255c; }
+.r2-business-modal h2 { font-size:22px; margin:0 0 12px; }
+.r2-business-modal p { font-size:13px; line-height:1.7; color:#667f8d; }
+.r2-business-modal form,.r2-business-modal form label { display:grid; gap:8px; }
+.r2-business-modal form { gap:20px; }
+.r2-business-modal label { font-size:12px; font-weight:700; color:#315165; }
+.r2-business-modal input:not([type=radio]):not([type=checkbox]) { width:100%; min-height:44px; border:1px solid #c4d5dd; border-radius:7px; padding:10px 12px; color:#17394d; }
+.r2-detail-list { display:grid; gap:0; margin:22px 0; }
+.r2-detail-list div { display:grid; grid-template-columns:110px minmax(0,1fr); border-bottom:1px solid #e4edf1; padding:11px 0; gap:12px; font-size:12px; }
+.r2-detail-list dt { color:#74909e; }
+.r2-detail-list dd { margin:0; overflow-wrap:anywhere; }
+.r2-modal-actions { justify-content:flex-end; margin-top:25px; }
+.r2-danger { border:1px solid #b34439; color:white; background:#b34439; border-radius:7px; padding:0 18px; min-height:42px; }
+.r2-choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.r2-choice-grid fieldset { border:1px solid #dce8ee; border-radius:8px; padding:16px; }
+.r2-choice-grid legend { font-size:12px; font-weight:700; }
+.r2-choice-grid label { display:flex; align-items:center; gap:8px; margin:10px 0; }
+.r2-mock-drawer section label:not(.r2-check) { display:block; font-size:11px; margin:10px 0; }
+.r2-mock-drawer section label select { margin-top:6px; }
+.r2-mock-drawer section .r2-check { margin:10px 0; font-size:11px; }
+.r2-file-preview-overlay { position:fixed; inset:0; z-index:1100; background:#06182bd9; padding:20px; display:grid; place-items:center; }
+.r2-file-preview-panel { background:#fff; width:min(960px,100%); height:min(90vh,850px); display:flex; flex-direction:column; border-radius:10px; overflow:hidden; }
+.r2-file-preview-panel header { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; gap:15px; color:#17394d; border-bottom:1px solid #dce8ee; }
+.r2-file-preview-panel strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.r2-file-preview-panel button { border:1px solid #a9cad6; background:white; color:#087e9f; padding:8px 12px; border-radius:6px; white-space:nowrap; cursor:pointer; }
+.r2-file-preview-panel iframe,.r2-file-preview-panel img { flex:1; width:100%; min-height:0; border:0; object-fit:contain; }
+@media(max-width:700px) { .r2-card-heading,.r2-renew-settings { flex-direction:column; } .r2-wallet-row { grid-template-columns:1fr; } .r2-wallet-row code { font-size:11px; } .r2-wallet-row > div:nth-child(2),.r2-wallet-row .r2-row-actions { justify-content:flex-start; } .r2-choice-grid { grid-template-columns:1fr; } .r2-content { padding-bottom:100px; } .r2-file-preview-overlay { padding:0; } .r2-file-preview-panel { height:100vh; border-radius:0; } }

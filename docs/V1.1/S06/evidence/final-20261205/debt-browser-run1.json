@@ -1,0 +1,64 @@
+{
+  "issuerHead": "95fb0ce2ee0c7beead55a1ce96d16ed0d7e384f6",
+  "vmHead": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+  "started": "2026-12-05T10:27:36.311Z",
+  "precondition": "Imported published offering and delivered orders; all post-investment facts created below by formal pages.",
+  "actions": [
+    {
+      "name": "debt-schedule",
+      "url": "/revenue",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n存续管理\n帮助\n消息\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n已结束\n债权\nS06A Dubai Debt B 首期\n\n每月付息 · 到期一次还本金\n\n存续进度\n68%\n查看存续详情\n住宅租金上报\n上报编号\tOFFERING／周期\tRECORD DATE\t可分配净额\t证明\t状态／下一步\n暂无住宅租金上报\n\n先上传实际租金收入证明并上报本期可分配净额。\n\n债权月度付息计划 · Actual/365 Fixed\n\nOFF-3001 · S06A Dubai Debt B 首期 · 当前：固定计划 DSC-OFF-3001，12 期；下一步：按应付日固定快照并创建月息批次\n\n周期／计息天数\t应付日／RECORD DATE\t应付利息\t快照\t批次／支付\t下一步\n2026-12 · 31 天\t2027-01-01\nRecord Date 2026-12-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-01 · 31 天\t2027-02-01\nRecord Date 2027-01-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-02 · 28 天\t2027-03-01\nRecord Date 2027-02-28\n\t3,682.191781 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-03 · 31 天\t2027-04-01\nRecord Date 2027-03-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-04 · 30 天\t2027-05-01\nRecord Date 2027-04-30\n\t3,945.205479 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-05 · 31 天\t2027-06-01\nRecord Date 2027-05-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-06 · 30 天\t2027-07-01\nRecord Date 2027-06-30\n\t3,945.205479 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-07 · 31 天\t2027-08-01\nRecord Date 2027-07-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-08 · 31 天\t2027-09-01\nRecord Date 2027-08-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-09 · 30 天\t2027-10-01\nRecord Date 2027-09-30\n\t3,945.205479 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-10 · 31 天\t2027-11-01\nRecord Date 2027-10-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-11 · 30 天\t2027-12-01\nRecord Date 2027-11-30\n\t3,945.205479 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n债权付息计划已生成；每期应付事件可查询",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "name": "debt-failure",
+      "url": "/v/dubai-debt-b/investments/returns/joint-claim%3ADST-1001%3AHOL-3002",
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n请登录查看分配记录\n\n请确认当前账户和记录归属。\n\n前往登录\nDubai Debt B LLC\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "formal page generated 12 Actual/365 events total 48000",
+      "pass": true
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked."
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "path": "/css2",
+      "error": "csp"
+    },
+    {
+      "path": "/css2",
+      "error": "csp"
+    },
+    {
+      "path": "/css2",
+      "error": "csp"
+    }
+  ],
+  "httpErrors": [
+    {
+      "path": "/favicon.png",
+      "status": 404
+    }
+  ],
+  "status": "FAIL",
+  "failure": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '领取收益', exact: true })\u001b[22m\n\n    at D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure\\docs\\V1.1\\S06\\evidence\\final-20261205\\debt-browser.mjs:91:25",
+  "chrome": "158.0.8127.108",
+  "finished": "2026-12-05T10:27:51.467Z"
+}

@@ -1,0 +1,58 @@
+{
+  "sourceHashes": [
+    "895fa803f79f79dcbed3606d5ab5e8a1dd61fb66aa5338a1d39c06d40371efca",
+    "21ed7097c1c5b1d81d7277f74c58b405f603ea44b08f11720f89ea990210f5c0"
+  ],
+  "fixtureNote": "M Listing approval changed only in CDP response",
+  "intercepted": 7,
+  "log": [
+    {
+      "at": "2026-11-29T05:44:47.204Z",
+      "fixture": "Issuer export with browser-only M Listing approval",
+      "sources": [
+        "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\F01-residential-net-rent\\published-offering-v1.1.json",
+        "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\F02-debt-dual-return\\published-debt-v1.1.json"
+      ],
+      "sha256": [
+        "895fa803f79f79dcbed3606d5ab5e8a1dd61fb66aa5338a1d39c06d40371efca",
+        "21ed7097c1c5b1d81d7277f74c58b405f603ea44b08f11720f89ea990210f5c0"
+      ],
+      "offeringIds": [
+        "OFF-3001",
+        "OFF-3002"
+      ]
+    },
+    {
+      "at": "2026-11-29T05:44:52.199Z",
+      "name": "01-v-detail-1440",
+      "url": "/v/galaxy-assets/opportunities/galaxy-assets--OFF-3002",
+      "checks": {
+        "title": true,
+        "fixed": true,
+        "expectedRange": true,
+        "monthly": true
+      },
+      "returnExcerpt": "权\n投资者取得的权益\n债权\n最低认购额\n1,000.00 U\n核心投资回报指标\n发行方预期年化回报率 8–10% · 非承诺\n\n以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。\n\n资产概览\n权益与收益\n发行与认购\n发行企业\n法律文件与风险\n资产概览\n\n单笔企业借款债权示例，投资者债权条款以对应协议为准\n\n资产类别\n单笔企业借款债权\n所在地区\n中国北京市朝阳区\n底层资产版本：Asset v1\n投资者权益与收益安排\n\n您取得的权",
+      "overflow": 0,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\F02-debt-dual-return\\01-v-detail-1440.png",
+      "intercepted": 5
+    },
+    {
+      "at": "2026-11-29T05:44:53.026Z",
+      "name": "02-m-detail-1440",
+      "url": "/m/opportunities/galaxy-assets--OFF-3002",
+      "checks": {
+        "title": false,
+        "fixed": false,
+        "expectedRange": false,
+        "monthly": false
+      },
+      "returnExcerpt": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n页面或资产不可访问\n\n链接无效，或当前渠道未获准公开此内容。\n\n浏览投资机会\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n当前项目、企业与交易记录为示例资料，尚不提供真实发行或交易服务；图片仅作示意，不构成投资建议或收益承诺。",
+      "overflow": 0,
+      "consoleErrors": [],
+      "screenshot": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-vm\\docs\\V1.1\\evidence\\F02-debt-dual-return\\02-m-detail-1440.png",
+      "intercepted": 6
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+✔ new residential amounts preserve explicit currencies without conversion or location inference (245.5182ms)
+✔ zero and missing net rent differ; missing does not inherit contract rent (1.0526ms)
+✔ historical CNY fields retain their exact CNY meaning (1.4729ms)
+✔ KYB cannot skip mandatory steps by jumping to confirmation (12.6267ms)
+✔ KYB repeated submissions preserve original application and reviewed company data (1.1556ms)
+✔ 损坏 JSON 保留原字节且不写入或删除 (11.6927ms)
+✔ 关键集合缺失被隔离，不静默清空订单 (1.9633ms)
+✔ 旧 v3 迁移、重复装载均保留 ID、文件和唯一 Project (3.474ms)
+✔ 优先读取 v4，v4 损坏时不退回旧数据并覆写 (0.5675ms)
+✔ 写入失败保留原有 v4 字节，调用方可阻断后续写入 (0.8408ms)
+✔ 多标签页写入版本冲突时不覆盖较新的记录 (0.5019ms)
+✔ 重复 ID 与断裂引用必须隔离 (0.7935ms)
+✔ Offering 与 Project 的权益版本不一致时停止迁移 (0.6746ms)
+✔ 资产编号冲突被隔离，不生成替代编号覆盖旧记录 (0.8256ms)
+✔ 上游资料重新检查后，内部 Project 状态随之更新 (0.6174ms)
+✔ 损坏的集合成员被隔离而不会令页面初始化崩溃 (0.5202ms)
+✔ 损坏的钱包状态被隔离，确认按钮不会因非字符串状态崩溃 (0.4408ms)
+✔ 正式应用现有四种演示场景仍可迁移且保留业务记录 (13.3107ms)
+✔ 重复确认幂等，确认快照与容量保持一致 (4.8606ms)
+✔ 已确认条款被静默改写时，重新载入会隔离冲突 (1.4776ms)
+✔ 不同 Offering 共享容量时拒绝超额且失败不留预留 (2.1052ms)
+✔ Offering 版本冲突和上游版本冲突均不确认 (3.8766ms)
+✔ Actual/365 Fixed 按实际 31 天计算，年分母固定 365 (4.6464ms)
+✔ 到期后的正常月息为零 (0.5586ms)
+✔ 七组真实条件通过且每组给出返回入口 (160.0489ms)
+✔ KYB、版本、文件、钱包和环境异常分别阻断 (12.6786ms)
+✔ 过期 Standard 和缺失核心协议阻断发行准备 (1.6596ms)
+✔ 认购日期按 UTC+8，而非 UTC 自然日 (1.1004ms)
+✔ 声明、唯一任务、唯一发布快照和认购时间窗口 (4.2513ms)
+✔ Unknown 查询原任务，失败不发布且不得创建第二任务 (4.3802ms)
+✔ 提交后关键资料变化时原任务不得执行或核验发布 (2.5853ms)
+✔ 即使版本号未变，已确认的资产和权益条款内容变化也需阻断 (6.8291ms)
+✔ 旧 v4 记录补充模块 02 集合但不删除原数据 (6.0592ms)
+✔ 损坏或重复的执行记录隔离并保留原始字节 (2.3421ms)
+✔ Sandbox 投资者、KYC 和订单逐步生成，报价和容量固定 (144.2584ms)
+✔ Unknown 支付须查询原意图；付款、配售、登记、交付各有独立记录 (7.3391ms)
+✔ Record Date 固定快照且本地旧版本安全补齐新集合 (16.6988ms)
+✔ 失败支付可用新意图重试，Unknown 只能核对原意图 (3.8836ms)
+✔ 未确认 Offering 引用的权益可修正，确认快照后的权益不可覆盖 (0.6773ms)
+✔ 损坏的配售和快照数据隔离并保留原始字节 (4.1143ms)
+✔ 住宅租金按固定快照形成 1000 U 和 500/300/200 U (6.8082ms)
+✔ 按批次选择 Claim 后保留金额与快照，不能误走直接支付 (2.2044ms)
+✔ AED 租金保留原币并仅按明确输入的测试依据换算，缺币种不推断 (1.2914ms)
+✔ 六位小数与尾差之和严格等于净额 (79.5713ms)
+✔ 租金批次确认前重新核对报告与固定名册 (1.8421ms)
+✔ 逐笔模拟支付区分部分成功、Unknown、失败与最终到账且防重 (1.3759ms)
+✔ 旧 v4 补齐租金与支付集合；损坏的新记录隔离 (6.4489ms)
+✔ Actual/365 Fixed 固定 24 期；首期 31 天、到期后不再计息 (51.6306ms)
+✔ 所有月息和本金独立支付；本金不计收益，名册与 Token 处置后才能完成 (36.4074ms)
+✔ 未付款、Unknown、引用篡改不能推进债权批次和清偿 (2.763ms)
+✖ 旧状态安全补齐债权集合，损坏计划保留原始字节 (4.595ms)
+✔ 债权重复事件、批次和清偿引用在装载前隔离 (2.5431ms)
+✔ 正式应用按钮可创建住宅和债权并走到各自发行准备 (1918.0389ms)
+✔ only an explicit loopback session enables joint state (2.4372ms)
+✔ independent Issuer results follow the original KYB application, plan and wallet requests (3.322ms)
+✔ Issuer adverse outcomes do not forge approvals or completed wallets (0.9656ms)
+✔ independent scan changes only the original pending file, retaining the asset draft (0.9781ms)
+✔ original issuance task accepts processing, Unknown query and one published result (55.6117ms)
+✔ published DTO and sale capacity are exported from Issuer state, not fixture values (7.2565ms)
+✔ M application is idempotent and bound to an immutable publication ID (2.9996ms)
+✔ V order enters Issuer only through guarded investor, order, payment and holder transitions (8.7373ms)
+✔ S06-B original 400000 and partial issuance 200000 never normalize to full principal (41.2272ms)
+✔ S06-B partial interest uses authorized denominator and preserves six decimals (3.4604ms)
+✔ S06-B transfer before/after Record Date conserves seller and buyer entitlement (4.7068ms)
+✔ S06-B native post-date delivery is absent from historical tokens; frozen snapshot survives reload (8.1384ms)
+✔ S06-B missing events, mapping, unknown changes and over-allocation fail closed (12.4054ms)
+✔ S06-B old overpaid preview rejected at confirm/funding/Claim/push and tampered paid status cannot repay (6.5867ms)
+✔ S06-B principal Claim resolves original Unknown once; token changes after Record Date retain entitlement (4.0638ms)
+✔ S06-B 12 interest periods 48000, two principals 200000, settlement and two disposals (12.7407ms)
+✔ S06-B discounted subscription does not alter contractual principal (2.1633ms)
+✔ S06-B original sole 400000 holder transfers 200000 to a newly registered holder (2.4237ms)
+✔ storage flag and query cannot enable test mode without an isolated host capability (2.7974ms)
+✔ 无预期回报可披露；未公开或未版本化文件阻断确认 (12.6844ms)
+✔ 预期回报数值、依据及改价失效均阻断确认 (0.8238ms)
+✔ 预期年化允许有依据的零和负值，缺值与无效区间仍拒绝 (0.5656ms)
+✔ 公开 DTO 只含授权字段与文件，且冻结后不随原对象变化 (8.4836ms)
+✔ 六类资产模板公开字段取白名单且未经授权不外泄 (0.9969ms)
+✔ 六类资产重要估值、经营、租金和债权字段仅按逐项授权展示 (1.1755ms)
+✔ Offering 确认二次复核 V1.1 权益、公开文件和回报，并冻结快照 (3.8716ms)
+✔ 新版普通股不以收益参与比例或到期日代替股权条款 (9.4686ms)
+✔ 债权仍须有效投资者本金、利率、计息与精准映射 (0.7591ms)
+✔ 已有 SPV 缺法律主体或证明时不能 Ready (0.749ms)
+✔ 旧权益记录保留原校验语义且不推断新版股权字段 (4.3108ms)
+✔ 新版数值映射须由已确认授权量生成，手工矛盾和更换文件不能 Ready (1.3187ms)
+✔ 固定期限股权须有有效到期日，SPV 角色须与法律主体一致 (1.2243ms)
+✔ one SPV can hold asset and issue rights; invalid multi-role records cannot become Ready (3.1ms)
+✔ 日期控件写入非 ISO 值时不得进入 Ready (0.4983ms)
+ℹ tests 87
+ℹ suites 0
+ℹ pass 86
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3495.7883
+
+✖ failing tests:
+
+test at src\issuerModule05.test.mjs:110:1
+✖ 旧状态安全补齐债权集合，损坏计划保留原始字节 (4.595ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'blocked' !== 'v4'
+  
+      at TestContext.<anonymous> (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s06b-principal-record-date-fix/apps/issuer/src/issuerModule05.test.mjs:115:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'blocked',
+    expected: 'v4',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

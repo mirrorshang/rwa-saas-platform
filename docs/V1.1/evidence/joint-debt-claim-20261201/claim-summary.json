@@ -1,0 +1,201 @@
+{
+  "scenario": "debt-issuer-v-m-interest-and-principal-claim",
+  "runAt": "2026-12-01",
+  "browser": "Chrome headless 1440",
+  "publicationId": "PUB-OFF-3001",
+  "offeringId": "OFF-3001",
+  "publicDtoSha256": "1ce202a0ef0eb3a22e7b3696c31d139387b7ad9dfbc51dce90a7763aecdadcd5",
+  "orders": {
+    "stage": "debt-two-channel-orders",
+    "vOrderId": "ORD-3001",
+    "mOrderId": "ORD-3002",
+    "holders": [
+      {
+        "id": "HOL-3001",
+        "orderId": "ORD-3001",
+        "tokens": 2000,
+        "rights": 200000
+      },
+      {
+        "id": "HOL-3002",
+        "orderId": "ORD-3002",
+        "tokens": 2000,
+        "rights": 200000
+      }
+    ]
+  },
+  "schedule": {
+    "stage": "debt-fixed-interest-schedule",
+    "scheduleId": "DSC-OFF-3001",
+    "principal": 400000,
+    "annualRate": 12,
+    "firstEvent": {
+      "id": "DIE-OFF-3001-2026-12",
+      "scheduleId": "DSC-OFF-3001",
+      "offeringId": "OFF-3001",
+      "period": "2026-12",
+      "accrualFrom": "2026-12-01",
+      "accrualTo": "2027-01-01",
+      "recordDate": "2026-12-31",
+      "dueDate": "2027-01-01",
+      "days": 31,
+      "amount": 4076.712329,
+      "environment": "Sandbox"
+    },
+    "count": 12
+  },
+  "interest": {
+    "stage": "debt-interest-claim-funded",
+    "batchId": "DST-1001",
+    "vAmountU": 2038.356165,
+    "mAmountU": 2038.356164
+  },
+  "principal": {
+    "stage": "debt-principal-claim-funded",
+    "batchId": "DST-1002",
+    "principalBasisId": "DSC-OFF-3001",
+    "amountU": 200000
+  },
+  "result": {
+    "stage": "debt-claim-browser-complete",
+    "interestBatchId": "DST-1001",
+    "principalBatchId": "DST-1002",
+    "interestPayments": [
+      {
+        "id": "DPA-3001",
+        "amount": 2038.356165,
+        "status": "已支付"
+      },
+      {
+        "id": "DPA-3002",
+        "amount": 2038.356164,
+        "status": "已支付"
+      }
+    ],
+    "principalPayments": [
+      {
+        "id": "DPA-3003",
+        "amount": 200000,
+        "status": "已支付"
+      },
+      {
+        "id": "DPA-3004",
+        "amount": 200000,
+        "status": "已支付"
+      }
+    ],
+    "incomes": 2,
+    "consoleErrors": []
+  },
+  "pageCount": 10,
+  "allPagesInFullRun": 30,
+  "allPageConsoleErrors": [],
+  "allPageOverflowCount": 0,
+  "errors": [],
+  "pages": [
+    {
+      "name": "30-debt-interest-claim-funded",
+      "url": "/issuer?test=1",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n初始状态 · 2026/12/1\n早上好，Dubai Debt B LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n切换场景\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n1\n共 1 个发行期次\n已确认到账\n40",
+      "consoleErrors": [],
+      "file": "30-debt-interest-claim-funded.png"
+    },
+    {
+      "name": "31-v-interest-claimable",
+      "url": "/v/dubai-debt-b/investments/returns/joint-claim%3ADST-1001%3AHOL-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Business Bay 固定利率债权首期\n\n债权利息\n\n可领取\n\n分配金额\n权益类型\n债权\n收益期间\n2026-12\n权益登记基准日\n2026-12-31\n应付日或计划日\n待核实\n毛额\n2,038.356165 U\n扣项\n0.00 U\n净应付\n2,038.356165 U\n已备付\n2,038.356165 U\n可领取\n2,038.36 U\n已支付\n0.00 U\n未支付\n2,038.36 U\n支付方",
+      "consoleErrors": [],
+      "file": "31-v-interest-claimable.png"
+    },
+    {
+      "name": "32-v-interest-paid",
+      "url": "/v/dubai-debt-b/investments/returns/joint-claim%3ADST-1001%3AHOL-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Business Bay 固定利率债权首期\n\n债权利息\n\n已支付\n\n分配金额\n权益类型\n债权\n收益期间\n2026-12\n权益登记基准日\n2026-12-31\n应付日或计划日\n待核实\n毛额\n2,038.356165 U\n扣项\n0.00 U\n净应付\n2,038.356165 U\n已备付\n2,038.356165 U\n可领取\n0.00 U\n已支付\n2,038.356165 U\n未支付\n0.00 U\n支付方",
+      "consoleErrors": [],
+      "file": "32-v-interest-paid.png"
+    },
+    {
+      "name": "33-m-interest-claimable",
+      "url": "/m/investments/returns/joint-claim%3ADST-1001%3AHOL-3002",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Business Bay 固定利率债权首期\n\n债权利息\n\n可领取\n\n分配金额\n权益类型\n债权\n收益期间\n2026-12\n权益登记基准日\n2026-12-31\n应付日或计划日\n待核实\n毛额\n2,038.356164 U\n扣项\n0.00 U\n净应付\n2,038.356164 U\n已备付\n2,038.356164 U\n可领取\n2,038.36 U\n已支付\n0.00 U\n未支付\n2,038.36 U\n支付方式\n投资者领取\n",
+      "consoleErrors": [],
+      "file": "33-m-interest-claimable.png"
+    },
+    {
+      "name": "34-debt-principal-claim-preview",
+      "url": "/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n 演示环境 · 非生产\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态\t资金执行\tTOKEN 处置\n\nDubai ",
+      "consoleErrors": [],
+      "file": "34-debt-principal-claim-preview.png"
+    },
+    {
+      "name": "35-debt-principal-claim-funded",
+      "url": "/issuer?test=1",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [
+        "控制台"
+      ],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n演示控制台\n初始状态\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n初始状态 · 2026/12/1\n早上好，Dubai Debt B LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n切换场景\n新建 Offering\n资产总数\n1\n1 项已 Ready · 100%\n进行中 Offering\n0\n共 1 个发行期次\n已确认到账\n40",
+      "consoleErrors": [],
+      "file": "35-debt-principal-claim-funded.png"
+    },
+    {
+      "name": "36-v-principal-claimable",
+      "url": "/v/dubai-debt-b/investments/returns/joint-claim%3ADST-1002%3AHOL-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Business Bay 固定利率债权首期\n\n债权本金偿还\n\n可领取\n\n分配金额\n权益类型\n债权\n收益期间\n2027-12\n权益登记基准日\n2027-12-01\n应付日或计划日\n待核实\n毛额\n200,000.00 U\n扣项\n0.00 U\n净应付\n200,000.00 U\n已备付\n200,000.00 U\n可领取\n200,000.00 U\n已支付\n0.00 U\n未支付\n200,000.00 U\n支付方",
+      "consoleErrors": [],
+      "file": "36-v-principal-claimable.png"
+    },
+    {
+      "name": "37-v-principal-paid",
+      "url": "/v/dubai-debt-b/investments/returns/joint-claim%3ADST-1002%3AHOL-3001",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "D\nDubai Debt B LLC\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Business Bay 固定利率债权首期\n\n债权本金偿还\n\n已支付\n\n分配金额\n权益类型\n债权\n收益期间\n2027-12\n权益登记基准日\n2027-12-01\n应付日或计划日\n待核实\n毛额\n200,000.00 U\n扣项\n0.00 U\n净应付\n200,000.00 U\n已备付\n200,000.00 U\n可领取\n0.00 U\n已支付\n200,000.00 U\n未支付\n0.00 U\n支付方式\n投资者领",
+      "consoleErrors": [],
+      "file": "37-v-principal-paid.png"
+    },
+    {
+      "name": "38-m-principal-claimable",
+      "url": "/m/investments/returns/joint-claim%3ADST-1002%3AHOL-3002",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Business Bay 固定利率债权首期\n\n债权本金偿还\n\n可领取\n\n分配金额\n权益类型\n债权\n收益期间\n2027-12\n权益登记基准日\n2027-12-01\n应付日或计划日\n待核实\n毛额\n200,000.00 U\n扣项\n0.00 U\n净应付\n200,000.00 U\n已备付\n200,000.00 U\n可领取\n200,000.00 U\n已支付\n0.00 U\n未支付\n200,000.00 U\n支付方式\n投资者领取\n",
+      "consoleErrors": [],
+      "file": "38-m-principal-claimable.png"
+    },
+    {
+      "name": "39-m-principal-paid",
+      "url": "/m/investments/returns/joint-claim%3ADST-1002%3AHOL-3002",
+      "title": "RWA 投资机会 · 演示原型",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n我的账户\n产品预览环境 · 账户、交易与收益记录仅供流程验证，真实服务尚未开放。\n收益与本金\n/\n分配详情\n\nDubai Business Bay 固定利率债权首期\n\n债权本金偿还\n\n已支付\n\n分配金额\n权益类型\n债权\n收益期间\n2027-12\n权益登记基准日\n2027-12-01\n应付日或计划日\n待核实\n毛额\n200,000.00 U\n扣项\n0.00 U\n净应付\n200,000.00 U\n已备付\n200,000.00 U\n可领取\n0.00 U\n已支付\n200,000.00 U\n未支付\n0.00 U\n支付方式\n投资者领取\n\n利息依据有",
+      "consoleErrors": [],
+      "file": "39-m-principal-paid.png"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06-cross-platform-closure-audit",
+    "head": "045f72d5711d5f4ba33a9b49d67b23d5f381b160",
+    "status": [],
+    "branch": "codex/s06-cross-platform-closure-audit"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06a-debt-closure-remediation",
+    "head": "be5338b32b508fca1163ec554e950d29d0b2bc62",
+    "status": [],
+    "branch": "codex/s06a-debt-closure-remediation"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s02-s03-issuer",
+    "head": "8a7684cb4851e8526e86943d18e0b89845465ca1",
+    "status": [],
+    "branch": "codex/s02-s03-issuer"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s02-s03-vm",
+    "head": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+    "status": [],
+    "branch": "codex/s02-s03-vm"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s04-issuer-audit",
+    "head": "3be5f0e3602c3aafeb5b62160338dbc1a26418d0",
+    "status": [],
+    "branch": "codex/s04-issuer-audit"
+  },
+  {
+    "path": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s04a-issuer-fix",
+    "head": "9194fec4b081cb46899aae167796810e5f690220",
+    "status": [],
+    "branch": "codex/s04a-issuer-fix"
+  },
+  {
+    "path": "C:/Users/82623/.codex/worktrees/s05-vm-audit/RWA SAAS",
+    "head": "91b2a94d31c91561293e4cb98c91d6a509438204",
+    "status": [
+      "?? .audit-build/"
+    ],
+    "branch": "codex/s05-vm-full-browser-audit"
+  }
+]

@@ -1,0 +1,105 @@
+[
+  {
+    "test": "scan-ready",
+    "statuses": [
+      [
+        [
+          "AUD-F1",
+          "可引用"
+        ],
+        [
+          "AUD-F2",
+          "待扫描"
+        ]
+      ],
+      [
+        [
+          "AUD-F3",
+          "待扫描"
+        ]
+      ]
+    ],
+    "assetStatuses": [
+      "Draft",
+      "Draft"
+    ],
+    "replayChanges": false
+  },
+  {
+    "test": "scan-failed",
+    "statuses": [
+      [
+        [
+          "AUD-F1",
+          "失败"
+        ],
+        [
+          "AUD-F2",
+          "待扫描"
+        ]
+      ],
+      [
+        [
+          "AUD-F3",
+          "待扫描"
+        ]
+      ]
+    ],
+    "assetStatuses": [
+      "Draft",
+      "Draft"
+    ],
+    "replayChanges": false
+  },
+  {
+    "test": "scan-unknown",
+    "statuses": [
+      [
+        [
+          "AUD-F1",
+          "待扫描"
+        ],
+        [
+          "AUD-F2",
+          "待扫描"
+        ]
+      ],
+      [
+        [
+          "AUD-F3",
+          "待扫描"
+        ]
+      ]
+    ],
+    "assetStatuses": [
+      "Draft",
+      "Draft"
+    ],
+    "replayChanges": false
+  },
+  {
+    "test": "duplicate-file-id",
+    "ignored": true
+  },
+  {
+    "test": "missing-fixed-principal",
+    "result": "债权须已 Sandbox 发布，且固定条款为每月付息、到期一次还本及 Actual/365 Fixed"
+  },
+  {
+    "test": "claim-failed-and-repeat",
+    "requestAccepted": true,
+    "duplicate": false,
+    "failedState": "failed",
+    "retry": false,
+    "successAfterFailure": false
+  },
+  {
+    "test": "already-settled-holder-new-claim",
+    "acceptedAfterSettlement": true,
+    "note": "Synthetic original paid obligations were reset; request checks snapshot and unpaid line, not current settled registry. Normal original paid record remains blocked (ledger-analysis repeated)."
+  },
+  {
+    "test": "principal-unknown-different-intent",
+    "changed": false
+  }
+]

@@ -1,0 +1,164 @@
+{
+  "sourceCommit": "0fde6b2c49fed99b0570558df98635927b029036",
+  "base": "1ca22497202cdbf048ca4fa8bb65622bd94467b7",
+  "vmBase": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+  "capturedAt": "2026-12-04T16:51:07.052Z",
+  "source": [
+    {
+      "file": "apps/issuer/src/App.tsx",
+      "sha256": "e0803c4e302df3e407a48549c26c368cfbeeef2f0691aa42e8efdf48012a10e3"
+    },
+    {
+      "file": "apps/issuer/src/data.ts",
+      "sha256": "8b89be482a3c97b730629763c3c1038684786a6ddb71bb865636b59696c3286a"
+    },
+    {
+      "file": "apps/issuer/src/issuerModule01.ts",
+      "sha256": "a41b4085f0002f72915f716a95784ca2e26f4531bb17beed6170a0ea1cce6a03"
+    },
+    {
+      "file": "apps/issuer/src/issuerModule03.ts",
+      "sha256": "6c9d92394e9c94d896de7e84a596468f7d3d35214e6c8a835ea8615f37908ffe"
+    },
+    {
+      "file": "apps/issuer/src/issuerModule04.ts",
+      "sha256": "948e407518cc723e3d955f94c0b9d0ff7bfdf8433eb8d3a1cb00b0921f673081"
+    },
+    {
+      "file": "apps/issuer/src/issuerModule05.ts",
+      "sha256": "04eb9b3400463884e6b1bd29a6925b8351d5ad19248c272fc87023a85a3e479c"
+    },
+    {
+      "file": "apps/issuer/src/holderHistory.ts",
+      "sha256": "5da096c20a987eef7c245f6e0eb46e161897345306571cfcb30e80011deb4420"
+    },
+    {
+      "file": "apps/issuer/src/debtEntitlements.ts",
+      "sha256": "028362caeb748ce5d30150fe0f4a1b22ff869393d65438af63ff81d16ee36836"
+    },
+    {
+      "file": "apps/issuer/src/s06bSafety.test.mjs",
+      "sha256": "607667e5dc90f09c4e5e37a32019b021d3b3544947067ce174a1c50dd957cefa"
+    },
+    {
+      "file": "apps/issuer/src/issuerModule05.test.mjs",
+      "sha256": "14e922b15dabaf645847072adc4458a455b7482e79bb07c39f27d652a2f03398"
+    },
+    {
+      "file": "apps/issuer/src/issuerPage.test.mjs",
+      "sha256": "7b887f771331e0003674f146d6eec57b3733dfe18a357c49283f8b3f12b83e32"
+    }
+  ],
+  "build": [
+    {
+      "file": "apps\\issuer\\dist\\.gitattributes",
+      "sha256": "c0a10a0cb7bf226c4000b7d59a11fe3ea680bcc7d628203529e93837b660aa5c"
+    },
+    {
+      "file": "apps\\issuer\\dist\\assets\\index-D3dItVKA.css",
+      "sha256": "e0fa8edaed12e0757a0792572c53af2254aeed39c363e2050978eb891d8e5846"
+    },
+    {
+      "file": "apps\\issuer\\dist\\assets\\index-DUQenP91.js",
+      "sha256": "2283d9c78244ff8fb1d96f59b0d3fe1cd3e3fba4e75c5619cd72a534bca3b335"
+    },
+    {
+      "file": "apps\\issuer\\dist\\favicon.png",
+      "sha256": "e83dfb12d209c2da1390e424398f81e745992339073f7e6ef38ae8b5aea1b522"
+    },
+    {
+      "file": "apps\\issuer\\dist\\index.html",
+      "sha256": "2c36d7778400d063c4c5fb4328dacd8e811d1c3e7bedccbc569afa1de6b18afd"
+    },
+    {
+      "file": "apps\\issuer\\dist\\robots.txt",
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "S06B-01-partial-principal-preview.png",
+      "sha256": "7a00ac674a31b86332b6a6459b277ada03702a51b0e0be4aebbd2211e6637ac7"
+    },
+    {
+      "file": "S06B-02-partial-principal-confirmed.png",
+      "sha256": "39eb59799c3e3b8ef3bf96db795bcd485fd245475d19fa364283f737647ebe37"
+    },
+    {
+      "file": "S06B-03-historical-late-delivery-excluded.png",
+      "sha256": "9c676002e0ac8e53ceba91042fbb3e4e7b97fa5c9c6bc5d8ae8d78bc1563c7b6"
+    },
+    {
+      "file": "S06B-04-partial-principal-confirmed-final.png",
+      "sha256": "2b1744d5d7293f85b89df8a4de80abbf8d50643f4bafce05bd6e09f8cd6ba514"
+    },
+    {
+      "file": "S06B-05-template-same-type-retained.png",
+      "sha256": "239c61ef3c665da6cb9597a5704c1b0f7be9ff51908f9ab4faec84845bd64c9a"
+    },
+    {
+      "file": "S06B-06-template-reopened-debt-restored.png",
+      "sha256": "7f0c5ce99615a55c71864b52ae1316938902b0878b0f947bf024e64b730408ac"
+    },
+    {
+      "file": "S06B-07-template-ready.png",
+      "sha256": "4ca107615595debccda406bc0b89cd0cd6e9625fe001ebd9c9db4692d194c37c"
+    },
+    {
+      "file": "S06B-08-formal-disposal-preview.png",
+      "sha256": "7073a96aec2dee78c892d81393053b86d7f9609387a42bf1788a02c66bb4fd47"
+    },
+    {
+      "file": "S06B-09-formal-disposal-result.png",
+      "sha256": "0a3deedcf173f451fcce84d859dde5afd1cf70b1101c77700f3e89c17e01a941"
+    },
+    {
+      "file": "S06B-10-formal-debt-completed.png",
+      "sha256": "1903ca3c0b31d49c29d843563e6ce6c90b66aa9e09d88878cbef95389691149f"
+    },
+    {
+      "file": "S06B-11-token-operation-history.png",
+      "sha256": "d69a8a4e07a253d19b96136f6a44724c6250c21516dfebb405968aba12759ec0"
+    },
+    {
+      "file": "S06B-12-repeat-disposal-disabled.png",
+      "sha256": "0ddeefb79a5895cb0fd8e6ae37018dd31d2d531a1391f0911843026720e683e2"
+    },
+    {
+      "file": "S06B-13-partial-sale-principal.png",
+      "sha256": "33ed091d0fbc1439ae527e0408e6acc2c6f2758e0c3f993d94fe92dbbccc9e3d"
+    },
+    {
+      "file": "S06B-14-historical-reload-frozen.png",
+      "sha256": "be21063e788229bc3f92325e759d1ad08d45d76e9a54f61b54adea2ccfab4158"
+    },
+    {
+      "file": "S06B-15-transfer-principal-confirmed.png",
+      "sha256": "602b74340db2276ff5b74e4c89ca37e4ac177052c31ce73061e97ac4acddae0d"
+    },
+    {
+      "file": "S06B-16-template-equity-draft.png",
+      "sha256": "eb7d0390f88eae0360572ef28e82a9e57b9e3f520780de6d81ba1287b7f37245"
+    },
+    {
+      "file": "S06B-17-holder-history-preserved.png",
+      "sha256": "f51015dc26e0e8f1c13f0669c4585d9e409c4a98214c3d9f732d0db399a3a5c2"
+    },
+    {
+      "file": "S06B-18-transferee-disposal-preview.png",
+      "sha256": "7073a96aec2dee78c892d81393053b86d7f9609387a42bf1788a02c66bb4fd47"
+    },
+    {
+      "file": "S06B-19-transferee-disposal-reloaded.png",
+      "sha256": "0ddeefb79a5895cb0fd8e6ae37018dd31d2d531a1391f0911843026720e683e2"
+    },
+    {
+      "file": "S06B-20-full-transfer-disposal-preview.png",
+      "sha256": "242bb8c039f7ba5aff388ce6aa353ff97ac7023625f72e66b9170716e05be407"
+    },
+    {
+      "file": "S06B-21-full-transfer-disposal-reloaded.png",
+      "sha256": "9eb93eddbba66ba42a79bd977509be7962c5abe7787666dad0ddbc04493fc829"
+    }
+  ]
+}

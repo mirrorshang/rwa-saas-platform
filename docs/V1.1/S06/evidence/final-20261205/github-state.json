@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-05T18:41:25.4585863+08:00",
+  "pullRequests": [
+    {
+      "number": 21,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "630fa4b99c6b14aca430c4d3ea7b1c19d6f94981",
+      "branch": "docs/vm-issuer-cross-platform-addendum-20261128",
+      "base": "052eb0416898346cd1b94d28b87f1cdea1924809"
+    },
+    {
+      "number": 22,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "47ed1aeee29ac3a42ada8109445e0100dbf00452",
+      "branch": "feat/v1.1-issuer-investment-disclosure-and-spv",
+      "base": "48e3e0b65b125d301975f7f25c3bb4c9321977d5"
+    },
+    {
+      "number": 23,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "3afc259be05363ae1671874a0ea14185646fb9e3",
+      "branch": "feat/v1.1-vm-investment-disclosure-and-spv",
+      "base": "052eb0416898346cd1b94d28b87f1cdea1924809"
+    }
+  ]
+}

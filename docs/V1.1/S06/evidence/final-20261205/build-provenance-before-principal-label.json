@@ -1,0 +1,54 @@
+{
+  "issuerSource": "95fb0ce2ee0c7beead55a1ce96d16ed0d7e384f6",
+  "vmSource": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+  "assets": [
+    {
+      "end": "issuer",
+      "file": "index-D3dItVKA.css",
+      "bytes": 80856,
+      "sha256": "e0fa8edaed12e0757a0792572c53af2254aeed39c363e2050978eb891d8e5846"
+    },
+    {
+      "end": "issuer",
+      "file": "index-DEP6zt8v.js",
+      "bytes": 550769,
+      "sha256": "a005be35e5924e22e39b4d7968cef601c469191ea805db02553fe39fe81791b8"
+    },
+    {
+      "end": "issuer",
+      "file": "index-DpdZL2m6.js",
+      "bytes": 550075,
+      "sha256": "4a4a26205c766205d59e5d1188d7efb13c8139f90f19622948d426cc7f176dfe"
+    },
+    {
+      "end": "vm",
+      "file": "dev01r-debt-CYHY1vIg.png",
+      "bytes": 2142406,
+      "sha256": "f698278ad350be29727dc3be20751cd9c12df4913f4c4902c36d235d7c3fa326"
+    },
+    {
+      "end": "vm",
+      "file": "dev01r-hero-CN80V8tP.png",
+      "bytes": 2260811,
+      "sha256": "1ae99f07acf610813494a4b7ced927709cabeedd6a73cad0ddaadf32a2895895"
+    },
+    {
+      "end": "vm",
+      "file": "dev01r-residence-C9zKoTgL.png",
+      "bytes": 3575819,
+      "sha256": "cdf421dd81a51796f394ab0ff323f77d093b9ffd062b3c7e55d3656655c1a3a7"
+    },
+    {
+      "end": "vm",
+      "file": "index-BnfmU-ox.js",
+      "bytes": 412542,
+      "sha256": "85b0234e38635cb4737f03567f7145cf81f8bfca9326595e248fb7b1eb01aa0d"
+    },
+    {
+      "end": "vm",
+      "file": "index-VawQlT8u.css",
+      "bytes": 26496,
+      "sha256": "88d1f84610e2443840d01048723754a95b9b76aa3ece7679785bfbbd8fc32d61"
+    }
+  ]
+}

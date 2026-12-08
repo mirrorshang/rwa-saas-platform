@@ -1,0 +1,254 @@
+[
+  {
+    "file": "docs/V1.1/S06/S06-CHANNEL-ISOLATION-REPORT.md",
+    "sha256": "ed007e9513fbb13fc41bffed3c517d64d262b49e46363366fad5523f669867ec",
+    "retainedWorktreeSha256": "ed007e9513fbb13fc41bffed3c517d64d262b49e46363366fad5523f669867ec",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06/S06-CROSS-END-DATA-RECONCILIATION.md",
+    "sha256": "ee161c10ccd7d2d1f08f75a148eabf505d2149dbf7e728cc3c6170240c17e812",
+    "retainedWorktreeSha256": "ee161c10ccd7d2d1f08f75a148eabf505d2149dbf7e728cc3c6170240c17e812",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06/S06-CROSS-PLATFORM-BUSINESS-CLOSURE-REPORT.md",
+    "sha256": "407fdb11d31eddd68a266298c5b4485061b1722834dbbd91bcfc3bcf054886c9",
+    "retainedWorktreeSha256": "407fdb11d31eddd68a266298c5b4485061b1722834dbbd91bcfc3bcf054886c9",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06/S06-DEFECT-REGISTER.md",
+    "sha256": "01f83d50cc2d68bb146106a8dcfd03d07e15d16195660552136b1b5fd8655cce",
+    "retainedWorktreeSha256": "01f83d50cc2d68bb146106a8dcfd03d07e15d16195660552136b1b5fd8655cce",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06/S06-LISTING-AND-PUBLICATION-MATRIX.md",
+    "sha256": "84b3818ddcf037084c5165a49f33753dbe64df0a1b64f5a9a6c51245ad808278",
+    "retainedWorktreeSha256": "84b3818ddcf037084c5165a49f33753dbe64df0a1b64f5a9a6c51245ad808278",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06/S06-POST-INVESTMENT-AND-CLAIM-REPORT.md",
+    "sha256": "6c87c0c3615eb38dab1cc5a726e4f42fae90c40cb3dd1a537dd25ed8ad6801a1",
+    "retainedWorktreeSha256": "6c87c0c3615eb38dab1cc5a726e4f42fae90c40cb3dd1a537dd25ed8ad6801a1",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06/S06-REMAINING-NOT-VERIFIED.md",
+    "sha256": "a3754316358bac72159a90ae3bdfbe6b24e56822b0d68f7b187d34c9d7879fdf",
+    "retainedWorktreeSha256": "a3754316358bac72159a90ae3bdfbe6b24e56822b0d68f7b187d34c9d7879fdf",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06/S06-SUBSCRIPTION-AND-SETTLEMENT-REPORT.md",
+    "sha256": "ef551ab24b061bc5594b95a33f760a2002e9df02c09f239d76d97903238ed9d9",
+    "retainedWorktreeSha256": "ef551ab24b061bc5594b95a33f760a2002e9df02c09f239d76d97903238ed9d9",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/S06-A-DEBT-BLOCKER-INVESTIGATION.md",
+    "sha256": "aaa8e882cfd2a5306c7422a7953c3ff80e30a1d8964e38d7fa6501b9725a7c5a",
+    "retainedWorktreeSha256": "35c1da39681b0fe4a79663f0fb05cdb78d4d8bb7704246463387248bdd33a822",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/S06-A-DEBT-CROSS-PLATFORM-ACCEPTANCE.md",
+    "sha256": "492397fc99f170420372eaa538625db02c19e68a08221af5682825e16009a61d",
+    "retainedWorktreeSha256": "4e2449d1e51a8661a14f5f02945e540855f46ddc30ed6b10c18404b84580a03a",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/S06-A-DEBT-DATA-RECONCILIATION.md",
+    "sha256": "224bde037257480c736f8b0b95d3c3b826099778828fca020dedfbf95c639d0d",
+    "retainedWorktreeSha256": "8d949164454b619d9879a9a90272c6da2fd09118ee943f4450423560279ad88b",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/S06-A-DEBT-FIX-REPORT.md",
+    "sha256": "d9374f38a8552407273b7f3e3278588a878f44ff627e27f597e851a5f34560cc",
+    "retainedWorktreeSha256": "9450019325961a23e639320d2c21b8df3921a7b922ab9499680d7343ca1ee82a",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/S06-A-FINAL-HANDOFF.md",
+    "sha256": "8922a1f486df3315e6aa6905eec3e36a9d0aa6fcf1151119b920d10a6356f1c1",
+    "retainedWorktreeSha256": "e654ade9594192c25ea97fad663d5eb1d3a21882a6fc1d98217bca334e7d1924",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/S06-A-REGRESSION-REPORT.md",
+    "sha256": "47e8b14f95d07b44298e5e26a2233dc7ce0378c9465f818b17e4388599bf32db",
+    "retainedWorktreeSha256": "19524a3e3c8c12dbf7bad94b044260d34d5904c99782eae5df79eaec9165125f",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-02-instrument-ready.png",
+    "sha256": "973f4b4112136c17dceeb37a18ab0ac0836f186e0358e5ee6f169f115d860c8f",
+    "retainedWorktreeSha256": "973f4b4112136c17dceeb37a18ab0ac0836f186e0358e5ee6f169f115d860c8f",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-03-disclosure-pending-block.png",
+    "sha256": "0e7c6a18b8583c977592b07a9d2466ac890a37b9101bb2206f3747f3ce2a3102",
+    "retainedWorktreeSha256": "0e7c6a18b8583c977592b07a9d2466ac890a37b9101bb2206f3747f3ce2a3102",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-04-readiness.png",
+    "sha256": "d32ff935e543b5bef32cfc3cab7a5be243b91ae3b0d99c1d27ae9d3b397ac82a",
+    "retainedWorktreeSha256": "d32ff935e543b5bef32cfc3cab7a5be243b91ae3b0d99c1d27ae9d3b397ac82a",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-05-published.png",
+    "sha256": "399ef7b281ff91ed796014c2c8df561e30c4627940551d84ad8f7d4c69863a07",
+    "retainedWorktreeSha256": "399ef7b281ff91ed796014c2c8df561e30c4627940551d84ad8f7d4c69863a07",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-06-v-publication.png",
+    "sha256": "c130d520bc0d849e3e538bc6801d77794fe98bd1e54399fe27916623c41660be",
+    "retainedWorktreeSha256": "c130d520bc0d849e3e538bc6801d77794fe98bd1e54399fe27916623c41660be",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-07-v-debt-project.png",
+    "sha256": "d011c113a668a1d3524e9e064bea3c339a2ce4b4bb2acb3ce5f53b38f855bd9f",
+    "retainedWorktreeSha256": "d011c113a668a1d3524e9e064bea3c339a2ce4b4bb2acb3ce5f53b38f855bd9f",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-08-v-order-complete.png",
+    "sha256": "965e50ddc723abe7d15836dfd26de91200f71fd8101bf70ae6cbbe02241944a8",
+    "retainedWorktreeSha256": "965e50ddc723abe7d15836dfd26de91200f71fd8101bf70ae6cbbe02241944a8",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-09-m-listed.png",
+    "sha256": "68b21f970a7f2c7d3a838b4e61e609ccb37c8dd1454965a3352bf9a6f6da7bf8",
+    "retainedWorktreeSha256": "68b21f970a7f2c7d3a838b4e61e609ccb37c8dd1454965a3352bf9a6f6da7bf8",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-10-m-order-complete.png",
+    "sha256": "3540d51ab697d8159675af6c7574d34ea00a6b536570b37cf2c00076c5f96acf",
+    "retainedWorktreeSha256": "3540d51ab697d8159675af6c7574d34ea00a6b536570b37cf2c00076c5f96acf",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-11-interest-schedule.png",
+    "sha256": "d64f203dc1499e80ca430f977deda1ff3965190e3f809afa7014839a59358843",
+    "retainedWorktreeSha256": "d64f203dc1499e80ca430f977deda1ff3965190e3f809afa7014839a59358843",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-12-interest-batch.png",
+    "sha256": "dfaa9d2f17c697120ba0c852b2866edb919cea59444567f11f16d654dd36d715",
+    "retainedWorktreeSha256": "dfaa9d2f17c697120ba0c852b2866edb919cea59444567f11f16d654dd36d715",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-13-interest-funded.png",
+    "sha256": "60babb933b41dbbfd749149d6db5f5cf7bf7c3ea26ae805826b542d1685b7cbb",
+    "retainedWorktreeSha256": "60babb933b41dbbfd749149d6db5f5cf7bf7c3ea26ae805826b542d1685b7cbb",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-14-v-interest-claimable.png",
+    "sha256": "a5698d5bce1f96899b8b2f6cc709453ccef1e79cb3bce8cb2427b1b202250930",
+    "retainedWorktreeSha256": "a5698d5bce1f96899b8b2f6cc709453ccef1e79cb3bce8cb2427b1b202250930",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-15-v-claim-unknown.png",
+    "sha256": "0e4d86bd2801cabe338816f8fd066bf97742b7a2459c22dad8f6d1c2365ddc30",
+    "retainedWorktreeSha256": "0e4d86bd2801cabe338816f8fd066bf97742b7a2459c22dad8f6d1c2365ddc30",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-16-v-interest-paid.png",
+    "sha256": "51a321a55cc50e00b227c89ce03dc13d17e987c56ba83e20c7da960946d72da0",
+    "retainedWorktreeSha256": "51a321a55cc50e00b227c89ce03dc13d17e987c56ba83e20c7da960946d72da0",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-17-m-interest-paid.png",
+    "sha256": "787be99fa5371d64316e41453c89e9d2ce69bbf1533e1f72fd3b9a0506b536e3",
+    "retainedWorktreeSha256": "787be99fa5371d64316e41453c89e9d2ce69bbf1533e1f72fd3b9a0506b536e3",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-18-formal-snapshot.png",
+    "sha256": "1ed55d6236945cd2fa7883b08f2adef93e3793d9114d7097521b3e1a595206fc",
+    "retainedWorktreeSha256": "1ed55d6236945cd2fa7883b08f2adef93e3793d9114d7097521b3e1a595206fc",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-19-maturity-block.png",
+    "sha256": "6d453623066e6d3a06aa9e1649195d46597262c93baaf7b611cb0b5e1aaadefd",
+    "retainedWorktreeSha256": "6d453623066e6d3a06aa9e1649195d46597262c93baaf7b611cb0b5e1aaadefd",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-20-principal-preview.png",
+    "sha256": "76766121ddb1121e05636585ba2bc2598aa775993f251248b8b3c334533d7efb",
+    "retainedWorktreeSha256": "76766121ddb1121e05636585ba2bc2598aa775993f251248b8b3c334533d7efb",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-21-principal-confirmed.png",
+    "sha256": "2f8e4e8f4530a4967a46fd1b306322305194289a4231353b73729c0fa9d8d598",
+    "retainedWorktreeSha256": "2f8e4e8f4530a4967a46fd1b306322305194289a4231353b73729c0fa9d8d598",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-22-principal-paid.png",
+    "sha256": "1bc303b08cfb60e09a863c91b0f67d035858f0830f58a6d055676da92ce8eb50",
+    "retainedWorktreeSha256": "1bc303b08cfb60e09a863c91b0f67d035858f0830f58a6d055676da92ce8eb50",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-23-debt-complete.png",
+    "sha256": "d33842410946a711573ae34173cc5d69757b258f9011ab1455c3c7fad9144ea1",
+    "retainedWorktreeSha256": "d33842410946a711573ae34173cc5d69757b258f9011ab1455c3c7fad9144ea1",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-24-v-principal-paid.png",
+    "sha256": "95de0c8c5c0a283a5b7e7076e6ae9c13ed5caabe0b2b45ef564f8967ba0c4e1c",
+    "retainedWorktreeSha256": "95de0c8c5c0a283a5b7e7076e6ae9c13ed5caabe0b2b45ef564f8967ba0c4e1c",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/S06A-25-m-principal-paid.png",
+    "sha256": "d7578b4c46beac44deeaa8891250381b8fe12ebba77a6dd5ea6abe25e57884bb",
+    "retainedWorktreeSha256": "d7578b4c46beac44deeaa8891250381b8fe12ebba77a6dd5ea6abe25e57884bb",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06/evidence/S06/combined-session.json",
+    "sha256": "e03cb739897d93969f279ee0f6e65865089567b50137d943026821d5298f45b5",
+    "retainedWorktreeSha256": "e03cb739897d93969f279ee0f6e65865089567b50137d943026821d5298f45b5",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06/evidence/S06/debt-session.json",
+    "sha256": "65b9741378dcd486d4555cf2d193c46950f922ee90e34033fa367cbe41ee6990",
+    "retainedWorktreeSha256": "65b9741378dcd486d4555cf2d193c46950f922ee90e34033fa367cbe41ee6990",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/debt-closure-session.json",
+    "sha256": "ad1cbbe657e6da4bde31dbc895e50614b9471fe842d61886cb9dd2c3d20351a6",
+    "retainedWorktreeSha256": "6a206edcdee357642ba3cbf9bc9009ab77242a44d6e800ae6f1b35b6431c5a0c",
+    "contentEqualIgnoringCRLF": true
+  },
+  {
+    "file": "docs/V1.1/S06-A/evidence/S06-A/debt-closure-session-02.json",
+    "sha256": "83fd658160d4751cfca61c16cdf661b184441436b93e1eb0228b624f21ef93fc",
+    "retainedWorktreeSha256": "cf5b723fe94b672e34c2567fa3b81cfedeb6d28c461eded501754e349345a955",
+    "contentEqualIgnoringCRLF": true
+  }
+]

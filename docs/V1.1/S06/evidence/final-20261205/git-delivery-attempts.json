@@ -1,0 +1,39 @@
+{
+  "note": "Earlier issuer pushes failed with connection reset and github.com:443 connection failure; an earlier stalled VM push was stopped. These final attempts are bounded, normal fast-forward pushes without force.",
+  "results": [
+    {
+      "end": "issuer",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure",
+      "branch": "feat/v1.1-issuer-investment-disclosure-and-spv",
+      "head": "9957368f6a418118ded430bc646905b5cdaf5012",
+      "args": [
+        "-c",
+        "http.version=HTTP/1.1",
+        "push",
+        "origin",
+        "HEAD:refs/heads/feat/v1.1-issuer-investment-disclosure-and-spv"
+      ],
+      "started": "2026-12-05T10:51:17.232Z",
+      "finished": "2026-12-05T10:51:39.266Z",
+      "exit": 128,
+      "timedOut": false
+    },
+    {
+      "end": "vm",
+      "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-vm-closure",
+      "branch": "feat/v1.1-vm-investment-disclosure-and-spv",
+      "head": "08a26590cbef9122e40f8342a77ec299284bb3af",
+      "args": [
+        "-c",
+        "http.version=HTTP/1.1",
+        "push",
+        "origin",
+        "HEAD:refs/heads/feat/v1.1-vm-investment-disclosure-and-spv"
+      ],
+      "started": "2026-12-05T10:51:17.256Z",
+      "finished": "2026-12-05T10:51:22.695Z",
+      "exit": 128,
+      "timedOut": false
+    }
+  ]
+}

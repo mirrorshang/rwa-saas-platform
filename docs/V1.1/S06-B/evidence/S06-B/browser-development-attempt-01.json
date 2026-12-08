@@ -1,0 +1,1218 @@
+{
+  "steps": [
+    {
+      "at": "2026-12-04T16:22:37.655Z",
+      "command": {
+        "op": "fixture",
+        "kind": "partial"
+      },
+      "url": "http://127.0.0.1:61300/test-console",
+      "body": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：debt\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已停用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 0 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n暂无企业草稿；请先准备场景或在 Issuer 页面填写。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\nS06-B 合法场景准备（仅测试）\nS06-B 准备 partial S06-B 准备 late-delivery S06-B 准备 transfer S06-B 准备 template S06-B 准备 disposal\n\nS06-B 场景已准备：partial\n\n操作记录与错误（本场景最近 2000 条）"
+    },
+    {
+      "at": "2026-12-04T16:22:37.800Z",
+      "command": {
+        "op": "goto",
+        "path": "/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA"
+      },
+      "url": "http://127.0.0.1:61300/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n帮助\n消息\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态\t资金执行\tTOKEN 处置\n\nS06A Dubai Debt B 首期\n债权\n\t到期还本付息\t2027-12-01\t400,000 U\t0 U\t\n400,000 U\n\t\n未开始\t未开始\t待处置\n独立本金偿还与清偿\nOFF-3001 · 到期 2027-12-01 · 本金 400,000 U · 本金批次 未创建 · 名册已更新 0 人 · Token 已处置 0 笔 · 尚有未结事项\n固定到期日持有人快照\n创建到期本金偿还批次\n核对并更新清偿名册\n核对 Token 处置\n确认清偿完成\n下一步：付清全部月息与本金，核对名册更新、Token 处置和清偿确认。\n\n本金偿还单独核对，不计入累计收益。资金服务暂未开放，清偿结果须以有效付款凭证为准。"
+    },
+    {
+      "at": "2026-12-04T16:22:53.405Z",
+      "command": {
+        "op": "role",
+        "name": "固定到期日持有人快照"
+      },
+      "url": "http://127.0.0.1:61300/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n帮助\n消息\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态\t资金执行\tTOKEN 处置\n\nS06A Dubai Debt B 首期\n债权\n\t到期还本付息\t2027-12-01\t400,000 U\t0 U\t\n400,000 U\n\t\n未开始\t未开始\t待处置\n独立本金偿还与清偿\nOFF-3001 · 到期 2027-12-01 · 本金 400,000 U · 本金批次 未创建 · 名册已更新 0 人 · Token 已处置 0 笔 · 尚有未结事项\n创建到期本金偿还批次\n核对并更新清偿名册\n核对 Token 处置\n确认清偿完成\n下一步：付清全部月息与本金，核对名册更新、Token 处置和清偿确认。\n\n本金偿还单独核对，不计入累计收益。资金服务暂未开放，清偿结果须以有效付款凭证为准。\n\n到期日持有人快照已固定"
+    },
+    {
+      "at": "2026-12-04T16:22:53.492Z",
+      "command": {
+        "op": "role",
+        "name": "创建到期本金偿还批次"
+      },
+      "url": "http://127.0.0.1:61300/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n帮助\n消息\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态\t资金执行\tTOKEN 处置\n\nS06A Dubai Debt B 首期\n债权\n\t到期还本付息\t2027-12-01\t400,000 U\t0 U\t\n400,000 U\n\t\n未开始\t未开始\t待处置\n独立本金偿还与清偿\nOFF-3001 · 到期 2027-12-01 · 本金 400,000 U · 本金批次 未创建 · 名册已更新 0 人 · Token 已处置 0 笔 · 尚有未结事项\n创建到期本金偿还批次\n核对并更新清偿名册\n核对 Token 处置\n确认清偿完成\n下一步：付清全部月息与本金，核对名册更新、Token 处置和清偿确认。\n\n本金偿还单独核对，不计入累计收益。资金服务暂未开放，清偿结果须以有效付款凭证为准。\n\nRWA ISSUER\n创建到期本金偿还批次\n债权 Offering *\nOFF-3001 · S06A Dubai Debt B 首期\n固定付息计划\nDSC-OFF-3001\nRecord Date\n2027-12-01\n持有人快照\nHSP-3001\n当前业务日期\n2027-12-01\n本批支付安排 *\n直接支付\n投资者领取\n确认批次后锁定；领取须核验备付及原持有人资格。债权本金仍按固定计划与快照核对。\n到期应偿本金\n400,000 U\n固定快照分配预览\ncarol.debt@example.test\n200,000 权益单位\n400,000 U\n创建本金偿还批次\n关闭\n到期日持有人快照已固定"
+    },
+    {
+      "at": "2026-12-04T16:23:06.444Z",
+      "command": {
+        "op": "snapshot",
+        "name": "DEV-01-partial-preview-mismatch"
+      },
+      "url": "http://127.0.0.1:61300/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n帮助\n消息\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态\t资金执行\tTOKEN 处置\n\nS06A Dubai Debt B 首期\n债权\n\t到期还本付息\t2027-12-01\t400,000 U\t0 U\t\n400,000 U\n\t\n未开始\t未开始\t待处置\n独立本金偿还与清偿\nOFF-3001 · 到期 2027-12-01 · 本金 400,000 U · 本金批次 未创建 · 名册已更新 0 人 · Token 已处置 0 笔 · 尚有未结事项\n创建到期本金偿还批次\n核对并更新清偿名册\n核对 Token 处置\n确认清偿完成\n下一步：付清全部月息与本金，核对名册更新、Token 处置和清偿确认。\n\n本金偿还单独核对，不计入累计收益。资金服务暂未开放，清偿结果须以有效付款凭证为准。\n\nRWA ISSUER\n创建到期本金偿还批次\n债权 Offering *\nOFF-3001 · S06A Dubai Debt B 首期\n固定付息计划\nDSC-OFF-3001\nRecord Date\n2027-12-01\n持有人快照\nHSP-3001\n当前业务日期\n2027-12-01\n本批支付安排 *\n直接支付\n投资者领取\n确认批次后锁定；领取须核验备付及原持有人资格。债权本金仍按固定计划与快照核对。\n到期应偿本金\n400,000 U\n固定快照分配预览\ncarol.debt@example.test\n200,000 权益单位\n400,000 U\n创建本金偿还批次\n关闭",
+      "business": {
+        "company": {
+          "name": "Dubai Debt B LLC",
+          "type": "有限责任公司",
+          "country": "United Arab Emirates",
+          "registration": "TEST-DXB-DEBT-B-001",
+          "address": "Business Bay, Dubai, UAE",
+          "website": "https://example.test",
+          "industry": "企业融资",
+          "description": "单笔企业借款债权管理；本企业及资料均为虚构测试数据。",
+          "representative": "Alice Chen / Director",
+          "contact": "Alice Chen",
+          "email": "alice@dubai-debt.example.test"
+        },
+        "kybStatus": "已通过",
+        "kybStep": 5,
+        "kybApplication": "KYB-DEMO-1796351038952",
+        "kybFiles": [
+          "fictional-registration.pdf"
+        ],
+        "plan": "Standard",
+        "billing": "年付",
+        "planEnd": "2027-12-04",
+        "autoRenew": false,
+        "assets": [
+          {
+            "id": "AST-DXB-DEBT-B-20261201",
+            "name": "Dubai Business Bay Corporate Loan B",
+            "code": "AST-DXB-DEBT-B-20261201",
+            "category": "债权与应收款",
+            "subtype": "单笔企业借款债权",
+            "value": 400000,
+            "status": "Ready",
+            "updated": "刚刚",
+            "location": "Business Bay, Dubai, UAE",
+            "details": {
+              "contractNumber": "TEST-DXB-LOAN-B-2026-001",
+              "signedDate": "2026-10-01",
+              "creditor": "Dubai Debt B LLC",
+              "debtor": "Dubai Borrower C LLC（虚构）",
+              "principal": "400000",
+              "outstanding": "400000",
+              "outstandingCheckedAt": "2026-11-28",
+              "annualRate": "12",
+              "interestStart": "2026-12-01",
+              "maturity": "2027-12-01",
+              "repayment": "到期一次还本",
+              "performance": "正常履约",
+              "guarantee": "无",
+              "restriction": "无",
+              "valuation": "400000",
+              "valuationDate": "2026-11-28"
+            },
+            "publicFields": [],
+            "assetSchemaVersion": 2,
+            "files": [
+              {
+                "id": "FILE-DXB-DEBT-B-20261201-1",
+                "name": "DXB-DEBT-B-20261201-借款合同.pdf",
+                "category": "借款合同",
+                "status": "可引用",
+                "version": 1,
+                "visibility": "内部"
+              },
+              {
+                "id": "FILE-DXB-DEBT-B-20261201-2",
+                "name": "DXB-DEBT-B-20261201-债权证明.pdf",
+                "category": "债权证明",
+                "status": "可引用",
+                "version": 1,
+                "visibility": "内部"
+              },
+              {
+                "id": "FILE-DXB-DEBT-B-20261201-3",
+                "name": "DXB-DEBT-B-20261201-余额证明.pdf",
+                "category": "余额证明",
+                "status": "可引用",
+                "version": 1,
+                "visibility": "内部"
+              },
+              {
+                "id": "FILE-DXB-DEBT-B-20261201-4",
+                "name": "DXB-DEBT-B-20261201-估值依据.pdf",
+                "category": "估值依据",
+                "status": "可引用",
+                "version": 1,
+                "visibility": "内部"
+              }
+            ],
+            "missing": [],
+            "version": 1
+          }
+        ],
+        "instruments": [
+          {
+            "id": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+            "assetId": "AST-DXB-DEBT-B-20261201",
+            "name": "Dubai Debt B Investor Note",
+            "type": "债权",
+            "version": "v1",
+            "totalRights": 400000,
+            "unit": "U 本金",
+            "tokenCap": 4000,
+            "used": 4000,
+            "status": "Ready",
+            "termsSchemaVersion": 2,
+            "mappingSchemaVersion": 2,
+            "legalUnitsPerToken": 100,
+            "mappingBasisFileId": "FILE-1796351645690",
+            "mappingBasisFileVersion": 1,
+            "mappingConfirmedAt": "2026-12-04T02:34:05.856Z",
+            "updated": "刚刚",
+            "terms": {
+              "responsibleParty": "Dubai Debt B LLC",
+              "rightsDescription": "按固定利率收取月息并于到期收回法定本金",
+              "startDate": "2026-12-01",
+              "principal": "400000",
+              "annualRate": "12",
+              "interestMethod": "Actual/365 Fixed",
+              "frequency": "每月付息",
+              "repayment": "到期一次还本金",
+              "debtor": "Dubai Borrower C LLC",
+              "maturityDate": "2027-12-01",
+              "tokenLegalMapping": "每 Token 对应 100 U 投资者名义债权"
+            },
+            "files": [
+              {
+                "id": "FILE-1796351645690",
+                "name": "fictional-rights.pdf",
+                "category": "核心协议",
+                "status": "可引用",
+                "version": 1,
+                "visibility": "公开"
+              }
+            ],
+            "spvMode": "不涉及",
+            "missing": []
+          }
+        ],
+        "projects": [
+          {
+            "id": "PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1",
+            "assetId": "AST-DXB-DEBT-B-20261201",
+            "instrumentId": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+            "instrumentVersion": "v1",
+            "name": "Dubai Business Bay Corporate Loan B发行项目",
+            "status": "Ready"
+          }
+        ],
+        "offerings": [
+          {
+            "id": "OFF-3001",
+            "assetId": "AST-DXB-DEBT-B-20261201",
+            "instrumentId": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+            "name": "S06A Dubai Debt B 首期",
+            "round": "第 1 期",
+            "tokens": 4000,
+            "price": 100,
+            "start": "2026-12-01",
+            "end": "2027-02-28",
+            "status": "已结束",
+            "walletId": "WAL-MPC-TEST-DXB-DEBT-B-001",
+            "summary": "Sandbox 企业债权；投资者名义本金400000 U，固定年利率12%，Actual/365 Fixed。",
+            "riskDisclosure": "仅虚构测试；存在信用及流动性风险，不保证兑付。",
+            "minimum": 1000,
+            "disclosureFiles": [
+              {
+                "id": "FILE-1796351696424",
+                "name": "fictional-risk.pdf",
+                "category": "发行披露",
+                "status": "可引用",
+                "version": 1,
+                "visibility": "公开"
+              }
+            ],
+            "disclosureSchemaVersion": 2,
+            "returnDisclosure": {
+              "kind": "未提供"
+            },
+            "confirmed": true,
+            "contractStatus": "模拟已部署",
+            "projectId": "PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1",
+            "assetVersion": 1,
+            "instrumentVersion": "v1",
+            "revision": 2,
+            "confirmationSnapshot": {
+              "confirmedAt": "2026-12-04T02:35:21.906Z",
+              "issuer": {
+                "legalName": "Dubai Debt B LLC",
+                "jurisdiction": "United Arab Emirates",
+                "slug": "dubai-debt-b"
+              },
+              "asset": {
+                "id": "AST-DXB-DEBT-B-20261201",
+                "name": "Dubai Business Bay Corporate Loan B",
+                "code": "AST-DXB-DEBT-B-20261201",
+                "category": "债权与应收款",
+                "subtype": "单笔企业借款债权",
+                "value": 400000,
+                "status": "Ready",
+                "updated": "刚刚",
+                "location": "Business Bay, Dubai, UAE",
+                "details": {
+                  "contractNumber": "TEST-DXB-LOAN-B-2026-001",
+                  "signedDate": "2026-10-01",
+                  "creditor": "Dubai Debt B LLC",
+                  "debtor": "Dubai Borrower C LLC（虚构）",
+                  "principal": "400000",
+                  "outstanding": "400000",
+                  "outstandingCheckedAt": "2026-11-28",
+                  "annualRate": "12",
+                  "interestStart": "2026-12-01",
+                  "maturity": "2027-12-01",
+                  "repayment": "到期一次还本",
+                  "performance": "正常履约",
+                  "guarantee": "无",
+                  "restriction": "无",
+                  "valuation": "400000",
+                  "valuationDate": "2026-11-28"
+                },
+                "publicFields": [],
+                "assetSchemaVersion": 2,
+                "files": [
+                  {
+                    "id": "FILE-DXB-DEBT-B-20261201-1",
+                    "name": "DXB-DEBT-B-20261201-借款合同.pdf",
+                    "category": "借款合同",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "内部"
+                  },
+                  {
+                    "id": "FILE-DXB-DEBT-B-20261201-2",
+                    "name": "DXB-DEBT-B-20261201-债权证明.pdf",
+                    "category": "债权证明",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "内部"
+                  },
+                  {
+                    "id": "FILE-DXB-DEBT-B-20261201-3",
+                    "name": "DXB-DEBT-B-20261201-余额证明.pdf",
+                    "category": "余额证明",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "内部"
+                  },
+                  {
+                    "id": "FILE-DXB-DEBT-B-20261201-4",
+                    "name": "DXB-DEBT-B-20261201-估值依据.pdf",
+                    "category": "估值依据",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "内部"
+                  }
+                ],
+                "missing": [],
+                "version": 1
+              },
+              "instrument": {
+                "id": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+                "assetId": "AST-DXB-DEBT-B-20261201",
+                "name": "Dubai Debt B Investor Note",
+                "type": "债权",
+                "version": "v1",
+                "totalRights": 400000,
+                "unit": "U 本金",
+                "tokenCap": 4000,
+                "used": 0,
+                "status": "Ready",
+                "termsSchemaVersion": 2,
+                "mappingSchemaVersion": 2,
+                "legalUnitsPerToken": 100,
+                "mappingBasisFileId": "FILE-1796351645690",
+                "mappingBasisFileVersion": 1,
+                "mappingConfirmedAt": "2026-12-04T02:34:05.856Z",
+                "updated": "刚刚",
+                "terms": {
+                  "responsibleParty": "Dubai Debt B LLC",
+                  "rightsDescription": "按固定利率收取月息并于到期收回法定本金",
+                  "startDate": "2026-12-01",
+                  "principal": "400000",
+                  "annualRate": "12",
+                  "interestMethod": "Actual/365 Fixed",
+                  "frequency": "每月付息",
+                  "repayment": "到期一次还本金",
+                  "debtor": "Dubai Borrower C LLC",
+                  "maturityDate": "2027-12-01",
+                  "tokenLegalMapping": "每 Token 对应 100 U 投资者名义债权"
+                },
+                "files": [
+                  {
+                    "id": "FILE-1796351645690",
+                    "name": "fictional-rights.pdf",
+                    "category": "核心协议",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "公开"
+                  }
+                ],
+                "spvMode": "不涉及",
+                "missing": []
+              },
+              "project": {
+                "id": "PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1",
+                "assetId": "AST-DXB-DEBT-B-20261201",
+                "instrumentId": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+                "instrumentVersion": "v1",
+                "name": "Dubai Business Bay Corporate Loan B发行项目",
+                "status": "Ready"
+              },
+              "walletId": "WAL-MPC-TEST-DXB-DEBT-B-001",
+              "walletAddress": "0x1111111111111111111111111111111111111111",
+              "disclosureFiles": [
+                {
+                  "id": "FILE-1796351696424",
+                  "name": "fictional-risk.pdf",
+                  "category": "发行披露",
+                  "status": "可引用",
+                  "version": 1,
+                  "visibility": "公开"
+                }
+              ],
+              "reservedTokens": 4000,
+              "returnDisclosure": {
+                "kind": "未提供"
+              },
+              "disclosureSchemaVersion": 2,
+              "offeringTerms": {
+                "name": "S06A Dubai Debt B 首期",
+                "round": "第 1 期",
+                "tokens": 4000,
+                "price": 100,
+                "start": "2026-12-01",
+                "end": "2027-02-28",
+                "summary": "Sandbox 企业债权；投资者名义本金400000 U，固定年利率12%，Actual/365 Fixed。",
+                "riskDisclosure": "仅虚构测试；存在信用及流动性风险，不保证兑付。",
+                "minimum": 1000
+              }
+            },
+            "publicationStatus": "Sandbox 已发布",
+            "tokenIssuanceStatus": "模拟已发行",
+            "subscriptionStatus": "已结束"
+          }
+        ],
+        "readinessReports": [
+          {
+            "offeringId": "OFF-3001",
+            "checkedAt": "2026-12-04T02:35:30.057Z",
+            "fingerprint": "{\"company\":\"Dubai Debt B LLC\",\"kyb\":\"已通过\",\"plan\":\"Standard\",\"planEnd\":\"2027-12-04\",\"asset\":{\"id\":\"AST-DXB-DEBT-B-20261201\",\"name\":\"Dubai Business Bay Corporate Loan B\",\"code\":\"AST-DXB-DEBT-B-20261201\",\"category\":\"债权与应收款\",\"subtype\":\"单笔企业借款债权\",\"value\":400000,\"status\":\"Ready\",\"updated\":\"刚刚\",\"location\":\"Business Bay, Dubai, UAE\",\"details\":{\"contractNumber\":\"TEST-DXB-LOAN-B-2026-001\",\"signedDate\":\"2026-10-01\",\"creditor\":\"Dubai Debt B LLC\",\"debtor\":\"Dubai Borrower C LLC（虚构）\",\"principal\":\"400000\",\"outstanding\":\"400000\",\"outstandingCheckedAt\":\"2026-11-28\",\"annualRate\":\"12\",\"interestStart\":\"2026-12-01\",\"maturity\":\"2027-12-01\",\"repayment\":\"到期一次还本\",\"performance\":\"正常履约\",\"guarantee\":\"无\",\"restriction\":\"无\",\"valuation\":\"400000\",\"valuationDate\":\"2026-11-28\"},\"publicFields\":[],\"assetSchemaVersion\":2,\"files\":[{\"id\":\"FILE-DXB-DEBT-B-20261201-1\",\"name\":\"DXB-DEBT-B-20261201-借款合同.pdf\",\"category\":\"借款合同\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-2\",\"name\":\"DXB-DEBT-B-20261201-债权证明.pdf\",\"category\":\"债权证明\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-3\",\"name\":\"DXB-DEBT-B-20261201-余额证明.pdf\",\"category\":\"余额证明\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-4\",\"name\":\"DXB-DEBT-B-20261201-估值依据.pdf\",\"category\":\"估值依据\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"}],\"missing\":[],\"version\":1},\"instrument\":{\"id\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"name\":\"Dubai Debt B Investor Note\",\"type\":\"债权\",\"version\":\"v1\",\"totalRights\":400000,\"unit\":\"U 本金\",\"tokenCap\":4000,\"used\":4000,\"status\":\"Ready\",\"termsSchemaVersion\":2,\"mappingSchemaVersion\":2,\"legalUnitsPerToken\":100,\"mappingBasisFileId\":\"FILE-1796351645690\",\"mappingBasisFileVersion\":1,\"mappingConfirmedAt\":\"2026-12-04T02:34:05.856Z\",\"updated\":\"刚刚\",\"terms\":{\"responsibleParty\":\"Dubai Debt B LLC\",\"rightsDescription\":\"按固定利率收取月息并于到期收回法定本金\",\"startDate\":\"2026-12-01\",\"principal\":\"400000\",\"annualRate\":\"12\",\"interestMethod\":\"Actual/365 Fixed\",\"frequency\":\"每月付息\",\"repayment\":\"到期一次还本金\",\"debtor\":\"Dubai Borrower C LLC\",\"maturityDate\":\"2027-12-01\",\"tokenLegalMapping\":\"每 Token 对应 100 U 投资者名义债权\"},\"files\":[{\"id\":\"FILE-1796351645690\",\"name\":\"fictional-rights.pdf\",\"category\":\"核心协议\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"公开\"}],\"spvMode\":\"不涉及\",\"missing\":[]},\"project\":{\"id\":\"PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"instrumentId\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"instrumentVersion\":\"v1\",\"name\":\"Dubai Business Bay Corporate Loan B发行项目\",\"status\":\"Ready\"},\"offering\":{\"id\":\"OFF-3001\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"instrumentId\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"name\":\"S06A Dubai Debt B 首期\",\"round\":\"第 1 期\",\"tokens\":4000,\"price\":100,\"start\":\"2026-12-01\",\"end\":\"2027-02-28\",\"walletId\":\"WAL-MPC-TEST-DXB-DEBT-B-001\",\"summary\":\"Sandbox 企业债权；投资者名义本金400000 U，固定年利率12%，Actual/365 Fixed。\",\"riskDisclosure\":\"仅虚构测试；存在信用及流动性风险，不保证兑付。\",\"minimum\":1000,\"disclosureFiles\":[{\"id\":\"FILE-1796351696424\",\"name\":\"fictional-risk.pdf\",\"category\":\"发行披露\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"公开\"}],\"disclosureSchemaVersion\":2,\"returnDisclosure\":{\"kind\":\"未提供\"},\"confirmed\":true,\"projectId\":\"PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1\",\"assetVersion\":1,\"instrumentVersion\":\"v1\",\"revision\":2,\"confirmationSnapshot\":{\"confirmedAt\":\"2026-12-04T02:35:21.906Z\",\"issuer\":{\"legalName\":\"Dubai Debt B LLC\",\"jurisdiction\":\"United Arab Emirates\",\"slug\":\"dubai-debt-b\"},\"asset\":{\"id\":\"AST-DXB-DEBT-B-20261201\",\"name\":\"Dubai Business Bay Corporate Loan B\",\"code\":\"AST-DXB-DEBT-B-20261201\",\"category\":\"债权与应收款\",\"subtype\":\"单笔企业借款债权\",\"value\":400000,\"status\":\"Ready\",\"updated\":\"刚刚\",\"location\":\"Business Bay, Dubai, UAE\",\"details\":{\"contractNumber\":\"TEST-DXB-LOAN-B-2026-001\",\"signedDate\":\"2026-10-01\",\"creditor\":\"Dubai Debt B LLC\",\"debtor\":\"Dubai Borrower C LLC（虚构）\",\"principal\":\"400000\",\"outstanding\":\"400000\",\"outstandingCheckedAt\":\"2026-11-28\",\"annualRate\":\"12\",\"interestStart\":\"2026-12-01\",\"maturity\":\"2027-12-01\",\"repayment\":\"到期一次还本\",\"performance\":\"正常履约\",\"guarantee\":\"无\",\"restriction\":\"无\",\"valuation\":\"400000\",\"valuationDate\":\"2026-11-28\"},\"publicFields\":[],\"assetSchemaVersion\":2,\"files\":[{\"id\":\"FILE-DXB-DEBT-B-20261201-1\",\"name\":\"DXB-DEBT-B-20261201-借款合同.pdf\",\"category\":\"借款合同\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-2\",\"name\":\"DXB-DEBT-B-20261201-债权证明.pdf\",\"category\":\"债权证明\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-3\",\"name\":\"DXB-DEBT-B-20261201-余额证明.pdf\",\"category\":\"余额证明\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-4\",\"name\":\"DXB-DEBT-B-20261201-估值依据.pdf\",\"category\":\"估值依据\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"}],\"missing\":[],\"version\":1},\"instrument\":{\"id\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"name\":\"Dubai Debt B Investor Note\",\"type\":\"债权\",\"version\":\"v1\",\"totalRights\":400000,\"unit\":\"U 本金\",\"tokenCap\":4000,\"used\":0,\"status\":\"Ready\",\"termsSchemaVersion\":2,\"mappingSchemaVersion\":2,\"legalUnitsPerToken\":100,\"mappingBasisFileId\":\"FILE-1796351645690\",\"mappingBasisFileVersion\":1,\"mappingConfirmedAt\":\"2026-12-04T02:34:05.856Z\",\"updated\":\"刚刚\",\"terms\":{\"responsibleParty\":\"Dubai Debt B LLC\",\"rightsDescription\":\"按固定利率收取月息并于到期收回法定本金\",\"startDate\":\"2026-12-01\",\"principal\":\"400000\",\"annualRate\":\"12\",\"interestMethod\":\"Actual/365 Fixed\",\"frequency\":\"每月付息\",\"repayment\":\"到期一次还本金\",\"debtor\":\"Dubai Borrower C LLC\",\"maturityDate\":\"2027-12-01\",\"tokenLegalMapping\":\"每 Token 对应 100 U 投资者名义债权\"},\"files\":[{\"id\":\"FILE-1796351645690\",\"name\":\"fictional-rights.pdf\",\"category\":\"核心协议\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"公开\"}],\"spvMode\":\"不涉及\",\"missing\":[]},\"project\":{\"id\":\"PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"instrumentId\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"instrumentVersion\":\"v1\",\"name\":\"Dubai Business Bay Corporate Loan B发行项目\",\"status\":\"Ready\"},\"walletId\":\"WAL-MPC-TEST-DXB-DEBT-B-001\",\"walletAddress\":\"0x1111111111111111111111111111111111111111\",\"disclosureFiles\":[{\"id\":\"FILE-1796351696424\",\"name\":\"fictional-risk.pdf\",\"category\":\"发行披露\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"公开\"}],\"reservedTokens\":4000,\"returnDisclosure\":{\"kind\":\"未提供\"},\"disclosureSchemaVersion\":2,\"offeringTerms\":{\"name\":\"S06A Dubai Debt B 首期\",\"round\":\"第 1 期\",\"tokens\":4000,\"price\":100,\"start\":\"2026-12-01\",\"end\":\"2027-02-28\",\"summary\":\"Sandbox 企业债权；投资者名义本金400000 U，固定年利率12%，Actual/365 Fixed。\",\"riskDisclosure\":\"仅虚构测试；存在信用及流动性风险，不保证兑付。\",\"minimum\":1000}}},\"wallet\":{\"id\":\"WAL-MPC-TEST-DXB-DEBT-B-001\",\"name\":\"企业 MPC 钱包\",\"type\":\"MPC 钱包\",\"address\":\"0x1111111111111111111111111111111111111111\",\"network\":\"OP Mainnet\",\"status\":\"已验证\",\"isDefault\":true}}",
+            "groups": [
+              {
+                "key": 1,
+                "title": "企业 KYB 与 Standard 演示准入",
+                "passed": true,
+                "reasons": [],
+                "route": "company"
+              },
+              {
+                "key": 2,
+                "title": "Asset 资料、文件与 Ready",
+                "passed": true,
+                "reasons": [],
+                "route": "assets"
+              },
+              {
+                "key": 3,
+                "title": "Instrument 条款、容量与版本",
+                "passed": true,
+                "reasons": [],
+                "route": "assets"
+              },
+              {
+                "key": 4,
+                "title": "Offering 条款、数量、价格与认购时间",
+                "passed": true,
+                "reasons": [],
+                "route": "assets"
+              },
+              {
+                "key": 5,
+                "title": "企业钱包、网络与收款配置",
+                "passed": true,
+                "reasons": [],
+                "route": "company"
+              },
+              {
+                "key": 6,
+                "title": "披露文件、风险说明与责任依据",
+                "passed": true,
+                "reasons": [],
+                "route": "assets"
+              },
+              {
+                "key": 7,
+                "title": "Sandbox 执行与环境安全",
+                "passed": true,
+                "reasons": [],
+                "route": "assets"
+              }
+            ]
+          }
+        ],
+        "issuanceTasks": [
+          {
+            "id": "ISS-OFF-3001",
+            "offeringId": "OFF-3001",
+            "environment": "Sandbox",
+            "status": "已核验",
+            "submittedAt": "2026-12-04T02:35:41.457Z",
+            "updatedAt": "2026-12-04T02:37:39.941Z",
+            "readinessFingerprint": "{\"company\":\"Dubai Debt B LLC\",\"kyb\":\"已通过\",\"plan\":\"Standard\",\"planEnd\":\"2027-12-04\",\"asset\":{\"id\":\"AST-DXB-DEBT-B-20261201\",\"name\":\"Dubai Business Bay Corporate Loan B\",\"code\":\"AST-DXB-DEBT-B-20261201\",\"category\":\"债权与应收款\",\"subtype\":\"单笔企业借款债权\",\"value\":400000,\"status\":\"Ready\",\"updated\":\"刚刚\",\"location\":\"Business Bay, Dubai, UAE\",\"details\":{\"contractNumber\":\"TEST-DXB-LOAN-B-2026-001\",\"signedDate\":\"2026-10-01\",\"creditor\":\"Dubai Debt B LLC\",\"debtor\":\"Dubai Borrower C LLC（虚构）\",\"principal\":\"400000\",\"outstanding\":\"400000\",\"outstandingCheckedAt\":\"2026-11-28\",\"annualRate\":\"12\",\"interestStart\":\"2026-12-01\",\"maturity\":\"2027-12-01\",\"repayment\":\"到期一次还本\",\"performance\":\"正常履约\",\"guarantee\":\"无\",\"restriction\":\"无\",\"valuation\":\"400000\",\"valuationDate\":\"2026-11-28\"},\"publicFields\":[],\"assetSchemaVersion\":2,\"files\":[{\"id\":\"FILE-DXB-DEBT-B-20261201-1\",\"name\":\"DXB-DEBT-B-20261201-借款合同.pdf\",\"category\":\"借款合同\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-2\",\"name\":\"DXB-DEBT-B-20261201-债权证明.pdf\",\"category\":\"债权证明\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-3\",\"name\":\"DXB-DEBT-B-20261201-余额证明.pdf\",\"category\":\"余额证明\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-4\",\"name\":\"DXB-DEBT-B-20261201-估值依据.pdf\",\"category\":\"估值依据\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"}],\"missing\":[],\"version\":1},\"instrument\":{\"id\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"name\":\"Dubai Debt B Investor Note\",\"type\":\"债权\",\"version\":\"v1\",\"totalRights\":400000,\"unit\":\"U 本金\",\"tokenCap\":4000,\"used\":4000,\"status\":\"Ready\",\"termsSchemaVersion\":2,\"mappingSchemaVersion\":2,\"legalUnitsPerToken\":100,\"mappingBasisFileId\":\"FILE-1796351645690\",\"mappingBasisFileVersion\":1,\"mappingConfirmedAt\":\"2026-12-04T02:34:05.856Z\",\"updated\":\"刚刚\",\"terms\":{\"responsibleParty\":\"Dubai Debt B LLC\",\"rightsDescription\":\"按固定利率收取月息并于到期收回法定本金\",\"startDate\":\"2026-12-01\",\"principal\":\"400000\",\"annualRate\":\"12\",\"interestMethod\":\"Actual/365 Fixed\",\"frequency\":\"每月付息\",\"repayment\":\"到期一次还本金\",\"debtor\":\"Dubai Borrower C LLC\",\"maturityDate\":\"2027-12-01\",\"tokenLegalMapping\":\"每 Token 对应 100 U 投资者名义债权\"},\"files\":[{\"id\":\"FILE-1796351645690\",\"name\":\"fictional-rights.pdf\",\"category\":\"核心协议\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"公开\"}],\"spvMode\":\"不涉及\",\"missing\":[]},\"project\":{\"id\":\"PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"instrumentId\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"instrumentVersion\":\"v1\",\"name\":\"Dubai Business Bay Corporate Loan B发行项目\",\"status\":\"Ready\"},\"offering\":{\"id\":\"OFF-3001\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"instrumentId\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"name\":\"S06A Dubai Debt B 首期\",\"round\":\"第 1 期\",\"tokens\":4000,\"price\":100,\"start\":\"2026-12-01\",\"end\":\"2027-02-28\",\"walletId\":\"WAL-MPC-TEST-DXB-DEBT-B-001\",\"summary\":\"Sandbox 企业债权；投资者名义本金400000 U，固定年利率12%，Actual/365 Fixed。\",\"riskDisclosure\":\"仅虚构测试；存在信用及流动性风险，不保证兑付。\",\"minimum\":1000,\"disclosureFiles\":[{\"id\":\"FILE-1796351696424\",\"name\":\"fictional-risk.pdf\",\"category\":\"发行披露\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"公开\"}],\"disclosureSchemaVersion\":2,\"returnDisclosure\":{\"kind\":\"未提供\"},\"confirmed\":true,\"projectId\":\"PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1\",\"assetVersion\":1,\"instrumentVersion\":\"v1\",\"revision\":2,\"confirmationSnapshot\":{\"confirmedAt\":\"2026-12-04T02:35:21.906Z\",\"issuer\":{\"legalName\":\"Dubai Debt B LLC\",\"jurisdiction\":\"United Arab Emirates\",\"slug\":\"dubai-debt-b\"},\"asset\":{\"id\":\"AST-DXB-DEBT-B-20261201\",\"name\":\"Dubai Business Bay Corporate Loan B\",\"code\":\"AST-DXB-DEBT-B-20261201\",\"category\":\"债权与应收款\",\"subtype\":\"单笔企业借款债权\",\"value\":400000,\"status\":\"Ready\",\"updated\":\"刚刚\",\"location\":\"Business Bay, Dubai, UAE\",\"details\":{\"contractNumber\":\"TEST-DXB-LOAN-B-2026-001\",\"signedDate\":\"2026-10-01\",\"creditor\":\"Dubai Debt B LLC\",\"debtor\":\"Dubai Borrower C LLC（虚构）\",\"principal\":\"400000\",\"outstanding\":\"400000\",\"outstandingCheckedAt\":\"2026-11-28\",\"annualRate\":\"12\",\"interestStart\":\"2026-12-01\",\"maturity\":\"2027-12-01\",\"repayment\":\"到期一次还本\",\"performance\":\"正常履约\",\"guarantee\":\"无\",\"restriction\":\"无\",\"valuation\":\"400000\",\"valuationDate\":\"2026-11-28\"},\"publicFields\":[],\"assetSchemaVersion\":2,\"files\":[{\"id\":\"FILE-DXB-DEBT-B-20261201-1\",\"name\":\"DXB-DEBT-B-20261201-借款合同.pdf\",\"category\":\"借款合同\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-2\",\"name\":\"DXB-DEBT-B-20261201-债权证明.pdf\",\"category\":\"债权证明\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-3\",\"name\":\"DXB-DEBT-B-20261201-余额证明.pdf\",\"category\":\"余额证明\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"},{\"id\":\"FILE-DXB-DEBT-B-20261201-4\",\"name\":\"DXB-DEBT-B-20261201-估值依据.pdf\",\"category\":\"估值依据\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"内部\"}],\"missing\":[],\"version\":1},\"instrument\":{\"id\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"name\":\"Dubai Debt B Investor Note\",\"type\":\"债权\",\"version\":\"v1\",\"totalRights\":400000,\"unit\":\"U 本金\",\"tokenCap\":4000,\"used\":0,\"status\":\"Ready\",\"termsSchemaVersion\":2,\"mappingSchemaVersion\":2,\"legalUnitsPerToken\":100,\"mappingBasisFileId\":\"FILE-1796351645690\",\"mappingBasisFileVersion\":1,\"mappingConfirmedAt\":\"2026-12-04T02:34:05.856Z\",\"updated\":\"刚刚\",\"terms\":{\"responsibleParty\":\"Dubai Debt B LLC\",\"rightsDescription\":\"按固定利率收取月息并于到期收回法定本金\",\"startDate\":\"2026-12-01\",\"principal\":\"400000\",\"annualRate\":\"12\",\"interestMethod\":\"Actual/365 Fixed\",\"frequency\":\"每月付息\",\"repayment\":\"到期一次还本金\",\"debtor\":\"Dubai Borrower C LLC\",\"maturityDate\":\"2027-12-01\",\"tokenLegalMapping\":\"每 Token 对应 100 U 投资者名义债权\"},\"files\":[{\"id\":\"FILE-1796351645690\",\"name\":\"fictional-rights.pdf\",\"category\":\"核心协议\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"公开\"}],\"spvMode\":\"不涉及\",\"missing\":[]},\"project\":{\"id\":\"PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1\",\"assetId\":\"AST-DXB-DEBT-B-20261201\",\"instrumentId\":\"INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1\",\"instrumentVersion\":\"v1\",\"name\":\"Dubai Business Bay Corporate Loan B发行项目\",\"status\":\"Ready\"},\"walletId\":\"WAL-MPC-TEST-DXB-DEBT-B-001\",\"walletAddress\":\"0x1111111111111111111111111111111111111111\",\"disclosureFiles\":[{\"id\":\"FILE-1796351696424\",\"name\":\"fictional-risk.pdf\",\"category\":\"发行披露\",\"status\":\"可引用\",\"version\":1,\"visibility\":\"公开\"}],\"reservedTokens\":4000,\"returnDisclosure\":{\"kind\":\"未提供\"},\"disclosureSchemaVersion\":2,\"offeringTerms\":{\"name\":\"S06A Dubai Debt B 首期\",\"round\":\"第 1 期\",\"tokens\":4000,\"price\":100,\"start\":\"2026-12-01\",\"end\":\"2027-02-28\",\"summary\":\"Sandbox 企业债权；投资者名义本金400000 U，固定年利率12%，Actual/365 Fixed。\",\"riskDisclosure\":\"仅虚构测试；存在信用及流动性风险，不保证兑付。\",\"minimum\":1000}}},\"wallet\":{\"id\":\"WAL-MPC-TEST-DXB-DEBT-B-001\",\"name\":\"企业 MPC 钱包\",\"type\":\"MPC 钱包\",\"address\":\"0x1111111111111111111111111111111111111111\",\"network\":\"OP Mainnet\",\"status\":\"已验证\",\"isDefault\":true}}",
+            "attempts": 1,
+            "declaration": "当前企业账号已确认发行资料、风险披露及 Sandbox 模拟执行责任",
+            "mockContractReference": "SANDBOX-CONTRACT-OFF-3001"
+          }
+        ],
+        "publications": [
+          {
+            "id": "PUB-OFF-3001",
+            "offeringId": "OFF-3001",
+            "taskId": "ISS-OFF-3001",
+            "environment": "Sandbox",
+            "publishedAt": "2026-12-04T02:37:39.941Z",
+            "confirmedOffering": {
+              "confirmedAt": "2026-12-04T02:35:21.906Z",
+              "issuer": {
+                "legalName": "Dubai Debt B LLC",
+                "jurisdiction": "United Arab Emirates",
+                "slug": "dubai-debt-b"
+              },
+              "asset": {
+                "id": "AST-DXB-DEBT-B-20261201",
+                "name": "Dubai Business Bay Corporate Loan B",
+                "code": "AST-DXB-DEBT-B-20261201",
+                "category": "债权与应收款",
+                "subtype": "单笔企业借款债权",
+                "value": 400000,
+                "status": "Ready",
+                "updated": "刚刚",
+                "location": "Business Bay, Dubai, UAE",
+                "details": {
+                  "contractNumber": "TEST-DXB-LOAN-B-2026-001",
+                  "signedDate": "2026-10-01",
+                  "creditor": "Dubai Debt B LLC",
+                  "debtor": "Dubai Borrower C LLC（虚构）",
+                  "principal": "400000",
+                  "outstanding": "400000",
+                  "outstandingCheckedAt": "2026-11-28",
+                  "annualRate": "12",
+                  "interestStart": "2026-12-01",
+                  "maturity": "2027-12-01",
+                  "repayment": "到期一次还本",
+                  "performance": "正常履约",
+                  "guarantee": "无",
+                  "restriction": "无",
+                  "valuation": "400000",
+                  "valuationDate": "2026-11-28"
+                },
+                "publicFields": [],
+                "assetSchemaVersion": 2,
+                "files": [
+                  {
+                    "id": "FILE-DXB-DEBT-B-20261201-1",
+                    "name": "DXB-DEBT-B-20261201-借款合同.pdf",
+                    "category": "借款合同",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "内部"
+                  },
+                  {
+                    "id": "FILE-DXB-DEBT-B-20261201-2",
+                    "name": "DXB-DEBT-B-20261201-债权证明.pdf",
+                    "category": "债权证明",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "内部"
+                  },
+                  {
+                    "id": "FILE-DXB-DEBT-B-20261201-3",
+                    "name": "DXB-DEBT-B-20261201-余额证明.pdf",
+                    "category": "余额证明",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "内部"
+                  },
+                  {
+                    "id": "FILE-DXB-DEBT-B-20261201-4",
+                    "name": "DXB-DEBT-B-20261201-估值依据.pdf",
+                    "category": "估值依据",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "内部"
+                  }
+                ],
+                "missing": [],
+                "version": 1
+              },
+              "instrument": {
+                "id": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+                "assetId": "AST-DXB-DEBT-B-20261201",
+                "name": "Dubai Debt B Investor Note",
+                "type": "债权",
+                "version": "v1",
+                "totalRights": 400000,
+                "unit": "U 本金",
+                "tokenCap": 4000,
+                "used": 0,
+                "status": "Ready",
+                "termsSchemaVersion": 2,
+                "mappingSchemaVersion": 2,
+                "legalUnitsPerToken": 100,
+                "mappingBasisFileId": "FILE-1796351645690",
+                "mappingBasisFileVersion": 1,
+                "mappingConfirmedAt": "2026-12-04T02:34:05.856Z",
+                "updated": "刚刚",
+                "terms": {
+                  "responsibleParty": "Dubai Debt B LLC",
+                  "rightsDescription": "按固定利率收取月息并于到期收回法定本金",
+                  "startDate": "2026-12-01",
+                  "principal": "400000",
+                  "annualRate": "12",
+                  "interestMethod": "Actual/365 Fixed",
+                  "frequency": "每月付息",
+                  "repayment": "到期一次还本金",
+                  "debtor": "Dubai Borrower C LLC",
+                  "maturityDate": "2027-12-01",
+                  "tokenLegalMapping": "每 Token 对应 100 U 投资者名义债权"
+                },
+                "files": [
+                  {
+                    "id": "FILE-1796351645690",
+                    "name": "fictional-rights.pdf",
+                    "category": "核心协议",
+                    "status": "可引用",
+                    "version": 1,
+                    "visibility": "公开"
+                  }
+                ],
+                "spvMode": "不涉及",
+                "missing": []
+              },
+              "project": {
+                "id": "PRJ-23_AST-DXB-DEBT-B-20261201_43_INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1_2_v1",
+                "assetId": "AST-DXB-DEBT-B-20261201",
+                "instrumentId": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+                "instrumentVersion": "v1",
+                "name": "Dubai Business Bay Corporate Loan B发行项目",
+                "status": "Ready"
+              },
+              "walletId": "WAL-MPC-TEST-DXB-DEBT-B-001",
+              "walletAddress": "0x1111111111111111111111111111111111111111",
+              "disclosureFiles": [
+                {
+                  "id": "FILE-1796351696424",
+                  "name": "fictional-risk.pdf",
+                  "category": "发行披露",
+                  "status": "可引用",
+                  "version": 1,
+                  "visibility": "公开"
+                }
+              ],
+              "reservedTokens": 4000,
+              "returnDisclosure": {
+                "kind": "未提供"
+              },
+              "disclosureSchemaVersion": 2,
+              "offeringTerms": {
+                "name": "S06A Dubai Debt B 首期",
+                "round": "第 1 期",
+                "tokens": 4000,
+                "price": 100,
+                "start": "2026-12-01",
+                "end": "2027-02-28",
+                "summary": "Sandbox 企业债权；投资者名义本金400000 U，固定年利率12%，Actual/365 Fixed。",
+                "riskDisclosure": "仅虚构测试；存在信用及流动性风险，不保证兑付。",
+                "minimum": 1000
+              }
+            },
+            "mockContractReference": "SANDBOX-CONTRACT-OFF-3001"
+          }
+        ],
+        "sandboxClock": "2027-12-01",
+        "investors": [
+          {
+            "id": "INV-3001",
+            "name": "carol.debt@example.test",
+            "type": "自然人",
+            "kyc": "有效通过",
+            "offeringIds": [
+              "OFF-3001"
+            ],
+            "last": "Mock KYC 已通过",
+            "environment": "Sandbox",
+            "source": "Issuer 测试控制区",
+            "requestKey": "joint:/m:carol.debt@example.test"
+          },
+          {
+            "id": "INV-3002",
+            "name": "alice.debt@example.test",
+            "type": "自然人",
+            "kyc": "有效通过",
+            "offeringIds": [
+              "OFF-3001"
+            ],
+            "last": "Mock KYC 已通过",
+            "environment": "Sandbox",
+            "source": "Issuer 测试控制区",
+            "requestKey": "joint:/v/dubai-debt-b:alice.debt@example.test"
+          }
+        ],
+        "orders": [
+          {
+            "id": "ORD-3001",
+            "investorId": "INV-3001",
+            "offeringId": "OFF-3001",
+            "requested": 2000,
+            "confirmed": 2000,
+            "amount": 200000,
+            "status": "已完成",
+            "payment": "最终匹配",
+            "delivery": "模拟最终交付",
+            "created": "2026-12-01",
+            "environment": "Sandbox",
+            "requestKey": "eafcc7b7-0ce6-4a40-a57d-b015257e6abc",
+            "termsRevision": 2,
+            "quotedPrice": 100
+          }
+        ],
+        "payments": [
+          {
+            "id": "PAY-3001",
+            "orderId": "ORD-3001",
+            "expected": 200000,
+            "received": 200000,
+            "status": "最终匹配",
+            "time": "2026-12-04T02:41:54.595Z",
+            "environment": "Sandbox",
+            "intentId": "Mock-TX-eafcc7b7-0ce6-4a40-a57d-b015257e6abc"
+          }
+        ],
+        "allocations": [
+          {
+            "id": "ALL-3001",
+            "orderId": "ORD-3001",
+            "offeringId": "OFF-3001",
+            "investorId": "INV-3001",
+            "quantity": 2000,
+            "rights": 200000,
+            "status": "已配售",
+            "environment": "Sandbox",
+            "createdAt": "2026-12-04T02:41:54.595Z"
+          }
+        ],
+        "holders": [
+          {
+            "id": "HOL-3001",
+            "investorId": "INV-3001",
+            "orderId": "ORD-3001",
+            "offeringId": "OFF-3001",
+            "rights": 200000,
+            "tokens": 2000,
+            "registration": "登记有效",
+            "lock": "锁定中",
+            "lockUntil": "—",
+            "reconciliation": "一致",
+            "environment": "Sandbox",
+            "source": "Issuer 测试控制区模拟登记",
+            "effectiveAt": "2026-12-04T02:41:54.595Z",
+            "allocationId": "ALL-3001"
+          }
+        ],
+        "holderSnapshots": [
+          {
+            "id": "HSP-3001",
+            "offeringId": "OFF-3001",
+            "recordDate": "2027-12-01",
+            "environment": "Sandbox",
+            "createdAt": "2026-12-04T16:22:53.395Z",
+            "instrumentVersion": "v1",
+            "lines": [
+              {
+                "holderId": "HOL-3001",
+                "investorId": "INV-3001",
+                "orderId": "ORD-3001",
+                "rights": 200000,
+                "tokens": 2000
+              }
+            ],
+            "eventEvidence": [
+              "ALL-3001",
+              "HOL-3001@2026-12-04T02:41:54.595Z",
+              "TOK-3001"
+            ],
+            "snapshotVersion": 2
+          }
+        ],
+        "wallets": [
+          {
+            "id": "WAL-MPC-TEST-DXB-DEBT-B-001",
+            "name": "企业 MPC 钱包",
+            "type": "MPC 钱包",
+            "address": "0x1111111111111111111111111111111111111111",
+            "network": "OP Mainnet",
+            "status": "已验证",
+            "isDefault": true
+          }
+        ],
+        "tokens": [
+          {
+            "id": "TOK-3001",
+            "offeringId": "OFF-3001",
+            "orderId": "ORD-3001",
+            "operation": "Mint / 交付",
+            "amount": 2000,
+            "status": "模拟确认",
+            "time": "2026-12-04T02:41:54.595Z",
+            "tx": "SANDBOX-TOK-3001"
+          }
+        ],
+        "distributions": [],
+        "rentReports": [],
+        "distributionPayments": [],
+        "investorIncomes": [],
+        "debtSchedules": [
+          {
+            "id": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "instrumentId": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+            "instrumentVersion": "v1",
+            "startDate": "2026-12-01",
+            "maturityDate": "2027-12-01",
+            "principal": 400000,
+            "annualRate": 12,
+            "dayCountBasis": "Actual/365 Fixed",
+            "environment": "Sandbox",
+            "createdAt": "2026-12-04T02:42:37.412Z"
+          }
+        ],
+        "debtInterestEvents": [
+          {
+            "id": "DIE-OFF-3001-2026-12",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2026-12",
+            "accrualFrom": "2026-12-01",
+            "accrualTo": "2027-01-01",
+            "recordDate": "2026-12-31",
+            "dueDate": "2027-01-01",
+            "days": 31,
+            "amount": 4076.712329,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-01",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-01",
+            "accrualFrom": "2027-01-01",
+            "accrualTo": "2027-02-01",
+            "recordDate": "2027-01-31",
+            "dueDate": "2027-02-01",
+            "days": 31,
+            "amount": 4076.712329,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-02",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-02",
+            "accrualFrom": "2027-02-01",
+            "accrualTo": "2027-03-01",
+            "recordDate": "2027-02-28",
+            "dueDate": "2027-03-01",
+            "days": 28,
+            "amount": 3682.191781,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-03",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-03",
+            "accrualFrom": "2027-03-01",
+            "accrualTo": "2027-04-01",
+            "recordDate": "2027-03-31",
+            "dueDate": "2027-04-01",
+            "days": 31,
+            "amount": 4076.712329,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-04",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-04",
+            "accrualFrom": "2027-04-01",
+            "accrualTo": "2027-05-01",
+            "recordDate": "2027-04-30",
+            "dueDate": "2027-05-01",
+            "days": 30,
+            "amount": 3945.205479,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-05",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-05",
+            "accrualFrom": "2027-05-01",
+            "accrualTo": "2027-06-01",
+            "recordDate": "2027-05-31",
+            "dueDate": "2027-06-01",
+            "days": 31,
+            "amount": 4076.712329,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-06",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-06",
+            "accrualFrom": "2027-06-01",
+            "accrualTo": "2027-07-01",
+            "recordDate": "2027-06-30",
+            "dueDate": "2027-07-01",
+            "days": 30,
+            "amount": 3945.205479,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-07",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-07",
+            "accrualFrom": "2027-07-01",
+            "accrualTo": "2027-08-01",
+            "recordDate": "2027-07-31",
+            "dueDate": "2027-08-01",
+            "days": 31,
+            "amount": 4076.712329,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-08",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-08",
+            "accrualFrom": "2027-08-01",
+            "accrualTo": "2027-09-01",
+            "recordDate": "2027-08-31",
+            "dueDate": "2027-09-01",
+            "days": 31,
+            "amount": 4076.712329,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-09",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-09",
+            "accrualFrom": "2027-09-01",
+            "accrualTo": "2027-10-01",
+            "recordDate": "2027-09-30",
+            "dueDate": "2027-10-01",
+            "days": 30,
+            "amount": 3945.205479,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-10",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-10",
+            "accrualFrom": "2027-10-01",
+            "accrualTo": "2027-11-01",
+            "recordDate": "2027-10-31",
+            "dueDate": "2027-11-01",
+            "days": 31,
+            "amount": 4076.712329,
+            "environment": "Sandbox"
+          },
+          {
+            "id": "DIE-OFF-3001-2027-11",
+            "scheduleId": "DSC-OFF-3001",
+            "offeringId": "OFF-3001",
+            "period": "2027-11",
+            "accrualFrom": "2027-11-01",
+            "accrualTo": "2027-12-01",
+            "recordDate": "2027-11-30",
+            "dueDate": "2027-12-01",
+            "days": 30,
+            "amount": 3945.205479,
+            "environment": "Sandbox"
+          }
+        ],
+        "debtCompletions": [],
+        "mockEvidenceFiles": [],
+        "mockEvents": [
+          {
+            "id": "EVT-M03-1796353978277-0.08488657161747115",
+            "offeringId": "OFF-3001",
+            "type": "确认债权模拟清偿",
+            "result": "Sandbox Mock",
+            "time": "刚刚",
+            "detail": "确认债权模拟清偿"
+          },
+          {
+            "id": "EVT-M03-1796353978209-0.21011266917934845",
+            "offeringId": "OFF-3001",
+            "type": "处置债权模拟 Token",
+            "result": "Sandbox Mock",
+            "time": "刚刚",
+            "detail": "处置债权模拟 Token"
+          },
+          {
+            "id": "EVT-M03-1796353978129-0.3543899927270505",
+            "offeringId": "OFF-3001",
+            "type": "更新债权模拟名册",
+            "result": "Sandbox Mock",
+            "time": "刚刚",
+            "detail": "更新债权模拟名册"
+          },
+          {
+            "id": "EVT-M03-1796353874127-0.3197990560495233",
+            "offeringId": "OFF-3001",
+            "type": "逐期模拟剩余债权月息",
+            "result": "Sandbox Mock",
+            "time": "刚刚",
+            "detail": "逐期模拟剩余债权月息"
+          },
+          {
+            "id": "EVT-M03-1796352205050-0.1911641994467328",
+            "offeringId": "OFF-3001",
+            "type": "固定持有人快照",
+            "result": "Sandbox Mock",
+            "time": "刚刚",
+            "detail": "固定持有人快照"
+          },
+          {
+            "id": "ISSUER-OUTCOME-1-1796351119103",
+            "offeringId": "KYB-DEMO-1796351038952",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:25:19.103Z",
+            "detail": "原申请或服务对象 KYB-DEMO-1796351038952 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-2-1796351233137",
+            "offeringId": "TEST-DXB-DEBT-B-001",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:27:13.137Z",
+            "detail": "原申请或服务对象 TEST-DXB-DEBT-B-001 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-3-1796351233470",
+            "offeringId": "WAL-MPC-TEST-DXB-DEBT-B-001",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:27:13.470Z",
+            "detail": "原申请或服务对象 WAL-MPC-TEST-DXB-DEBT-B-001 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-4-1796351458538",
+            "offeringId": "FILE-DXB-DEBT-B-20261201-1",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:30:58.538Z",
+            "detail": "原申请或服务对象 FILE-DXB-DEBT-B-20261201-1 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-5-1796351458571",
+            "offeringId": "FILE-DXB-DEBT-B-20261201-2",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:30:58.571Z",
+            "detail": "原申请或服务对象 FILE-DXB-DEBT-B-20261201-2 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-6-1796351458604",
+            "offeringId": "FILE-DXB-DEBT-B-20261201-3",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:30:58.604Z",
+            "detail": "原申请或服务对象 FILE-DXB-DEBT-B-20261201-3 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-7-1796351458637",
+            "offeringId": "FILE-DXB-DEBT-B-20261201-4",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:30:58.637Z",
+            "detail": "原申请或服务对象 FILE-DXB-DEBT-B-20261201-4 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-8-1796351679974",
+            "offeringId": "FILE-1796351645690",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:34:39.974Z",
+            "detail": "原申请或服务对象 FILE-1796351645690 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-9-1796351721540",
+            "offeringId": "FILE-1796351696424",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:35:21.540Z",
+            "detail": "原申请或服务对象 FILE-1796351696424 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-10-1796351852124",
+            "offeringId": "ISS-OFF-3001",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:37:32.124Z",
+            "detail": "原申请或服务对象 ISS-OFF-3001 的外部结果已回传"
+          },
+          {
+            "id": "ISSUER-OUTCOME-11-1796351859941",
+            "offeringId": "ISS-OFF-3001",
+            "type": "企业服务结果",
+            "result": "已记录",
+            "time": "2026-12-04T02:37:39.941Z",
+            "detail": "原申请或服务对象 ISS-OFF-3001 的外部结果已回传"
+          }
+        ],
+        "portal": {
+          "name": "Dubai Debt B LLC 投资者门户",
+          "slug": "dubai-debt-b",
+          "saved": false,
+          "logo": ""
+        },
+        "activities": [
+          {
+            "id": "ACT-1796351721907-dqr1",
+            "time": "2026-12-4 10:35:21",
+            "module": "资产与发行",
+            "object": "OFF-3001",
+            "action": "确认 Offering 并预留容量",
+            "result": "成功"
+          },
+          {
+            "id": "ACT-1796351696477-dj50",
+            "time": "2026-12-4 10:34:56",
+            "module": "资产与发行",
+            "object": "OFF-3001",
+            "action": "创建 Offering 草稿",
+            "result": "成功"
+          },
+          {
+            "id": "ACT-1796351680123-uxwf",
+            "time": "2026-12-4 10:34:40",
+            "module": "资产与发行",
+            "object": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+            "action": "运行权益结构检查",
+            "result": "成功"
+          },
+          {
+            "id": "ACT-1796351645857-7bsq",
+            "time": "2026-12-4 10:34:05",
+            "module": "资产与发行",
+            "object": "INS-8c221178-38ef-4e9b-93ab-c6a0f3cb80f6-V1",
+            "action": "创建权益结构草稿",
+            "result": "成功"
+          },
+          {
+            "id": "ACT-1796351553273-56gv",
+            "time": "2026-12-4 10:32:33",
+            "module": "资产与发行",
+            "object": "AST-DXB-DEBT-B-20261201",
+            "action": "运行资产资料检查",
+            "result": "成功"
+          },
+          {
+            "id": "ACT-1796351038952-81ae",
+            "time": "2026-12-4 10:23:58",
+            "module": "企业管理",
+            "object": "TEST-DXB-DEBT-B-001",
+            "action": "提交 KYB 申请",
+            "result": "审核中"
+          },
+          {
+            "id": "ACT-1796350985135-615z",
+            "time": "2026-12-4 10:23:05",
+            "module": "企业管理",
+            "object": "TEST-DXB-DEBT-B-001",
+            "action": "保存企业 / KYB 草稿",
+            "result": "成功"
+          },
+          {
+            "id": "ACT-1796350884468-bcds",
+            "time": "2026-12-4 10:21:24",
+            "module": "企业管理",
+            "object": "TEST-DXB-DEBT-B-001",
+            "action": "保存企业 / KYB 草稿",
+            "result": "成功"
+          },
+          {
+            "id": "ACT-1796350829868-amo7",
+            "time": "2026-12-4 10:20:29",
+            "module": "企业管理",
+            "object": "TEST-DXB-DEBT-B-001",
+            "action": "保存企业 / KYB 草稿",
+            "result": "成功"
+          },
+          {
+            "id": "ACT-1796350745071-az0v",
+            "time": "2026-12-4 10:19:05",
+            "module": "企业管理",
+            "object": "TEST-DXB-DEBT-B-001",
+            "action": "保存企业 / KYB 草稿",
+            "result": "成功"
+          }
+        ],
+        "messages": [
+          {
+            "id": "MSG-001",
+            "title": "欢迎使用 RWA OS",
+            "detail": "请先创建企业并完成 KYB 认证。",
+            "read": false,
+            "target": "company"
+          }
+        ],
+        "scenario": "DXB-DEBT-B-20261201 虚构资料准备",
+        "schemaVersion": 4
+      }
+    }
+  ],
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "text": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "pageErrors": [],
+  "requestFailures": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+      "error": "csp"
+    }
+  ],
+  "chrome": "158.0.8127.91",
+  "scenes": [
+    {
+      "kind": "residential",
+      "origin": "http://127.0.0.1:61299"
+    },
+    {
+      "kind": "debt",
+      "origin": "http://127.0.0.1:61300"
+    },
+    {
+      "kind": "operations",
+      "origin": "http://127.0.0.1:61301"
+    },
+    {
+      "kind": "exceptions",
+      "origin": "http://127.0.0.1:61302"
+    }
+  ]
+}

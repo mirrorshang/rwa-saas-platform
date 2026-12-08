@@ -1,0 +1,28 @@
+[
+  {
+    "name": "console-regression",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer",
+    "args": [
+      "--test",
+      "docs/V1.1/joint-test-console.test.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "host-isolation",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer",
+    "args": [
+      "--test",
+      "docs/V1.1/s03-host.test.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "entry-gates",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer",
+    "args": [
+      "docs/V1.1/s03-gate-check.mjs"
+    ],
+    "exitCode": 0
+  }
+]

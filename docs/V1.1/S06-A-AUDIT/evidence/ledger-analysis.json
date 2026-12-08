@@ -1,0 +1,1055 @@
+{
+  "summary": {
+    "events": 12,
+    "days": 365,
+    "interest": 48000,
+    "paidInterest": 48000,
+    "principal": 400000,
+    "principalPayments": 2,
+    "paymentIdsUnique": true,
+    "paymentBatchHolderUnique": true,
+    "eventChecks": true,
+    "holders": [
+      {
+        "id": "HOL-3001",
+        "investorId": "INV-3001",
+        "orderId": "ORD-3001",
+        "offeringId": "OFF-3001",
+        "rights": 0,
+        "tokens": 0,
+        "registration": "模拟已清偿",
+        "lock": "已结束",
+        "lockUntil": "—",
+        "reconciliation": "一致",
+        "environment": "Sandbox",
+        "source": "Issuer 测试控制区模拟登记",
+        "effectiveAt": "2026-12-04T02:41:54.595Z",
+        "allocationId": "ALL-3001"
+      },
+      {
+        "id": "HOL-3002",
+        "investorId": "INV-3002",
+        "orderId": "ORD-3002",
+        "offeringId": "OFF-3001",
+        "rights": 0,
+        "tokens": 0,
+        "registration": "模拟已清偿",
+        "lock": "已结束",
+        "lockUntil": "—",
+        "reconciliation": "一致",
+        "environment": "Sandbox",
+        "source": "Issuer 测试控制区模拟登记",
+        "effectiveAt": "2026-12-04T02:40:23.043Z",
+        "allocationId": "ALL-3002"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "TOK-3001",
+        "offeringId": "OFF-3001",
+        "orderId": "ORD-3001",
+        "operation": "Mint / 交付",
+        "amount": 2000,
+        "status": "模拟确认",
+        "time": "2026-12-04T02:41:54.595Z",
+        "tx": "SANDBOX-TOK-3001"
+      },
+      {
+        "id": "TOK-3002",
+        "offeringId": "OFF-3001",
+        "orderId": "ORD-3002",
+        "operation": "Mint / 交付",
+        "amount": 2000,
+        "status": "模拟确认",
+        "time": "2026-12-04T02:40:23.043Z",
+        "tx": "SANDBOX-TOK-3002"
+      },
+      {
+        "id": "TOK-3003",
+        "offeringId": "OFF-3001",
+        "orderId": "ORD-3001",
+        "operation": "到期模拟处置",
+        "amount": 2000,
+        "status": "模拟完成",
+        "time": "2027-12-01T12:00:00+08:00",
+        "tx": "SANDBOX-DISPOSE-ORD-3001"
+      },
+      {
+        "id": "TOK-3004",
+        "offeringId": "OFF-3001",
+        "orderId": "ORD-3002",
+        "operation": "到期模拟处置",
+        "amount": 2000,
+        "status": "模拟完成",
+        "time": "2027-12-01T12:00:00+08:00",
+        "tx": "SANDBOX-DISPOSE-ORD-3002"
+      }
+    ],
+    "completion": [
+      {
+        "id": "DCO-OFF-3001",
+        "offeringId": "OFF-3001",
+        "scheduleId": "DSC-OFF-3001",
+        "principalBatchId": "DST-1013",
+        "environment": "Sandbox",
+        "completedAt": "2027-12-01T12:00:00+08:00"
+      }
+    ]
+  },
+  "ledger": [
+    {
+      "event": "DIE-OFF-3001-2026-12",
+      "period": "2026-12",
+      "from": "2026-12-01",
+      "to": "2027-01-01",
+      "days": 31,
+      "recordDate": "2026-12-31",
+      "dueDate": "2027-01-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 4076.712329,
+      "actual": 4076.712329,
+      "batch": "DST-1001",
+      "snapshot": "HSP-3001",
+      "status": "支付完成",
+      "method": "claim",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 2038.356165,
+          "status": "支付完成",
+          "claimState": "paid",
+          "request": "1f30749d-b8fa-444b-81fd-4f758bc4a592",
+          "payments": [
+            {
+              "id": "DPA-3002",
+              "batchId": "DST-1001",
+              "holderId": "HOL-3001",
+              "intentId": "claim:1f30749d-b8fa-444b-81fd-4f758bc4a592",
+              "amount": 2038.356165,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2026-12-04T02:52:39.663Z"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 2038.356164,
+          "status": "支付完成",
+          "claimState": "paid",
+          "request": "e48eee85-e2a3-456b-b743-2888aa61e705",
+          "payments": [
+            {
+              "id": "DPA-3001",
+              "batchId": "DST-1001",
+              "holderId": "HOL-3002",
+              "intentId": "claim:e48eee85-e2a3-456b-b743-2888aa61e705",
+              "amount": 2038.356164,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2026-12-04T02:51:44.030Z"
+            }
+          ]
+        }
+      ],
+      "paid": 4076.712329,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-01",
+      "period": "2027-01",
+      "from": "2027-01-01",
+      "to": "2027-02-01",
+      "days": 31,
+      "recordDate": "2027-01-31",
+      "dueDate": "2027-02-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 4076.712329,
+      "actual": 4076.712329,
+      "batch": "DST-1002",
+      "snapshot": "HSP-3002",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 2038.356165,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3003",
+              "batchId": "DST-1002",
+              "holderId": "HOL-3001",
+              "intentId": "distribution:DST-1002:HOL-3001:1",
+              "amount": 2038.356165,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 2038.356164,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3004",
+              "batchId": "DST-1002",
+              "holderId": "HOL-3002",
+              "intentId": "distribution:DST-1002:HOL-3002:1",
+              "amount": 2038.356164,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 4076.712329,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-02",
+      "period": "2027-02",
+      "from": "2027-02-01",
+      "to": "2027-03-01",
+      "days": 28,
+      "recordDate": "2027-02-28",
+      "dueDate": "2027-03-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 3682.191781,
+      "actual": 3682.191781,
+      "batch": "DST-1003",
+      "snapshot": "HSP-3004",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 1841.095891,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3005",
+              "batchId": "DST-1003",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1003:HOL-3001:1",
+              "amount": 1841.095891,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 1841.09589,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3006",
+              "batchId": "DST-1003",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1003:HOL-3002:1",
+              "amount": 1841.09589,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 3682.191781,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-03",
+      "period": "2027-03",
+      "from": "2027-03-01",
+      "to": "2027-04-01",
+      "days": 31,
+      "recordDate": "2027-03-31",
+      "dueDate": "2027-04-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 4076.712329,
+      "actual": 4076.712329,
+      "batch": "DST-1004",
+      "snapshot": "HSP-3005",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 2038.356165,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3007",
+              "batchId": "DST-1004",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1004:HOL-3001:1",
+              "amount": 2038.356165,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 2038.356164,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3008",
+              "batchId": "DST-1004",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1004:HOL-3002:1",
+              "amount": 2038.356164,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 4076.712329,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-04",
+      "period": "2027-04",
+      "from": "2027-04-01",
+      "to": "2027-05-01",
+      "days": 30,
+      "recordDate": "2027-04-30",
+      "dueDate": "2027-05-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 3945.205479,
+      "actual": 3945.205479,
+      "batch": "DST-1005",
+      "snapshot": "HSP-3006",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 1972.60274,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3009",
+              "batchId": "DST-1005",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1005:HOL-3001:1",
+              "amount": 1972.60274,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 1972.602739,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3010",
+              "batchId": "DST-1005",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1005:HOL-3002:1",
+              "amount": 1972.602739,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 3945.205479,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-05",
+      "period": "2027-05",
+      "from": "2027-05-01",
+      "to": "2027-06-01",
+      "days": 31,
+      "recordDate": "2027-05-31",
+      "dueDate": "2027-06-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 4076.712329,
+      "actual": 4076.712329,
+      "batch": "DST-1006",
+      "snapshot": "HSP-3007",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 2038.356165,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3011",
+              "batchId": "DST-1006",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1006:HOL-3001:1",
+              "amount": 2038.356165,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 2038.356164,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3012",
+              "batchId": "DST-1006",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1006:HOL-3002:1",
+              "amount": 2038.356164,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 4076.712329,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-06",
+      "period": "2027-06",
+      "from": "2027-06-01",
+      "to": "2027-07-01",
+      "days": 30,
+      "recordDate": "2027-06-30",
+      "dueDate": "2027-07-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 3945.205479,
+      "actual": 3945.205479,
+      "batch": "DST-1007",
+      "snapshot": "HSP-3008",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 1972.60274,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3013",
+              "batchId": "DST-1007",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1007:HOL-3001:1",
+              "amount": 1972.60274,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 1972.602739,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3014",
+              "batchId": "DST-1007",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1007:HOL-3002:1",
+              "amount": 1972.602739,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 3945.205479,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-07",
+      "period": "2027-07",
+      "from": "2027-07-01",
+      "to": "2027-08-01",
+      "days": 31,
+      "recordDate": "2027-07-31",
+      "dueDate": "2027-08-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 4076.712329,
+      "actual": 4076.712329,
+      "batch": "DST-1008",
+      "snapshot": "HSP-3009",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 2038.356165,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3015",
+              "batchId": "DST-1008",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1008:HOL-3001:1",
+              "amount": 2038.356165,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 2038.356164,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3016",
+              "batchId": "DST-1008",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1008:HOL-3002:1",
+              "amount": 2038.356164,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 4076.712329,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-08",
+      "period": "2027-08",
+      "from": "2027-08-01",
+      "to": "2027-09-01",
+      "days": 31,
+      "recordDate": "2027-08-31",
+      "dueDate": "2027-09-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 4076.712329,
+      "actual": 4076.712329,
+      "batch": "DST-1009",
+      "snapshot": "HSP-3010",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 2038.356165,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3017",
+              "batchId": "DST-1009",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1009:HOL-3001:1",
+              "amount": 2038.356165,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 2038.356164,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3018",
+              "batchId": "DST-1009",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1009:HOL-3002:1",
+              "amount": 2038.356164,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 4076.712329,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-09",
+      "period": "2027-09",
+      "from": "2027-09-01",
+      "to": "2027-10-01",
+      "days": 30,
+      "recordDate": "2027-09-30",
+      "dueDate": "2027-10-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 3945.205479,
+      "actual": 3945.205479,
+      "batch": "DST-1010",
+      "snapshot": "HSP-3011",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 1972.60274,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3019",
+              "batchId": "DST-1010",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1010:HOL-3001:1",
+              "amount": 1972.60274,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 1972.602739,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3020",
+              "batchId": "DST-1010",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1010:HOL-3002:1",
+              "amount": 1972.602739,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 3945.205479,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-10",
+      "period": "2027-10",
+      "from": "2027-10-01",
+      "to": "2027-11-01",
+      "days": 31,
+      "recordDate": "2027-10-31",
+      "dueDate": "2027-11-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 4076.712329,
+      "actual": 4076.712329,
+      "batch": "DST-1011",
+      "snapshot": "HSP-3012",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 2038.356165,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3021",
+              "batchId": "DST-1011",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1011:HOL-3001:1",
+              "amount": 2038.356165,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 2038.356164,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3022",
+              "batchId": "DST-1011",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1011:HOL-3002:1",
+              "amount": 2038.356164,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 4076.712329,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    },
+    {
+      "event": "DIE-OFF-3001-2027-11",
+      "period": "2027-11",
+      "from": "2027-11-01",
+      "to": "2027-12-01",
+      "days": 30,
+      "recordDate": "2027-11-30",
+      "dueDate": "2027-12-01",
+      "principal": 400000,
+      "contractRate": 12,
+      "expectedReturn": {
+        "kind": "未提供"
+      },
+      "expected": 3945.205479,
+      "actual": 3945.205479,
+      "batch": "DST-1012",
+      "snapshot": "HSP-3013",
+      "status": "支付完成",
+      "method": "push",
+      "lines": [
+        {
+          "holder": "HOL-3001",
+          "basis": 200000,
+          "amount": 1972.60274,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3023",
+              "batchId": "DST-1012",
+              "holderId": "HOL-3001",
+              "intentId": "debt-coupon:DST-1012:HOL-3001:1",
+              "amount": 1972.60274,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "holder": "HOL-3002",
+          "basis": 200000,
+          "amount": 1972.602739,
+          "status": "支付完成",
+          "claimState": null,
+          "request": null,
+          "payments": [
+            {
+              "id": "DPA-3024",
+              "batchId": "DST-1012",
+              "holderId": "HOL-3002",
+              "intentId": "debt-coupon:DST-1012:HOL-3002:1",
+              "amount": 1972.602739,
+              "status": "已支付",
+              "environment": "Sandbox",
+              "at": "2027-12-01T12:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "paid": 3945.205479,
+      "checks": {
+        "days": true,
+        "amount": true,
+        "sum": true,
+        "twoPayments": true,
+        "paid": true,
+        "snapshot": true
+      }
+    }
+  ],
+  "principal": {
+    "batch": "DST-1013",
+    "gross": 400000,
+    "schedule": "DSC-OFF-3001",
+    "snapshot": "HSP-3003",
+    "method": "push",
+    "status": "支付完成",
+    "items": [
+      {
+        "holderId": "HOL-3001",
+        "investorId": "INV-3001",
+        "basis": 200000,
+        "amount": 200000,
+        "status": "支付完成"
+      },
+      {
+        "holderId": "HOL-3002",
+        "investorId": "INV-3002",
+        "basis": 200000,
+        "amount": 200000,
+        "status": "支付完成"
+      }
+    ],
+    "payments": [
+      {
+        "id": "DPA-3025",
+        "batchId": "DST-1013",
+        "holderId": "HOL-3001",
+        "intentId": "distribution:DST-1013:HOL-3001:1",
+        "amount": 200000,
+        "status": "已支付",
+        "environment": "Sandbox",
+        "at": "2027-12-01T12:00:00+08:00"
+      },
+      {
+        "id": "DPA-3026",
+        "batchId": "DST-1013",
+        "holderId": "HOL-3002",
+        "intentId": "distribution:DST-1013:HOL-3002:1",
+        "amount": 200000,
+        "status": "已支付",
+        "environment": "Sandbox",
+        "at": "2027-12-01T12:00:00+08:00"
+      }
+    ]
+  },
+  "probes": {
+    "partial": {
+      "soldTokens": 2000,
+      "capacity": 4000,
+      "legalPrincipalHeld": 200000,
+      "allocatedPrincipal": 400000,
+      "confirmation": true,
+      "payment": true,
+      "overpay": 200000,
+      "validationBefore": [],
+      "validationAfter": []
+    },
+    "partialInterest": {
+      "heldPrincipal": 200000,
+      "allocated": 4076.712329,
+      "expected": 2038.356164
+    },
+    "historical": {
+      "recordDate": "2026-12-31",
+      "sameEffectiveAt": "2026-12-04T02:41:54.595Z",
+      "before": {
+        "holderId": "HOL-3001",
+        "investorId": "INV-3001",
+        "orderId": "ORD-3001",
+        "rights": 200000,
+        "tokens": 2000
+      },
+      "afterLaterCurrentChange": {
+        "holderId": "HOL-3001",
+        "investorId": "INV-3001",
+        "orderId": "ORD-3001",
+        "rights": 100000,
+        "tokens": 1000
+      },
+      "alreadyFixedUnchanged": true,
+      "nativeTokenDelivery": {
+        "registeredAt": "2026-12-20T00:00:00Z",
+        "deliveryChanged": true,
+        "deliveryAt": "2027-01-02T00:00:00Z",
+        "recordDate": "2026-12-31",
+        "tokensBefore": 0,
+        "tokensInBackdatedSnapshot": 2000
+      }
+    },
+    "discounted": {
+      "changed": false,
+      "error": "债权须已 Sandbox 发布，且固定条款为每月付息、到期一次还本及 Actual/365 Fixed"
+    },
+    "repeated": {
+      "principal": false,
+      "tokenDisposal": false,
+      "completion": false,
+      "paidClaim": false,
+      "paidClaimOutcome": false
+    }
+  }
+}

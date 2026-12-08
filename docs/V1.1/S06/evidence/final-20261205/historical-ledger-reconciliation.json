@@ -1,0 +1,368 @@
+{
+  "mode": "Historical actual ledger independently recalculated; not a new current-browser 12-payment claim",
+  "sourceSha256": "2433a3592a2948252c7ca3163596fb9fdf13f8c45b5cec5d9a89923a1ebb927a",
+  "interest": [
+    {
+      "eventId": "DIE-OFF-3001-2026-12",
+      "period": "2026-12",
+      "days": 31,
+      "expectedU": 4076.712329,
+      "batchId": "DST-1001",
+      "snapshotId": "HSP-3001",
+      "payments": [
+        {
+          "id": "DPA-3001",
+          "holderId": "HOL-3002",
+          "amount": 2038.356164,
+          "status": "已支付",
+          "request": "claim:e48eee85-e2a3-456b-b743-2888aa61e705"
+        },
+        {
+          "id": "DPA-3002",
+          "holderId": "HOL-3001",
+          "amount": 2038.356165,
+          "status": "已支付",
+          "request": "claim:1f30749d-b8fa-444b-81fd-4f758bc4a592"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-01",
+      "period": "2027-01",
+      "days": 31,
+      "expectedU": 4076.712329,
+      "batchId": "DST-1002",
+      "snapshotId": "HSP-3002",
+      "payments": [
+        {
+          "id": "DPA-3003",
+          "holderId": "HOL-3001",
+          "amount": 2038.356165,
+          "status": "已支付",
+          "request": "distribution:DST-1002:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3004",
+          "holderId": "HOL-3002",
+          "amount": 2038.356164,
+          "status": "已支付",
+          "request": "distribution:DST-1002:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-02",
+      "period": "2027-02",
+      "days": 28,
+      "expectedU": 3682.191781,
+      "batchId": "DST-1003",
+      "snapshotId": "HSP-3004",
+      "payments": [
+        {
+          "id": "DPA-3005",
+          "holderId": "HOL-3001",
+          "amount": 1841.095891,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1003:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3006",
+          "holderId": "HOL-3002",
+          "amount": 1841.09589,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1003:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-03",
+      "period": "2027-03",
+      "days": 31,
+      "expectedU": 4076.712329,
+      "batchId": "DST-1004",
+      "snapshotId": "HSP-3005",
+      "payments": [
+        {
+          "id": "DPA-3007",
+          "holderId": "HOL-3001",
+          "amount": 2038.356165,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1004:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3008",
+          "holderId": "HOL-3002",
+          "amount": 2038.356164,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1004:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-04",
+      "period": "2027-04",
+      "days": 30,
+      "expectedU": 3945.205479,
+      "batchId": "DST-1005",
+      "snapshotId": "HSP-3006",
+      "payments": [
+        {
+          "id": "DPA-3009",
+          "holderId": "HOL-3001",
+          "amount": 1972.60274,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1005:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3010",
+          "holderId": "HOL-3002",
+          "amount": 1972.602739,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1005:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-05",
+      "period": "2027-05",
+      "days": 31,
+      "expectedU": 4076.712329,
+      "batchId": "DST-1006",
+      "snapshotId": "HSP-3007",
+      "payments": [
+        {
+          "id": "DPA-3011",
+          "holderId": "HOL-3001",
+          "amount": 2038.356165,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1006:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3012",
+          "holderId": "HOL-3002",
+          "amount": 2038.356164,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1006:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-06",
+      "period": "2027-06",
+      "days": 30,
+      "expectedU": 3945.205479,
+      "batchId": "DST-1007",
+      "snapshotId": "HSP-3008",
+      "payments": [
+        {
+          "id": "DPA-3013",
+          "holderId": "HOL-3001",
+          "amount": 1972.60274,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1007:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3014",
+          "holderId": "HOL-3002",
+          "amount": 1972.602739,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1007:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-07",
+      "period": "2027-07",
+      "days": 31,
+      "expectedU": 4076.712329,
+      "batchId": "DST-1008",
+      "snapshotId": "HSP-3009",
+      "payments": [
+        {
+          "id": "DPA-3015",
+          "holderId": "HOL-3001",
+          "amount": 2038.356165,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1008:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3016",
+          "holderId": "HOL-3002",
+          "amount": 2038.356164,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1008:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-08",
+      "period": "2027-08",
+      "days": 31,
+      "expectedU": 4076.712329,
+      "batchId": "DST-1009",
+      "snapshotId": "HSP-3010",
+      "payments": [
+        {
+          "id": "DPA-3017",
+          "holderId": "HOL-3001",
+          "amount": 2038.356165,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1009:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3018",
+          "holderId": "HOL-3002",
+          "amount": 2038.356164,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1009:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-09",
+      "period": "2027-09",
+      "days": 30,
+      "expectedU": 3945.205479,
+      "batchId": "DST-1010",
+      "snapshotId": "HSP-3011",
+      "payments": [
+        {
+          "id": "DPA-3019",
+          "holderId": "HOL-3001",
+          "amount": 1972.60274,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1010:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3020",
+          "holderId": "HOL-3002",
+          "amount": 1972.602739,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1010:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-10",
+      "period": "2027-10",
+      "days": 31,
+      "expectedU": 4076.712329,
+      "batchId": "DST-1011",
+      "snapshotId": "HSP-3012",
+      "payments": [
+        {
+          "id": "DPA-3021",
+          "holderId": "HOL-3001",
+          "amount": 2038.356165,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1011:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3022",
+          "holderId": "HOL-3002",
+          "amount": 2038.356164,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1011:HOL-3002:1"
+        }
+      ]
+    },
+    {
+      "eventId": "DIE-OFF-3001-2027-11",
+      "period": "2027-11",
+      "days": 30,
+      "expectedU": 3945.205479,
+      "batchId": "DST-1012",
+      "snapshotId": "HSP-3013",
+      "payments": [
+        {
+          "id": "DPA-3023",
+          "holderId": "HOL-3001",
+          "amount": 1972.60274,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1012:HOL-3001:1"
+        },
+        {
+          "id": "DPA-3024",
+          "holderId": "HOL-3002",
+          "amount": 1972.602739,
+          "status": "已支付",
+          "request": "debt-coupon:DST-1012:HOL-3002:1"
+        }
+      ]
+    }
+  ],
+  "interestTotalU": 48000,
+  "principal": {
+    "batchId": "DST-1013",
+    "snapshotId": "HSP-3003",
+    "payments": [
+      {
+        "id": "DPA-3025",
+        "batchId": "DST-1013",
+        "holderId": "HOL-3001",
+        "intentId": "distribution:DST-1013:HOL-3001:1",
+        "amount": 200000,
+        "status": "已支付",
+        "environment": "Sandbox",
+        "at": "2027-12-01T12:00:00+08:00"
+      },
+      {
+        "id": "DPA-3026",
+        "batchId": "DST-1013",
+        "holderId": "HOL-3002",
+        "intentId": "distribution:DST-1013:HOL-3002:1",
+        "amount": 200000,
+        "status": "已支付",
+        "environment": "Sandbox",
+        "at": "2027-12-01T12:00:00+08:00"
+      }
+    ],
+    "remainingU": 0
+  },
+  "holders": [
+    {
+      "id": "HOL-3001",
+      "rights": 0,
+      "tokens": 0,
+      "registration": "模拟已清偿"
+    },
+    {
+      "id": "HOL-3002",
+      "rights": 0,
+      "tokens": 0,
+      "registration": "模拟已清偿"
+    }
+  ],
+  "disposal": [
+    {
+      "id": "TOK-3003",
+      "offeringId": "OFF-3001",
+      "orderId": "ORD-3001",
+      "operation": "到期模拟处置",
+      "amount": 2000,
+      "status": "模拟完成",
+      "time": "2027-12-01T12:00:00+08:00",
+      "tx": "SANDBOX-DISPOSE-ORD-3001"
+    },
+    {
+      "id": "TOK-3004",
+      "offeringId": "OFF-3001",
+      "orderId": "ORD-3002",
+      "operation": "到期模拟处置",
+      "amount": 2000,
+      "status": "模拟完成",
+      "time": "2027-12-01T12:00:00+08:00",
+      "tx": "SANDBOX-DISPOSE-ORD-3002"
+    }
+  ],
+  "completions": [
+    {
+      "id": "DCO-OFF-3001",
+      "offeringId": "OFF-3001",
+      "scheduleId": "DSC-OFF-3001",
+      "principalBatchId": "DST-1013",
+      "environment": "Sandbox",
+      "completedAt": "2027-12-01T12:00:00+08:00"
+    }
+  ]
+}

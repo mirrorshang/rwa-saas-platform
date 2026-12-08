@@ -1,0 +1,32 @@
+{
+  "chrome": "158.0.8127.91",
+  "commands": 86,
+  "stepErrors": 0,
+  "pageErrors": 0,
+  "consoleErrors": 23,
+  "requestFailures": 15,
+  "partialPrincipal": 200000,
+  "transferredPrincipal": [
+    200000,
+    200000
+  ],
+  "oldTokens": [
+    0,
+    2000
+  ],
+  "laterTokens": [
+    2000,
+    2000
+  ],
+  "frozenSnapshots": true,
+  "templateReady": true,
+  "formalDisposals": 2,
+  "disabledRepeatAttempts": 4,
+  "transfereeReload": true,
+  "fullTransferDisposalRecords": 1,
+  "loggedSteps": 85,
+  "interestPeriods": 12,
+  "interestPaid": 48000,
+  "principalPaid": 400000,
+  "production": "NOT VERIFIED"
+}

@@ -1,0 +1,79 @@
+  const clickEnabled = async label => {
+    const ok = await evaluate(`(() => { const button=Array.from(document.querySelectorAll('button')).find(row=>row.innerText.trim()===${JSON.stringify(label)}&&!row.disabled); if(!button)return false; button.click(); return true; })()`);
+    if (!ok) throw new Error('No enabled button: ' + label);
+    await sleep(250);
+  };
+  const sourceRows = () => evaluate("JSON.parse(localStorage.getItem('rwa-v11-joint-claim-events') || '[]')");
+  await goto(BASE + '/test-console');
+  await clickEnabled('注入备付已核验');
+  await goto(BASE + '/issuer?test=1');
+  const interestRows = (await sourceRows()).filter(row => row.batchId === interestBatch.id);
+  if (interestRows.length !== 2 || interestRows.some(row => row.kind !== 'interest' || row.state !== 'claimable')) throw new Error('Debt coupon Claim source missing');
+  const vInterest = interestRows.find(row => row.accountId === debtOrder.accountId);
+  const mInterest = interestRows.find(row => row.accountId === mDebtOrder.accountId);
+  if (!vInterest || !mInterest || vInterest.amountU !== 2038.356165 || mInterest.amountU !== 2038.356164) throw new Error('Actual/365 Claim amounts changed');
+  note({ stage: 'debt-interest-claim-funded', batchId: interestBatch.id, vAmountU: vInterest.amountU, mAmountU: mInterest.amountU });
+  await checkPage('30-debt-interest-claim-funded', true);
+  const vInterestUrl = BASE + `/v/${debtDto.issuer.slug}/investments/returns/${encodeURIComponent(vInterest.id)}`;
+  const mInterestUrl = BASE + `/m/investments/returns/${encodeURIComponent(mInterest.id)}`;
+  await goto(vInterestUrl);
+  if (!(await evaluate("document.body.innerText.includes('2,038.356165')"))) throw new Error('V coupon detail lost precise Claim amount');
+  await checkPage('31-v-interest-claimable', true);
+  await clickText('领取收益');
+  await goto(BASE + '/issuer?test=1');
+  await goto(BASE + '/test-console');
+  await clickEnabled('领取支付成功');
+  await goto(BASE + '/issuer?test=1');
+  await goto(vInterestUrl);
+  if (!(await evaluate("document.body.innerText.includes('已支付')"))) throw new Error('V coupon payment missing');
+  await checkPage('32-v-interest-paid', true);
+  await goto(mInterestUrl);
+  if (!(await evaluate("document.body.innerText.includes('2,038.356164')"))) throw new Error('M coupon detail lost precise Claim amount');
+  await checkPage('33-m-interest-claimable', true);
+  await clickText('领取收益');
+  await goto(BASE + '/issuer?test=1');
+  await goto(BASE + '/test-console');
+  await clickEnabled('领取支付成功');
+  await goto(BASE + '/issuer?test=1');
+  if ((await state()).investorIncomes.length !== 2) throw new Error('Two coupon incomes did not reach Issuer');
+
+  await demo(); await field('Sandbox 测试日期', debtSchedule.maturityDate); await press('刷新 Sandbox 认购窗口'); await closeDemo();
+  await press('收益与分配'); await press('存续管理');
+  await demo(); await field('持有人快照 Record Date', debtSchedule.maturityDate); await demoStep('固定持有人快照'); await closeDemo();
+  await press('到期与退出'); await press('创建到期本金偿还批次');
+  await field('本批支付安排', 'claim');
+  await checkPage('34-debt-principal-claim-preview', true);
+  await click('.drawer .create-form button');
+  const principalBatch = (await state()).distributions.find(row => row.eventType === '债权本金');
+  if (!principalBatch || principalBatch.gross !== 400000 || principalBatch.items.some(row => row.amount !== 200000)) throw new Error('Fixed principal Claim basis mismatch');
+  await press('收益分配'); await row(principalBatch.id);
+  await press('确认合法批次'); await press('确认分配批次');
+  await goto(BASE + '/test-console');
+  await clickEnabled('注入备付已核验');
+  await goto(BASE + '/issuer?test=1');
+  const principalRows = (await sourceRows()).filter(row => row.batchId === principalBatch.id);
+  if (principalRows.length !== 2 || principalRows.some(row => row.kind !== 'principal' || row.amountU !== 200000 || row.principalBasisU !== 200000 || row.state !== 'claimable')) throw new Error('Issuer principal Claim source/basis missing');
+  const vPrincipal = principalRows.find(row => row.accountId === debtOrder.accountId);
+  const mPrincipal = principalRows.find(row => row.accountId === mDebtOrder.accountId);
+  if (!vPrincipal || !mPrincipal) throw new Error('Principal original V/M holders missing');
+  note({ stage: 'debt-principal-claim-funded', batchId: principalBatch.id, principalBasisId: vPrincipal.principalBasisId, amountU: vPrincipal.amountU });
+  await checkPage('35-debt-principal-claim-funded', true);
+  for (const [claim, url] of [[vPrincipal, BASE + `/v/${debtDto.issuer.slug}/investments/returns/${encodeURIComponent(vPrincipal.id)}`], [mPrincipal, BASE + `/m/investments/returns/${encodeURIComponent(mPrincipal.id)}`]]) {
+    await goto(url);
+    if (!(await evaluate("document.body.innerText.includes('200,000.00')"))) throw new Error('Investor principal Claim detail missing');
+    await checkPage(claim === vPrincipal ? '36-v-principal-claimable' : '38-m-principal-claimable', true);
+    await clickText('领取收益');
+    await goto(BASE + '/issuer?test=1');
+    await goto(BASE + '/test-console');
+    await clickEnabled('领取支付成功');
+    await goto(BASE + '/issuer?test=1');
+    await goto(url);
+    if (!(await evaluate("document.body.innerText.includes('已支付') && !Array.from(document.querySelectorAll('button')).some(b=>b.innerText==='领取收益')"))) throw new Error('Issuer principal result not projected or duplicate Claim allowed');
+    await checkPage(claim === vPrincipal ? '37-v-principal-paid' : '39-m-principal-paid', true);
+  }
+  const final = await state();
+  if (final.distributionPayments.filter(row => row.batchId === principalBatch.id).length !== 2 || final.investorIncomes.length !== 2) throw new Error('Principal payments missing or leaked into income');
+  note({ stage: 'debt-claim-browser-complete', interestBatchId: interestBatch.id, principalBatchId: principalBatch.id,
+    interestPayments: final.distributionPayments.filter(row => row.batchId === interestBatch.id).map(row => ({ id: row.id, amount: row.amount, status: row.status })),
+    principalPayments: final.distributionPayments.filter(row => row.batchId === principalBatch.id).map(row => ({ id: row.id, amount: row.amount, status: row.status })),
+    incomes: final.investorIncomes.length, consoleErrors });

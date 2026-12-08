@@ -1,0 +1,87 @@
+{
+  "chrome": "158.0.8127.91",
+  "scenes": [
+    {
+      "kind": "residential",
+      "origin": "http://127.0.0.1:58754"
+    },
+    {
+      "kind": "debt",
+      "origin": "http://127.0.0.1:60196"
+    },
+    {
+      "kind": "operations",
+      "origin": "http://127.0.0.1:58755"
+    },
+    {
+      "kind": "exceptions",
+      "origin": "http://127.0.0.1:58756"
+    }
+  ],
+  "mode": "independent-render-readback-and-residential-smoke",
+  "steps": [
+    {
+      "name": "AUD-01-debt-settled",
+      "url": "http://127.0.0.1:60196/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n帮助\n消息\nMATURITY & EXIT\n到期与退出\n\n分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。\n\n权益 / OFFERING\t退出类型\t预计到期\t原始本金 / 权益\t已偿还本金\t剩余未偿本金\t授权状态\t资金执行\tTOKEN 处置\n\nS06A Dubai Debt B 首期\n债权\n\t到期还本付息\t2027-12-01\t400,000 U\t400,000 U\t\n0 U\n\t\n已结清\t已结清\t清偿完成\n独立本金偿还与清偿\nOFF-3001 · 到期 2027-12-01 · 本金 400,000 U · 本金批次 DST-1013／支付完成／支付完成 · 名册已更新 2 人 · Token 已处置 2 笔 · 清偿完成\n查看本金批次\n\n本金偿还单独核对，不计入累计收益。资金服务暂未开放，清偿结果须以有效付款凭证为准。"
+    },
+    {
+      "name": "AUD-02-principal-lines",
+      "url": "http://127.0.0.1:60196/revenue?tab=%E5%88%B0%E6%9C%9F%E4%B8%8E%E9%80%80%E5%87%BA",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n到期与退出\n帮助\n消息\nRWA ISSUER\n分配批次详情\nDST-1013\n\n2027-12\n\n支付完成\n债权本金候选总额\n400,000 U\nRecord Date · 2027-12-01\n债权计划\nDSC-OFF-3001\n固定持有人快照\nHSP-3003\n计算状态\n已计算\n支付安排\n直接支付\n支付状态\n支付完成\n分配试算\ncarol.debt@example.test\nHOL-3001 · 200,000 权益单位 · 支付完成\n200,000 U\nalice.debt@example.test\nHOL-3002 · 200,000 权益单位 · 支付完成\n200,000 U\n确认与支付\n\n同一 Offering、事件类型、期间、Record Date 与 Instrument 版本只允许一个有效批次。确认与支付是两个独立动作。\n\n确认合法批次\n等待付款服务结果\n\n分配金额须与实际付款凭证核对；记录分配不代表资金已经支付。\n\n关闭"
+    },
+    {
+      "name": "AUD-03-holder-history",
+      "url": "http://127.0.0.1:60196/investors?tab=%E6%8C%81%E6%9C%89%E4%BA%BA%E5%90%8D%E5%86%8C",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n投资者管理\n认购订单\n持有人管理\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n投资者与认购\n持有人名册\n帮助\n消息\nHOLDER REGISTER\n持有人管理\n\n法定权益、Token 持有、登记与锁仓批次独立展示，避免把链上余额等同于法定名册。\n\n对账服务暂未开放\n全部状态\n登记有效\n登记处理中\n已清偿\n持有人\tASSET / OFFERING\t法定权益\tTOKEN 持有\t法定登记\t锁仓状态\t对账\t\n\ncarol.debt@example.test\nHOL-3001\n\tS06A Dubai Debt B 首期\nOFF-3001\n\t\n0\n权益单位\n\t\n0\nToken\n\t\n已清偿\t\n已结束\t\n一致\t\n\n\nalice.debt@example.test\nHOL-3002\n\tS06A Dubai Debt B 首期\nOFF-3001\n\t\n0\n权益单位\n\t\n0\nToken\n\t\n已清偿\t\n已结束\t\n一致\t\nRecord Date 快照：13 份；仅纳入登记生效且日期不晚于 Record Date 的持有人。快照一经固定不随当前名单变化。\n已固定的持有人快照\n\nHSP-3001 · OFF-3001 · Record Date 2026-12-31 · 2 人 · 权益合计 400,000\n\nHSP-3002 · OFF-3001 · Record Date 2027-01-31 · 2 人 · 权益合计 400,000\n\nHSP-3003 · OFF-3001 · Record Date 2027-12-01 · 2 人 · 权益合计 400,000\n\nHSP-3004 · OFF-3001 · Record Date 2027-02-28 · 2 人 · 权益合计 400,000\n\nHSP-3005 · OFF-3001 · Record Date 2027-03-31 · 2 人 · 权益合计 400,000\n\nHSP-3006 · OFF-3001 · Record Date 2027-04-30 · 2 人 · 权益合计 400,000\n\nHSP-3007 · OFF-3001 · Record Date 2027-05-31 · 2 人 · 权益合计 400,000\n\nHSP-3008 · OFF-3001 · Record Date 2027-06-30 · 2 人 · 权益合计 400,000\n\nHSP-3009 · OFF-3001 · Record Date 2027-07-31 · 2 人 · 权益合计 400,000\n\nHSP-3010 · OFF-3001 · Record Date 2027-08-31 · 2 人 · 权益合计 400,000\n\nHSP-3011 · OFF-3001 · Record Date 2027-09-30 · 2 人 · 权益合计 400,000\n\nHSP-3012 · OFF-3001 · Record Date 2027-10-31 · 2 人 · 权益合计 400,000\n\nHSP-3013 · OFF-3001 · Record Date 2027-11-30 · 2 人 · 权益合计 400,000"
+    },
+    {
+      "name": "AUD-04-token-history",
+      "url": "http://127.0.0.1:60196/token?tab=Token%20%E6%93%8D%E4%BD%9C",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n合约管理\nToken 操作\n链上记录与对账\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\nToken 管理\nToken 操作\n帮助\n消息\nCONTROLLED OPERATIONS\nToken 操作\n\nMint、交付、Burn 与限制操作分别核对订单、付款、配售和容量；相关结果在此按原业务来源查看。\n\n操作记录\t类型\t业务来源\tTOKEN 数量\t执行状态\t事件时间\t\n\nTOK-3001\nSANDBOX-TOK-3001\n\tMint / 交付\tORD-3001\nOFF-3001\n\t\n2,000\n\t\n模拟确认\t2026-12-04T02:41:54.595Z\t\n\n\nTOK-3002\nSANDBOX-TOK-3002\n\tMint / 交付\tORD-3002\nOFF-3001\n\t\n2,000\n\t\n模拟确认\t2026-12-04T02:40:23.043Z\t\n\n\nTOK-3003\nSANDBOX-DISPOSE-ORD-3001\n\t到期处置\tORD-3001\nOFF-3001\n\t\n2,000\n\t\n模拟完成\t2027-12-01T12:00:00+08:00\t\n\n\nTOK-3004\nSANDBOX-DISPOSE-ORD-3002\n\t到期处置\tORD-3002\nOFF-3001\n\t\n2,000\n\t\n模拟完成\t2027-12-01T12:00:00+08:00\t"
+    },
+    {
+      "name": "AUD-05-residential-home-smoke",
+      "url": "http://127.0.0.1:58754/",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n工作台首页\n帮助\n消息\n1\n2026/12/4\n早上好，Dubai Property A LLC\n\n这里是企业发行与运营的证据化摘要。每项数字都可回到对应业务记录。\n\n新建 Offering\n当前为 Free：可准备企业资料与资产草稿\n\nFree 套餐可准备企业资料与资产草稿；完成 KYB 并开通 Standard 后，方可使用发行及投资者门户功能。\n\n查看套餐\n资产总数\n1\n0 项已 Ready · 0%\n进行中 Offering\n0\n共 0 个发行期次\n已确认到账\n0\nU · 已完成最终匹配\n有效持有人\n0\n0 项差异待处理\n发行运营概览\n与“已确认到账”使用同一付款数据源\n暂无确认到账数据\n\n尚无可统计的到账记录。请先在收款与对账中核对原付款结果。\n\n需要关注\n1\n暂无运营待办\n\n当前没有异常订单、处理中 Token 或待注资收益批次。\n\n最近动态\n全部记录"
+    },
+    {
+      "name": "AUD-06-residential-asset-smoke",
+      "url": "http://127.0.0.1:58754/assets",
+      "body": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n资产与发行\n资产管理\n帮助\n消息\n1\n企业准入\n完成企业认证后继续\n\n为保护业务数据，资产发行及运营模块需在企业 KYB 通过后启用。您仍可查看全部导航和当前进度。\n\n创建企业\n2\n提交 KYB\n3\n启用 Free\n继续 KYB 认证"
+    }
+  ],
+  "console": [
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked."
+  ],
+  "pageErrors": [],
+  "requestFailures": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+      "error": "csp"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+      "error": "csp"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+      "error": "csp"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+      "error": "csp"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap",
+      "error": "csp"
+    }
+  ]
+}

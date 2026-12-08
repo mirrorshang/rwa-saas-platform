@@ -1,0 +1,63 @@
+{
+  "log": [
+    {
+      "stage": "01-initial-1440",
+      "state": {
+        "assets": [],
+        "instruments": [],
+        "offerings": [],
+        "tasks": [],
+        "publications": []
+      }
+    },
+    {
+      "shot": "kyb-needs-more",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-kyb-needs-more-20261201\\kyb-needs-more.png"
+    },
+    {
+      "shot": "kyb-resubmitted",
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\v11-issuer\\docs\\V1.1\\evidence\\joint-kyb-needs-more-20261201\\kyb-resubmitted.png"
+    },
+    {
+      "stage": "kyb-needs-more-resubmitted",
+      "firstApplication": "KYB-DEMO-1796134724435",
+      "secondApplication": "KYB-DEMO-1796134727133",
+      "secondStatus": "审核中",
+      "correctedEmail": "revised@property-a.example",
+      "proofFileCountBefore": 2,
+      "proofFileCountAfter": 3
+    }
+  ],
+  "pages": [
+    {
+      "name": "01-initial-1440",
+      "url": "/issuer",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n尚未创建企业\nRWA Issuer\n工作台首页\n 演示环境 · 非生产\n1\n企业管理员\n已登录\nRWA ISSUANCE WORKSPACE\n把真实世界资产，转化为\n清晰、可控的发行流程\n\n从企业认证到资产准备、发行、资金对账与存续管理，在一个工作区建立完整业务链路。\n\n创建并认证企业\n五步 KYB\n进度可追踪\n全链路可追溯\n资金对账\n独立状态\nToken 交付\n独立状态\n权益结构\n精确映射\n开始您的发行旅",
+      "consoleErrors": [],
+      "file": null
+    },
+    {
+      "name": "kyb-needs-more",
+      "url": "/company",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n企业资料与 KYB\n钱包管理\n套餐订阅\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n企业管理\n企业资料与 KYB\n 演示环境 · 非生产\n1\nCOMPANY ONBOARDING\n继续企业认证\n\n五步完成企业 KYB；草稿自动保存在当前浏览器，可随时返回修改。\n\n当前申请：待补件\n\n请补充股权控制资料并重新提交。\n\nKYB-1796134724435\n步骤 1\n企业基本信息\n步骤 2\n企",
+      "consoleErrors": [],
+      "file": null
+    },
+    {
+      "name": "kyb-resubmitted",
+      "url": "/company",
+      "title": "Figma Make App",
+      "overflow": 0,
+      "mock": [],
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\n企业资料与 KYB\n钱包管理\n套餐订阅\nDE\n企业管理员\nDubai Property A LLC\nRWA Issuer\n企业管理\n企业资料与 KYB\n 演示环境 · 非生产\n1\nCOMPANY & KYB\n企业认证审核中\n\n申请已提交，审核期间保留原申请及资料；如需补充材料，审核结果会说明下一步。\n\n已提交申请\n申请编号\nKYB-1796134727133\n企业名称\nDubai Property A LLC\n注册国家 / ",
+      "consoleErrors": [],
+      "file": null
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "status": "PASS",
+  "pages": [
+    {
+      "name": "center-1280",
+      "url": "http://127.0.0.1:49433/test-console",
+      "title": "V1.1 联合测试控制台",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：residential\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已停用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 0 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n暂无企业草稿；请先准备场景或在 Issuer 页面填写。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1280,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "进入选定场景",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业、资产、发行与投后",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者、钱包、异常与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭模块 / 刷新结果",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "启用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "停用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "进入 Issuer 正常页面",
+          "href": "/issuer"
+        },
+        {
+          "text": "进入 V",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "导出 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重置联测状态",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备住宅关联资料",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "准备债权关联资料",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "刷新操作记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "center-1440",
+      "url": "http://127.0.0.1:49433/test-console",
+      "title": "V1.1 联合测试控制台",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：residential\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已停用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 0 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n暂无企业草稿；请先准备场景或在 Issuer 页面填写。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1440,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "进入选定场景",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业、资产、发行与投后",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者、钱包、异常与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭模块 / 刷新结果",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "启用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "停用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "进入 Issuer 正常页面",
+          "href": "/issuer"
+        },
+        {
+          "text": "进入 V",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "导出 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重置联测状态",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备住宅关联资料",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "准备债权关联资料",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "刷新操作记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "center-1920",
+      "url": "http://127.0.0.1:49433/test-console",
+      "title": "V1.1 联合测试控制台",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：residential\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已停用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 0 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n暂无企业草稿；请先准备场景或在 Issuer 页面填写。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "进入选定场景",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业、资产、发行与投后",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者、钱包、异常与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "关闭模块 / 刷新结果",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "启用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "停用联合测试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "进入 Issuer 正常页面",
+          "href": "/issuer"
+        },
+        {
+          "text": "进入 V",
+          "href": "/v/harbor"
+        },
+        {
+          "text": "导出 JSON",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "重置联测状态",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "准备住宅关联资料",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "准备债权关联资料",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "刷新操作记录",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "invalid-code",
+      "url": "http://127.0.0.1:49435/m/account",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n当前为 总投资者平台独立账户。请使用当前渠道账户登录。\n\n邮箱地址\n30 秒后可重发\n\n请填写已取得的验证码。\n\n六位验证码\n首次建号时确认已查看必要协议与隐私政策\n\n当前阅读确认不构成有效法律签署。\n\n验证并登录\n\n请输入已取得的六位验证码\n\n未登录仍可浏览公开项目。验证成功将返回原项目或认购页面。\n\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "30 秒后可重发",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "text": "验证并登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "normal--issuer",
+      "url": "http://127.0.0.1:49433/issuer?test=1",
+      "title": "RWA OS · 企业发行管理",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n尚未创建企业\nRWA Issuer\n工作台首页\n帮助\n消息\n1\n企业管理员\n已登录\nRWA ISSUANCE WORKSPACE\n把真实世界资产，转化为\n清晰、可控的发行流程\n\n从企业认证到资产准备、发行、资金对账与存续管理，在一个工作区建立完整业务链路。\n\n创建并认证企业\n五步 KYB\n进度可追踪\n全链路可追溯\n资金对账\n独立状态\nToken 交付\n独立状态\n权益结构\n精确映射\n开始您的发行旅程\n0 / 4\n01\n创建企业工作空间\n填写企业基本资料，约 2 分钟\n02\n完成企业 KYB\n五步提交，支持补件与重提\n03\n准备首项资产\n选择适用的资产资料模板\n04\n配置权益与 Offering\n精确拆分 Token 授权容量\n当前账户\n待创建企业\n企\n当前身份\n企业管理员\n\n为什么需要企业认证？\n企业 KYB 是进入资产准备与发行模块的必要前置步骤。请先提交资料并等待审核结果。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "工作台首页",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资产与发行",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者门户",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "投资者与认购",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "资金与结算",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "Token 管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "收益与分配",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "数据与报表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "企业管理",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "帮助",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "消息1",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "创建并认证企业",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "01创建企业工作空间填写企业基本资料，约 2 分钟",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "02完成企业 KYB五步提交，支持补件与重提",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "03准备首项资产选择适用的资产资料模板",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "text": "04配置权益与 Offering精确拆分 Token 授权容量",
+          "href": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "normal--m-account",
+      "url": "http://127.0.0.1:49433/m/account?demo=1",
+      "title": "RWA Invest · 投资机会",
+      "text": "RWA Invest\n首页\n投资机会\n我的投资\n帮助\n消息\n登录\n\nACCOUNT\n\n邮箱登录\n\n总投资者平台的账户服务尚未开放。当前暂无法登录或创建账户。\n\n服务暂不可用\n\n您可以继续浏览公开项目。认证和交易服务开放后，登录将在此处提供。\n\n返回项目浏览\nRWA Invest\n\n真实世界资产项目信息\n\n风险提示\n帮助中心\n使用条款\n隐私政策\n\n投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "RWA Invest",
+          "href": "/m"
+        },
+        {
+          "text": "首页",
+          "href": "/m"
+        },
+        {
+          "text": "投资机会",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "我的投资",
+          "href": "/m/investments"
+        },
+        {
+          "text": "帮助",
+          "href": "/m/support"
+        },
+        {
+          "text": "消息",
+          "href": "/m/messages"
+        },
+        {
+          "text": "登录",
+          "href": "/m/account"
+        },
+        {
+          "text": "返回项目浏览",
+          "href": "/m/opportunities"
+        },
+        {
+          "text": "风险提示",
+          "href": "/m/disclosures"
+        },
+        {
+          "text": "帮助中心",
+          "href": "/m/support"
+        },
+        {
+          "text": "使用条款",
+          "href": "/m/terms"
+        },
+        {
+          "text": "隐私政策",
+          "href": "/m/privacy"
+        }
+      ]
+    },
+    {
+      "name": "normal--demo",
+      "url": "http://127.0.0.1:49433/demo",
+      "title": "RWA Invest · 投资机会",
+      "text": "页面不可用\n\n当前无法访问此页面。\n\n返回投资机会 →",
+      "width": 1920,
+      "overflow": false,
+      "buttons": [
+        {
+          "text": "返回投资机会 →",
+          "href": "/m"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:49433/test-console?session=REDACTED"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:49435/test-console"
+    },
+    {
+      "action": "click",
+      "text": "启用联合测试",
+      "route": "http://127.0.0.1:49435/test-console"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:49435/m/account"
+    },
+    {
+      "action": "click",
+      "text": "获取验证码",
+      "route": "http://127.0.0.1:49435/m/account"
+    },
+    {
+      "action": "click",
+      "text": "验证并登录",
+      "route": "http://127.0.0.1:49435/m/account"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:49433/issuer?test=1"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:49433/m/account?demo=1"
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:49433/demo"
+    }
+  ]
+}

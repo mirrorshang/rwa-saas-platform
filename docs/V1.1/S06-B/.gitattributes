@@ -1,0 +1,2 @@
+# Preserve raw tool output, including diagnostic trailing spaces.
+evidence/S06-B/**/*.txt -whitespace

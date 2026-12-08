@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-04T15:50:34.113Z",
+  "status": "AUDIT_ARTIFACTS_VALIDATED",
+  "reports": [
+    "S06-A-INDEPENDENT-CODE-AUDIT.md",
+    "S06-A-DEBT-LEDGER-AUDIT.md",
+    "S06-A-RECORD-DATE-SNAPSHOT-AUDIT.md",
+    "S06-A-EXCEPTION-RISK-CLASSIFICATION.md",
+    "S06-A-REGRESSION-VERIFICATION.md",
+    "S06-A-PRODUCT-ACCEPTANCE-RECOMMENDATION.md"
+  ],
+  "sourceEvidenceCount": 42,
+  "ledgerSampleReconciled": true,
+  "safetyCounterexamplesConfirmed": true,
+  "browserReadbackPoints": 6,
+  "productAcceptance": "FAIL/PARTIAL; do not close S06"
+}

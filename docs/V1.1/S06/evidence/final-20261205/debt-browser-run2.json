@@ -1,0 +1,73 @@
+{
+  "issuerHead": "95fb0ce2ee0c7beead55a1ce96d16ed0d7e384f6",
+  "vmHead": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+  "started": "2026-12-05T10:29:28.517Z",
+  "precondition": "Imported published offering and delivered orders; all post-investment facts created below by formal pages.",
+  "actions": [
+    {
+      "name": "debt-schedule",
+      "url": "/revenue",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n存续管理\n收益分配\n到期与退出\n数据与报表\n企业管理\nDE\n企业管理员\nDubai Debt B LLC\nRWA Issuer\n收益与分配\n存续管理\n帮助\n消息\nLIFECYCLE\n存续管理\n\n按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。\n\n上报住宅净租金\n已结束\n债权\nS06A Dubai Debt B 首期\n\n每月付息 · 到期一次还本金\n\n存续进度\n68%\n查看存续详情\n住宅租金上报\n上报编号\tOFFERING／周期\tRECORD DATE\t可分配净额\t证明\t状态／下一步\n暂无住宅租金上报\n\n先上传实际租金收入证明并上报本期可分配净额。\n\n债权月度付息计划 · Actual/365 Fixed\n\nOFF-3001 · S06A Dubai Debt B 首期 · 当前：固定计划 DSC-OFF-3001，12 期；下一步：按应付日固定快照并创建月息批次\n\n周期／计息天数\t应付日／RECORD DATE\t应付利息\t快照\t批次／支付\t下一步\n2026-12 · 31 天\t2027-01-01\nRecord Date 2026-12-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-01 · 31 天\t2027-02-01\nRecord Date 2027-01-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-02 · 28 天\t2027-03-01\nRecord Date 2027-02-28\n\t3,682.191781 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-03 · 31 天\t2027-04-01\nRecord Date 2027-03-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-04 · 30 天\t2027-05-01\nRecord Date 2027-04-30\n\t3,945.205479 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-05 · 31 天\t2027-06-01\nRecord Date 2027-05-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-06 · 30 天\t2027-07-01\nRecord Date 2027-06-30\n\t3,945.205479 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-07 · 31 天\t2027-08-01\nRecord Date 2027-07-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-08 · 31 天\t2027-09-01\nRecord Date 2027-08-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-09 · 30 天\t2027-10-01\nRecord Date 2027-09-30\n\t3,945.205479 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-10 · 31 天\t2027-11-01\nRecord Date 2027-10-31\n\t4,076.712329 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n2027-11 · 30 天\t2027-12-01\nRecord Date 2027-11-30\n\t3,945.205479 U\t固定 Record Date 快照\t尚无批次\t创建月息批次\n债权付息计划已生成；每期应付事件可查询",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "name": "debt-failure",
+      "url": "/test-console",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\n住宅关联场景\n债权关联场景\n已有模板及运营\n异常与边界\n进入选定场景\n当前隔离场景：debt\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n测试场景目录与操作顺序\nA 企业及准入 · 企业资料 / KYB 未提交、审核中、待补件、通过\nA 企业及准入 · Free / Standard / 宽限期 / 到期 / 钱包\nB 资产发行 · 住宅 / 债权关联草稿\nB 资产发行 · 写字楼 / 商铺 / 其他已有资产模板 / 股权 / SPV\nB 资产发行 · 资料不完整 / Ready / 发行准备 / 确认 / 发行中 / 结束\nC Listing · 未申请 / 待审 / 拒绝 / 批准 / 失败 / 暂停 / 下架\nD 投资者 · 新用户 / 已注册 / KYC 未开始、处理中、补件、通过、失败\nD 投资者 · MPC / 自有钱包绑定 / 切换\nE 认购付款 · 正常 / 容量不足 / 重复请求\nE 认购付款 · 余额不足 / 授权失败 / 付款失败 / 确认中 / Unknown\nF 订单持仓 · 待付款 / 已付款 / 登记 / 交付 / 异常 / 失败 / Unknown\nG 投后 · 收益 / 利息 / 本金 / 部分本金 / 完全偿还\nG 投后 · Claim / 处理中 / 失败 / Unknown / 已付\n\n住宅或债权场景 → 准备资料 → 正式企业页提交；中心返回原申请审核结果。局部状态准备可用企业模块 KYB 控件。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 13 项 · 当前标签 3 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\nDubai Debt B LLC\n\nKYB 已通过 · 套餐 Standard · 企业钱包 1 个\n\nKYB 审核通过\nKYB 未通过\nKYB 待补件\nStandard 已开通\nFree\n宽限期\n已到期\n\n企业 MPC 钱包 · WAL-MPC-TEST-DXB-DEBT-B-001 · 已验证\n\n钱包已验证\n钱包验证失败\n钱包结果未知\n原文件扫描结果\n\n暂无唯一编号的待扫描文件；请在正常页面选择文件。\n\n原发行任务结果\n\nISS-OFF-3001 · OFF-3001 · 已核验\n\n已发布项目及独立 M Listing 决议\nS06A Dubai Debt B 首期\n\nBusiness Bay, Dubai, UAE · 债权 · 已结束 · 总量 4000\n\nV：已发布；M：已批准 / 已上架；披露版本 1.1.0\n\n上架失败\n待审核\n未批准\n批准并上架\n暂停\n下架\n查看 V 项目\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\ncarol.debt@example.test\n\n/m:carol.debt@example.test · KYC not-started · 钱包 creating\n\n审核待补件\n审核通过\n审核未通过\n审核结果未知\n钱包就绪\n钱包创建失败\n钱包结果未知\nalice.debt@example.test\n\n/v/dubai-debt-b:alice.debt@example.test · KYC not-started · 钱包 creating\n\n审核待补件\n审核通过\n审核未通过\n审核结果未知\n钱包就绪\n钱包创建失败\n钱包结果未知\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n/m · /m:carol.debt@example.test\n\ndubai-debt-b--OFF-3001 · 2000 份 · 付款 matched / 配售 confirmed / 登记 confirmed / 凭证 confirmed\n\n付款核实成功\n付款失败\n余额不足\n付款授权失败\n付款结果未知\n配售结果确认\n登记结果确认\n凭证交付确认\n/v/dubai-debt-b · /v/dubai-debt-b:alice.debt@example.test\n\ndubai-debt-b--OFF-3001 · 2000 份 · 付款 matched / 配售 confirmed / 登记 confirmed / 凭证 confirmed\n\n付款核实成功\n付款失败\n余额不足\n付款授权失败\n付款结果未知\n配售结果确认\n登记结果确认\n凭证交付确认\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\nOFF-3001 · DST-1001\n\n债权利息 · 4076.712329 U · 2 人 · 已确认 · 已备付\n\n注入备付已核验\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n/v/dubai-debt-b · dubai-debt-b--OFF-3001\n\n账户 /v/dubai-debt-b:alice.debt@example.test · 原请求 ce3a124a-3afa-4eca-b2ec-769e59831652 · Issuer 状态 processing\n\n领取支付成功\n领取处理失败\n领取结果未知\n查看收益详情\n操作记录与错误（本场景最近 2000 条）",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "formal page generated 12 Actual/365 events total 48000",
+      "pass": true
+    },
+    {
+      "name": "DST-1001//v/dubai-debt-b processing prevents repeat",
+      "pass": true
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked."
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "path": "/css2",
+      "error": "csp"
+    },
+    {
+      "path": "/css2",
+      "error": "csp"
+    },
+    {
+      "path": "/css2",
+      "error": "csp"
+    },
+    {
+      "path": "/css2",
+      "error": "csp"
+    }
+  ],
+  "httpErrors": [
+    {
+      "path": "/favicon.png",
+      "status": 404
+    }
+  ],
+  "status": "FAIL",
+  "failure": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#claims .card').filter({ hasText: 'alice.debt@example.test' }).filter({ hasText: 'DST-1001' }).getByRole('button', { name: '领取结果未知', exact: true })\u001b[22m\n\n    at outcome (D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06-final-issuer-closure\\docs\\V1.1\\S06\\evidence\\final-20261205\\debt-browser.mjs:59:130)\n    at async file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s06-final-issuer-closure/docs/V1.1/S06/evidence/final-20261205/debt-browser.mjs:95:5",
+  "chrome": "158.0.8127.108",
+  "finished": "2026-12-05T10:29:43.566Z"
+}

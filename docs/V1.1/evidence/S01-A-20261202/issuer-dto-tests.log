@@ -1,0 +1,12 @@
+✔ submitted residential, debt and real dual-role SPV disclosures preserve approved legal parties (2.274ms)
+✔ without SPV, unknown, different or missing legal issuer is rejected (1.2422ms)
+✔ real dual-role SPV rejects wrong or missing rights issuer and income responsible party (1.631ms)
+✔ SPV role and subject relation fields cannot be empty or contradictory (0.5248ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 84.2133

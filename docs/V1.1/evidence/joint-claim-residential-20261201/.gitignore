@@ -1,0 +1,9 @@
+*
+!.gitignore
+!claim-summary.json
+!35-issuer-claim-funded.png
+!36-v-claimable.png
+!37-v-claim-unknown.png
+!38-v-claim-paid.png
+!39-m-claimable.png
+!40-m-claim-failed.png

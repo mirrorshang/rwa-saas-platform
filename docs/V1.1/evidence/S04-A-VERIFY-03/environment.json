@@ -1,0 +1,29 @@
+{
+  "version": "158.0.8127.91",
+  "channel": "chrome",
+  "headless": true,
+  "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "args": [
+    "--no-first-run",
+    "--no-default-browser-check"
+  ],
+  "profile": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s04a-issuer-fix\\docs\\V1.1\\evidence\\S04-A-VERIFY-03\\chrome-profile",
+  "scenes": [
+    {
+      "kind": "residential",
+      "origin": "http://127.0.0.1:50493"
+    },
+    {
+      "kind": "debt",
+      "origin": "http://127.0.0.1:50494"
+    },
+    {
+      "kind": "operations",
+      "origin": "http://127.0.0.1:50495"
+    },
+    {
+      "kind": "exceptions",
+      "origin": "http://127.0.0.1:50496"
+    }
+  ]
+}

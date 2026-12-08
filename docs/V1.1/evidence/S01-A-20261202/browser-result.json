@@ -1,0 +1,25 @@
+{
+  "browser": "Google Chrome headless 1440x1000",
+  "routes": [
+    "http://127.0.0.1:5277/v/galaxy-assets/disclosures/galaxy-assets--OFF-3001/0",
+    "http://127.0.0.1:5277/v/harbor/disclosures/residence-01/0",
+    "http://127.0.0.1:5278/v/galaxy-assets/opportunities"
+  ],
+  "checks": [
+    "published file: missing service shows unavailable and no download",
+    "legacy example: no publication source, no file access action",
+    {
+      "dtoBrowser": {
+        "valid": [
+          "ACCEPTED",
+          "ACCEPTED"
+        ],
+        "invalid": [
+          "权益法律发行主体与发行企业或 SPV 角色不一致",
+          "权益责任主体与 SPV 法律角色不一致"
+        ]
+      }
+    }
+  ],
+  "consoleErrors": []
+}

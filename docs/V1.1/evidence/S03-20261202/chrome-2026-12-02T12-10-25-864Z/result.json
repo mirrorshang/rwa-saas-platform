@@ -1,0 +1,438 @@
+{
+  "status": "FAIL",
+  "failure": "Error: Error: Missing enabled control: 完成资料检查\n    at <anonymous>:3:19\n    at <anonymous>:5:5\n    at evaluate (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s03-issuance-browser.mjs:41:40)\n    at async press (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s03-issuance-browser.mjs:55:18)\n    at async file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s02-s03-issuer/docs/V1.1/s03-issuance-browser.mjs:156:33",
+  "commit": "b12b04180a1d2db13db21947fce65b4445e851ab",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "base": "http://127.0.0.1:64499",
+  "viewport": "1440x1000",
+  "results": [],
+  "errors": [],
+  "pages": [
+    {
+      "name": "00-independent-console",
+      "url": "http://127.0.0.1:64499/test-console",
+      "text": "RWA 统一测试控制中心\n独立场景与能力模块\n\n每个场景使用独立来源及存储；切换不会重置其他场景。模块复用原业务函数。内部测试结果不代表真实金融或法律事实。\n\n场景\nresidential\ndebt\noperations\nexceptions\n进入选定场景\n当前隔离场景：residential\n企业、资产、发行与投后\n投资者、钱包、异常与分配\n关闭模块 / 刷新结果\n\n准备资料 → 正式页面提交业务动作 → 本中心注入外部结果 → 正式页面核对。模板、权益、Ready及发行确认沿用原页面校验。\n\n仅在 127.0.0.1 本机、显式启用的隔离浏览器会话中运行。以下决议与状态均为模拟数据，不产生真实审批、资金、登记或链上操作。\n\n会话\n启用联合测试\n停用联合测试\n联合测试已启用\n\n操作顺序：启用 → 准备资料 → 进入 Issuer 正常页面 提交申请、文件和发行任务 → 回本页注入原对象外部结果 → 进入 V。M 仅在独立决议已批准且已上架后可见。其他局部测试使用本中心上方业务模块；正式页面不再提供辅助入口。\n\n联测状态备份与重置\n\n仅处理本机 RWA 联测键。导入或重置前请关闭其他 Issuer/V/M 标签，避免旧页面把状态写回；导入后仍须手动启用联合测试。\n\n导出 JSON\n导入 JSON \n重置联测状态\n本地 1 项 · 当前标签 0 项\n\n一键准备关联场景\n\n先关闭其他业务标签，在空会话准备住宅或债权的企业、资产及待核验文件草稿。两家企业分别运行；使用上方场景选择切换，无需清除其他场景。初始化保留 Free、未审核、未发行状态，公开字段须由用户逐项授权。不会创建投资者账户、认购、分配或领取记录。\n\n准备住宅关联资料\n准备债权关联资料\n\nIssuer 外部审核与服务结果\n\n先在正常页面提交 KYB、选择文件、确认发行准备并发起原任务。此处只返回原对象的审核、扫描、套餐、钱包或执行结果；操作后回到 Issuer 核对并刷新本页。\n\n北京朝阳城市资产管理有限公司\n\nKYB 审核中 · 套餐 Free · 企业钱包 0 个\n\nKYB 审核通过\nKYB 未通过\nKYB 待补件\nStandard 已开通\nFree\n宽限期\n已到期\n原文件扫描结果\n\n暂无唯一编号的待扫描文件；请在正常页面选择文件。\n\n原发行任务结果\n\n暂无原发行任务；请先在正常页面完成七组检查并发起。\n\n已发布项目及独立 M Listing 决议\n\n暂无 Issuer 发布数据。启用测试后刷新 Issuer 页面。\n\n投资者服务模拟结果\n\n投资者须先在对应 V/M 页面建立账户并提交认证申请。本地验证码为 246810，有效期 5 分钟，不发送真实邮件；此处仅注入独立的 KYC 审核及钱包服务结果。\n\n暂无投资者账户。请先从 V/M 页面创建。\n\n订单外部服务结果\n\n订单仍须由投资者在 V/M 认购页建立并发起付款。此处只注入原付款、配售、登记及凭证交付的独立测试结果，不创建订单或绕过前置状态。\n\n暂无订单。请先在 V/M 认购页面完成账户、文件阅读和待付款订单创建。\n\nClaim 批次备付核验\n\n仅向 Issuer 已确认且选择投资者领取的原批次注入备付结果；不会创建分配事件或投资者领取申请。注入后请在 Issuer 批次详情核对“已备付”。\n\n暂无 Issuer 创建的 Claim 批次；请先在正常页面创建并确认批次。\n\n领取申请外部结果\n\n仅处理投资者已在收益详情发起、带原请求编号且仍在处理中的 Claim；不会创建分配事件或新的领取申请。\n\n暂无已提交的领取申请；请先在投资者收益详情完成用户操作。\n\n操作记录与错误（本场景最近 2000 条）",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-01-asset-form",
+      "url": "http://127.0.0.1:64499/assets",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n帮助\n消息\n返回列表\n业务工作区\n创建资产\n\n选择资产模板并建立权属、估值和业务资料\n\n1 分类\n2 资料\n3 法律/估值\n4 预览\n\nV1 支持住宅、写字楼、商铺、工业仓储、普通股权与单笔借款债权六种资料模板。请按实际文件填写，尚未开放发行闭环的模板只能保存草稿。\n\n资产类别 *\n房地产\n企业股权\n债权与应收款\n开放模板 *\n住宅物业\n写字楼\n商业商铺\n工业园/仓储物流物业\n资产名称 *\n所在地 *\n物业与租赁资料\nAsset 记录合同事实，不记录每月实际收租\n物业详细地址 *\n户型 *\n建筑面积（㎡）*\n住宅用途 *\n当前使用状态 *\n请选择\n已出租\n空置\n自用\n登记权利人 *\n权利性质 *\n与发行企业关系 *\n运营方 *\n价格、估值与租约\n资产价格、估值、合同租金和 Token 募集额分别记录\n资产约定价格 *\n资产约定价格币种 *\n请选择\nAED\nCNY\nUSD\nEUR\nGBP\nHKD\nSGD\n第三方评估金额 *\n第三方评估币种 *\n请选择\nAED\nCNY\nUSD\nEUR\nGBP\nHKD\nSGD\n评估日期 *\n估值机构 *\n合同月租金 *\n合同月租金币种 *\n请选择\nAED\nCNY\nUSD\nEUR\nGBP\nHKD\nSGD\n核实净租金\n核实净租金币种\n未提供\nAED\nCNY\nUSD\nEUR\nGBP\nHKD\nSGD\n净租金核算期间\n净租金核对日期\n租金频率 *\n请选择\n按月\n租约开始 *\n租约结束 *\n房产权属证明 *\nsample-validation.pdf\n第三方估值依据 *\nsample-validation.pdf\n租赁合同 *\nsample-validation.pdf\n房产图片\nsample-validation.pdf\n获准公开的资产字段\n仅勾选有依据且允许披露的事实；未勾选字段不进入投资者数据\n 物业位置 · 北京市朝阳区虚构测试小区1号1201室\n 户型 · 两室一厅一卫\n 建筑面积（㎡） · 80\n 用途 · 普通住宅\n 使用状态 · 已出租\n 资产权利人 · 北京朝阳城市资产管理有限公司\n 权利性质 · 所有权\n 权利人关系 · 发行企业直接持有\n 运营方 · 北京朝阳城市资产管理有限公司\n 资产约定价格 · 2000000\n 第三方评估金额 · 1900000\n 合同月租金 · 10000\n 核实净租金 · 待填写\n 第三方评估（人民币） · 待填写\n 估值日期 · 2026-11-28\n 估值机构 · 虚构测试估值机构\n 合同月租金（人民币） · 待填写\n 核实净租金（人民币） · 待填写\n 净租金核算期间 · 待填写\n 净租金核对日期 · 待填写\n 租金周期 · 按月\n 租约开始 · 2026-10-01\n 租约结束 · 2027-09-30\n保存资产草稿\n请至少填写资产名称和所在地后保存草稿",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "residential-02-pending-files",
+      "url": "http://127.0.0.1:64499/assets/AST-1001",
+      "text": "RWAOS\nIssuer workspace\n业务工作区\n工作台首页\n资产与发行\n资产管理\n权益结构\n发行管理\n投资者门户\n投资者与认购\n资金与结算\nToken 管理\n收益与分配\n数据与报表\n企业管理\nDE\n企业管理员\n北京朝阳城市资产管理有限公司\nRWA Issuer\n资产与发行\n资产管理\n帮助\n消息\nRWA ISSUER\n资产详情\n北京朝阳住宅租金收益项目\n\nAST-1001\n\nDraft\n资产类别\n房地产 / 住宅物业\n约定价格 / 债权规模\nCNY 2,000,000\n第三方评估价值\nCNY 1,900,000\n所在地区\n中国北京市朝阳区\n评估日期\n2026-11-28\n评估机构\n虚构测试估值机构\n住宅与租约事实\n物业地址\n北京市朝阳区虚构测试小区1号1201室\n户型 / 面积\n两室一厅一卫 / 80㎡\n权利人\n北京朝阳城市资产管理有限公司\n权利性质\n所有权\n资产约定价格\nCNY 2,000,000\n第三方评估\nCNY 1,900,000\n评估机构\n虚构测试估值机构\n合同月租金\nCNY 10,000 / 月\n租赁期间\n2026-10-01 至 2027-09-30\n\n资产约定价格、第三方评估、租赁合同金额与 Token 募集额分别记录，不互相替代。\n\n投资者公开字段预览\n\n仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。\n\n暂无获准公开的资产字段；缺失内容保持未披露。\n\n权属与估值\n\n文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。\n\nsample-validation.pdf\n权属证明 · FILE-1796213437778-0\n待扫描\nsample-validation.pdf\n估值依据 · FILE-1796213437836-0\n待扫描\nsample-validation.pdf\n租赁合同 · FILE-1796213437899-0\n待扫描\nsample-validation.pdf\n房产图片 · FILE-1796213437962-0\n待扫描\n当前缺项\n· 权属、估值及租赁合同文件须可引用\n完成资料检查\n关联业务\n当前权益结构\n尚未配置\n发行期次\n0 个 Offering\n继续编辑资产草稿\n关闭\n资料检查未通过：权属、估值及租赁合同文件须可引用",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    },
+    {
+      "name": "failure",
+      "url": "http://127.0.0.1:64499/assets/AST-1001",
+      "text": "Missing asset",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "developerEntry": false
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-02T12:10:33.974Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/test-console?session=REDACTED"
+    },
+    {
+      "at": "2026-12-02T12:10:34.242Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/"
+    },
+    {
+      "at": "2026-12-02T12:10:34.244Z",
+      "action": "fixture",
+      "purpose": "虚构企业原 KYB 申请；资产、权益、Offering、任务、发布均为空",
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": "2026-12-02T12:10:34.477Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:34.570Z",
+      "action": "click",
+      "label": "启用联合测试",
+      "route": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:34.622Z",
+      "action": "screenshot",
+      "name": "00-independent-console",
+      "route": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:34.851Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/"
+    },
+    {
+      "at": "2026-12-02T12:10:35.088Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:35.183Z",
+      "action": "click",
+      "label": "KYB 审核通过",
+      "route": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:35.183Z",
+      "action": "original-object-external-result",
+      "label": "KYB 审核通过",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T12:10:35.421Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/"
+    },
+    {
+      "at": "2026-12-02T12:10:35.655Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:35.749Z",
+      "action": "click",
+      "label": "Standard 已开通",
+      "route": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:35.750Z",
+      "action": "original-object-external-result",
+      "label": "Standard 已开通",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T12:10:35.984Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/"
+    },
+    {
+      "at": "2026-12-02T12:10:36.220Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:36.314Z",
+      "action": "click",
+      "label": "钱包已验证",
+      "route": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:36.314Z",
+      "action": "original-object-external-result",
+      "label": "钱包已验证",
+      "count": 1
+    },
+    {
+      "at": "2026-12-02T12:10:36.549Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/"
+    },
+    {
+      "at": "2026-12-02T12:10:36.645Z",
+      "action": "click",
+      "label": "投资者门户",
+      "route": "http://127.0.0.1:64499/portal"
+    },
+    {
+      "at": "2026-12-02T12:10:36.676Z",
+      "action": "field",
+      "label": "网站展示名称",
+      "value": "星河资产投资者门户"
+    },
+    {
+      "at": "2026-12-02T12:10:36.708Z",
+      "action": "field",
+      "label": "企业专属 URL 前缀",
+      "value": "galaxy-assets"
+    },
+    {
+      "at": "2026-12-02T12:10:36.801Z",
+      "action": "click",
+      "label": "保存配置",
+      "route": "http://127.0.0.1:64499/portal"
+    },
+    {
+      "at": "2026-12-02T12:10:36.895Z",
+      "action": "click",
+      "label": "资产与发行",
+      "route": "http://127.0.0.1:64499/assets"
+    },
+    {
+      "at": "2026-12-02T12:10:36.990Z",
+      "action": "click",
+      "label": "创建资产",
+      "route": "http://127.0.0.1:64499/assets"
+    },
+    {
+      "at": "2026-12-02T12:10:37.083Z",
+      "action": "click",
+      "label": "保存资产草稿",
+      "route": "http://127.0.0.1:64499/assets"
+    },
+    {
+      "at": "2026-12-02T12:10:37.114Z",
+      "action": "field",
+      "label": "资产名称",
+      "value": "北京朝阳住宅租金收益项目"
+    },
+    {
+      "at": "2026-12-02T12:10:37.146Z",
+      "action": "field",
+      "label": "所在地",
+      "value": "中国北京市朝阳区"
+    },
+    {
+      "at": "2026-12-02T12:10:37.178Z",
+      "action": "field",
+      "label": "物业详细地址",
+      "value": "北京市朝阳区虚构测试小区1号1201室"
+    },
+    {
+      "at": "2026-12-02T12:10:37.210Z",
+      "action": "field",
+      "label": "户型",
+      "value": "两室一厅一卫"
+    },
+    {
+      "at": "2026-12-02T12:10:37.242Z",
+      "action": "field",
+      "label": "建筑面积",
+      "value": "80"
+    },
+    {
+      "at": "2026-12-02T12:10:37.273Z",
+      "action": "field",
+      "label": "住宅用途",
+      "value": "普通住宅"
+    },
+    {
+      "at": "2026-12-02T12:10:37.305Z",
+      "action": "field",
+      "label": "当前使用状态",
+      "value": "已出租"
+    },
+    {
+      "at": "2026-12-02T12:10:37.336Z",
+      "action": "field",
+      "label": "登记权利人",
+      "value": "北京朝阳城市资产管理有限公司"
+    },
+    {
+      "at": "2026-12-02T12:10:37.368Z",
+      "action": "field",
+      "label": "权利性质",
+      "value": "所有权"
+    },
+    {
+      "at": "2026-12-02T12:10:37.399Z",
+      "action": "field",
+      "label": "与发行企业关系",
+      "value": "发行企业直接持有"
+    },
+    {
+      "at": "2026-12-02T12:10:37.430Z",
+      "action": "field",
+      "label": "运营方",
+      "value": "北京朝阳城市资产管理有限公司"
+    },
+    {
+      "at": "2026-12-02T12:10:37.460Z",
+      "action": "field",
+      "label": "资产约定价格",
+      "value": "2000000"
+    },
+    {
+      "at": "2026-12-02T12:10:37.491Z",
+      "action": "field",
+      "label": "资产约定价格币种",
+      "value": "CNY"
+    },
+    {
+      "at": "2026-12-02T12:10:37.522Z",
+      "action": "field",
+      "label": "第三方评估金额",
+      "value": "1900000"
+    },
+    {
+      "at": "2026-12-02T12:10:37.553Z",
+      "action": "field",
+      "label": "第三方评估币种",
+      "value": "CNY"
+    },
+    {
+      "at": "2026-12-02T12:10:37.584Z",
+      "action": "field",
+      "label": "评估日期",
+      "value": "2026-11-28"
+    },
+    {
+      "at": "2026-12-02T12:10:37.616Z",
+      "action": "field",
+      "label": "估值机构",
+      "value": "虚构测试估值机构"
+    },
+    {
+      "at": "2026-12-02T12:10:37.648Z",
+      "action": "field",
+      "label": "合同月租金",
+      "value": "10000"
+    },
+    {
+      "at": "2026-12-02T12:10:37.680Z",
+      "action": "field",
+      "label": "合同月租金币种",
+      "value": "CNY"
+    },
+    {
+      "at": "2026-12-02T12:10:37.712Z",
+      "action": "field",
+      "label": "租金频率",
+      "value": "按月"
+    },
+    {
+      "at": "2026-12-02T12:10:37.743Z",
+      "action": "field",
+      "label": "租约开始",
+      "value": "2026-10-01"
+    },
+    {
+      "at": "2026-12-02T12:10:37.774Z",
+      "action": "field",
+      "label": "租约结束",
+      "value": "2027-09-30"
+    },
+    {
+      "at": "2026-12-02T12:10:37.834Z",
+      "action": "file-picker",
+      "index": 0,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T12:10:37.897Z",
+      "action": "file-picker",
+      "index": 1,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T12:10:37.959Z",
+      "action": "file-picker",
+      "index": 2,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T12:10:38.021Z",
+      "action": "file-picker",
+      "index": 3,
+      "file": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s02-s03-issuer\\docs\\V1.1\\evidence\\sample-validation.pdf"
+    },
+    {
+      "at": "2026-12-02T12:10:38.074Z",
+      "action": "screenshot",
+      "name": "residential-01-asset-form",
+      "route": "http://127.0.0.1:64499/assets"
+    },
+    {
+      "at": "2026-12-02T12:10:38.160Z",
+      "action": "click",
+      "label": "保存资产草稿",
+      "route": "http://127.0.0.1:64499/assets"
+    },
+    {
+      "at": "2026-12-02T12:10:38.253Z",
+      "action": "open-row",
+      "name": "北京朝阳住宅租金收益项目"
+    },
+    {
+      "at": "2026-12-02T12:10:38.348Z",
+      "action": "click",
+      "label": "完成资料检查",
+      "route": "http://127.0.0.1:64499/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T12:10:38.409Z",
+      "action": "screenshot",
+      "name": "residential-02-pending-files",
+      "route": "http://127.0.0.1:64499/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T12:10:38.645Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:38.741Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:38.835Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:38.930Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:39.025Z",
+      "action": "click",
+      "label": "扫描可引用",
+      "route": "http://127.0.0.1:64499/test-console"
+    },
+    {
+      "at": "2026-12-02T12:10:39.025Z",
+      "action": "original-object-external-result",
+      "label": "扫描可引用",
+      "count": 4
+    },
+    {
+      "at": "2026-12-02T12:10:39.257Z",
+      "action": "navigate",
+      "url": "http://127.0.0.1:64499/assets/AST-1001"
+    },
+    {
+      "at": "2026-12-02T12:10:39.285Z",
+      "action": "screenshot",
+      "name": "failure",
+      "route": "http://127.0.0.1:64499/assets/AST-1001"
+    }
+  ],
+  "notVerified": [
+    "真实发布、链上执行、资金、身份、法律文件服务",
+    "V/M 本轮未复测",
+    "两条历史 SPV 记录继续隔离"
+  ]
+}

@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import {emptyState} from '../../../../apps/issuer/src/data.ts';
+import {JOINT_TEST_ISSUER_OUTCOMES,syncJointIssuerOutcomes} from '../../../../apps/issuer/src/jointTestState.ts';
+import {createDebtSchedule} from '../../../../apps/issuer/src/issuerModule05.ts';
+import {recordClaimRequest,recordClaimOutcome,payMockDistributionLine} from '../../../../apps/issuer/src/issuerModule04.ts';
+const retained=JSON.parse(fs.readFileSync(new URL('retained-ledger.json',import.meta.url))).issuer;
+const cases=[];
+const s=structuredClone(emptyState);
+s.assets=[{id:'AUD-A',status:'Draft',files:[{id:'AUD-F1',status:'待扫描'},{id:'AUD-F2',status:'待扫描'}]},{id:'AUD-B',status:'Draft',files:[{id:'AUD-F3',status:'待扫描'}]}];
+s.instruments=[];s.offerings=[];
+const scan=(state,result,targetId='AUD-F1')=>syncJointIssuerOutcomes(state,{getItem:k=>k===JOINT_TEST_ISSUER_OUTCOMES?JSON.stringify([{id:'AUD-SCAN',action:'file',targetId,result,at:'2026-12-04T00:00:00Z'}]):null});
+for(const result of ['ready','failed','unknown']){const r=scan(s,result);cases.push({test:'scan-'+result,statuses:r.assets.map(a=>a.files.map(f=>[f.id,f.status])),assetStatuses:r.assets.map(a=>a.status),replayChanges:scan(r,result)!==r});}
+let dup=structuredClone(s);dup.assets[1].files[0].id='AUD-F1';cases.push({test:'duplicate-file-id',ignored:scan(dup,'ready')===dup});
+let missing=structuredClone(retained);missing.debtSchedules=[];missing.debtInterestEvents=[];delete missing.offerings[0].confirmationSnapshot.instrument.terms.principal;
+cases.push({test:'missing-fixed-principal',result:createDebtSchedule(missing,'OFF-3001','2027-12-01') .error});
+let claim=structuredClone(retained);claim.distributions=claim.distributions.filter(b=>b.id==='DST-1001');const batch=claim.distributions[0];batch.status='已确认';batch.paymentStatus='未发起';batch.items=batch.items.map(l=>({...l,status:'待支付',claimRequestId:undefined,claimState:undefined}));claim.distributionPayments=[];claim.investorIncomes=[];
+claim=recordClaimRequest(claim,'DST-1001','HOL-3001','AUD-CLAIM','2027-12-02').state;
+const duplicate=recordClaimRequest(claim,'DST-1001','HOL-3001','AUD-CLAIM-2','2027-12-02');
+const failed=recordClaimOutcome(claim,'DST-1001','HOL-3001','AUD-CLAIM','failed','2027-12-02');
+cases.push({test:'claim-failed-and-repeat',requestAccepted:claim.distributions[0].items[0].claimState==='processing',duplicate:duplicate.changed,failedState:failed.state.distributions[0].items[0].claimState,retry:recordClaimRequest(failed.state,'DST-1001','HOL-3001','AUD-CLAIM-2','2027-12-02').changed,successAfterFailure:recordClaimOutcome(failed.state,'DST-1001','HOL-3001','AUD-CLAIM','paid','2027-12-02').changed});
+cases.push({test:'already-settled-holder-new-claim',acceptedAfterSettlement:claim.distributions[0].items[0].claimRequestId==='AUD-CLAIM',note:'Synthetic original paid obligations were reset; request checks snapshot and unpaid line, not current settled registry. Normal original paid record remains blocked (ledger-analysis repeated).'});
+let push=structuredClone(retained);push.distributionPayments=[];push.investorIncomes=[];push.distributions=[structuredClone(retained.distributions.find(b=>b.eventType==='债权本金'))];push.distributions[0].status='已确认';push.distributions[0].items=push.distributions[0].items.map(l=>({...l,status:'待支付'}));
+push=payMockDistributionLine(push,'DST-1013','HOL-3001','AUD-PAY','unknown','2027-12-02').state;
+cases.push({test:'principal-unknown-different-intent',changed:payMockDistributionLine(push,'DST-1013','HOL-3001','AUD-NEW','success','2027-12-02').changed});
+fs.writeFileSync(new URL('guard-results.json',import.meta.url),JSON.stringify(cases,null,2));console.log(JSON.stringify(cases,null,2));

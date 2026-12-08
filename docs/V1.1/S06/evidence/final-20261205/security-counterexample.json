@@ -1,0 +1,132 @@
+[
+  {
+    "version": "baseline-5e4cd7f",
+    "corruption": "equal-total-wrong-split",
+    "offeringId": "OFF-3001",
+    "batchId": "DST-1001",
+    "steps": [
+      {
+        "name": "confirm",
+        "changed": true
+      },
+      {
+        "name": "fund",
+        "changed": true
+      },
+      {
+        "name": "request",
+        "changed": true
+      },
+      {
+        "name": "paid",
+        "changed": true
+      }
+    ],
+    "payments": [
+      {
+        "id": "DPA-3001",
+        "batchId": "DST-1001",
+        "holderId": "HOL-3001",
+        "intentId": "claim:COUNTEREXAMPLE",
+        "amount": 1500,
+        "status": "已支付",
+        "environment": "Sandbox",
+        "at": "2027-12-02"
+      }
+    ]
+  },
+  {
+    "version": "baseline-5e4cd7f",
+    "corruption": "all-history-missing",
+    "offeringId": "OFF-3001",
+    "batchId": "DST-1001",
+    "steps": [
+      {
+        "name": "confirm",
+        "changed": true
+      },
+      {
+        "name": "fund",
+        "changed": true
+      },
+      {
+        "name": "request",
+        "changed": true
+      },
+      {
+        "name": "paid",
+        "changed": true
+      }
+    ],
+    "payments": [
+      {
+        "id": "DPA-3001",
+        "batchId": "DST-1001",
+        "holderId": "HOL-3001",
+        "intentId": "claim:COUNTEREXAMPLE",
+        "amount": 1000,
+        "status": "已支付",
+        "environment": "Sandbox",
+        "at": "2027-12-02"
+      }
+    ]
+  },
+  {
+    "version": "fixed-95fb0ce",
+    "corruption": "equal-total-wrong-split",
+    "offeringId": "OFF-3001",
+    "batchId": "DST-1001",
+    "steps": [
+      {
+        "name": "confirm",
+        "changed": false,
+        "error": "Error: 收益分配金额与历史权益比例不一致"
+      },
+      {
+        "name": "fund",
+        "changed": false,
+        "error": "Error: 收益分配金额与历史权益比例不一致"
+      },
+      {
+        "name": "request",
+        "changed": false,
+        "error": "Error: 收益分配金额与历史权益比例不一致"
+      },
+      {
+        "name": "paid",
+        "changed": false,
+        "error": "Error: 收益分配金额与历史权益比例不一致"
+      }
+    ],
+    "payments": []
+  },
+  {
+    "version": "fixed-95fb0ce",
+    "corruption": "all-history-missing",
+    "offeringId": "OFF-3001",
+    "batchId": "DST-1001",
+    "steps": [
+      {
+        "name": "confirm",
+        "changed": false,
+        "error": "Error: Record Date 没有有效模拟持有人"
+      },
+      {
+        "name": "fund",
+        "changed": false,
+        "error": "Error: Record Date 没有有效模拟持有人"
+      },
+      {
+        "name": "request",
+        "changed": false,
+        "error": "Error: Record Date 没有有效模拟持有人"
+      },
+      {
+        "name": "paid",
+        "changed": false,
+        "error": "Error: Record Date 没有有效模拟持有人"
+      }
+    ],
+    "payments": []
+  }
+]

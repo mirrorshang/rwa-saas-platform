@@ -1,0 +1,28 @@
+✖ 正式应用按钮可创建住宅和债权并走到各自发行准备 (1327.4121ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2481.7945
+
+✖ failing tests:
+
+test at src\issuerPage.test.mjs:6:1
+✖ 正式应用按钮可创建住宅和债权并走到各自发行准备 (1327.4121ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(button)
+  
+      at TestContext.<anonymous> (file:///D:/360MoveData/Users/82623/Documents/ChatGPT/RWA%20SAAS/.worktrees/s01a-issuer/apps/issuer/src/issuerPage.test.mjs:67:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

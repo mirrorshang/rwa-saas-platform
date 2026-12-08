@@ -8,6 +8,7 @@ export type Offering = {
   listedAt?: string; opensAt?: string; closesAt?: string; supplyUnits?: number; availableUnits?: number;
   lockup?: string; assetVersion?: string; instrumentVersion?: string; offeringVersion?: string;
   risk?: string;
+  equity?: { transaction: 'new_issue' | 'existing_share_transfer'; sharesPerUnit: number; plannedShares: number; capitalBeforeShares: number; capitalAfterFullShares: number; proceedsTo: '发行企业' | '出售股东'; collectionWalletAddress: string };
   spv?: { legalName: string; jurisdiction: string; role: string; roles?: string[]; assetRelationship: string; issuerRelationship: string; registrationNumber?: string } | null;
   legalParties?: { assetHolder?: string; rightIssuer?: string; underlyingDebtor?: string; responsibleParty?: string };
   returnMethodology?: { priceAtCalculation: number; calculatedAt: string; period: string; incomeBasis: string; includesAppreciation: boolean; assumptions: string; feesAndTaxes: string; evidence: string; risks: string };

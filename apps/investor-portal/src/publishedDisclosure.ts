@@ -40,12 +40,24 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     const unitPrice = cents(offering.unitPriceU, '发行单价');
     const minimum = offering.minimumU === null ? null : cents(offering.minimumU, '最低认购金额');
     if (!Number.isSafeInteger(offering.totalUnits) || (offering.totalUnits as number) <= 0) throw new Error('发行份数无效');
+    const equity = object(offering.equity);
+    const directEquity = asset.subtype === '非上市企业普通股权';
+    if (directEquity) {
+      if (type !== '股权' || !equity || !['new_issue', 'existing_share_transfer'].includes(String(equity.transaction)) ||
+        !Number.isSafeInteger(equity.sharesPerUnit) || Number(equity.sharesPerUnit) <= 0 ||
+        !Number.isSafeInteger(equity.plannedShares) || Number(equity.plannedShares) !== Number(equity.sharesPerUnit) * Number(offering.totalUnits) ||
+        !Number.isSafeInteger(equity.capitalBeforeShares) || Number(equity.capitalBeforeShares) <= 0 ||
+        equity.capitalAfterFullShares !== Number(equity.capitalBeforeShares) + (equity.transaction === 'new_issue' ? Number(equity.plannedShares) : 0) ||
+        equity.proceedsTo !== (equity.transaction === 'new_issue' ? '发行企业' : '出售股东') || !/^0x[a-fA-F0-9]{40}$/.test(String(equity.collectionWalletAddress || '')) || dto.spv !== null)
+        throw new Error('直接普通股披露的股份、股本或资金归属无效');
+    }
     if (!Array.isArray(asset.facts) || !Array.isArray(right.terms) || !Array.isArray(dto.documents) || !Array.isArray(dto.risks)) throw new Error('披露字段列表无效');
     const facts: [string,string][] = asset.facts.map((item: unknown) => { const row = object(item); if (!row) throw new Error('资产公开字段无效'); return [requiredText(row, 'label'), requiredText(row, 'value')]; });
     if (asset.subtype === '住宅物业') for (const [keys, label] of [[['netRentAmount', 'netRentCny'], '核实净租金'], [['netRentPeriod'], '净租金核算期间'], [['netRentCheckedAt'], '净租金核对日期']] as const)
       if (!asset.facts.some((item: unknown) => keys.some(key => object(item)?.key === key))) facts.push([label, '未提供']);
     const terms: [string,string][] = right.terms.map((item: unknown) => { const row = object(item); if (!row) throw new Error('权益条款无效'); const label = requiredText(row, 'label'); const value = requiredText(row, 'value'); return [label, label === '参与比例' && /^\d+(?:\.\d+)?$/.test(value) ? `${value}%` : value]; });
     const normalizedTerms = [pair('投资者法律权利', right.description), pair('每 Token 权益映射', right.tokenMapping), ...terms].filter((item): item is [string,string] => item !== null);
+    if (directEquity && equity) normalizedTerms.push(['交易方式', equity.transaction === 'new_issue' ? '企业新股增发' : '单一股东老股转让'], ['每份对应股份', `${equity.sharesPerUnit} 股普通股`], ['本期计划股份', `${equity.plannedShares} 股`], ['资金经济归属方', String(equity.proceedsTo)]);
     if (type === '债权') normalizedTerms.push(...[pair('合同固定年利率', typeof right.contractFixedAnnualRatePercent === 'number' ? `${right.contractFixedAnnualRatePercent}%（非保证兑付）` : kind === '合同固定年利率' ? `${returned.minPercent}%（非保证兑付）` : null)].filter((item): item is [string,string] => item !== null));
     const documents = dto.documents.map((item: unknown) => { const row = object(item); if (!row || !Number.isSafeInteger(row.version) || (row.version as number) <= 0) throw new Error('公开文件版本无效'); if (row.visibility !== '公开' || row.status !== '可引用') throw new Error('文件未授权公开'); return { id: requiredText(row, 'id'), name: requiredText(row, 'name'), category: requiredText(row, 'category'), source: requiredText(row, 'source'), version: `v${row.version}`, status: '可引用', visibility: '公开' }; });
     if (!documents.some(d => d.source === 'Instrument' && d.category === '核心协议') || !documents.some(d => d.source === 'Offering' && d.category === '发行披露')) throw new Error('缺少公开权益或发行文件');
@@ -55,7 +67,7 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     const returnLine = kind === '未提供'
       ? type === '债权' && fixedRate !== null ? `合同固定年利率 ${fixedRate}% · 非保证兑付`
         : type === '收益参与权' && revenueSource && frequency ? `${revenueSource} · ${frequency}分配`
-          : '未提供预期年化'
+          : directEquity ? '股息依有效决议 · 不保证分红' : '未提供预期年化'
       : `${kind} ${returned.minPercent}${typeof returned.maxPercent === 'number' ? `–${returned.maxPercent}` : ''}% · ${kind === '合同固定年利率' ? '非保证兑付' : '非承诺'}`;
     const spv = object(dto.spv);
     if (spv && spv.roles !== undefined) {
@@ -97,6 +109,7 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
       assetVersion: `Asset v${source.assetVersion ?? '待核实'}`,
       instrumentVersion: `Instrument ${source.instrumentVersion ?? '待核实'}`, offeringVersion: '披露 v1.1',
       risk: dto.risks.filter((item): item is string => typeof item === 'string').join('；') || '以完整风险披露文件为准',
+      ...(directEquity && equity ? { equity: { transaction: equity.transaction as 'new_issue' | 'existing_share_transfer', sharesPerUnit: Number(equity.sharesPerUnit), plannedShares: Number(equity.plannedShares), capitalBeforeShares: Number(equity.capitalBeforeShares), capitalAfterFullShares: Number(equity.capitalAfterFullShares), proceedsTo: equity.proceedsTo as '发行企业' | '出售股东', collectionWalletAddress: String(equity.collectionWalletAddress) } } : {}),
       spv: spv ? { legalName: requiredText(spv, 'legalName'), jurisdiction: requiredText(spv, 'jurisdiction'), role: requiredText(spv, 'role'), ...(Array.isArray(spv.roles) ? { roles: spv.roles as string[] } : {}), assetRelationship: requiredText(spv, 'assetRelationship'), issuerRelationship: requiredText(spv, 'issuerRelationship'), ...(optionalText(spv.registrationNumber) ? { registrationNumber: String(spv.registrationNumber) } : {}) } : null,
       legalParties: {
         ...(optionalText(asset.holder) ? { assetHolder: String(asset.holder) } : {}),

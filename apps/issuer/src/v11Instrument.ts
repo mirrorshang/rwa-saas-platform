@@ -21,6 +21,7 @@ export function canonicalTokenMapping(instrument: Pick<Instrument, "type" | "tot
 export function v11InstrumentMissing(instrument: Instrument, asset?: Asset): string[] {
   const terms = instrument.terms || {};
   const v11 = instrument.termsSchemaVersion === 2;
+  const directEquity = instrument.type === "股权" && asset?.subtype === "非上市企业普通股权" && asset.details?.equityMode === "直接持股";
   const fields: [string, string][] = [
     ["responsibleParty", "法律责任主体"],
     ["rightsDescription", "权利描述"],
@@ -70,6 +71,14 @@ export function v11InstrumentMissing(instrument: Instrument, asset?: Asset): str
       missing.push("股份数量必须是正整数且与法律权益总量一致");
     if (terms.termArrangement === "固定期限" && !has(terms.maturityDate)) missing.push("固定期限股权须填写权益到期日");
     if (terms.termArrangement === "无固定期限" && has(terms.maturityDate)) missing.push("无固定期限股权不得保留到期日");
+    if (directEquity) {
+      if (instrument.spvMode !== "不涉及" || instrument.spv) missing.push("直接普通股不涉及 SPV 股权发行");
+      if (String(terms.shareIssuer || "").trim() !== String(asset?.details?.investee || "").trim() || terms.shareClass !== "普通股") missing.push("股份发行主体及类别必须是当前企业普通股");
+      if (terms.termArrangement !== "无固定期限" || has(terms.maturityDate)) missing.push("普通股无固定到期日");
+      for (const [key, label] of [["informationRights", "知情权"], ["preemptiveRights", "优先认购权说明"], ["lockTerms", "锁定期"], ["exitArrangement", "退出安排"]] as const)
+        if (!has(terms[key])) missing.push(label);
+      if (!String(terms.votingRights || "").includes("每股一票")) missing.push("须说明普通股每股一票及行使方式");
+    }
   }
   if (instrument.type === "债权") {
     if (!(Number(terms.principal) > 0) || Number(terms.principal) !== instrument.totalRights) missing.push("投资者名义本金必须与债权权益总量一致");

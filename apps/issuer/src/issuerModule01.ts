@@ -4,6 +4,7 @@ import { ACTUAL_365_FIXED } from "./actual365.ts";
 import { v11DisclosureIssues } from "./v11Disclosure.ts";
 import { v11InstrumentMissing } from "./v11Instrument.ts";
 import { closedLoopSubtype } from "./v11AssetTemplates.ts";
+import { DIRECT_EQUITY_SUBTYPE, equityAssetMissing, equityCapital, equityOfferingMissing } from "./directEquity.ts";
 
 export const ISSUER_STORAGE_KEY = "rwa-issuer-state-v4";
 export const LEGACY_ISSUER_STORAGE_KEY = "rwa-issuer-state-v3";
@@ -428,6 +429,8 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     offering.disclosureSchemaVersion === 2 && !state.portal.slug ? "投资者门户标识未配置" : "",
     asset?.status !== "Ready" ? "Asset 未 Ready" : "",
     asset && !closedLoopSubtype(asset.subtype) ? "该资产模板尚未完成发行及投后闭环" : "",
+    asset?.subtype === DIRECT_EQUITY_SUBTYPE && (!offering.equity || equityAssetMissing(asset, state.company, state.sandboxClock).length) ? "直接普通股股本与名册依据未通过复核" : "",
+    ...equityOfferingMissing(state, offering),
     instrument?.status !== "Ready" ? "Instrument 未 Ready" : "",
     offering.disclosureSchemaVersion === 2 && instrument && (instrument.termsSchemaVersion !== 2 || instrument.mappingSchemaVersion !== 2 || !instrument.spvMode || v11InstrumentMissing(instrument, asset).length) ? "新版 Instrument 条款、映射或 SPV 证明未通过复核" : "",
     instrument?.type === "债权" && instrument.terms?.interestMethod !== ACTUAL_365_FIXED ? "债权计息方式须为 Actual/365 Fixed" : "",
@@ -443,8 +446,11 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     ...v11DisclosureIssues(offering, instrument),
   ].filter(Boolean);
   if (blockers.length) return { state, error: blockers.join("、"), changed: false };
+  const capital = offering.equity ? equityCapital(state, offering.assetId, state.sandboxClock) : undefined;
   const snapshot = {
     confirmedAt,
+    equityCapitalBeforeShares: capital?.issued,
+    equityRegisteredBeforeShares: capital?.registered,
     issuer: state.company ? { legalName: state.company.name, jurisdiction: state.company.country, slug: state.portal.slug || undefined } : undefined,
     asset: structuredClone(asset!), instrument: structuredClone({ ...instrument!, templateDrafts: undefined }), project: structuredClone(project!),
     walletId: wallet!.id, walletAddress: wallet!.address,
@@ -452,6 +458,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     returnDisclosure: offering.returnDisclosure ? structuredClone(offering.returnDisclosure) : undefined,
     disclosureSchemaVersion: offering.disclosureSchemaVersion,
     offeringTerms: {
+      equity: offering.equity ? structuredClone(offering.equity) : undefined,
       name: offering.name, round: offering.round, tokens: offering.tokens, price: offering.price,
       start: offering.start, end: offering.end, summary: offering.summary, riskDisclosure: offering.riskDisclosure, minimum: offering.minimum,
     },

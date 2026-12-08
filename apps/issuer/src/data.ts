@@ -83,6 +83,8 @@ export interface Project {
 
 export interface OfferingSnapshot {
   confirmedAt: string;
+  equityCapitalBeforeShares?: number;
+  equityRegisteredBeforeShares?: number;
   issuer?: { legalName: string; jurisdiction: string; slug?: string };
   asset: Asset;
   instrument: Instrument;
@@ -94,6 +96,7 @@ export interface OfferingSnapshot {
   returnDisclosure?: ReturnDisclosure;
   disclosureSchemaVersion?: 2;
   offeringTerms: {
+    equity?: import("./directEquity.ts").EquityTerms;
     name: string;
     round: string;
     tokens: number;
@@ -125,6 +128,8 @@ export type ReturnDisclosure =
 
 export interface Offering {
   id: string;
+  /** V1.1 direct ordinary share terms; absent for all historical offerings. */
+  equity?: import("./directEquity.ts").EquityTerms;
   assetId: string;
   instrumentId: string;
   name: string;
@@ -316,13 +321,21 @@ export interface Distribution {
   paymentMethod?: "push" | "claim";
   fundingStatus?: "未备付" | "已备付";
   fundedAt?: string;
-  eventType?: "租金收益" | "债权利息" | "债权本金";
+  eventType?: "租金收益" | "债权利息" | "债权本金" | "股息分配";
+  equityDividend?: {
+    assetId: string; eventKey: string; title: string; resolutionDate: string; paymentDate: string;
+    approvedMicroU: number; eligibleShares: number; issuedShares: number; platformShares: number;
+    externalShares: number; externalGrossMicroU: number; platformGrossMicroU: number;
+    deductionsMicroU: number; resolutionFile: BusinessFile; capitalEvidence: BusinessFile;
+    capitalVersion: number; snapshotIds: string[];
+  };
   instrumentId?: string;
   sourceAmount?: number;
   sourceCurrency?: string;
   exchangeRate?: number;
   proofFile?: BusinessFile;
   items?: { holderId: string; investorId: string; basis: number; amount: number; status: string;
+    offeringId?: string; grossMicroU?: number; deductionMicroU?: number;
     claimRequestId?: string; claimState?: "processing" | "unknown" | "failed" | "paid"; claimAt?: string }[];
   paidAt?: string;
   blockedReason?: string;

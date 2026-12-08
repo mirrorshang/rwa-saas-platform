@@ -1,4 +1,5 @@
 import { distributionSafetyError } from "./distributionSafety.ts";
+import { equityDividendClaimReady } from "./equityDividend.ts";
 import { allocateByRights } from "./distributionAmounts.ts";
 import type { AppState, BusinessFile, Distribution, RentReport } from "./data.ts";
 import { nextNumericId } from "./issuerModule01.ts";
@@ -114,10 +115,10 @@ export function fundClaimBatch(state: AppState, batchId: string, at: string): Mo
   const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId);
   if (!batch || batch.paymentMethod !== "claim" || batch.status !== "已确认" || batch.fundingStatus !== "未备付"
     || batch.paymentStatus !== "未发起" || !Number.isFinite(Date.parse(at))
-    || !snapshot || snapshot.offeringId !== batch.offeringId || snapshot.recordDate !== batch.recordDate
-    || !batch.items?.length || batch.items.length !== snapshot.lines.length
+    || (!batch.equityDividend && (!snapshot || snapshot.offeringId !== batch.offeringId || snapshot.recordDate !== batch.recordDate))
+    || !batch.items?.length || (!batch.equityDividend && batch.items.length !== snapshot?.lines.length)
     || batch.items.some(line => line.status !== "待支付" || !Number.isFinite(line.amount) || line.amount <= 0
-      || !snapshot.lines.some(holder => holder.holderId === line.holderId && holder.investorId === line.investorId && holder.rights === line.basis))
+      || (!batch.equityDividend && !snapshot?.lines.some(holder => holder.holderId === line.holderId && holder.investorId === line.investorId && holder.rights === line.basis)))
     || Math.round(batch.items.reduce((sum, line) => sum + line.amount, 0) * 1e6) !== Math.round(batch.gross * 1e6)
     || state.distributionPayments.some(row => row.batchId === batchId))
     return noChange(state, "领取批次未确认、快照不一致或已有支付记录，不能备付");
@@ -131,10 +132,11 @@ export function recordClaimRequest(state: AppState, batchId: string, holderId: s
   if (batch) { const error = distributionSafetyError(state, batch); if (error) return noChange(state, error); }
   const line = batch?.items?.find(row => row.holderId === holderId);
   const snapshot = state.holderSnapshots.find(row => row.id === batch?.holderSnapshotId && row.offeringId === batch?.offeringId && row.recordDate === batch?.recordDate);
-  if (!batch || !line || !snapshot || batch.paymentMethod !== "claim" || batch.fundingStatus !== "已备付"
+  if (!batch || !line || (!snapshot && !batch.equityDividend) || batch.paymentMethod !== "claim" || batch.fundingStatus !== "已备付"
     || batch.status !== "已确认" || line.status !== "待支付" || line.claimRequestId
     || !requestId.trim() || !Number.isFinite(Date.parse(at))
-    || !snapshot.lines.some(row => row.holderId === holderId && row.investorId === line.investorId && row.rights === line.basis)
+    || !equityDividendClaimReady(batch, state.sandboxClock)
+    || (!batch.equityDividend && !snapshot?.lines.some(row => row.holderId === holderId && row.investorId === line.investorId && row.rights === line.basis))
     || state.distributionPayments.some(row => row.batchId === batchId && row.holderId === holderId))
     return noChange(state, "原领取请求与已备付批次不匹配");
   return yesChange({ ...state, distributions: state.distributions.map(row => row.id === batchId

@@ -1,4 +1,5 @@
 import { reconstructHolders } from "./holderHistory.ts";
+import { equityRegistrationMissing } from "./directEquity.ts";
 import type { AppState, Investor } from "./data";
 import { nextNumericId } from "./issuerModule01.ts";
 
@@ -108,6 +109,8 @@ export function registerMockHolder(state: AppState, orderId: string, at: string)
   if (!allocation || !order) return unchanged(state, "请先完成配售");
   if (state.holders.some(row => row.orderId === orderId)) return unchanged(state);
   if (order.payment !== "最终匹配" || order.confirmed !== allocation.quantity) return unchanged(state, "付款或配售数量不一致");
+  const equityProblems = equityRegistrationMissing(state, orderId, at);
+  if (equityProblems.length) return unchanged(state, equityProblems.join("；"));
   const id = nextNumericId("HOL", state.holders, 3000);
   return changed({ ...state,
     holders: [...state.holders, { id, investorId: order.investorId, orderId, offeringId: order.offeringId,

@@ -1,0 +1,52 @@
+# G02 全仓库治理状态报告
+
+> **未完成，未发布（2026-12-09）。** 本报告位于本地 `codex/g02-v11-governance-20261209`，记录可审阅的候选整合与远端阻断。不能据此宣称 main 已治理完成或业务验收通过。
+
+## 正式基线与代码
+
+- GitHub 默认分支 `main` 当前远端 HEAD：`f8d65ef52576ebb2b0a9bd38e829a7ecabc3a81f`；与 V1.1 候选 `0c3112f302259f8497a7c40df06ad4de0fb78809` 的提交差距为 0/306，main 无独有提交。
+- `handover-v1.1-20261206` 解引用为 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`，是候选基线祖先。该 Tag 保留。
+- 候选基线来自 PR #27，包含 `apps/website`、`apps/issuer`、共用 V/M 路由的 `apps/investor-portal`。P 端仅有 `docs/PLATFORM-ADMIN` 产品设计。直接股权 WIP 提交 `02540854e8567dd96a754f00f1f16a1e70e58677` 不是候选基线祖先。
+- 本轮未运行新的业务 Build、单测、浏览器验收；PR #27 的人工验收仍待完成。
+
+## 文档选择性整合
+
+| 来源 | 本地候选内容 |
+|---|---|
+| PR #25 | Issuer/V/M 完整使用手册、索引、仓库分类 CSV 与盘点、相应入口 |
+| PR #26 | P 端兼容性正式 DEC、UI-Ready PRD 与索引；PRODUCT_DESIGN_ONLY |
+| PR #28 | `docs/V1.1/V1.1-MANUAL-TEST-ISSUE-REGISTER.md` 永久滚动台账；`docs/BUG-TRACKING/README.md` 只作入口 |
+| PR #29 | 直接股权范围 DEC、UI-Ready PRD，SPV V1.5 范围和 S10 索引；无股权 WIP 代码 |
+| G02 | `docs/ROADMAP/README.md` 只导航，不复制需求 |
+
+PR #26/#29 的八个来源文件本地 Git blob SHA 与 GitHub 源文件完全一致。三端手册在 `docs/V1.1/S08/`；S08 服务端文档在 `docs/V1.1/S08/engineering/`；S11 统一交接在 `docs/ENGINEERING-HANDOVER/`。
+
+## 未来版本及历史依据
+
+- V1.5 四份原件完整保留：`docs/V1.5/README.md`、`V1.5-REMAINING-SCOPE-PRD.md`、`V1.0-V1.1-V1.5-REQUIREMENT-RECONCILIATION.md`、`V1.5-REQUIREMENTS-AND-ACCEPTANCE.md`。SPV 股权 EQ-SPV-01 属 V1.5。
+- `docs/V2/V2-UNIFIED-REQUIREMENTS-POOL.md` 的原始 47 项仍分配 V2.0 22、V3.0 20、TBD 5；未重分配 ID。
+- `docs/S10/` 十份规划文件保留；V1.0 冻结资料、193 项需求主表、DEC-017、历史 SCOPE、S06/S07 证据仍在候选基线原位置。未移动或改写历史原件。
+
+## 成果保全与安全阻断
+
+| 成果 | 原始 SHA / 工作区 | GitHub 状态 |
+|---|---|---|
+| 直接普通股 WIP | `02540854e8567dd96a754f00f1f16a1e70e58677` | `backup/wip-v1.1-direct-equity-20261208`，远端同 SHA |
+| SPV 股权 WIP | `84840c714b90af5a1a9ad4a63fe6293016550dc3` | `backup/wip-v1.5-spv-equity-20261208`，远端同 SHA |
+| S04 Issuer | `3be5f0e3602c3aafeb5b62160338dbc1a26418d0`，29 文件，工作树干净 | 未备份；公开上传被自动安全审核两次拒绝，图片证据可能含未核实的内部信息 |
+| S05 V/M | `91b2a94d31c91561293e4cb98c91d6a509438204`，8 个独有提交，另有 12 个未跟踪构建文件 | 未备份；构建文件排除 |
+| Issuer R2 | `39e200c7df40647eed66eb579b4cc7e164e28acd`，3 个独有提交，另有 6 修改、454 未跟踪 | 未备份；MPC 地址、ZIP/trace、会话数据不得整包上传 |
+| S06B | `984af912d304be5e38724a3e17bbf5c21b3a9bd2`，21 未跟踪、17 内容独有 | 未备份 |
+| S01A V/M | `3757deed239a75383d1606cf88ede342b92ee1f2`，2 未跟踪 | 未备份 |
+
+S04 拒绝不能通过其他工具或间接方式绕过；继续公开上传前需核实图片并取得明确授权。所有原工作树保持原状。
+
+## PR、分支、文件处置
+
+PR #25～#29 仍为 Open/Draft，原目标均是 `release/v1.1-engineering-handover-20261206`。本轮合并 0、关闭 0、创建 0；归档/删除分支 0；删除文件 0、移动归档文件 0。PR #8、#21～#24 和其他 Open PR 尚未逐项处置，有独有成果的分支不得删除。主工作区浏览器用户数据与临时文件未上传。
+
+## 本地验证与远端未完成项
+
+本地核对了 Tag 祖先关系、main 无独有提交、三端目录、V1.5/V2/S10 原件与来源文档 SHA。新增/修改 Markdown 的相对链接执行了路径检查。本轮没有业务测试或浏览器复测。
+
+**GitHub 最终核验未通过：**main 仍是旧 HEAD；G02 候选分支未推送；ROADMAP、BUG 入口及所选 PR 文档尚未进入远端 main。完成安全备份、PR 审核、main 更新后，必须重新读取远端 main、文件、备份 SHA、PR 状态、Tag，并更新本报告的最终 HEAD、处置数量与风险。

@@ -15,6 +15,8 @@
 | `docs/S10/CROSS-PRODUCT-DECISIONS.md` | 跨产品待确认事项 |
 | `docs/S10/DOCUMENT-INVENTORY.md` | 文件清单 |
 
+本文件仍是 S10 的版本规划清单；全仓库文件分类和三端手册交付分别以 [仓库清理盘点](../REPOSITORY-CLEANUP/REPOSITORY-FILE-INVENTORY.md) 和 [S08 三端手册索引](../V1.1/S08/USER-MANUALS-INDEX.md) 为准。
+
 ## 2. 复用的现有核心文件
 
 | 文件 | 状态 |

@@ -2,6 +2,8 @@
 
 > **当前产品索引：**[三端完整手册](S08/USER-MANUALS-INDEX.md)；[永久人工测试 BUG 台账](V1.1-MANUAL-TEST-ISSUE-REGISTER.md)；[P 端兼容性设计](../PLATFORM-ADMIN/PLATFORM-ADMIN-V1.1-COMPATIBILITY-ADDENDUM-UI-READY-PRD.md)；[直接普通股范围决策](DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md)及[已批准 UI-Ready PRD](V1.1-DIRECT-EQUITY-UI-READY-PRD.md)；[跨版本需求入口](../ROADMAP/README.md)。直接普通股代码仍在独立 WIP 备份，未完成或验收。
 
+> **人工测试处理规则（PR #28 原文）：**Issuer、V、M 三端人工测试发现的问题先统一登记，不逐项即时修复；待产品负责人宣布测试结束后，再统一分类、确认规则并形成一轮整改任务。[永久台账](V1.1-MANUAL-TEST-ISSUE-REGISTER.md)继续使用。原人工测试候选为 [PR #27](https://github.com/mirrorshang/rwa-saas-platform/pull/27)，其提交现已通过 PR #30 进入 `main`，但人工验收仍待完成。
+
 > **当前正式入口：**先读[统一工程交接入口](../ENGINEERING-HANDOVER/README.md)、[S08 三端使用手册索引](S08/USER-MANUALS-INDEX.md)和[仓库清理盘点](../REPOSITORY-CLEANUP/REPOSITORY-FILE-INVENTORY.md)。本目录中的 S01～S05、历史联测和旧版操作说明保留用于追溯；当前页面行为以正式分支源码、S07 证据、S08 完整手册和 S11 边界报告为准。
 
 > **当前最终候选入口：**[交付文件索引](FINAL-DELIVERY-INDEX.md)、[最终产品与前端交付报告](FINAL-PRODUCT-DELIVERY-REPORT.md)、[联合业务泳道图](V1.1-JOINT-BUSINESS-FLOW.md)。以下 2026-11-29 记录为历史检查点；以最终报告中的验证 SHA 与限制为准。

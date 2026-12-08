@@ -1,0 +1,158 @@
+[
+  {
+    "name": "issuer-tests",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-final-product-audit\\apps\\issuer",
+    "args": [
+      "--test",
+      "src/assetMoney.test.mjs",
+      "src/issuerKyb.test.mjs",
+      "src/issuerModule01.test.mjs",
+      "src/issuerModule02.test.mjs",
+      "src/issuerModule03.test.mjs",
+      "src/issuerModule04.test.mjs",
+      "src/issuerModule05.test.mjs",
+      "src/issuerPage.test.mjs",
+      "src/jointTestState.test.mjs",
+      "src/s06bSafety.test.mjs",
+      "src/testHost.test.mjs",
+      "src/v11Disclosure.test.mjs",
+      "src/v11Instrument.test.mjs"
+    ],
+    "started": "2026-12-05T04:40:57.070Z",
+    "finished": "2026-12-05T04:41:14.494Z",
+    "exitCode": 0,
+    "head": "984af912d304be5e38724a3e17bbf5c21b3a9bd2",
+    "tests": 89,
+    "pass": 89,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  {
+    "name": "console-tests",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-final-product-audit",
+    "args": [
+      "--test",
+      "docs/V1.1/joint-test-console.test.mjs"
+    ],
+    "started": "2026-12-05T04:41:14.525Z",
+    "finished": "2026-12-05T04:41:14.747Z",
+    "exitCode": 0,
+    "head": "984af912d304be5e38724a3e17bbf5c21b3a9bd2",
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  {
+    "name": "issuer-typescript",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-final-product-audit\\apps\\issuer",
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "started": "2026-12-05T04:41:14.772Z",
+    "finished": "2026-12-05T04:41:22.451Z",
+    "exitCode": 0,
+    "head": "984af912d304be5e38724a3e17bbf5c21b3a9bd2",
+    "tests": 0,
+    "pass": 0,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  {
+    "name": "issuer-build",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-final-product-audit\\apps\\issuer",
+    "args": [
+      "node_modules/vite/bin/vite.js",
+      "build",
+      "--outDir",
+      "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-final-product-audit\\docs\\V1.1\\S06-B-FINAL-AUDIT\\evidence\\build\\issuer"
+    ],
+    "started": "2026-12-05T04:41:22.480Z",
+    "finished": "2026-12-05T04:41:28.017Z",
+    "exitCode": 0,
+    "head": "984af912d304be5e38724a3e17bbf5c21b3a9bd2",
+    "tests": 0,
+    "pass": 0,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  {
+    "name": "vm-tests",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-final-audit-vm\\apps\\investor-portal",
+    "args": [
+      "--test",
+      "src/account.test.mjs",
+      "src/authorizedFile.test.mjs",
+      "src/domain.test.mjs",
+      "src/formalCopy.test.mjs",
+      "src/jointIncome.test.mjs",
+      "src/jointTestState.test.mjs",
+      "src/orders.test.mjs",
+      "src/postInvestment.test.mjs",
+      "src/postInvestmentSafety.test.mjs",
+      "src/publishedDisclosure.test.mjs",
+      "src/subscription.test.mjs",
+      "src/testConsoleAdapter.test.mjs",
+      "src/testHost.test.mjs"
+    ],
+    "started": "2026-12-05T04:41:28.043Z",
+    "finished": "2026-12-05T04:41:28.580Z",
+    "exitCode": 0,
+    "head": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+    "tests": 92,
+    "pass": 92,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  {
+    "name": "vm-typescript",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-final-audit-vm\\apps\\investor-portal",
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "started": "2026-12-05T04:41:28.612Z",
+    "finished": "2026-12-05T04:41:31.681Z",
+    "exitCode": 0,
+    "head": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+    "tests": 0,
+    "pass": 0,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  {
+    "name": "vm-build",
+    "cwd": "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-final-audit-vm\\apps\\investor-portal",
+    "args": [
+      "node_modules/vite/bin/vite.js",
+      "build",
+      "--base",
+      "/investor/",
+      "--outDir",
+      "D:\\360MoveData\\Users\\82623\\Documents\\ChatGPT\\RWA SAAS\\.worktrees\\s06b-final-product-audit\\docs\\V1.1\\S06-B-FINAL-AUDIT\\evidence\\build\\vm"
+    ],
+    "started": "2026-12-05T04:41:31.707Z",
+    "finished": "2026-12-05T04:41:33.802Z",
+    "exitCode": 0,
+    "head": "30e3468ab19a1f709dc128f2b8246dce53865a42",
+    "tests": 0,
+    "pass": 0,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  }
+]

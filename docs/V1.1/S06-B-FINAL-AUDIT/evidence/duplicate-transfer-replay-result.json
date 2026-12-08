@@ -1,0 +1,32 @@
+{
+  "changed": true,
+  "error": null,
+  "lines": [
+    {
+      "holderId": "HOL-3001",
+      "investorId": "INV-3001",
+      "orderId": "ORD-3001",
+      "rights": 180000,
+      "tokens": 1800
+    },
+    {
+      "holderId": "HOL-3002",
+      "investorId": "INV-3002",
+      "orderId": "ORD-3002",
+      "rights": 220000,
+      "tokens": 2200
+    }
+  ],
+  "eventEvidence": [
+    "ALL-3001",
+    "HOL-3001@2026-12-04T02:41:54.595Z",
+    "ALL-3002",
+    "HOL-3002@2026-12-04T02:40:23.043Z",
+    "TOK-3002",
+    "TOK-3001",
+    "AUD-DUP-1",
+    "AUD-DUP-2"
+  ],
+  "validateIssuerState": [],
+  "expected": "duplicate tx/replay must fail closed"
+}

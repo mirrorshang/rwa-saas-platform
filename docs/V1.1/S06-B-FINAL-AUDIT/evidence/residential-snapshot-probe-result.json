@@ -1,0 +1,273 @@
+{
+  "note": "只读内存探针；不写原始账本或业务源码",
+  "results": [
+    {
+      "kind": "missing-mint-history",
+      "source": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-final-product-audit/docs/V1.1/S06-B-FINAL-AUDIT/evidence/residential-browser-result.json",
+      "offeringId": "OFF-3001",
+      "recordDate": "2026-12-15",
+      "originalLines": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "orderId": "ORD-3001",
+          "rights": 100,
+          "tokens": 100
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "orderId": "ORD-3002",
+          "rights": 100,
+          "tokens": 100
+        }
+      ],
+      "corruptedLines": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "orderId": "ORD-3001",
+          "rights": 100,
+          "tokens": 100
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "orderId": "ORD-3002",
+          "rights": 100,
+          "tokens": 100
+        }
+      ],
+      "checks": [
+        {
+          "name": "create snapshot",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "verifyHolderSnapshot",
+          "accepted": false,
+          "error": "Error: ORD-3001 缺少唯一最终交付历史"
+        },
+        {
+          "name": "parse after corruption",
+          "source": "v4",
+          "issue": null
+        },
+        {
+          "name": "create rent report",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "confirm rent report",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "create rent batch",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "confirm rent batch",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "fund claim batch",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "claim request",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "claim paid",
+          "changed": true,
+          "error": null
+        }
+      ],
+      "items": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "basis": 100,
+          "amount": 1000,
+          "status": "支付完成",
+          "claimRequestId": "AUDIT-CLAIM-missing-mint-history",
+          "claimState": "paid",
+          "claimAt": "2026-12-16T00:00:00+08:00"
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "basis": 100,
+          "amount": 1000,
+          "status": "待支付"
+        }
+      ],
+      "payments": [
+        {
+          "id": "DPA-3001",
+          "batchId": "DST-1001",
+          "holderId": "HOL-3001",
+          "intentId": "claim:AUDIT-CLAIM-missing-mint-history",
+          "amount": 1000,
+          "status": "已支付",
+          "environment": "Sandbox",
+          "at": "2026-12-16T00:00:00+08:00"
+        }
+      ],
+      "incomes": [
+        {
+          "id": "INC-3001",
+          "batchId": "DST-1001",
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "paymentId": "DPA-3001",
+          "amount": 1000,
+          "status": "Sandbox 模拟到账",
+          "at": "2026-12-16T00:00:00+08:00"
+        }
+      ],
+      "validation": []
+    },
+    {
+      "kind": "corrupted-snapshot",
+      "source": "D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s06b-final-product-audit/docs/V1.1/S06-B-FINAL-AUDIT/evidence/residential-browser-result.json",
+      "offeringId": "OFF-3001",
+      "recordDate": "2026-12-15",
+      "originalLines": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "orderId": "ORD-3001",
+          "rights": 100,
+          "tokens": 100
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "orderId": "ORD-3002",
+          "rights": 100,
+          "tokens": 100
+        }
+      ],
+      "corruptedLines": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "orderId": "ORD-3001",
+          "rights": 150000,
+          "tokens": 100
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "orderId": "ORD-3002",
+          "rights": 50000,
+          "tokens": 100
+        }
+      ],
+      "checks": [
+        {
+          "name": "create snapshot",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "verifyHolderSnapshot",
+          "accepted": false,
+          "error": "Error: 固定快照与 Record Date 历史依据不一致"
+        },
+        {
+          "name": "parse after corruption",
+          "source": "v4",
+          "issue": null
+        },
+        {
+          "name": "create rent report",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "confirm rent report",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "create rent batch",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "confirm rent batch",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "fund claim batch",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "claim request",
+          "changed": true,
+          "error": null
+        },
+        {
+          "name": "claim paid",
+          "changed": true,
+          "error": null
+        }
+      ],
+      "items": [
+        {
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "basis": 150000,
+          "amount": 1500,
+          "status": "支付完成",
+          "claimRequestId": "AUDIT-CLAIM-corrupted-snapshot",
+          "claimState": "paid",
+          "claimAt": "2026-12-16T00:00:00+08:00"
+        },
+        {
+          "holderId": "HOL-3002",
+          "investorId": "INV-3002",
+          "basis": 50000,
+          "amount": 500,
+          "status": "待支付"
+        }
+      ],
+      "payments": [
+        {
+          "id": "DPA-3001",
+          "batchId": "DST-1001",
+          "holderId": "HOL-3001",
+          "intentId": "claim:AUDIT-CLAIM-corrupted-snapshot",
+          "amount": 1500,
+          "status": "已支付",
+          "environment": "Sandbox",
+          "at": "2026-12-16T00:00:00+08:00"
+        }
+      ],
+      "incomes": [
+        {
+          "id": "INC-3001",
+          "batchId": "DST-1001",
+          "holderId": "HOL-3001",
+          "investorId": "INV-3001",
+          "paymentId": "DPA-3001",
+          "amount": 1500,
+          "status": "Sandbox 模拟到账",
+          "at": "2026-12-16T00:00:00+08:00"
+        }
+      ],
+      "validation": []
+    }
+  ]
+}

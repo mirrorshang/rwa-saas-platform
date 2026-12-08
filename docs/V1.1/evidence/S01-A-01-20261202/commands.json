@@ -1,0 +1,14 @@
+[
+  {
+    "command": "node --test src/*.test.mjs",
+    "exitCode": 0
+  },
+  {
+    "command": "tsc --noEmit",
+    "exitCode": 0
+  },
+  {
+    "command": "vite build --outDir D:/360MoveData/Users/82623/Documents/ChatGPT/RWA SAAS/.worktrees/s01a-01-build-vm-20261202",
+    "exitCode": 0
+  }
+]

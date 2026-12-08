@@ -25,7 +25,7 @@ PR #26/#29 的八个来源文件本地 Git blob SHA 与 GitHub 源文件完全�
 
 - V1.5 四份原件完整保留：`docs/V1.5/README.md`、`V1.5-REMAINING-SCOPE-PRD.md`、`V1.0-V1.1-V1.5-REQUIREMENT-RECONCILIATION.md`、`V1.5-REQUIREMENTS-AND-ACCEPTANCE.md`。SPV 股权 EQ-SPV-01 属 V1.5。
 - `docs/V2/V2-UNIFIED-REQUIREMENTS-POOL.md` 的原始 47 项仍分配 V2.0 22、V3.0 20、TBD 5；未重分配 ID。
-- `docs/S10/` 十份规划文件保留；V1.0 冻结资料、193 项需求主表、DEC-017、历史 SCOPE、S06/S07 证据仍在候选基线原位置。未移动或改写历史原件。
+- `docs/S10/` 十份规划文件保留。V1.0 冻结资料、193 项需求主表及 S06/S07 证据在候选基线中；DEC-017 与历史 SCOPE 不在候选树内，原件保留于远端 `archive/docs-before-final-handover-20261116` @ `ae9762cf48f5130846f57edc6b64e3e4416ad271`，从 [ROADMAP 入口](../ROADMAP/README.md)可直接访问。未移动或改写历史原件。
 
 ## 成果保全与安全阻断
 
@@ -34,12 +34,12 @@ PR #26/#29 的八个来源文件本地 Git blob SHA 与 GitHub 源文件完全�
 | 直接普通股 WIP | `02540854e8567dd96a754f00f1f16a1e70e58677` | `backup/wip-v1.1-direct-equity-20261208`，远端同 SHA |
 | SPV 股权 WIP | `84840c714b90af5a1a9ad4a63fe6293016550dc3` | `backup/wip-v1.5-spv-equity-20261208`，远端同 SHA |
 | S04 Issuer | `3be5f0e3602c3aafeb5b62160338dbc1a26418d0`，29 文件，工作树干净；18 张图片为两套相同的 9 张虚构测试截图，均人工查看 | `backup/s04-issuer-audit-20261209`，远端同 SHA |
-| S05 V/M | `91b2a94d31c91561293e4cb98c91d6a509438204`，8 个独有提交，另有 12 个未跟踪构建文件 | 未备份；194 张新图片未全部核实，公开推送被自动安全审核拒绝；构建文件排除 |
-| Issuer R2 | `39e200c7df40647eed66eb579b4cc7e164e28acd`，3 个独有提交；原工作树另有 6 修改、454 未跟踪；其中 11 个源码文件已逐个哈希比对并另存本地提交 `0d58484` | GitHub 未备份；MPC 地址、ZIP/trace、会话数据不得整包上传，父提交图片需审查 |
+| S05 V/M | 原本地 HEAD `91b2a94d31c91561293e4cb98c91d6a509438204`，8 个独有提交；用户决定公开备份排除 194 张截图 | `backup/s05-vm-audit-text-only-20261209` @ `adb29b9504ee64a2f2583dda48edca82dcb502da`；9 报告、2 JSON、2 脚本和说明已保全，原带图历史仅本地 |
+| Issuer R2 | 原本地 HEAD `39e200c7df40647eed66eb579b4cc7e164e28acd`，3 个独有提交；另有 6 修改、454 未跟踪；11 个源码修改另存本地 `0d58484` | `backup/issuer-r2-source-only-20261209` @ `03bfe56c0b9e2010f45f195c56ee0825553b37ef`；22 个源码和说明已保全，原图片/evidence 仅本地 |
 | S06B | 原工作树 `984af912d304be5e38724a3e17bbf5c21b3a9bd2` 上 21 个未跟踪文件，其中 17 个内容独有；逐个哈希比对并另存 `4b6cfda75b7885c3307d90cad3d9a3cb2a284430` | `backup/s06b-final-audit-20261209`，远端同 SHA |
 | S01A V/M | 原工作树 `3757deed239a75383d1606cf88ede342b92ee1f2` 上 2 个未跟踪文件；逐个哈希比对并另存 `fa7f082382780ec6e2c8a02658395fb921e36d42` | `backup/s01a-vm-evidence-20261209`，远端同 SHA |
 
-S04 完成全部唯一图片人工核验后，原命令复审获准。S05 的拒绝不能通过其他工具或间接方式绕过；继续公开上传前需核实其余图片并取得明确授权。所有原工作树保持原状。
+S04 完成全部唯一图片人工核验后，原命令复审获准。S05 原完整提交推送被自动安全审核拒绝；根据产品负责人最新决定，新公开备份从原提交前的远端基线建立，新增 Git 对象中没有图片，原八个提交不在祖先链中。R2 同样只公开无图源码快照。两个原工作树及原提交历史保持原状；其余视觉证据仅本地，不应宣称得到远端完整保全。
 
 ## PR、分支、文件处置
 
@@ -49,4 +49,4 @@ S04 完成全部唯一图片人工核验后，原命令复审获准。S05 的拒
 
 本地核对了 Tag 祖先关系、main 无独有提交、三端目录、V1.5/V2/S10 原件与来源文档 SHA。新增/修改 Markdown 的相对链接执行了路径检查。本轮没有业务测试或浏览器复测。
 
-**GitHub 最终核验未通过：**main 仍是旧 HEAD；G02 候选分支已远端核验并建立 Draft PR #30，但尚未合并；ROADMAP、BUG 入口及所选 PR 文档尚未进入远端 main。完成剩余安全备份、PR 审核、main 更新后，必须重新读取远端 main、文件、备份 SHA、PR 状态、Tag，并更新本报告的最终 HEAD、处置数量与风险。
+**GitHub 最终核验未通过：**main 仍是旧 HEAD；G02 候选分支已远端核验并建立 Draft PR #30，但尚未合并；ROADMAP、BUG 入口及所选 PR 文档尚未进入远端 main。完成 PR 审核、main 更新后，必须重新读取远端 main、文件、备份 SHA、PR 状态、Tag，并更新本报告的最终 HEAD、处置数量与风险。S05/R2 的原带图历史保留在本地，若需完整异地保全应使用经过批准的非公开目的地。

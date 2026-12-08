@@ -1,6 +1,6 @@
 # RWA SaaS V1.1 工程师交接入口
 
-本目录是 `release/v1.1-engineering-handover-20261206` 的统一工程入口。当前交付包含 V1.0 冻结基线、Issuer/V/M V1.1 前端、S06/S07 验收证据、S08 工程师手册和 S10 版本规划。
+本目录是 V1.1 的统一工程入口，包含 V1.0 冻结基线、Issuer/V/M V1.1 前端、S06/S07 验收证据、S08 工程师手册和 S10 版本规划。原 `release/v1.1-engineering-handover-20261206` 与 Tag `handover-v1.1-20261206` 保留为历史交接基线；当前统一演示候选为 `0c3112f302259f8497a7c40df06ad4de0fb78809`。main 治理进度见 [G02 状态报告](../REPOSITORY-GOVERNANCE/G02-FINAL-REPOSITORY-GOVERNANCE-REPORT.md)。
 
 ## 版本边界
 

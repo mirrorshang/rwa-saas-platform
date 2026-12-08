@@ -2,9 +2,9 @@
 
 > **G02 治理入口：**正式开发主线目标为 `main`，当前三端统一演示候选基线为 `0c3112f302259f8497a7c40df06ad4de0fb78809`。 [V1.1 文档](docs/V1.1/README.md)、[三端手册](docs/V1.1/S08/USER-MANUALS-INDEX.md)、[永久 BUG 台账](docs/BUG-TRACKING/README.md)、[未来版本需求](docs/ROADMAP/README.md)和[治理状态报告](docs/REPOSITORY-GOVERNANCE/G02-FINAL-REPOSITORY-GOVERNANCE-REPORT.md)从这里进入。直接普通股实现仍为独立 WIP，SPV 股权归 V1.5；两者均未作为正式 V1.1 完成功能验收。
 
-## 当前正式入口（2026-12-06）
+## 历史交接基线（2026-12-06）
 
-正式交付候选基线为 `release/v1.1-engineering-handover-20261206`，预期 HEAD 为 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`，正式 Tag 为 `handover-v1.1-20261206`。
+2026-12-06 交付候选基线为 `release/v1.1-engineering-handover-20261206`，HEAD 为 `21ee5ce493c97e2a1a9bf6b687316cf5569b0db8`，交接 Tag 为 `handover-v1.1-20261206`。此段保留历史交接记录；G02 当前治理候选与合并状态以本页顶部和治理状态报告为准。
 
 新工程师应先阅读：
 

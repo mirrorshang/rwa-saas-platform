@@ -1,9 +1,8 @@
 # G02 全仓库治理状态报告
 
-> **2026-12-09 G02-FINAL 更新：以下原报告正文是清理前的阶段快照，所列 Open PR、文件数量与目录位置不再代表当前状态。** 当前治理提交通过 [PR #35](https://github.com/mirrorshang/rwa-saas-platform/pull/35) 提交。该 PR 基于 `53a0c607280af33b249e62779ed71874aad9e754`，先删除 1,145 个未被现有 Markdown 引用的历史证据和临时产物，再迁移 17 份正式文档并保留旧路径跳转。PR #2/#4/#7/#11 的有价值独有内容归入 `docs/ARCHIVE/`；PR #18 仅有旧 UX 审计与截图，不作为正式代码或产品规则。三端源码与 `docs/ENGINEERING-HANDOVER/` 未改动；本轮未运行 Build、单测或浏览器验收。全体 `docs/` Markdown 相对链接检查为 0 个断链。最终 PR、分支状态及 main HEAD 以本轮合并后的 GitHub 状态为准。
+> **G02-CLOSE 最终结论（2026-12-09）**：正式文件与 PR 治理已完成；[PR #35](https://github.com/mirrorshang/rwa-saas-platform/pull/35) 已合并，历史 PR #2、#4、#7、#11、#18 已关闭。`main` 是唯一正式开发主线。剩余 58 个分支按产品负责人决定暂时保留，本阶段不再清理；历史分支和股权 WIP 不代表正式 V1.1 代码。下一阶段为 V1.1 Website、Issuer、V/M 三端人工产品验收。
 
-> **主线整合已完成，后续治理仍在进行（2026-12-09）。** PR #30 已将 V1.1 三端统一演示候选及必要文档合入 `main`。本报告记录合并后的核验结果；业务人工验收、部分旧 PR 和历史文件归档仍待完成。
-
+> 下方正文保留治理过程和历史证据；其中的旧 Open PR、文件数量、分支状态和阶段性待办均为当时快照，不代表当前结论。
 ## 正式基线与代码
 
 - GitHub 默认分支 `main` 已通过 [PR #30](https://github.com/mirrorshang/rwa-saas-platform/pull/30) 合并，基线合并提交：`15bc2af4faae1e7bb382f5b03868a5ce7ba763bc`，父提交为原 `main` `f8d65ef52576ebb2b0a9bd38e829a7ecabc3a81f` 与治理分支 `d6ebdd4a3962b31636d7b1835e8d2cc55eefbb5f`。PR #31 的后续文档修正已合并，提交 `9b372f2489ba653f00334e44a7680eec89dd6034`；PR #32 的治理风险更新也已合并，提交 `a267821ea030add16a23f540efc1f7faea2f6a0f`。本报告收尾更新前远端 `main` 指向后者。

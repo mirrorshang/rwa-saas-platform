@@ -235,6 +235,7 @@ export interface Order {
   requestKey?: string;
   termsRevision?: number;
   quotedPrice?: number;
+  refundStatus?: "待核实" | "处理中" | "已核实到账";
 }
 
 export interface Payment {

@@ -40,7 +40,6 @@ export function SubscriptionPage({ channel, offering, step, scenario }: { channe
   const [wallet,setWallet] = useState<WalletChoice>(account?.defaultWallet || 'mpc');
   const [receiver,setReceiver] = useState<WalletChoice>(account?.defaultWallet || 'mpc');
   const [addressesConfirmed,setAddressesConfirmed] = useState(false);
-  const [allocationUnits,setAllocationUnits] = useState(() => String(order?.allocatedUnits ?? order?.units ?? quantity));
   const [working,setWorking] = useState(false);
   const [error,setError] = useState('');
   const [visited] = useState<number[]>(() => [...new Set([...(sessionStorage.getItem(visitedKey) || '').split(',').filter(Boolean).map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<4),step])]);
@@ -74,9 +73,6 @@ export function SubscriptionPage({ channel, offering, step, scenario }: { channe
   };
   const startPayment = () => {
     if (!order || !account || !canSubmitSubscription(account) || !orderVisibleTo(order,account,channel)) return;
-    if (offering.equity && (!Number.isSafeInteger(Number(allocationUnits)) || Number(allocationUnits) < 1 || Number(allocationUnits) > order.units)) {
-      setError('实际配售份额须在 1 至认购份额之间'); return;
-    }
     const result = beginPayment(order,addressFor(wallet),addressFor(receiver),new Date().toISOString());
     if (!result.order) { setError(formalServiceError(result.error || '付款请求未记录，请核对原订单状态')); return; }
     const selectedOutcome = localStorage.getItem(`rwa-demo-payment-outcome:${account.id}`);
@@ -88,7 +84,7 @@ export function SubscriptionPage({ channel, offering, step, scenario }: { channe
       : selectedOutcome === 'unknown' ? resolvePayment(result.order, 'unknown', new Date().toISOString())
       : selectedOutcome === 'failed' ? resolvePayment(result.order, 'failed', new Date().toISOString())
       : { ...resolvePayment(result.order, 'failed', new Date().toISOString()), paymentFailureReason: '余额不足' as const };
-    if (charged) for (let index = 0; index < 3; index += 1) next = advanceFulfillment(next, new Date().toISOString(), jointMode ? localStorage.getItem('rwa-v11-demo-business-date') || undefined : undefined, offering.equity ? Number(allocationUnits) : order.units);
+    if (charged && !offering.equity) for (let index = 0; index < 3; index += 1) next = advanceFulfillment(next, new Date().toISOString(), jointMode ? localStorage.getItem('rwa-v11-demo-business-date') || undefined : undefined);
     saveOrder(next); setOrder(next); location.href = stepUrl(3);
   };
   const paymentText = order?.payment === 'matched' ? 'Sandbox 模拟付款已匹配' : order?.payment === 'broadcast' ? '交易已发起，待核实' : order?.payment === 'failed' ? order.paymentFailureReason === '余额不足' ? '付款失败：余额不足' : '付款失败' : order?.payment === 'unknown' ? '付款状态未知' : '未发起';
@@ -100,7 +96,6 @@ export function SubscriptionPage({ channel, offering, step, scenario }: { channe
   </section><aside className="summary-card"><h2>当前状态</h2><p>真实认购服务暂不可用。您可以返回项目详情查看底层资产、权益安排和风险披露。</p><a className="text-link" href={detailUrl}>返回项目详情 →</a>{!account && <p><a className="text-link" href={root+'/account?from='+encodeURIComponent(stepUrl(step))}>查看账户服务 →</a></p>}</aside></div></main>;
   return <main className="container inner-page"><div className="breadcrumb"><a href={detailUrl}>投资机会</a><span>/</span><span>认购流程</span></div><div className="subscribe-head"><p className="eyebrow">SUBSCRIPTION</p><h1>{offering.title}</h1><p>按四步核对金额、文件、付款与进度。</p></div>
     <nav className="stepper" aria-label="认购步骤">{names.map((name,index) => { const state=stepDisplayState(index,step,visited); const label=name+'，'+(state==='current'?'当前预览':state==='viewed'?'已查看':'未查看'); return index<=step || state==='viewed' ? <a key={name} href={stepUrl(index)} className={state} aria-label={label} aria-current={state==='current'?'step':undefined}><span>{index+1}</span>{name}</a> : <span key={name} className="locked" aria-label={label}><span>{index+1}</span>{name}</span>; })}</nav><p className="stepper-note">步骤查看记录不代表文件签署、付款、配售、登记或交付完成。</p>
-    {step===2 && offering.equity && order?.payment==='not-started' && <label className="subscription-select"><span>Sandbox 实际配售份额</span><input type="number" min={1} max={order.units} step={1} value={allocationUnits} onChange={event=>setAllocationUnits(event.target.value)} /><small>可少于认购份额；差额将标记为待核实退款。</small></label>}
     <div className="subscribe-grid"><section className="content-panel step-content"><p className="step-overline">STEP {step+1} / 04</p><h2>{names[step]}</h2>
       {offering.equity && <div className="notice"><span>股</span><div><strong>{offering.equity.transaction === 'new_issue' ? '企业新股增发' : '单一股东老股转让'} · 直接持有发行企业普通股</strong><p>每份对应 {offering.equity.sharesPerUnit} 股；{quantityProblem && !order ? '请先核对份数' : `本次预计 ${Number(order?.units ?? quantity) * offering.equity.sharesPerUnit} 股`}。资金经济归属：{offering.equity.proceedsTo}。付款、配售、股东登记与 Token 交付分别核对。</p></div></div>}
       {step===0 && <><p>核对份数与金额。报价暂不占用容量；创建待付款订单时将重新核对价格与剩余容量。</p><label className="field-label" htmlFor="quantity">认购份数</label><div className="quantity-control"><input id="quantity" inputMode="numeric" value={quantity} onChange={event => {setQuantity(event.target.value);sessionStorage.setItem(quantityKey,event.target.value);}} aria-invalid={!!quantityProblem} /><span>投资份额</span></div><small className={quantityProblem?'error':'hint'}>{quantityProblem || `最低 ${minimumUnits(offering)} 份 · 当前可售 ${available == null ? '待核实' : available+' 份'}`}</small><div className="calculation"><div><span>每份价格</span><strong>{priceU(offering.priceCents)}</strong></div><div><span>本次份数</span><strong>{quantityProblem?'待修正':quantity+' 份'}</strong></div><div><span>认购金额</span><strong>{quantityProblem?'—':priceU(amount)}</strong></div></div><p>订单会关联当前项目版本；创建时将再次检查剩余容量。</p><div className="step-actions"><a className="button button-secondary" href={detailUrl}>返回项目详情</a>{quantityProblem?<button className="button" disabled>核对法律文件 →</button>:<a className="button" href={stepUrl(1)}>核对法律文件 →</a>}</div></>}

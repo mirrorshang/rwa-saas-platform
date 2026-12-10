@@ -3,6 +3,7 @@ import type { AppState, BusinessFile } from './data.ts';
 import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
 import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
 import { advanceSandboxIssuance, resolveSandboxIssuance } from './issuerModule02.ts';
+import { equityOrderMoney } from './issuerModule03.ts';
 import { ensureProjects } from './issuerModule01.ts';
 import { distributionSafetyError } from './distributionSafety.ts';
 import { DIRECT_EQUITY_SUBTYPE, equityCapital } from './directEquity.ts';
@@ -13,6 +14,7 @@ export const JOINT_TEST_ENABLED = 'rwa-v11-joint-enabled';
 export const JOINT_TEST_PUBLICATIONS = 'rwa-v11-joint-publications';
 export const JOINT_TEST_EQUITY_ANNOUNCEMENTS = 'rwa-v11-joint-equity-announcements';
 export const JOINT_TEST_EQUITY_CAPITAL = 'rwa-v11-joint-equity-capital';
+export const JOINT_TEST_EQUITY_ORDERS = 'rwa-v11-joint-equity-orders';
 export const JOINT_TEST_APPLICATIONS = 'rwa-v11-joint-applications';
 export const JOINT_TEST_INCOME = 'rwa-v11-joint-income';
 export const JOINT_TEST_CLAIM_EVENTS = 'rwa-v11-joint-claim-events';
@@ -160,6 +162,30 @@ export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>,
     }),
   ]);
   if (storage.getItem(JOINT_TEST_EQUITY_CAPITAL) !== equityCapitalRows) storage.setItem(JOINT_TEST_EQUITY_CAPITAL, equityCapitalRows);
+  const equityOrders = JSON.stringify([
+    ...previous(JOINT_TEST_EQUITY_ORDERS).filter(row => row?.issuerId !== slug),
+    ...state.orders.flatMap(order => {
+      const offering = state.offerings.find(row => row.id === order.offeringId && row.equity);
+      const publication = state.publications.find(row => row.offeringId === offering?.id);
+      const investor = state.investors.find(row => row.id === order.investorId);
+      const accountId = investor?.requestKey?.startsWith('joint:') ? investor.requestKey.slice(6) : '';
+      if (!offering || !publication || !accountId || !order.requestKey) return [];
+      const holder = state.holders.find(row => row.orderId === order.id && row.registration === '登记有效');
+      const token = state.tokens.find(row => row.orderId === order.id && row.operation === 'Mint / 交付');
+      const money = equityOrderMoney(state, order.id)!;
+      return [{ issuerId: slug, accountId, requestId: order.requestKey,
+        localOrderId: `mock-${order.requestKey}`, offeringId: `${slug}--${offering.id}`,
+        publicationId: publication.id, units: order.requested, amountCents: Math.round(order.amount * 100),
+        payment: order.payment === '最终匹配' ? 'matched' : 'broadcast',
+        allocatedUnits: order.confirmed || 0, allocation: order.confirmed ? 'confirmed' : 'pending',
+        registration: holder ? 'confirmed' : 'pending', registeredAt: holder?.effectiveAt,
+        delivery: token ? 'confirmed' : 'pending', deliveredAt: token?.time,
+        refundDueCents: Math.round(money.refundDue * 100),
+        refund: money.refundDue ? order.refundStatus === '处理中' ? 'processing'
+          : order.refundStatus === '已核实到账' ? 'confirmed' : 'under-review' : 'none' }];
+    }),
+  ]);
+  if (storage.getItem(JOINT_TEST_EQUITY_ORDERS) !== equityOrders) storage.setItem(JOINT_TEST_EQUITY_ORDERS, equityOrders);
   const incomeRows = jointPaidIncomes(state), claimRows = jointClaimEvents(state);
   const income = JSON.stringify([...preserve(JOINT_TEST_INCOME), ...incomeRows]);
   if (storage.getItem(JOINT_TEST_INCOME) !== income) storage.setItem(JOINT_TEST_INCOME, income);

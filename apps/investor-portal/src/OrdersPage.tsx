@@ -78,7 +78,7 @@ export function TicketDetailPage({channel,id}:{channel:Channel;id:string}) {
 
 export function DemoBusinessControls({channel}:{channel:Channel}) {
   const account=activeAccount(channel);
-  const orders=ownOrders(readAllOrders(),account,channel);
+  const orders=ownOrders(readAllOrders(),account,channel).filter(order=>!order.equity);
   const tickets=ownTickets(readAllTickets(),account,channel);
   const [orderId,setOrderId]=useState(orders[0]?.id||'');
   const [orderScenario,setOrderScenario]=useState<DemoOrderScenario>('normal');

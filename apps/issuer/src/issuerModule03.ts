@@ -7,6 +7,18 @@ export type MockResult = { state: AppState; changed: boolean; error?: string };
 const unchanged = (state: AppState, error?: string): MockResult => ({ state, changed: false, error });
 const changed = (state: AppState): MockResult => ({ state, changed: true });
 
+/** Quote, matched receipt and refundable difference are separate facts. */
+export function equityOrderMoney(state: AppState, orderId: string) {
+  const order = state.orders.find(row => row.id === orderId);
+  if (!order) return undefined;
+  const received = state.payments.filter(row => row.orderId === orderId && row.status === '最终匹配')
+    .reduce((sum, row) => sum + row.received, 0);
+  const allocatedCost = order.confirmed * (order.quotedPrice ?? order.amount / order.requested);
+  const refundDue = order.confirmed ? Math.max(0, received - allocatedCost) : 0;
+  return { quoted: order.amount, received, allocatedCost, refundDue,
+    refundStatus: refundDue ? order.refundStatus || '待核实' : '无差额' };
+}
+
 export function createMockInvestor(
   state: AppState, offeringId: string, name: string, type: Investor["type"], requestKey: string,
 ): MockResult {
@@ -102,7 +114,8 @@ export function allocateMockOrder(state: AppState, orderId: string, at: string, 
   return changed({ ...state,
     allocations: [...state.allocations, { id, orderId, offeringId: order.offeringId, investorId: order.investorId,
       quantity, rights, status: "已配售", environment: "Sandbox", createdAt: at }],
-    orders: state.orders.map(row => row.id === orderId ? { ...row, confirmed: quantity, status: "待登记" } : row),
+    orders: state.orders.map(row => row.id === orderId ? { ...row, confirmed: quantity, status: "待登记",
+      refundStatus: quantity < row.requested ? "待核实" as const : undefined } : row),
   });
 }
 

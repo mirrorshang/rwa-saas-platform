@@ -72,7 +72,7 @@ import {
 } from "./issuerModule01";
 import { ACTUAL_365_FIXED, actual365MonthlyInterest } from "./actual365";
 import { advanceSandboxIssuance, checkIssuanceReadiness, readinessFingerprint, refreshSandboxSale, resolveSandboxIssuance, retryFailedSandboxIssuance, sandboxBusinessDate, submitSandboxIssuance } from "./issuerModule02";
-import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from "./issuerModule03";
+import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, equityOrderMoney, recordMockPayment, registerMockHolder } from "./issuerModule03";
 import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, fundClaimBatch, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
 import { canonicalTokenMapping, isValidIsoDate, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
@@ -84,7 +84,7 @@ import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11Publish
 import { authorizedPublicFile } from "./v11Disclosure";
 import { assetCurrencies, formatResidentialMoney, normalizedResidentialDetails, residentialMoneyIssue } from "./assetMoney";
 import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
-import { syncJointOrders } from "./jointOrderSync";
+import { confirmJointEquityPayment, syncJointOrders } from "./jointOrderSync";
 import { submitKybApplication } from "./issuerKyb";
 import { QuickTestAssistant } from "./QuickTestAssistant";
 import { activeDemoIssuer, IssuerDemoAccess, leaveDemoIssuer } from "./IssuerDemoAccess";
@@ -5629,10 +5629,12 @@ function DrawerPanel({
                 <D label="认购金额" value={formatU(order.amount)} />
                 {state.offerings.find(row => row.id === order.offeringId)?.equity && <>
                   <D label="实际配售股数" value={state.allocations.find(row => row.orderId === order.id)?.rights.toLocaleString() || "待确认"} />
-                  <D label="已付 / 应退差额" value={`${formatU(order.amount)} / ${formatU(order.confirmed ? order.amount - order.confirmed * (order.quotedPrice || order.amount / order.requested) : 0)}`} />
-                  <D label="退款状态" value={order.confirmed && order.confirmed < order.requested ? "待核实原退款" : "无差额"} />
+                  <D label="实际已收" value={formatU(equityOrderMoney(state, order.id)?.received || 0)} />
+                  <D label="应退差额" value={formatU(equityOrderMoney(state, order.id)?.refundDue || 0)} />
+                  <D label="退款状态" value={equityOrderMoney(state, order.id)?.refundStatus || "无差额"} />
                 </>}
               </div>
+              {state.offerings.find(row => row.id === order.offeringId)?.equity && <EquityOrderActions state={state} setState={setState} orderId={order.id} toast={toast} />}
               <div className="event-flow">
                 {[
                   ["订单", "已提交"],
@@ -7596,6 +7598,39 @@ function UpdateEquityCapital({ state, setState, close, toast, assetId }: {
     }} /><small>{evidence?.name || "未选择文件"} · {evidence?.status || "待上传"}</small></label>
     <Button onClick={save}>保存股本新版本</Button>
   </div>;
+}
+
+function EquityOrderActions({ state, setState, orderId, toast }: {
+  state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>;
+  orderId: string; toast: (message: string) => void;
+}) {
+  const order = state.orders.find(row => row.id === orderId);
+  const [units, setUnits] = useState(() => String(order?.requested || ""));
+  if (!order) return null;
+  const joint = state.investors.find(row => row.id === order.investorId)?.requestKey?.startsWith('joint:');
+  if (!joint) return null;
+  const run = (label: string, action: (current: AppState) => { state: AppState; changed: boolean; error?: string }) => {
+    setState(current => {
+      const result = action(current);
+      queueMicrotask(() => toast(result.error || (result.changed ? `${label}已记录` : `${label}已有记录，未重复执行`)));
+      return result.state;
+    });
+  };
+  const paymentMatched = order.payment === '最终匹配';
+  const allocated = state.allocations.some(row => row.orderId === orderId);
+  const registered = state.holders.some(row => row.orderId === orderId && row.registration === '登记有效');
+  const delivered = state.tokens.some(row => row.orderId === orderId && row.operation === 'Mint / 交付');
+  return <Section title="普通股 Sandbox 履约确认">
+    <p className="body-copy">投资者仅提交认购和 Mock 付款；实际配售、登记与 Token 交付以本页 Issuer 记录为准。</p>
+    <div className="control-row">
+      <Button disabled={paymentMatched} onClick={() => run('Mock 付款确认', current => confirmJointEquityPayment(current, localStorage, orderId, new Date().toISOString()))}>确认 Mock 付款</Button>
+      <label className="field"><span>实际配售份额（认购 {order.requested}）</span><input type="number" min={1} max={order.requested} step={1} value={units} onChange={event => setUnits(event.target.value)} disabled={allocated} /></label>
+      <Button disabled={!paymentMatched || allocated || !Number.isSafeInteger(Number(units)) || Number(units) < 1 || Number(units) > order.requested}
+        onClick={() => run('实际配售', current => allocateMockOrder(current, orderId, `${current.sandboxClock}T09:00:00+08:00`, Number(units)))}>确认实际配售</Button>
+      <Button disabled={!allocated || registered} onClick={() => run('股东登记', current => registerMockHolder(current, orderId, `${current.sandboxClock}T12:00:00+08:00`))}>确认股东登记</Button>
+      <Button disabled={!registered || delivered} onClick={() => run('Token 交付', current => deliverMockTokens(current, orderId, `${current.sandboxClock}T13:00:00+08:00`))}>确认 Token 交付</Button>
+    </div>
+  </Section>;
 }
 
 function CreateEquityDividend({ state, setState, close, toast, preferredAssetId }: {

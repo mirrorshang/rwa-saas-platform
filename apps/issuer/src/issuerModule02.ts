@@ -75,8 +75,8 @@ export function checkIssuanceReadiness(state: AppState, id: string, checkedAt: s
       !off?.start || !off?.end || off.start >= off.end || Number.isNaN(Date.parse(off.start)) || Number.isNaN(Date.parse(off.end)) ? "认购时间窗口无效" : "",
       asset?.subtype === DIRECT_EQUITY_SUBTYPE && !off?.equity ? "直接普通股缺少交易方式与股份授权" : "",
       off?.equity ? equityOfferingMissing(state, off).join("；") : "",
-      off?.equity && (!snap || snap.equityCapitalBeforeShares !== equityCapital(state, off.assetId, dateOnly(checkedAt))?.issued
-        || snap.equityRegisteredBeforeShares !== equityCapital(state, off.assetId, dateOnly(checkedAt))?.registered) ? "股本或已登记股份与确认快照不一致" : "",
+      off?.equity && (!snap || snap.equityCapitalBeforeShares !== equityCapital(state, off.assetId, state.sandboxClock)?.issued
+        || snap.equityRegisteredBeforeShares !== equityCapital(state, off.assetId, state.sandboxClock)?.registered) ? "股本或已登记股份与确认快照不一致" : "",
       !snap || !off || JSON.stringify(snap.offeringTerms) !== JSON.stringify({ equity: off.equity, name: off.name, round: off.round, tokens: off.tokens, price: off.price, start: off.start, end: off.end, summary: off.summary, riskDisclosure: off.riskDisclosure, minimum: off.minimum }) ? "Offering 条款与固定版本不一致" : "",
     ].filter(Boolean), "assets"),
     group(5, "企业钱包、网络与收款配置", [

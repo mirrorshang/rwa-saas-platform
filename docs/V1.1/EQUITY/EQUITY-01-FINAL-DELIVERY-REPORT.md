@@ -1,6 +1,12 @@
 # V1.1-EQUITY-01 普通股交付核对记录
 
-**状态：前端与产品交付候选；人工验收仍有 PARTIAL 项，main 合并未获批准。** 核对日期：2026-12-10。依据 `docs/PRODUCT/DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md` 和 `docs/PRODUCT/V1.1-DIRECT-EQUITY-UI-READY-PRD.md`；冻结范围未变。独立工作树分支 `feat/v1.1-direct-equity-completion` 已基于最新 `origin/main` 的 `6e8113a924d8d74b4bbbe3f08d6be5f2ff434abf` 形成 PR 候选。按本轮用户指示，本阶段优先交付产品、字段、前端功能与逻辑；服务端由后续工程师接入，未完成的页面负例及尺寸验收留待用户人工测试，不将其标为 PASS。
+**状态：前端与产品交付候选；人工验收仍有 PARTIAL 项，main 合并未获批准。** 核对日期：2026-12-10。依据 `docs/PRODUCT/DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md` 和 `docs/PRODUCT/V1.1-DIRECT-EQUITY-UI-READY-PRD.md`；冻结范围未变。独立工作树分支 `feat/v1.1-direct-equity-completion` 的共同基点为 `6e8113a924d8d74b4bbbe3f08d6be5f2ff434abf`；最新 `origin/main` 为 `59cb2a01ee777ee8e663d78598e96f58ad009faf`。按本轮用户指示，本阶段优先交付产品、字段、前端功能与逻辑；服务端由后续工程师接入，未完成的页面负例及尺寸验收留待用户人工测试，不将其标为 PASS。
+
+## 补丁同步与审查状态（2026-12-10）
+
+- `467d7313e8a04849879e4e78291266386a743eaf` 的实际变更为 20 个项目文本文件。已检查新增行中的密钥、凭证、访问令牌、私钥、真实个人身份与联系方式等常见敏感信息模式，未发现命中；工作树干净。正常 Git 推送成功，远端 PR #37 HEAD 与本地提交 SHA 完全一致，`git diff --exit-code HEAD origin/feat/v1.1-direct-equity-completion` 通过。
+- 最新 `main` 中的人工 BUG 台账与 V1.5 需求更新分别位于 `docs/BUG-TRACKING/` 和 `docs/ROADMAP/V1.5/`；本 PR 自共同基点以来未改动这些路径。`main` 未合并或改写，PR 保持 Open／Ready for review／Unmerged。
+- GitHub Actions 在补丁 HEAD 上的 `Issuer V1.1 checks` 为 completed／success。该 CI 不能证明下表所有人工验收项通过；ChatGPT 定向独立审核与产品负责人最终合并批准仍待完成。
 
 ## 变更文件
 
@@ -69,4 +75,4 @@
 
 ## 发布门槛
 
-按用户最新交付顺序，保留上表 PARTIAL 项供后续人工验收及修复；本阶段以前端字段、功能、逻辑、现有自动测试、TypeScript、Build 和 `git diff --check` 作为 PR 候选依据。提交并创建 Ready for review／Open／Unmerged 的 PR，接受 ChatGPT 独立 GitHub 审核。**产品负责人明确批准且审核通过后才能合并 main**，再记录远端 HEAD 和合并后回归。当前不可宣称正式上线或将 GOAL 标记 COMPLETE。
+按用户最新交付顺序，保留上表 PARTIAL 项供后续人工验收及修复；本阶段以前端字段、功能、逻辑、现有自动测试、TypeScript、Build 和 `git diff --check` 作为 PR 候选依据。PR #37 已保持 Ready for review／Open／Unmerged，等待 ChatGPT 定向独立审核。**产品负责人明确批准且审核通过后才能合并 main**，再记录合并后回归。当前不可宣称正式上线或将 GOAL 标记 COMPLETE。

@@ -90,17 +90,21 @@
 
 - Payment：`payment_status`、`escrow_status`、`payment_tx_hash`、`escrow_contract`、`escrowed_amount_minor`。
 - Registration：`registration_status`、`registration_id`、`registration_type`、`effective_at`。
-- Delivery/Release：`delivery_release_status`、`delivery_release_intent_id`、`mint_tx_hash`、`release_tx_hash`（同一交易时 Hash 相同）、`mint_log_index`、`release_log_index`。
-- WalletTransaction：`subscription_proceeds_auto_receipt`，关联原 Order、Payment、Offering 及 FundsReleased Log。
+- Delivery/Release：`delivery_release_status`、`delivery_release_intent_id`、`mint_tx_hash`、`release_tx_hash`（同一交易时 Hash 相同）、`mint_log_index`、`token_transfer_log_index`、`funds_released_event_log_index`（仅当合约 ABI 存在独立业务事件时提供）。
+- WalletTransaction：`subscription_proceeds_auto_receipt`，必须关联实际 USDT Transfer Log、原 Order、Payment、Offering 及企业收款钱包；FundsReleased 业务事件（若存在）只作额外关联证据。
+- RefundIntent：`refund_intent_id`、`original_payment_id`、`order_id`、`recipient`、`amount_minor`、`authorization_ref`、`idempotency_key`、`status`。
+- RefundObservation：`refund_observation_id`、`refund_intent_id`、`attempt_number`、`transaction_hash`、`transfer_log_index`（观察到实际 Transfer 前可空）、`token_address`、`from`、`to`、`amount_minor`、`observed_block`、`confirmations`、`finality`、`status`、`observed_at`、`confirmed_at`。
 - Reconciliation：`last_scanned_block`、`last_synced_at`、`sync_status`、`last_error`。
 
 ### 6.3 退款与幂等
 
-- 退款只由平台授权退款服务发起，默认返回原付款地址，并引用原 PaymentIntent/PaymentObservation。
+- 退款只由平台授权退款服务发起，默认退回原付款地址，并引用原 PaymentIntent/PaymentObservation；Issuer 无发起、审批、修改或重试权限。
+- RefundIntent 表示一笔业务退款；每次链上提交尝试均建立独立 RefundObservation，使用 `attemptNumber` 顺序关联。同一 RefundIntent 可有多条尝试记录，但只有前一次明确 Reverted/Failed 且平台授权服务重新授权后才可创建下一次尝试。
+- RefundObservation 的退款成功必须同时核对实际 USDT Transfer：Token 合约正确、`from` 为授权退款来源、`to` 为原付款地址、金额与授权金额一致并达到最终性。若合约另发独立退款业务事件则单独留证，不替代 Transfer；无 Transfer Log 的失败/回滚尝试不得累计退款金额。
 - 未形成有效登记且满足取消条件时，可按授权规则从托管合约退款；登记已生效但 Mint/Release 失败时先保留登记和托管资金并恢复交付，除非登记已依法/按授权撤销。
 - 部分配售的未配售差额不转入企业钱包，按授权退款路径单独处理。
-- 事件唯一键：`chainId + txHash + logIndex`；DeliveryReleaseIntent 和 RefundIntent 均须有唯一幂等键及原请求引用。
-- Unknown 查询原交易，不得盲目新建 Mint、Release 或 Refund 操作。
+- 事件唯一键：`chainId + txHash + logIndex`；DeliveryReleaseIntent、RefundIntent 和每次退款尝试均须有唯一幂等键/尝试序号及原请求引用。
+- Unknown 查询原交易/原尝试，不得盲目新建 Mint、Release、RefundIntent 或退款交易。
 
 ### 6.4 旧结算接口兼容
 

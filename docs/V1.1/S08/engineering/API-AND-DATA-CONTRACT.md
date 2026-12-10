@@ -82,7 +82,7 @@
 | 完成 Allocation/Registration | 订单/登记服务 | 有效配售及登记先于 Mint/Release；登记引用和类型必须可追溯。 |
 | 创建 DeliveryReleaseIntent | 内部授权交付服务 | 仅登记有效后调用；固定 Token 接收地址、数量、释放金额和企业钱包快照；Issuer 前端无此写入口。 |
 | 执行 `mintAndRelease` | 受授权 ChainAdapter/Signer | 同一链上交易调用 Token Mint 并从托管合约转 USDT 至企业钱包；任一失败整笔回滚。 |
-| 同步交付事件 | ChainAdapter/定时核验 | 读取同一 TX 的 Mint 与实际 USDT Transfer Log；若合约 ABI 另有 FundsReleased 业务事件则一并关联。核验 Transfer 的 Token、from、to、金额和最终性后更新 Order、Token 和 WalletTransaction。 |
+| 同步交付事件 | ChainAdapter/定时核验 | 读取同一 TX 的 Mint 与实际 USDT Transfer Log；若合约 ABI 另有 FundsReleased 业务事件则一并关联。核验 Transfer 的 Token、`from`（Offering 专属支付/托管合约地址）、`to`（OfferingWalletSnapshot 固定企业收款钱包地址）、金额和最终性后更新 Order、Token 和 WalletTransaction。 |
 | 查看付款/到账 | Issuer 只读 API | 返回托管金额、企业实际到账金额、原交易和最后同步时间；不得提供领取、划拨或确认到账操作。 |
 | 查看退款 | Issuer 只读 API | 返回平台授权退款结果；Issuer 不发起、不批准、不修改、不重试。 |
 

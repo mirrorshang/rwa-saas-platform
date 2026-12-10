@@ -5,8 +5,9 @@
 ```text
 Tenant → KYB → Asset/AssetVersion → Instrument/InstrumentVersion
        → Offering/OfferingSnapshot → IssuanceTask → PublicationSnapshot
-       → Listing → InvestorAccount/KYC/Wallet → Order/Payment
-       → Allocation/Registration/TokenDelivery → HoldingSnapshot
+       → Listing → InvestorAccount/KYC/Wallet → Order/PaymentIntent/EscrowObservation
+       → Allocation/Registration → DeliveryReleaseIntent(Mint + FundsReleased)
+       → WalletTransaction/Reconciliation → HoldingSnapshot
        → IncomeBatch/PrincipalBatch → Claim → Message/Ticket
 ```
 
@@ -24,8 +25,11 @@ Tenant → KYB → Asset/AssetVersion → Instrument/InstrumentVersion
 | 账户/KYC | `AccountRecord` | InvestorAccount、KYCApplication、KYCResult | 渠道/统一账户隔离 |
 | 钱包 | `MpcStatus`、钱包选择 | Wallet、WalletVerification、WalletBinding | 钱包归属、验证和权限 |
 | 认购 | `MockOrder` | Order、Quote、DocumentAcknowledgement | 价格版本、文件版本和幂等 |
-| 支付 | `MockPayment` | PaymentIntent、PaymentObservation、Reconciliation | 外部引用、金额和状态 |
-| 配售/登记 | `allocation` 等 | Allocation、Registration、TokenDelivery | 事务一致性和顺序 |
+| 支付/托管 | `MockPayment` | PaymentIntent、PaymentObservation、EscrowRecord、ChainEvent | 付款进入支付合约托管、订单匹配及链上最终性 |
+| 配售/登记 | `allocation` 等 | Allocation、Registration | 有效配售与登记先于 Mint；登记类型/权威来源可追溯 |
+| Mint/资金释放 | `TokenDelivery`、`MockPayment` | DeliveryReleaseIntent、MintEvent、FundsReleasedEvent | 同一链上交易原子 Mint + 企业钱包自动收款；事件分别记录不重复计账 |
+| 企业钱包收款 | 钱包交易记录 | WalletTransaction、ChainEvent、ReconciliationCheckpoint | 只依据企业钱包实际 Transfer 事件确认到账；定时核验补同步 |
+| 退款 | `refund` 状态 | RefundIntent、RefundObservation | 平台授权服务处理，Issuer 只读查看，默认退回原付款地址 |
 | 持仓 | `Holding` | Holding、HoldingSnapshot | 当前持仓与历史快照分离 |
 | 收益/本金 | `MockDistribution` | IncomeBatch、PrincipalBatch、Entitlement | Record Date、备付和金额 |
 | Claim | `joint claim events` | ClaimRequest、ClaimAttempt、ClaimResult | 原批次、原订单和幂等 |

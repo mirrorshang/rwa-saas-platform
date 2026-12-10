@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { activeAccount } from './account.ts';
 import { offerings } from './data.ts';
 import { basePath, type Channel } from './domain.ts';
-import { allowedContentOfferings, announcements, messageReadKey, messagesFor } from './investorContent.ts';
+import { allowedContentOfferings, messageReadKey, messagesFor } from './investorContent.ts';
+import { readEquityAnnouncements, visibleEquityAnnouncements } from './equityAnnouncements.ts';
 import { FILE_UNAVAILABLE, loadAuthorizedFile } from './authorizedFile.ts';
 import { readAllDistributions } from './postInvestment.ts';
 import { readAllOrders } from './subscription.ts';
@@ -23,14 +24,16 @@ const messageUrl = (channel:Channel,id:string) => basePath(channel)+'/messages/'
 export function MessagesPage({channel,noListings=false}:{channel:Channel;noListings?:boolean}) {
   const root=basePath(channel),account=activeAccount(channel),orders=readAllOrders();
   const visible=allowedContentOfferings(offerings,channel,account,orders,noListings);
-  const messages=messagesFor(channel,account,orders,readAllTickets(),readAllDistributions(),visible,Date.now());
+  const notices=visibleEquityAnnouncements(readEquityAnnouncements(localStorage,window.location.hostname),offerings,channel,account,orders,noListings);
+  const messages=messagesFor(channel,account,orders,readAllTickets(),readAllDistributions(),visible,Date.now(),notices);
   return <main className="container inner-page"><div className="page-head"><div><p className="eyebrow">MESSAGES</p><h1>消息与通知</h1><p>订单、工单、收益及项目资料更新按当前账户和渠道显示。</p></div></div>{!account?<div className="empty"><h2>请登录查看消息</h2><a className="button" href={root+'/account?from='+encodeURIComponent(root+'/messages')}>前往登录</a></div>:messages.length?<div className="record-list message-list">{messages.map(item=>{const read=localStorage.getItem(messageReadKey(channel,account,item.id))==='yes';return <article className="content-panel" key={item.id}><div><p className="eyebrow">{item.category} · {read?'已读':'未读'}</p><h2>{publicText(item.title)}</h2><p>{publicText(item.summary)}</p><small>{offeringTitle(item.offeringId)} · 更新于 {date(item.updatedAt)}</small></div><a className="text-link" href={messageUrl(channel,item.id)}>查看消息 →</a></article>})}</div>:<div className="empty"><h2>暂无消息</h2><p>当前账户尚无订单、工单或可见项目资料更新。</p></div>}<div className="notice"><span>!</span>已读标记只影响消息展示，不构成电子签署、法定送达或原业务状态变更。</div></main>;
 }
 
 export function MessageDetailPage({channel,id,noListings=false}:{channel:Channel;id:string;noListings?:boolean}) {
   const root=basePath(channel),account=activeAccount(channel),orders=readAllOrders();
   const visible=allowedContentOfferings(offerings,channel,account,orders,noListings);
-  const item=messagesFor(channel,account,orders,readAllTickets(),readAllDistributions(),visible,Date.now()).find(message=>message.id===id);
+  const notices=visibleEquityAnnouncements(readEquityAnnouncements(localStorage,window.location.hostname),offerings,channel,account,orders,noListings);
+  const item=messagesFor(channel,account,orders,readAllTickets(),readAllDistributions(),visible,Date.now(),notices).find(message=>message.id===id);
   const [read,setRead]=useState(account?localStorage.getItem(messageReadKey(channel,account,id))==='yes':false);
   if(!account) return <main className="container inner-page"><div className="empty"><h1>请登录查看消息</h1><a className="button" href={root+'/account?from='+encodeURIComponent(messageUrl(channel,id))}>前往登录</a></div></main>;
   if(!item) return <main className="container inner-page"><div className="empty"><h1>消息不可访问</h1><p>该消息不存在，或当前账户无权查看。</p><a className="button button-secondary" href={root+'/messages'}>返回消息列表</a></div></main>;
@@ -42,8 +45,9 @@ export function DisclosuresPage({channel,noListings=false}:{channel:Channel;noLi
   const root=basePath(channel),account=activeAccount(channel);
   const visible=allowedContentOfferings(offerings,channel,account,readAllOrders(),noListings);
   const published=visible.filter(item=>!!item.sourcePublicationId);
+  const notices=visibleEquityAnnouncements(readEquityAnnouncements(localStorage,window.location.hostname),offerings,channel,account,readAllOrders(),noListings);
   const files=published.flatMap(offering=>offering.documents.map((document,index)=>({offering,document,index})));
-  return <main className="container inner-page"><div className="page-head"><div><p className="eyebrow">DISCLOSURES</p><h1>公告与披露文件</h1><p>仅展示有发布来源的公开资料；文件名称与版本不等于文件原件。</p></div></div><section className="content-panel"><h2>项目公告</h2><p>当前暂无已发布公告。</p></section><section className="content-panel"><h2>法律与风险文件</h2>{files.length?<div className="disclosure-list">{files.map(({offering,document,index})=><div key={offering.id+':'+index}><div><strong>{offering.title} · {publicDocumentName(document)}</strong><small>{publicText(document.version)} · {demoHostEnabled() ? '可查看演示摘要；正式原件未提供' : FILE_UNAVAILABLE}</small></div><a className="text-link" href={docUrl(channel,offering.id,index)}>{demoHostEnabled() ? '查看演示摘要 →' : '查看文件信息 →'}</a></div>)}</div>:<p>当前暂无可访问的已发布文件信息。正式文件原件尚未提供。</p>}</section><div className="notice"><span>!</span>文件须经原发布版本与访问权限核验后方可查看或下载；阅读不构成有效签署。</div><a className="text-link" href={root+'/opportunities'}>返回投资机会 →</a></main>;
+  return <main className="container inner-page"><div className="page-head"><div><p className="eyebrow">DISCLOSURES</p><h1>公告与披露文件</h1><p>仅展示有发布来源的授权资料；文件名称与版本不等于文件原件。</p></div></div><section className="content-panel"><h2>项目公告</h2>{notices.length?<div className="disclosure-list">{notices.map(notice=><div key={notice.id}><div><strong>{publicText(notice.title)}</strong><small>{notice.type} · {notice.audience==='registered'?'已登记股东':'公开'} · {date(notice.publishedAt)}</small></div><a className="text-link" href={root+'/disclosures/announcement/'+encodeURIComponent(notice.id)}>查看公告 →</a></div>)}</div>:<p>当前暂无可访问的已发布公告。</p>}</section><section className="content-panel"><h2>法律与风险文件</h2>{files.length?<div className="disclosure-list">{files.map(({offering,document,index})=><div key={offering.id+':'+index}><div><strong>{offering.title} · {publicDocumentName(document)}</strong><small>{publicText(document.version)} · {demoHostEnabled() ? '可查看演示摘要；正式原件未提供' : FILE_UNAVAILABLE}</small></div><a className="text-link" href={docUrl(channel,offering.id,index)}>{demoHostEnabled() ? '查看演示摘要 →' : '查看文件信息 →'}</a></div>)}</div>:<p>当前暂无可访问的已发布文件信息。正式文件原件尚未提供。</p>}</section><div className="notice"><span>!</span>文件须经原发布版本与访问权限核验后方可查看或下载；阅读不构成有效签署。</div><a className="text-link" href={root+'/opportunities'}>返回投资机会 →</a></main>;
 }
 
 export function DisclosureDocumentPage({channel,offeringId,index,noListings=false}:{channel:Channel;offeringId:string;index:number;noListings?:boolean}) {
@@ -61,7 +65,7 @@ export function DisclosureDocumentPage({channel,offeringId,index,noListings=fals
 
 export function AnnouncementDetailPage({channel,id,noListings=false}:{channel:Channel;id:string;noListings?:boolean}) {
   const root=basePath(channel),account=activeAccount(channel),visible=allowedContentOfferings(offerings,channel,account,readAllOrders(),noListings);
-  const notice=announcements.find(item=>item.id===id&&visible.some(offering=>offering.id===item.offeringId&&offering.sourcePublicationId));
+  const notice=visibleEquityAnnouncements(readEquityAnnouncements(localStorage,window.location.hostname),offerings,channel,account,readAllOrders(),noListings).find(item=>item.id===id);
   if(!notice) return <main className="container inner-page"><div className="empty"><h1>公告不可访问</h1><p>公告不存在，或当前渠道无权查看。</p><a className="button button-secondary" href={root+'/disclosures'}>返回公告与披露</a></div></main>;
-  return <main className="container inner-page"><div className="breadcrumb"><a href={root+'/disclosures'}>公告与披露</a><span>/</span><span>公告详情</span></div><section className="content-panel disclosure-detail"><p className="eyebrow">ANNOUNCEMENT</p><h1>{publicText(notice.title)}</h1><p>项目 {offeringTitle(notice.offeringId)} · {publicText(notice.version)} · 发布 {notice.publishedAt}</p><p>{publicText(notice.content)}</p><div className="notice"><span>!</span>公告以已发布内容为准；版本更新不会覆盖历史文件。</div></section></main>;
+  return <main className="container inner-page"><div className="breadcrumb"><a href={root+'/disclosures'}>公告与披露</a><span>/</span><span>公告详情</span></div><section className="content-panel disclosure-detail"><p className="eyebrow">{notice.type} · {notice.audience==='registered'?'已登记股东':'公开'}</p><h1>{publicText(notice.title)}</h1><p>版本 {notice.version} · 发布 {date(notice.publishedAt)}</p><p>{publicText(notice.body)}</p>{notice.meetingAt&&<div className="info-grid"><div><small>会议时间</small><strong>{notice.meetingAt} {notice.meetingTimezone}</strong></div><div><small>地点或外部方式</small><strong>{notice.meetingAccess}</strong></div><div><small>议案摘要</small><strong>{notice.agenda}</strong></div><div><small>外部投票及资格指引</small><strong>{notice.votingGuidance}</strong></div></div>}{notice.attachment&&<p>关联依据：{notice.attachment.name} · v{notice.attachment.version||1}（原件访问须另行核验）</p>}<div className="notice"><span>!</span>公告以已发布内容为准；已读不构成法定送达，投票在平台外按公告指引进行。</div></section></main>;
 }

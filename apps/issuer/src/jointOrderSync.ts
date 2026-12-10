@@ -1,8 +1,28 @@
 import type { AppState } from './data.ts';
 import { allocateMockOrder, approveMockInvestorKyc, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from './issuerModule03.ts';
 
-type LocalOrder = { id: string; requestId: string; accountId: string; channelPath: string; offeringId: string; sourcePublicationId?: string; units: number; priceCents: number; amountCents: number; createdAt: string; payment: string; paymentReference?: string; allocation: string; registration: string; delivery: string };
+type LocalOrder = { id: string; requestId: string; accountId: string; channelPath: string; offeringId: string; sourcePublicationId?: string; units: number; allocatedUnits?: number; refundDueCents?: number; priceCents: number; amountCents: number; createdAt: string; registeredAt?: string; payment: string; paymentReference?: string; allocation: string; registration: string; delivery: string };
 type LocalAccount = { id: string; email: string; kyc: string };
+
+/** The investor submits a Mock payment reference; Issuer explicitly confirms it. */
+export function confirmJointEquityPayment(state: AppState, storage: Pick<Storage, 'getItem'>, orderId: string, at: string) {
+  const issuerOrder = state.orders.find(row => row.id === orderId);
+  const offering = state.offerings.find(row => row.id === issuerOrder?.offeringId && row.equity);
+  const investor = state.investors.find(row => row.id === issuerOrder?.investorId);
+  const accountId = investor?.requestKey?.startsWith('joint:') ? investor.requestKey.slice(6) : '';
+  const localId = issuerOrder?.requestKey ? `mock-${issuerOrder.requestKey}` : '';
+  let local: LocalOrder | null;
+  try { local = JSON.parse(storage.getItem(`rwa-mock-order:${encodeURIComponent(localId)}`) || 'null'); } catch { local = null; }
+  const publication = state.publications.find(row => row.offeringId === offering?.id);
+  if (!issuerOrder || !offering || !accountId || !local || !publication
+    || local.id !== localId || local.requestId !== issuerOrder.requestKey || local.accountId !== accountId
+    || local.sourcePublicationId !== publication.id || local.units !== issuerOrder.requested
+    || local.amountCents !== Math.round(issuerOrder.amount * 100)
+    || local.payment !== 'matched' || local.paymentReference !== `Mock-TX-${local.requestId}`
+    || storage.getItem(`rwa-demo-charge:${encodeURIComponent(localId)}`) !== accountId)
+    return { state, changed: false, error: '缺少可核对的原 Mock 付款记录' };
+  return recordMockPayment(state, orderId, local.paymentReference, 'success', at);
+}
 
 /** Only imports V/M actions through Issuer's existing guarded transitions. Invalid local records are ignored. */
 export function syncJointOrders(state: AppState, storage: Pick<Storage, 'length' | 'key' | 'getItem'>): AppState {
@@ -42,13 +62,16 @@ export function syncJointOrders(state: AppState, storage: Pick<Storage, 'length'
     current = created.state;
     const issuerOrder = current.orders.find(row => row.requestKey === order.requestId);
     if (!issuerOrder || issuerOrder.offeringId !== offering.id || issuerOrder.investorId !== investor.id || issuerOrder.requested !== order.units) continue;
-    if (['matched', 'failed', 'unknown'].includes(order.payment) && order.paymentReference) {
+    if (!offering.equity && ['matched', 'failed', 'unknown'].includes(order.payment) && order.paymentReference) {
       const outcome = order.payment === 'matched' ? 'success' : order.payment === 'failed' ? 'failed' : 'unknown';
       current = recordMockPayment(current, issuerOrder.id, order.paymentReference, outcome, order.createdAt).state;
     }
-    if (order.allocation === 'confirmed') current = allocateMockOrder(current, issuerOrder.id, order.createdAt).state;
-    if (order.registration === 'confirmed') current = registerMockHolder(current, issuerOrder.id, order.createdAt).state;
-    if (order.delivery === 'confirmed') current = deliverMockTokens(current, issuerOrder.id, order.createdAt).state;
+    const registeredAt = order.registeredAt && Number.isFinite(Date.parse(order.registeredAt)) ? order.registeredAt : order.createdAt;
+    const allocationAt = Date.parse(registeredAt) < Date.parse(order.createdAt) ? registeredAt : order.createdAt;
+    const deliveryAt = Date.parse(registeredAt) > Date.parse(order.createdAt) ? registeredAt : order.createdAt;
+    if (!offering.equity && order.allocation === 'confirmed') current = allocateMockOrder(current, issuerOrder.id, allocationAt, order.allocatedUnits).state;
+    if (!offering.equity && order.registration === 'confirmed') current = registerMockHolder(current, issuerOrder.id, registeredAt).state;
+    if (!offering.equity && order.delivery === 'confirmed') current = deliverMockTokens(current, issuerOrder.id, deliveryAt).state;
   }
   return current;
 }

@@ -23,6 +23,22 @@ function publishedFixture() {
   return refreshSandboxSale(state, "2026-12-15");
 }
 
+test('partial allocation registers and delivers only actual units', () => {
+  let state = publishedFixture();
+  state = createMockInvestor(state, 'OFF-3001', 'Partial buyer', '自然人', 'partial-buyer').state;
+  state = approveMockInvestorKyc(state, 'INV-3001').state;
+  state = createMockOrder(state, 'OFF-3001', 'INV-3001', 10000, 'partial-order', '2026-12-15').state;
+  state = recordMockPayment(state, 'ORD-3001', 'partial-payment', 'success', '2026-12-15').state;
+  state = allocateMockOrder(state, 'ORD-3001', '2026-12-15', 6000).state;
+  assert.equal(state.orders[0].confirmed, 6000);
+  assert.equal(state.allocations[0].rights, 6000);
+  state = registerMockHolder(state, 'ORD-3001', '2026-12-16T00:00:00Z').state;
+  state = deliverMockTokens(state, 'ORD-3001', '2026-12-16T01:00:00Z').state;
+  assert.equal(state.holders[0].rights, 6000);
+  assert.equal(state.tokens[0].amount, 6000);
+  assert.deepEqual(validateIssuerState(state), []);
+});
+
 test("Sandbox 投资者、KYC 和订单逐步生成，报价和容量固定", () => {
   let state = publishedFixture();
   assert.equal(createMockOrder(state, "OFF-3001", "INV-3001", 12500, "o1", "2026-12-15").changed, false);

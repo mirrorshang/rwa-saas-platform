@@ -14,7 +14,7 @@ import { DemoBusinessControls, InvestmentsPage, OrderDetailPage, SupportPage, Ti
 import { DemoDistributionControls, DistributionDetailPage, HoldingDetailPage } from './PostInvestmentPage';
 import { QuickTestAssistant } from './QuickTestAssistant';
 import { JOINT_TEST_CLAIM_EVENTS, loadJointClaimEvents } from './jointIncome';
-import { creditDemoWallet } from './demoBalance';
+import { creditDemoWallet, creditDemoWalletMicroU } from './demoBalance';
 import { AnnouncementDetailPage, DisclosureDocumentPage, DisclosuresPage, MessageDetailPage, MessagesPage } from './InvestorContentPage';
 import heroImage from './assets/dev01r-hero.png';
 import residenceImage from './assets/dev01r-residence.png';
@@ -61,6 +61,7 @@ function Notice({ children }: { children: React.ReactNode }) { return <div class
 function Status({ value }: { value: string }) { return <span className={'status status-' + (value === '认购中' ? 'open' : 'closed')}>{value}</span>; }
 function AssetVisual({ o, large = false }: { o: Offering; large?: boolean }) {
   const template = o.listing === 'pending' && !o.sourcePublicationId;
+  if (o.equity) return <div className={'asset-visual equity-asset-visual' + (large ? ' asset-visual-large' : '')}><div className="template-visual" role="img" aria-label="非上市普通股权益示意图"><b>DIRECT EQUITY</b><strong>非上市普通股</strong><small>股份权益 · 发行文件为准</small></div><span>权益示意图</span></div>;
   return <div className={'asset-visual' + (large ? ' asset-visual-large' : '')}>{template ? <div className="template-visual" role="img" aria-label={o.category + '资产类型示意，暂无项目实拍'}><b>{assetGroup(o)}</b><strong>{o.category}</strong><small>ASSET PREVIEW</small></div> : <img src={visual(o)} alt={o.category + '示意配图，非项目实拍'} />}<span>{template ? '资产类型示意' : '配图仅作示意'}</span></div>;
 }
 function Card({ c, o }: { c: Channel; o: Offering }) {
@@ -234,7 +235,7 @@ function App() {
   const ticketMatch = /^\/account\/tickets\/([^/]+)$/.exec(tail);
   const messageMatch = /^\/messages\/([^/]+)$/.exec(tail);
   const documentMatch = /^\/disclosures\/([^/]+)\/(\d+)$/.exec(tail);
-  const announcementMatch = /^\/disclosures\/announcements\/([^/]+)$/.exec(tail);
+  const announcementMatch = /^\/disclosures\/announcements?\/([^/]+)$/.exec(tail);
   const accountMatch = /^\/account(\/profile|\/kyc|\/wallets|\/security|\/tickets)?$/.exec(tail);
   const visible = publicOfferings(c);
   let content: React.ReactNode;
@@ -263,8 +264,12 @@ function App() {
 }
 function applyPaidClaimCredits() {
   for (const item of loadJointClaimEvents(localStorage, location.hostname, readAllOrders()))
-    if (item.state === 'paid' && item.accountId && typeof item.grossCents === 'number' && Number.isSafeInteger(item.grossCents))
-      creditDemoWallet(item.accountId, item.id, item.grossCents);
+    if (item.state === 'paid' && item.accountId) {
+      if (item.kind === 'dividend' && Number.isSafeInteger(item.sourceAmountMicroU) && item.sourceAmountMicroU! > 0)
+        creditDemoWalletMicroU(item.accountId, item.id, item.sourceAmountMicroU!);
+      else if (item.kind !== 'dividend' && typeof item.grossCents === 'number' && Number.isSafeInteger(item.grossCents))
+        creditDemoWallet(item.accountId, item.id, item.grossCents);
+    }
 }
 if (jointTestEnabled(localStorage, location.hostname)) {
   applyPaidClaimCredits();

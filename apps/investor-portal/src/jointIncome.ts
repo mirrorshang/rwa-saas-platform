@@ -35,14 +35,15 @@ export function loadJointClaimEvents(storage: Pick<Storage, 'getItem'>, hostname
     const historyUnavailable = item.historyUnavailable === true;
     if (!order || !publication || typeof item.id !== 'string' || typeof item.batchId !== 'string' || typeof item.holderId !== 'string'
       || item.id !== `joint-claim:${item.batchId}:${item.holderId}` || seen.has(item.id)
-      || !['participation', 'interest', 'principal'].includes(String(item.kind))
+      || !['participation', 'interest', 'principal', 'dividend'].includes(String(item.kind))
       || !['claimable', 'processing', 'unknown', 'failed', 'paid'].includes(String(item.state))
       || (historyUnavailable && (item.state === 'claimable'
         || (item.state === 'paid' && (typeof item.transactionReference !== 'string' || !item.transactionReference))))
       || (item.state !== 'claimable' && (typeof item.claimRequestId !== 'string' || !item.claimRequestId))
       || !Number.isSafeInteger(item.amountCents) || Number(item.amountCents) <= 0
       || typeof item.amountU !== 'number' || !Number.isSafeInteger(Math.round(item.amountU * 1e6))
-      || Math.round(item.amountU * 100) !== item.amountCents
+      || (item.kind === 'dividend' ? Math.max(1, Math.round(item.amountU * 100)) !== item.amountCents
+        : Math.round(item.amountU * 100) !== item.amountCents)
       || (principal && !historyUnavailable && (typeof item.principalBasisId !== 'string' || !item.principalBasisId
         || typeof item.holderSnapshotId !== 'string' || !item.holderSnapshotId
         || typeof item.principalBasisU !== 'number' || item.principalBasisU < item.amountU))
@@ -53,12 +54,14 @@ export function loadJointClaimEvents(storage: Pick<Storage, 'getItem'>, hostname
       offeringId: order.offeringId, issuerId: order.issuerId, kind: item.kind, state: item.state, method: 'claim',
       period: typeof item.period === 'string' ? item.period : '待核实',
       recordDate: typeof item.recordDate === 'string' ? item.recordDate : undefined,
+      dueDate: typeof item.dueDate === 'string' ? item.dueDate : undefined,
       grossCents: item.amountCents, deductionsCents: 0, sourceAmountMicroU: Math.round(item.amountU * 1e6),
       sourceBatchId: item.batchId, sourceHolderId: item.holderId, sourcePublicationId: item.publicationId,
       sourcePrincipalBasisMicroU: principal && !historyUnavailable ? Math.round(Number(item.principalBasisU) * 1e6) : undefined,
       principalBasisId: principal && typeof item.principalBasisId === 'string' ? item.principalBasisId : undefined,
       legalBasis: historyUnavailable ? '计算依据暂不可用，仅保留可核对的原申请与付款记录；暂不能领取。'
-        : principal ? '发行企业固定债权计划及已备付本金批次' : '发行企业已确认并备付的本地测试分配批次',
+        : principal ? '发行企业固定债权计划及已备付本金批次' : item.kind === 'dividend'
+          ? '发行企业分红决议、登记日股东快照及已备付股息批次' : '发行企业已确认并备付的本地测试分配批次',
       ...(historyUnavailable ? { historyUnavailable: true } : {}),
       requestId: typeof item.claimRequestId === 'string' ? item.claimRequestId : undefined,
       transactionReference: typeof item.transactionReference === 'string' ? item.transactionReference : undefined,

@@ -6285,7 +6285,7 @@ td small {
 .account-menu-identity small { margin-top: 4px; color: #707a8b; font-size: 11px; }
 .account-menu button { width: 100%; padding: 9px 8px; border: 0; border-radius: 6px; background: transparent; color: #343434; text-align: left; cursor: pointer; }
 .account-menu button:hover { background: #f2f3f6; }
-.topbar .crumb { min-width: 0; }
+.topbar .crumb { flex: 1; min-width: 0; white-space: nowrap; }
 .asset-check-action { margin-top: 20px; }
 .drawer.inline .detail-hero { background: #232323; }
 

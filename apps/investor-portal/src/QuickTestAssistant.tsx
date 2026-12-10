@@ -4,6 +4,7 @@ import { jointTestEnabled } from './jointTestState';
 import { activeAccount, saveAccount, withMpcResult, type KycStatus } from './account';
 import { basePath, type Channel } from './domain';
 import { demoBalanceCents, setDemoBalanceCents } from './demoBalance';
+import { clearJointDemoStorage } from '../../shared/demoReset';
 
 const DATE_KEY = 'rwa-v11-demo-business-date';
 
@@ -43,7 +44,7 @@ export function QuickTestAssistant({ channel }: { channel: Channel }) {
   };
   const reset = () => {
     if (!window.confirm('恢复演示场景？Issuer、V、M 的关联演示操作记录都将清除。')) return;
-    for (const key of Object.keys(localStorage)) if (/^(rwa-mock-|rwa-demo-balance:|rwa-demo-charge:|rwa-demo-credit:|rwa-demo-payment-outcome:|rwa-demo-claim-outcome:|rwa-v11-joint-|rwa-v11-demo-business-date)/.test(key)) localStorage.removeItem(key);
+    clearJointDemoStorage(localStorage, sessionStorage);
     localStorage.removeItem('rwa-v11-demo-issuer:cedar-demo');
     if (localStorage.getItem('rwa-v11-demo-issuer-active') === 'cedar-demo') localStorage.removeItem('rwa-issuer-state-v4');
     location.reload();

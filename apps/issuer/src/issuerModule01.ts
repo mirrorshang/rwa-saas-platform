@@ -4,6 +4,7 @@ import { ACTUAL_365_FIXED } from "./actual365.ts";
 import { v11DisclosureIssues } from "./v11Disclosure.ts";
 import { v11InstrumentMissing } from "./v11Instrument.ts";
 import { closedLoopSubtype } from "./v11AssetTemplates.ts";
+import { DIRECT_EQUITY_SUBTYPE, equityAssetMissing, equityCapital, equityCommittedUnits, equityOfferingMissing } from "./directEquity.ts";
 
 export const ISSUER_STORAGE_KEY = "rwa-issuer-state-v4";
 export const LEGACY_ISSUER_STORAGE_KEY = "rwa-issuer-state-v3";
@@ -93,6 +94,7 @@ export function validateIssuerState(state: AppState): string[] {
   for (const name of collections) uniqueIds(name, state[name] as { id: string }[], reasons);
   uniqueIds("issuanceTasks", state.issuanceTasks, reasons);
   uniqueIds("publications", state.publications, reasons);
+  uniqueIds("equityAnnouncements", state.equityAnnouncements, reasons);
   uniqueIds("allocations", state.allocations, reasons);
   uniqueIds("holderSnapshots", state.holderSnapshots, reasons);
   uniqueIds("rentReports", state.rentReports, reasons);
@@ -236,6 +238,12 @@ export function validateIssuerState(state: AppState): string[] {
           terms.start !== offering.start || terms.end !== offering.end || terms.round !== offering.round)
         reasons.push(`${offering.id} 的确认快照或发行条款冲突`);
     }
+    if (offering.releasedCapacity !== undefined && (!offering.equity || !offering.confirmed
+      || offering.status !== "已结束" || offering.subscriptionStatus !== "已结束"
+      || !Number.isSafeInteger(offering.releasedCapacity) || offering.releasedCapacity < 0
+      || offering.releasedCapacity > offering.tokens
+      || (equityCommittedUnits(state, offering) ?? Infinity) > offering.tokens - offering.releasedCapacity))
+      reasons.push(`${offering.id} 的未售容量释放记录无效`);
   }
   for (const order of state.orders) if (!offeringIds.has(order.offeringId)) reasons.push(`${order.id} 的 Offering 不存在`);
   for (const payment of state.payments) if (!orderIds.has(payment.orderId)) reasons.push(`${payment.id} 的订单不存在`);
@@ -246,7 +254,8 @@ export function validateIssuerState(state: AppState): string[] {
   }
   for (const distribution of state.distributions) if (!offeringIds.has(distribution.offeringId)) reasons.push(`${distribution.id} 的 Offering 不存在`);
   for (const instrument of state.instruments) {
-    const confirmed = state.offerings.filter((item) => item.instrumentId === instrument.id && item.confirmed).reduce((sum, item) => sum + item.tokens, 0);
+    const confirmed = state.offerings.filter((item) => item.instrumentId === instrument.id && item.confirmed)
+      .reduce((sum, item) => sum + item.tokens - (item.releasedCapacity || 0), 0);
     if (!Number.isFinite(instrument.used) || !Number.isFinite(instrument.tokenCap) || instrument.used < confirmed || instrument.used > instrument.tokenCap)
       reasons.push(`${instrument.id} 的容量预留与确认记录不一致`);
   }
@@ -272,7 +281,7 @@ export function parseIssuerState(raw: string, source: "v3" | "v4", defaults: App
     ...defaults, ...value,
     portal: { ...defaults.portal, ...(isObject(value.portal) ? value.portal : {}) },
   } as unknown as AppState;
-  for (const name of ["readinessReports", "issuanceTasks", "publications", "allocations", "holderSnapshots", "rentReports", "distributionPayments", "investorIncomes", "mockEvidenceFiles", "debtSchedules", "debtInterestEvents", "debtCompletions"] as const) {
+  for (const name of ["readinessReports", "issuanceTasks", "publications", "equityAnnouncements", "equityDividendDrafts", "allocations", "holderSnapshots", "rentReports", "distributionPayments", "investorIncomes", "mockEvidenceFiles", "debtSchedules", "debtInterestEvents", "debtCompletions"] as const) {
     if (value[name] === undefined) hydrated[name] = [];
     else if (!Array.isArray(value[name])) reasons.push(`${name} 格式损坏`);
     else if (value[name].some((row: unknown) => !isObject(row) || (name !== "readinessReports" && (typeof row.id !== "string" || !row.id)) || (["allocations", "holderSnapshots", "rentReports", "issuanceTasks", "publications", "debtSchedules", "debtInterestEvents", "debtCompletions"].includes(name) && typeof row.offeringId !== "string"))) reasons.push(`${name} 包含损坏记录`);
@@ -286,6 +295,18 @@ export function parseIssuerState(raw: string, source: "v3" | "v4", defaults: App
   }
   for (const publication of hydrated.publications) {
     if (!isObject(publication) || publication.environment !== "Sandbox" || typeof publication.taskId !== "string" || typeof publication.mockContractReference !== "string" || !isObject(publication.confirmedOffering)) reasons.push(`${publication?.id || "未知发布"} 的发布快照损坏`);
+  }
+  for (const notice of hydrated.equityAnnouncements) {
+    if (typeof notice.assetId !== 'string' || typeof notice.title !== 'string' || typeof notice.body !== 'string'
+      || !['draft','published'].includes(notice.status) || !['public','registered'].includes(notice.audience)
+      || (notice.status === 'published' && (typeof notice.publishedAt !== 'string' || !Number.isFinite(Date.parse(notice.publishedAt)))))
+      reasons.push(`${notice.id} 的股权公告损坏`);
+  }
+  for (const draft of hydrated.equityDividendDrafts) {
+    if (typeof draft.assetId !== "string" || typeof draft.eventKey !== "string" || typeof draft.title !== "string"
+      || typeof draft.recordDate !== "string" || typeof draft.approvedAmountU !== "string"
+      || typeof draft.updatedAt !== "string" || !Number.isSafeInteger(draft.eligibleShares))
+      reasons.push(`${draft.id} dividend draft is invalid`);
   }
   for (const allocation of hydrated.allocations) {
     if (typeof allocation.orderId !== "string" || typeof allocation.investorId !== "string" || !Number.isSafeInteger(allocation.quantity) || !Number.isFinite(allocation.rights) || allocation.environment !== "Sandbox") reasons.push(`${allocation.id} 的配售记录损坏`);
@@ -428,6 +449,8 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     offering.disclosureSchemaVersion === 2 && !state.portal.slug ? "投资者门户标识未配置" : "",
     asset?.status !== "Ready" ? "Asset 未 Ready" : "",
     asset && !closedLoopSubtype(asset.subtype) ? "该资产模板尚未完成发行及投后闭环" : "",
+    asset?.subtype === DIRECT_EQUITY_SUBTYPE && (!offering.equity || equityAssetMissing(asset, state.company, state.sandboxClock).length) ? "直接普通股股本与名册依据未通过复核" : "",
+    ...equityOfferingMissing(state, offering),
     instrument?.status !== "Ready" ? "Instrument 未 Ready" : "",
     offering.disclosureSchemaVersion === 2 && instrument && (instrument.termsSchemaVersion !== 2 || instrument.mappingSchemaVersion !== 2 || !instrument.spvMode || v11InstrumentMissing(instrument, asset).length) ? "新版 Instrument 条款、映射或 SPV 证明未通过复核" : "",
     instrument?.type === "债权" && instrument.terms?.interestMethod !== ACTUAL_365_FIXED ? "债权计息方式须为 Actual/365 Fixed" : "",
@@ -443,8 +466,11 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     ...v11DisclosureIssues(offering, instrument),
   ].filter(Boolean);
   if (blockers.length) return { state, error: blockers.join("、"), changed: false };
+  const capital = offering.equity ? equityCapital(state, offering.assetId, state.sandboxClock) : undefined;
   const snapshot = {
     confirmedAt,
+    equityCapitalBeforeShares: capital?.issued,
+    equityRegisteredBeforeShares: capital?.registered,
     issuer: state.company ? { legalName: state.company.name, jurisdiction: state.company.country, slug: state.portal.slug || undefined } : undefined,
     asset: structuredClone(asset!), instrument: structuredClone({ ...instrument!, templateDrafts: undefined }), project: structuredClone(project!),
     walletId: wallet!.id, walletAddress: wallet!.address,
@@ -452,6 +478,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     returnDisclosure: offering.returnDisclosure ? structuredClone(offering.returnDisclosure) : undefined,
     disclosureSchemaVersion: offering.disclosureSchemaVersion,
     offeringTerms: {
+      equity: offering.equity ? structuredClone(offering.equity) : undefined,
       name: offering.name, round: offering.round, tokens: offering.tokens, price: offering.price,
       start: offering.start, end: offering.end, summary: offering.summary, riskDisclosure: offering.riskDisclosure, minimum: offering.minimum,
     },

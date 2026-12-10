@@ -67,3 +67,41 @@
 - `503`：Provider 或外部服务不可用，原请求仍可查询。
 
 写操作必须接受服务端幂等键，并返回原请求引用。Unknown 不能自动转换为失败或成功。
+
+
+## 6. 认购资金托管与自动 Mint/Release 契约（PROPOSED — NOT IMPLEMENTED）
+
+本节依据 [DEC-V1.1-FUNDS-20261211](../../../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md)。路径/字段是服务端候选，不代表已部署 API。
+
+### 6.1 外部与内部职责
+
+| 操作/对象 | 调用方 | 规则 |
+|---|---|---|
+| 创建 PaymentIntent | V/M 认购服务 | 绑定 Order、Offering 快照、OP Mainnet USDT、付款地址、应付金额和支付合约；不得把企业钱包作为投资者付款目标。 |
+| 观察 PaymentEscrowed | ChainAdapter/事件监听器 | 验证 Chain ID、合约地址、订单引用、金额、付款地址及最终性；幂等写入原始事件。 |
+| 完成 Allocation/Registration | 订单/登记服务 | 有效配售及登记先于 Mint/Release；登记引用和类型必须可追溯。 |
+| 创建 DeliveryReleaseIntent | 内部授权交付服务 | 仅登记有效后调用；固定 Token 接收地址、数量、释放金额和企业钱包快照；Issuer 前端无此写入口。 |
+| 执行 `mintAndRelease` | 受授权 ChainAdapter/Signer | 同一链上交易调用 Token Mint 并从托管合约转 USDT 至企业钱包；任一失败整笔回滚。 |
+| 同步交付事件 | ChainAdapter/定时核验 | 读取同一 TX 的 Mint 与 FundsReleased Log；成功最终确认后更新 Order、Token 和 WalletTransaction。 |
+| 查看付款/到账 | Issuer 只读 API | 返回托管金额、企业实际到账金额、原交易和最后同步时间；不得提供领取、划拨或确认到账操作。 |
+| 查看退款 | Issuer 只读 API | 返回平台授权退款结果；Issuer 不发起、不批准、不修改、不重试。 |
+
+### 6.2 关键候选数据与状态
+
+- Payment：`payment_status`、`escrow_status`、`payment_tx_hash`、`escrow_contract`、`escrowed_amount_minor`。
+- Registration：`registration_status`、`registration_id`、`registration_type`、`effective_at`。
+- Delivery/Release：`delivery_release_status`、`delivery_release_intent_id`、`mint_tx_hash`、`release_tx_hash`（同一交易时 Hash 相同）、`mint_log_index`、`release_log_index`。
+- WalletTransaction：`subscription_proceeds_auto_receipt`，关联原 Order、Payment、Offering 及 FundsReleased Log。
+- Reconciliation：`last_scanned_block`、`last_synced_at`、`sync_status`、`last_error`。
+
+### 6.3 退款与幂等
+
+- 退款只由平台授权退款服务发起，默认返回原付款地址，并引用原 PaymentIntent/PaymentObservation。
+- 未形成有效登记且满足取消条件时，可按授权规则从托管合约退款；登记已生效但 Mint/Release 失败时先保留登记和托管资金并恢复交付，除非登记已依法/按授权撤销。
+- 部分配售的未配售差额不转入企业钱包，按授权退款路径单独处理。
+- 事件唯一键：`chainId + txHash + logIndex`；DeliveryReleaseIntent 和 RefundIntent 均须有唯一幂等键及原请求引用。
+- Unknown 查询原交易，不得盲目新建 Mint、Release 或 Refund 操作。
+
+### 6.4 旧结算接口兼容
+
+V1.0 历史契约及文件保持原样。V1.1 不再使用企业可结算余额/申请募集款划拨流程；历史 PAY-06/PAY-07 不得作为 V1.1 活跃用户路径。对外 OpenAPI 不增加企业领取/划拨/确认到账接口；链上 `mintAndRelease` 是受授权合约操作，不是 Issuer 用户可调用的 REST API。

@@ -205,9 +205,9 @@ V11-052 是股权 PRD 与 USDT 金额规则的一致性问题，属于独立产�
 
 ### 9.4 当前源码与授权边界
 
-当前 main 的 Issuer Mock/Sandbox 源码仍保留旧资金页面和旧 Payment 数据结构；Issuer 资金入口同时存在独立应用 `/funds?tab=...` 与 Website Issuer Workspace `/issuer/...` 两套路由，旧 `/issuer/settlement` 及详情子路由也仍有活跃引用。后续实施必须同时核对两套应用，并按 PRD 兼容规则处理，不得把旧结算记录 ID 映射为收款记录。资金与结算 UI-Ready 规格不等于代码修复授权。本轮仅完成产品文档设计和一致性补充：
+当前 main 的 Issuer Mock/Sandbox 源码仍保留旧资金页面和旧 Payment 数据结构；Issuer 资金入口同时存在独立应用 `/funds?tab=...` 与 Website Issuer Workspace `/issuer/...` 两套路由，旧 `/issuer/settlement` 及详情子路由也仍有活跃引用。后续实施必须同时核对两套应用，并按 PRD 兼容规则处理，不得把旧结算记录 ID 映射为收款记录。资金与结算 UI-Ready 规格不等于代码修复授权。本轮完成产品文档设计、一致性补充及官网 Features 的静态功能文案更新；不修改业务流程、资金状态、数据模型、路由或组件：
 
-- 不修改业务源码。
+- 不修改业务流程代码、资金状态、数据模型、路由或组件；仅修改 `apps/website/src/pages/Features.tsx` 的静态功能文案。
 - 不删除历史数据、V1.0 文件或历史截图。
 - 不启动 Codex 修复或生产后端建设。
 - 不创建整改批次，也不改变既有问题关闭状态。

@@ -32,7 +32,8 @@ export interface PublishedOfferingDisclosure {
     schedule?: { startDate: string | null; maturityDate: string | null; termArrangement: string | null; paymentFrequency: string | null; distributionFrequency: string | null; repayment: string | null; exitArrangement: string | null } };
   spv: null | { legalName: string; jurisdiction: string; role: string; roles?: string[]; assetRelationship: string; issuerRelationship: string; registrationNumber?: string };
   return: { kind: ReturnDisclosure["kind"]; minPercent?: number; maxPercent?: number; methodology?: Omit<Extract<ReturnDisclosure, { kind: "发行方预期年化收益率" | "发行方预期年化回报率" }>, "kind" | "minPercent" | "maxPercent">; warning: string };
-  offering: { name: string; round: string; unitPriceU: number; minimumU: number | null; totalUnits: number; totalIssueAmountU: number; subscriptionStart: string; subscriptionEnd: string; summary: string | null };
+  offering: { name: string; round: string; unitPriceU: number; minimumU: number | null; totalUnits: number; totalIssueAmountU: number; subscriptionStart: string; subscriptionEnd: string; summary: string | null;
+    equity?: { transaction: "new_issue" | "existing_share_transfer"; sharesPerUnit: number; plannedShares: number; capitalBeforeShares: number; capitalAfterFullShares: number; proceedsTo: "发行企业" | "出售股东"; collectionWalletAddress: string } };
   risks: string[];
   documents: { id: string; name: string; category: string; version: number; status: "可引用"; visibility: "公开"; source: "Asset" | "Instrument" | "Offering" }[];
   channels: { v: true; mListingApproved: false };
@@ -40,7 +41,7 @@ export interface PublishedOfferingDisclosure {
 }
 
 const termKeys: Record<string, [string, string][]> = {
-  "股权": [["shareIssuer", "股份发行主体"], ["shareClass", "股份类别"], ["shareCount", "股份数量"], ["votingRights", "表决权"], ["dividendRights", "股息安排"], ["liquidationRights", "清算安排"], ["exitArrangement", "退出与锁定"], ["termArrangement", "权益期限"]],
+  "股权": [["shareIssuer", "股份发行主体"], ["shareClass", "股份类别"], ["shareCount", "股份数量"], ["votingRights", "表决权"], ["dividendRights", "股息安排"], ["informationRights", "知情权"], ["preemptiveRights", "优先认购权"], ["lockTerms", "锁定期"], ["liquidationRights", "清算安排"], ["exitArrangement", "退出与锁定"], ["termArrangement", "权益期限"]],
   "债权": [["principal", "投资者名义本金"], ["debtor", "债务人"], ["interestMethod", "计息规则"], ["frequency", "付息周期"], ["repayment", "本金偿还"], ["maturityDate", "权益到期日"]],
   "收益参与权": [["revenueSource", "收益来源"], ["distributableBasis", "可分配收益口径"], ["participationRate", "参与比例"], ["frequency", "分配周期"], ["expiryArrangement", "退出安排"]],
 };
@@ -53,6 +54,10 @@ export function buildPublishedOfferingDisclosure(publication: PublicationSnapsho
   const { asset, instrument, offeringTerms: off } = snap;
   if (v11InstrumentMissing(instrument, asset).length || v11DisclosureIssues({ disclosureSchemaVersion: 2, returnDisclosure: snap.returnDisclosure, riskDisclosure: off.riskDisclosure, price: off.price, disclosureFiles: snap.disclosureFiles }, instrument).length)
     throw new Error("固定披露快照未通过 V1.1 权益或文件复核");
+  const directEquity = asset.subtype === "非上市企业普通股权" && asset.details?.equityMode === "直接持股";
+  const sharesPerUnit = instrument.totalRights / instrument.tokenCap;
+  if (directEquity && (!off.equity || instrument.spvMode !== "不涉及" || !Number.isSafeInteger(sharesPerUnit) || sharesPerUnit <= 0 || !Number.isSafeInteger(snap.equityCapitalBeforeShares) || Number(snap.equityCapitalBeforeShares) <= 0 || !/^0x[a-fA-F0-9]{40}$/.test(snap.walletAddress)))
+    throw new Error("直接普通股披露缺少固定交易方式、股本或股份映射");
   const documents: PublishedOfferingDisclosure["documents"] = [];
   for (const [source, files] of [["Asset", asset.files], ["Instrument", instrument.files], ["Offering", snap.disclosureFiles]] as const)
     for (const file of files || []) if (authorizedPublicFile(file)) documents.push({ id: file.id, name: file.name, category: file.category, version: file.version!, status: "可引用", visibility: "公开", source });
@@ -67,13 +72,13 @@ export function buildPublishedOfferingDisclosure(publication: PublicationSnapsho
     ? { kind: expected.kind, minPercent: expected.minPercent, maxPercent: expected.maxPercent,
         methodology: { priceAtCalculation: expected.priceAtCalculation, calculatedAt: expected.calculatedAt, period: expected.period, incomeBasis: expected.incomeBasis, includesAppreciation: expected.includesAppreciation, assumptions: expected.assumptions, feesAndTaxes: expected.feesAndTaxes, evidence: expected.evidence, risks: expected.risks },
         warning: "发行方预期测算，非承诺收益；实际收益以合法应付事件为准" }
-    : { kind: "未提供", warning: "未提供发行方预期年化回报" };
+    : { kind: "未提供", warning: directEquity ? "股息依有效分红决议，无固定收益" : "未提供发行方预期年化回报" };
   return {
     schemaVersion: DISCLOSURE_SCHEMA,
     source: { publicationId: publication.id, offeringId: publication.offeringId, assetId: asset.id, assetVersion: asset.version || null, instrumentId: instrument.id, instrumentVersion: instrument.version || null, confirmedAt: snap.confirmedAt, publishedAt: publication.publishedAt },
     asset: { name: asset.name, category: asset.category, subtype: asset.subtype, location: asset.location || null, holder: assetFacts.find(fact => fact.key === "owner" || fact.key === "creditor")?.value || null, facts: assetFacts },
     issuer: { legalName: snap.issuer?.legalName || null, jurisdiction: snap.issuer?.jurisdiction || null, slug: snap.issuer?.slug || null },
-    right: { type: instrument.type, description: termText(instrument.terms?.rightsDescription), legalIssuer: termText(instrument.terms?.shareIssuer || instrument.terms?.responsibleParty), responsibleParty: termText(instrument.terms?.responsibleParty), underlyingDebtor: instrument.type === "债权" ? termText(instrument.terms?.debtor) : null, ...(instrument.type === "债权" ? { contractFixedAnnualRatePercent: Number(instrument.terms?.annualRate) } : {}), tokenMapping: termText(instrument.terms?.tokenLegalMapping), ...(instrument.mappingSchemaVersion === 2 ? { legalUnitsPerToken: instrument.legalUnitsPerToken } : {}), terms: (termKeys[instrument.type] || []).filter(([key]) => instrument.terms?.[key] !== undefined && instrument.terms[key] !== "").map(([key, label]) => ({ label, value: String(instrument.terms![key]) })), schedule: {
+    right: { type: instrument.type, description: termText(instrument.terms?.rightsDescription), legalIssuer: termText(instrument.terms?.shareIssuer || instrument.terms?.responsibleParty), responsibleParty: termText(instrument.terms?.responsibleParty), underlyingDebtor: instrument.type === "债权" ? termText(instrument.terms?.debtor) : null, ...(instrument.type === "债权" ? { contractFixedAnnualRatePercent: Number(instrument.terms?.annualRate) } : {}), tokenMapping: termText(instrument.terms?.tokenLegalMapping), ...(instrument.mappingSchemaVersion === 2 ? { legalUnitsPerToken: instrument.legalUnitsPerToken } : {}), terms: (termKeys[instrument.type] || []).filter(([key]) => instrument.terms?.[key] !== undefined && instrument.terms[key] !== "").map(([key, label]) => ({ label: directEquity && key === "shareCount" ? "本权益授权股份上限" : label, value: String(instrument.terms![key]) })), schedule: {
       startDate: termText(instrument.terms?.startDate), maturityDate: termText(instrument.terms?.maturityDate),
       termArrangement: instrument.type === "股权" ? termText(instrument.terms?.termArrangement) : instrument.type === "债权" ? "固定期限" : null,
       paymentFrequency: instrument.type === "债权" ? termText(instrument.terms?.frequency) : null,
@@ -83,7 +88,8 @@ export function buildPublishedOfferingDisclosure(publication: PublicationSnapsho
     } },
     spv: instrument.spvMode === "已有SPV" && instrument.spv ? { legalName: instrument.spv.legalName, jurisdiction: instrument.spv.jurisdiction, role: instrument.spv.role, roles: spvRoles(instrument.spv), assetRelationship: instrument.spv.assetRelationship, issuerRelationship: instrument.spv.issuerRelationship, ...(authorizedPublicFile(instrument.spv.registrationFile) ? { registrationNumber: instrument.spv.registrationNumber } : {}) } : null,
     return: reportedReturn,
-    offering: { name: off.name, round: off.round, unitPriceU: off.price, minimumU: off.minimum || null, totalUnits: off.tokens, totalIssueAmountU: off.tokens * off.price, subscriptionStart: off.start, subscriptionEnd: off.end, summary: off.summary || null },
+    offering: { name: off.name, round: off.round, unitPriceU: off.price, minimumU: off.minimum || null, totalUnits: off.tokens, totalIssueAmountU: off.tokens * off.price, subscriptionStart: off.start, subscriptionEnd: off.end, summary: off.summary || null,
+      ...(directEquity && off.equity ? { equity: { transaction: off.equity.transaction, sharesPerUnit, plannedShares: off.tokens * sharesPerUnit, capitalBeforeShares: snap.equityCapitalBeforeShares!, capitalAfterFullShares: snap.equityCapitalBeforeShares! + (off.equity.transaction === "new_issue" ? off.tokens * sharesPerUnit : 0), proceedsTo: off.equity.transaction === "new_issue" ? "发行企业" as const : "出售股东" as const, collectionWalletAddress: snap.walletAddress } } : {}) },
     risks: off.riskDisclosure ? [off.riskDisclosure] : [],
     documents,
     channels: { v: true, mListingApproved: false },

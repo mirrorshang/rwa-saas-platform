@@ -163,11 +163,12 @@ test('V order enters Issuer only through guarded investor, order, payment and ho
   assert.equal(created.orders[0].requested, 2);
   assert.equal(created.investors[0].kyc, '有效通过');
   assert.equal(syncJointOrders(created, storage).orders.length, 1);
-  values.set(`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify({ ...order, payment: 'matched', paymentReference: 'Mock-TX-request-1', allocation: 'confirmed', registration: 'confirmed', delivery: 'confirmed' }));
+  values.set(`rwa-mock-order:${encodeURIComponent(order.id)}`, JSON.stringify({ ...order, payment: 'matched', paymentReference: 'Mock-TX-request-1', allocation: 'confirmed', registration: 'confirmed', registeredAt: '2026-12-03T12:00:00+08:00', delivery: 'confirmed' }));
   const complete = syncJointOrders(created, storage);
   assert.equal(complete.payments.length, 1);
   assert.equal(complete.allocations.length, 1);
   assert.equal(complete.holders[0].tokens, 2);
+  assert.equal(complete.holders[0].effectiveAt, '2026-12-03T12:00:00+08:00');
   assert.equal(complete.orders[0].status, '已完成');
   assert.equal(syncJointOrders(complete, storage).holders.length, 1);
   const claimState = { ...complete,

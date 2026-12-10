@@ -53,10 +53,10 @@ export const beginPayment = (order: MockOrder, wallet: string, receiver: string,
 };
 export const resolvePayment = (order: MockOrder, result: 'matched' | 'failed' | 'unknown', now: string): MockOrder =>
   order.payment === 'broadcast' ? { ...order, payment:result, updatedAt:now } : order;
-export const advanceFulfillment = (order: MockOrder, now: string): MockOrder => {
+export const advanceFulfillment = (order: MockOrder, now: string, businessDate?: string): MockOrder => {
   if (order.payment !== 'matched' || (order.exception && order.exception !== 'none')) return order;
   if (order.allocation !== 'confirmed') return { ...order, allocation:'confirmed', allocatedAt:now, updatedAt:now };
-  if (order.registration !== 'confirmed') return { ...order, registration:'confirmed', registeredAt:now, registrationEvidence:'Mock-REG-'+order.requestId, updatedAt:now };
+  if (order.registration !== 'confirmed') return { ...order, registration:'confirmed', registeredAt:businessDate && /^\d{4}-\d{2}-\d{2}$/.test(businessDate) ? `${businessDate}T12:00:00+08:00` : now, registrationEvidence:'Mock-REG-'+order.requestId, updatedAt:now };
   if (order.delivery !== 'confirmed') return { ...order, delivery:'confirmed', deliveredAt:now, deliveryReference:'Mock-DEL-'+order.requestId, updatedAt:now };
   return order;
 };

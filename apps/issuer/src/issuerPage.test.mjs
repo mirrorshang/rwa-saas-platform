@@ -18,7 +18,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
   localStorage.setItem("rwa-issuer-state-v4", initialPageState());
   localStorage.setItem("rwa-v11-demo-issuer-active", "page-test@example.test");
   localStorage.setItem("rwa-v11-joint-enabled", "1");
-  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom" });
+  const vite = await createServer({ configLoader: "runner", server: { middlewareMode: true, hmr: false }, appType: "custom" });
   let root;
   try {
     const { default: App } = await vite.ssrLoadModule("/src/App.tsx");

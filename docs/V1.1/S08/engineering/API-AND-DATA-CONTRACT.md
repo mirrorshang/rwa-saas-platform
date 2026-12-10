@@ -2,6 +2,10 @@
 
 ## 1. 契约级别
 
+普通股服务端候选契约（尚未实现）：`POST /equity-capital-versions` 提交带证明版本的外部股本更新；`GET /equity-register?assetId&asOf` 返回 T/R/E 与平台授权明细；`POST /equity-offerings/{id}/close` 以幂等键结束认购并释放未售容量；`POST /equity-dividend-decisions` 与 `POST /equity-dividend-batches` 固定决议、登记日全体股份分母及平台快照；`POST /equity-dividend-batches/{id}/fund` 核对平台净额；`POST /equity-dividend-claims` 只处理原请求；`POST /equity-announcements` 与 `POST /equity-announcements/{id}/publish` 固定版本和受众。所有写操作必须核对企业、渠道、版本、原请求键与审计时间。接口路径仅为工程讨论候选，不能被前端当成现有服务调用。
+
+字段语义见 [V1.1 字段字典](DATA-DICTIONARY.md)，批准范围见正式普通股 PRD，实际测试状态见 [交付核对记录](../../EQUITY/EQUITY-01-FINAL-DELIVERY-REPORT.md)。
+
 | 级别 | 含义 |
 |---|---|
 | V1.0 OpenAPI | 既有原型契约基线，文件为 `docs/V1.0/openapi.yaml` |

@@ -1,7 +1,7 @@
 import type { AppState } from './data.ts';
 import { allocateMockOrder, approveMockInvestorKyc, createMockInvestor, createMockOrder, deliverMockTokens, recordMockPayment, registerMockHolder } from './issuerModule03.ts';
 
-type LocalOrder = { id: string; requestId: string; accountId: string; channelPath: string; offeringId: string; sourcePublicationId?: string; units: number; priceCents: number; amountCents: number; createdAt: string; payment: string; paymentReference?: string; allocation: string; registration: string; delivery: string };
+type LocalOrder = { id: string; requestId: string; accountId: string; channelPath: string; offeringId: string; sourcePublicationId?: string; units: number; priceCents: number; amountCents: number; createdAt: string; registeredAt?: string; payment: string; paymentReference?: string; allocation: string; registration: string; delivery: string };
 type LocalAccount = { id: string; email: string; kyc: string };
 
 /** Only imports V/M actions through Issuer's existing guarded transitions. Invalid local records are ignored. */
@@ -46,9 +46,12 @@ export function syncJointOrders(state: AppState, storage: Pick<Storage, 'length'
       const outcome = order.payment === 'matched' ? 'success' : order.payment === 'failed' ? 'failed' : 'unknown';
       current = recordMockPayment(current, issuerOrder.id, order.paymentReference, outcome, order.createdAt).state;
     }
-    if (order.allocation === 'confirmed') current = allocateMockOrder(current, issuerOrder.id, order.createdAt).state;
-    if (order.registration === 'confirmed') current = registerMockHolder(current, issuerOrder.id, order.createdAt).state;
-    if (order.delivery === 'confirmed') current = deliverMockTokens(current, issuerOrder.id, order.createdAt).state;
+    const registeredAt = order.registeredAt && Number.isFinite(Date.parse(order.registeredAt)) ? order.registeredAt : order.createdAt;
+    const allocationAt = Date.parse(registeredAt) < Date.parse(order.createdAt) ? registeredAt : order.createdAt;
+    const deliveryAt = Date.parse(registeredAt) > Date.parse(order.createdAt) ? registeredAt : order.createdAt;
+    if (order.allocation === 'confirmed') current = allocateMockOrder(current, issuerOrder.id, allocationAt).state;
+    if (order.registration === 'confirmed') current = registerMockHolder(current, issuerOrder.id, registeredAt).state;
+    if (order.delivery === 'confirmed') current = deliverMockTokens(current, issuerOrder.id, deliveryAt).state;
   }
   return current;
 }

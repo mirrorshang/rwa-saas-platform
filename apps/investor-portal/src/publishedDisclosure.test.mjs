@@ -18,6 +18,24 @@ const dto = () => ({
 });
 const images = { residence: 'residence.svg', debt: 'debt.svg' };
 
+test('direct equity disclosure preserves shares and transaction while hiding seller identity', () => {
+  const item = dto();
+  item.asset.subtype = '非上市企业普通股权';
+  item.right = { ...item.right, type: '股权', tokenMapping: '每 Token 对应 2 股普通股', terms: [{ label: '股息安排', value: '依有效决议' }] };
+  item.offering.equity = { transaction: 'existing_share_transfer', sharesPerUnit: 2, plannedShares: 1000, capitalBeforeShares: 1000000, capitalAfterFullShares: 1000000, proceedsTo: '出售股东', collectionWalletAddress: '0x1111111111111111111111111111111111111111' };
+  item.offering.totalUnits = 500;
+  item.asset.facts.push({ key: 'issuedShares', label: '当前已发行总股数', value: '1000000' });
+  const [row] = loadPublishedDisclosures([item], images);
+  assert.deepEqual(row.features.find(([label]) => label === '披露基准日已发行总股数'), ['披露基准日已发行总股数', '1000000']);
+  assert.equal(row.equity.plannedShares, 1000);
+  assert.equal(row.equity.collectionWalletAddress, '0x1111111111111111111111111111111111111111');
+  assert.equal(row.yieldLine, '股息依有效决议 · 不保证分红');
+  assert.deepEqual(row.terms.find(([label]) => label === '资金经济归属方'), ['资金经济归属方', '出售股东']);
+  assert.throws(() => loadPublishedDisclosures([{ ...item, offering: { ...item.offering, equity: { ...item.offering.equity, plannedShares: 999 } } }], images), /股份、股本/);
+  assert.throws(() => loadPublishedDisclosures([{ ...item, offering: { ...item.offering, equity: { ...item.offering.equity, collectionWalletAddress: 'invalid' } } }], images), /股份、股本/);
+  assert.throws(() => loadPublishedDisclosures([{ ...item, offering: { ...item.offering, equity: undefined } }], images), /股份、股本/);
+});
+
 test('债权合同利率与发行方预期回报分列，缺失最低认购额不推断', () => {
   const item = dto();
   item.right = { ...item.right, type: '债权', contractFixedAnnualRatePercent: 12 };

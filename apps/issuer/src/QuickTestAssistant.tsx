@@ -4,6 +4,7 @@ import { jointTestEnabled } from "./jointTestState";
 import { AppState, companyDemo } from "./data";
 import { refreshSandboxSale } from "./issuerModule02";
 import { activeDemoIssuer } from "./IssuerDemoAccess";
+import { clearJointDemoStorage } from "../../shared/demoReset";
 
 type Props = {
   state: AppState;
@@ -92,7 +93,7 @@ export function QuickTestAssistant({ state, setState, toast }: Props) {
   };
   const reset = () => {
     if (!window.confirm('恢复当前演示场景？这会清除关联的 Issuer、V、M 演示操作记录。')) return;
-    for (const key of Object.keys(localStorage)) if (/^(rwa-mock-|rwa-demo-balance:|rwa-demo-charge:|rwa-demo-credit:|rwa-demo-payment-outcome:|rwa-demo-claim-outcome:|rwa-v11-joint-|rwa-v11-demo-business-date)/.test(key)) localStorage.removeItem(key);
+    clearJointDemoStorage(localStorage, sessionStorage);
     const issuer = activeDemoIssuer();
     if (issuer) localStorage.removeItem(`rwa-v11-demo-issuer:${issuer}`);
     localStorage.removeItem('rwa-issuer-state-v4');

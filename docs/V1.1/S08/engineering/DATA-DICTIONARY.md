@@ -92,9 +92,14 @@
 | `PaymentObservation` | `transactionHash`, `paymentLogIndex`, `observedBlock`, `confirmations`, `finality`, `escrowedAmountMinor`, `status` | 记录付款进入托管合约的原始链上证据；事件唯一键为 Chain ID + TX Hash + Log Index。 |
 | `Registration` | `registrationId`, `orderId`, `allocationId`, `registrationType`, `authorityRef`, `effectiveAt`, `status` | 登记先于 Mint/Release；无真实法定登记 Provider 时必须标识为平台登记，不冒称法定登记。 |
 | `DeliveryReleaseIntent` | `intentId`, `orderId`, `registrationId`, `tokenRecipient`, `tokenAmount`, `releaseAmountMinor`, `issuerWalletSnapshotId`, `idempotencyKey`, `status` | 登记有效后由授权服务创建；同一链上交易原子执行 Mint + USDT 自动转账；按订单唯一键防重。 |
-| `DeliveryReleaseObservation` | `chainId`, `transactionHash`, `mintLogIndex`, `releaseLogIndex`, `blockNumber`, `finality`, `status` | Mint 与 FundsReleased 是同一交易中的不同事件；分别记录但不重复累计金额或权益。 |
+| `DeliveryReleaseObservation` | `chainId`, `transactionHash`, `mintLogIndex`, `tokenTransferLogIndex`, `fundsReleasedEventLogIndex?`, `blockNumber`, `finality`, `status` | 分别记录 Mint 与实际 USDT Transfer；若合约 ABI 另发独立 FundsReleased 业务事件则单独记录，可选字段不替代 Transfer。 |
 | `WalletTransaction` | `walletId`, `direction`, `type`, `amountMinor`, `tokenAddress`, `from`, `to`, `chainId`, `transactionHash`, `logIndex`, `orderId`, `paymentId`, `offeringId` | 认购款自动入账类型为 `subscription_proceeds_auto_receipt`；必须有真实 USDT Transfer 事件及企业钱包收款地址匹配。 |
-| `RefundIntent` | `refundIntentId`, `originalPaymentId`, `orderId`, `recipient`, `amountMinor`, `authorizationRef`, `transactionHash`, `status` | 仅平台授权服务发起，默认退回原付款地址；不能由 Issuer 管理员发起或修改。 |
+| `RefundIntent` | `refundIntentId`, `originalPaymentId`, `orderId`, `recipient`, `amountMinor`, `authorizationRef`, `idempotencyKey`, `status` | 一笔平台授权的业务退款意图；不把单个 transactionHash 当成完整退款结果；不能由 Issuer 管理员发起或修改。 |
+| `RefundObservation` | `refundObservationId`, `refundIntentId`, `attemptNumber`, `originalPaymentId`, `orderId`, `chainId`, `transactionHash`, `transferLogIndex?`, `tokenAddress`, `fromAddress`, `toAddress`, `amountMinor`, `observedBlock?`, `confirmations`, `finality`, `status`, `observedAt`, `confirmedAt?` | 每次退款链上提交尝试一条观察记录；同一 RefundIntent 可有多次明确失败/回滚后的尝试。只有核验成功 Transfer 并达到最终性才累计退款金额；失败尝试无 Transfer Log 时 transferLogIndex 为空。 |
 | `ReconciliationCheckpoint` | `chainId`, `lastScannedBlock`, `lastSyncedAt`, `syncStatus`, `lastError` | 实时监听与定时补扫共用持久化游标；链上成功而数据库失败时只补投影，不重复金融操作。 |
 
-以上均为 V1.1 候选服务端语义，不是已部署数据库字段。历史记录只有付款匹配而无企业钱包 FundsReleased 证据时，企业到账必须为待核实/未记录，不得回填成功。
+事件证据约束：企业到账金额必须由实际 USDT ERC-20 `Transfer` Log 证明，核对 Token 合约、`from`（必须匹配该 PaymentIntent 的 Offering 专属支付/托管合约地址）、`to`（必须匹配 OfferingWalletSnapshot 固定企业收款钱包地址）、金额、Chain ID、TX Hash、Log Index 和最终性。`FundsReleased` 若是合约 ABI 中独立发出的业务事件，应另存其 Log Index；若 ABI 未定义该事件，不得虚构 Log Index，可将已核验 Transfer 投影为内部释放业务记录。Mint Log、Transfer Log、可选 FundsReleased Log 各自按 `chainId + transactionHash + logIndex` 去重；金额只从 Transfer 统计一次。
+
+RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多关联；只有明确 Reverted/Failed 且平台授权服务允许时才可新增下一次尝试。Unknown 查询原尝试，不创建第二次尝试。只有实际 USDT Transfer 退回原付款地址并达到最终性，才可将退款归约为成功。
+
+以上均为 V1.1 候选服务端语义，不是已部署数据库字段。历史记录只有付款匹配而无企业钱包 USDT Transfer 证据时，企业到账必须为待核实/未记录，不得回填成功。

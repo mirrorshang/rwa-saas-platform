@@ -105,12 +105,18 @@ RefundIntent:
   not_eligible → pending_authorization → submitted → refunded(final)
                                              ├→ failed
                                              └→ unknown → 查询原退款交易
+
+RefundObservation:
+  每次链上提交尝试独立记录 attemptNumber
+  failed/reverted → 仅平台授权服务重新授权后可建立下一次尝试
+  unknown → 查询原尝试，不创建新尝试
 ~~~
 
 - `escrowed` 仅表示付款进入支付合约托管并达到最终性，不表示企业钱包到账。
 - 只有有效登记后才允许创建 DeliveryReleaseIntent。
-- Mint Token 与 USDT 转入 Offering 固定企业收款钱包必须在同一笔链上交易中完成；任一失败整笔回滚。
-- 订单完成需满足有效付款/托管、实际配售、有效登记、Mint 与企业资金释放最终确认；部分配售时未配售差额还须按授权规则退款或保留明确托管状态。
+- Mint Token 与 USDT 从托管合约转入 Offering 固定企业收款钱包必须在同一笔链上交易中完成；任一调用失败整笔回滚。
+- `DeliveryReleaseObservation` 分别记录 Mint Log 与实际 USDT ERC-20 Transfer Log；到账核验 Token 合约、`from`（Offering 专属支付/托管合约）、`to`（Offering 固定企业收款钱包）、金额、Chain ID、TX Hash、Log Index 和最终性。FundsReleased 若为独立合约业务事件则作为可选关联证据，不替代 Transfer。
+- 订单完成需满足有效付款/托管、实际配售、有效登记、Mint 与实际 USDT Transfer 同交易最终确认；部分配售时未配售差额还须按授权规则退款或保留明确托管状态。
 - 登记已生效但 Mint/Release 失败时保留登记和托管事实，不自动删除登记或直接退款。
 - 链上事件监听和定时核验均为状态同步机制；链上成功但数据库失败只补同步，不重复 Mint/Release。
 - Unknown 必须查询原交易/意图；仅明确回滚且业务前置条件仍有效时才允许受控重试。

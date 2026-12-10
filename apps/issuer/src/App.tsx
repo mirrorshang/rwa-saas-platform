@@ -78,11 +78,11 @@ import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrin
 import { canonicalTokenMapping, isValidIsoDate, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { DIRECT_EQUITY_SUBTYPE, calculateEquityDividend, equityAssetMissing, equityCapital, equityOfferingMissing, equityDisclosureFilesForTransaction, recordExternalEquityCapital, type EquityTerms, type EquityTransaction } from "./directEquity";
-import { confirmEquityDividend, convertEquityDividendAmountU, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
+import { confirmEquityDividend, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
 import { publishEquityAnnouncement, saveEquityAnnouncement, type EquityAnnouncementType } from "./equityAnnouncement";
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
-import { assetCurrencies, formatResidentialMoney, normalizedResidentialDetails, residentialMoneyIssue } from "./assetMoney";
+import { formatResidentialMoney, normalizedResidentialDetails, residentialMoney, residentialMoneyFields, residentialMoneyIssue } from "./assetMoney";
 import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
 import { confirmJointEquityPayment, syncJointOrders } from "./jointOrderSync";
 import { submitKybApplication } from "./issuerKyb";
@@ -104,7 +104,7 @@ type Drawer = null | { type: string; id?: string; eventId?: string };
 
 const nowLabel = () =>
   new Date().toLocaleString("zh-CN", { hour12: false }).replace(/\//g, "-").replace(/\s/g, " ");
-const formatU6 = (amount: number) => `${new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 6 }).format(amount)} U`;
+const formatU6 = (amount: number) => `${new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 6 }).format(amount)} USDT`;
 const paidDebtPrincipal = (state: AppState, offeringId: string, holderId?: string) => {
   const batches = state.distributions.filter(row => row.offeringId === offeringId && row.eventType === "债权本金");
   const paidMock = state.distributionPayments.filter(payment => payment.status === "已支付"
@@ -1215,7 +1215,7 @@ function Dashboard({
             <CircleDollarSign size={19} />
           </div>
           <span>已确认到账</span>
-          <strong>{formatU(raised).replace(" U", "")}</strong>
+          <strong>{formatU(raised).replace(" USDT", "")}</strong>
           <small>U · 已完成最终匹配</small>
         </div>
         <div className="metric">
@@ -1241,7 +1241,7 @@ function Dashboard({
                 <div className="y-labels">
                   <span>{formatU(maxMatchedPayment)}</span>
                   <span>{formatU(maxMatchedPayment / 2)}</span>
-                  <span>0 U</span>
+                  <span>0 USDT</span>
                 </div>
                 <div className="bars">
                   {matchedPayments.slice(-6).map((payment) => (
@@ -1444,7 +1444,7 @@ function AssetsPage({
                         <td>
                           <b>{assetAmountDisplay(a)}</b>
                           <small>
-                            {a.subtype === "住宅物业" ? "资产原币金额；不自动换算 U" : assetAmountLabel(a)}
+                             {a.subtype === "住宅物业" ? (a.moneySchemaVersion === 2 ? "资产金额（USDT）" : "历史原币金额；未换算为 USDT") : assetAmountLabel(a)}
                           </small>
                         </td>
                         <td>
@@ -3027,7 +3027,7 @@ function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
       </div>
       <div className="metric-grid">
         <div className="metric">
-          <span>U 债权规模（不含住宅原币价格）</span>
+          <span>USDT 债权规模（不含住宅历史原币价格）</span>
           <strong>
             {formatU(state.assets.filter((asset) => asset.subtype === "单笔企业借款债权").reduce((n, asset) => n + assetAgreedValueU(asset), 0))}
           </strong>
@@ -5871,7 +5871,8 @@ function DrawerPanel({
               </div>
               {dist.calculationStatus && <div className="detail-grid"><D label={dist.reportId ? "租金上报" : "债权计划"} value={dist.reportId || dist.debtScheduleId || "—"} /><D label="固定持有人快照" value={dist.holderSnapshotId || "缺失"} /><D label="计算状态" value={dist.calculationStatus} /><D label="支付安排" value={dist.paymentMethod === "claim" ? "投资者领取" : "直接支付"} /><D label={dist.paymentMethod === "claim" ? "备付状态" : "支付状态"} value={dist.paymentMethod === "claim" ? dist.fundingStatus || "未备付" : dist.paymentStatus || "未发起"} /></div>}
               {dist.equityDividend && <div className="detail-grid"><D label="分红事项" value={dist.equityDividend.title} /><D label="批准分红总额" value={formatU6(dist.equityDividend.approvedMicroU / 1e6)} /><D label="全体合资格股份" value={`${dist.equityDividend.eligibleShares.toLocaleString()} 股`} /><D label="平台合资格股份" value={`${dist.equityDividend.platformShares.toLocaleString()} 股`} /><D label="非平台股份汇总" value={`${dist.equityDividend.externalShares.toLocaleString()} 股`} /><D label="外部股东毛额汇总" value={formatU6(dist.equityDividend.externalGrossMicroU / 1e6)} /><D label="平台需备付净额" value={formatU6(dist.gross)} /><D label="股息支付日" value={dist.equityDividend.paymentDate} /><D label="分红决议" value={dist.equityDividend.resolutionFile.name} /><D label="股本依据" value={dist.equityDividend.capitalEvidence.name} /></div>}
-              {dist.equityDividend?.originalCurrency && <div className="detail-grid"><D label="决议原币金额" value={`${dist.equityDividend.originalAmount} ${dist.equityDividend.originalCurrency}`} /><D label="折 U 汇率" value={`${dist.equityDividend.rateUPerUnit} U / ${dist.equityDividend.originalCurrency}`} /><D label="汇率核对日" value={dist.equityDividend.rateCheckedAt || "待核实"} /><D label="换算依据" value={dist.equityDividend.fxEvidence?.name || "待核实"} /></div>}
+              {dist.equityDividend?.originalCurrency && <div className="banner warning">历史 Sandbox 原币股息记录，仅供核对；原币与汇率保留原值，不作为 V1.1 新建规则。</div>}
+              {dist.equityDividend?.originalCurrency && <div className="detail-grid"><D label="历史决议原币金额" value={`${dist.equityDividend.originalAmount} ${dist.equityDividend.originalCurrency}`} /><D label="历史折 U 汇率" value={`${dist.equityDividend.rateUPerUnit} U / ${dist.equityDividend.originalCurrency}`} /><D label="历史汇率核对日" value={dist.equityDividend.rateCheckedAt || "待核实"} /><D label="历史换算依据" value={dist.equityDividend.fxEvidence?.name || "待核实"} /></div>}
               {dist.eventType === "债权利息" && dist.dayCountBasis && (
                 <div className="detail-grid">
                   <D label="计息口径" value={dist.dayCountBasis} />
@@ -6042,6 +6043,8 @@ function CreateAsset({
     files: existing?.files?.map((file) => ({ ...file })) || ([] as BusinessFile[]),
     publicFields: existing?.publicFields || ([] as string[]),
   });
+  const legacyResidential = existing?.subtype === "住宅物业" && (Object.keys(residentialMoneyFields) as (keyof typeof residentialMoneyFields)[])
+    .some(kind => { const value = residentialMoney(existing, kind); return value && value.currency !== "USDT"; });
   useEffect(() => {
     if (!demoHostEnabled() || existing) return;
     const fillDemo = () => {
@@ -6051,10 +6054,10 @@ function CreateAsset({
         address: `${demoLocation} · 演示住宅 1201 室`, propertyLayout: '两室一厅', area: '80',
         use: '普通住宅', occupancy: '已出租', owner, rightNature: '所有权',
         relation: '发行企业直接持有', operator: owner,
-        agreedPriceAmount: '2000000', agreedPriceCurrency: 'CNY',
-        appraisalAmount: '1900000', appraisalCurrency: 'CNY', appraisalDate: '2026-11-28',
-        appraiser: '演示估值机构', monthlyRentAmount: '10000', monthlyRentCurrency: 'CNY',
-        netRentAmount: '8500', netRentCurrency: 'CNY', netRentPeriod: '2026-11', netRentCheckedAt: '2026-12-01',
+        agreedPriceAmount: '100000', agreedPriceCurrency: 'USDT',
+        appraisalAmount: '95000', appraisalCurrency: 'USDT', appraisalDate: '2026-11-28',
+        appraiser: '演示估值机构', monthlyRentAmount: '500', monthlyRentCurrency: 'USDT',
+        netRentAmount: '400', netRentCurrency: 'USDT', netRentPeriod: '2026-11', netRentCheckedAt: '2026-12-01',
         frequency: '按月', leaseStart: '2026-10-01', leaseEnd: '2027-09-30',
       };
       const commonProperty = { address: `${demoLocation} · 演示物业 1 号`, area: '1200', lettableArea: '1100', owner, rightNature: '所有权', valuation: '12000000', valuationDate: '2026-11-30', valuationBasis: '演示第三方评估报告' };
@@ -6063,7 +6066,7 @@ function CreateAsset({
         '写字楼': { ...commonProperty, officeType: '甲级写字楼', occupancyRate: '92', occupancyAsOf: '2026-11-30', operatingStatus: '多租户正常出租（演示）' },
         '商业商铺': { ...commonProperty, businessType: '社区底商', leaseStatus: '租约有效（演示）', operatingStatus: '正常营业（演示）' },
         '工业园/仓储物流物业': { ...commonProperty, facilityType: '标准仓储物流设施', operatingStatus: '整租运营（演示）' },
-        '非上市企业普通股权': { equityMode: '直接持股', investee: owner, business: '企业软件服务', industry: '软件服务', issuedShares: '1000000', shareRegisterDate: '2026-12-01', restrictions: '有条件限制', restrictionDetails: '按章程及股东协议办理', valuation: '10000000', valuationCurrency: 'U', valuationDate: '2026-11-30', valuationBasis: '演示估值报告' },
+        '非上市企业普通股权': { equityMode: '直接持股', investee: owner, business: '企业软件服务', industry: '软件服务', issuedShares: '1000000', shareRegisterDate: '2026-12-01', restrictions: '有条件限制', restrictionDetails: '按章程及股东协议办理', valuation: '10000000', valuationCurrency: 'USDT', valuationDate: '2026-11-30', valuationBasis: '演示估值报告' },
         '单笔企业借款债权': { contractNumber: 'DEMO-LOAN-2026-001', signedDate: '2025-12-20', debtor: '演示制造有限公司', creditor: owner, principal: '500000', outstanding: '500000', outstandingCheckedAt: '2026-12-01', annualRate: '8', interestStart: '2026-01-01', maturity: '2027-12-31', repayment: '到期一次还本', performance: '正常履约', guarantee: '无担保（演示）', restriction: '转让须符合债权协议', valuation: '500000', valuationDate: '2026-11-30' },
       };
       setForm(current => {
@@ -6084,7 +6087,12 @@ function CreateAsset({
     return () => window.removeEventListener('rwa-demo-fill-asset', fillDemo);
   }, [existing, newAssetId, state.company?.name, state.company?.country, toast]);
   const setDetail = (key: string, value: string) =>
-    setForm((current) => ({ ...current, details: { ...current.details, [key]: value } }));
+    setForm((current) => {
+      const moneyField = Object.values(residentialMoneyFields).find(field => field.amount === key);
+      return { ...current, details: { ...current.details, [key]: value,
+        ...(moneyField ? { [moneyField.currency]: value === "" ? "" : "USDT" } : {}),
+        ...(key === "valuation" ? { valuationCurrency: value === "" ? "" : "USDT" } : {}) } };
+    });
   const addFiles = (category: string, list: FileList | null) => {
     if (!list?.length) return;
     const next = Array.from(list).map((file, index) => ({
@@ -6100,6 +6108,7 @@ function CreateAsset({
     }));
   };
   const save = () => {
+    if (legacyResidential) return toast("历史非 USDT 资产保留原币金额；请勿将旧金额直接改写为 USDT");
     if (!form.name || !form.location) return toast("请至少填写资产名称和所在地后保存草稿");
     if (
       existing &&
@@ -6124,7 +6133,7 @@ function CreateAsset({
       details: { ...form.details },
       publicFields: [...form.publicFields],
       assetSchemaVersion: 2,
-      moneySchemaVersion: form.subtype === "住宅物业" ? 1 : undefined,
+      moneySchemaVersion: form.subtype === "住宅物业" ? 2 : undefined,
       files: form.files,
       version: existing ? (existing.version || 1) + 1 : 1,
     };
@@ -6172,6 +6181,7 @@ function CreateAsset({
       <small>{form.files.find((file) => file.category === category)?.name || "尚无文件记录"}</small>
     </div>
   );
+  if (legacyResidential) return <div className="create-form"><div className="banner warning">此资产含历史非 USDT 金额，保留原值与币种供核对；不能直接改写为 USDT。新 V1.1 金额须以有依据的 USDT 资料另行录入。</div></div>;
   return (
     <div className="create-form asset-create-form">
       <div className="form-section-title">
@@ -6323,23 +6333,21 @@ function CreateAsset({
           </div>
           <div className="fields two">
             <label className="field">
-              <span>资产约定价格 *</span>
+              <span>资产约定价格（USDT）*</span>
               <input
                 type="number"
                 value={form.details.agreedPriceAmount ?? ""}
                 onChange={(e) => setDetail("agreedPriceAmount", e.target.value)}
               />
             </label>
-            <label className="field"><span>资产约定价格币种 *</span><select value={form.details.agreedPriceCurrency || ""} onChange={(e) => setDetail("agreedPriceCurrency", e.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
             <label className="field">
-              <span>第三方评估金额 *</span>
+              <span>第三方评估金额（USDT）*</span>
               <input
                 type="number"
                 value={form.details.appraisalAmount ?? ""}
                 onChange={(e) => setDetail("appraisalAmount", e.target.value)}
               />
             </label>
-            <label className="field"><span>第三方评估币种 *</span><select value={form.details.appraisalCurrency || ""} onChange={(e) => setDetail("appraisalCurrency", e.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
             <label className="field">
               <span>评估日期 *</span>
               <input
@@ -6356,16 +6364,14 @@ function CreateAsset({
               />
             </label>
             <label className="field">
-              <span>合同月租金 *</span>
+              <span>合同月租金（USDT）*</span>
               <input
                 type="number"
                 value={form.details.monthlyRentAmount ?? ""}
                 onChange={(e) => setDetail("monthlyRentAmount", e.target.value)}
               />
             </label>
-            <label className="field"><span>合同月租金币种 *</span><select value={form.details.monthlyRentCurrency || ""} onChange={(e) => setDetail("monthlyRentCurrency", e.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
-            <label className="field"><span>核实净租金</span><input type="number" value={form.details.netRentAmount ?? ""} onChange={(e) => setDetail("netRentAmount", e.target.value)} /></label>
-            <label className="field"><span>核实净租金币种</span><select value={form.details.netRentCurrency || ""} onChange={(e) => setDetail("netRentCurrency", e.target.value)}><option value="">未提供</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label>
+            <label className="field"><span>核实净租金（USDT）</span><input type="number" value={form.details.netRentAmount ?? ""} onChange={(e) => setDetail("netRentAmount", e.target.value)} /></label>
             <label className="field"><span>净租金核算期间</span><input value={form.details.netRentPeriod || ""} onChange={(e) => setDetail("netRentPeriod", e.target.value)} /></label>
             <label className="field"><span>净租金核对日期</span><input type="date" value={form.details.netRentCheckedAt || ""} onChange={(e) => setDetail("netRentCheckedAt", e.target.value)} /></label>
             <label className="field">
@@ -6438,7 +6444,7 @@ function CreateAsset({
               />
             </label>
             <label className="field">
-              <span>合同本金 U *</span>
+              <span>合同本金 USDT *</span>
               <input
                 type="number"
                 value={form.details.principal || ""}
@@ -6446,7 +6452,7 @@ function CreateAsset({
               />
             </label>
             <label className="field">
-              <span>未偿本金 U *</span>
+              <span>未偿本金 USDT *</span>
               <input
                 type="number"
                 value={form.details.outstanding || ""}
@@ -6515,7 +6521,7 @@ function CreateAsset({
               />
             </label>
             <label className="field">
-              <span>债权估值 U *</span>
+              <span>债权估值 USDT *</span>
               <input
                 type="number"
                 value={form.details.valuation || ""}
@@ -6562,8 +6568,7 @@ function CreateAsset({
         {form.details.restrictions === "有条件限制" && <label className="field"><span>限制说明 *</span><textarea value={form.details.restrictionDetails || ""} onChange={e => setDetail("restrictionDetails", e.target.value)} /></label>}
         <div className="form-section-title"><b>企业股权估值（选填）</b><small>指全部企业股权价值；不等同募资额</small></div>
         <div className="fields two">
-          <label className="field"><span>估值金额</span><input type="number" min="0" value={form.details.valuation || ""} onChange={e => setDetail("valuation", e.target.value)} /></label>
-          <label className="field"><span>币种</span><input value={form.details.valuationCurrency || ""} onChange={e => setDetail("valuationCurrency", e.target.value)} /></label>
+          <label className="field"><span>估值金额（USDT）</span><input type="number" min="0" value={form.details.valuation || ""} onChange={e => setDetail("valuation", e.target.value)} /></label>
           <label className="field"><span>估值日期</span><input type="date" value={form.details.valuationDate || ""} onChange={e => setDetail("valuationDate", e.target.value)} /></label>
           <label className="field"><span>估值依据</span><input value={form.details.valuationBasis || ""} onChange={e => setDetail("valuationBasis", e.target.value)} /></label>
         </div>
@@ -6807,7 +6812,7 @@ function CreateInstrument({
           {type === "债权" ? (
             <div className="fields two">
               <label className="field">
-                <span>投资者本金总额 U *</span>
+                <span>投资者本金总额 USDT *</span>
                 <input
                   type="number"
                   value={terms.principal || ""}
@@ -6913,7 +6918,7 @@ function CreateInstrument({
               <label className="field"><span>{directEquity ? "退出安排 *" : "退出与锁定 *"}</span><textarea rows={2} value={terms.exitArrangement || ""} onChange={(e) => setTerm("exitArrangement", e.target.value)} /></label>
             </>
           )}
-           <div className="info-note"><ShieldCheck size={17} /><p>Token 与法律权益映射由授权权益总量和 Token 份数生成：{Number(total) > 0 && Number(cap) > 0 && Number.isSafeInteger(Number(total) / Number(cap)) ? canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) : "请先填写可整除的正整数数量"}。认购金额不用于推算债权本金。</p></div>
+            <div className="info-note"><ShieldCheck size={17} /><p>Token 与法律权益映射由授权权益总量和 Token 份数生成：{Number(total) > 0 && Number(cap) > 0 && Number.isSafeInteger(Number(total) / Number(cap)) ? canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }).replace(" U 投资者名义债权", " USDT 投资者名义债权") : "请先填写可整除的正整数数量"}。认购金额不用于推算债权本金。</p></div>
           <div className="form-section-title"><b>法律主体与 SPV</b><small>{directEquity ? "本期直接普通股不涉及 SPV 股权" : "仅配置已有 SPV；主体关系须有文件依据"}</small></div>
             <label className="field"><span>是否涉及已有 SPV *</span><select value={directEquity ? "不涉及" : spvMode || ""} disabled={directEquity} onChange={(e) => setSpvMode(e.target.value ? e.target.value as Instrument["spvMode"] : undefined)}><option value="">请选择</option><option value="不涉及">不涉及 SPV</option><option value="已有SPV">涉及已有 SPV</option></select></label>
           {spvMode === "已有SPV" && <>
@@ -7265,7 +7270,7 @@ function CreateOffering({
           <small>可用授权容量 {remaining.toLocaleString()}</small>
         </label>
         <label className="field">
-          <span>每 Token 价格 U *</span>
+          <span>每 Token 价格 USDT *</span>
           <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
         </label>
       </div>
@@ -7284,11 +7289,11 @@ function CreateOffering({
         <label className="field"><span>费用及税费处理 *</span><textarea rows={2} value={feesAndTaxes} onChange={(e) => setFeesAndTaxes(e.target.value)} /></label>
         <label className="field"><span>测算依据与文件引用 *</span><textarea rows={2} value={evidence} onChange={(e) => setEvidence(e.target.value)} /></label>
         <label className="field"><span>主要风险 *</span><textarea rows={2} value={risks} onChange={(e) => setRisks(e.target.value)} /></label>
-        <p className="body-copy">测算依据价格 {calculationPrice} U；当前发行价格 {price || "待填"} U。草稿中的预期回报不构成实际应付收益。</p>
+        <p className="body-copy">测算依据价格 {calculationPrice} USDT；当前发行价格 {price || "待填"} USDT。草稿中的预期回报不构成实际应付收益。</p>
         {Number(calculationPrice) !== Number(price) && <Button variant="secondary" onClick={() => setCalculationPrice(price)}>已重新核对测算依据与当前价格</Button>}
       </>}
       <label className="field">
-        <span>单笔最低认购金额 U *</span>
+        <span>单笔最低认购金额 USDT *</span>
         <input type="number" value={minimum} onChange={(e) => setMinimum(e.target.value)} />
         <small>
           对应最少 {price ? Math.ceil(Number(minimum) / Number(price)) : 0}{" "}
@@ -7441,18 +7446,16 @@ function CreateRentReport({ state, setState, close, toast }: {
   const offerings = state.offerings.filter(offering => offering.publicationStatus === "Sandbox 已发布" && state.instruments.find(row => row.id === offering.instrumentId)?.type === "收益参与权");
   const [offeringId, setOfferingId] = useState(offerings[0]?.id || "");
   const asset = state.assets.find(row => row.id === offerings.find(offering => offering.id === offeringId)?.assetId);
-  const [selectedCurrency, setSelectedCurrency] = useState("");
-  const sourceCurrency = selectedCurrency || String(asset?.details?.netRentCurrency || asset?.details?.monthlyRentCurrency || "");
+  const legacyCurrency = String(asset?.details?.netRentCurrency || asset?.details?.monthlyRentCurrency || "");
   const [period, setPeriod] = useState("2026-12");
   const [recordDate, setRecordDate] = useState("2026-12-31");
   const [sourceAmount, setSourceAmount] = useState("");
-  const [exchangeRate, setExchangeRate] = useState("");
   const [deductions, setDeductions] = useState("0");
   const [proofFile, setProofFile] = useState<BusinessFile>();
-  const net = Number(sourceAmount) / Number(exchangeRate) - Number(deductions);
+  const net = Number(sourceAmount) - Number(deductions);
   const save = () => {
     if (!proofFile) return toast("请上传实际租金收入证明 PDF");
-    const input = { offeringId, period, recordDate, sourceAmount: Number(sourceAmount), sourceCurrency, exchangeRate: Number(exchangeRate), deductionsU: Number(deductions), proofFile, at: new Date().toISOString() };
+    const input = { offeringId, period, recordDate, sourceAmount: Number(sourceAmount), sourceCurrency: "USDT", deductionsU: Number(deductions), proofFile, at: new Date().toISOString() };
     const preview = createRentReport(state, input);
     if (preview.error) return toast(preview.error);
     setState(current => createRentReport(current, input).state);
@@ -7460,15 +7463,16 @@ function CreateRentReport({ state, setState, close, toast }: {
     close();
   };
   return <div className="create-form">
-    <label className="field"><span>住宅 Offering *</span><select value={offeringId} onChange={event => { setOfferingId(event.target.value); setSelectedCurrency(""); }}>{offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name} · {offering.id}</option>)}</select></label>
+    <label className="field"><span>住宅 Offering *</span><select value={offeringId} onChange={event => setOfferingId(event.target.value)}>{offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name} · {offering.id}</option>)}</select></label>
     {!offerings.length && <div className="banner warning">请先完成住宅 Offering 发布。</div>}
     <div className="fields two"><label className="field"><span>收益周期 *</span><input value={period} onChange={event => setPeriod(event.target.value)} placeholder="YYYY-MM" /></label><label className="field"><span>Record Date *</span><input type="date" value={recordDate} onChange={event => setRecordDate(event.target.value)} /></label></div>
-    <div className="fields two"><label className="field"><span>本期实际净租金（原币）*</span><input type="number" min="0" value={sourceAmount} onChange={event => setSourceAmount(event.target.value)} /></label><label className="field"><span>原币币种 *</span><select value={sourceCurrency} onChange={event => setSelectedCurrency(event.target.value)}><option value="">请选择</option>{assetCurrencies.map(code => <option key={code}>{code}</option>)}</select></label><label className="field"><span>手工换算依据：1 U = 原币金额 *</span><input type="number" min="0" value={exchangeRate} onChange={event => setExchangeRate(event.target.value)} /></label><label className="field"><span>费用／扣除 U</span><input type="number" min="0" value={deductions} onChange={event => setDeductions(event.target.value)} /></label></div>
-    <p className="body-copy">请依据实际租金证明填写原币金额，并明确本次换算依据；资产披露的核实净租金不自动作为应付金额或汇率。</p>
+    {legacyCurrency && legacyCurrency !== "USDT" && <div className="banner warning">关联资产含历史 {legacyCurrency} 金额，当前不支持换算为 USDT 上报；请保留原值并核对有效 USDT 依据。</div>}
+    <div className="fields two"><label className="field"><span>本期实际净租金（USDT）*</span><input type="number" min="0" value={sourceAmount} onChange={event => setSourceAmount(event.target.value)} /></label><label className="field"><span>费用／扣除（USDT）</span><input type="number" min="0" value={deductions} onChange={event => setDeductions(event.target.value)} /></label></div>
+    <p className="body-copy">请依据实际收款证明填写 USDT 金额；资产披露的净租金不自动作为本期应付金额。</p>
     <label className="field"><span>已有收益证明引用</span><select value={proofFile?.id || ""} onChange={event => setProofFile(state.mockEvidenceFiles.find(file => file.id === event.target.value))}><option value="">不引用已有证明；选择 PDF 文件</option>{state.mockEvidenceFiles.map(file => <option key={file.id} value={file.id}>{file.name} · {file.status}</option>)}</select><small>请核对证明文件与实际收款依据；资料记录不等于收款凭证。</small></label>
     <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setProofFile({ id: `FILE-${Date.now()}`, name: file.name, category: "收益依据", status: demoHostEnabled() ? "可引用" : "待扫描", version: 1 }); }} /><small>{proofFile?.name || "未选择文件"} · {demoHostEnabled() ? '演示文件自动核验' : '文件须完成核验'}</small></label>
     <div className="target"><span>本期可分配净额</span><strong>{Number.isFinite(net) && net > 0 ? formatU(net) : "—"}</strong></div>
-    <Button onClick={save}>保存租金上报</Button>
+    <Button onClick={save} disabled={!!legacyCurrency && legacyCurrency !== "USDT"}>保存租金上报</Button>
   </div>;
 }
 
@@ -7604,11 +7608,6 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
   const [recordDate, setRecordDate] = useState(state.sandboxClock);
   const [paymentDate, setPaymentDate] = useState(state.sandboxClock);
   const [eligibleShares, setEligibleShares] = useState(0);
-  const [currency, setCurrency] = useState("U");
-  const [originalAmount, setOriginalAmount] = useState("");
-  const [rateUPerUnit, setRateUPerUnit] = useState("");
-  const [rateCheckedAt, setRateCheckedAt] = useState(state.sandboxClock);
-  const [fxEvidence, setFxEvidence] = useState<BusinessFile>();
   const [approvedAmountUInput, setApprovedAmountUInput] = useState("");
   const [resolutionFile, setResolutionFile] = useState<BusinessFile | undefined>();
   const [deductionsU, setDeductionsU] = useState<Record<string, string>>({});
@@ -7619,13 +7618,12 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
     setDraftId(draft.id); setAssetId(draft.assetId); setEventKey(draft.eventKey);
     setTitle(draft.title); setPeriod(draft.period); setResolutionDate(draft.resolutionDate);
     setRecordDate(draft.recordDate); setPaymentDate(draft.paymentDate);
-    setEligibleShares(draft.eligibleShares); setCurrency(draft.currency || "U");
-    setOriginalAmount(draft.originalAmount || ""); setRateUPerUnit(draft.rateUPerUnit || "");
-    setRateCheckedAt(draft.rateCheckedAt || state.sandboxClock); setFxEvidence(draft.fxEvidence);
-    setApprovedAmountUInput(draft.currency === "U" ? draft.approvedAmountU : "");
+    setEligibleShares(draft.eligibleShares);
+    setApprovedAmountUInput(draft.approvedAmountU);
     setResolutionFile(draft.resolutionFile); setDeductionsU(draft.deductionsU || {});
   };
-  const approvedAmountU = currency === "U" ? approvedAmountUInput : convertEquityDividendAmountU(originalAmount, rateUPerUnit) || "";
+  const approvedAmountU = approvedAmountUInput;
+  const legacyDraft = state.equityDividendDrafts.find(row => row.id === draftId && row.currency && row.currency !== "U" && row.currency !== "USDT");
   const capital = equityCapital(state, assetId, recordDate);
   let preview: ReturnType<typeof calculateEquityDividend> | undefined;
   let previewError = "";
@@ -7641,7 +7639,7 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
   const save = () => {
     const input = { assetId, eventKey, title, period, resolutionDate, recordDate, paymentDate,
       eligibleShares, approvedAmountU, resolutionFile: resolutionFile!, deductionsU, at: new Date().toISOString(),
-      currency, originalAmount, rateUPerUnit, rateCheckedAt, fxEvidence };
+      currency: "USDT" };
     const result = createEquityDividend(state, input);
     if (!result.changed) return toast(result.error || "无法创建股息批次");
     setState(current => {
@@ -7655,7 +7653,7 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
   const saveDraft = () => {
     const input = { assetId, eventKey, title, period, resolutionDate, recordDate, paymentDate,
       eligibleShares, approvedAmountU, resolutionFile: resolutionFile!, deductionsU, at: new Date().toISOString(),
-      currency, originalAmount, rateUPerUnit, rateCheckedAt, fxEvidence };
+      currency: "USDT" };
     const result = saveEquityDividendDraft(state, input, draftId || undefined);
     if (!result.changed) return toast(result.error || "草稿未保存");
     setState(current => saveEquityDividendDraft(current, input, draftId || undefined).state);
@@ -7679,18 +7677,12 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
     <label className="field"><span>股息支付日 *</span><input type="date" value={paymentDate} onChange={event => setPaymentDate(event.target.value)} /></label>
     <p className="body-copy">登记日已发行总股数：{capital?.issued.toLocaleString() || "待核对"}；RWA 已登记股份：{capital?.registered.toLocaleString() || "待核对"}；股本证明：{capital?.evidence.name || "缺失"}。</p>
     <label className="field"><span>登记日全体合资格股份数 *</span><input type="number" min={1} step={1} value={eligibleShares || ""} onChange={event => setEligibleShares(Number(event.target.value))} /><small>以股本证明及决议为准；不得仅填写平台股份。</small></label>
-    <label className="field"><span>决议原币币种 *</span><input value={currency} maxLength={3} onChange={event => setCurrency(event.target.value.toUpperCase())} placeholder="U 或三位币种代码" /></label>
-    {currency === "U" ? <label className="field"><span>批准分红总额（U）*</span><input inputMode="decimal" value={approvedAmountUInput} onChange={event => setApprovedAmountUInput(event.target.value)} placeholder="最多六位小数" /></label> : <>
-      <label className="field"><span>决议原币金额 *</span><input inputMode="decimal" value={originalAmount} onChange={event => setOriginalAmount(event.target.value)} placeholder="最多六位小数" /></label>
-      <label className="field"><span>汇率（U / 原币）*</span><input inputMode="decimal" value={rateUPerUnit} onChange={event => setRateUPerUnit(event.target.value)} placeholder="按已核依据填写，不自动换算汇率" /></label>
-      <label className="field"><span>汇率核对日 *</span><input type="date" value={rateCheckedAt} max={state.sandboxClock} onChange={event => setRateCheckedAt(event.target.value)} /></label>
-      <label className="field file-upload-field"><span>汇率换算依据 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setFxEvidence({ id: `FX-FILE-${crypto.randomUUID()}`, name: file.name, category: "汇率依据", status: demoHostEnabled() ? "可引用" : "待扫描", version: 1, visibility: "内部" }); }} /><small>{fxEvidence?.name || "未选择文件"} · {fxEvidence?.status || "待上传"}</small></label>
-      <label className="field"><span>按所填汇率折 U 总额 *</span><input value={approvedAmountU} readOnly placeholder="请先填写原币金额和汇率" /></label>
-    </>}
+    {legacyDraft && <div className="banner warning">历史草稿原币 {legacyDraft.originalAmount} {legacyDraft.currency}，保留原值供核对；不可按旧汇率生成新股息批次。请新建 USDT 决议草稿。</div>}
+    <label className="field"><span>批准分红总额（USDT）*</span><input inputMode="decimal" value={approvedAmountUInput} onChange={event => setApprovedAmountUInput(event.target.value)} placeholder="最多六位小数" disabled={!!legacyDraft} /></label>
     <label className="field"><span>分红决议文件 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setResolutionFile({ id: `DIV-FILE-${Date.now()}`, name: file.name, category: "分红决议", status: demoHostEnabled() ? "可引用" : "待扫描", version: 1, visibility: "授权投资者" }); }} /><small>{resolutionFile?.name || "未选择文件"} · {resolutionFile?.status || "待上传"}</small></label>
     {previewError && <div className="banner warning">{previewError}</div>}
-    {preview && <><div className="detail-grid"><D label="每股股息" value={formatU6(Number(approvedAmountU) / eligibleShares)} /><D label="平台毛额" value={formatU6((Number(BigInt(Math.round(Number(approvedAmountU) * 1e6))) - Number(preview.externalGrossMicroU)) / 1e6)} /><D label="外部股东毛额" value={formatU6(Number(preview.externalGrossMicroU) / 1e6)} /><D label="平台需备付净额" value={formatU6(Number(preview.platformNetMicroU) / 1e6)} /></div>{preview.lines.map(line => <div className="split-row" key={line.holderIds[0]}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.shares.toLocaleString()} 股 · 毛额 {formatU6(Number(line.grossMicroU) / 1e6)} · 扣项 <input aria-label={`${line.holderIds[0]} 扣项 U`} inputMode="decimal" value={deductionsU[line.holderIds[0]] || ""} onChange={event => setDeductionsU(current => ({ ...current, [line.holderIds[0]]: event.target.value }))} placeholder="0" /></small></span><b>{formatU6(Number(line.netMicroU) / 1e6)}</b></div>)}</>}
-    <div className="control-row"><Button variant="secondary" onClick={saveDraft}>保存草稿</Button><Button onClick={save} disabled={recordDate > state.sandboxClock}>生成股息批次</Button>{draftId && <Button variant="secondary" onClick={removeDraft}>删除草稿</Button>}</div>
+    {preview && <><div className="detail-grid"><D label="每股股息" value={formatU6(Number(approvedAmountU) / eligibleShares)} /><D label="平台毛额" value={formatU6((Number(BigInt(Math.round(Number(approvedAmountU) * 1e6))) - Number(preview.externalGrossMicroU)) / 1e6)} /><D label="外部股东毛额" value={formatU6(Number(preview.externalGrossMicroU) / 1e6)} /><D label="平台需备付净额" value={formatU6(Number(preview.platformNetMicroU) / 1e6)} /></div>{preview.lines.map(line => <div className="split-row" key={line.holderIds[0]}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.shares.toLocaleString()} 股 · 毛额 {formatU6(Number(line.grossMicroU) / 1e6)} · 扣项 <input aria-label={`${line.holderIds[0]} 扣项 USDT`} inputMode="decimal" value={deductionsU[line.holderIds[0]] || ""} onChange={event => setDeductionsU(current => ({ ...current, [line.holderIds[0]]: event.target.value }))} placeholder="0" /></small></span><b>{formatU6(Number(line.netMicroU) / 1e6)}</b></div>)}</>}
+    <div className="control-row"><Button variant="secondary" onClick={saveDraft} disabled={!!legacyDraft}>保存草稿</Button><Button onClick={save} disabled={!!legacyDraft || recordDate > state.sandboxClock}>生成股息批次</Button>{draftId && <Button variant="secondary" onClick={removeDraft}>删除草稿</Button>}</div>
     {recordDate > state.sandboxClock && <p className="body-copy">登记日尚未到达，仅可保存草稿；到日后重新核对股本与历史持有人快照。</p>}
   </div>;
 }
@@ -7760,7 +7752,7 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
     <div className="detail-grid"><D label="固定付息计划" value={schedule?.id || "缺失，请到存续管理生成"} />
       <D label="Record Date" value={recordDate || "—"} /><D label="持有人快照" value={snapshot?.id || "缺失，请先固定"} />
       <D label="当前业务日期" value={state.sandboxClock || "未设置"} /></div>
-    {kind === "interest" && event && <p className="body-copy">Actual/365 Fixed：{schedule?.principal.toLocaleString()} U × {schedule?.annualRate}% × {event.days} 天 ÷ 365；{event.accrualFrom} 至 {event.accrualTo}。到期后不生成正常利息。</p>}
+    {kind === "interest" && event && <p className="body-copy">Actual/365 Fixed：{schedule?.principal.toLocaleString()} USDT × {schedule?.annualRate}% × {event.days} 天 ÷ 365；{event.accrualFrom} 至 {event.accrualTo}。到期后不生成正常利息。</p>}
     <label className="field"><span>本批支付安排 *</span><select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as "push" | "claim")}><option value="push">直接支付</option><option value="claim">投资者领取</option></select><small>确认批次后锁定；领取须核验备付及原持有人资格。债权本金仍按固定计划与快照核对。</small></label>
     <div className="target"><span>{kind === "interest" ? "本期应付利息" : "到期应偿本金"}</span><strong>{formatU6(preview.reduce((sum, line) => sum + Math.round(line.amount * 1e6), 0) / 1e6)}</strong></div>
     {previewError && <div role="alert" className="banner warning">{previewError}</div>}
@@ -7789,7 +7781,7 @@ function CreateDistribution({
   const [offeringId, setOfferingId] = useState(eligible[0]?.id || state.offerings[0]?.id || "");
   const offering = state.offerings.find((item) => item.id === offeringId);
   const instrument = state.instruments.find((item) => item.id === offering?.instrumentId);
-  const sourceCurrency = String(state.assets.find(item => item.id === offering?.assetId)?.details?.netRentCurrency || state.assets.find(item => item.id === offering?.assetId)?.details?.monthlyRentCurrency || "");
+  const legacyRentCurrency = String(state.assets.find(item => item.id === offering?.assetId)?.details?.netRentCurrency || state.assets.find(item => item.id === offering?.assetId)?.details?.monthlyRentCurrency || "");
   const debt = instrument?.type === "债权";
   const [eventType, setEventType] = useState<"租金收益" | "债权利息" | "债权本金">(
     debt ? "债权利息" : "租金收益",
@@ -7797,7 +7789,6 @@ function CreateDistribution({
   const [period, setPeriod] = useState(debt ? "2026-12" : "2026-11");
   const [recordDate, setRecordDate] = useState(debt ? "2027-01-01" : "2026-11-30");
   const [sourceAmount, setSourceAmount] = useState("");
-  const [exchangeRate, setExchangeRate] = useState("");
   const [deductions, setDeductions] = useState("0");
   const [proofFile, setProofFile] = useState<BusinessFile | undefined>();
   const holders = state.holders.filter(
@@ -7832,18 +7823,19 @@ function CreateDistribution({
     eventType !== "债权利息"
       ? ""
       : outstandingPrincipal <= 0
-        ? "投资者债权本金已全部清偿，实际未偿本金为 0 U，不能继续产生正常利息"
+        ? "投资者债权本金已全部清偿，实际未偿本金为 0 USDT，不能继续产生正常利息"
         : instrument?.terms?.interestMethod !== ACTUAL_365_FIXED
           ? "权益条款未采用 Actual/365 Fixed，请核对历史版本"
           : interestError || (!interest?.days ? "所选月份没有有效计息天数；到期后不生成正常利息" : "");
   const gross =
     eventType === "租金收益"
-      ? Math.max(0, Number(sourceAmount) / Number(exchangeRate || 1) - Number(deductions))
+      ? Math.max(0, Number(sourceAmount) - Number(deductions))
       : eventType === "债权利息"
         ? interest?.amount || 0
         : outstandingPrincipal;
   const save = () => {
     if (interestBlockedReason) return toast(`无法创建正常利息批次：${interestBlockedReason}`);
+    if (eventType === "租金收益" && legacyRentCurrency && legacyRentCurrency !== "USDT") return toast("历史原币资产不能直接换算为 USDT；请核对独立 USDT 依据");
     if (!offeringId || gross <= 0) return toast("请选择 Offering 并生成大于 0 的应付金额");
     const duplicate = state.distributions.find(
       (distribution) =>
@@ -7859,8 +7851,7 @@ function CreateDistribution({
     const blockers = [
       !holders.length ? "Record Date 没有有效法定持有人或权益快照" : "",
       eventType === "租金收益" && !proofFile ? "缺少实际租金收入证明" : "",
-      eventType === "租金收益" && !sourceCurrency ? "缺少资产原币币种" : "",
-      eventType === "租金收益" && Number(exchangeRate) <= 0 ? "缺少手工换算依据" : "",
+      eventType === "租金收益" && legacyRentCurrency && legacyRentCurrency !== "USDT" ? "历史原币资产不能直接换算为 USDT" : "",
     ].filter(Boolean);
     const totalBasis = holders.reduce((sum, holder) => sum + holder.rights, 0);
     const items = totalBasis
@@ -7892,8 +7883,8 @@ function CreateDistribution({
             eventType,
             instrumentId: instrument?.id,
             sourceAmount: Number(sourceAmount),
-            sourceCurrency: eventType === "租金收益" ? sourceCurrency : "U",
-            exchangeRate: eventType === "租金收益" ? Number(exchangeRate) : 1,
+            sourceCurrency: "USDT",
+            exchangeRate: 1,
             proofFile,
             items,
             blockedReason: blockers.join("；") || undefined,
@@ -7973,7 +7964,7 @@ function CreateDistribution({
         <>
           <div className="fields two">
             <label className="field">
-              <span>实际租金收入（{sourceCurrency || "原币待核实"}）*</span>
+              <span>实际租金收入（USDT）*</span>
               <input
                 type="number"
                 value={sourceAmount}
@@ -7981,15 +7972,7 @@ function CreateDistribution({
               />
             </label>
             <label className="field">
-              <span>手工换算依据：1 U = {sourceCurrency || "原币"} 金额 *</span>
-              <input
-                type="number"
-                value={exchangeRate}
-                onChange={(e) => setExchangeRate(e.target.value)}
-              />
-            </label>
-            <label className="field">
-              <span>费用 / 扣除 U</span>
+              <span>费用 / 扣除 USDT</span>
               <input
                 type="number"
                 value={deductions}

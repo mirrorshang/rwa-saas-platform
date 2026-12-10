@@ -15,7 +15,7 @@ export function offeringAmounts(rights: string, perToken: string, price: string)
   const mapping = exactMapping(rights, perToken);
   if (!mapping.valid) return { valid: false, tokens: '', raise: '', error: mapping.error };
   const unitPrice = parseAmount(price);
-  if (unitPrice === null || unitPrice <= 0n) return { valid: false, tokens: mapping.supply, raise: '', error: 'Token 单价须为大于 0、最多 12 位小数的 U/Token。' };
+  if (unitPrice === null || unitPrice <= 0n) return { valid: false, tokens: mapping.supply, raise: '', error: 'Token 单价须为大于 0、最多 12 位小数的 USDT/Token。' };
   return { valid: true, tokens: mapping.supply, raise: formatAmount(BigInt(mapping.supply) * unitPrice), error: '' };
 }
 

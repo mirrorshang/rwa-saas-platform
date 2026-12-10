@@ -12,7 +12,7 @@ const round6 = (value: number) => Math.round((value + Number.EPSILON) * 1_000_00
 export function createRentReport(state: AppState, input: {
   offeringId: string; period: string; recordDate: string; sourceAmountCny?: number;
   sourceAmount?: number; sourceCurrency?: string;
-  exchangeRate: number; deductionsU: number; proofFile: BusinessFile; at: string;
+  exchangeRate?: number; deductionsU: number; proofFile: BusinessFile; at: string;
 }): MockResult {
   const offering = state.offerings.find(row => row.id === input.offeringId);
   const instrument = state.instruments.find(row => row.id === offering?.instrumentId);
@@ -20,20 +20,22 @@ export function createRentReport(state: AppState, input: {
   if (!/^\d{4}-\d{2}$/.test(input.period) || !/^\d{4}-\d{2}-\d{2}$/.test(input.recordDate) || input.recordDate.slice(0, 7) !== input.period)
     return noChange(state, "收益周期与 Record Date 不一致");
   if (state.rentReports.some(row => row.offeringId === input.offeringId && row.period === input.period)) return noChange(state, "本期租金已上报，不能重复创建");
-  const sourceAmount = input.sourceAmount ?? input.sourceAmountCny;
-  const sourceCurrency = input.sourceAmount === undefined && input.sourceAmountCny !== undefined ? "CNY" : input.sourceCurrency;
-  if (!sourceCurrency || !/^[A-Z]{3}$/.test(sourceCurrency) || !Number.isFinite(sourceAmount) || !sourceAmount || sourceAmount <= 0 || !Number.isFinite(input.exchangeRate) || input.exchangeRate <= 0 || !Number.isFinite(input.deductionsU) || input.deductionsU < 0)
-    return noChange(state, "租金、演示换算或扣除金额无效");
+  if (input.sourceAmountCny !== undefined || (input.sourceCurrency && input.sourceCurrency !== "USDT") || (input.exchangeRate !== undefined && input.exchangeRate !== 1))
+    return noChange(state, "新租金上报仅支持 USDT；历史原币记录保留原值，不在此换算");
+  const sourceAmount = input.sourceAmount;
+  const sourceCurrency = "USDT";
+  if (!Number.isFinite(sourceAmount) || !sourceAmount || sourceAmount <= 0 || !Number.isFinite(input.deductionsU) || input.deductionsU < 0)
+    return noChange(state, "租金或扣除金额无效");
   const asset = state.assets.find(row => row.id === offering.assetId);
   const assetCurrency = asset?.details?.netRentCurrency || asset?.details?.monthlyRentCurrency;
   if (assetCurrency && assetCurrency !== sourceCurrency) return noChange(state, "租金上报币种与当前资产原币不一致");
-  const netU = round6(sourceAmount / input.exchangeRate - input.deductionsU);
+  const netU = round6(sourceAmount - input.deductionsU);
   if (netU <= 0) return noChange(state, "本期可分配净额必须大于零");
   if (!input.proofFile?.name || input.proofFile.category !== "收益依据") return noChange(state, "缺少实际租金收入证明文件引用");
   const id = nextNumericId("RPT", state.rentReports, 3000);
   const report: RentReport = { id, offeringId: input.offeringId, period: input.period, recordDate: input.recordDate,
-    sourceAmount, sourceCurrency, ...(sourceCurrency === "CNY" ? { sourceAmountCny: sourceAmount } : {}),
-    exchangeRate: input.exchangeRate, deductionsU: input.deductionsU,
+    sourceAmount, sourceCurrency,
+    exchangeRate: 1, deductionsU: input.deductionsU,
     netU, proofFile: structuredClone(input.proofFile), status: input.proofFile.status === "可引用" ? "待确认" : "资料待扫描",
     environment: "Sandbox", createdAt: input.at };
   return yesChange({ ...state, rentReports: [...state.rentReports, report] });

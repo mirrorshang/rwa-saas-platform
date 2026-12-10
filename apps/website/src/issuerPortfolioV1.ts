@@ -132,7 +132,7 @@ function corporateAssetIssues(fields: AssetFields, docs: DocumentRecord[], ready
     }
   }
   if (fields.subtype === 'corporate_loan') {
-    for (const [label, raw] of [['合同本金', p.contractPrincipal], ['当前未偿本金', p.outstandingPrincipal]] as const) if (raw && (money(raw) === null || (label === '合同本金' && !positive(raw, 6)))) errors.push(`${label}须为有效 U 金额，最多 6 位小数。`);
+    for (const [label, raw] of [['合同本金', p.contractPrincipal], ['当前未偿本金', p.outstandingPrincipal]] as const) if (raw && (money(raw) === null || (label === '合同本金' && !positive(raw, 6)))) errors.push(`${label}须为有效 USDT 金额，最多 6 位小数。`);
     if (p.contractPrincipal && p.outstandingPrincipal && money(p.contractPrincipal) !== null && money(p.outstandingPrincipal) !== null && money(p.outstandingPrincipal)! > money(p.contractPrincipal)!) errors.push('当前未偿本金不能超过合同本金。');
     if (p.interestMode === 'fixed' && p.fixedRate && (!positive(p.fixedRate, 4) || Number(p.fixedRate) > 100)) errors.push('合同固定年利率须大于 0 且不超过 100%，最多 4 位小数。');
     if (p.signedAt && p.maturityDate && p.maturityDate < p.signedAt) errors.push('合同到期日不能早于签订日期。');

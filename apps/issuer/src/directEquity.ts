@@ -272,7 +272,7 @@ export function calculateEquityDividend(
   if (!capital) throw new Error("登记日股本或登记来源不可核对");
   if (!positiveInteger(eligibleShares) || eligibleShares > capital.issued || eligibleShares < capital.registered) throw new Error("全体合资格股份数与股本或平台登记冲突");
   const match = /^(\d+)(?:\.(\d{1,6}))?$/.exec(approvedAmountU);
-  if (!match) throw new Error("分红金额须为最多六位小数的正数 U");
+  if (!match) throw new Error("分红金额须为最多六位小数的正数 USDT");
   const amount = BigInt(match[1]) * 1_000_000n + BigInt((match[2] || "").padEnd(6, "0"));
   if (amount <= 0n) throw new Error("分红金额必须大于零");
   const rows: { key: string; investorId: string; shares: number; holderIds: string[] }[] = [];

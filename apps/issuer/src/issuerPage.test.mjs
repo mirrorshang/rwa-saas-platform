@@ -117,9 +117,9 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     const saved = JSON.parse(localStorage.getItem("rwa-issuer-state-v4"));
     assert.equal(saved.assets.length, 1);
     assert.equal(saved.assets[0].value, 0);
-    assert.equal(saved.assets[0].details.agreedPriceAmount, "2000000");
-    assert.equal(saved.assets[0].details.agreedPriceCurrency, "CNY");
-    assert.equal(saved.assets[0].details.appraisalAmount, "1900000");
+    assert.equal(saved.assets[0].details.agreedPriceAmount, "100000");
+    assert.equal(saved.assets[0].details.agreedPriceCurrency, "USDT");
+    assert.equal(saved.assets[0].details.appraisalAmount, "95000");
     await click(document.querySelector("table tbody tr"));
     assert.ok([...document.querySelectorAll('.drawer-section > h3')].some(item => item.textContent === '房产信息'));
     assert.equal([...document.querySelectorAll('.drawer-section > h3')].some(item => item.textContent === '投资者公开字段预览'), false, '住宅详情不应重复展示公开字段表');
@@ -155,8 +155,8 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     await setField("投资者展示摘要", "住宅租金收益参与权 Mock 首期");
     await setField("主要发行风险", "租金可能波动，投资可能损失；不承诺收益。");
     await setField("发行 Token 份数", "25000");
-    await setField("每 Token 价格 U", "10");
-    await setField("单笔最低认购金额 U", "1000");
+    await setField("每 Token 价格 USDT", "10");
+    await setField("单笔最低认购金额 USDT", "1000");
     await selectFiles("residential-offering", 1);
     await setPublicPermission("发行文件公开权限");
     await clickButton("保存 Offering 草稿");
@@ -252,8 +252,8 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     await setField("投资者展示摘要", "企业借款债权 Mock 发行测试");
     await setField("主要发行风险", "债务人可能违约，债权本息可能无法按时收回。");
     await setField("发行 Token 份数", "4000");
-    await setField("每 Token 价格 U", "100");
-    await setField("单笔最低认购金额 U", "1000");
+    await setField("每 Token 价格 USDT", "100");
+    await setField("单笔最低认购金额 USDT", "1000");
     await selectFiles("debt-offering", 1);
     await setPublicPermission("发行文件公开权限");
     await clickButton("保存 Offering 草稿");

@@ -102,3 +102,13 @@
 RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多关联；只有明确 Reverted/Failed 且平台授权服务允许时才可新增下一次尝试。Unknown 查询原尝试，不创建第二次尝试。只有实际 USDT Transfer 退回原付款地址并达到最终性，才可将退款归约为成功。
 
 以上均为 V1.1 候选服务端语义，不是已部署数据库字段。历史记录只有付款匹配而无企业钱包 USDT Transfer 证据时，企业到账必须为待核实/未记录，不得回填成功。
+
+## Batch 03 前端 Mock 金额字段
+
+| 对象 | 字段 | V1.1 口径 |
+|---|---|---|
+| `Asset`（住宅） | `moneySchemaVersion: 2`、`*Amount`、`*Currency` | 新金额的币种固定 `USDT`；版本 1 与历史 `*Cny` 字段只读保留原值，不执行隐式换算。 |
+| `EquityDividendInput` | `approvedAmountU` | 新股息的有依据批准总额，实际币种固定 USDT，最多六位小数；历史 `originalAmount`、`rateUPerUnit` 等字段只为旧批次读取保留。 |
+| `RentReport` | `sourceAmount`、`sourceCurrency`、`deductionsU`、`netU` | 新上报只接受 USDT，`exchangeRate=1` 为旧模型兼容值，不是人工汇率；旧原币报告保留原值与原汇率，不迁改。 |
+
+上述为前端 Mock 字段口径，不代表服务端数据结构已落地。

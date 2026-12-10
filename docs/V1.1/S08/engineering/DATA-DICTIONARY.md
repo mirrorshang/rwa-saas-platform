@@ -98,7 +98,7 @@
 | `RefundObservation` | `refundObservationId`, `refundIntentId`, `attemptNumber`, `originalPaymentId`, `orderId`, `chainId`, `transactionHash`, `transferLogIndex?`, `tokenAddress`, `fromAddress`, `toAddress`, `amountMinor`, `observedBlock?`, `confirmations`, `finality`, `status`, `observedAt`, `confirmedAt?` | 每次退款链上提交尝试一条观察记录；同一 RefundIntent 可有多次明确失败/回滚后的尝试。只有核验成功 Transfer 并达到最终性才累计退款金额；失败尝试无 Transfer Log 时 transferLogIndex 为空。 |
 | `ReconciliationCheckpoint` | `chainId`, `lastScannedBlock`, `lastSyncedAt`, `syncStatus`, `lastError` | 实时监听与定时补扫共用持久化游标；链上成功而数据库失败时只补投影，不重复金融操作。 |
 
-事件证据约束：企业到账金额必须由实际 USDT ERC-20 `Transfer` Log 证明，核对 Token 合约、`from`、`to`（Offering 固定企业收款钱包）、金额、Chain ID、TX Hash、Log Index 和最终性。`FundsReleased` 若是合约 ABI 中独立发出的业务事件，应另存其 Log Index；若 ABI 未定义该事件，不得虚构 Log Index，可将已核验 Transfer 投影为内部释放业务记录。Mint Log、Transfer Log、可选 FundsReleased Log 各自按 `chainId + transactionHash + logIndex` 去重；金额只从 Transfer 统计一次。
+事件证据约束：企业到账金额必须由实际 USDT ERC-20 `Transfer` Log 证明，核对 Token 合约、`from`（必须匹配该 PaymentIntent 的 Offering 专属支付/托管合约地址）、`to`（必须匹配 OfferingWalletSnapshot 固定企业收款钱包地址）、金额、Chain ID、TX Hash、Log Index 和最终性。`FundsReleased` 若是合约 ABI 中独立发出的业务事件，应另存其 Log Index；若 ABI 未定义该事件，不得虚构 Log Index，可将已核验 Transfer 投影为内部释放业务记录。Mint Log、Transfer Log、可选 FundsReleased Log 各自按 `chainId + transactionHash + logIndex` 去重；金额只从 Transfer 统计一次。
 
 RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多关联；只有明确 Reverted/Failed 且平台授权服务允许时才可新增下一次尝试。Unknown 查询原尝试，不创建第二次尝试。只有实际 USDT Transfer 退回原付款地址并达到最终性，才可将退款归约为成功。
 

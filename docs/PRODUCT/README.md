@@ -10,4 +10,5 @@
 - [V1.1 四端业务流程](V1.1-JOINT-BUSINESS-FLOW.md)
 - [V1.1 直接普通股范围决策](DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md)
 - [V1.1 直接普通股 UI-Ready PRD](V1.1-DIRECT-EQUITY-UI-READY-PRD.md)
+- [V1.1 认购资金托管、登记、Mint 与企业自动收款 DEC](DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md)
 - [历史客户层级决策 DEC-002](../ARCHIVE/PR-4-CUSTOMER-HIERARCHY/DEC-002-customer-hierarchy-and-delivery-model.md)（其 V1 白标范围与现行版本路线不同，仅供追溯）

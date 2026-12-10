@@ -2090,6 +2090,7 @@ td:last-child {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 24px;
 }
 .current-plan span {
   font-size: 8px;
@@ -2199,7 +2200,7 @@ td:last-child {
 }
 .history {
   max-width: 850px;
-  margin: 15px auto;
+  margin: 24px auto 0;
 }
 .history-row {
   display: flex;
@@ -3477,6 +3478,12 @@ td:last-child {
 .form-section-title b {
   color: #273248;
   font-size: 13px;
+}
+.asset-create-form .form-section-title b {
+  font-size: 16px;
+}
+.asset-create-form > .form-section-title:first-child {
+  margin-top: 0;
 }
 
 .form-section-title small {
@@ -6262,12 +6269,35 @@ td small {
 /* S02 final cascade: shared orange accents and clear text actions. */
 .nav-item.active, .nav-item:hover, .subnav button.active { color: var(--v2-brand-strong); }
 .brand-mark, .btn.primary { box-shadow: none; }
-.topbar .icon-btn.help, .topbar .icon-btn.notification { width: auto; min-width: 48px; padding: 0 12px; font-size: 13px; color: #343434; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; min-width: 0; }
+.topbar-actions .icon-btn { width: auto; min-width: 48px; padding: 0 12px; font-size: 13px; color: #343434; white-space: nowrap; }
+.account-control { position: relative; min-width: 0; }
+.account-trigger { display: flex; align-items: center; gap: 8px; max-width: 220px; min-height: 40px; padding: 4px 10px; border: 1px solid #dfe3e9; border-radius: 8px; background: #fff; color: #343434; text-align: left; cursor: pointer; }
+.account-trigger-copy { display: block; min-width: 0; }
+.account-trigger-copy b, .account-trigger-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-trigger-copy b { font-size: 12px; }
+.account-trigger-copy small { color: #707a8b; font-size: 10px; }
+.account-trigger svg { flex: none; }
+.account-menu { position: absolute; right: 0; top: calc(100% + 8px); width: max(220px, 100%); padding: 8px; border: 1px solid #dfe3e9; border-radius: 9px; background: #fff; box-shadow: 0 16px 40px #152d2930; z-index: 60; }
+.account-menu-identity { padding: 8px; border-bottom: 1px solid #edf1f0; }
+.account-menu-identity b, .account-menu-identity small { display: block; overflow-wrap: anywhere; }
+.account-menu-identity b { font-size: 12px; }
+.account-menu-identity small { margin-top: 4px; color: #707a8b; font-size: 11px; }
+.account-menu button { width: 100%; padding: 9px 8px; border: 0; border-radius: 6px; background: transparent; color: #343434; text-align: left; cursor: pointer; }
+.account-menu button:hover { background: #f2f3f6; }
 .topbar .crumb { flex: 1; min-width: 0; white-space: nowrap; }
-.topbar .icon-btn.demo-exit { width: auto; min-width: 92px; padding: 0 12px; white-space: nowrap; font-size: 13px; color: #343434; }
+.asset-check-action { margin-top: 20px; }
 .drawer.inline .detail-hero { background: #232323; }
 
-.quick-test-assistant { position: fixed; left: 22px; bottom: 22px; z-index: 100; font-size: 13px; }
+.quick-test-assistant { position: fixed; right: 22px; bottom: 22px; z-index: 100; font-size: 13px; }
+.quick-test-panel { margin-left: auto; }
+@media (max-width: 620px) {
+  .topbar .crumb { display: none; }
+  .topbar-actions { gap: 4px; }
+  .account-trigger { max-width: 140px; }
+  .quick-test-assistant { position: static; margin: 0 16px 20px; text-align: right; }
+  .quick-test-panel { width: min(330px, 100%); text-align: left; }
+}
 .quick-test-toggle { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 11px 15px; color: #fff; background: #e84b19; box-shadow: 0 8px 24px rgba(30,30,30,.22); cursor: pointer; font-weight: 700; }
 .quick-test-panel { width: 330px; max-height: min(650px, calc(100vh - 110px)); overflow: auto; margin-bottom: 10px; padding: 15px; border: 1px solid #e5dfd9; border-radius: 12px; background: #fff; box-shadow: 0 16px 44px rgba(30,30,30,.18); }
 .quick-test-panel header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #eee; }

@@ -4,7 +4,7 @@
 
 优先核对：
 
-1. 当前产品批准文档和 V1.1 Delta。
+1. 当前产品批准文档、V1.1 Delta 及 [认购资金托管与自动释放 DEC](../../../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md)。
 2. `docs/V1.0/openapi.yaml`。
 3. `docs/V1.1/V1.1-OPENAPI.yaml` 及 `V1.1-API-DIFF.md`。
 4. S07 最终交接、页面矩阵和证据。
@@ -37,7 +37,10 @@ GitHub PR、远端 HEAD 和生产服务状态不以本地文档推断；本地 S
 - 金额用定点或字符串传输，明确 U、原币和汇率依据。
 - 快照对象不可变；草稿修改生成新版本。
 - 文件访问按账户、渠道、文件 ID、版本和权限逐次授权。
-- 订单、支付、Claim 和外部 Provider 调用都必须幂等。
+- 订单、支付、登记、Mint/Release、退款、Claim 和外部 Provider 调用都必须幂等。
+- 认购款先进入 Offering 支付合约托管；登记有效后 Mint 与企业钱包自动收款必须同一笔链上交易完成。
+- 实时监听与定时核验双机制恢复状态；Unknown 查询原交易，不能重复发送金融交易。
+- V1.1 Issuer 不提供募集款领取/划拨/结算申请；退款由平台授权服务处理，Issuer 仅只读查看。
 - Unknown 是需要查询的中间事实，不是成功或失败。
 - 当前持仓和 Record Date 历史快照分开建模。
 - 债权本金与利息分开建模，本金不进入收益账。

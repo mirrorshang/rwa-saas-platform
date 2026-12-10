@@ -1,6 +1,6 @@
 # RWA SaaS V1.1 增量工程交接
 
-> **当前产品索引：**[三端完整手册](S08/USER-MANUALS-INDEX.md)；[永久人工测试 BUG 台账](V1.1-MANUAL-TEST-ISSUE-REGISTER.md)；[P 端兼容性设计](../PLATFORM-ADMIN/PLATFORM-ADMIN-V1.1-COMPATIBILITY-ADDENDUM-UI-READY-PRD.md)；[直接普通股范围决策](DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md)及[已批准 UI-Ready PRD](V1.1-DIRECT-EQUITY-UI-READY-PRD.md)；[跨版本需求入口](../ROADMAP/README.md)。直接普通股代码仍在独立 WIP 备份，未完成或验收。
+> **当前产品索引：**[三端完整手册](S08/USER-MANUALS-INDEX.md)；[永久人工测试 BUG 台账](V1.1-MANUAL-TEST-ISSUE-REGISTER.md)；[P 端兼容性设计](../PLATFORM-ADMIN/PLATFORM-ADMIN-V1.1-COMPATIBILITY-ADDENDUM-UI-READY-PRD.md)；[直接普通股范围决策](DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md)及[已批准 UI-Ready PRD](V1.1-DIRECT-EQUITY-UI-READY-PRD.md)；[认购资金托管与自动收款决策](../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md)；[跨版本需求入口](../ROADMAP/README.md)。直接普通股代码仍在独立 WIP 备份，未完成或验收。
 
 > **人工测试处理规则（PR #28 原文）：**Issuer、V、M 三端人工测试发现的问题先统一登记，不逐项即时修复；待产品负责人宣布测试结束后，再统一分类、确认规则并形成一轮整改任务。[永久台账](V1.1-MANUAL-TEST-ISSUE-REGISTER.md)继续使用。原人工测试候选为 [PR #27](https://github.com/mirrorshang/rwa-saas-platform/pull/27)，其提交现已通过 PR #30 进入 `main`，但人工验收仍待完成。
 
@@ -27,6 +27,10 @@
 本轮入口：见 [2026-11-29 最终定向修复记录](V1.1-FINAL-REMEDIATION-20261129.md)。Issuer / V/M 已验证代码 Commit 分别为 `a6c8b9a3566923a84347038cdbbba341f9921f81` / `8688e7f22b21f533b71b71db3410d01ef19c2de3`；真实后端和生产迁移仍 NOT VERIFIED。
 
 状态：**前端候选实现；后端、数据库和生产金融服务 NOT VERIFIED**。本目录是工程师阅读 V1.1 增量的入口，不替代冻结的 [V1.0 Backend Developer PRD](../V1.0/V1.0-BACKEND-DEVELOPER-PRD.md) 与 [V1.0 OpenAPI](../V1.0/openapi.yaml)。产品依据为 PR #21（`630fa4b99c6b14aca430c4d3ea7b1c19d6f94981`）中的 R01–R06 决议、联合 PRD 和整改计划。
+
+## 2026-12-11 认购资金规则更新
+
+当前 V1.1 认购资金唯一有效规则见[DEC-V1.1-FUNDS-20261211](../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md)：投资者付款先进入支付合约托管；系统完成配售和有效登记后，授权合约在同一笔链上交易中完成 Mint 与企业钱包自动收款；实时监听与定时核验负责状态恢复。企业不领取、不申请划拨、不手工确认到账。V1.0 Frozen 历史文件不回写，生产链上能力仍 NOT VERIFIED。
 
 ## 基线与边界
 

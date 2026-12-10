@@ -1,6 +1,6 @@
 # V1.1-EQUITY-01 普通股交付核对记录
 
-**状态：普通股基础闭环前端交付候选；人工验收仍有 PARTIAL 项，main 合并未获批准。** 核对日期：2026-12-10。依据 `docs/PRODUCT/DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md` 和 `docs/PRODUCT/V1.1-DIRECT-EQUITY-UI-READY-PRD.md`；冻结需求未变，本轮交付门槛按项目负责人最新决定缩减。独立工作树分支 `feat/v1.1-direct-equity-completion` 的共同基点为 `6e8113a924d8d74b4bbbe3f08d6be5f2ff434abf`；2026-12-10 远端 `main` 为 `49cdbb6d79b8e1fec83a991982200008d77ca479`。服务端由后续工程师接入，未完成的页面负例及尺寸验收留待用户人工测试，不将其标为 PASS。
+**状态：普通股基础闭环已合并至 main；人工验收仍有 PARTIAL 项，不能据此宣称专项全部验收通过。** 核对日期：2026-12-10。依据 `docs/PRODUCT/DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md` 和 `docs/PRODUCT/V1.1-DIRECT-EQUITY-UI-READY-PRD.md`；冻结需求未变，本轮交付门槛按项目负责人最新决定缩减。独立工作树分支 `feat/v1.1-direct-equity-completion` 的共同基点为 `6e8113a924d8d74b4bbbe3f08d6be5f2ff434abf`；2026-12-10 远端 `main` 为 `49cdbb6d79b8e1fec83a991982200008d77ca479`。服务端由后续工程师接入，未完成的页面负例及尺寸验收留待用户人工测试，不将其标为 PASS。
 
 ## 本轮基础闭环收口（2026-12-10）
 
@@ -87,7 +87,7 @@
 
 ## 发布门槛
 
-按用户最新交付顺序，保留上表 PARTIAL 项供后续人工验收及修复；本阶段以前端字段、功能、逻辑、现有自动测试、TypeScript、Build 和 `git diff --check` 作为 PR 候选依据。PR #37 已保持 Ready for review／Open／Unmerged，等待 ChatGPT 定向独立审核。**产品负责人明确批准且审核通过后才能合并 main**，再记录合并后回归。当前不可宣称正式上线或将 GOAL 标记 COMPLETE。
+按用户最新交付顺序，保留上表 PARTIAL 项供后续前端整改及复测。PR #37 已于 2026-12-10 合并至 main，合并提交 `af99baae37f9b7b6a76b66a42a5187333d9ec1fd`。合并不代表 EQ11-T01～T20 全部 PASS；上表 PARTIAL 项、真实法律文件、生产服务端权威状态与权限、真实收款/退款及链上交付等限制继续有效。当前不可宣称股权专项全部验收完成或正式上线。
 
 
 ## 2026-12-11 股息币种决策补充（历史验收口径说明）

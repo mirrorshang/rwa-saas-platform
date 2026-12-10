@@ -78,7 +78,7 @@ import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrin
 import { canonicalTokenMapping, isValidIsoDate, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { DIRECT_EQUITY_SUBTYPE, calculateEquityDividend, equityAssetMissing, equityCapital, equityOfferingMissing, equityDisclosureFilesForTransaction, recordExternalEquityCapital, type EquityTerms, type EquityTransaction } from "./directEquity";
-import { confirmEquityDividend, convertEquityDividendAmountU, createEquityDividend } from "./equityDividend";
+import { confirmEquityDividend, convertEquityDividendAmountU, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
 import { publishEquityAnnouncement, saveEquityAnnouncement, type EquityAnnouncementType } from "./equityAnnouncement";
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
@@ -5627,6 +5627,11 @@ function DrawerPanel({
                   value={`${order.requested} / ${order.confirmed} Token`}
                 />
                 <D label="认购金额" value={formatU(order.amount)} />
+                {state.offerings.find(row => row.id === order.offeringId)?.equity && <>
+                  <D label="实际配售股数" value={state.allocations.find(row => row.orderId === order.id)?.rights.toLocaleString() || "待确认"} />
+                  <D label="已付 / 应退差额" value={`${formatU(order.amount)} / ${formatU(order.confirmed ? order.amount - order.confirmed * (order.quotedPrice || order.amount / order.requested) : 0)}`} />
+                  <D label="退款状态" value={order.confirmed && order.confirmed < order.requested ? "待核实原退款" : "无差额"} />
+                </>}
               </div>
               <div className="event-flow">
                 {[
@@ -7614,6 +7619,19 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
   const [approvedAmountUInput, setApprovedAmountUInput] = useState("");
   const [resolutionFile, setResolutionFile] = useState<BusinessFile | undefined>();
   const [deductionsU, setDeductionsU] = useState<Record<string, string>>({});
+  const [draftId, setDraftId] = useState("");
+  const loadDraft = (id: string) => {
+    const draft = state.equityDividendDrafts.find(row => row.id === id);
+    if (!draft) { setDraftId(""); setEventKey(""); setTitle(""); setPeriod(""); setResolutionFile(undefined); return; }
+    setDraftId(draft.id); setAssetId(draft.assetId); setEventKey(draft.eventKey);
+    setTitle(draft.title); setPeriod(draft.period); setResolutionDate(draft.resolutionDate);
+    setRecordDate(draft.recordDate); setPaymentDate(draft.paymentDate);
+    setEligibleShares(draft.eligibleShares); setCurrency(draft.currency || "U");
+    setOriginalAmount(draft.originalAmount || ""); setRateUPerUnit(draft.rateUPerUnit || "");
+    setRateCheckedAt(draft.rateCheckedAt || state.sandboxClock); setFxEvidence(draft.fxEvidence);
+    setApprovedAmountUInput(draft.currency === "U" ? draft.approvedAmountU : "");
+    setResolutionFile(draft.resolutionFile); setDeductionsU(draft.deductionsU || {});
+  };
   const approvedAmountU = currency === "U" ? approvedAmountUInput : convertEquityDividendAmountU(originalAmount, rateUPerUnit) || "";
   const capital = equityCapital(state, assetId, recordDate);
   let preview: ReturnType<typeof calculateEquityDividend> | undefined;
@@ -7633,11 +7651,31 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
       currency, originalAmount, rateUPerUnit, rateCheckedAt, fxEvidence };
     const result = createEquityDividend(state, input);
     if (!result.changed) return toast(result.error || "无法创建股息批次");
-    setState(current => createEquityDividend(current, input).state);
+    setState(current => {
+      const generated = createEquityDividend(current, input);
+      return generated.changed && draftId
+        ? deleteEquityDividendDraft(generated.state, draftId).state : generated.state;
+    });
     toast("股息明细和登记日快照已固定，请确认分配批次");
     close();
   };
+  const saveDraft = () => {
+    const input = { assetId, eventKey, title, period, resolutionDate, recordDate, paymentDate,
+      eligibleShares, approvedAmountU, resolutionFile: resolutionFile!, deductionsU, at: new Date().toISOString(),
+      currency, originalAmount, rateUPerUnit, rateCheckedAt, fxEvidence };
+    const result = saveEquityDividendDraft(state, input, draftId || undefined);
+    if (!result.changed) return toast(result.error || "草稿未保存");
+    setState(current => saveEquityDividendDraft(current, input, draftId || undefined).state);
+    toast("股息草稿已保存；登记日后再生成历史快照与明细");
+    close();
+  };
+  const removeDraft = () => {
+    if (!draftId) return;
+    setState(current => deleteEquityDividendDraft(current, draftId).state);
+    toast("股息草稿已删除"); close();
+  };
   return <div className="create-form">
+    {state.equityDividendDrafts.length > 0 && <label className="field"><span>继续编辑已有股息草稿</span><select value={draftId} onChange={event => loadDraft(event.target.value)}><option value="">新建分红事项</option>{state.equityDividendDrafts.map(row => <option key={row.id} value={row.id}>{row.title} · {row.recordDate}</option>)}</select></label>}
     <p className="body-copy">依据有效分红决议，为当前企业全体合资格普通股计算。平台仅列示已登记 RWA 股东；外部股东按合计展示。</p>
     <label className="field"><span>普通股资产 *</span><select value={assetId} onChange={event => setAssetId(event.target.value)}><option value="">请选择</option>{assets.map(asset => <option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
     <label className="field"><span>分红事项编号 *</span><input value={eventKey} onChange={event => setEventKey(event.target.value)} placeholder="企业决议或事项唯一编号" /></label>
@@ -7659,7 +7697,8 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
     <label className="field"><span>分红决议文件 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setResolutionFile({ id: `DIV-FILE-${Date.now()}`, name: file.name, category: "分红决议", status: demoHostEnabled() ? "可引用" : "待扫描", version: 1, visibility: "授权投资者" }); }} /><small>{resolutionFile?.name || "未选择文件"} · {resolutionFile?.status || "待上传"}</small></label>
     {previewError && <div className="banner warning">{previewError}</div>}
     {preview && <><div className="detail-grid"><D label="每股股息" value={formatU6(Number(approvedAmountU) / eligibleShares)} /><D label="平台毛额" value={formatU6((Number(BigInt(Math.round(Number(approvedAmountU) * 1e6))) - Number(preview.externalGrossMicroU)) / 1e6)} /><D label="外部股东毛额" value={formatU6(Number(preview.externalGrossMicroU) / 1e6)} /><D label="平台需备付净额" value={formatU6(Number(preview.platformNetMicroU) / 1e6)} /></div>{preview.lines.map(line => <div className="split-row" key={line.holderIds[0]}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.shares.toLocaleString()} 股 · 毛额 {formatU6(Number(line.grossMicroU) / 1e6)} · 扣项 <input aria-label={`${line.holderIds[0]} 扣项 U`} inputMode="decimal" value={deductionsU[line.holderIds[0]] || ""} onChange={event => setDeductionsU(current => ({ ...current, [line.holderIds[0]]: event.target.value }))} placeholder="0" /></small></span><b>{formatU6(Number(line.netMicroU) / 1e6)}</b></div>)}</>}
-    <Button onClick={save}>生成股息批次</Button>
+    <div className="control-row"><Button variant="secondary" onClick={saveDraft}>保存草稿</Button><Button onClick={save} disabled={recordDate > state.sandboxClock}>生成股息批次</Button>{draftId && <Button variant="secondary" onClick={removeDraft}>删除草稿</Button>}</div>
+    {recordDate > state.sandboxClock && <p className="body-copy">登记日尚未到达，仅可保存草稿；到日后重新核对股本与历史持有人快照。</p>}
   </div>;
 }
 

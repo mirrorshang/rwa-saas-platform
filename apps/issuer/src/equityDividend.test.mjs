@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyState } from './data.ts';
-import { createEquityDividend, confirmEquityDividend, equityDividendSafetyError } from './equityDividend.ts';
+import { createEquityDividend, confirmEquityDividend, equityDividendSafetyError, saveEquityDividendDraft, deleteEquityDividendDraft } from './equityDividend.ts';
 import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
 import { jointClaimEvents } from './jointTestState.ts';
 
@@ -35,6 +35,21 @@ function fixture() {
 const input = { assetId: 'AST-E', eventKey: '2026-ANNUAL', title: '2026 年度分红', period: '2026 年度',
   resolutionDate: '2026-12-09', recordDate: '2026-12-10', paymentDate: '2026-12-12',
   eligibleShares: 1100000, approvedAmountU: '110000', resolutionFile: resolution, at: '2026-12-10T10:00:00Z' };
+
+test('future record date keeps an editable draft without freezing shareholders', () => {
+  const state = fixture();
+  const future = { ...input, recordDate: '2026-12-12', paymentDate: '2026-12-14' };
+  const saved = saveEquityDividendDraft(state, future);
+  assert.equal(saved.changed, true, saved.error);
+  assert.equal(saved.state.holderSnapshots.length, 0);
+  assert.equal(createEquityDividend(state, future).changed, false);
+  const id = saved.state.equityDividendDrafts[0].id;
+  const edited = saveEquityDividendDraft(saved.state, { ...future, title: 'Updated dividend' }, id);
+  assert.equal(edited.state.equityDividendDrafts[0].title, 'Updated dividend');
+  assert.equal(deleteEquityDividendDraft(edited.state, id).state.equityDividendDrafts.length, 0);
+  edited.state.sandboxClock = '2026-12-12';
+  assert.equal(createEquityDividend(edited.state, future).changed, true);
+});
 
 test('corporate dividend freezes all eligible shares, splits external aggregate and prevents duplicate event', () => {
   const result = createEquityDividend(fixture(), input);

@@ -58,7 +58,9 @@ export function equityCommittedUnits(state: AppState, offering: Offering): numbe
     if (order.offeringId !== offering.id || orderIds.has(order.id)
       || (order.payment !== "最终匹配" && order.payment !== "Unknown")) continue;
     if (!Number.isSafeInteger(order.requested) || order.requested <= 0) return undefined;
-    committed += order.requested;
+    const allocation = state.allocations.find(row => row.orderId === order.id);
+    if (allocation && (!Number.isSafeInteger(order.confirmed) || order.confirmed !== allocation.quantity)) return undefined;
+    committed += allocation ? allocation.quantity : order.requested;
   }
   return Number.isSafeInteger(committed) && committed <= offering.tokens ? committed : undefined;
 }

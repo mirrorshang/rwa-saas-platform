@@ -499,6 +499,7 @@ export interface AppState {
   wallets: Wallet[];
   tokens: TokenRecord[];
   distributions: Distribution[];
+  equityDividendDrafts: import('./equityDividend.ts').EquityDividendDraft[];
   rentReports: RentReport[];
   distributionPayments: DistributionPayment[];
   investorIncomes: InvestorIncome[];
@@ -541,6 +542,7 @@ export const emptyState: AppState = {
   wallets: [],
   tokens: [],
   distributions: [],
+  equityDividendDrafts: [],
   rentReports: [],
   distributionPayments: [],
   investorIncomes: [],
@@ -1064,6 +1066,7 @@ export function demoState(
     wallets: wallets.map((x) => ({ ...x })),
     tokens: operational ? tokens.map((x) => ({ ...x })) : [],
     distributions: operational ? distributions.map((x) => ({ ...x })) : [],
+    equityDividendDrafts: [],
     mockEvents: [],
     portal: {
       name: "星河资产投资者门户",

@@ -281,7 +281,7 @@ export function parseIssuerState(raw: string, source: "v3" | "v4", defaults: App
     ...defaults, ...value,
     portal: { ...defaults.portal, ...(isObject(value.portal) ? value.portal : {}) },
   } as unknown as AppState;
-  for (const name of ["readinessReports", "issuanceTasks", "publications", "equityAnnouncements", "allocations", "holderSnapshots", "rentReports", "distributionPayments", "investorIncomes", "mockEvidenceFiles", "debtSchedules", "debtInterestEvents", "debtCompletions"] as const) {
+  for (const name of ["readinessReports", "issuanceTasks", "publications", "equityAnnouncements", "equityDividendDrafts", "allocations", "holderSnapshots", "rentReports", "distributionPayments", "investorIncomes", "mockEvidenceFiles", "debtSchedules", "debtInterestEvents", "debtCompletions"] as const) {
     if (value[name] === undefined) hydrated[name] = [];
     else if (!Array.isArray(value[name])) reasons.push(`${name} 格式损坏`);
     else if (value[name].some((row: unknown) => !isObject(row) || (name !== "readinessReports" && (typeof row.id !== "string" || !row.id)) || (["allocations", "holderSnapshots", "rentReports", "issuanceTasks", "publications", "debtSchedules", "debtInterestEvents", "debtCompletions"].includes(name) && typeof row.offeringId !== "string"))) reasons.push(`${name} 包含损坏记录`);
@@ -301,6 +301,12 @@ export function parseIssuerState(raw: string, source: "v3" | "v4", defaults: App
       || !['draft','published'].includes(notice.status) || !['public','registered'].includes(notice.audience)
       || (notice.status === 'published' && (typeof notice.publishedAt !== 'string' || !Number.isFinite(Date.parse(notice.publishedAt)))))
       reasons.push(`${notice.id} 的股权公告损坏`);
+  }
+  for (const draft of hydrated.equityDividendDrafts) {
+    if (typeof draft.assetId !== "string" || typeof draft.eventKey !== "string" || typeof draft.title !== "string"
+      || typeof draft.recordDate !== "string" || typeof draft.approvedAmountU !== "string"
+      || typeof draft.updatedAt !== "string" || !Number.isSafeInteger(draft.eligibleShares))
+      reasons.push(`${draft.id} dividend draft is invalid`);
   }
   for (const allocation of hydrated.allocations) {
     if (typeof allocation.orderId !== "string" || typeof allocation.investorId !== "string" || !Number.isSafeInteger(allocation.quantity) || !Number.isFinite(allocation.rights) || allocation.environment !== "Sandbox") reasons.push(`${allocation.id} 的配售记录损坏`);

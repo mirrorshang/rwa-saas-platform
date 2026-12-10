@@ -71,4 +71,13 @@
 
 ## 4. 缺失值规则
 
+### 普通股前端补充字段（2026-12-10）
+
+| 对象 | 字段 | 含义与约束 |
+|---|---|---|
+| `EquityDividendDraft` | `id`, `assetId`, `eventKey`, `title`, `period`, `resolutionDate`, `recordDate`, `paymentDate`, `eligibleShares`, `approvedAmountU`, `resolutionFile`, `updatedAt` | 未确认事项可编辑、删除。登记日前不生成历史持有人快照；登记日到达后重新核对股本并生成正式分配批次。非 U 原币另存金额、汇率、核对日及依据。 |
+| 投资者 `MockOrder` | `units`, `allocatedUnits`, `priceCents`, `amountCents`, `refundDueCents`, `refund` | 认购数与实配数分开；`0 < allocatedUnits ≤ units`，`refundDueCents = (units - allocatedUnits) × priceCents`。差额待核实或原退款结果不可自动标记到账。旧订单缺少实配字段时按认购数解释。 |
+| Issuer `Order` / `Allocation` | `requested`, `confirmed`, `quantity`, `rights` | `confirmed` 与 `quantity` 为实配份额；登记股数按实配数量和固定权益映射计算，不能用原认购数。 |
+
+
 缺失、空字符串、`null` 和显式零值必须区分。旧字段缺失不能推断为公开、无 SPV、零本金、零净租或已支付。所有服务端 DTO 应明确 nullable、来源版本和审计时间。

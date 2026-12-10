@@ -81,7 +81,7 @@ export function recordMockPayment(
   });
 }
 
-export function allocateMockOrder(state: AppState, orderId: string, at: string): MockResult {
+export function allocateMockOrder(state: AppState, orderId: string, at: string, actualUnits?: number): MockResult {
   const order = state.orders.find(row => row.id === orderId);
   if (!order || order.environment !== "Sandbox") return unchanged(state, "Sandbox 订单不存在");
   if (state.allocations.some(row => row.orderId === orderId)) return unchanged(state);
@@ -92,14 +92,17 @@ export function allocateMockOrder(state: AppState, orderId: string, at: string):
   if (!offering?.confirmationSnapshot || !instrument || order.termsRevision !== offering.revision || order.quotedPrice !== offering.confirmationSnapshot.offeringTerms.price)
     return unchanged(state, "发行条款版本或固定报价冲突");
   const allocated = state.allocations.filter(row => row.offeringId === order.offeringId).reduce((sum, row) => sum + row.quantity, 0);
-  if (allocated + order.requested > offering.tokens) return unchanged(state, "配售超过本期发行容量");
+  const quantity = actualUnits ?? order.requested;
+  if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > order.requested)
+    return unchanged(state, "实际配售份额须在 1 至认购份额之间");
+  if (allocated + quantity > offering.tokens) return unchanged(state, "配售超过本期发行容量");
   const id = nextNumericId("ALL", state.allocations, 3000);
   const fixedInstrument = offering.confirmationSnapshot.instrument;
-  const rights = order.requested * fixedInstrument.totalRights / fixedInstrument.tokenCap;
+  const rights = quantity * fixedInstrument.totalRights / fixedInstrument.tokenCap;
   return changed({ ...state,
     allocations: [...state.allocations, { id, orderId, offeringId: order.offeringId, investorId: order.investorId,
-      quantity: order.requested, rights, status: "已配售", environment: "Sandbox", createdAt: at }],
-    orders: state.orders.map(row => row.id === orderId ? { ...row, confirmed: row.requested, status: "待登记" } : row),
+      quantity, rights, status: "已配售", environment: "Sandbox", createdAt: at }],
+    orders: state.orders.map(row => row.id === orderId ? { ...row, confirmed: quantity, status: "待登记" } : row),
   });
 }
 

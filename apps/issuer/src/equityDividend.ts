@@ -40,6 +40,44 @@ export interface EquityDividendInput {
   rateCheckedAt?: string; fxEvidence?: BusinessFile;
 }
 
+export interface EquityDividendDraft extends Omit<EquityDividendInput, 'at'> {
+  id: string;
+  updatedAt: string;
+}
+
+/** A draft records the decision inputs; it never fixes a shareholder snapshot before Record Date. */
+export function saveEquityDividendDraft(state: AppState, input: EquityDividendInput, draftId?: string): MockResult {
+  if (draftId && !state.equityDividendDrafts.some(row => row.id === draftId)) return unchanged(state, '草稿不存在');
+  const asset = state.assets.find(row => row.id === input.assetId && row.subtype === DIRECT_EQUITY_SUBTYPE);
+  if (!asset || !input.eventKey.trim() || !input.title.trim() || !input.period.trim()
+    || !validDay(input.resolutionDate) || !validDay(input.recordDate) || !validDay(input.paymentDate)
+    || input.resolutionDate > state.sandboxClock || input.paymentDate < input.recordDate
+    || !Number.isSafeInteger(input.eligibleShares) || input.eligibleShares <= 0
+    || !micro(input.approvedAmountU) || input.resolutionFile?.category !== '分红决议' || !input.resolutionFile.id
+    || input.resolutionFile.status !== '可引用') return unchanged(state, '请核对分红决议、日期、资格股数、金额与文件');
+  if (input.currency && input.currency !== 'U' && (!/^[A-Z]{3}$/.test(input.currency)
+    || !input.originalAmount || !input.rateUPerUnit || !input.rateCheckedAt
+    || !validDay(input.rateCheckedAt) || input.rateCheckedAt > state.sandboxClock
+    || input.fxEvidence?.category !== '汇率依据' || input.fxEvidence.status !== '可引用'
+    || convertedMicroU(input.originalAmount, input.rateUPerUnit) !== BigInt(micro(input.approvedAmountU)!)))
+    return unchanged(state, '请核对原币金额、汇率及依据');
+  if (state.distributions.some(row => row.eventType === '股息分配' && row.equityDividend?.assetId === input.assetId
+    && row.equityDividend.eventKey === input.eventKey.trim() && row.status !== '已取消'))
+    return unchanged(state, '该分红事项已有批次');
+  if (state.equityDividendDrafts.some(row => row.id !== draftId && row.assetId === input.assetId && row.eventKey === input.eventKey.trim()))
+    return unchanged(state, '该分红事项已有草稿');
+  const { at, ...fields } = input;
+  const draft: EquityDividendDraft = { ...structuredClone(fields), id: draftId || `EDD-${crypto.randomUUID()}`, updatedAt: at };
+  return { changed: true, state: { ...state, equityDividendDrafts: draftId
+    ? state.equityDividendDrafts.map(row => row.id === draftId ? draft : row)
+    : [...state.equityDividendDrafts, draft] } };
+}
+
+export function deleteEquityDividendDraft(state: AppState, draftId: string): MockResult {
+  if (!state.equityDividendDrafts.some(row => row.id === draftId)) return unchanged(state, '草稿不存在');
+  return { changed: true, state: { ...state, equityDividendDrafts: state.equityDividendDrafts.filter(row => row.id !== draftId) } };
+}
+
 /** One evidenced corporate event covers every published RWA offering of the company. */
 export function createEquityDividend(state: AppState, input: EquityDividendInput): MockResult {
   const asset = state.assets.find(row => row.id === input.assetId && row.subtype === DIRECT_EQUITY_SUBTYPE);

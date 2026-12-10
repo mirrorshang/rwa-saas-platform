@@ -12,6 +12,7 @@ export type MockOrder = {
   documents: {name:string;version:string}[]; mockConfirmedAt: string; legalSignatureValid: false;
   payment: MockPayment; paymentWallet?: string; tokenReceiver?: string; paymentReference?: string; paymentFailureReason?: '余额不足';
   allocation: MockStage; registration: MockStage; delivery: MockStage;
+  allocatedUnits?: number; refundDueCents?: number;
   allocatedAt?: string; registeredAt?: string; registrationEvidence?: string; deliveredAt?: string; deliveryReference?: string;
   exception?: MockException; refund?: MockRefund; refundReference?: string;
 };
@@ -22,7 +23,7 @@ export const orderVisibleTo = (order: MockOrder, account: AccountRecord, channel
 export const orderIsExpired = (order: MockOrder, now: number) => order.payment === 'not-started' && Date.parse(order.expiresAt) <= now;
 export const remainingUnits = (offering: Offering, orders: readonly MockOrder[], now: number) => {
   if (offering.availableUnits == null) return null;
-  const reserved = orders.filter(order => order.offeringId === offering.id && order.payment !== 'failed' && !orderIsExpired(order,now)).reduce((total,order) => total + order.units,0);
+  const reserved = orders.filter(order => order.offeringId === offering.id && order.payment !== 'failed' && !orderIsExpired(order,now)).reduce((total,order) => total + (order.allocation === 'confirmed' ? order.allocatedUnits ?? order.units : order.units),0);
   return Math.max(0,offering.availableUnits - reserved);
 };
 export const createOrder = (offering: Offering, account: AccountRecord | null, channel: Channel, units: number, requestId: string, orders: readonly MockOrder[], now: number, mockDocumentsConfirmed: boolean): OrderResult => {
@@ -53,9 +54,14 @@ export const beginPayment = (order: MockOrder, wallet: string, receiver: string,
 };
 export const resolvePayment = (order: MockOrder, result: 'matched' | 'failed' | 'unknown', now: string): MockOrder =>
   order.payment === 'broadcast' ? { ...order, payment:result, updatedAt:now } : order;
-export const advanceFulfillment = (order: MockOrder, now: string, businessDate?: string): MockOrder => {
+export const advanceFulfillment = (order: MockOrder, now: string, businessDate?: string, allocatedUnits = order.units): MockOrder => {
   if (order.payment !== 'matched' || (order.exception && order.exception !== 'none')) return order;
-  if (order.allocation !== 'confirmed') return { ...order, allocation:'confirmed', allocatedAt:now, updatedAt:now };
+  if (order.allocation !== 'confirmed') {
+    if (!Number.isSafeInteger(allocatedUnits) || allocatedUnits < 1 || allocatedUnits > order.units) return order;
+    const refundDueCents = (order.units - allocatedUnits) * order.priceCents;
+    return { ...order, allocation:'confirmed', allocatedUnits, refundDueCents,
+      refund: refundDueCents ? 'under-review' : 'none', allocatedAt:now, updatedAt:now };
+  }
   if (order.registration !== 'confirmed') return { ...order, registration:'confirmed', registeredAt:businessDate && /^\d{4}-\d{2}-\d{2}$/.test(businessDate) ? `${businessDate}T12:00:00+08:00` : now, registrationEvidence:'Mock-REG-'+order.requestId, updatedAt:now };
   if (order.delivery !== 'confirmed') return { ...order, delivery:'confirmed', deliveredAt:now, deliveryReference:'Mock-DEL-'+order.requestId, updatedAt:now };
   return order;

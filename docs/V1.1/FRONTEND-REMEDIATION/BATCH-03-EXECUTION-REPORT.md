@@ -1,4 +1,4 @@
-# Batch 03 前端整改执行记录（2026-12-11，待最终 CI 与人工验收）
+# Batch 03 前端整改执行记录（2026-12-11，待浏览器与人工验收）
 
 ## 范围与基线
 
@@ -29,8 +29,8 @@
 | V/M 投资者端 Node 测试 | 80/80 PASS |
 | 完整 Issuer Node 测试 | 156 PASS、2 NOT VERIFIED；本地缺 `jsdom`，两项页面测试未启动 |
 | `git diff --check` | PASS |
-| Issuer CI | [Run 20](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48658381949)：158/158 tests、TypeScript、Build PASS；后续金额文案补丁需再次复验 |
-| V/M 与 Website CI | [Run 2](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48658382152)：V/M 测试、TypeScript、Build；Website Lint、Build 均 PASS；后续金额文案补丁需再次复验 |
+| Issuer CI | [Run 22](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48659460981)：158/158 tests、TypeScript、Build PASS |
+| V/M 与 Website CI | [Run 4](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48659460813)：V/M 测试、TypeScript、Build；Website Lint、Build 均 PASS |
 | 浏览器业务流程、Console、截图 | NOT VERIFIED；尚无可运行本地预览 |
 | 产品负责人验收 | 待人工完成，不关闭台账 |
 
@@ -39,4 +39,4 @@
 - 本地 Commit `28525c4b`、`d36c4d58`、`db437d3c`；对应 GitHub API 提交 `2b7d1f21d4d54cb9c1334ab008385c05136ca781`、`2c8882a01fb7bd8a4dd8fe99e038726b7cd78487`、`67a12a078fd5778f6dad907dc7480c115a7ca548`。Draft PR [#42](https://github.com/mirrorshang/rwa-saas-platform/pull/42)。最新文案补丁提交待补录。
 - 初次 Issuer CI [Run 18](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48657664545) 因页面测试仍断言旧 CNY Mock 数值失败；已修正，Run 20 复验通过。首次失败不作为通过证据。
 - 金额文案补丁 [Run 21](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48658980922) 因直接改动债权 Token 映射持久化字符串导致历史债权安全校验失败；已恢复该内部字符串，48 项债权/分配安全测试在本地复验 PASS，完整 CI 待重新运行。Run 21 不作为通过证据。
-- 当前状态：PARTIAL。需通过完整 CI，并补浏览器截图、Console 和人工核对。Batch 04 与本批金额实现有共享页面，待自动门禁通过后再叠加。
+- 当前状态：PARTIAL。自动门禁通过；浏览器截图、Console 和人工核对仍缺。Batch 04 可从本批分支叠加，不把本批标为产品验收 PASS。

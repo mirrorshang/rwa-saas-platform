@@ -1,6 +1,6 @@
 # RWA SaaS V1.1 最终候选交付索引
 
-版本：2026-12-06。先读[统一工程交接入口](../ENGINEERING-HANDOVER/README.md)和[S08 三端使用手册索引](S08/USER-MANUALS-INDEX.md)，再按角色进入下列文件。正式分支为 `release/v1.1-engineering-handover-20261206`，历史 PR 状态不在本任务修改。
+版本：2026-12-06（2026-12-11 资金规则补充）。先读[统一工程交接入口](../ENGINEERING-HANDOVER/README.md)、[S08 三端使用手册索引](S08/USER-MANUALS-INDEX.md)和[认购资金托管与自动收款 DEC](../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md)，再按角色进入下列文件。正式分支为 `release/v1.1-engineering-handover-20261206`，历史 PR 状态不在本任务修改。
 
 | 读者 | 文件或 PR | 用途 |
 | --- | --- | --- |

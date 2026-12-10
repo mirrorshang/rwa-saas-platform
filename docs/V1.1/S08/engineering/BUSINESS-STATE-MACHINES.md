@@ -77,3 +77,41 @@ Batch: 草稿 → 待确认 → 已确认 → 已备付 → 可领取
 ## 6. 客服和消息
 
 工单状态以当前页面实现为准，属于沟通状态，不改变订单、支付、登记、持仓或 Claim 的金融状态。消息已读不等于法律送达。
+
+
+## 7. 认购付款、托管、登记与自动交付（DEC-V1.1-FUNDS-20261211）
+
+~~~text
+PaymentIntent:
+  created → submitted → escrowed(final)
+                     ├→ failed/reverted
+                     └→ unknown → 查询原交易/意图
+
+Allocation:
+  pending → allocated / partially_allocated / rejected
+
+Registration:
+  pending → effective
+          ├→ failed
+          ├→ unknown → 查询原登记意图
+          └→ reversed（仅授权且有依据的撤销）
+
+DeliveryReleaseIntent:
+  not_ready → submitted → confirmed(final)
+                         ├→ reverted
+                         └→ unknown → 查询原交易，不创建第二个意图
+
+RefundIntent:
+  not_eligible → pending_authorization → submitted → refunded(final)
+                                             ├→ failed
+                                             └→ unknown → 查询原退款交易
+~~~
+
+- `escrowed` 仅表示付款进入支付合约托管并达到最终性，不表示企业钱包到账。
+- 只有有效登记后才允许创建 DeliveryReleaseIntent。
+- Mint Token 与 USDT 转入 Offering 固定企业收款钱包必须在同一笔链上交易中完成；任一失败整笔回滚。
+- 订单完成需满足有效付款/托管、实际配售、有效登记、Mint 与企业资金释放最终确认；部分配售时未配售差额还须按授权规则退款或保留明确托管状态。
+- 登记已生效但 Mint/Release 失败时保留登记和托管事实，不自动删除登记或直接退款。
+- 链上事件监听和定时核验均为状态同步机制；链上成功但数据库失败只补同步，不重复 Mint/Release。
+- Unknown 必须查询原交易/意图；仅明确回滚且业务前置条件仍有效时才允许受控重试。
+- Issuer 管理员只读查看资金/退款状态；不领取、不划拨、不确认到账、不发起退款。

@@ -82,7 +82,7 @@
 | 完成 Allocation/Registration | 订单/登记服务 | 有效配售及登记先于 Mint/Release；登记引用和类型必须可追溯。 |
 | 创建 DeliveryReleaseIntent | 内部授权交付服务 | 仅登记有效后调用；固定 Token 接收地址、数量、释放金额和企业钱包快照；Issuer 前端无此写入口。 |
 | 执行 `mintAndRelease` | 受授权 ChainAdapter/Signer | 同一链上交易调用 Token Mint 并从托管合约转 USDT 至企业钱包；任一失败整笔回滚。 |
-| 同步交付事件 | ChainAdapter/定时核验 | 读取同一 TX 的 Mint 与 FundsReleased Log；成功最终确认后更新 Order、Token 和 WalletTransaction。 |
+| 同步交付事件 | ChainAdapter/定时核验 | 读取同一 TX 的 Mint 与实际 USDT Transfer Log；若合约 ABI 另有 FundsReleased 业务事件则一并关联。核验 Transfer 的 Token、from、to、金额和最终性后更新 Order、Token 和 WalletTransaction。 |
 | 查看付款/到账 | Issuer 只读 API | 返回托管金额、企业实际到账金额、原交易和最后同步时间；不得提供领取、划拨或确认到账操作。 |
 | 查看退款 | Issuer 只读 API | 返回平台授权退款结果；Issuer 不发起、不批准、不修改、不重试。 |
 
@@ -93,14 +93,14 @@
 - Delivery/Release：`delivery_release_status`、`delivery_release_intent_id`、`mint_tx_hash`、`release_tx_hash`（同一交易时 Hash 相同）、`mint_log_index`、`token_transfer_log_index`、`funds_released_event_log_index`（仅当合约 ABI 存在独立业务事件时提供）。
 - WalletTransaction：`subscription_proceeds_auto_receipt`，必须关联实际 USDT Transfer Log、原 Order、Payment、Offering 及企业收款钱包；FundsReleased 业务事件（若存在）只作额外关联证据。
 - RefundIntent：`refund_intent_id`、`original_payment_id`、`order_id`、`recipient`、`amount_minor`、`authorization_ref`、`idempotency_key`、`status`。
-- RefundObservation：`refund_observation_id`、`refund_intent_id`、`attempt_number`、`transaction_hash`、`transfer_log_index`（观察到实际 Transfer 前可空）、`token_address`、`from`、`to`、`amount_minor`、`observed_block`、`confirmations`、`finality`、`status`、`observed_at`、`confirmed_at`。
+- RefundObservation：`refund_observation_id`、`refund_intent_id`、`attempt_number`、`transaction_hash`、`transfer_log_index`（观察到实际 Transfer 前可空）、`token_address`、`from_address`、`to_address`、`amount_minor`、`observed_block`、`confirmations`、`finality`、`status`、`observed_at`、`confirmed_at`。
 - Reconciliation：`last_scanned_block`、`last_synced_at`、`sync_status`、`last_error`。
 
 ### 6.3 退款与幂等
 
 - 退款只由平台授权退款服务发起，默认退回原付款地址，并引用原 PaymentIntent/PaymentObservation；Issuer 无发起、审批、修改或重试权限。
 - RefundIntent 表示一笔业务退款；每次链上提交尝试均建立独立 RefundObservation，使用 `attemptNumber` 顺序关联。同一 RefundIntent 可有多条尝试记录，但只有前一次明确 Reverted/Failed 且平台授权服务重新授权后才可创建下一次尝试。
-- RefundObservation 的退款成功必须同时核对实际 USDT Transfer：Token 合约正确、`from` 为授权退款来源、`to` 为原付款地址、金额与授权金额一致并达到最终性。若合约另发独立退款业务事件则单独留证，不替代 Transfer；无 Transfer Log 的失败/回滚尝试不得累计退款金额。
+- RefundObservation 的退款成功必须同时核对实际 USDT Transfer：Token 合约正确、`from_address` 为授权退款来源、`to_address` 为原付款地址、金额与授权金额一致并达到最终性。若合约另发独立退款业务事件则单独留证，不替代 Transfer；无 Transfer Log 的失败/回滚尝试不得累计退款金额。
 - 未形成有效登记且满足取消条件时，可按授权规则从托管合约退款；登记已生效但 Mint/Release 失败时先保留登记和托管资金并恢复交付，除非登记已依法/按授权撤销。
 - 部分配售的未配售差额不转入企业钱包，按授权退款路径单独处理。
 - 事件唯一键：`chainId + txHash + logIndex`；DeliveryReleaseIntent、RefundIntent 和每次退款尝试均须有唯一幂等键/尝试序号及原请求引用。

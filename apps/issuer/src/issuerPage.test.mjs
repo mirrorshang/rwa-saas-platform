@@ -83,8 +83,12 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     };
     const confirmMappingAndSpv = async () => {
       await setField("是否涉及已有 SPV", "不涉及");
-      const box = [...document.querySelectorAll('label.field')].find(label => label.textContent.includes('企业已依据核心权益文件'))?.querySelector('input[type="checkbox"]');
+      const label = document.querySelector('label.mapping-confirmation');
+      const box = label?.querySelector('input[type="checkbox"]');
       assert.ok(box, '找不到数值映射确认框');
+      const formula = document.querySelector('.create-form .formula');
+      const file = document.querySelector('.create-form .file-upload-field');
+      assert.ok(formula && file && (formula.compareDocumentPosition(label) & 4) && (label.compareDocumentPosition(file) & 4), '映射确认应位于计算结果与核心文件之间');
       await click(box);
     };
     assert.match(document.body.textContent, /工作台首页/);
@@ -117,6 +121,8 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     assert.equal(saved.assets[0].details.agreedPriceCurrency, "CNY");
     assert.equal(saved.assets[0].details.appraisalAmount, "1900000");
     await click(document.querySelector("table tbody tr"));
+    assert.ok([...document.querySelectorAll('.drawer-section > h3')].some(item => item.textContent === '房产信息'));
+    assert.equal([...document.querySelectorAll('.drawer-section > h3')].some(item => item.textContent === '投资者公开字段预览'), false, '住宅详情不应重复展示公开字段表');
     await clickButton("完成资料检查");
     assert.notEqual(readState().assets[0].status, "Ready", "待扫描文件不得 Ready");
     await scanFiles(readState().assets[0].files);
@@ -128,6 +134,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     await setPublicPermission("权益文件公开权限");
     await confirmMappingAndSpv();
     await setField("Token 最大份数", "24999");
+    assert.equal(document.querySelector('.mapping-confirmation input[type="checkbox"]').checked, false, '修改数量应使映射确认失效');
     await clickButton("保存权益草稿");
     assert.equal(readState().instruments.length, 0, "不可整除不得保存权益");
     assert.match(document.body.textContent, /权益总量必须能被 Token 份数精确整除/);
@@ -158,7 +165,9 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     assert.equal(draft.offerings[0].tokens * draft.offerings[0].price, 250000);
     assert.equal(draft.offerings[0].confirmed, false);
     await clickButton("发行管理");
+    assert.equal([...document.querySelectorAll('button')].some(item => normalized(item.textContent) === '查看发行准备资料'), false, '列表不能直接打开任意发行的准备资料');
     await click(document.querySelector("table tbody tr"));
+    assert.deepEqual([...document.querySelectorAll('.drawer-section > h3')].map(item => item.textContent).slice(0, 4), ['01 发行方案基本信息', '02 项目简介与投资者披露', '03 关联资产、权益与资料', '04 投资者公开信息预览']);
     await clickButton("确认发行并运行准入检查");
     await clickButton("运行检查并确认");
     assert.equal(readState().offerings[0].confirmed, false, "待扫描披露不得确认发行");

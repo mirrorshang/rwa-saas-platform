@@ -124,8 +124,8 @@ M 认购页面与 V 共享组件，但项目来源、Listing 权限和账户范�
 |---|---|---|---|
 | 确认认购 | `/m/subscribe/{id}/quote` | 份数、单价、最低份数、可售量、总额；`返回项目详情`、`核对法律文件`；报价不锁容量 | ![M 金额](../../S07/evidence/S07/112-M-subscribe-quote-1440.png) |
 | 法律文件 | `/m/subscribe/{id}/documents` | 文件类别/版本、逐份展开和勾选；`上一步`、`确认文件信息并创建待付款订单`；KYC、Listing 和文件版本守卫 | ![M 文件](../../S07/evidence/S07/113-M-subscribe-documents-1440.png) |
-| 钱包付款 | `/m/subscribe/{id}/payment` | OP Mainnet、USDT、收款目标、应付金额、付款钱包、凭证接收地址、分别确认；`记录 USDT 付款请求` | ![M 付款](../../S07/evidence/S07/114-M-subscribe-payment-1440.png) |
-| 交易进度 | `/m/subscribe/{id}/progress` | 付款、配售、法定登记、凭证交付独立状态；`查看订单`、`查看有效持仓`、`联系支持` | ![M 进度](../../S07/evidence/S07/115-M-subscribe-progress-1440.png) |
+| 钱包付款 | `/m/subscribe/{id}/payment` | OP Mainnet、USDT、Offering 支付合约目标、应付金额、付款钱包、Token 接收地址、分别确认；付款进入合约托管；`记录 USDT 付款请求` | ![M 付款](../../S07/evidence/S07/114-M-subscribe-payment-1440.png) |
+| 交易进度 | `/m/subscribe/{id}/progress` | 付款/合约托管、配售、登记、凭证交付独立状态；登记有效后 Mint 与企业钱包自动收款在同一链上交易中完成；`查看订单`、`查看有效持仓`、`联系支持` | ![M 进度](../../S07/evidence/S07/115-M-subscribe-progress-1440.png) |
 
 如果 Listing 在四步流程中被暂停或下架，后续状态必须保留原订单可查询性，但不得新建第二笔订单或绕过当前状态。
 
@@ -134,8 +134,8 @@ M 认购页面与 V 共享组件，但项目来源、Listing 权限和账户范�
 | 页面 | 路由 | 实际操作和守卫 | 截图 |
 |---|---|---|---|
 | 订单列表 | `/m/investments?tab=orders` | 查看 M 本人订单、项目、发行企业、公开编号、份数、金额和状态；点击进入详情 | ![M 订单](../../S07/evidence/S07/078-M-orders-1440.png) |
-| 订单详情 | `/m/investments/orders/{id}` | 查看固定价格、份数、文件快照、付款/配售/登记/交付、异常/退款；`针对本订单提交工单` | ![M 订单详情](../../S07/evidence/S07/081-M-order-detail-1440.png) |
-| 持仓列表 | `/m/investments?tab=holdings` | 只显示 M 当前账户且已登记的持仓；付款匹配不自动生成持仓 | ![M 持仓](../../S07/evidence/S07/079-M-holdings-1440.png) |
+| 订单详情 | `/m/investments/orders/{id}` | 查看固定价格、份数、文件快照、付款托管/配售/登记/Mint 与交付、异常/退款及原交易引用；`针对本订单提交工单` | ![M 订单详情](../../S07/evidence/S07/081-M-order-detail-1440.png) |
+| 持仓列表 | `/m/investments?tab=holdings` | 只显示 M 当前账户且已登记的持仓；付款进入合约托管不自动生成持仓 | ![M 持仓](../../S07/evidence/S07/079-M-holdings-1440.png) |
 | 持仓详情 | `/m/investments/holdings/{id}` | 查看 M 法定权益、凭证、余额、限制、来源订单和可关联收益 | ![M 持仓详情](../../S07/evidence/S07/082-M-holding-detail-1440.png) |
 | 收益与本金 | `/m/investments?tab=returns` | 收益、债权利息、债权本金分开列出；本金不计入收益 | ![M 收益](../../S07/evidence/S07/080-M-returns-1440.png) |
 | 利息/本金详情 | `/m/investments/returns/{id}` | 查看期间、Record Date、毛/净额、备付、可领取、已支付、批次和来源持仓；只有 `claimable` 才能发起 Mock Claim | ![M 利息](../../S07/evidence/S07/083-M-interest-1440.png)；![M 本金](../../S07/evidence/S07/084-M-principal-1440.png) |

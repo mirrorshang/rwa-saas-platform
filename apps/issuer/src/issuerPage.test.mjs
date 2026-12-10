@@ -118,7 +118,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     assert.equal(saved.assets.length, 1);
     assert.equal(saved.assets[0].value, 0);
     assert.equal(saved.assets[0].details.agreedPriceAmount, "2000000");
-    assert.equal(saved.assets[0].details.agreedPriceCurrency, "CNY");
+    assert.equal(saved.assets[0].details.agreedPriceCurrency, "USDT");
     assert.equal(saved.assets[0].details.appraisalAmount, "1900000");
     await click(document.querySelector("table tbody tr"));
     assert.ok([...document.querySelectorAll('.drawer-section > h3')].some(item => item.textContent === '房产信息'));

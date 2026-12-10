@@ -14,6 +14,8 @@ function fixture() {
   const state = structuredClone(source);
   for (const key of ["holderSnapshots", "distributions", "distributionPayments", "investorIncomes", "rentReports", "debtSchedules", "debtInterestEvents", "debtCompletions"]) state[key] = [];
   const offering = state.offerings.find(row => row.id === "OFF-3001");
+  const asset = state.assets.find(row => row.id === offering.assetId);
+  asset.details = { ...asset.details, netRentCurrency: "USDT", monthlyRentCurrency: "USDT" };
   const instrument = state.instruments.find(row => row.id === offering.instrumentId);
   instrument.type = "收益参与权";
   offering.confirmationSnapshot.instrument.type = "收益参与权";
@@ -29,7 +31,7 @@ function reportAndBatch(state, method = "claim") {
   let result = createHolderSnapshot(state, "OFF-3001", "2027-12-01", "2027-12-02T00:00:00+08:00");
   assert.equal(result.changed, true, result.error);
   state = result.state;
-  result = createRentReport(state, { offeringId: "OFF-3001", period: "2027-12", recordDate: "2027-12-01", sourceAmount: 2000, sourceCurrency: "USD", exchangeRate: 1, deductionsU: 0, proofFile: { id: "AUD-C", name: "rent.pdf", category: "收益依据", status: "可引用" }, at: "2027-12-02T00:00:00+08:00" });
+  result = createRentReport(state, { offeringId: "OFF-3001", period: "2027-12", recordDate: "2027-12-01", sourceAmount: 2000, sourceCurrency: "USDT", deductionsU: 0, proofFile: { id: "AUD-C", name: "rent.pdf", category: "收益依据", status: "可引用" }, at: "2027-12-02T00:00:00+08:00" });
   assert.equal(result.changed, true, result.error);
   state = confirmRentReport(result.state, "RPT-3001", "2027-12-02T00:00:00+08:00").state;
   result = createRentBatch(state, "RPT-3001", "2027-12-02T00:00:00+08:00", method);

@@ -11,7 +11,8 @@
 | 批次 | 问题 | 分支 / Draft PR | 已知自动验证 | 未验证 / 人工复核 |
 |---|---|---|---|---|
 | 02 | V11-010/015/016/021/034/037 | `codex/v11-batch-02-frontend` / [#41](https://github.com/mirrorshang/rwa-saas-platform/pull/41) | [CI Run 16](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48652333899)：157/157 tests、TypeScript、Build PASS；本地相关域测试 48 PASS；`git diff --check` PASS | 浏览器截图、Console、视觉回归、产品负责人验收 NOT VERIFIED；状态 PARTIAL，详见 [Batch 02 报告](BATCH-02-EXECUTION-REPORT.md) |
-| 03–09 | 见台账 §6.8 | 尚未交付 | 尚无结果 | 待按依赖顺序执行，不宣称 PASS |
+| 03 | V11-008/052 | `codex/v11-batch-03-frontend` / Draft PR 待创建 | 本地 Issuer 相关 53/53、V/M 80/80 PASS；完整 Issuer 156 PASS、2 因缺 `jsdom` 未运行；CI 待执行 | 浏览器截图、Console、视觉回归、产品负责人验收 NOT VERIFIED；状态 PARTIAL，详见 [Batch 03 报告](BATCH-03-EXECUTION-REPORT.md) |
+| 04–09 | 见台账 §6.8 | 尚未交付 | 尚无结果 | 待按依赖顺序执行，不宣称 PASS |
 
 ## 未通过与风险
 

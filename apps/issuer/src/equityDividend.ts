@@ -45,8 +45,14 @@ export interface EquityDividendDraft extends Omit<EquityDividendInput, 'at'> {
   updatedAt: string;
 }
 
+/** Legacy FX fields remain readable for historical batches, but never enter a new V1.1 draft or batch. */
+const usdtOnly = (input: EquityDividendInput) =>
+  (!input.currency || input.currency === 'U' || input.currency === 'USDT')
+  && !input.originalAmount && !input.rateUPerUnit && !input.rateCheckedAt && !input.fxEvidence;
+
 /** A draft records the decision inputs; it never fixes a shareholder snapshot before Record Date. */
 export function saveEquityDividendDraft(state: AppState, input: EquityDividendInput, draftId?: string): MockResult {
+  if (!usdtOnly(input)) return unchanged(state, '新股息草稿仅支持 USDT 金额，不接受原币或汇率');
   if (draftId && !state.equityDividendDrafts.some(row => row.id === draftId)) return unchanged(state, '草稿不存在');
   const asset = state.assets.find(row => row.id === input.assetId && row.subtype === DIRECT_EQUITY_SUBTYPE);
   if (!asset || !input.eventKey.trim() || !input.title.trim() || !input.period.trim()
@@ -55,12 +61,6 @@ export function saveEquityDividendDraft(state: AppState, input: EquityDividendIn
     || !Number.isSafeInteger(input.eligibleShares) || input.eligibleShares <= 0
     || !micro(input.approvedAmountU) || input.resolutionFile?.category !== '分红决议' || !input.resolutionFile.id
     || input.resolutionFile.status !== '可引用') return unchanged(state, '请核对分红决议、日期、资格股数、金额与文件');
-  if (input.currency && input.currency !== 'U' && (!/^[A-Z]{3}$/.test(input.currency)
-    || !input.originalAmount || !input.rateUPerUnit || !input.rateCheckedAt
-    || !validDay(input.rateCheckedAt) || input.rateCheckedAt > state.sandboxClock
-    || input.fxEvidence?.category !== '汇率依据' || input.fxEvidence.status !== '可引用'
-    || convertedMicroU(input.originalAmount, input.rateUPerUnit) !== BigInt(micro(input.approvedAmountU)!)))
-    return unchanged(state, '请核对原币金额、汇率及依据');
   if (state.distributions.some(row => row.eventType === '股息分配' && row.equityDividend?.assetId === input.assetId
     && row.equityDividend.eventKey === input.eventKey.trim() && row.status !== '已取消'))
     return unchanged(state, '该分红事项已有批次');
@@ -80,6 +80,7 @@ export function deleteEquityDividendDraft(state: AppState, draftId: string): Moc
 
 /** One evidenced corporate event covers every published RWA offering of the company. */
 export function createEquityDividend(state: AppState, input: EquityDividendInput): MockResult {
+  if (!usdtOnly(input)) return unchanged(state, '新股息批次仅支持 USDT 金额，不接受原币或汇率');
   const asset = state.assets.find(row => row.id === input.assetId && row.subtype === DIRECT_EQUITY_SUBTYPE);
   if (!asset || !input.eventKey.trim() || !input.title.trim() || !input.period.trim()) return unchanged(state, "请选择普通股资产并填写分红事项、名称及期间");
   if (!validDay(input.resolutionDate) || !validDay(input.recordDate) || !validDay(input.paymentDate)
@@ -94,13 +95,6 @@ export function createEquityDividend(state: AppState, input: EquityDividendInput
     && (row.status !== "已作废" || state.distributionPayments.some(payment => payment.batchId === row.id))))
     return unchanged(state, "同一企业的同一分红事项已有有效批次");
   const approvedMicroU = micro(input.approvedAmountU);
-  const currency = input.currency || "U";
-  if (currency !== "U" && (!/^[A-Z]{3}$/.test(currency) || !input.originalAmount || !input.rateUPerUnit
-    || !input.rateCheckedAt || !validDay(input.rateCheckedAt) || input.rateCheckedAt > state.sandboxClock
-    || input.fxEvidence?.category !== "汇率依据" || input.fxEvidence.status !== "可引用"
-    || !input.fxEvidence.id || !approvedMicroU
-    || convertedMicroU(input.originalAmount, input.rateUPerUnit) !== BigInt(approvedMicroU)))
-    return unchanged(state, "原币分红金额、汇率、核对日、换算依据或折 U 金额不可核对");
   const capital = equityCapital(state, asset.id, input.recordDate);
   if (!approvedMicroU || !capital || !Number.isSafeInteger(input.eligibleShares)
     || input.eligibleShares <= 0 || input.eligibleShares > capital.issued
@@ -163,10 +157,7 @@ export function createEquityDividend(state: AppState, input: EquityDividendInput
       eligibleShares: input.eligibleShares, issuedShares: capital.issued, platformShares, externalShares,
       externalGrossMicroU, platformGrossMicroU, deductionsMicroU,
       resolutionFile: structuredClone(input.resolutionFile), capitalEvidence: structuredClone(capital.evidence),
-      capitalVersion: capital.version, snapshotIds: snapshots.map(row => row.id),
-      ...(currency === "U" ? {} : { originalCurrency: currency, originalAmount: input.originalAmount,
-        rateUPerUnit: input.rateUPerUnit, rateCheckedAt: input.rateCheckedAt,
-        fxEvidence: structuredClone(input.fxEvidence!) }) } };
+       capitalVersion: capital.version, snapshotIds: snapshots.map(row => row.id) } };
   const error = equityDividendSafetyError(next, batch);
   return error ? unchanged(state, error) : { state: { ...next, distributions: [...next.distributions, batch] }, changed: true };
 }

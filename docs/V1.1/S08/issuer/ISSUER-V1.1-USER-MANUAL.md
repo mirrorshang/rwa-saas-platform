@@ -394,4 +394,8 @@ Token 与资金交付顺序必须是：付款进入合约托管并达到最终�
 
 服务端工程师应从 [S08 API/Data Contract](../engineering/API-AND-DATA-CONTRACT.md)、[字段字典](../engineering/DATA-DICTIONARY.md)、[状态机](../engineering/BUSINESS-STATE-MACHINES.md) 和 [Backend Implementation Backlog](../engineering/BACKEND-IMPLEMENTATION-BACKLOG.md) 开始。必须先实现租户隔离、幂等、版本快照、文件授权和审计，再接入 KYB/KYC、支付、登记、Token 和 Claim。
 
+## Batch 03 金额录入说明
+
+新建住宅资产的价格、评估及租金金额直接录入 USDT，不选择币种；新股息仅录入有决议依据的 USDT 批准总额，不填写原币或汇率。新租金上报同样填写 USDT 实收金额与扣项。历史 AED/CNY Sandbox 记录保留原金额和币种，不能直接改标签或按旧汇率生成新批次。所有付款和 Claim 仍为 Mock，不代表真实到账。
+
 

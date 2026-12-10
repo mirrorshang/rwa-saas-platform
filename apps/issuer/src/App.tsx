@@ -545,6 +545,7 @@ function App() {
   const [drawer, setDrawer] = useState<Drawer>(null);
   const [workspace, setWorkspace] = useState<Drawer>(initialRoute.workspace);
   const [messagesOpen, setMessagesOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const [toast, setToast] = useState("");
   const [collapsed, setCollapsed] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
@@ -605,6 +606,8 @@ function App() {
     setModule(id);
     setTab(targetTab);
     setMobileNav(false);
+    setAccountOpen(false);
+    setMessagesOpen(false);
     setDrawer(null);
     setWorkspace(null);
     sessionStorage.removeItem("rwa-issuer-detail-route");
@@ -662,6 +665,7 @@ function App() {
   const unread = visibleMessages(state).filter((m) => !m.read).length;
   const restricted = state.kybStatus !== "已通过";
   const activeMeta = nav.find((n) => n.id === module)!;
+  const demoAccount = activeDemoIssuer();
 
   if (window.location.pathname === '/test-controls/issuer') {
     if (!internalControlAllowed()) return <main><h1>页面不可用</h1></main>;
@@ -764,17 +768,6 @@ function App() {
             );
           })}
         </nav>
-        <div className="sidebar-bottom">
-
-          <div className="user">
-            <div className="avatar">DE</div>
-            <div>
-              <b>企业管理员</b>
-              <small>{state.company?.name || "尚未创建企业"}</small>
-            </div>
-            <ChevronDown size={14} />
-          </div>
-        </div>
       </aside>
 
       <main>
@@ -793,14 +786,24 @@ function App() {
               </>
             )}
           </div>
-          <button className="icon-btn help" onClick={() => setToast("请在企业管理核对 KYB、套餐和钱包；在资产与发行查看资料缺项。原任务结果未知时，请核对原记录，不要重复提交。")}>
-            帮助
-          </button>
-          <button className="icon-btn" onClick={leaveDemoIssuer}>退出演示企业</button>
-          <button className="icon-btn notification" onClick={() => setMessagesOpen(!messagesOpen)}>
-            消息
-            {unread > 0 && <em>{unread}</em>}
-          </button>
+          <div className="topbar-actions">
+            <button className="icon-btn help" onClick={() => setToast("请在企业管理核对 KYB、套餐和钱包；在资产与发行查看资料缺项。原任务结果未知时，请核对原记录，不要重复提交。")}>帮助</button>
+            <button className="icon-btn notification" aria-expanded={messagesOpen} onClick={() => { setAccountOpen(false); setMessagesOpen(!messagesOpen); }}>
+              消息
+              {unread > 0 && <em>{unread}</em>}
+            </button>
+            <div className="account-control">
+              <button className="account-trigger" aria-expanded={accountOpen} aria-haspopup="menu" onClick={() => { setMessagesOpen(false); setAccountOpen(!accountOpen); }}>
+                <span className="account-trigger-copy"><b>{state.company?.name || "尚未创建企业"}</b><small>{demoAccount?.includes("@") ? demoAccount : "企业管理员 · 演示账号"}</small></span>
+                <ChevronDown size={14} />
+              </button>
+              {accountOpen && <div className="account-menu" role="menu">
+                <div className="account-menu-identity"><b>{state.company?.name || "尚未创建企业"}</b><small>{demoAccount?.includes("@") ? demoAccount : "演示企业账号"} · 企业管理员</small></div>
+                <button role="menuitem" onClick={leaveDemoIssuer}>退出演示企业</button>
+              </div>}
+            </div>
+            <button className="icon-btn account-exit" onClick={leaveDemoIssuer}>退出</button>
+          </div>
           {messagesOpen && (
             <Messages
               state={state}
@@ -1392,9 +1395,6 @@ function AssetsPage({
           <span>
             <b>{state.assets.filter((a) => a.status === "Ready").length}</b> Ready
           </span>
-          <span>
-            <b>{formatU(state.assets.filter((a) => a.subtype === "单笔企业借款债权").reduce((n, a) => n + assetAgreedValueU(a), 0))}</b> U 债权规模
-          </span>
           <button onClick={() => setDrawer({ type: "catalog" })}>
             查看 7×23 分类目录 <ArrowRight size={14} />
           </button>
@@ -1619,13 +1619,13 @@ function AssetsPage({
           <table>
             <thead>
               <tr>
-                <th>Offering</th>
-                <th>关联资产 / 权益</th>
-                <th>发行规模</th>
-                <th>单价 / 募集目标</th>
-                <th>已募集 / 剩余</th>
-                <th>时间窗口</th>
-                <th>状态</th>
+                <th>发行期次</th>
+                <th>关联资产 / 权益结构</th>
+                <th>发行 Token 数量</th>
+                <th>每 Token 价格 / 募集目标</th>
+                <th>已匹配金额 / 剩余目标</th>
+                <th>认购时间</th>
+                <th>认购状态</th>
                 <th />
               </tr>
             </thead>
@@ -1652,9 +1652,9 @@ function AssetsPage({
                       </small>
                     </td>
                     <td>
-                      {a?.name}
+                      {a?.name || "关联资产未找到"}
                       <small>
-                        {i?.type} · {i?.version}
+                        {i ? `${i.name} · ${i.type} · ${i.version}` : "关联权益结构未找到"}
                       </small>
                     </td>
                     <td>
@@ -5153,10 +5153,12 @@ function DrawerPanel({
                     ))}
                   </div>
                 ) : null}
-                <Button variant="secondary" onClick={() => runAssetCheck(asset)}>
-                  <ClipboardCheck size={15} />
-                  完成资料检查
-                </Button>
+                <div className={asset.subtype === "住宅物业" ? "asset-check-action" : undefined}>
+                  <Button variant="secondary" onClick={() => runAssetCheck(asset)}>
+                    <ClipboardCheck size={15} />
+                    完成资料检查
+                  </Button>
+                </div>
               </Section>
               <Section title="关联业务">
                 <LinkRow
@@ -6153,15 +6155,10 @@ function CreateAsset({
     </div>
   );
   return (
-    <div className="create-form">
-      <div className="form-progress">
-        <span className="active">1 分类</span>
-        <i />
-        <span className="active">2 资料</span>
-        <i />
-        <span>3 法律/估值</span>
-        <i />
-        <span>4 预览</span>
+    <div className="create-form asset-create-form">
+      <div className="form-section-title">
+        <b>资产基础信息</b>
+        <small>选择资产模板并填写基本资料</small>
       </div>
       <div className="info-note">
         <Sparkles size={17} />

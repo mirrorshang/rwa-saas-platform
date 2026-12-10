@@ -1,12 +1,14 @@
 # Issuer SaaS V1.1 工程师增量交接说明
 
+> **后续资金规则更新（2026-12-11）：**本文件第 9 行原“老股款项的收款操作与出售方经济归属须分别建模”已被 [DEC-V1.1-FUNDS-20261211](../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md) 取代。新股/老股认购款均先进入 Offering 合约托管；有效登记后 Mint 与 USDT 自动转入 Offering 固定企业收款钱包在同一笔交易完成。平台只记录老股股份来源及转让授权，不配置出售方收款钱包、不管理企业对出售方的线下付款。
+
 ## 2026-12-10 普通股模块增量
 
 批准范围仍以 `docs/PRODUCT/DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md` 和 `docs/PRODUCT/V1.1-DIRECT-EQUITY-UI-READY-PRD.md` 为准。代码在独立分支 `feat/v1.1-direct-equity-completion`，尚未提交、推送或合并；验收状态在 [交付核对记录](EQUITY/EQUITY-01-FINAL-DELIVERY-REPORT.md)。
 
 Issuer 的股本事实由 `directEquity.ts` 从企业证明版本和有效登记重建。`equityCapital` 返回已发行总股本 T、平台登记 R、外部股份 E；新股登记令 T/R 同增，老股登记令 R 增、E 减且 T 不变。`issuerModule02.ts` 在普通股 Offering 到期时保留已登记及待核实订单容量，只释放未售部分；`issuerModule01.ts` 加载时校验释放记录并保留原始损坏数据。`equityDividend.ts` 固定登记日全体股份分母、平台明细和外部汇总，`equityAnnouncement.ts` 固定公告版本与受众。`jointTestState.ts` 与 V/M 投影只用于显式本地联测，不构成生产 API。
 
-后端落地需以原请求键保证付款、登记、Token 与 Claim 幂等，分别保存真实审计时间和业务有效时间；历史股本和股息快照不可覆盖。外部股东只保存汇总，不把企业私有名册公开到 V/M。老股款项的收款操作与出售方经济归属须分别建模。正式数据库、法定登记、文件签署、实款及链上服务仍未实现或验收。
+后端落地需以原请求键保证付款、登记、Token 与 Claim 幂等，分别保存真实审计时间和业务有效时间；历史股本和股息快照不可覆盖。外部股东只保存汇总，不把企业私有名册公开到 V/M。老股认购款按统一规则在有效登记后 Mint+Release 同一交易转入 Offering 固定企业收款钱包；出售方仅作为股份来源与转让授权记录，不管理其线下经济对价。正式数据库、法定登记、文件签署、实款及链上服务仍未实现或验收。
 
 版本：2026-12-01，产品/UI 前端候选。本文件只说明 V1.1 相对 V1.0 的变化和接手位置；原有登录、企业、资产、发行、认购、资金、Token、收益等操作步骤继续参阅[Issuer SaaS V1.0 全流程操作手册](../Issuer%20SaaS%20V1.0%20全流程操作手册.md)，不在此重写。候选前端和本地联测均不等于正式业务服务。
 

@@ -2398,6 +2398,25 @@ td:last-child {
   color: #52625f;
   margin-bottom: 12px;
 }
+.drawer-section .property-subheading {
+  margin: 16px 0 4px;
+  color: #2a3b38;
+  font-size: 11px;
+  font-weight: 600;
+}
+.drawer-section .detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.drawer-section .detail-grid > span,
+.drawer-section .body-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .drawer-section .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .body-copy {
   font-size: 9px;
   color: #6e7e7b;
@@ -4382,6 +4401,20 @@ tbody tr:hover {
 
 .business-workspace .field {
   margin-bottom: 18px;
+}
+
+.business-workspace .mapping-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 18px;
+  color: #465164;
+  line-height: 1.5;
+}
+
+.business-workspace .mapping-confirmation input {
+  flex: 0 0 auto;
+  margin: 0;
 }
 
 .field > span {

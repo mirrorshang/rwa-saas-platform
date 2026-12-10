@@ -17,7 +17,7 @@
 ## 变更文件
 
 - 代码：`apps/issuer/src/App.tsx`、`assetMoney.ts`、`data.ts`、`equityDividend.ts`、`issuerModule04.ts`；`apps/investor-portal/src/domain.ts`、相关页面；`apps/website/src/issuerPortfolioV1.ts`、相关 Issuer Workspace 页面。
-- 金额口径补齐：`apps/issuer/src/v11AssetTemplates.ts`、`v11Instrument.ts`、`directEquity.ts`，`apps/investor-portal/src/data.ts`，`apps/website/src/offeringDomain.ts`、`issuerSharedWorkV1.ts`。
+- 金额口径补齐：`apps/issuer/src/v11AssetTemplates.ts`、`directEquity.ts`，`apps/investor-portal/src/data.ts`，`apps/website/src/offeringDomain.ts`、`issuerSharedWorkV1.ts`。债权 Token 映射的持久化历史字符串仍保留 `U`，页面预览以 USDT 展示；直接修改规范化字符串会破坏已有债权快照安全校验。
 - 测试：`assetMoney.test.mjs`、`equityDividend.test.mjs`、`issuerModule04.test.mjs`、`s06cSafety.test.mjs`、`issuerPage.fixture.mjs`、`issuerPage.test.mjs`；新增 `.github/workflows/frontend-v11.yml`，将 V/M 与 Website 纳入 PR 门禁。
 - 文档：正式 `V1.1-PRD-DELTA.md`、S08 Issuer/V/M 使用手册、S08 数据字典、本报告和夜间总报告。
 
@@ -38,4 +38,5 @@
 
 - 本地 Commit `28525c4b`、`d36c4d58`、`db437d3c`；对应 GitHub API 提交 `2b7d1f21d4d54cb9c1334ab008385c05136ca781`、`2c8882a01fb7bd8a4dd8fe99e038726b7cd78487`、`67a12a078fd5778f6dad907dc7480c115a7ca548`。Draft PR [#42](https://github.com/mirrorshang/rwa-saas-platform/pull/42)。最新文案补丁提交待补录。
 - 初次 Issuer CI [Run 18](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48657664545) 因页面测试仍断言旧 CNY Mock 数值失败；已修正，Run 20 复验通过。首次失败不作为通过证据。
+- 金额文案补丁 [Run 21](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48658980922) 因直接改动债权 Token 映射持久化字符串导致历史债权安全校验失败；已恢复该内部字符串，48 项债权/分配安全测试在本地复验 PASS，完整 CI 待重新运行。Run 21 不作为通过证据。
 - 当前状态：PARTIAL。需通过完整 CI，并补浏览器截图、Console 和人工核对。Batch 04 与本批金额实现有共享页面，待自动门禁通过后再叠加。

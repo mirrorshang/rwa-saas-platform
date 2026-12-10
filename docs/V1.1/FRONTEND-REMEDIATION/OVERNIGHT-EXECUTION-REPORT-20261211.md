@@ -4,7 +4,7 @@
 
 - 远端 `main`：`c4ba267babda5744ff4ad04df517579e78252291`。
 - 规划 [PR #40](https://github.com/mirrorshang/rwa-saas-platform/pull/40)：Draft/Open/Unmerged，HEAD `ab0aa0c4de6d16d95cd6485a58c83ca522e6d2eb`；Batch 02 以该分支为 Base。
-- 当前最高集成分支：`codex/v11-batch-03-frontend`。后续批次须以此前一批实际可用分支为 Base，不合并 main、不转 Ready。
+- 当前最高累计分支：`codex/v11-batch-04-frontend`；其中 V11-009 阻断，尚非完整通过的 Batch 04 集成检查点。后续批次须以此前一批实际可用分支为 Base，不合并 main、不转 Ready。
 
 ## 批次状态
 
@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | 02 | V11-010/015/016/021/034/037 | `codex/v11-batch-02-frontend` / [#41](https://github.com/mirrorshang/rwa-saas-platform/pull/41) | [CI Run 16](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48652333899)：157/157 tests、TypeScript、Build PASS；本地相关域测试 48 PASS；`git diff --check` PASS | 浏览器截图、Console、视觉回归、产品负责人验收 NOT VERIFIED；状态 PARTIAL，详见 [Batch 02 报告](BATCH-02-EXECUTION-REPORT.md) |
 | 03 | V11-008/052 | `codex/v11-batch-03-frontend` / [#42](https://github.com/mirrorshang/rwa-saas-platform/pull/42) | [Issuer Run 22](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48659460981)：158/158、TypeScript、Build PASS；[跨端 Run 4](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48659460813)：V/M 测试/TypeScript/Build、Website Lint/Build PASS | 浏览器截图、Console、视觉回归、产品负责人验收 NOT VERIFIED；状态 PARTIAL，详见 [Batch 03 报告](BATCH-03-EXECUTION-REPORT.md) |
-| 04 | V11-007/009/014 | `codex/v11-batch-04-frontend` / Draft PR 待创建 | V11-007/014 本地相关 18/18 PASS；完整 CI 待执行 | V11-009 自动审批拒绝，状态 BLOCKED；浏览器、截图、Console、人工验收 NOT VERIFIED，详见 [Batch 04 报告](BATCH-04-EXECUTION-REPORT.md) |
+| 04 | V11-007/009/014 | `codex/v11-batch-04-frontend` / [#43](https://github.com/mirrorshang/rwa-saas-platform/pull/43) | V11-007/014 本地相关 18/18 PASS；[Issuer Run 24](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48660895390) 自动测试、TypeScript、Build PASS | V11-009 自动审批拒绝，状态 BLOCKED；浏览器、截图、Console、人工验收 NOT VERIFIED，详见 [Batch 04 报告](BATCH-04-EXECUTION-REPORT.md) |
 | 05–09 | 见台账 §6.8 | 尚未交付 | 尚无结果 | 待按依赖顺序执行，不宣称 PASS |
 
 ## 未通过与风险

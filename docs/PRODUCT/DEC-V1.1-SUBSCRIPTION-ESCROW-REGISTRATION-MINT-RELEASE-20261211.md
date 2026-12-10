@@ -40,7 +40,7 @@ PaymentEscrowed：资金进入合约托管并达到链上最终性
   ① Mint Token 至投资者接收钱包
   ② USDT 从托管合约转入 Offering 固定企业收款钱包
         ↓
-Mint 与 FundsReleased 事件均成功、交易达到最终性
+Mint 与实际 USDT Transfer 均成功、交易达到最终性；若合约另发独立 FundsReleased 业务事件则一并留证，但不替代 Transfer
         ↓
 系统同步订单、持有人、Token、收款记录和钱包流水
         ↓

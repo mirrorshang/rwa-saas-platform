@@ -41,7 +41,6 @@ Issuer 是单页应用，主路由由 `src/App.tsx` 的 `parseRoute()` 解析。
 | 持有人管理 | `/investors?tab=持有人管理` |
 | 收款与对账 | `/funds?tab=收款与对账` |
 | 退款与异常 | `/funds?tab=退款与异常` |
-| 募集款结算（V1.1 已取消；仅保留历史兼容） | `/funds?tab=募集款结算` → 重定向至 `/funds?tab=收款与对账`；不再展示旧结算页面 |
 | 合约管理 | `/token?tab=合约管理` |
 | Token 操作 | `/token?tab=Token%20操作` |
 | 链上记录与对账 | `/token?tab=链上记录与对账` |
@@ -54,6 +53,12 @@ Issuer 是单页应用，主路由由 `src/App.tsx` 的 `parseRoute()` 解析。
 | 钱包管理 | `/company?tab=钱包管理` |
 | 套餐订阅 | `/company?tab=套餐订阅` |
 | 详情抽屉/深链接 | `/assets/:id`、`/instruments/:id`、`/offerings/:id`、`/issuance-readiness/:id` |
+
+旧路由兼容（非当前导航）：
+
+- 独立 Issuer 应用：`/funds?tab=募集款结算` → `/funds?tab=收款与对账&notice=legacy-settlement-removed`。
+- Website Issuer Workspace：`/issuer/settlement` 及其详情子路由（包括 `/issuer/settlement/:id`）→ `/issuer/receipts?notice=legacy-settlement-removed`。
+- 两套旧路由均显示「V1.1 已取消募集款结算，认购款在有效登记后自动释放；请在收款与对账查看资金进度」。旧结算记录 ID 不映射为收款/付款 ID；历史截图 [011](../../S07/evidence/S07/011-issuer-funds-募集款结算-1440.png) 仅作历史证据。
 
 左侧菜单可折叠；顶栏“帮助”只显示操作提示，“消息”打开企业消息面板。点击表格行进入详情抽屉，关闭抽屉返回原列表。
 
@@ -275,7 +280,7 @@ Unknown、失败、回滚和差异均保留原记录并进入人工核对，不�
 | 收款与对账 | `/funds?tab=收款与对账` | 只读查看付款引用、订单、Offering、应收金额、实际进入合约托管的金额、付款交易 Hash、合约状态、登记/交付进度、企业自动到账金额及释放交易 Hash。系统自动监听并定时核验，不提供企业手动运行对账或确认到账操作。历史截图：[009](../../S07/evidence/S07/009-issuer-funds-收款与对账-1440.png) |
 | 退款与异常 | `/funds?tab=退款与异常` | 只读查看金额不符、付款失败/Unknown、登记异常、Mint/Release 异常及退款记录；展示原订单、原付款、异常原因、退款状态、退款交易 Hash。Issuer 企业管理员不能发起、批准、修改或重试退款。历史截图：[010](../../S07/evidence/S07/010-issuer-funds-退款与异常-1440.png) |
 
-V1.1 产品规则已取消独立「募集款结算」页面、可结算余额、结算批次、企业领取/提现/划拨申请或手工确认到账。当前 Mock 源码仍可能保留旧菜单/路由和页面实现；它们是待后续授权实施移除的历史 UI，不代表当前产品要求，也不作为当前功能验收项。历史截图 [011](../../S07/evidence/S07/011-issuer-funds-募集款结算-1440.png) 仅作为旧页面证据保留，不代表当前产品要求。
+V1.1 产品规则已取消独立「募集款结算」页面、可结算余额、结算批次、企业领取/提现/划拨申请或手工确认到账。当前 main 的 Mock 源码仍可能保留旧菜单、路由和页面实现；它们属于待按本规格实施清理的历史 UI，不代表 V1.1 当前产品要求，也不作为当前功能验收项。独立 Issuer 应用与 Website Issuer Workspace 的旧入口均按上方兼容规则跳转，不将旧结算详情 ID 映射为收款记录。历史截图 [011](../../S07/evidence/S07/011-issuer-funds-募集款结算-1440.png) 仅作为旧页面证据保留。
 
 资金状态处理：
 
@@ -284,7 +289,7 @@ V1.1 产品规则已取消独立「募集款结算」页面、可结算余额、
 - `登记处理中/待核实`：资金继续留在合约托管，不向企业释放。
 - `已登记待交付`：有效登记已形成；等待授权合约执行 Mint 与自动释放。
 - `交付处理中/Unknown`：查询原 DeliveryReleaseIntent/交易，不重复 Mint 或转账。
-- `已完成`：Mint 与 USDT 自动转入 Offering 固定企业收款钱包在同一笔链上交易中成功并达到最终性。
+- `已完成`：Mint 与实际 USDT Transfer 在同一笔链上交易中成功并达到最终性，Transfer 已核对 Offering 固定企业收款钱包地址、Token 合约和金额；独立 FundsReleased 业务事件（若存在）只作关联证据。
 - `失败/回滚`：按链上原始结果展示；交易回滚时资金仍在托管合约，不虚构退款。
 - `退款处理中/已退款`：只展示平台授权退款服务的真实结果；退款失败不等于退款成功。
 

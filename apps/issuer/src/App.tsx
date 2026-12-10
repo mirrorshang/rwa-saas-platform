@@ -1596,14 +1596,6 @@ function AssetsPage({
         description="创建独立发行期次，绑定确定的资产、权益版本、容量与收款钱包。"
         actions={
           <>
-            <Button variant="secondary" onClick={() => {
-              const first = state.offerings.find((item) => item.confirmed);
-              if (first) setDrawer({ type: "issuance-readiness", id: first.id });
-              else toast("请先打开 Offering 详情并确认发行方案");
-            }}>
-              <ClipboardCheck size={16} />
-              查看发行准备资料
-            </Button>
             <Button onClick={() => setDrawer({ type: "offering-create" })}>
               <Plus size={16} />
               新建 Offering
@@ -5093,30 +5085,29 @@ function DrawerPanel({
               <DetailHero title={asset.name} id={asset.code} status={asset.status} />
               <div className="detail-grid">
                 <D label="资产类别" value={`${asset.category} / ${asset.subtype}`} />
-                <D label={assetAmountLabel(asset)} value={assetAmountDisplay(asset)} />
-                <D label="第三方评估价值" value={assetAppraisalLabel(asset)} />
-                <D label="所在地区" value={asset.location || "不适用"} />
-                <D
-                  label="评估日期"
-                  value={String(
-                    asset.details?.appraisalDate || asset.details?.valuationDate || "尚未填写",
-                  )}
-                />
-                <D
-                  label="评估机构"
-                  value={String(asset.details?.appraiser || (asset.subtype === "单笔企业借款债权" ? "债权估值依据见归档文件" : "未提供"))}
-                />
+                {asset.subtype !== "住宅物业" && <>
+                  <D label={assetAmountLabel(asset)} value={assetAmountDisplay(asset)} />
+                  <D label="第三方评估价值" value={assetAppraisalLabel(asset)} />
+                  <D label="所在地区" value={asset.location || "不适用"} />
+                  <D label="评估日期" value={String(asset.details?.appraisalDate || asset.details?.valuationDate || "尚未填写")} />
+                  <D label="评估机构" value={String(asset.details?.appraiser || (asset.subtype === "单笔企业借款债权" ? "债权估值依据见归档文件" : "未提供"))} />
+                </>}
               </div>
               {asset.subtype === "住宅物业" && asset.details && (
-                <Section title="住宅与租约事实">
+                <Section title="房产信息">
+                  <h4 className="property-subheading">房产基础信息</h4>
                   <div className="detail-grid">
+                    <D label="所在地区" value={asset.location || "未填写"} />
                     <D label="物业地址" value={String(asset.details.address || "未填写")} />
                     <D
                       label="户型 / 面积"
                       value={`${asset.details.propertyLayout || "—"} / ${asset.details.area || "—"}㎡`}
                     />
+                    <D label="住宅用途" value={String(asset.details.use || "未填写")} />
+                    <D label="当前使用状态" value={String(asset.details.occupancy || "未填写")} />
                     <D label="权利人" value={String(asset.details.owner || "未填写")} />
                     <D label="权利性质" value={String(asset.details.rightNature || "未填写")} />
+                    <D label="与发行企业关系" value={String(asset.details.relation || "未填写")} />
                     <D
                       label="资产约定价格"
                       value={formatResidentialMoney(asset, "agreedPrice")}
@@ -5125,11 +5116,20 @@ function DrawerPanel({
                       label="第三方评估"
                       value={formatResidentialMoney(asset, "appraisal")}
                     />
+                    <D label="评估日期" value={String(asset.details.appraisalDate || "未填写")} />
                     <D label="评估机构" value={String(asset.details.appraiser || "未填写")} />
+                  </div>
+                  <h4 className="property-subheading">租赁与收益信息</h4>
+                  <div className="detail-grid">
+                    <D label="运营方" value={String(asset.details.operator || "未填写")} />
                     <D
                       label="合同月租金"
                       value={`${formatResidentialMoney(asset, "monthlyRent")} / 月`}
                     />
+                    <D label="核实净租金" value={formatResidentialMoney(asset, "netRent")} />
+                    <D label="净租金核算期间" value={String(asset.details.netRentPeriod || "未填写")} />
+                    <D label="净租金核对日期" value={String(asset.details.netRentCheckedAt || "未填写")} />
+                    <D label="租金频率" value={String(asset.details.frequency || "未填写")} />
                     <D
                       label="租赁期间"
                       value={`${asset.details.leaseStart || "—"} 至 ${asset.details.leaseEnd || "—"}`}
@@ -5167,11 +5167,11 @@ function DrawerPanel({
                   </p>
                 </Section>
               )}
-              <Section title="投资者公开字段预览">
+              {asset.subtype !== "住宅物业" && <Section title="投资者公开字段预览">
                 <p className="body-copy">仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。</p>
                 <div className="detail-grid">{publicAssetFacts(asset).map(fact => <D key={fact.key} label={fact.label} value={fact.value} />)}</div>
                 {!publicAssetFacts(asset).length && <p className="body-copy">暂无获准公开的资产字段；缺失内容保持未披露。</p>}
-              </Section>
+              </Section>}
               <Section title="权属与估值">
                 <p className="body-copy">
                   文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。
@@ -5432,6 +5432,7 @@ function DrawerPanel({
                       id={`${off.id} · ${off.round}`}
                       status={off.subscriptionStatus?.replace(/^Sandbox /, "") || off.status}
                     />
+                    <Section title="01 发行方案基本信息">
                     <div className="detail-grid">
                       <D label="Token 发行份数" value={off.tokens.toLocaleString()} />
                       <D label="每 Token 价格" value={formatU(off.price)} />
@@ -5439,54 +5440,24 @@ function DrawerPanel({
                       <D label={off.equity?.transaction === "existing_share_transfer" ? "已匹配转让款" : "已募集金额"} value={formatU(raised)} />
                       <D label={off.equity?.transaction === "existing_share_transfer" ? "剩余待匹配转让款" : "剩余募集金额"} value={formatU(Math.max(0, target - raised))} />
                       <D label="最低认购" value={formatU(off.minimum || 0)} />
-                      <D label="时区" value="UTC+8" />
                       <D label="合约状态" value={off.contractStatus?.replace(/^模拟/, "") || "未申请"} />
                       <D label="发布状态" value={off.publicationStatus?.replace(/^Sandbox /, "") || "未发布"} />
                       <D label="Token" value={off.tokenIssuanceStatus || "未发行"} />
                       {off.publicationStatus === "Sandbox 已发布" && <D label="当前业务日期" value={state.sandboxClock || "未设置"} />}
+                      <D label="认购开始日期（UTC+8）" value={off.start || "未填写"} />
+                      <D label="认购截止日期（UTC+8）" value={off.end || "未填写"} />
                     </div>
-                    {off.summary && (
-                      <div className="info-note">
-                        <FileText size={17} />
-                        <p>{off.summary}</p>
-                      </div>
-                    )}
-                    <Section title="投资者视角 · 最终发布预览">
-                      <p className="body-copy">{off.confirmed ? "以下使用已确认的固定版本。" : "以下为草稿预览；确认后才会冻结版本。"} 公开发行与上架仍须完成相应审核。</p>
+                    </Section>
+                    <Section title="02 项目简介与投资者披露">
+                      <p className="body-copy">{off.summary || "尚未填写项目简介"}</p>
+                      {previewReturn && previewReturn.kind !== "未提供" && <p className="body-copy">预期回报：{previewReturn.kind} {previewReturn.minPercent}{typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}%（非承诺）。测算期间：{previewReturn.period}；价格依据：{formatU(previewReturn.priceAtCalculation)}；风险：{previewReturn.risks}</p>}
+                    </Section>
+                    <Section title="03 关联资产、权益与资料">
                       <div className="detail-grid">
-                        <D label="项目及资产" value={`${off.name} · ${previewAsset?.name || "待核实"}`} />
-                        <D label="权益类型" value={previewInstrument?.type || "待核实"} />
-                        <D label="核心回报指标" value={previewReturn && previewReturn.kind !== "未提供" ? `${previewReturn.kind} ${previewReturn.minPercent}${typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}% · 非承诺` : previewInstrument?.type === "债权" ? `合同固定年利率 ${previewInstrument.terms?.annualRate || "待核实"}% · 非保证兑付` : previewInstrument?.type === "股权" ? "股息依有效决议 · 不保证分红" : "未提供预期年化"} />
-                        <D label="每份价格 / 最低认购" value={`${formatU(off.price)} / ${formatU(off.minimum || 0)}`} />
-                        <D label="权益期限" value={`${previewInstrument?.terms?.startDate || "待核实"} 至 ${previewInstrument?.terms?.maturityDate || previewInstrument?.terms?.termArrangement || "待核实"}`} />
-                        <D label="分配 / 付息周期" value={String(previewInstrument?.terms?.frequency || previewInstrument?.terms?.dividendRights || "以权益文件为准")} />
-                        <D label="SPV" value={previewInstrument?.spvMode === "不涉及" ? "不涉及 SPV" : previewInstrument?.spv?.legalName || "待核实"} />
-                        <D label="法律权利主体" value={String(previewInstrument?.terms?.shareIssuer || previewInstrument?.terms?.responsibleParty || "待核实")} />
-                        <D label="退出 / 偿还" value={String(previewInstrument?.terms?.exitArrangement || previewInstrument?.terms?.repayment || previewInstrument?.terms?.expiryArrangement || "以权益文件为准")} />
+                        <D label="所属发行项目" value={state.projects.find((item) => item.id === off.projectId)?.name || "待核对"} />
+                        <D label={off.publicationStatus === "Sandbox 已发布" ? "实际发布版本" : off.confirmed ? "本期已确认版本" : "拟引用版本"} value={`资产资料版本 ${off.assetVersion || "待核对"} · 权益结构版本 ${off.instrumentVersion || "待核对"} · 发行方案版本 ${off.revision || "待核对"}`} />
+                        {off.confirmed && <D label="本期确认时间" value={off.confirmationSnapshot?.confirmedAt || "历史版本未记录"} />}
                       </div>
-                      {previewReturn && previewReturn.kind !== "未提供" && <p className="body-copy">测算期间：{previewReturn.period}；价格依据：{formatU(previewReturn.priceAtCalculation)}；风险：{previewReturn.risks}</p>}
-                      <p className="body-copy">已授权公开文件：{previewFiles.length ? previewFiles.map(file => `${file.name} v${file.version}`).join("、") : "暂无；不能确认新版披露"}</p>
-                      {publication && off.disclosureSchemaVersion === 2 && <Button variant="secondary" onClick={() => { try { const dto = buildPublishedOfferingDisclosure(publication); const blob = new Blob([JSON.stringify(dto, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${off.id}-published-disclosure-v1.1.json`; anchor.click(); URL.revokeObjectURL(url); toast("已从本次发布快照导出公开披露文件"); } catch (error) { toast(error instanceof Error ? error.message : "披露导出失败"); } }}>导出已发布披露数据 JSON</Button>}
-                      {publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(localStorage, window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(localStorage, publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? '上架申请已提交，等待平台审核' : '本次发布的上架申请已存在或资料不完整')}>申请总投资者平台上架</Button>}
-                    </Section>
-                    <Section title="发行时间">
-                      <div className="timeline-simple">
-                        <span>
-                          <i />
-                          <small>开始</small>
-                          <b>{off.start}</b>
-                        </span>
-                        <em />
-                        <span>
-                          <i />
-                          <small>结束</small>
-                          <b>{off.end}</b>
-                        </span>
-                      </div>
-                    </Section>
-                    <Section title="关联与守卫">
-                      <D label="内部 Project" value={state.projects.find((item) => item.id === off.projectId)?.name || "待核对"} />
-                      <D label="引用版本" value={`Asset v${off.assetVersion || 1} · Instrument ${off.instrumentVersion || "待核对"} · Offering r${off.revision || 1}`} />
                       <LinkRow
                         label="资产档案"
                         value={state.assets.find((a) => a.id === off.assetId)?.name || ""}
@@ -5496,7 +5467,7 @@ function DrawerPanel({
                         }}
                       />
                       <LinkRow
-                        label="权益版本"
+                        label="权益结构"
                         value={state.instruments.find((i) => i.id === off.instrumentId)?.name || ""}
                         onClick={() => {
                           close();
@@ -5523,51 +5494,38 @@ function DrawerPanel({
                         }
                       />
                     </Section>
-                    <Section title="最终发行确认">
-                      <div className="guard-list">
-                        <span>
-                          <Check size={15} />
-                          Asset Ready
-                        </span>
-                        <span>
-                          <Check size={15} />
-                          Instrument 固定版本
-                        </span>
-                        <span>
-                          <Check size={15} />
-                          唯一容量池
-                        </span>
-                        <span>
-                          <Check size={15} />
-                          企业结算钱包
-                        </span>
+                    <Section title="04 投资者公开信息预览">
+                      <p className="body-copy">{off.confirmed ? "以下使用已确认的固定版本。" : "以下为草稿预览；确认后才会冻结版本。"} 公开发行与上架仍须完成相应审核。</p>
+                      <div className="detail-grid">
+                        <D label="项目及资产" value={`${off.name} · ${previewAsset?.name || "待核实"}`} />
+                        <D label="权益类型" value={previewInstrument?.type || "待核实"} />
+                        <D label="核心回报指标" value={previewReturn && previewReturn.kind !== "未提供" ? `${previewReturn.kind} ${previewReturn.minPercent}${typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}% · 非承诺` : previewInstrument?.type === "债权" ? `合同固定年利率 ${previewInstrument.terms?.annualRate || "待核实"}% · 非保证兑付` : previewInstrument?.type === "股权" ? "股息依有效决议 · 不保证分红" : "未提供预期年化"} />
+                        <D label="每份价格 / 最低认购" value={`${formatU(off.price)} / ${formatU(off.minimum || 0)}`} />
+                        <D label="权益期限" value={`${previewInstrument?.terms?.startDate || "待核实"} 至 ${previewInstrument?.terms?.maturityDate || previewInstrument?.terms?.termArrangement || "待核实"}`} />
+                        <D label="分配 / 付息周期" value={String(previewInstrument?.terms?.frequency || previewInstrument?.terms?.dividendRights || "以权益文件为准")} />
+                        <D label="SPV" value={previewInstrument?.spvMode === "不涉及" ? "不涉及 SPV" : previewInstrument?.spv?.legalName || "待核实"} />
+                        <D label="法律权利主体" value={String(previewInstrument?.terms?.shareIssuer || previewInstrument?.terms?.responsibleParty || "待核实")} />
+                        <D label="退出 / 偿还" value={String(previewInstrument?.terms?.exitArrangement || previewInstrument?.terms?.repayment || previewInstrument?.terms?.expiryArrangement || "以权益文件为准")} />
                       </div>
+                      <p className="body-copy">已授权公开文件：{previewFiles.length ? previewFiles.map(file => `${file.name} v${file.version}`).join("、") : "暂无；不能确认新版披露"}</p>
+                      {publication && off.disclosureSchemaVersion === 2 && <Button variant="secondary" onClick={() => { try { const dto = buildPublishedOfferingDisclosure(publication); const blob = new Blob([JSON.stringify(dto, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${off.id}-published-disclosure-v1.1.json`; anchor.click(); URL.revokeObjectURL(url); toast("已从本次发布快照导出公开披露文件"); } catch (error) { toast(error instanceof Error ? error.message : "披露导出失败"); } }}>导出已发布披露数据 JSON</Button>}
+                      {publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(localStorage, window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(localStorage, publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? '上架申请已提交，等待平台审核' : '本次发布的上架申请已存在或资料不完整')}>申请总投资者平台上架</Button>}
+                    </Section>
+                    <Section title="发行确认与后续操作">
                       <p className="body-copy">
-                        确认只会冻结本期引用并预留授权容量，不会自动部署、收款、配售、登记或 Mint。
+                        确认前将检查资产资料、权益结构、发行容量和企业收款钱包。确认只会固定本期引用并预留容量，不会自动部署、收款、配售、登记或 Mint。
                       </p>
                       <Button onClick={() => setConfirmAction("offering")} disabled={off.confirmed}>
                         {off.confirmed ? "已完成内部发行确认" : "确认发行并运行准入检查"}
                       </Button>
                       {off.confirmed && (
-                        <Button onClick={() => setDrawer({ type: "issuance-readiness", id: off.id })}>进入发行准备</Button>
+                        <Button onClick={() => setDrawer({ type: "issuance-readiness", id: off.id })}>{off.publicationStatus === "Sandbox 已发布" ? "查看发行准备与发布记录" : "进入发行准备"}</Button>
+                      )}
+                      {!off.confirmed && off.status === "草稿" && (
+                        <Button variant="secondary" onClick={() => setDrawer({ type: "offering-edit", id: off.id })}>编辑 Offering 草稿</Button>
                       )}
                     </Section>
-                    {!off.confirmed && off.status === "草稿" && (
-                      <Button
-                        variant="secondary"
-                        onClick={() => setDrawer({ type: "offering-edit", id: off.id })}
-                      >
-                        编辑 Offering 草稿
-                      </Button>
-                    )}
-                    <div className="info-note">
-                      <AlertCircle size={17} />
-                      <p>
-                        <b>业务服务状态</b>
-                        <br />
-                        Standard 提供发行资料管理能力。公开发行、付款、法定登记和链上交易服务暂未开放，请等待相应业务准入。
-                      </p>
-                    </div>
+                    <p className="body-copy">Sandbox 仅模拟发行资料与状态；公开发行、付款、法定登记和链上交易仍须相应业务准入。</p>
                   </>
                 );
               })()}
@@ -6956,9 +6914,8 @@ function CreateInstrument({
             </>
           )}
            <div className="info-note"><ShieldCheck size={17} /><p>Token 与法律权益映射由授权权益总量和 Token 份数生成：{Number(total) > 0 && Number(cap) > 0 && Number.isSafeInteger(Number(total) / Number(cap)) ? canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) : "请先填写可整除的正整数数量"}。认购金额不用于推算债权本金。</p></div>
-           <label className="field"><span><input type="checkbox" checked={mappingConfirmed} onChange={(e) => setMappingConfirmed(e.target.checked)} /> 企业已依据核心权益文件核对授权总量、Token 数量和上述映射</span></label>
           <div className="form-section-title"><b>法律主体与 SPV</b><small>{directEquity ? "本期直接普通股不涉及 SPV 股权" : "仅配置已有 SPV；主体关系须有文件依据"}</small></div>
-           <label className="field"><span>是否涉及已有 SPV *</span><select value={directEquity ? "不涉及" : spvMode || ""} disabled={directEquity} onChange={(e) => setSpvMode(e.target.value ? e.target.value as Instrument["spvMode"] : undefined)}><option value="">待核实，请明确选择</option><option value="不涉及">不涉及 SPV</option><option value="已有SPV">涉及已有 SPV</option></select></label>
+            <label className="field"><span>是否涉及已有 SPV *</span><select value={directEquity ? "不涉及" : spvMode || ""} disabled={directEquity} onChange={(e) => setSpvMode(e.target.value ? e.target.value as Instrument["spvMode"] : undefined)}><option value="">请选择</option><option value="不涉及">不涉及 SPV</option><option value="已有SPV">涉及已有 SPV</option></select></label>
           {spvMode === "已有SPV" && <>
             <label className="field"><span>SPV 法定名称 *</span><input value={spv.legalName} onChange={(e) => setSpv(s => ({ ...s, legalName: e.target.value }))} /></label>
             <div className="fields two">
@@ -7008,6 +6965,10 @@ function CreateInstrument({
             </b>
             <Status value={Number(total) % Number(cap) === 0 ? "精确可整除" : "不可整除"} />
           </div>
+          <label className="mapping-confirmation">
+            <input type="checkbox" checked={mappingConfirmed} onChange={(e) => setMappingConfirmed(e.target.checked)} />
+            <span>我已依据对应核心权益文件，核对本次权益数量/比例、Token 最大份数及每个 Token 对应的权益映射，确认准确无误。</span>
+          </label>
           <label className="field file-upload-field">
             <span>{type === "债权" ? "投资者债权核心协议" : type === "股权" ? "投资者股权核心协议" : "收益参与核心协议"} *</span>
             <div className="mock-file-actions">

@@ -187,6 +187,8 @@ Issuer 是单页应用，主路由由 `src/App.tsx` 的 `parseRoute()` 解析。
 | 下一页 | 权益结构详情、Offering 详情或编辑器 |
 | 截图 | ![Issuer 资产详情](../../S07/evidence/S07/023-issuer-assets-detail-1440.png) |
 
+上方截图为 Batch 02 前历史页面证据；新布局截图待浏览器验收补充。
+
 ### 4.8 权益结构列表与详情
 
 | 项目 | 说明 |
@@ -209,6 +211,8 @@ Issuer 是单页应用，主路由由 `src/App.tsx` 的 `parseRoute()` 解析。
 | 下一页 | Offering 创建和详情 |
 | 截图 | ![Issuer 权益结构](../../S07/evidence/S07/003-issuer-assets-权益结构-1440.png)；![Issuer 权益详情](../../S07/evidence/S07/024-issuer-instruments-detail-1440.png) |
 
+上方截图为 Batch 02 前历史页面证据；映射确认新位置待浏览器验收补充。
+
 ### 4.9 发行管理与 Offering 编辑
 
 | 项目 | 说明 |
@@ -226,6 +230,8 @@ Issuer 是单页应用，主路由由 `src/App.tsx` 的 `parseRoute()` 解析。
 | 异常 | 不完整或版本 Unknown 时阻断；“认购中”仅表示本机状态，不等于公开服务已上线 |
 | 下一页 | 发行准备、投资者门户或订单 |
 | 截图 | ![Issuer 发行管理](../../S07/evidence/S07/004-issuer-assets-发行管理-1440.png)；![Issuer Offering 详情](../../S07/evidence/S07/025-issuer-offerings-detail-1440.png) |
+
+上方截图为 Batch 02 前历史页面证据；四区详情新布局待浏览器验收补充。
 
 ### 4.10 发行准备与发布快照
 

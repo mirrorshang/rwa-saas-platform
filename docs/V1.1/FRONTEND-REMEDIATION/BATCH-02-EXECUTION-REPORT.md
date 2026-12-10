@@ -28,13 +28,15 @@
 | 检查 | 结果 |
 |---|---|
 | `issuerModule01`、`issuerModule02`、`assetMoney`、`v11Instrument`、`v11Disclosure` 单元测试 | 48 PASS |
-| `issuerPage.test.mjs` | NOT VERIFIED：本地缺少 `jsdom`，测试在依赖加载阶段失败 |
-| TypeScript、Lint、Build、页面截图、Console Error、浏览器交互与回归 | NOT VERIFIED：独立 worktree 尚无依赖和可运行预览；不得视为 PASS |
+| 完整 Issuer CI | [Run 16](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48652333899)：157/157 tests PASS；TypeScript PASS；Build PASS |
+| `issuerPage.test.mjs` 本地 | NOT VERIFIED：本地缺少 `jsdom`；同项在 CI 中 PASS |
+| Lint | NOT VERIFIED：`apps/issuer/package.json` 未配置 lint 脚本 |
+| 页面截图、Console Error、浏览器交互与视觉回归 | NOT VERIFIED：独立 worktree 尚无可运行的本地预览；不能以 CI 测试替代 |
 | `git diff --check` | PASS |
 | 产品负责人页面验收 | 待第二天人工验收，不提前关闭台账 |
 
 ## 交付状态
 
-- Git Commit SHA：待提交。
-- Draft PR：待创建。
-- 当前批次：PARTIAL；缺浏览器与构建验证。后续批次须以前一批可确认的前端分支为基线，不能将上述 NOT VERIFIED 改写为 PASS。
+- Git Commit SHA：`880e9cd79db3a919195929794fac1188482ccde9`（实现）；`7b60077f43146a257cb27fdedee647c0f993f512`（页面回归测试）。
+- Draft PR：[Batch 02 #41](https://github.com/mirrorshang/rwa-saas-platform/pull/41)，Open/Unmerged。
+- 当前批次：PARTIAL；自动门禁通过，但页面截图、浏览器 Console 与人工验收未完成。Batch 03 的金额规则不依赖本批的视觉布局，可在保留该限制的情况下继续叠加；不得将本批记作产品验收 PASS。

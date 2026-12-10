@@ -1,8 +1,9 @@
 # V1.1 Batch 01 Issuer 整改验收记录
 
-- 验收基线：`origin/main` `49cdbb6d79b8e1fec83a991982200008d77ca479`。
+- 初次验收基线：`origin/main` `49cdbb6d79b8e1fec83a991982200008d77ca479`；同步后基线：`af99baae37f9b7b6a76b66a42a5187333d9ec1fd`，merge 提交 `0e87e38344f460c40a9a8892d82e74b8aa054d48`。
 - 隔离环境：独立 Worktree；Issuer 构建产物仅在本机 `127.0.0.1:8768` 预览。演示助手验证时只在未跟踪的 `dist/index.html` 临时开启演示标记，正式源码和测试环境均未修改。
 - 日期：2026-12-10。截图使用预置的虚构杉衡资本演示数据。
+- 整合后复核：在 `af99baa` 基线上重新打开本地 Issuer 构建的套餐订阅、账号菜单、资产列表、住宅详情、资产创建和发行列表；发行列表 7 个表头、首期实际权益结构名称、1,000 U 已匹配金额和 49,000 U 剩余目标正确。普通股资产类别可切换并显示总股本、股本核对日与名册证明字段。上述 1440px 页面无整页水平溢出；此前 10 张截图保留为初次验收证据。
 
 ## 逐项验收
 
@@ -22,7 +23,7 @@
 | 检查 | 实际结果 |
 | --- | --- |
 | TypeScript | `node node_modules/typescript/bin/tsc --noEmit`：通过。 |
-| Issuer 单元测试 | `node --test src/*.test.mjs`：128/128 通过。 |
+| Issuer 单元测试 | `node --test src/*.test.mjs`：初次 128/128 通过；同步最新 main 后 157/157 通过，含普通股登记、资本、分红与授权回归。 |
 | Issuer 构建 | `node node_modules/vite/bin/vite.js build`：通过；现有构建仍提示单个 JS 包大于 500 kB。 |
 | Lint | 项目 `package.json` 未配置 Lint 脚本，未执行。 |
 | 差异检查 | `git diff --check`：通过。代码修改仅在 Issuer 的 `App.tsx` 和 `index.css`，未修改 V/M、公共数据结构、接口、付款筛选、金额公式或状态转移。 |

@@ -46,3 +46,4 @@
 .demo-document-preview>strong{display:block;font-size:14px;margin-bottom:9px}
 .demo-document-preview dl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px 12px;margin:12px 0 0;font-size:12px;line-height:1.55}
 .demo-document-preview dt{color:#716a64}.demo-document-preview dd{margin:0;overflow-wrap:anywhere}
+.equity-asset-visual .template-visual{background:radial-gradient(circle at 82% 45%,rgba(244,81,30,.23),transparent 31%),linear-gradient(120deg,#222 0%,#34302d 64%,#59463e 100%)}

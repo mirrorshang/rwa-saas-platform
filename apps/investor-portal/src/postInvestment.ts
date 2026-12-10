@@ -9,7 +9,10 @@ export const ownHoldings = (orders: readonly MockOrder[], account: AccountRecord
 export const holdingReconciliation = (holding: Holding) =>
   holding.order.delivery === 'confirmed' ? '登记与凭证数量匹配；法定对账待核实' : '登记与凭证交付待对账';
 export const holdingNeedsReview = (holding: Holding) =>
-  (!!holding.order.exception && holding.order.exception !== 'none') || (!!holding.order.refund && holding.order.refund !== 'none');
+  (!!holding.order.exception && holding.order.exception !== 'none')
+  || (!!holding.order.refund && holding.order.refund !== 'none'
+    && !(holding.order.refundDueCents && holding.order.allocatedUnits
+      && holding.order.allocation === 'confirmed' && holding.order.registration === 'confirmed'));
 export const maskedHolder = (account: AccountRecord) => {
   const [name, domain] = account.email.split('@');
   return name.slice(0, 2) + '***@' + domain;

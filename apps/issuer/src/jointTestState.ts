@@ -3,11 +3,18 @@ import type { AppState, BusinessFile } from './data.ts';
 import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
 import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
 import { advanceSandboxIssuance, resolveSandboxIssuance } from './issuerModule02.ts';
+import { equityOrderMoney } from './issuerModule03.ts';
 import { ensureProjects } from './issuerModule01.ts';
 import { distributionSafetyError } from './distributionSafety.ts';
+import { DIRECT_EQUITY_SUBTYPE, equityCapital } from './directEquity.ts';
+import { equityDividendClaimReady } from './equityDividend.ts';
+import { jointEquityAnnouncements } from './equityAnnouncement.ts';
 
 export const JOINT_TEST_ENABLED = 'rwa-v11-joint-enabled';
 export const JOINT_TEST_PUBLICATIONS = 'rwa-v11-joint-publications';
+export const JOINT_TEST_EQUITY_ANNOUNCEMENTS = 'rwa-v11-joint-equity-announcements';
+export const JOINT_TEST_EQUITY_CAPITAL = 'rwa-v11-joint-equity-capital';
+export const JOINT_TEST_EQUITY_ORDERS = 'rwa-v11-joint-equity-orders';
 export const JOINT_TEST_APPLICATIONS = 'rwa-v11-joint-applications';
 export const JOINT_TEST_INCOME = 'rwa-v11-joint-income';
 export const JOINT_TEST_CLAIM_EVENTS = 'rwa-v11-joint-claim-events';
@@ -124,6 +131,8 @@ export function jointPublications(state: AppState) {
 }
 
 export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>, state: AppState): void {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(state.sandboxClock) && storage.getItem('rwa-v11-demo-business-date') !== state.sandboxClock)
+    storage.setItem('rwa-v11-demo-business-date', state.sandboxClock);
   const slug = state.publications[0]?.confirmedOffering?.issuer?.slug || state.portal.slug;
   const previous = (key: string): any[] => {
     try { const rows = JSON.parse(storage.getItem(key) || '[]'); return Array.isArray(rows) ? rows : []; }
@@ -135,6 +144,48 @@ export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>,
     ...jointPublications(state),
   ]);
   if (storage.getItem(JOINT_TEST_PUBLICATIONS) !== raw) storage.setItem(JOINT_TEST_PUBLICATIONS, raw);
+  const announcements = JSON.stringify([
+    ...previous(JOINT_TEST_EQUITY_ANNOUNCEMENTS).filter(row => row?.issuerSlug !== slug),
+    ...jointEquityAnnouncements(state),
+  ]);
+  if (storage.getItem(JOINT_TEST_EQUITY_ANNOUNCEMENTS) !== announcements) storage.setItem(JOINT_TEST_EQUITY_ANNOUNCEMENTS, announcements);
+  const equityCapitalRows = JSON.stringify([
+    ...preserve(JOINT_TEST_EQUITY_CAPITAL),
+    ...state.publications.flatMap(publication => {
+      const offering = state.offerings.find(row => row.id === publication.offeringId && row.publicationStatus === 'Sandbox 已发布' && row.equity);
+      const asset = state.assets.find(row => row.id === offering?.assetId && row.subtype === DIRECT_EQUITY_SUBTYPE);
+      if (!offering || !asset || !slug) return [];
+      const capital = equityCapital(state, asset.id, state.sandboxClock);
+      return [{ issuerId: slug, offeringId: `${slug}--${offering.id}`, assetId: asset.id, asOf: state.sandboxClock,
+        issuedShares: capital?.issued ?? null, registeredShares: capital?.registered ?? null,
+        externalShares: capital?.external ?? null }];
+    }),
+  ]);
+  if (storage.getItem(JOINT_TEST_EQUITY_CAPITAL) !== equityCapitalRows) storage.setItem(JOINT_TEST_EQUITY_CAPITAL, equityCapitalRows);
+  const equityOrders = JSON.stringify([
+    ...previous(JOINT_TEST_EQUITY_ORDERS).filter(row => row?.issuerId !== slug),
+    ...state.orders.flatMap(order => {
+      const offering = state.offerings.find(row => row.id === order.offeringId && row.equity);
+      const publication = state.publications.find(row => row.offeringId === offering?.id);
+      const investor = state.investors.find(row => row.id === order.investorId);
+      const accountId = investor?.requestKey?.startsWith('joint:') ? investor.requestKey.slice(6) : '';
+      if (!offering || !publication || !accountId || !order.requestKey) return [];
+      const holder = state.holders.find(row => row.orderId === order.id && row.registration === '登记有效');
+      const token = state.tokens.find(row => row.orderId === order.id && row.operation === 'Mint / 交付');
+      const money = equityOrderMoney(state, order.id)!;
+      return [{ issuerId: slug, accountId, requestId: order.requestKey,
+        localOrderId: `mock-${order.requestKey}`, offeringId: `${slug}--${offering.id}`,
+        publicationId: publication.id, units: order.requested, amountCents: Math.round(order.amount * 100),
+        payment: order.payment === '最终匹配' ? 'matched' : 'broadcast',
+        allocatedUnits: order.confirmed || 0, allocation: order.confirmed ? 'confirmed' : 'pending',
+        registration: holder ? 'confirmed' : 'pending', registeredAt: holder?.effectiveAt,
+        delivery: token ? 'confirmed' : 'pending', deliveredAt: token?.time,
+        refundDueCents: Math.round(money.refundDue * 100),
+        refund: money.refundDue ? order.refundStatus === '处理中' ? 'processing'
+          : order.refundStatus === '已核实到账' ? 'confirmed' : 'under-review' : 'none' }];
+    }),
+  ]);
+  if (storage.getItem(JOINT_TEST_EQUITY_ORDERS) !== equityOrders) storage.setItem(JOINT_TEST_EQUITY_ORDERS, equityOrders);
   const incomeRows = jointPaidIncomes(state), claimRows = jointClaimEvents(state);
   const income = JSON.stringify([...preserve(JOINT_TEST_INCOME), ...incomeRows]);
   if (storage.getItem(JOINT_TEST_INCOME) !== income) storage.setItem(JOINT_TEST_INCOME, income);
@@ -234,7 +285,8 @@ export function syncJointClaimRequests(state: AppState, storage: Pick<Storage, '
 function currentJointClaimEvents(state: AppState) {
   return state.distributions.flatMap(batch => {
     if (batch.paymentMethod !== 'claim' || batch.fundingStatus !== '已备付' || !['已确认', '支付完成'].includes(batch.status)
-      || !batch.holderSnapshotId || !batch.items?.length || !['租金收益', '债权利息', '债权本金'].includes(batch.eventType || '')) return [];
+      || !batch.holderSnapshotId || !batch.items?.length || !['租金收益', '债权利息', '债权本金', '股息分配'].includes(batch.eventType || '')
+      || !equityDividendClaimReady(batch, state.sandboxClock)) return [];
     const snapshot = state.holderSnapshots.find(row => row.id === batch.holderSnapshotId && row.offeringId === batch.offeringId && row.recordDate === batch.recordDate);
     const publication = state.publications.find(row => row.offeringId === batch.offeringId);
     const slug = publication?.confirmedOffering?.issuer?.slug;
@@ -243,16 +295,22 @@ function currentJointClaimEvents(state: AppState) {
     const safetyError = distributionSafetyError(state, batch);
     if (safetyError) return [];
     return batch.items.flatMap(line => {
+      const lineOfferingId = batch.equityDividend ? line.offeringId : batch.offeringId;
+      const lineSnapshot = batch.equityDividend ? state.holderSnapshots.find(row => batch.equityDividend!.snapshotIds.includes(row.id)
+        && row.offeringId === lineOfferingId && row.recordDate === batch.recordDate) : snapshot;
+      const linePublication = batch.equityDividend ? state.publications.find(row => row.offeringId === lineOfferingId) : publication;
+      const lineSlug = linePublication?.confirmedOffering?.issuer?.slug;
+      if (!lineSnapshot || !linePublication || !lineSlug) return [];
       if (safetyError && (!line.claimRequestId || !["processing", "unknown", "failed", "paid"].includes(line.claimState || ""))) return [];
       if (line.claimRequestId && !["processing", "unknown", "failed", "paid"].includes(line.claimState || "")) return [];
-      const fixed = snapshot.lines.find(row => row.holderId === line.holderId && row.investorId === line.investorId && row.rights === line.basis);
-      const holder = state.holders.find(row => row.id === line.holderId && row.investorId === line.investorId && row.orderId === fixed?.orderId && row.offeringId === batch.offeringId && ['登记有效', '模拟已清偿'].includes(row.registration));
-      const order = state.orders.find(row => row.id === holder?.orderId && row.investorId === line.investorId && row.offeringId === batch.offeringId && row.status === '已完成' && row.requestKey);
+      const fixed = lineSnapshot.lines.find(row => row.holderId === line.holderId && row.investorId === line.investorId && row.rights === line.basis);
+      const holder = state.holders.find(row => row.id === line.holderId && row.investorId === line.investorId && row.orderId === fixed?.orderId && row.offeringId === lineOfferingId && ['登记有效', '模拟已清偿'].includes(row.registration));
+      const order = state.orders.find(row => row.id === holder?.orderId && row.investorId === line.investorId && row.offeringId === lineOfferingId && row.status === '已完成' && row.requestKey);
       const investor = state.investors.find(row => row.id === line.investorId && row.requestKey?.startsWith('joint:'));
       const accountId = investor?.requestKey?.slice('joint:'.length);
       const channelPath = accountId?.slice(0, accountId.lastIndexOf(':'));
       const payment = state.distributionPayments.find(row => row.batchId === batch.id && row.holderId === line.holderId && row.intentId === `claim:${line.claimRequestId}`);
-      if (!fixed || !holder || !order || !investor || !accountId || !channelPath || !['/m', `/v/${slug}`].includes(channelPath)
+      if (!fixed || !holder || !order || !investor || !accountId || !channelPath || !['/m', `/v/${lineSlug}`].includes(channelPath)
         || !['待支付', '处理中', 'Unknown', '失败', '支付完成'].includes(line.status)
         || (line.claimState === 'paid' && payment?.status !== '已支付')
         || (line.claimState === 'unknown' && payment?.status !== 'Unknown')
@@ -261,12 +319,13 @@ function currentJointClaimEvents(state: AppState) {
       const stateValue = line.claimState === 'paid' ? 'paid' : line.claimState === 'failed' ? 'failed'
         : line.claimState === 'unknown' ? 'unknown' : line.claimState === 'processing' ? 'processing' : 'claimable';
       return [{ id: `joint-claim:${batch.id}:${line.holderId}`, batchId: batch.id, holderId: line.holderId,
-        holderSnapshotId: snapshot.id, principalBasisId: schedule?.id, principalBasisU: schedule ? fixed.rights : undefined,
-        publicationId: publication.id, accountId, channelPath, orderId: `mock-${order.requestKey}`,
+        holderSnapshotId: lineSnapshot.id, principalBasisId: schedule?.id, principalBasisU: schedule ? fixed.rights : undefined,
+        publicationId: linePublication.id, accountId, channelPath, orderId: `mock-${order.requestKey}`,
         orderRequestId: order.requestKey, claimRequestId: line.claimRequestId, state: stateValue,
-        offeringId: `${slug}--${batch.offeringId}`, issuerId: slug,
-        kind: batch.eventType === '债权本金' ? 'principal' : batch.eventType === '债权利息' ? 'interest' : 'participation',
-        period: batch.period, recordDate: batch.recordDate, amountCents: Math.round(line.amount * 100), amountU: line.amount,
+        offeringId: `${lineSlug}--${lineOfferingId}`, issuerId: lineSlug,
+        kind: batch.eventType === '债权本金' ? 'principal' : batch.eventType === '债权利息' ? 'interest' : batch.eventType === '股息分配' ? 'dividend' : 'participation',
+        period: batch.period, recordDate: batch.recordDate, dueDate: batch.equityDividend?.paymentDate,
+        amountCents: Math.max(batch.equityDividend ? 1 : 0, Math.round(line.amount * 100)), amountU: line.amount,
         fundedAt: batch.fundedAt, updatedAt: line.claimAt || batch.fundedAt, transactionReference: payment?.id }];
     });
   });
@@ -277,17 +336,18 @@ export function jointClaimEvents(state: AppState) {
   const current = currentJointClaimEvents(state);
   const visible = new Set(current.map(row => row.id));
   const historical = state.distributions.flatMap(batch => {
-    if (batch.paymentMethod !== 'claim' || !['租金收益', '债权利息', '债权本金'].includes(batch.eventType || '')) return [];
-    const publications = state.publications.filter(row => row.offeringId === batch.offeringId);
-    const publication = publications.length === 1 ? publications[0] : undefined;
-    const slug = publication?.confirmedOffering?.issuer?.slug;
-    if (!publication || !slug) return [];
+    if (batch.paymentMethod !== 'claim' || !['租金收益', '债权利息', '债权本金', '股息分配'].includes(batch.eventType || '')) return [];
     return (batch.items || []).flatMap(line => {
+      const lineOfferingId = batch.equityDividend ? line.offeringId : batch.offeringId;
+      const publications = state.publications.filter(row => row.offeringId === lineOfferingId);
+      const publication = publications.length === 1 ? publications[0] : undefined;
+      const slug = publication?.confirmedOffering?.issuer?.slug;
+      if (!publication || !slug) return [];
       const id = `joint-claim:${batch.id}:${line.holderId}`;
       if (visible.has(id) || !line.claimRequestId) return [];
-      const holders = state.holders.filter(row => row.id === line.holderId && row.investorId === line.investorId && row.offeringId === batch.offeringId);
+      const holders = state.holders.filter(row => row.id === line.holderId && row.investorId === line.investorId && row.offeringId === lineOfferingId);
       const holder = holders.length === 1 ? holders[0] : undefined;
-      const orders = state.orders.filter(row => row.id === holder?.orderId && row.investorId === line.investorId && row.offeringId === batch.offeringId && row.status === '已完成' && row.requestKey);
+      const orders = state.orders.filter(row => row.id === holder?.orderId && row.investorId === line.investorId && row.offeringId === lineOfferingId && row.status === '已完成' && row.requestKey);
       const investors = state.investors.filter(row => row.id === line.investorId && row.requestKey?.startsWith('joint:'));
       if (!holder || orders.length !== 1 || investors.length !== 1) return [];
       const order = orders[0], accountId = investors[0].requestKey!.slice('joint:'.length);
@@ -303,13 +363,15 @@ export function jointClaimEvents(state: AppState) {
         || !at || !Number.isFinite(Date.parse(at))) return [];
       const stateValue = payment?.status === '已支付' ? 'paid' : payment?.status === '失败' ? 'failed'
         : payment?.status === 'Unknown' ? 'unknown' : line.claimState === 'processing' ? 'processing' : 'unknown';
-      return [{ id, batchId: batch.id, holderId: line.holderId, holderSnapshotId: batch.holderSnapshotId,
+      const lineSnapshot = batch.equityDividend ? state.holderSnapshots.find(row => batch.equityDividend!.snapshotIds.includes(row.id) && row.offeringId === lineOfferingId) : undefined;
+      return [{ id, batchId: batch.id, holderId: line.holderId, holderSnapshotId: lineSnapshot?.id || batch.holderSnapshotId,
         principalBasisId: batch.eventType === '债权本金' ? batch.debtScheduleId : undefined, principalBasisU: undefined,
         publicationId: publication.id, accountId, channelPath, orderId: `mock-${order.requestKey}`,
         orderRequestId: order.requestKey, claimRequestId: line.claimRequestId, state: stateValue,
-        offeringId: `${slug}--${batch.offeringId}`, issuerId: slug,
-        kind: batch.eventType === '债权本金' ? 'principal' : batch.eventType === '债权利息' ? 'interest' : 'participation',
-        period: batch.period, recordDate: batch.recordDate, amountCents: Math.round(amount * 100), amountU: amount,
+        offeringId: `${slug}--${lineOfferingId}`, issuerId: slug,
+        kind: batch.eventType === '债权本金' ? 'principal' : batch.eventType === '债权利息' ? 'interest' : batch.eventType === '股息分配' ? 'dividend' : 'participation',
+        period: batch.period, recordDate: batch.recordDate, dueDate: batch.equityDividend?.paymentDate,
+        amountCents: Math.max(batch.equityDividend ? 1 : 0, Math.round(amount * 100)), amountU: amount,
         fundedAt: batch.fundedAt, updatedAt: at, transactionReference: payment?.id, historyUnavailable: true as const }];
     });
   });

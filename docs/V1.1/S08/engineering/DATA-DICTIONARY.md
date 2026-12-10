@@ -1,5 +1,20 @@
 # V1.1 字段字典
 
+## 普通股增量字段（2026-12-10，候选）
+
+| 对象 | 字段 | 语义与约束 |
+|---|---|---|
+| Asset.details | `equityMode`, `investee`, `issuedShares`, `shareRegisterDate` | 只支持发行企业直接普通股；总股本须为正整数，核对日不得晚于业务日，主体与当前企业一致。完整外部股东名册保持内部文件权限。 |
+| Asset.capitalVersions[] | `issuedShares`, `checkedAt`, `evidence`, `registrationIds`, `registeredSharesAtVersion` | 企业外部股本证明版本；历史版本不可覆盖，更新时核对已捕获的平台登记 ID 和股份总额。 |
+| Instrument | `totalRights`, `tokenCap`, `used` | 每份对应股份为 `totalRights/tokenCap`，须为正整数；`used` 为未释放的确认容量，不等于已登记股数。 |
+| Offering.equity | `transaction`, `authorizedShares`, `capitalVersion`, `recipient`, `collectionBasis`, `seller` | 交易方式仅 `new_issue` 或 `existing_share_transfer`；老股 `seller` 只记录本次出售方身份依据、已核持股、可转让授权、核对日及来源。 |
+| Offering | `releasedCapacity` | 到期后一次性释放的未售 Token 份数。出现该字段时须是已结束普通股确认发行、0 至本期容量的整数，且已登记及待核实订单容量不得被释放。 |
+| Holder | `effectiveAt`, `rights`, `registration` | 有效登记日决定股本和股息资格；审计更新时间另存。登记前不得增加 T/R/E 或股息。 |
+| Distribution.equityDividend | 决议、登记日、支付日、全体合资格股份、平台快照、外部汇总、原币及汇率 | 已批准总额按全体合资格股份分配；只计算平台个人明细，外部仅汇总。六位小数和尾差确定性冻结，不生成虚构汇率。 |
+| EquityAnnouncement | 草稿版本、受众、附件、发布版本 | 公开受众随 Listing；已登记股东受众保留历史权益访问；发布版本不可覆盖。 |
+
+以上是前端原型与服务端候选字段，不是已部署数据库结构。批准产品范围及实际验收状态分别见正式普通股 PRD 与 [交付核对记录](../../EQUITY/EQUITY-01-FINAL-DELIVERY-REPORT.md)。
+
 类型为“候选服务端”时，表示服务端实施需要确认，不表示当前已有数据库字段。
 
 ## 1. 核心对象
@@ -55,5 +70,14 @@
 | `network`、`asset` | 付款网络和币种 | 当前展示 `OP Mainnet`/`USDT`，生产能力未验证 |
 
 ## 4. 缺失值规则
+
+### 普通股前端补充字段（2026-12-10）
+
+| 对象 | 字段 | 含义与约束 |
+|---|---|---|
+| `EquityDividendDraft` | `id`, `assetId`, `eventKey`, `title`, `period`, `resolutionDate`, `recordDate`, `paymentDate`, `eligibleShares`, `approvedAmountU`, `resolutionFile`, `updatedAt` | 未确认事项可编辑、删除。登记日前不生成历史持有人快照；登记日到达后重新核对股本并生成正式分配批次。非 U 原币另存金额、汇率、核对日及依据。 |
+| 投资者 `MockOrder` | `units`, `allocatedUnits`, `priceCents`, `amountCents`, `refundDueCents`, `refund` | 认购数与实配数分开；`0 < allocatedUnits ≤ units`，`refundDueCents = (units - allocatedUnits) × priceCents`。差额待核实或原退款结果不可自动标记到账。旧订单缺少实配字段时按认购数解释。 |
+| Issuer `Order` / `Allocation` | `requested`, `confirmed`, `quantity`, `rights` | `confirmed` 与 `quantity` 为实配份额；登记股数按实配数量和固定权益映射计算，不能用原认购数。 |
+
 
 缺失、空字符串、`null` 和显式零值必须区分。旧字段缺失不能推断为公开、无 SPV、零本金、零净租或已支付。所有服务端 DTO 应明确 nullable、来源版本和审计时间。

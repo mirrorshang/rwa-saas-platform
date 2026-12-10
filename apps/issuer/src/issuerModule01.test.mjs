@@ -24,6 +24,20 @@ const sample = () => {
   return ensureProjects(state);
 };
 
+test('reloading an expired equity sale preserves released capacity and blocks forged releases', () => {
+  const state = sample();
+  state.offerings[0] = { ...state.offerings[0], equity: { transaction: 'new_issue', authorizedShares: 60, capitalVersion: 1, recipient: 'issuer' },
+    confirmed: true, status: '已结束', subscriptionStatus: '已结束', releasedCapacity: 50 };
+  state.instruments[0].used = 10;
+  assert.equal(parseIssuerState(serializeIssuerState(state), 'v4', emptyState).source, 'v4');
+  state.offerings[0].releasedCapacity = 61;
+  assert.equal(parseIssuerState(serializeIssuerState(state), 'v4', emptyState).source, 'blocked');
+  state.offerings[0].releasedCapacity = 50;
+  state.orders = [{ id: 'ORD-A', offeringId: 'OFF-A', requested: 20, payment: '最终匹配' }];
+  state.holders = [{ id: 'HOL-A', orderId: 'ORD-A', offeringId: 'OFF-A', rights: 20, registration: '登记有效' }];
+  assert.equal(parseIssuerState(serializeIssuerState(state), 'v4', emptyState).source, 'blocked');
+});
+
 test("损坏 JSON 保留原字节且不写入或删除", () => {
   const writes = [];
   const raw = "{broken";

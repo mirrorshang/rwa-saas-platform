@@ -1,10 +1,23 @@
 import { reconstructHolders } from "./holderHistory.ts";
+import { equityRegistrationMissing } from "./directEquity.ts";
 import type { AppState, Investor } from "./data";
 import { nextNumericId } from "./issuerModule01.ts";
 
 export type MockResult = { state: AppState; changed: boolean; error?: string };
 const unchanged = (state: AppState, error?: string): MockResult => ({ state, changed: false, error });
 const changed = (state: AppState): MockResult => ({ state, changed: true });
+
+/** Quote, matched receipt and refundable difference are separate facts. */
+export function equityOrderMoney(state: AppState, orderId: string) {
+  const order = state.orders.find(row => row.id === orderId);
+  if (!order) return undefined;
+  const received = state.payments.filter(row => row.orderId === orderId && row.status === '最终匹配')
+    .reduce((sum, row) => sum + row.received, 0);
+  const allocatedCost = order.confirmed * (order.quotedPrice ?? order.amount / order.requested);
+  const refundDue = order.confirmed ? Math.max(0, received - allocatedCost) : 0;
+  return { quoted: order.amount, received, allocatedCost, refundDue,
+    refundStatus: refundDue ? order.refundStatus || '待核实' : '无差额' };
+}
 
 export function createMockInvestor(
   state: AppState, offeringId: string, name: string, type: Investor["type"], requestKey: string,
@@ -80,7 +93,7 @@ export function recordMockPayment(
   });
 }
 
-export function allocateMockOrder(state: AppState, orderId: string, at: string): MockResult {
+export function allocateMockOrder(state: AppState, orderId: string, at: string, actualUnits?: number): MockResult {
   const order = state.orders.find(row => row.id === orderId);
   if (!order || order.environment !== "Sandbox") return unchanged(state, "Sandbox 订单不存在");
   if (state.allocations.some(row => row.orderId === orderId)) return unchanged(state);
@@ -91,14 +104,18 @@ export function allocateMockOrder(state: AppState, orderId: string, at: string):
   if (!offering?.confirmationSnapshot || !instrument || order.termsRevision !== offering.revision || order.quotedPrice !== offering.confirmationSnapshot.offeringTerms.price)
     return unchanged(state, "发行条款版本或固定报价冲突");
   const allocated = state.allocations.filter(row => row.offeringId === order.offeringId).reduce((sum, row) => sum + row.quantity, 0);
-  if (allocated + order.requested > offering.tokens) return unchanged(state, "配售超过本期发行容量");
+  const quantity = actualUnits ?? order.requested;
+  if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > order.requested)
+    return unchanged(state, "实际配售份额须在 1 至认购份额之间");
+  if (allocated + quantity > offering.tokens) return unchanged(state, "配售超过本期发行容量");
   const id = nextNumericId("ALL", state.allocations, 3000);
   const fixedInstrument = offering.confirmationSnapshot.instrument;
-  const rights = order.requested * fixedInstrument.totalRights / fixedInstrument.tokenCap;
+  const rights = quantity * fixedInstrument.totalRights / fixedInstrument.tokenCap;
   return changed({ ...state,
     allocations: [...state.allocations, { id, orderId, offeringId: order.offeringId, investorId: order.investorId,
-      quantity: order.requested, rights, status: "已配售", environment: "Sandbox", createdAt: at }],
-    orders: state.orders.map(row => row.id === orderId ? { ...row, confirmed: row.requested, status: "待登记" } : row),
+      quantity, rights, status: "已配售", environment: "Sandbox", createdAt: at }],
+    orders: state.orders.map(row => row.id === orderId ? { ...row, confirmed: quantity, status: "待登记",
+      refundStatus: quantity < row.requested ? "待核实" as const : undefined } : row),
   });
 }
 
@@ -108,6 +125,8 @@ export function registerMockHolder(state: AppState, orderId: string, at: string)
   if (!allocation || !order) return unchanged(state, "请先完成配售");
   if (state.holders.some(row => row.orderId === orderId)) return unchanged(state);
   if (order.payment !== "最终匹配" || order.confirmed !== allocation.quantity) return unchanged(state, "付款或配售数量不一致");
+  const equityProblems = equityRegistrationMissing(state, orderId, at);
+  if (equityProblems.length) return unchanged(state, equityProblems.join("；"));
   const id = nextNumericId("HOL", state.holders, 3000);
   return changed({ ...state,
     holders: [...state.holders, { id, investorId: order.investorId, orderId, offeringId: order.offeringId,

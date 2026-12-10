@@ -59,6 +59,24 @@ test('payment, allocation, registration and delivery advance independently',()=>
   assert.equal(orderComplete(order),true);
   assert.deepEqual(advanceFulfillment(order,new Date(now+3000).toISOString()),order);
 });
+test('joint demo registration follows shared business date while audit update remains real time',()=>{
+  let order=createOrder(residence,mAccount,m,10,'business-date',[],now,true).order;
+  order={...order,payment:'matched'};
+  const at='2026-12-09T12:00:00Z';
+  order=advanceFulfillment(order,at,'2026-12-06');
+  order=advanceFulfillment(order,at,'2026-12-06');
+  assert.equal(order.registeredAt,'2026-12-06T12:00:00+08:00');
+  assert.equal(order.updatedAt,at);
+});
+
+test('partial allocation records actual units and exact refundable difference',()=>{
+  let order=createOrder(residence,mAccount,m,10,'partial',[],now,true).order;
+  order=advanceFulfillment({...order,payment:'matched'},'2026-12-09T12:00:00Z',undefined,6);
+  assert.equal(order.allocatedUnits,6);
+  assert.equal(order.refundDueCents,4*order.priceCents);
+  assert.equal(order.refund,'under-review');
+  assert.equal(remainingUnits(residence,[order],now),19);
+});
 test('failed and unknown payment never imply allocation or delivery',()=>{
   const order=createOrder(residence,mAccount,m,10,'failure',[],now,true).order;
   const broadcast=beginPayment(order,'payer','receiver',new Date(now).toISOString()).order;

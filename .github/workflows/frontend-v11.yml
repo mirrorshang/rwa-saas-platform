@@ -1,0 +1,60 @@
+name: V1.1 cross frontend checks
+
+on:
+  pull_request:
+    paths:
+      - "apps/investor-portal/**"
+      - "apps/website/**"
+      - ".github/workflows/frontend-v11.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/investor-portal/**"
+      - "apps/website/**"
+      - ".github/workflows/frontend-v11.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  investor:
+    name: V/M tests, typecheck and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/investor-portal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/investor-portal/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm typecheck
+      - run: pnpm build
+
+  website:
+    name: Website lint and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/website/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build

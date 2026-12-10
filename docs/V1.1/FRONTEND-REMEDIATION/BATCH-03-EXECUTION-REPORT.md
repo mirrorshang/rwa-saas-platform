@@ -17,7 +17,7 @@
 ## 变更文件
 
 - 代码：`apps/issuer/src/App.tsx`、`assetMoney.ts`、`data.ts`、`equityDividend.ts`、`issuerModule04.ts`；`apps/investor-portal/src/domain.ts`、相关页面；`apps/website/src/issuerPortfolioV1.ts`、相关 Issuer Workspace 页面。
-- 测试：`assetMoney.test.mjs`、`equityDividend.test.mjs`、`issuerModule04.test.mjs`、`s06cSafety.test.mjs`、`issuerPage.fixture.mjs`、`issuerPage.test.mjs`。
+- 测试：`assetMoney.test.mjs`、`equityDividend.test.mjs`、`issuerModule04.test.mjs`、`s06cSafety.test.mjs`、`issuerPage.fixture.mjs`、`issuerPage.test.mjs`；新增 `.github/workflows/frontend-v11.yml`，将 V/M 与 Website 纳入 PR 门禁。
 - 文档：正式 `V1.1-PRD-DELTA.md`、S08 Issuer/V/M 使用手册、S08 数据字典、本报告和夜间总报告。
 
 ## 实际验证
@@ -28,11 +28,11 @@
 | V/M 投资者端 Node 测试 | 80/80 PASS |
 | 完整 Issuer Node 测试 | 156 PASS、2 NOT VERIFIED；本地缺 `jsdom`，两项页面测试未启动 |
 | `git diff --check` | PASS |
-| TypeScript、Website Lint、三端 Build、完整 CI | 待远端门禁；本地 worktree 无依赖，未安装 |
+| TypeScript、Website Lint、三端 Build、完整 CI | 远端门禁运行中；本地 worktree 无依赖，未安装 |
 | 浏览器业务流程、Console、截图 | NOT VERIFIED；尚无可运行本地预览 |
 | 产品负责人验收 | 待人工完成，不关闭台账 |
 
 ## 交付与后续
 
-- Commit SHA、Draft PR、CI 链接：待创建后补录。
+- 本地 Commit `28525c4b`；同一 Git tree 经 GitHub API 发布为 `2b7d1f21d4d54cb9c1334ab008385c05136ca781`，Draft PR [#42](https://github.com/mirrorshang/rwa-saas-platform/pull/42)。后续门禁提交 SHA 待补录。
 - 当前状态：PARTIAL。需通过完整 CI，并补浏览器截图、Console 和人工核对。Batch 04 与本批金额实现有共享页面，待自动门禁通过后再叠加。

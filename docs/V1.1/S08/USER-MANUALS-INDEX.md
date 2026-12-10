@@ -30,7 +30,7 @@
 
 ## 业务主流程
 
-`企业入驻 → KYB → 资产创建 → Asset Ready → 权益结构 → Offering → 发行准备 → 发布快照 → 投资者认购 → OP Mainnet USDT 合约托管 → 配售 → 有效登记（按权威来源标识平台登记/法定登记）→ 同一笔链上交易 Mint+FundsReleased → 链上最终性与订单/钱包同步 → 持有人快照 → 租金/利息分配 → 本金偿还 → Claim / 清偿`
+`企业入驻 → KYB → 资产创建 → Asset Ready → 权益结构 → Offering → 发行准备 → 发布快照 → 投资者认购 → OP Mainnet USDT 合约托管 → 配售 → 有效登记（按权威来源标识平台登记/法定登记）→ 同一笔链上交易 Mint+实际 USDT Transfer（可选 FundsReleased 业务事件）→ 链上最终性与订单/钱包同步 → 持有人快照 → 租金/利息分配 → 本金偿还 → Claim / 清偿`
 
 当前源码可以在本机记录或 Sandbox 中演示其中部分阶段。真实 KYC/KYB、电子签署、钱包签名、支付合约托管、登记 Provider、原子 Mint+USDT 自动释放、链上事件监听/定时核验、退款服务、文件服务、链上 Token 和生产 Claim 均仍需服务端实施与独立验收。无真实法定登记 Provider 时不得将平台登记标记为法定登记。
 

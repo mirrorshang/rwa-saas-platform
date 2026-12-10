@@ -83,6 +83,7 @@ import { publishEquityAnnouncement, saveEquityAnnouncement, type EquityAnnouncem
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
 import { formatResidentialMoney, normalizedResidentialDetails, residentialMoney, residentialMoneyFields, residentialMoneyIssue } from "./assetMoney";
+import { assetValueBasis, assetValueDisplay } from "./assetValue";
 import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
 import { confirmJointEquityPayment, syncJointOrders } from "./jointOrderSync";
 import { submitKybApplication } from "./issuerKyb";
@@ -166,6 +167,7 @@ const assetAppraisalLabel = (asset: Asset) =>
     : Number(asset.details?.valuation || asset.value || 0) > 0
       ? formatU(Number(asset.details?.valuation || asset.value))
       : "未提供";
+
 
 const offeringRaised = (state: AppState, offeringId: string) => {
   const orderIds = state.orders
@@ -1418,8 +1420,7 @@ function AssetsPage({
                   <tr>
                     <th>资产</th>
                     <th>分类</th>
-                    <th>资产金额 / 规模</th>
-                    <th>第三方评估</th>
+                     <th>资产价值</th>
                     <th>资料状态</th>
                     <th>权益结构</th>
                     <th>Offering</th>
@@ -1442,19 +1443,8 @@ function AssetsPage({
                           <small>{a.subtype}</small>
                         </td>
                         <td>
-                          <b>{assetAmountDisplay(a)}</b>
-                          <small>
-                             {a.subtype === "住宅物业" ? (a.moneySchemaVersion === 2 ? "资产金额（USDT）" : "历史原币金额；未换算为 USDT") : assetAmountLabel(a)}
-                          </small>
-                        </td>
-                        <td>
-                          <b>{assetAppraisalLabel(a)}</b>
-                          <small>
-                            评估日{" "}
-                            {String(
-                              a.details?.appraisalDate || a.details?.valuationDate || "尚未填写",
-                            )}
-                          </small>
+                           <b>{assetValueDisplay(a)}</b>
+                           <small>{assetValueBasis(a)}</small>
                         </td>
                         <td>
                           <Status value={a.status} />
@@ -6886,6 +6876,9 @@ function CreateInstrument({
                   >
                     <option value="">请选择</option>
                     <option>每月</option>
+                     <option>每季度</option>
+                     <option>每半年</option>
+                     <option>每年</option>
                   </select>
                 </label>
               </div>

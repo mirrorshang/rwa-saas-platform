@@ -10,7 +10,7 @@
 | Offering.equity | `transaction`, `authorizedShares`, `capitalVersion`, `recipient`, `collectionBasis`, `seller` | 交易方式仅 `new_issue` 或 `existing_share_transfer`；老股 `seller` 只记录本次出售方身份依据、已核持股、可转让授权、核对日及来源。 |
 | Offering | `releasedCapacity` | 到期后一次性释放的未售 Token 份数。出现该字段时须是已结束普通股确认发行、0 至本期容量的整数，且已登记及待核实订单容量不得被释放。 |
 | Holder | `effectiveAt`, `rights`, `registration` | 有效登记日决定股本和股息资格；审计更新时间另存。登记前不得增加 T/R/E 或股息。 |
-| Distribution.equityDividend | 决议、登记日、支付日、全体合资格股份、平台快照、外部汇总、原币及汇率 | 已批准总额按全体合资格股份分配；只计算平台个人明细，外部仅汇总。六位小数和尾差确定性冻结，不生成虚构汇率。 |
+| Distribution.equityDividend | 决议、登记日、支付日、全体合资格股份、平台快照、外部汇总、USDT 批准总额 | 股息唯一金额单位为 USDT；已批准总额按全体合资格股份分配；只计算平台个人明细，外部仅汇总。六位小数和尾差确定性冻结，不提供外币或汇率换算。 |
 | EquityAnnouncement | 草稿版本、受众、附件、发布版本 | 公开受众随 Listing；已登记股东受众保留历史权益访问；发布版本不可覆盖。 |
 
 以上是前端原型与服务端候选字段，不是已部署数据库结构。批准产品范围及实际验收状态分别见正式普通股 PRD 与 [交付核对记录](../../EQUITY/EQUITY-01-FINAL-DELIVERY-REPORT.md)。
@@ -24,12 +24,11 @@
 | `assetSchemaVersion` | 资产结构版本 | 整数 | 新建 V1.1 为 `2` | 否，版本化 | Asset |
 | `publicFields` | 获准公开的资产字段白名单 | 字符串数组 | 只能引用有值且获授权字段 | 是，生成新版本 | 企业逐项授权 |
 | `assetVersion` | 资产事实版本 | 整数 | 发布时固定 | 草稿可编辑 | AssetVersion |
-| `moneySchemaVersion` | 原币金额结构版本 | 整数 | 住宅新金额为 `1` | 否 | 资产模板 |
-| `agreedPrice` | 住宅约定价原币金额 | 十进制字符串 | 与币种成对；不得由估值推断 | 是，草稿 | 资产事实 |
-| `appraisal` | 住宅估值原币金额 | 十进制字符串 | 与币种成对 | 是，草稿 | 估值资料 |
-| `monthlyRent` | 月租原币金额 | 十进制字符串 | 与币种成对 | 是，草稿 | 合同/资料 |
-| `netRent` | 月净租原币金额 | 十进制字符串 | 允许显式 `0`；无依据留空 | 是，草稿 | 核验记录 |
-| `currency` | 金额币种 | 枚举 | 不从地址推断 | 是，草稿 | 企业输入/证明 |
+| `moneySchemaVersion` | USDT 金额结构版本 | 整数 | V1.1 新金额为 `1`；金额单位统一 USDT | 否 | 资产模板 |
+| `agreedPrice` | 住宅约定价金额（USDT） | 十进制字符串 | USDT 正金额；不得由估值推断 | 是，草稿 | 资产事实 |
+| `appraisal` | 住宅估值金额（USDT） | 十进制字符串 | USDT 金额 | 是，草稿 | 估值资料 |
+| `monthlyRent` | 月租金额（USDT） | 十进制字符串 | USDT 金额 | 是，草稿 | 合同/资料 |
+| `netRent` | 月净租金额（USDT） | 十进制字符串 | 允许显式 `0`；无依据留空；单位 USDT | 是，草稿 | 核验记录 |
 | `netRentPeriod` | 净租核验期间 | 字符串 | 有净租时应有期间 | 是，草稿 | 核验记录 |
 | `netRentCheckedAt` | 净租核验时间 | ISO 时间 | 有净租时应记录 | 否 | 服务端审计 |
 | `termsSchemaVersion` | 权益结构版本 | 整数 | V1.1 新结构为 `2` | 否 | Instrument |
@@ -75,7 +74,7 @@
 
 | 对象 | 字段 | 含义与约束 |
 |---|---|---|
-| `EquityDividendDraft` | `id`, `assetId`, `eventKey`, `title`, `period`, `resolutionDate`, `recordDate`, `paymentDate`, `eligibleShares`, `approvedAmountU`, `resolutionFile`, `updatedAt` | 未确认事项可编辑、删除。登记日前不生成历史持有人快照；登记日到达后重新核对股本并生成正式分配批次。非 U 原币另存金额、汇率、核对日及依据。 |
+| `EquityDividendDraft` | `id`, `assetId`, `eventKey`, `title`, `period`, `resolutionDate`, `recordDate`, `paymentDate`, `eligibleShares`, `approvedAmountU`, `resolutionFile`, `updatedAt` | 未确认事项可编辑、删除。登记日前不生成历史持有人快照；登记日到达后重新核对股本并生成正式分配批次。股息金额仅使用有依据支持的 USDT 批准总额；不保存外币金额、人工汇率或平台换算字段。 |
 | 投资者 `MockOrder` | `units`, `allocatedUnits`, `priceCents`, `amountCents`, `refundDueCents`, `refund` | 认购数与实配数分开；`0 < allocatedUnits ≤ units`，`refundDueCents = (units - allocatedUnits) × priceCents`。差额待核实或原退款结果不可自动标记到账。旧订单缺少实配字段时按认购数解释。 |
 | Issuer `Order` / `Allocation` | `requested`, `confirmed`, `quantity`, `rights` | `confirmed` 与 `quantity` 为实配份额；登记股数按实配数量和固定权益映射计算，不能用原认购数。 |
 

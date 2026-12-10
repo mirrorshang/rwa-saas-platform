@@ -81,3 +81,20 @@
 
 
 缺失、空字符串、`null` 和显式零值必须区分。旧字段缺失不能推断为公开、无 SPV、零本金、零净租或已支付。所有服务端 DTO 应明确 nullable、来源版本和审计时间。
+
+
+## 5. 认购资金托管与自动释放（DEC-V1.1-FUNDS-20261211，候选服务端字段）
+
+| 对象 | 字段 | 语义与约束 |
+|---|---|---|
+| `OfferingWalletSnapshot` | `walletId`, `address`, `networkId`, `walletType`, `confirmedAt`, `snapshotVersion` | Offering 确认时固定企业收款钱包；历史 Offering 不随企业默认钱包变化。 |
+| `PaymentIntent` | `paymentIntentId`, `orderId`, `offeringId`, `payerAddress`, `escrowContractAddress`, `expectedAmountMinor`, `tokenAddress`, `chainId` | 付款目标是 Offering 支付/托管合约，不是企业钱包；当前仅 OP Mainnet USDT。 |
+| `PaymentObservation` | `transactionHash`, `paymentLogIndex`, `observedBlock`, `confirmations`, `finality`, `escrowedAmountMinor`, `status` | 记录付款进入托管合约的原始链上证据；事件唯一键为 Chain ID + TX Hash + Log Index。 |
+| `Registration` | `registrationId`, `orderId`, `allocationId`, `registrationType`, `authorityRef`, `effectiveAt`, `status` | 登记先于 Mint/Release；无真实法定登记 Provider 时必须标识为平台登记，不冒称法定登记。 |
+| `DeliveryReleaseIntent` | `intentId`, `orderId`, `registrationId`, `tokenRecipient`, `tokenAmount`, `releaseAmountMinor`, `issuerWalletSnapshotId`, `idempotencyKey`, `status` | 登记有效后由授权服务创建；同一链上交易原子执行 Mint + USDT 自动转账；按订单唯一键防重。 |
+| `DeliveryReleaseObservation` | `chainId`, `transactionHash`, `mintLogIndex`, `releaseLogIndex`, `blockNumber`, `finality`, `status` | Mint 与 FundsReleased 是同一交易中的不同事件；分别记录但不重复累计金额或权益。 |
+| `WalletTransaction` | `walletId`, `direction`, `type`, `amountMinor`, `tokenAddress`, `from`, `to`, `chainId`, `transactionHash`, `logIndex`, `orderId`, `paymentId`, `offeringId` | 认购款自动入账类型为 `subscription_proceeds_auto_receipt`；必须有真实 USDT Transfer 事件及企业钱包收款地址匹配。 |
+| `RefundIntent` | `refundIntentId`, `originalPaymentId`, `orderId`, `recipient`, `amountMinor`, `authorizationRef`, `transactionHash`, `status` | 仅平台授权服务发起，默认退回原付款地址；不能由 Issuer 管理员发起或修改。 |
+| `ReconciliationCheckpoint` | `chainId`, `lastScannedBlock`, `lastSyncedAt`, `syncStatus`, `lastError` | 实时监听与定时补扫共用持久化游标；链上成功而数据库失败时只补投影，不重复金融操作。 |
+
+以上均为 V1.1 候选服务端语义，不是已部署数据库字段。历史记录只有付款匹配而无企业钱包 FundsReleased 证据时，企业到账必须为待核实/未记录，不得回填成功。

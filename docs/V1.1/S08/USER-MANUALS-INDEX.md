@@ -5,7 +5,7 @@
 
 ## 阅读边界
 
-本索引下的三本手册以当前正式分支源码和 S07 最终截图为依据：
+本索引下的三本手册以当前正式分支源码和 S07 最终截图为依据；认购资金业务规则另以 [DEC-V1.1-FUNDS-20261211](../../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md) 为准：
 
 - Issuer：`apps/issuer/src/App.tsx`，入口为 `/`。
 - V/M：`apps/investor-portal/index.html` 构建 `src/redesign.tsx`，入口分别为 `/v/{issuerSlug}` 和 `/m`。
@@ -30,9 +30,9 @@
 
 ## 业务主流程
 
-`企业入驻 → KYB → 资产创建 → Asset Ready → 权益结构 → Offering → 发行准备 → 发布快照 → 投资者认购 → 付款核验 → 配售 → 法定登记 → Token 交付 → 持有人快照 → 租金/利息分配 → 本金偿还 → Claim / 清偿`
+`企业入驻 → KYB → 资产创建 → Asset Ready → 权益结构 → Offering → 发行准备 → 发布快照 → 投资者认购 → OP Mainnet USDT 合约托管 → 配售 → 有效登记（按权威来源标识平台登记/法定登记）→ 同一笔链上交易 Mint+FundsReleased → 链上最终性与订单/钱包同步 → 持有人快照 → 租金/利息分配 → 本金偿还 → Claim / 清偿`
 
-当前源码可以在本机记录或 Sandbox 中演示其中部分阶段。真实 KYC/KYB、电子签署、钱包签名、USDT 支付、法定登记、文件服务、链上 Token 和生产 Claim 均仍需服务端实施与独立验收。
+当前源码可以在本机记录或 Sandbox 中演示其中部分阶段。真实 KYC/KYB、电子签署、钱包签名、支付合约托管、登记 Provider、原子 Mint+USDT 自动释放、链上事件监听/定时核验、退款服务、文件服务、链上 Token 和生产 Claim 均仍需服务端实施与独立验收。无真实法定登记 Provider 时不得将平台登记标记为法定登记。
 
 ## 截图与证据
 

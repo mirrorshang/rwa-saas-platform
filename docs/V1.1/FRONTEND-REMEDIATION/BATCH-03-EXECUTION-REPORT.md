@@ -1,4 +1,4 @@
-# Batch 03 前端整改执行记录（2026-12-11，待 CI 与人工验收）
+# Batch 03 前端整改执行记录（2026-12-11，待最终 CI 与人工验收）
 
 ## 范围与基线
 
@@ -17,6 +17,7 @@
 ## 变更文件
 
 - 代码：`apps/issuer/src/App.tsx`、`assetMoney.ts`、`data.ts`、`equityDividend.ts`、`issuerModule04.ts`；`apps/investor-portal/src/domain.ts`、相关页面；`apps/website/src/issuerPortfolioV1.ts`、相关 Issuer Workspace 页面。
+- 金额口径补齐：`apps/issuer/src/v11AssetTemplates.ts`、`v11Instrument.ts`、`directEquity.ts`，`apps/investor-portal/src/data.ts`，`apps/website/src/offeringDomain.ts`、`issuerSharedWorkV1.ts`。
 - 测试：`assetMoney.test.mjs`、`equityDividend.test.mjs`、`issuerModule04.test.mjs`、`s06cSafety.test.mjs`、`issuerPage.fixture.mjs`、`issuerPage.test.mjs`；新增 `.github/workflows/frontend-v11.yml`，将 V/M 与 Website 纳入 PR 门禁。
 - 文档：正式 `V1.1-PRD-DELTA.md`、S08 Issuer/V/M 使用手册、S08 数据字典、本报告和夜间总报告。
 
@@ -28,11 +29,13 @@
 | V/M 投资者端 Node 测试 | 80/80 PASS |
 | 完整 Issuer Node 测试 | 156 PASS、2 NOT VERIFIED；本地缺 `jsdom`，两项页面测试未启动 |
 | `git diff --check` | PASS |
-| TypeScript、Website Lint、三端 Build、完整 CI | 远端门禁运行中；本地 worktree 无依赖，未安装 |
+| Issuer CI | [Run 20](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48658381949)：158/158 tests、TypeScript、Build PASS；后续金额文案补丁需再次复验 |
+| V/M 与 Website CI | [Run 2](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48658382152)：V/M 测试、TypeScript、Build；Website Lint、Build 均 PASS；后续金额文案补丁需再次复验 |
 | 浏览器业务流程、Console、截图 | NOT VERIFIED；尚无可运行本地预览 |
 | 产品负责人验收 | 待人工完成，不关闭台账 |
 
 ## 交付与后续
 
-- 本地 Commit `28525c4b`；同一 Git tree 经 GitHub API 发布为 `2b7d1f21d4d54cb9c1334ab008385c05136ca781`，Draft PR [#42](https://github.com/mirrorshang/rwa-saas-platform/pull/42)。后续门禁提交 SHA 待补录。
+- 本地 Commit `28525c4b`、`d36c4d58`、`db437d3c`；对应 GitHub API 提交 `2b7d1f21d4d54cb9c1334ab008385c05136ca781`、`2c8882a01fb7bd8a4dd8fe99e038726b7cd78487`、`67a12a078fd5778f6dad907dc7480c115a7ca548`。Draft PR [#42](https://github.com/mirrorshang/rwa-saas-platform/pull/42)。最新文案补丁提交待补录。
+- 初次 Issuer CI [Run 18](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48657664545) 因页面测试仍断言旧 CNY Mock 数值失败；已修正，Run 20 复验通过。首次失败不作为通过证据。
 - 当前状态：PARTIAL。需通过完整 CI，并补浏览器截图、Console 和人工核对。Batch 04 与本批金额实现有共享页面，待自动门禁通过后再叠加。

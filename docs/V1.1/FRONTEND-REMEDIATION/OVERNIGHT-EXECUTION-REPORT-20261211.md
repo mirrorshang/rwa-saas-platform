@@ -4,19 +4,20 @@
 
 - 远端 `main`：`c4ba267babda5744ff4ad04df517579e78252291`。
 - 规划 [PR #40](https://github.com/mirrorshang/rwa-saas-platform/pull/40)：Draft/Open/Unmerged，HEAD `ab0aa0c4de6d16d95cd6485a58c83ca522e6d2eb`；Batch 02 以该分支为 Base。
-- 当前最高集成分支：`codex/v11-batch-02-frontend`。后续批次须以此前一批实际可用分支为 Base，不合并 main、不转 Ready。
+- 当前最高集成分支：`codex/v11-batch-03-frontend`（最新金额文案补丁仍待 CI）。后续批次须以此前一批实际可用分支为 Base，不合并 main、不转 Ready。
 
 ## 批次状态
 
 | 批次 | 问题 | 分支 / Draft PR | 已知自动验证 | 未验证 / 人工复核 |
 |---|---|---|---|---|
 | 02 | V11-010/015/016/021/034/037 | `codex/v11-batch-02-frontend` / [#41](https://github.com/mirrorshang/rwa-saas-platform/pull/41) | [CI Run 16](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48652333899)：157/157 tests、TypeScript、Build PASS；本地相关域测试 48 PASS；`git diff --check` PASS | 浏览器截图、Console、视觉回归、产品负责人验收 NOT VERIFIED；状态 PARTIAL，详见 [Batch 02 报告](BATCH-02-EXECUTION-REPORT.md) |
-| 03 | V11-008/052 | `codex/v11-batch-03-frontend` / Draft PR 待创建 | 本地 Issuer 相关 53/53、V/M 80/80 PASS；完整 Issuer 156 PASS、2 因缺 `jsdom` 未运行；CI 待执行 | 浏览器截图、Console、视觉回归、产品负责人验收 NOT VERIFIED；状态 PARTIAL，详见 [Batch 03 报告](BATCH-03-EXECUTION-REPORT.md) |
+| 03 | V11-008/052 | `codex/v11-batch-03-frontend` / [#42](https://github.com/mirrorshang/rwa-saas-platform/pull/42) | [Issuer Run 20](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48658381949)：158/158、TypeScript、Build PASS；[跨端 Run 2](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48658382152)：V/M 测试/TypeScript/Build、Website Lint/Build PASS；最新文案补丁待复验 | 浏览器截图、Console、视觉回归、产品负责人验收 NOT VERIFIED；状态 PARTIAL，详见 [Batch 03 报告](BATCH-03-EXECUTION-REPORT.md) |
 | 04–09 | 见台账 §6.8 | 尚未交付 | 尚无结果 | 待按依赖顺序执行，不宣称 PASS |
 
 ## 未通过与风险
 
 - Batch 02 首次 CI 因页面测试使用旧映射确认文案而失败；已更新测试并在 Run 16 复验通过。首次失败不计作成功证据。
+- Batch 03 首次 Issuer CI 因页面测试仍断言旧 CNY 示例数值而失败；已修正并在 Run 20 复验通过。最近金额文案补丁还需复验。
 - 本地独立 worktree 尚无前端依赖和浏览器预览；产品页面视觉、Console 与截图不能由 CI 构建结果替代。
 - 真实资金、托管、登记、Mint、退款、链上监听及生产 Gate 均不在本次前端实现范围，仍 NOT VERIFIED。
 

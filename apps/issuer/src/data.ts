@@ -1113,7 +1113,7 @@ export function demoState(
       {
         id: "MSG-101",
         title: "付款金额存在差异",
-        detail: "订单 ORD-6004 实收金额比应收少 800 U，请核对。",
+        detail: "订单 ORD-6004 实收金额比应收少 800 USDT，请核对。",
         read: false,
         target: "funds",
       },

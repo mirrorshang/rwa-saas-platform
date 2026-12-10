@@ -12,7 +12,7 @@ export const spvRoles = (spv: ExistingSpv): string[] => Array.isArray(spv.roles)
 
 export function canonicalTokenMapping(instrument: Pick<Instrument, "type" | "totalRights" | "tokenCap" | "terms">): string {
   const units = instrument.totalRights / instrument.tokenCap;
-  if (instrument.type === "债权") return `每 Token 对应 ${units} U 投资者名义债权`;
+  if (instrument.type === "债权") return `每 Token 对应 ${units} USDT 投资者名义债权`;
   if (instrument.type === "股权") return `每 Token 对应 ${units} 股${String(instrument.terms?.shareClass || "").trim()}`;
   return `每 Token 对应 ${units} 份收益参与权益单位`;
 }

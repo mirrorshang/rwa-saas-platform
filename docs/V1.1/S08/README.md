@@ -16,7 +16,11 @@ S08 是产品与前端原型完成后的工程交接文档包。本目录描述�
 
 本目录不代表真实服务端已经存在，也不代表 Sandbox 结果已经成为生产事实。
 
-## 2. 交付索引
+## 2. 当前正式资金规则
+
+认购资金流以 [DEC-V1.1-FUNDS-20261211](../../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md) 为准：付款进入支付合约托管；有效登记后同一笔链上交易完成 Mint 与企业钱包自动收款；事件监听与定时核验恢复状态。Issuer 无募集款领取/划拨/确认到账操作。V1.0 历史基线保留原文，生产资金/合约/登记服务仍 NOT VERIFIED。
+
+## 3. 交付索引
 
 | 交付物 | 文件 |
 |---|---|
@@ -35,10 +39,11 @@ S08 是产品与前端原型完成后的工程交接文档包。本目录描述�
 | API 与数据契约 | [engineering/API-AND-DATA-CONTRACT.md](engineering/API-AND-DATA-CONTRACT.md) |
 | 服务端开发待办 | [engineering/BACKEND-IMPLEMENTATION-BACKLOG.md](engineering/BACKEND-IMPLEMENTATION-BACKLOG.md) |
 | 工程师总交接指南 | [engineering/ENGINEERING-HANDOVER.md](engineering/ENGINEERING-HANDOVER.md) |
+| 认购资金托管与自动释放 DEC | [DEC-V1.1-FUNDS-20261211](../../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md) |
 | 页面与证据索引 | [evidence/S08-EVIDENCE-INDEX.md](evidence/S08-EVIDENCE-INDEX.md) |
 | S08 最终报告 | [S08-FINAL-DELIVERY-REPORT.md](S08-FINAL-DELIVERY-REPORT.md) |
 
-## 3. 阅读顺序
+## 4. 阅读顺序
 
 1. 先读 [三端完整使用手册索引](USER-MANUALS-INDEX.md)，确认页面入口和截图来源。
 2. 实施 Issuer 时读 [Issuer V1.1 完整手册](issuer/ISSUER-V1.1-USER-MANUAL.md)，必要时回看 V1.0 原手册。
@@ -47,7 +52,7 @@ S08 是产品与前端原型完成后的工程交接文档包。本目录描述�
 5. 以 API 契约区分现有 V1.0、V1.1 候选接口和仅存在于前端 Sandbox 的能力。
 6. 用后端开发待办安排真实服务、权限、持久化、幂等和安全校验。
 
-## 4. 版本与能力边界
+## 5. 版本与能力边界
 
 - V1.0 原字段和已发布快照保持兼容；旧记录缺失新字段时显示“待核实”，不得推断为零、无 SPV 或公开。
 - V1.1 增量包括六类资产事实、三类权益、SPV 关系、版本化公开文件、回报披露、冻结发布快照和 V/M 渠道隔离。
@@ -55,7 +60,7 @@ S08 是产品与前端原型完成后的工程交接文档包。本目录描述�
 - S06 历史总评仍为 `PARTIAL`；S07 已完成的缺源付款历史和重复 Claim 阻断修复保留，不在 S08 重做。
 - P-01～P-18 仅引用已批准的产品规格，不开发 P 前端。
 
-## 5. 完成标准
+## 6. 完成标准
 
 工程师可根据本目录：
 

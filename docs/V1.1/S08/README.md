@@ -18,7 +18,7 @@ S08 是产品与前端原型完成后的工程交接文档包。本目录描述�
 
 ## 2. 当前正式资金规则
 
-认购资金流以 [DEC-V1.1-FUNDS-20261211](../../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md) 为准：付款进入支付合约托管；有效登记后同一笔链上交易完成 Mint 与企业钱包自动收款；事件监听与定时核验恢复状态。Issuer 无募集款领取/划拨/确认到账操作。V1.0 历史基线保留原文，生产资金/合约/登记服务仍 NOT VERIFIED。
+认购资金流以 [DEC-V1.1-FUNDS-20261211](../../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md) 为准：付款进入支付合约托管；有效登记后同一笔链上交易完成 Mint 与企业钱包自动收款；事件监听与定时核验恢复状态。Issuer 无募集款领取/划拨/确认到账操作。当前 Mock 源码仍可能保留旧募集款结算页面/路由，尚未由本次纯文档更新移除，后续须另行授权实施。V1.0 历史基线保留原文，生产资金/合约/登记服务仍 NOT VERIFIED。
 
 ## 3. 交付索引
 

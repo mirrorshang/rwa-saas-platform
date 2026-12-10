@@ -21,7 +21,7 @@
 ## 验证与交付
 
 - 本地资产价值、权益频率/规则与披露回归 Node 测试 18/18 PASS；`git diff --check` PASS。
-- TypeScript、Issuer Build、完整 CI 待 Draft PR 运行；本地工作树未安装依赖。
+- [Issuer CI Run 24](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48660895390) 自动测试、TypeScript、Production Build 均 PASS；本地工作树未安装依赖，未在本地完成这三项。
 - 浏览器流程、Console、截图及产品负责人验收 NOT VERIFIED；截图路径：无。
-- Commit SHA、Draft PR：待提交后补录。
+- 代码提交：本地 `d145445e`；同 Git tree 远端 `38daf3666639f8a4cad299a70570c13a115e51ea`。Draft [PR #43](https://github.com/mirrorshang/rwa-saas-platform/pull/43)（Open/Unmerged）。
 - 本批状态 PARTIAL/BLOCKED；V11-009 未实施，不能作为 Batch 05 的完整通过依赖。V11-007/014 的已改状态仍待人工验收，不关闭台账。

@@ -73,3 +73,7 @@ S02 已独立提交：Issuer b12b04180a1d2db13db21947fce65b4445e851ab；V/M e70e
 ## 2026-12-11 Batch 06 Issuer 版本与容量交接
 
 `assetLifecycle.ts`、`instrumentLifecycle.ts` 实施资产/权益版本保留及无引用删除；`issuerModule01.ts` 装载校验历史版本，旧 Project/Offering 可继续引用有效历史权益版本。`App.tsx` 重新检查上游资料，Offering 草稿重新保存才更新当前 Asset/Instrument 版本，确认函数再次校验。`issuerModule02.ts` 发布成功时权益进入 Active；Ready/Active 有足额容量及 Ready Asset 才能创建下一期。旧确认及发布快照按原记录保留。操作均为 Issuer Mock；生产服务及人工验收未验证。
+
+## 2026-12-11 Batch 07 Issuer Offering 交接
+
+`issuerOfferingLaunch.ts` 对草稿模拟确认执行只读预检查；最终函数重新调用确认及既有七组准备校验，在同一前端 Mock 状态更新中提交唯一任务。校验失败返回原 `AppState`。`offeringLifecycle.ts` 统一列表状态标签/筛选口径并实现无历史草稿删除。旧 R2-05 两步人工页面顺序按已批准 V11-038 补充规则替代，七组实质校验保留。真实服务端原子事务、权限、Provider、合约及资金执行均未实现或验证。

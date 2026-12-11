@@ -61,7 +61,7 @@ export function checkIssuanceReadiness(state: AppState, id: string, checkedAt: s
       snap && JSON.stringify(assetTerms(asset)) !== JSON.stringify(assetTerms(snap.asset)) ? "Asset 内容与固定快照不一致" : "",
     ].filter(Boolean), "assets"),
     group(3, "Instrument 条款、容量与版本", [
-      !instrument || instrument.status !== "Ready" ? "Instrument 未 Ready" : "",
+       !instrument || !["Ready", "Active"].includes(instrument.status) ? "Instrument 未 Ready 或 Active" : "",
       instrument?.missing?.length ? `权益条款仍缺：${instrument.missing.join("、")}` : "",
       !snap || snap.instrument.id !== instrument?.id || snap.instrument.version !== instrument?.version || off?.instrumentVersion !== instrument?.version ? "Instrument 版本与确认快照不一致" : "",
       snap && JSON.stringify(instrumentTerms(instrument)) !== JSON.stringify(instrumentTerms(snap.instrument)) ? "Instrument 条款与固定快照不一致" : "",

@@ -18,7 +18,8 @@
 | 07 | V11-025/033/035/036/038，Issuer | [#47](https://github.com/mirrorshang/rwa-saas-platform/pull/47)，`c3dd4768f8355f0144e4b960f2c92cb33af8cfa8` | [CI Run 46](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48706606653)：测试、TypeScript、Build PASS | 浏览器截图、Console、人工验收 NOT VERIFIED |
 | 08 | V11-039/043/044/045，Issuer | [#48](https://github.com/mirrorshang/rwa-saas-platform/pull/48)，`c47face8bea0e9be3cc808e8f03e0c799d554415` | [CI Run 47](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48708168314)：183/183、TypeScript、Build PASS | 余额、二维码、转出与生产证据源未接入；浏览器截图、Console、人工验收 NOT VERIFIED |
 | 09 | V11-040/041/042，Issuer；V11-046 V/M 延后 | [#49](https://github.com/mirrorshang/rwa-saas-platform/pull/49)，`025510bb2bd0329639abc095c922df9d46af5643` | [CI Run 48](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48709452441)：183/183、TypeScript、Build PASS | 浏览器截图、Console、人工验收 NOT VERIFIED；历史 KYC/登记证据缺失显示待核实 |
-| Issuer 集成补齐 | V11-039/044/045 页面筛选、退款尝试及转出预览 | `codex/v11-issuer-integration` / [#50](https://github.com/mirrorshang/rwa-saas-platform/pull/50)，最新代码提交 `1c5caea837e4d6f201c8eb135110fe350802abad`（GitHub 连接器提交，与本地代码树一致） | [CI Run 51](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48710818996)：184/184、TypeScript、Build PASS | 真实钱包/签名、二维码、付款/退款/链上服务、人工验收 NOT VERIFIED |
+| Issuer 集成补齐 | V11-039/044/045 页面筛选、退款尝试及转出预览 | `codex/v11-issuer-integration` / [#50](https://github.com/mirrorshang/rwa-saas-platform/pull/50)，HEAD `bb479a579aea531de84032019ea61de6a3149bf9` | [CI Run 52](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48711132455)：184/184、TypeScript、Build PASS | 真实钱包/签名、二维码、付款/退款/链上服务、人工验收 NOT VERIFIED |
+| Issuer 独立收尾 | V11-039 地址二维码、V11-042 权益变动前后历史 | `codex/v11-issuer-history-finishing` / [Draft PR #51](https://github.com/mirrorshang/rwa-saas-platform/pull/51)，代码提交 `d319ca6d03039644c82e900ae0ec97a83dea22e8` | [CI Run 53](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48713023908)：190/190、TypeScript、Build PASS；本地定向 6/6，全量 187/189，另 2 个页面测试因缺少 `jsdom` 未运行 | 独立扫码、浏览器截图、Console、人工验收及生产服务 NOT VERIFIED |
 
 ## 未通过与风险
 
@@ -28,7 +29,7 @@
 - 本地独立 worktree 尚无前端依赖和浏览器预览；产品页面视觉、Console 与截图不能由 CI 构建结果替代。
 - 真实资金、托管、登记、Mint、退款、链上监听及生产 Gate 均不在本次前端实现范围，仍 NOT VERIFIED。
 - 本机 `git push` 曾因连接重置失败；Batch 09 使用 GitHub 连接器提交，远端树与本地提交树 `59975e4cac2106d1f3a3f62a0b38135842cd37c4` 完全一致，提交 SHA 因父提交历史不同。Batch 08 已整理为相对 Batch 07 的 9 文件 PR，Batch 09 为相对 Batch 08 的 8 文件 PR。
-- 当前 Issuer 资金页面仍缺可信余额和二维码生成来源；普通转出只有受控预览表单，不能实际提交。真实链上和生产服务仍 NOT VERIFIED，不把自动化通过写成产品验收完成。
+- 截至累计 PR #50，Issuer 资金页面仍缺可信余额和二维码生成来源；普通转出只有受控预览表单，不能实际提交。独立收尾分支补 Sandbox 地址二维码，但生产地址归属与扫码仍需核验。真实链上和生产服务仍 NOT VERIFIED，不把自动化通过写成产品验收完成。
 
 ## 第二天人工验收顺序
 

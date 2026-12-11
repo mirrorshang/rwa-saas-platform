@@ -82,6 +82,8 @@ import { deleteUnreferencedInstrument, instrumentDeleteIssue, saveInstrumentVers
 import { deleteUnreferencedOffering, effectiveOfferingStatus, offeringDeleteIssue } from "./offeringLifecycle";
 import { checkDraftOfferingConditions, confirmAndLaunchSandboxOffering } from "./issuerOfferingLaunch";
 import { receiptView, refundView } from "./fundsView";
+import { holderRightsHistory } from "./holderHistory";
+import { issuerWalletQr } from "./issuerWalletQr";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { DIRECT_EQUITY_SUBTYPE, calculateEquityDividend, equityAssetMissing, equityCapital, equityOfferingMissing, equityDisclosureFilesForTransaction, recordExternalEquityCapital, type EquityTerms, type EquityTransaction } from "./directEquity";
 import { confirmEquityDividend, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
@@ -4782,6 +4784,7 @@ function DrawerPanel({
     ? holderOffering.confirmationSnapshot?.instrument || state.instruments.find((instrument) => instrument.id === holderOffering.instrumentId)
     : undefined;
   const holderSnapshots = holder ? state.holderSnapshots.filter(snapshot => snapshot.lines.some(line => line.holderId === holder.id)) : [];
+  const rightsHistory = holder ? holderRightsHistory(state, holder) : null;
   const holderDistributions = holder
     ? state.distributions.filter((distribution) =>
         distribution.items?.some((item) => item.holderId === holder.id)
@@ -5818,8 +5821,10 @@ function DrawerPanel({
               </Section>
               <Section title="权益变动与来源记录">
                 <p className="body-copy">当前权益来自 {holder.source || "来源待核实"}；关联订单 {holder.orderId}、配售 {holder.allocationId || "未记录"}、登记事件 {holder.registrationEventId || "未记录"}，生效于 {holder.effectiveAt || "未记录"}。</p>
-                {state.tokens.filter(record => record.holderId === holder.id || record.orderId === holder.orderId).map(record => <p className="body-copy" key={record.id}>Token 操作（独立于登记权益）：{record.id} · {record.operation} · {record.amount} Token · {record.status} · {record.time}</p>)}
-                {!holder.source && !holder.registrationEventId && <p className="body-copy">历史 Mock 缺少逐笔登记前后数量和更正证据；不从 Token 记录反推权益变动。</p>}
+                {rightsHistory?.entries.map(entry => <p className="body-copy" key={entry.sourceRef}>{entry.type} · {entry.before.toLocaleString()} → {entry.after.toLocaleString()} {holderUnit} · {entry.at} · {entry.sourceRef} · {entry.status}</p>)}
+                {rightsHistory?.reason && <p className="body-copy">{rightsHistory.reason}</p>}
+                <p className="body-copy">Token 操作独立记录，不从 Token 余额反推上述法律或合同权益。</p>
+                {state.tokens.filter(record => record.holderId === holder.id || record.orderId === holder.orderId).map(record => <p className="body-copy" key={record.id}>Token 操作：{record.id} · {record.operation} · {record.amount} Token · {record.status} · {record.time}</p>)}
               </Section>
               <Section title="Record Date 历史快照与分配">
                 {holderSnapshots.map(snapshot => {
@@ -6014,9 +6019,11 @@ function DrawerPanel({
                   <D label="收款网络" value={wallet.network} />
                   <D label="支持的收款资产" value="USDT（OP Mainnet）" />
                   <D label="完整收款地址" value={wallet.address} />
-                  <D label="收款二维码" value="待钱包地址服务核实后生成" />
+                  <D label="收款二维码状态" value={wallet.status === "已验证" && wallet.network === "OP Mainnet" && issuerWalletQr(wallet.address) ? "Sandbox 钱包地址二维码" : "钱包地址或网络待核实"} />
                 </div>
-                <p className="body-copy">请先核对网络、USDT Token 合约及地址。复制地址或展示收款信息不代表转入已到账；只有最终确认的 Transfer 才能形成交易记录。</p>
+                {wallet.status === "已验证" && wallet.network === "OP Mainnet" && issuerWalletQr(wallet.address) &&
+                  <svg role="img" aria-label={`Sandbox 收款地址二维码：${wallet.address}`} viewBox="0 0 37 37" width="222" height="222" style={{ background: "white" }}><path d={issuerWalletQr(wallet.address)!} fill="black" /></svg>}
+                <p className="body-copy">二维码仅编码当前 Sandbox 钱包地址，付款前仍须核对 OP Mainnet、USDT Token 合约与完整地址。展示二维码不代表已到账；只有最终确认的 Transfer 才能形成交易记录。</p>
               </Section>
               <Section title="普通转出">
                 <div className="detail-grid">

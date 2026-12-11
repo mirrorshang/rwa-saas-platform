@@ -143,3 +143,14 @@ RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多�
 | `Offering.confirmed`、`confirmationSnapshot` | 草稿预检查不写入；最终一次操作通过后固定 Asset、Instrument、条款、钱包及文件，失败原状态不变。 |
 | `Instrument.used`、`IssuanceTask` | 最终确认仅预留一次并创建唯一任务；任务受理不代表发布或企业到账。 |
 | `ReadinessReport.groups` | 原七组实质校验继续在最终操作执行；详情将前六组整理为企业条件，执行环境单独显示。 |
+
+## Batch 08 Issuer 前端证据投影字段
+
+| 字段 | 口径 |
+|---|---|
+| `Payment.fundsEvidence` | 可选权威观察 DTO；旧付款记录无此字段时托管和企业到账均待核实。 |
+| `paymentIntentId`、`escrowTxHash`、`escrowContract`、`escrowAmountMinor`、`escrowFinal` | 同一付款意图的最终托管证据；付款匹配状态不代替托管证明。 |
+| `deliveryTxHash`、`mintTxHash`、`mintLogIndex`、`transferLogIndex` | Mint 与 USDT Transfer 必须在同一最终交易；Chain ID、Token、来源合约、固定企业钱包及金额一致。重复 Transfer Log 不计账。 |
+| `releaseAmountMinor`、`transferAmountMinor` | Transfer 金额与交付意图释放金额一致，且不超过托管金额；单位为 USDT 最小单位。 |
+| `Payment.refundEvidence` | 可选平台授权退款观察；`unknown` 不算成功；仅最终确认的原付款对应 Transfer 计入已退款。 |
+| 钱包余额、交易记录 | 无可信余额来源显示待核实；认购款自动入账仅从已核实 Transfer 投影，不从 PaymentEscrowed 或旧结算记录推断。 |

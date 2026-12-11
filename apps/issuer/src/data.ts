@@ -251,6 +251,9 @@ export interface Payment {
   time: string;
   environment?: "Sandbox";
   intentId?: string;
+  /** Optional authoritative observations. Legacy Mock rows do not imply escrow or issuer receipt. */
+  fundsEvidence?: import("./fundsView.ts").FundsEvidence;
+  refundEvidence?: import("./fundsView.ts").RefundEvidence;
 }
 
 export interface Allocation {

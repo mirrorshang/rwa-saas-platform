@@ -26,6 +26,11 @@ export interface FundsEvidence {
 export interface RefundEvidence {
   refundIntentId: string;
   originalPaymentId: string;
+  /** Platform eligibility and authorization are separate from the transaction outcome. */
+  eligibility?: "eligible" | "ineligible" | "unknown";
+  exceptionSource?: string;
+  attempts?: { number: number; txHash?: string; status: "submitted" | "unknown" | "failed" | "reverted" | "refunded"; at: string }[];
+  lastUpdatedAt?: string;
   authorizationRef?: string;
   status: "pending_authorization" | "submitted" | "unknown" | "failed" | "refunded";
   amountMinor: number;
@@ -101,6 +106,10 @@ export function refundView(payment: Payment) {
     && Number.isSafeInteger(evidence.amountMinor) && evidence.amountMinor > 0;
   return {
     intentId: evidence?.refundIntentId || "未创建退款意图",
+    eligibility: evidence?.eligibility === "eligible" ? "可申请平台授权" : evidence?.eligibility === "ineligible" ? "不符合退款资格" : "待核实",
+    exceptionSource: evidence?.exceptionSource || payment.status,
+    attempts: evidence?.attempts || [],
+    lastUpdatedAt: evidence?.lastUpdatedAt || "未记录",
     authorization: evidence?.authorizationRef || "待核实",
     status: refunded ? "退款成功（最终确认）" : evidence?.status === "unknown" ? "退款结果待核实" : evidence?.status === "submitted" ? "退款处理中" : evidence?.status === "failed" ? "退款失败" : evidence?.status === "pending_authorization" ? "待平台授权" : "待核实",
     refundedAmountMinor: refunded ? evidence!.amountMinor : 0,

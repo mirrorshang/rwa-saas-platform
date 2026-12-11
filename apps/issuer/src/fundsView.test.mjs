@@ -68,3 +68,14 @@ test("refund Unknown is not success and final transfer requires original referen
   payment.refundEvidence.originalPaymentId = "OTHER";
   assert.equal(refundView(payment).refundedAmountMinor, 0);
 });
+
+test("refund eligibility and attempt history do not imply money returned", () => {
+  const payment = { id: "PAY-2", orderId: "ORD-2", expected: 2, received: 2, status: "金额不符", time: "now",
+    refundEvidence: { refundIntentId: "REF-2", originalPaymentId: "PAY-2", eligibility: "eligible",
+      authorizationRef: "AUTH-2", status: "unknown", amountMinor: 2_000_000,
+      attempts: [{ number: 1, txHash: hash("4"), status: "unknown", at: "now" }] } };
+  const view = refundView(payment);
+  assert.equal(view.eligibility, "可申请平台授权");
+  assert.equal(view.attempts.length, 1);
+  assert.equal(view.refundedAmountMinor, 0);
+});

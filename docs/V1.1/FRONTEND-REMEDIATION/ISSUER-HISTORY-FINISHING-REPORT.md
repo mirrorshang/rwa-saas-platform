@@ -11,4 +11,4 @@
 | `issuerWalletQr.test.mjs`、`holderRightsHistory.test.mjs` | 地址编码回读、格式位和权益历史通过/拒绝场景。 | 测试不代替独立扫码和浏览器人工验收。 |
 | 台账、PRD Delta、流程、S08 字典与交接、夜间总报告 | 记录实际候选实现及生产边界。 | 旧批次报告保持历史原样。 |
 
-本地定向测试 `6/6`、`git diff --check` 通过。本地全量测试 `187/189` 通过；两个页面测试因本工作树缺少 `jsdom` 依赖而无法运行，不能计为通过。完整测试、TypeScript、Build 以本 PR CI 为准。浏览器页面截图、Console、二维码独立扫码、产品负责人人工验收未执行，均 `NOT VERIFIED`。可信钱包余额、MPC/Signer、真实转出、链上和法定登记 Provider 仍未接入；历史数据缺证据时不伪造权益变动。
+本地定向测试 `6/6`、`git diff --check` 通过。本地全量测试 `187/189` 通过；两个页面测试因本工作树缺少 `jsdom` 依赖而无法运行，不能计为通过。[Draft PR #51](https://github.com/mirrorshang/rwa-saas-platform/pull/51) 的代码提交 `d319ca6d03039644c82e900ae0ec97a83dea22e8` 在 [CI Run 53](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48713023908) 完成 `190/190` 测试、TypeScript 和 Build。浏览器页面截图、Console、二维码独立扫码、产品负责人人工验收未执行，均 `NOT VERIFIED`。可信钱包余额、MPC/Signer、真实转出、链上和法定登记 Provider 仍未接入；历史数据缺证据时不伪造权益变动。

@@ -19,7 +19,7 @@
 | 08 | V11-039/043/044/045，Issuer | [#48](https://github.com/mirrorshang/rwa-saas-platform/pull/48)，`c47face8bea0e9be3cc808e8f03e0c799d554415` | [CI Run 47](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48708168314)：183/183、TypeScript、Build PASS | 余额、二维码、转出与生产证据源未接入；浏览器截图、Console、人工验收 NOT VERIFIED |
 | 09 | V11-040/041/042，Issuer；V11-046 V/M 延后 | [#49](https://github.com/mirrorshang/rwa-saas-platform/pull/49)，`025510bb2bd0329639abc095c922df9d46af5643` | [CI Run 48](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48709452441)：183/183、TypeScript、Build PASS | 浏览器截图、Console、人工验收 NOT VERIFIED；历史 KYC/登记证据缺失显示待核实 |
 | Issuer 集成补齐 | V11-039/044/045 页面筛选、退款尝试及转出预览 | `codex/v11-issuer-integration` / [#50](https://github.com/mirrorshang/rwa-saas-platform/pull/50)，HEAD `bb479a579aea531de84032019ea61de6a3149bf9` | [CI Run 52](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48711132455)：184/184、TypeScript、Build PASS | 真实钱包/签名、二维码、付款/退款/链上服务、人工验收 NOT VERIFIED |
-| Issuer 独立收尾 | V11-039 地址二维码、V11-042 权益变动前后历史 | `codex/v11-issuer-history-finishing`；Draft PR 和 HEAD 待提交 | 本地定向 6/6；全量 187/189，另 2 个页面测试因缺少 `jsdom` 未运行；远端 CI 待运行 | 独立扫码、浏览器截图、Console、人工验收及生产服务 NOT VERIFIED |
+| Issuer 独立收尾 | V11-039 地址二维码、V11-042 权益变动前后历史 | `codex/v11-issuer-history-finishing` / [Draft PR #51](https://github.com/mirrorshang/rwa-saas-platform/pull/51)，代码提交 `d319ca6d03039644c82e900ae0ec97a83dea22e8` | [CI Run 53](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48713023908)：190/190、TypeScript、Build PASS；本地定向 6/6，全量 187/189，另 2 个页面测试因缺少 `jsdom` 未运行 | 独立扫码、浏览器截图、Console、人工验收及生产服务 NOT VERIFIED |
 
 ## 未通过与风险
 

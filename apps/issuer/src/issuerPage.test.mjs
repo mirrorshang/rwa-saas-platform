@@ -225,7 +225,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     assert.equal(String(otherDraft.templateDrafts["债权"].principal), "400000");
     await clickButton("权益结构");
     await click([...document.querySelectorAll("table tbody tr")].find(row => row.textContent.includes("华北物流")));
-    await clickButton("修正当前权益草稿");
+    await clickButton("编辑权益草稿");
     await click(template("债权"));
     assert.equal(getPrincipal().value, "400000", "保存退出后切回债权恢复本金");
     assert.equal(JSON.stringify(readState().offerings[0].confirmationSnapshot), frozenResidential, "既有已确认发行不变");

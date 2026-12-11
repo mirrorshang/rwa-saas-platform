@@ -79,6 +79,8 @@ import { canonicalTokenMapping, isValidIsoDate, mappedUnitsPerToken, spvRoleOpti
 import { instrumentCapacityView } from "./instrumentCapacityView";
 import { assetDeleteIssue, deleteUnreferencedAsset, saveAssetVersion } from "./assetLifecycle";
 import { deleteUnreferencedInstrument, instrumentDeleteIssue, saveInstrumentVersion } from "./instrumentLifecycle";
+import { deleteUnreferencedOffering, effectiveOfferingStatus, offeringDeleteIssue } from "./offeringLifecycle";
+import { checkDraftOfferingConditions, confirmAndLaunchSandboxOffering } from "./issuerOfferingLaunch";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { DIRECT_EQUITY_SUBTYPE, calculateEquityDividend, equityAssetMissing, equityCapital, equityOfferingMissing, equityDisclosureFilesForTransaction, recordExternalEquityCapital, type EquityTerms, type EquityTransaction } from "./directEquity";
 import { confirmEquityDividend, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
@@ -202,7 +204,7 @@ function parseRoute(): InitialRoute {
     assets: { module: "assets", tab: "资产管理", type: "asset-detail" },
     instruments: { module: "assets", tab: "权益结构", type: "instrument-detail" },
     offerings: { module: "assets", tab: "发行管理", type: "offering-detail" },
-    "issuance-readiness": { module: "assets", tab: "发行管理", type: "issuance-readiness" },
+    "issuance-readiness": { module: "assets", tab: "发行管理", type: "offering-detail" },
   };
   const detail = detailRoutes[parts[0]];
   if (detail && parts[1]) {
@@ -628,6 +630,7 @@ function App() {
       setDrawer(null);
       return;
     }
+    if (surface.type === "issuance-readiness") surface = { type: "offering-detail", id: surface.id };
     const pageTypes = [
       "asset-create",
       "asset-edit",
@@ -1582,7 +1585,7 @@ function AssetsPage({
     (o) =>
       (o.name + o.id).toLowerCase().includes(search.toLowerCase()) &&
       (!instrumentFilter || o.instrumentId === instrumentFilter) &&
-      (filter === "全部状态" || o.status === filter),
+      (filter === "全部状态" || effectiveOfferingStatus(o) === filter),
   );
   return (
     <div>
@@ -1672,7 +1675,7 @@ function AssetsPage({
                       <small>至 {o.end} · UTC+8</small>
                     </td>
                     <td>
-                      <Status value={o.subscriptionStatus?.replace(/^Sandbox /, "") || o.status} />
+                      <Status value={effectiveOfferingStatus(o)} />
                     </td>
                     <td>
                       <ChevronRight size={15} />
@@ -4782,6 +4785,12 @@ function DrawerPanel({
   const readinessStale = !!off && !!readinessReport && readinessReport.fingerprint !== readinessFingerprint(state, off.id);
   const issuanceTask = state.issuanceTasks.find((item) => item.offeringId === off?.id);
   const publication = state.publications.find((item) => item.offeringId === off?.id);
+  const draftConditions = off && drawer.type === "offering-detail" ? checkDraftOfferingConditions(state, off.id, new Date().toISOString()) : null;
+  const launchOffering = (current: Offering) => setState(latest => {
+    const result = confirmAndLaunchSandboxOffering(latest, current.id, current.revision || 1, declarationFor === current.id, new Date().toISOString());
+    queueMicrotask(() => toast(result.error || "发行方案已确认并发起演示发行；请查询原任务结果"));
+    return result.state;
+  });
   const runReadiness = (current: Offering) => {
     setState((latest) => {
       const report = checkIssuanceReadiness(latest, current.id, new Date().toISOString());
@@ -5053,6 +5062,23 @@ function DrawerPanel({
                 close();
               }}>删除权益结构</button>
               {instrumentDeleteIssue(state, ins.id) && <small>{instrumentDeleteIssue(state, ins.id)}</small>}
+            </div>
+          </details>}
+          {drawer.type === "offering-detail" && off && <details className="detail-more-menu">
+            <summary>更多操作</summary>
+            <div className="detail-more-content">
+              <button disabled={Boolean(offeringDeleteIssue(state, off.id))} onClick={() => {
+                const issue = offeringDeleteIssue(state, off.id);
+                if (issue) return toast(issue);
+                if (!window.confirm(`删除未确认的发行草稿 ${off.name}？此操作无法撤销。`)) return;
+                setState(current => {
+                  const result = deleteUnreferencedOffering(current, off.id);
+                  queueMicrotask(() => toast(result.error || "发行草稿已删除"));
+                  return result.state;
+                });
+                close();
+              }}>删除发行草稿</button>
+              {offeringDeleteIssue(state, off.id) && <small>{offeringDeleteIssue(state, off.id)}</small>}
             </div>
           </details>}
           <button onClick={requestClose}>
@@ -5476,9 +5502,12 @@ function DrawerPanel({
                       <D label="Token 发行份数" value={off.tokens.toLocaleString()} />
                       <D label="每 Token 价格" value={formatU(off.price)} />
                       <D label={off.equity?.transaction === "existing_share_transfer" ? "转让总额" : "募集目标"} value={formatU(target)} />
-                      <D label={off.equity?.transaction === "existing_share_transfer" ? "已匹配转让款" : "已募集金额"} value={formatU(raised)} />
-                      <D label={off.equity?.transaction === "existing_share_transfer" ? "剩余待匹配转让款" : "剩余募集金额"} value={formatU(Math.max(0, target - raised))} />
+                       {off.confirmed && <D label={off.equity?.transaction === "existing_share_transfer" ? "已匹配转让款" : "已募集金额"} value={formatU(raised)} />}
+                       {off.confirmed && <D label={off.equity?.transaction === "existing_share_transfer" ? "剩余待匹配转让款" : "剩余募集金额"} value={formatU(Math.max(0, target - raised))} />}
+                       {!off.confirmed && <D label="容量状态" value="拟发行，尚未预留" />}
                       <D label="最低认购" value={formatU(off.minimum || 0)} />
+                       <D label="对应最少 Token" value={off.price > 0 && (off.minimum || 0) > 0 ? String((off.minimum || 0) / off.price) : "待填写"} />
+                       <D label="当前可用 Token 容量" value={previewInstrument ? String(Math.max(0, previewInstrument.tokenCap - previewInstrument.used)) : "待核实"} />
                       <D label="合约状态" value={off.contractStatus?.replace(/^模拟/, "") || "未申请"} />
                       <D label="发布状态" value={off.publicationStatus?.replace(/^Sandbox /, "") || "未发布"} />
                       <D label="Token" value={off.tokenIssuanceStatus || "未发行"} />
@@ -5489,11 +5518,23 @@ function DrawerPanel({
                     </Section>
                     <Section title="02 项目简介与投资者披露">
                       <p className="body-copy">{off.summary || "尚未填写项目简介"}</p>
-                      {previewReturn && previewReturn.kind !== "未提供" && <p className="body-copy">预期回报：{previewReturn.kind === "发行方预期年化回报率" ? "发行方预期年化总回报率" : previewReturn.kind} {previewReturn.minPercent}{typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}%（非承诺）。测算期间：{previewReturn.period}；价格依据：{formatU(previewReturn.priceAtCalculation)}</p>}
+                       {!previewReturn || previewReturn.kind === "未提供" ? <p className="body-copy">预期回报：未提供</p> : <div className="detail-grid">
+                         <D label="预期回报口径" value={previewReturn.kind === "发行方预期年化回报率" ? "发行方预期年化总回报率" : previewReturn.kind} />
+                         <D label="预期回报" value={`${previewReturn.minPercent}${typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}%（非承诺）`} />
+                         <D label="测算价格" value={formatU(previewReturn.priceAtCalculation)} />
+                         <D label="测算日期 / 预测期间" value={`${previewReturn.calculatedAt || "未提供"} / ${previewReturn.period || "未提供"}`} />
+                         <D label="收益口径" value={previewReturn.incomeBasis || "未提供"} />
+                         <D label="资本增值" value={previewReturn.includesAppreciation ? "包含" : "不包含"} />
+                         <D label="测算说明" value={previewReturn.calculationNotes || [previewReturn.assumptions, previewReturn.feesAndTaxes].filter(Boolean).join("；") || "未提供"} />
+                         <D label="测算依据" value={previewReturn.evidence || "未提供"} />
+                       </div>}
+                       <p className="body-copy">主要投资风险：{off.confirmationSnapshot?.offeringTerms.riskDisclosure || off.riskDisclosure || "未填写"}</p>
                     </Section>
                     <Section title="03 关联资产、权益与资料">
                       <div className="detail-grid">
                         <D label="所属发行项目" value={state.projects.find((item) => item.id === off.projectId)?.name || "待核对"} />
+                         <D label="关联资产" value={`${previewAsset?.name || "待核对"} · ${off.assetId}`} />
+                         <D label="权益结构" value={`${previewInstrument?.name || "待核对"} · ${previewInstrument?.type || "待核对"}`} />
                         <D label={off.publicationStatus === "Sandbox 已发布" ? "实际发布版本" : off.confirmed ? "本期已确认版本" : "拟引用版本"} value={`资产资料版本 ${off.assetVersion || "待核对"} · 权益结构版本 ${off.instrumentVersion || "待核对"} · 发行方案版本 ${off.revision || "待核对"}`} />
                         {off.confirmed && <D label="本期确认时间" value={off.confirmationSnapshot?.confirmedAt || "历史版本未记录"} />}
                       </div>
@@ -5515,12 +5556,16 @@ function DrawerPanel({
                       />
                       <LinkRow
                         label="企业收款钱包"
-                        value={state.wallets.find((w) => w.id === off.walletId)?.name || "未选择"}
+                         value={off.confirmationSnapshot ? `${off.confirmationSnapshot.walletId} · ${off.confirmationSnapshot.walletAddress}` : state.wallets.find((w) => w.id === off.walletId)?.name || "未选择"}
                         onClick={() => {
                           close();
                           go("company", "钱包管理");
                         }}
                       />
+                       <div className="detail-grid">
+                         <D label="收款网络 / 验证状态" value={(() => { const wallet = state.wallets.find(w => w.id === off.walletId); return wallet ? `${wallet.network} · ${wallet.status}` : "钱包待核对"; })()} />
+                         <D label="发行风险文件" value={(off.confirmationSnapshot?.disclosureFiles || off.disclosureFiles || []).filter(file => file.category === "发行披露").map(file => `${file.name} · v${file.version || "待核对"} · ${file.status} · ${file.visibility || "内部"}`).join("；") || "未上传"} />
+                       </div>
                       <LinkRow
                         label="发行披露"
                         value={
@@ -5550,19 +5595,34 @@ function DrawerPanel({
                       {publication && off.disclosureSchemaVersion === 2 && <Button variant="secondary" onClick={() => { try { const dto = buildPublishedOfferingDisclosure(publication); const blob = new Blob([JSON.stringify(dto, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${off.id}-published-disclosure-v1.1.json`; anchor.click(); URL.revokeObjectURL(url); toast("已从本次发布快照导出公开披露文件"); } catch (error) { toast(error instanceof Error ? error.message : "披露导出失败"); } }}>导出已发布披露数据 JSON</Button>}
                       {publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(localStorage, window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(localStorage, publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? '上架申请已提交，等待平台审核' : '本次发布的上架申请已存在或资料不完整')}>申请总投资者平台上架</Button>}
                     </Section>
-                    <Section title="发行确认与后续操作">
-                      <p className="body-copy">
-                        确认前将检查资产资料、权益结构、发行容量和企业收款钱包。确认只会固定本期引用并预留容量，不会自动部署、收款、配售、登记或 Mint。
-                      </p>
-                      <Button onClick={() => setConfirmAction("offering")} disabled={off.confirmed}>
-                        {off.confirmed ? "已完成内部发行确认" : "确认发行并运行准入检查"}
-                      </Button>
-                      {off.confirmed && (
-                        <Button onClick={() => setDrawer({ type: "issuance-readiness", id: off.id })}>{off.publicationStatus === "Sandbox 已发布" ? "查看发行准备与发布记录" : "进入发行准备"}</Button>
-                      )}
-                      {!off.confirmed && off.status === "草稿" && (
-                        <Button variant="secondary" onClick={() => setDrawer({ type: "offering-edit", id: off.id })}>编辑 Offering 草稿</Button>
-                      )}
+                    <Section title="05 发行条件检查">
+                      <p className="body-copy">以下根据当前资料只读预检查；最终发起时再次核验并固定版本。检查不产生容量预留。</p>
+                      {draftConditions?.groups.map(group => <div className="file-box" key={group.key}>
+                        <ClipboardCheck size={18} />
+                        <span><b>{group.key}. {group.title}</b><small>{group.reasons.length ? group.reasons.join("；") : `当前资料满足要求 · ${new Date(draftConditions.checkedAt).toLocaleString("zh-CN")}`}</small></span>
+                        <Status value={group.passed ? "已通过" : "待补充"} />
+                      </div>)}
+                    </Section>
+                    <Section title="06 平台执行服务状态">
+                      <div className="detail-grid">
+                        <D label="当前环境" value="Sandbox 演示" />
+                        <D label="发行任务" value={issuanceTask ? `${issuanceTask.id} · ${issuanceTask.status}` : "尚未发起"} />
+                        <D label="发布结果" value={publication ? `演示已发布 · ${publication.id}` : "尚未发布"} />
+                        <D label="真实发行服务" value="尚未开放" />
+                      </div>
+                      {issuanceTask?.reason && <p className="body-copy">原任务原因：{issuanceTask.reason}</p>}
+                      <p className="body-copy">任务受理与演示发布均不代表真实付款、法定登记或 Token 交付。</p>
+                      {demoHostEnabled() && issuanceTask && ["已提交", "执行中"].includes(issuanceTask.status) && <Button variant="secondary" onClick={() => completeDemoIssuance(off)}>完成演示发行</Button>}
+                    </Section>
+                    <Section title="07 企业责任声明与最终操作">
+                      {!off.confirmed && off.status === "草稿" && <>
+                        <label className="field"><span><input type="checkbox" checked={declarationFor === off.id} onChange={event => setDeclarationFor(event.target.checked ? off.id : "")} /> 我已核对本期发行资料、风险披露、收款钱包及 Sandbox 演示责任</span></label>
+                        <div className="instrument-detail-actions">
+                          <Button variant="secondary" onClick={() => setDrawer({ type: "offering-edit", id: off.id })}>编辑草稿</Button>
+                          <Button disabled={declarationFor !== off.id || !draftConditions?.groups.every(group => group.passed)} onClick={() => launchOffering(off)}>确认并发起演示发行</Button>
+                        </div>
+                      </>}
+                      {off.confirmed && <p className="body-copy">本期发行方案已确认，历史快照及容量预留已固定；请查看原发行任务结果。</p>}
                     </Section>
                     <p className="body-copy">Sandbox 仅模拟发行资料与状态；公开发行、付款、法定登记和链上交易仍须相应业务准入。</p>
                   </>

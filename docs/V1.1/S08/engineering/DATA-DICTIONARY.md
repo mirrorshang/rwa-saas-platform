@@ -134,3 +134,12 @@ RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多�
 | `Instrument.version`、`instrumentVersionHistory[]` | `vN` 保存为 `vN+1`；Ready/Active 编辑须复核；`used` 容量延续 | 旧权益、映射、核心文件保留；旧 Offering 引用原版本 |
 | `Instrument.status` | Draft/Preparing 检查后 Ready；发布成功 Active；暂停和终止状态不可新发行 | Ready/Active 的新期须满足当前 Asset、版本和剩余容量 |
 | `Offering.assetVersion`、`instrumentVersion` | 草稿保存引用当前版本；旧版本或上游未 Ready 不得确认 | 确认快照固定当时 Asset/Instrument 和条款，不随新版本变化 |
+
+## Batch 07 Issuer Offering 操作字段
+
+| 字段 | Issuer 规则 |
+|---|---|
+| `Offering.status`、`subscriptionStatus` | 列表显示与筛选共用有效认购状态；`subscriptionStatus` 有值时优先，去除 Sandbox 展示前缀。 |
+| `Offering.confirmed`、`confirmationSnapshot` | 草稿预检查不写入；最终一次操作通过后固定 Asset、Instrument、条款、钱包及文件，失败原状态不变。 |
+| `Instrument.used`、`IssuanceTask` | 最终确认仅预留一次并创建唯一任务；任务受理不代表发布或企业到账。 |
+| `ReadinessReport.groups` | 原七组实质校验继续在最终操作执行；详情将前六组整理为企业条件，执行环境单独显示。 |

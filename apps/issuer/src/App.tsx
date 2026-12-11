@@ -84,6 +84,7 @@ import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11Publish
 import { authorizedPublicFile } from "./v11Disclosure";
 import { formatResidentialMoney, normalizedResidentialDetails, residentialMoney, residentialMoneyFields, residentialMoneyIssue } from "./assetMoney";
 import { assetValueBasis, assetValueDisplay } from "./assetValue";
+import { amountCents, exactMinimumTokens, minimumSubscriptionIssue } from "./offeringAmount";
 import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
 import { confirmJointEquityPayment, syncJointOrders } from "./jointOrderSync";
 import { submitKybApplication } from "./issuerKyb";
@@ -5440,7 +5441,7 @@ function DrawerPanel({
                     </Section>
                     <Section title="02 项目简介与投资者披露">
                       <p className="body-copy">{off.summary || "尚未填写项目简介"}</p>
-                      {previewReturn && previewReturn.kind !== "未提供" && <p className="body-copy">预期回报：{previewReturn.kind} {previewReturn.minPercent}{typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}%（非承诺）。测算期间：{previewReturn.period}；价格依据：{formatU(previewReturn.priceAtCalculation)}；风险：{previewReturn.risks}</p>}
+                      {previewReturn && previewReturn.kind !== "未提供" && <p className="body-copy">预期回报：{previewReturn.kind === "发行方预期年化回报率" ? "发行方预期年化总回报率" : previewReturn.kind} {previewReturn.minPercent}{typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}%（非承诺）。测算期间：{previewReturn.period}；价格依据：{formatU(previewReturn.priceAtCalculation)}</p>}
                     </Section>
                     <Section title="03 关联资产、权益与资料">
                       <div className="detail-grid">
@@ -7017,13 +7018,13 @@ function CreateOffering({
   const [sellerSourceRef, setSellerSourceRef] = useState(existing?.equity?.seller?.sourceRef || "");
   const [collectionBasis, setCollectionBasis] = useState(existing?.equity?.collectionBasis || "");
   const [name, setName] = useState(existing?.name || "");
-  const [tokens, setTokens] = useState(String(existing?.tokens || 1000));
-  const [price, setPrice] = useState(String(existing?.price || 100));
+  const [tokens, setTokens] = useState(existing?.tokens === undefined ? "" : String(existing.tokens));
+  const [price, setPrice] = useState(existing?.price === undefined ? "" : String(existing.price));
   const [summary, setSummary] = useState(existing?.summary || "");
   const [riskDisclosure, setRiskDisclosure] = useState(existing?.riskDisclosure || "");
-  const [minimum, setMinimum] = useState(String(existing?.minimum || 1000));
-  const [start, setStart] = useState(existing?.start || "2026-12-01");
-  const [end, setEnd] = useState(existing?.end || "2027-02-28");
+  const [minimum, setMinimum] = useState(existing?.minimum === undefined ? "" : String(existing.minimum));
+  const [start, setStart] = useState(existing?.start || "");
+  const [end, setEnd] = useState(existing?.end || "");
   const [disclosureFiles, setDisclosureFiles] = useState<BusinessFile[]>(
     existing?.disclosureFiles?.map((file) => ({ ...file })) || [],
   );
@@ -7031,27 +7032,27 @@ function CreateOffering({
     if (!file) return;
     setDisclosureFiles(current => [...current.filter(row => row.category !== category), { id: `FILE-${crypto.randomUUID()}`, name: file.name, category, status: "待扫描", version: 1, visibility: "内部" }]);
   };
-  const [returnKind, setReturnKind] = useState<ReturnDisclosure["kind"]>(existing?.returnDisclosure?.kind || "未提供");
   const previousExpected = existing?.returnDisclosure && existing.returnDisclosure.kind !== "未提供" ? existing.returnDisclosure : undefined;
-   const [calculationPrice, setCalculationPrice] = useState(String(previousExpected?.priceAtCalculation ?? existing?.price ?? 100));
+  const initialCalculationNotes = previousExpected?.calculationNotes || [previousExpected?.assumptions && `收益及估值假设：${previousExpected.assumptions}`, previousExpected?.feesAndTaxes && `费用及税费处理：${previousExpected.feesAndTaxes}`].filter(Boolean).join("\n");
+  const [returnMode, setReturnMode] = useState<"未提供" | "单值" | "区间">(!previousExpected ? "未提供" : previousExpected.maxPercent === undefined ? "单值" : "区间");
+   const [calculationPrice, setCalculationPrice] = useState(previousExpected?.priceAtCalculation === undefined ? "" : String(previousExpected.priceAtCalculation));
    const [expectedMin, setExpectedMin] = useState(String(previousExpected?.minPercent ?? ""));
    const [expectedMax, setExpectedMax] = useState(String(previousExpected?.maxPercent ?? ""));
   const [expectedDate, setExpectedDate] = useState(previousExpected?.calculatedAt || "");
   const [expectedPeriod, setExpectedPeriod] = useState(previousExpected?.period || "");
   const [incomeBasis, setIncomeBasis] = useState<"净收益" | "毛收益">(previousExpected?.incomeBasis || "净收益");
-  const [appreciation, setAppreciation] = useState(previousExpected?.includesAppreciation || false);
-  const [assumptions, setAssumptions] = useState(previousExpected?.assumptions || "");
-  const [feesAndTaxes, setFeesAndTaxes] = useState(previousExpected?.feesAndTaxes || "");
+  const [appreciation, setAppreciation] = useState(previousExpected?.kind === "发行方预期年化回报率" || previousExpected?.includesAppreciation || false);
+  const [calculationNotes, setCalculationNotes] = useState(initialCalculationNotes);
   const [evidence, setEvidence] = useState(previousExpected?.evidence || "");
-  const [risks, setRisks] = useState(previousExpected?.risks || "");
-  const returnDisclosure: ReturnDisclosure = returnKind === "未提供" ? { kind: "未提供" } : {
-    kind: returnKind, minPercent: Number(expectedMin), maxPercent: expectedMax ? Number(expectedMax) : undefined,
+  const returnDisclosure: ReturnDisclosure = returnMode === "未提供" ? { kind: "未提供" } : {
+    kind: appreciation ? "发行方预期年化回报率" : "发行方预期年化收益率",
+    minPercent: expectedMin.trim() === "" ? Number.NaN : Number(expectedMin),
+    maxPercent: returnMode === "区间" ? expectedMax.trim() === "" ? Number.NaN : Number(expectedMax) : undefined,
     priceAtCalculation: Number(calculationPrice), calculatedAt: expectedDate, period: expectedPeriod,
-    incomeBasis, includesAppreciation: appreciation, assumptions, feesAndTaxes, evidence, risks,
+    incomeBasis, includesAppreciation: appreciation, calculationNotes, assumptions: "", feesAndTaxes: "", evidence, risks: riskDisclosure,
   };
-  const [walletId, setWalletId] = useState(
-    existing?.walletId || state.wallets.find((w) => w.isDefault)?.id || "",
-  );
+  const defaultVerifiedWalletId = state.wallets.find(w => w.isDefault && w.status === "已验证")?.id || state.wallets.find(w => w.status === "已验证")?.id || "";
+  const [walletId, setWalletId] = useState(existing?.walletId || defaultVerifiedWalletId);
   const equityTerms: EquityTerms | undefined = isDirectEquity ? {
     transaction: equityTransaction,
     authorizedShares: Number(authorizedShares),
@@ -7098,17 +7099,26 @@ function CreateOffering({
   const remaining = ins ? ins.tokenCap - ins.used : 0;
   const dirty =
     name !== (existing?.name || "") ||
-    tokens !== String(existing?.tokens || 1000) ||
-    price !== String(existing?.price || 100) ||
+    tokens !== (existing?.tokens === undefined ? "" : String(existing.tokens)) ||
+    price !== (existing?.price === undefined ? "" : String(existing.price)) ||
     summary !== (existing?.summary || "") ||
     riskDisclosure !== (existing?.riskDisclosure || "") ||
-    minimum !== String(existing?.minimum || 1000) ||
-    start !== (existing?.start || "2026-12-01") ||
-    end !== (existing?.end || "2027-02-28") ||
-    walletId !== (existing?.walletId || state.wallets.find((w) => w.isDefault)?.id || "") ||
+    minimum !== (existing?.minimum === undefined ? "" : String(existing.minimum)) ||
+    start !== (existing?.start || "") ||
+    end !== (existing?.end || "") ||
+    walletId !== (existing?.walletId || defaultVerifiedWalletId) ||
     JSON.stringify(equityTerms) !== JSON.stringify(existing?.equity) ||
     JSON.stringify(disclosureFiles) !== JSON.stringify(existing?.disclosureFiles || []) ||
-    JSON.stringify(returnDisclosure) !== JSON.stringify(existing?.returnDisclosure || { kind: "未提供" });
+    returnMode !== (!previousExpected ? "未提供" : previousExpected.maxPercent === undefined ? "单值" : "区间") ||
+    (returnMode !== "未提供" && (
+      expectedMin !== String(previousExpected?.minPercent ?? "") ||
+      (returnMode === "区间" && expectedMax !== String(previousExpected?.maxPercent ?? "")) ||
+      calculationPrice !== (previousExpected?.priceAtCalculation === undefined ? "" : String(previousExpected.priceAtCalculation)) ||
+      expectedDate !== (previousExpected?.calculatedAt || "") || expectedPeriod !== (previousExpected?.period || "") ||
+      incomeBasis !== (previousExpected?.incomeBasis || "净收益") ||
+      appreciation !== (previousExpected?.kind === "发行方预期年化回报率" || previousExpected?.includesAppreciation || false) ||
+      calculationNotes !== initialCalculationNotes || evidence !== (previousExpected?.evidence || "")
+    ));
   const safeClose = () => {
     if (dirty && !confirm("存在未保存的发行方案修改，确认放弃并返回？")) return;
     close();
@@ -7124,12 +7134,14 @@ function CreateOffering({
   const save = () => {
     if (existing && (existing.confirmed || existing.status !== "草稿"))
       return toast("只有未确认的 Offering 草稿可以编辑；历史发行及容量引用不能覆盖");
-    if (returnKind !== "未提供" && expectedMin.trim() === "") return toast("请填写预期年化数值；0% 与未提供不同");
+    if (returnMode !== "未提供" && (expectedMin.trim() === "" || !Number.isFinite(Number(expectedMin)))) return toast("请填写有效的预期年化数值；0% 与未提供不同");
+    if (returnMode === "区间" && (expectedMax.trim() === "" || !Number.isFinite(Number(expectedMax)) || Number(expectedMax) < Number(expectedMin))) return toast("请填写不低于下限的有效年化上限");
+    if (returnMode !== "未提供" && appreciation && ins?.type !== "股权") return toast("当前权益不包含资本增值权利，不能按总回报率披露");
     if (!ins || !name || !walletId || !summary) return toast("请完成发行名称、摘要和收款钱包");
-    if (!Number.isInteger(Number(tokens)) || Number(tokens) <= 0)
-      return toast("发行 Token 份数必须为正整数");
-    if (Number(price) <= 0 || Number(minimum) <= 0) return toast("价格与最低认购金额必须大于 0");
-    if (new Date(start) >= new Date(end)) return toast("认购结束时间必须晚于开始时间");
+    if (!state.wallets.some(w => w.id === walletId && w.status === "已验证")) return toast("请选择当前已验证的企业收款钱包");
+    const amountIssue = minimumSubscriptionIssue(price, minimum, tokens);
+    if (amountIssue) return toast(amountIssue);
+    if (!start || !end || !/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end) || new Date(start) >= new Date(end)) return toast("请填写有效的认购开始与结束日期，且结束晚于开始");
     if (Number(tokens) > remaining)
       return toast(`发行份数超过剩余授权容量 ${remaining.toLocaleString()}`);
     const o: Offering = {
@@ -7166,7 +7178,7 @@ function CreateOffering({
       const latestInstrument = s.instruments.find((item) => item.id === ins.id);
       const latestAsset = s.assets.find((item) => item.id === ins.assetId);
       const current = existing && s.offerings.find((item) => item.id === existing.id);
-      if (!latestInstrument || !latestAsset || latestInstrument.status !== "Ready" || latestAsset.status !== "Ready" || Number(tokens) > latestInstrument.tokenCap - latestInstrument.used ||
+      if (!latestInstrument || !latestAsset || latestInstrument.status !== "Ready" || latestAsset.status !== "Ready" || !s.wallets.some(w => w.id === walletId && w.status === "已验证") || Number(tokens) > latestInstrument.tokenCap - latestInstrument.used ||
           (existing && (!current || current.confirmed || current.revision !== (existing.revision || 1)))) {
         queueMicrotask(() => toast("草稿已变化或剩余容量不足，请刷新后重试"));
         return s;
@@ -7194,9 +7206,10 @@ function CreateOffering({
     });
   };
   return (
-    <div className="create-form">
+    <div className="create-form offering-create-form">
+      <div className="form-section-title"><b>基础信息</b><small>选择已就绪权益结构，填写本期名称与投资者摘要</small></div>
       <label className="field">
-        <span>Ready Instrument *</span>
+        <span>关联权益结构 *</span>
         <select
           value={instrumentId}
           onChange={(e) => setInstrumentId(e.target.value)}
@@ -7204,13 +7217,13 @@ function CreateOffering({
         >
           {ready.map((i) => (
             <option value={i.id} key={i.id}>
-              {i.name} · 剩余 {(i.tokenCap - i.used).toLocaleString()}
+              {state.assets.find(asset => asset.id === i.assetId)?.name || "资产待核对"} · {i.name} · 剩余 {(i.tokenCap - i.used).toLocaleString()} Token
             </option>
           ))}
         </select>
       </label>
       <label className="field">
-        <span>Offering 名称 *</span>
+        <span>发行名称 *</span>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -7218,15 +7231,14 @@ function CreateOffering({
         />
       </label>
       <label className="field">
-        <span>投资者展示摘要 *</span>
+        <span>项目简介 *</span>
         <textarea
           rows={3}
           value={summary}
           onChange={(e) => setSummary(e.target.value)}
-          placeholder="说明本期权益、主要现金流与风险，不构成收益承诺"
+          placeholder="介绍项目、本期投资权益和收益来源"
         />
       </label>
-      <label className="field"><span>主要发行风险 *</span><textarea rows={3} value={riskDisclosure} onChange={(e) => setRiskDisclosure(e.target.value)} placeholder="说明本期最相关的风险与可能损失，不承诺收益" /></label>
       {isDirectEquity && <>
         <div className="form-section-title"><b>普通股交易方式</b><small>本期只选择一种股份来源；投资者有效登记后直接持股</small></div>
         <label className="field"><span>股份来源 *</span><select value={equityTransaction} onChange={e => setEquityTransaction(e.target.value as EquityTransaction)}><option value="new_issue">企业新股增发</option><option value="existing_share_transfer">单一股东老股转让</option></select></label>
@@ -7251,41 +7263,27 @@ function CreateOffering({
         {(equityTransaction === "new_issue" ? ["增发决议及授权", "股份认购协议"] : ["出售方持股证明", "转让授权", "股份转让协议"]).map(category => <label className="field file-upload-field" key={category}><span>{category} *</span><input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={e => addEquityFile(category, e.target.files?.[0])} /><small>{disclosureFiles.find(file => file.category === category)?.name || "未选择；确认前须可引用"}</small></label>)}
         <div className="info-note"><ShieldCheck size={17} /><p>按本期全部完成登记估算：计划 {Number.isFinite(plannedShares) ? plannedShares.toLocaleString() : "待核对"} 股；总股本 {capital ? (equityTransaction === "new_issue" ? capital.issued + plannedShares : capital.issued).toLocaleString() : "待核对"} 股；实际股本仅随有效登记更新。</p></div>
       </>}
+      <div className="form-section-title"><b>发行与认购设置</b><small>按 USDT 金额填写；最低认购额须对应整数份 Token</small></div>
       <div className="fields two">
         <label className="field">
-          <span>发行 Token 份数 *</span>
+          <span>发行 Token 数量 *</span>
           <input type="number" value={tokens} onChange={(e) => setTokens(e.target.value)} />
           <small>可用授权容量 {remaining.toLocaleString()}</small>
         </label>
         <label className="field">
-          <span>每 Token 价格 USDT *</span>
-          <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
+          <span>每 Token 价格（USDT）*</span>
+          <input type="number" min="0.01" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} />
         </label>
       </div>
       <div className="target">
         <span>{isDirectEquity && equityTransaction === "existing_share_transfer" ? "计划转让总额" : "计划募资目标"}</span>
-        <strong>{formatU(Number(tokens) * Number(price))}</strong>
+        <strong>{Number.isSafeInteger(Number(tokens)) && Number(tokens) > 0 && amountCents(price) && BigInt(amountCents(price)!) * BigInt(tokens) <= BigInt(Number.MAX_SAFE_INTEGER) ? formatU(Number(tokens) * Number(price)) : "待填写有效数量和单价"}</strong>
       </div>
-      <div className="form-section-title"><b>投资回报披露</b><small>合同债息取自确定权益版本；预期回报不参与实际收益计算</small></div>
-      {ins?.type === "债权" && <div className="info-note"><CircleDollarSign size={17} /><p>投资者合同固定年利率：{String(ins.terms?.annualRate || "待核实")}% · 非保证兑付。底层资产利率不自动转为投资者利率。</p></div>}
-      <label className="field"><span>发行方预期回报</span><select value={returnKind} onChange={(e) => setReturnKind(e.target.value as ReturnDisclosure["kind"])}><option>未提供</option><option>发行方预期年化收益率</option><option>发行方预期年化回报率</option></select></label>
-      {returnKind !== "未提供" && <>
-        <div className="fields two"><label className="field"><span>年化下限 / 单值（%）*</span><input type="number" value={expectedMin} onChange={(e) => setExpectedMin(e.target.value)} /></label><label className="field"><span>年化上限（%），单值可留空</span><input type="number" value={expectedMax} onChange={(e) => setExpectedMax(e.target.value)} /></label></div>
-        <div className="fields two"><label className="field"><span>测算日期 *</span><input type="date" value={expectedDate} onChange={(e) => setExpectedDate(e.target.value)} /></label><label className="field"><span>测算期间 *</span><input value={expectedPeriod} onChange={(e) => setExpectedPeriod(e.target.value)} /></label></div>
-        <div className="fields two"><label className="field"><span>收益口径 *</span><select value={incomeBasis} onChange={(e) => setIncomeBasis(e.target.value as "净收益" | "毛收益")}><option>净收益</option><option>毛收益</option></select></label><label className="field"><span>是否包含资本增值</span><select value={String(appreciation)} onChange={(e) => setAppreciation(e.target.value === "true")}><option value="false">不包含</option><option value="true">包含</option></select></label></div>
-        <label className="field"><span>收益及估值假设 *</span><textarea rows={2} value={assumptions} onChange={(e) => setAssumptions(e.target.value)} /></label>
-        <label className="field"><span>费用及税费处理 *</span><textarea rows={2} value={feesAndTaxes} onChange={(e) => setFeesAndTaxes(e.target.value)} /></label>
-        <label className="field"><span>测算依据与文件引用 *</span><textarea rows={2} value={evidence} onChange={(e) => setEvidence(e.target.value)} /></label>
-        <label className="field"><span>主要风险 *</span><textarea rows={2} value={risks} onChange={(e) => setRisks(e.target.value)} /></label>
-        <p className="body-copy">测算依据价格 {calculationPrice} USDT；当前发行价格 {price || "待填"} USDT。草稿中的预期回报不构成实际应付收益。</p>
-        {Number(calculationPrice) !== Number(price) && <Button variant="secondary" onClick={() => setCalculationPrice(price)}>已重新核对测算依据与当前价格</Button>}
-      </>}
       <label className="field">
-        <span>单笔最低认购金额 USDT *</span>
-        <input type="number" value={minimum} onChange={(e) => setMinimum(e.target.value)} />
+        <span>单笔最低认购金额（USDT）*</span>
+        <input type="number" min="0.01" step="0.01" value={minimum} onChange={(e) => setMinimum(e.target.value)} />
         <small>
-          对应最少 {price ? Math.ceil(Number(minimum) / Number(price)) : 0}{" "}
-          Token，按整数份向上取整。
+          {exactMinimumTokens(price, minimum) === null ? "最低认购额须为单价的整数倍" : `对应最少 ${exactMinimumTokens(price, minimum)} Token`}
         </small>
       </label>
       <label className="field">
@@ -7303,16 +7301,32 @@ function CreateOffering({
       </label>
       <div className="fields two">
         <label className="field">
-          <span>开放时间</span>
+          <span>认购开始时间 *</span>
           <input type="date" value={start} onChange={(e) => setStart(e.target.value)} />
         </label>
         <label className="field">
-          <span>结束时间</span>
+          <span>认购结束时间 *</span>
           <input type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
         </label>
       </div>
+      <div className="form-section-title"><b>投资回报披露</b><small>合同债息取自确定权益版本；预期回报不参与实际收益计算</small></div>
+      {ins?.type === "债权" && <div className="info-note"><CircleDollarSign size={17} /><p>投资者合同固定年利率：{String(ins.terms?.annualRate || "待核实")}% · 非保证兑付。底层资产利率不自动转为投资者利率。</p></div>}
+      <label className="field"><span>发行方预期年化回报</span><select value={returnMode} onChange={(e) => setReturnMode(e.target.value as "未提供" | "单值" | "区间")}><option>未提供</option><option>单值</option><option>区间</option></select></label>
+      {returnMode !== "未提供" && <>
+        <p className="body-copy">{appreciation ? "发行方预期年化总回报率（含资本增值）" : "发行方预期年化收益率（不含资本增值）"} · 非承诺；0% 需明确填写；区间下限不构成最低收益保证。</p>
+        <div className="fields two"><label className="field"><span>{returnMode === "单值" ? "年化数值（%）*" : "年化下限（%）*"}</span><input type="number" value={expectedMin} onChange={(e) => setExpectedMin(e.target.value)} /></label>{returnMode === "区间" && <label className="field"><span>年化上限（%）*</span><input type="number" value={expectedMax} onChange={(e) => setExpectedMax(e.target.value)} /></label>}</div>
+        <div className="fields two"><label className="field"><span>收益测算日期 *</span><input type="date" value={expectedDate} onChange={(e) => setExpectedDate(e.target.value)} /></label><label className="field"><span>收益预测期间 *</span><input value={expectedPeriod} onChange={(e) => setExpectedPeriod(e.target.value)} /></label></div>
+        <div className="fields two"><label className="field"><span>收益口径 *</span><select value={incomeBasis} onChange={(e) => setIncomeBasis(e.target.value as "净收益" | "毛收益")}><option>净收益</option><option>毛收益</option></select></label><label className="field"><span>是否包含资本增值</span><select value={String(appreciation)} disabled={ins?.type !== "股权"} onChange={(e) => setAppreciation(e.target.value === "true")}><option value="false">不包含</option><option value="true">包含（须有权益与测算依据）</option></select></label></div>
+        <label className="field"><span>收益测算说明 *</span><textarea rows={5} value={calculationNotes} onChange={(e) => setCalculationNotes(e.target.value)} placeholder="说明收益及估值假设、费用和税费处理、测算依据；涉及资本增值时说明对应权益和退出假设" /></label>
+        <label className="field"><span>依据文件引用 *</span><textarea rows={2} value={evidence} onChange={(e) => setEvidence(e.target.value)} placeholder="填写已核验文件名称和版本，便于追溯" /></label>
+        <p className="body-copy">主要投资风险取自下方风险披露，确认发行时与测算依据一同定版。</p>
+        <p className="body-copy">测算依据价格 {calculationPrice || "待核对"} USDT；当前发行价格 {price || "待填"} USDT。草稿中的预期回报不构成实际应付收益。</p>
+        {Number(calculationPrice) !== Number(price) && <Button variant="secondary" onClick={() => setCalculationPrice(price)}>已重新核对测算依据与当前价格</Button>}
+      </>}
+      <div className="form-section-title"><b>风险披露</b><small>主要投资风险只填写一次，并附一份公开且可引用的定版 PDF</small></div>
+      <label className="field"><span>主要投资风险 *</span><textarea rows={3} value={riskDisclosure} onChange={(e) => setRiskDisclosure(e.target.value)} placeholder="说明本期最相关的风险与可能损失，不承诺收益" /></label>
       <label className="field file-upload-field">
-        <span>发行风险披露文件 *</span>
+        <span>风险披露文件（PDF）*</span>
         <div className="mock-file-actions">
           <input
             type="file"
@@ -7340,8 +7354,8 @@ function CreateOffering({
         <ShieldCheck size={17} />
         <p>
           {existing
-            ? `固定引用：${existing.assetId} / ${existing.instrumentId}。编辑不会改变既有容量占用、版本或历史订单。`
-            : "系统将固定 Asset / Instrument 版本、条款与钱包快照。创建后历史订单不会随编辑静默变化。"}
+            ? `本期关联资产 ${existing.assetId} 与权益 ${existing.instrumentId}；编辑草稿不会改动已确认版本或历史订单。`
+            : "保存后仍是草稿；最终确认时将固定资产、权益、发行条款和企业收款钱包快照。"}
         </p>
       </div>
       <div className="sticky-actions">

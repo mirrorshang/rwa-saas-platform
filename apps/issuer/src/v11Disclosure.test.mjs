@@ -34,6 +34,22 @@ test("预期年化允许有依据的零和负值，缺值与无效区间仍拒�
   assert.deepEqual(v11DisclosureIssues({ ...offering, returnDisclosure: { kind: "未提供" } }, instrument), []);
 });
 
+test("单一测算说明保留依据，回报标签受权益范围约束", () => {
+  const expected = { kind: "发行方预期年化收益率", minPercent: -2, priceAtCalculation: 100, calculatedAt: "2026-11-28", period: "12 个月", incomeBasis: "净收益", includesAppreciation: false, calculationNotes: "租金与空置率假设；扣除管理费及适用税费；依据已核验租约", assumptions: "", feesAndTaxes: "", evidence: "租约 v2", risks: "旧风险文案" };
+  assert.deepEqual(v11DisclosureIssues({ ...offering, returnDisclosure: expected }, instrument), []);
+  assert.ok(v11DisclosureIssues({ ...offering, returnDisclosure: { ...expected, calculationNotes: "" } }, instrument).some(x => x.includes("说明")));
+  assert.ok(v11DisclosureIssues({ ...offering, returnDisclosure: { ...expected, kind: "发行方预期年化回报率", includesAppreciation: true } }, instrument).some(x => x.includes("资本增值")));
+  const publication = { id: "PUB-NOTES", offeringId: "OFF", environment: "Sandbox", publishedAt: "2026-11-28T10:00:00Z", confirmedOffering: {
+    confirmedAt: "2026-11-28T09:00:00Z", disclosureSchemaVersion: 2, asset: structuredClone(asset), instrument: structuredClone(instrument), issuer: { legalName: "发行企业", jurisdiction: "中国", slug: "test-issuer" }, disclosureFiles: [file("FO", "发行披露")],
+    offeringTerms: { name: "住宅发行", round: "第 1 期", tokens: 100, price: 100, minimum: 100, start: "2026-12-01", end: "2027-01-01", summary: "住宅权益", riskDisclosure: "本期空置与现金流风险" }, returnDisclosure: expected,
+  } };
+  const dto = buildPublishedOfferingDisclosure(publication);
+  assert.equal(dto.return.methodology.calculationNotes, expected.calculationNotes);
+  assert.equal(dto.return.methodology.assumptions, expected.calculationNotes);
+  assert.equal(dto.return.methodology.risks, "本期空置与现金流风险");
+  assert.deepEqual(dto.risks, ["本期空置与现金流风险"]);
+});
+
 test("公开 DTO 只含授权字段与文件，且冻结后不随原对象变化", () => {
   const publication = { id: "PUB", offeringId: "OFF", environment: "Sandbox", publishedAt: "2026-11-28T10:00:00Z", confirmedOffering: {
     confirmedAt: "2026-11-28T09:00:00Z", disclosureSchemaVersion: 2, asset: structuredClone(asset), instrument: structuredClone(instrument), issuer: { legalName: "发行企业", jurisdiction: "中国", slug: "test-issuer" }, disclosureFiles: [file("FO", "发行披露")],

@@ -40,6 +40,8 @@ export interface Asset {
   assetSchemaVersion?: 2;
   moneySchemaVersion?: 1 | 2;
   files?: BusinessFile[];
+  /** Ordered residential display photos; first item is the investor cover. Kept apart from legal files. */
+  images?: { id: string; name: string; dataUrl: string }[];
   missing?: string[];
   version?: number;
   /** Evidenced capital baselines, including registrations already counted in each total. */
@@ -71,7 +73,7 @@ export interface Instrument {
   missing?: string[];
   termsSchemaVersion?: 2;
   /** New draft writes use a confirmed numeric mapping; absent on frozen historical records. */
-  mappingSchemaVersion?: 2;
+  mappingSchemaVersion?: 2 | 3;
   legalUnitsPerToken?: number;
   mappingBasisFileId?: string;
   mappingBasisFileVersion?: number;

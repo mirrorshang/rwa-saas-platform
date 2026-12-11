@@ -22,6 +22,8 @@
 | 对象/字段 | 含义 | 类型/单位 | 必填与校验 | 可编辑 | 来源 |
 |---|---|---|---|---|---|
 | `assetSchemaVersion` | 资产结构版本 | 整数 | 新建 V1.1 为 `2` | 否，版本化 | Asset |
+| `Asset.images[]` | 住宅展示图片，数组顺序即展示顺序，首图为封面 | `{id,name,dataUrl}[]`（仅前端 Mock） | 仅 JPG/PNG/WebP；可为空；与法律文件分开，确认时随 Asset 固定快照 | 草稿可排序/移除 | Issuer 住宅资产表单 |
+| `PublishedOfferingDisclosure.asset.images[]` | 已确认住宅图片公开快照 | `{src}[]` | 只取确认时的 Asset 顺序；非住宅为空；V/M 校验图片数据 URL | 否 | Publication 固定 DTO |
 | `publicFields` | 获准公开的资产字段白名单 | 字符串数组 | 只能引用有值且获授权字段 | 是，生成新版本 | 企业逐项授权 |
 | `assetVersion` | 资产事实版本 | 整数 | 发布时固定 | 草稿可编辑 | AssetVersion |
 | `moneySchemaVersion` | USDT 金额结构版本 | 整数 | V1.1 新金额为 `1`；金额单位统一 USDT | 否 | 资产模板 |
@@ -33,9 +35,10 @@
 | `netRentCheckedAt` | 净租核验时间 | ISO 时间 | 有净租时应记录 | 否 | 服务端审计 |
 | `termsSchemaVersion` | 权益结构版本 | 整数 | V1.1 新结构为 `2` | 否 | Instrument |
 | `type` | 权益类型 | `股权/债权/收益参与权` | 只能三选一 | 草稿可变 | 企业选择 |
-| `totalRights` | 法律权益总量 | 正整数 | 与 Token 数精确整除 | 修改需重核 | 权益文件 |
-| `tokenCap` | Token 总量 | 正整数 | 与总权益精确整除 | 修改需重核 | 发行结构 |
-| `legalUnitsPerToken` | 每 Token 法律单位 | 正整数 | 必须等于总量/Token 数 | 否 | 数值映射 |
+| `totalRights` | 当前权益映射总量 | 股权为股份数、债权为 USDT 名义本金、收益参与权新版为百分比数值 | 新 Issuer 草稿从 `shareCount`、`principal` 或 `participationRate` 派生，不再独立录入；旧映射版本保留原义 | 修改需重核 | 权益文件与类型专属字段 |
+| `tokenCap` | Token 总量 | 正整数 | 股权、债权与权益量精确整除；新版收益参与比例按小数精度精确映射 | 修改需重核 | 发行结构 |
+| `mappingSchemaVersion` | Token 映射口径版本 | `2` 或 `3` | 历史 `2` 保持原单位；新版收益参与比例使用 `3`，不得静默重写已确认快照 | 否 | Issuer Mock 映射 |
+| `legalUnitsPerToken` | 每 Token 法律权益 | 股权为股数、债权为 USDT 本金、收益参与权新版为百分比 | 必须与总量及 Token 数精确对应；新版收益参与比例最多 8 位小数，合计不得因舍入失真 | 否 | 数值映射 |
 | `mappingBasisFileId` | 映射依据文件 ID | 字符串 | 必须是可引用核心协议 | 否 | 文件快照 |
 | `mappingBasisFileVersion` | 映射依据版本 | 正整数 | 必须匹配当前文件版本 | 否 | 文件快照 |
 | `mappingConfirmedAt` | 映射确认时间 | ISO 时间 | 企业确认后生成 | 否 | 审计 |
@@ -52,7 +55,7 @@
 | 股权 | `exitArrangement`、`termArrangement`、`maturityDate` | 退出安排和固定/无固定期限 |
 | 债权 | `debtor`、`principal`、`annualRate` | 债务人、投资者名义本金、合同固定年利率 |
 | 债权 | `interestMethod`、`frequency`、`repayment` | `Actual/365 Fixed`、每月付息、到期一次还本金 |
-| 收益参与权 | `revenueSource`、`distributableBasis`、`participationRate` | 收益来源、可分配口径、参与比例 |
+| 收益参与权 | `revenueSource`、`distributableBasis`、`participationRate` | 收益来源、可分配口径、参与比例；新版 `participationRate` 是 Token 映射总比例的唯一输入来源，旧版本保持原单位解释 |
 
 ## 3. Offering 与投后字段
 

@@ -75,7 +75,8 @@ import { advanceSandboxIssuance, checkIssuanceReadiness, readinessFingerprint, r
 import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, equityOrderMoney, recordMockPayment, registerMockHolder } from "./issuerModule03";
 import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, fundClaimBatch, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
-import { canonicalTokenMapping, isValidIsoDate, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
+import { canonicalTokenMapping, isValidIsoDate, mappedUnitsPerToken, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
+import { instrumentCapacityView } from "./instrumentCapacityView";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { DIRECT_EQUITY_SUBTYPE, calculateEquityDividend, equityAssetMissing, equityCapital, equityOfferingMissing, equityDisclosureFilesForTransaction, recordExternalEquityCapital, type EquityTerms, type EquityTransaction } from "./directEquity";
 import { confirmEquityDividend, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
@@ -1524,7 +1525,7 @@ function AssetsPage({
                   <th>权益结构</th>
                   <th>所属资产</th>
                   <th>类型 / 版本</th>
-                  <th>法定权益总量</th>
+                  <th>权益授权总量</th>
                   <th>Token 容量</th>
                   <th>占用 / 剩余</th>
                   <th>状态</th>
@@ -4770,7 +4771,11 @@ function DrawerPanel({
   };
   if (drawer.type === "portal-preview") return <PortalPreview state={state} close={close} />;
   const asset = state.assets.find((x) => x.id === drawer.id);
+  const assetInstrument = asset ? state.instruments.find((item) => item.assetId === asset.id) : undefined;
+  const assetOfferings = asset ? state.offerings.filter((item) => item.assetId === asset.id) : [];
   const ins = state.instruments.find((x) => x.id === drawer.id);
+  const instrumentOfferings = ins ? state.offerings.filter((item) => item.instrumentId === ins.id) : [];
+  const capacityView = ins ? instrumentCapacityView(ins, instrumentOfferings, state.allocations) : null;
   const off = state.offerings.find((x) => x.id === drawer.id);
   const readinessReport = state.readinessReports.find((item) => item.offeringId === off?.id);
   const readinessStale = !!off && !!readinessReport && readinessReport.fingerprint !== readinessFingerprint(state, off.id);
@@ -5140,6 +5145,12 @@ function DrawerPanel({
                   </p>
                 </Section>
               )}
+              {asset.subtype === "住宅物业" && <Section title="房产图片">
+                {asset.images?.length ? <div className="property-image-grid">{asset.images.map((item, index) => <figure key={item.id}>
+                  <img src={item.dataUrl} alt={`${asset.name}房产图片 ${index + 1}`} />
+                  <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>
+                </figure>)}</div> : <p className="body-copy">尚未添加房产图片；不影响资料检查。</p>}
+              </Section>}
               {asset.subtype === "单笔企业借款债权" && asset.details && (
                 <Section title="底层借款债权事实">
                   <div className="detail-grid">
@@ -5203,37 +5214,26 @@ function DrawerPanel({
                     ))}
                   </div>
                 ) : null}
-                <div className={asset.subtype === "住宅物业" ? "asset-check-action" : undefined}>
+                {asset.status === "Draft" && <div className={asset.subtype === "住宅物业" ? "asset-check-action" : undefined}>
                   <Button variant="secondary" onClick={() => runAssetCheck(asset)}>
                     <ClipboardCheck size={15} />
                     完成资料检查
                   </Button>
-                </div>
+                </div>}
               </Section>
-              <Section title="关联业务">
-                <LinkRow
-                  label="当前权益结构"
-                  value={state.instruments.find((i) => i.assetId === asset.id)?.name || "尚未配置"}
-                  onClick={() => {
-                    close();
-                    go("assets", "权益结构");
-                  }}
-                />
-                <LinkRow
-                  label="发行期次"
-                  value={`${state.offerings.filter((o) => o.assetId === asset.id).length} 个 Offering`}
-                  onClick={() => {
-                    close();
-                    go("assets", "发行管理");
-                  }}
-                />
-                {!state.instruments.some((item) => item.assetId === asset.id) && (asset.status === "Ready" || (asset.assetSchemaVersion === 2 && asset.status === "Draft" && !closedLoopSubtype(asset.subtype))) && (
-                  <Button onClick={() => setDrawer({ type: "instrument-create", id: asset.id })}>配置该资产的权益结构</Button>
-                )}
-                {state.instruments.some((item) => item.assetId === asset.id && item.status === "Ready") && (
-                  <Button onClick={() => setDrawer({ type: "offering-create", id: asset.id })}>新建该资产的 Offering</Button>
-                )}
-              </Section>
+              {asset.status === "Ready" && !assetInstrument && <Section title="下一步：配置权益结构">
+                <p className="body-copy">资产资料已就绪。请先配置权益结构并完成权益检查，再创建发行方案。</p>
+                <Button onClick={() => setDrawer({ type: "instrument-create", id: asset.id })}>配置权益结构</Button>
+              </Section>}
+              {assetInstrument && assetInstrument.status !== "Ready" && <Section title="权益结构配置">
+                <p className="body-copy">{assetInstrument.name} · {assetInstrument.status}。权益检查完成前不能新建 Offering。</p>
+                <Button onClick={() => setDrawer({ type: "instrument-create", id: assetInstrument.id })}>继续完善权益结构</Button>
+              </Section>}
+              {(assetInstrument?.status === "Ready" || assetOfferings.length > 0) && <Section title="关联业务">
+                {assetInstrument?.status === "Ready" && <LinkRow label="当前权益结构" value={assetInstrument.name} onClick={() => { close(); go("assets", "权益结构"); }} />}
+                {assetOfferings.length > 0 && <LinkRow label="发行期次" value={`${assetOfferings.length} 个 Offering`} onClick={() => { close(); go("assets", "发行管理"); }} />}
+                {asset.status === "Ready" && assetInstrument?.status === "Ready" && <Button onClick={() => setDrawer({ type: "offering-create", id: asset.id })}>新建 Offering</Button>}
+              </Section>}
               <Button
                 variant="secondary"
                 disabled={state.offerings.some(
@@ -5249,7 +5249,7 @@ function DrawerPanel({
               </Button>
             </>
           )}
-          {ins && (
+          {ins && capacityView && (
             <>
               <DetailHero title={ins.name} id={ins.id} status={ins.status} />
               <div className="detail-grid">
@@ -5259,23 +5259,28 @@ function DrawerPanel({
                 <D label="Token 最大份数" value={ins.tokenCap.toLocaleString()} />
               </div>
               <Section title="容量分配">
-                <div className="capacity large">
-                  <span style={{ width: `${(ins.used / ins.tokenCap) * 100}%` }} />
+                <div className="capacity large segmented" aria-label="已确认配售、有效预留与剩余可发行容量">
+                  <span className="allocated" style={{ width: `${capacityView.allocatedPercent}%` }} />
+                  <span className="reserved" style={{ width: `${capacityView.reservedPercent}%` }} />
                 </div>
-                <div className="capacity-labels">
-                  <span>
-                    已占用 <b>{ins.used.toLocaleString()}</b>
-                  </span>
-                  <span>
-                    剩余 <b>{(ins.tokenCap - ins.used).toLocaleString()}</b>
-                  </span>
+                <div className="capacity-labels capacity-breakdown">
+                  <span>已确认配售 <b>{capacityView.allocatedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} {ins.unit}</b></span>
+                  <span>有效发行预留 <b>{capacityView.reservedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} {ins.unit}</b></span>
+                  <span>剩余可发行 <b>{capacityView.remainingRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} {ins.unit}</b></span>
                 </div>
+                {capacityView.warnings.map(message => <div className="banner warning" key={message}>{message}</div>)}
+                {!capacityView.lines.length && <p className="body-copy">尚无发行期次，当前授权额度尚未被发行方案占用。</p>}
+                {capacityView.lines.map(item => <div className="file-box" key={item.id}>
+                  <span><b>{item.name}</b><small>{item.start} 至 {item.end} · {item.version || "尚未确认权益版本"}{item.confirmedAt ? ` · 确认于 ${item.confirmedAt}` : ""}</small></span>
+                  <span>{item.draft ? `草稿／尚未占用（拟发行 ${item.proposedTokens} Token）` : `${item.occupiedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} ${ins.unit} · ${item.percent}%（配售 ${item.allocatedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })}，预留 ${item.reservedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })}）`}</span>
+                  <Status value={item.status} />
+                </div>)}
                 <div className="formula">
                   <span>每 Token 对应权益</span>
                   <b>
-                    {ins.totalRights / ins.tokenCap} {ins.unit}
+                    {mappedUnitsPerToken(ins) ?? ins.totalRights / ins.tokenCap} {ins.unit}
                   </b>
-                  <Status value="精确可整除" />
+                  <Status value={ins.mappingSchemaVersion === 3 ? "按比例精确映射" : "精确可整除"} />
                 </div>
               </Section>
               <Section title="法律权利与现金流条款">
@@ -5314,11 +5319,12 @@ function DrawerPanel({
                   <D label="与底层资产关系" value={ins.spv.assetRelationship} /><D label="与发行企业关系" value={ins.spv.issuerRelationship} />
                 </div>}
               </Section>
-              <Section title="版本守卫">
-                <p className="body-copy">
-                  历史 Offering 已冻结引用 {ins.version}
-                  。创建新版本不会静默覆盖既有订单、条款或交易快照。
-                </p>
+              {instrumentOfferings.length > 0 && <Section title="历史发行与版本记录">
+                {instrumentOfferings.map((item) => <p className="body-copy" key={item.id}>
+                  {item.name} · {item.status} · {item.confirmed ? `已确认引用 ${item.instrumentVersion || item.confirmationSnapshot?.instrument.version || "历史版本待核对"}，确认时间 ${item.confirmationSnapshot?.confirmedAt || "历史记录待核对"}。${item.confirmationSnapshot ? "历史权益与文件快照保留；如需调整，请创建新版本。" : "旧记录缺少确认快照，须先核对历史版本证据。"}` : "发行方案尚未确认；修改权益后，确认前须重新核对最新版本。"}
+                </p>)}
+              </Section>}
+              <Section title="核心文件与权益检查">
                 {ins.files?.map((file) => (
                   <div className="file-box" key={file.id}>
                     <FileText size={18} />
@@ -5337,10 +5343,10 @@ function DrawerPanel({
                     ))}
                   </div>
                 ) : null}
-                <Button variant="secondary" onClick={() => runInstrumentCheck(ins)}>
+                {ins.status === "Draft" && <Button variant="secondary" onClick={() => runInstrumentCheck(ins)}>
                   <ClipboardCheck size={15} />
                   完成权益检查
-                </Button>
+                </Button>}
                 {canEditInstrument(state, ins.id) && (ins.status === "Draft" || state.offerings.some(item => item.instrumentId === ins.id && !item.confirmed)) && <Button variant="secondary" onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>修正当前权益草稿</Button>}
                 {state.offerings.some(item => item.instrumentId === ins.id && item.confirmed) && <p className="body-copy">该权益版本已被已确认发行方案引用，不能原地修改法律条款。</p>}
               </Section>
@@ -6041,6 +6047,7 @@ function CreateAsset({
       Object.entries(existing?.details || {}).map(([key, value]) => [key, String(value)]),
     ) as Record<string, string>),
     files: existing?.files?.map((file) => ({ ...file })) || ([] as BusinessFile[]),
+    images: existing?.images?.map((item) => ({ ...item })) || ([] as NonNullable<Asset["images"]>),
     publicFields: existing?.publicFields || ([] as string[]),
   });
   const legacyResidential = existing?.subtype === "住宅物业" && (Object.keys(residentialMoneyFields) as (keyof typeof residentialMoneyFields)[])
@@ -6107,6 +6114,27 @@ function CreateAsset({
       files: [...current.files.filter((file) => file.category !== category), ...next],
     }));
   };
+  const addImages = async (list: FileList | null) => {
+    if (!list?.length) return;
+    const selected = Array.from(list);
+    if (selected.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type))) return toast("房产图片仅支持 JPG、PNG 或 WebP");
+    try {
+      const images = await Promise.all(selected.map(file => new Promise<NonNullable<Asset["images"]>[number]>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => typeof reader.result === "string" && /^data:image\/(?:jpeg|png|webp);base64,/.test(reader.result)
+          ? resolve({ id: crypto.randomUUID(), name: file.name, dataUrl: reader.result }) : reject(new Error("图片格式无效"));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      })));
+      setForm(current => ({ ...current, images: [...current.images, ...images] }));
+    } catch { toast("房产图片读取失败，请重新选择"); }
+  };
+  const moveImage = (from: number, to: number) => setForm(current => {
+    if (from < 0 || to < 0 || from >= current.images.length || to >= current.images.length || from === to) return current;
+    const images = [...current.images];
+    images.splice(to, 0, images.splice(from, 1)[0]);
+    return { ...current, images };
+  });
   const save = () => {
     if (legacyResidential) return toast("历史非 USDT 资产保留原币金额；请勿将旧金额直接改写为 USDT");
     if (!form.name || !form.location) return toast("请至少填写资产名称和所在地后保存草稿");
@@ -6135,6 +6163,7 @@ function CreateAsset({
       assetSchemaVersion: 2,
       moneySchemaVersion: form.subtype === "住宅物业" ? 2 : undefined,
       files: form.files,
+      images: form.images.map(item => ({ ...item })),
       version: existing ? (existing.version || 1) + 1 : 1,
     };
     a.missing = assetMissing(a, state);
@@ -6404,7 +6433,15 @@ function CreateAsset({
           {upload("房产权属证明", "权属证明")}
           {upload("第三方估值依据", "估值依据")}
           {upload("租赁合同", "租赁合同")}
-          {upload("房产图片", "房产图片", false)}
+          <div className="field file-upload-field"><span>房产图片（可选，首图为封面）</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={event => { void addImages(event.target.files); event.target.value = ""; }} />
+            <small>图片属于资产展示资料，与权属、估值及租赁文件分开管理。拖动或使用排序按钮调整顺序。</small>
+            {form.images.length > 0 && <div className="property-image-grid">{form.images.map((item, index) => <figure key={item.id} draggable onDragStart={event => event.dataTransfer.setData("text/plain", item.id)} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); moveImage(form.images.findIndex(image => image.id === event.dataTransfer.getData("text/plain")), index); }}>
+              <img src={item.dataUrl} alt={`房产图片 ${index + 1}`} />
+              <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>
+              <div className="property-image-actions"><button type="button" disabled={index === 0} onClick={() => moveImage(index, index - 1)}>上移</button><button type="button" disabled={index === form.images.length - 1} onClick={() => moveImage(index, index + 1)}>下移</button><button type="button" onClick={() => setForm(current => ({ ...current, images: current.images.filter(image => image.id !== item.id) }))}>移除</button></div>
+            </figure>)}</div>}
+          </div>
         </>
       )}
       {debt && (
@@ -6606,7 +6643,7 @@ function CreateInstrument({
   preferredAssetId?: string;
   existing?: Instrument;
 }) {
-  const available = state.assets.filter((a) => a.id === existing?.assetId || !state.instruments.some((i) => i.assetId === a.id));
+  const available = state.assets.filter((a) => a.id === existing?.assetId || (a.status === "Ready" && !state.instruments.some((i) => i.assetId === a.id)));
   const [newInstrumentId] = useState(() => existing?.id || `INS-${crypto.randomUUID()}-V1`);
   const [assetId, setAssetId] = useState(existing?.assetId || available.find((item) => item.id === preferredAssetId)?.id || available[0]?.id || "");
   const selectedAsset = available.find((asset) => asset.id === assetId);
@@ -6615,7 +6652,6 @@ function CreateInstrument({
     selectedAsset?.subtype === "单笔企业借款债权" ? "债权" : selectedAsset?.subtype === "非上市企业普通股权" ? "股权" : "收益参与权";
   const [type, setType] = useState<Instrument["type"]>(existing?.type || suggestedType);
   const [name, setName] = useState(existing?.name || "");
-  const [total, setTotal] = useState(existing ? String(existing.totalRights) : "");
   const [cap, setCap] = useState(existing ? String(existing.tokenCap) : "");
   const [terms, setTerms] = useState<Record<string, string>>(Object.fromEntries(Object.entries(existing?.terms || (directEquity ? {
     responsibleParty: state.company?.name || "", shareIssuer: state.company?.name || "", shareClass: "普通股", termArrangement: "无固定期限",
@@ -6623,9 +6659,12 @@ function CreateInstrument({
     informationRights: "依章程和法律文件查阅获准信息", liquidationRights: "清偿优先债权后依法参与剩余财产分配",
     preemptiveRights: "按章程及有效文件确定", lockTerms: "无额外锁定", exitArrangement: "按章程和适用规则转让，平台不保证退出",
   } : {})).map(([key,value]) => [key,String(value)])));
+  const total = type === "股权" ? terms.shareCount || "" : type === "债权" ? terms.principal || "" : terms.participationRate || "";
+  const mappingDraft = { type, totalRights: Number(total), tokenCap: Number(cap), terms, mappingSchemaVersion: type === "收益参与权" ? 3 as const : 2 as const };
+  const unitsPerToken = mappedUnitsPerToken(mappingDraft);
   const [templateDrafts, setTemplateDrafts] = useState<NonNullable<Instrument["templateDrafts"]>>(existing?.templateDrafts || {});
   const [files, setFiles] = useState<BusinessFile[]>(existing?.files?.map(file => ({ ...file })) || []);
-  const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.mappingBasisFileVersion === existing?.files?.find(file => file.category === "核心协议")?.version && existing?.legalUnitsPerToken === existing?.totalRights / existing?.tokenCap));
+  const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing.mappingSchemaVersion === (existing.type === "收益参与权" ? 3 : 2) && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.mappingBasisFileVersion === existing?.files?.find(file => file.category === "核心协议")?.version && existing?.legalUnitsPerToken === mappedUnitsPerToken(existing)));
   const [spvMode, setSpvMode] = useState<Instrument["spvMode"]>(existing?.spvMode || (directEquity ? "不涉及" : undefined));
   const [spv, setSpv] = useState<ExistingSpv>(existing?.spv ? structuredClone(existing.spv) : {
     id: `SPV-${crypto.randomUUID()}`, legalName: "", jurisdiction: "", registrationNumber: "", role: "权益发行主体", roles: [],
@@ -6658,7 +6697,6 @@ function CreateInstrument({
         distributableBasis: '实际收入扣除约定税费成本后的净收入', expiryArrangement: '到期终止，不承诺本金返还' };
       const terms = type === '股权' ? equity : type === '债权' ? debt : revenue;
       setName(`${selectedAsset.name}${type}`);
-      setTotal(type === '股权' ? '100000' : type === '债权' ? '500000' : '25000');
       setCap(type === '债权' ? '5000' : type === '股权' ? '100000' : '25000');
       setTerms(terms);
       setFiles([{ id: `DEMO-CORE-${newInstrumentId}`, name: `演示${type}核心协议.pdf`, category: '核心协议',
@@ -6673,7 +6711,8 @@ function CreateInstrument({
   const setSpvFile = (key: "registrationFile" | "assetAuthorityFile" | "rightsFile", name: string) =>
     setSpv(current => ({ ...current, [key]: { ...current[key], id: `FILE-MOCK-${crypto.randomUUID()}`, name, status: "待扫描", visibility: "内部" } }));
   const setTerm = (key: string, value: string) => {
-    if (key === "shareClass") setMappingConfirmed(false);
+    if (["shareClass", "shareCount", "principal", "participationRate"].includes(key)) setMappingConfirmed(false);
+    if (directEquity && key === "shareCount") setCap(value);
     setTerms((current) => ({ ...current, [key]: value }));
   };
   const chooseCoreFile = (list: FileList | null) => {
@@ -6695,12 +6734,8 @@ function CreateInstrument({
     if (!assetId) return toast("每项 Asset 只能有一套当前有效 Instrument");
     if (existing && !canEditInstrument(state, existing.id)) return toast("已确认或已发布 Offering 引用该权益版本，不能覆盖；请保留历史版本");
     if (!spvMode) return toast("请根据文件明确确认是否涉及已有 SPV；未知不等于不涉及");
-    if (
-      !Number.isSafeInteger(Number(total)) || Number(total) <= 0 ||
-      !Number.isSafeInteger(Number(cap)) || Number(cap) <= 0 ||
-      Number(total) % Number(cap) !== 0
-    )
-      return toast("权益总量必须能被 Token 份数精确整除");
+    if (unitsPerToken === null)
+      return toast(type === "收益参与权" ? "收益参与比例须在 8 位小数精度内与 Token 份数精确映射" : "权益总量必须能被 Token 份数精确整除");
     const a = state.assets.find((x) => x.id === assetId)!;
     const i: Instrument = {
       id: newInstrumentId,
@@ -6709,19 +6744,19 @@ function CreateInstrument({
       type,
       version: existing?.version || "v1",
       totalRights: Number(total),
-      unit: type === "股权" ? "普通股" : type === "债权" ? "U 本金" : "收益权单位",
+      unit: type === "股权" ? "普通股" : type === "债权" ? "U 本金" : "% 收益参与比例",
       tokenCap: Number(cap),
       used: existing?.used || 0,
       status: "Draft",
       termsSchemaVersion: 2,
-      mappingSchemaVersion: 2,
-      legalUnitsPerToken: Number(total) / Number(cap),
+      mappingSchemaVersion: mappingDraft.mappingSchemaVersion,
+      legalUnitsPerToken: unitsPerToken,
       mappingBasisFileId: files.find(file => file.category === "核心协议")?.id,
       mappingBasisFileVersion: files.find(file => file.category === "核心协议")?.version,
       mappingConfirmedAt: mappingConfirmed ? new Date().toISOString() : undefined,
       updated: "刚刚",
       templateDrafts: { ...templateDrafts, [type]: { ...terms } },
-      terms: { ...terms, ...(directEquity ? { shareIssuer: state.company?.name || "", shareClass: "普通股", shareCount: Number(total), termArrangement: "无固定期限", maturityDate: "" } : {}), tokenLegalMapping: canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) },
+      terms: { ...terms, ...(directEquity ? { shareIssuer: state.company?.name || "", shareClass: "普通股", shareCount: Number(total), termArrangement: "无固定期限", maturityDate: "" } : {}), tokenLegalMapping: canonicalTokenMapping(mappingDraft) },
       files,
       spvMode,
       spv: spvMode === "已有SPV" ? { ...spv, role: (spv.roles?.[0] || spv.role), roles: spvRoles(spv) as ExistingSpv["roles"] } : undefined,
@@ -6908,7 +6943,7 @@ function CreateInstrument({
               <div className="fields two">
                 <label className="field"><span>股份发行主体 *</span><input value={directEquity ? state.company?.name || "" : terms.shareIssuer || ""} readOnly={directEquity} onChange={(e) => setTerm("shareIssuer", e.target.value)} /></label>
                 <label className="field"><span>股份类别 *</span><input value={directEquity ? "普通股" : terms.shareClass || ""} readOnly={directEquity} onChange={(e) => setTerm("shareClass", e.target.value)} /></label>
-                <label className="field"><span>{directEquity ? "本权益授权股份上限 *" : "股份数量 *"}</span><input type="number" value={directEquity ? total : terms.shareCount || ""} readOnly={directEquity} onChange={(e) => setTerm("shareCount", e.target.value)} /></label>
+                <label className="field"><span>{directEquity ? "本权益授权股份上限 *" : "股份数量 *"}</span><input type="number" value={terms.shareCount || ""} onChange={(e) => setTerm("shareCount", e.target.value)} /></label>
                 <label className="field"><span>权益期限 *</span><select value={directEquity ? "无固定期限" : terms.termArrangement || ""} disabled={directEquity} onChange={(e) => setTerms(current => ({ ...current, termArrangement: e.target.value, maturityDate: e.target.value === "无固定期限" ? "" : current.maturityDate }))}><option value="">请选择</option><option>无固定期限</option><option>固定期限</option></select></label>
               </div>
               <label className="field"><span>表决权 *</span><textarea rows={2} value={terms.votingRights || ""} onChange={(e) => setTerm("votingRights", e.target.value)} /></label>
@@ -6918,7 +6953,7 @@ function CreateInstrument({
               <label className="field"><span>{directEquity ? "退出安排 *" : "退出与锁定 *"}</span><textarea rows={2} value={terms.exitArrangement || ""} onChange={(e) => setTerm("exitArrangement", e.target.value)} /></label>
             </>
           )}
-            <div className="info-note"><ShieldCheck size={17} /><p>Token 与法律权益映射由授权权益总量和 Token 份数生成：{Number(total) > 0 && Number(cap) > 0 && Number.isSafeInteger(Number(total) / Number(cap)) ? canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }).replace(" U 投资者名义债权", " USDT 投资者名义债权") : "请先填写可整除的正整数数量"}。认购金额不用于推算债权本金。</p></div>
+            <div className="info-note"><ShieldCheck size={17} /><p>Token 与法律权益映射由{type === "股权" ? "股份数量" : type === "债权" ? "投资者本金总额" : "收益参与比例"}和 Token 份数生成：{unitsPerToken !== null ? canonicalTokenMapping(mappingDraft).replace(" U 投资者名义债权", " USDT 投资者名义债权") : "请填写可精确分配的数量或比例"}。认购金额不用于推算债权本金。</p></div>
           <div className="form-section-title"><b>法律主体与 SPV</b><small>{directEquity ? "本期直接普通股不涉及 SPV 股权" : "仅配置已有 SPV；主体关系须有文件依据"}</small></div>
             <label className="field"><span>是否涉及已有 SPV *</span><select value={directEquity ? "不涉及" : spvMode || ""} disabled={directEquity} onChange={(e) => setSpvMode(e.target.value ? e.target.value as Instrument["spvMode"] : undefined)}><option value="">请选择</option><option value="不涉及">不涉及 SPV</option><option value="已有SPV">涉及已有 SPV</option></select></label>
           {spvMode === "已有SPV" && <>
@@ -6953,22 +6988,16 @@ function CreateInstrument({
           </div>
           <div className="fields two">
             <label className="field">
-              <span>{directEquity ? "本权益授权股份上限 *" : "法定权益总量 *"}</span>
-               <input type="number" value={total} onChange={(e) => { setTotal(e.target.value); if (directEquity) setCap(e.target.value); setMappingConfirmed(false); }} />
-            </label>
-            <label className="field">
               <span>Token 最大份数 *</span>
                <input type="number" value={cap} onChange={(e) => { setCap(e.target.value); setMappingConfirmed(false); }} />
             </label>
           </div>
-          <div className={`formula ${Number(total) % Number(cap) === 0 ? "ok" : "bad"}`}>
-            <span>每 Token 对应权益量</span>
+          <div className={`formula ${unitsPerToken !== null ? "ok" : "bad"}`}>
+            <span>{type === "股权" ? "每 Token 对应股份" : type === "债权" ? "每 Token 对应债权本金" : "每 Token 对应收益参与比例"}</span>
             <b>
-              {Number(total) && Number(cap)
-                ? `${Number(total) / Number(cap)} ${type === "债权" ? "U 本金" : "份权益"}`
-                : 0}
+              {unitsPerToken === null ? "待填写" : `${unitsPerToken} ${type === "股权" ? "股" : type === "债权" ? "USDT" : "%"}`}
             </b>
-            <Status value={Number(total) % Number(cap) === 0 ? "精确可整除" : "不可整除"} />
+            <Status value={unitsPerToken !== null ? "精确映射" : "尚未精确映射"} />
           </div>
           <label className="mapping-confirmation">
             <input type="checkbox" checked={mappingConfirmed} onChange={(e) => setMappingConfirmed(e.target.checked)} />

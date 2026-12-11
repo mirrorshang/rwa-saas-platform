@@ -3,7 +3,7 @@ export type Offering = {
   id: string; issuerId: string; issuerSlug: string; issuerName: string; title: string;
   category: string; place: string; right: string; status: string; priceCents: number;
   minimumCents: number | null; maxUnits: number; listing: 'active' | 'pending';
-  image: string; yieldLine: string; summary: string; features: [string, string][];
+  image: string; assetImages?: string[]; yieldLine: string; summary: string; features: [string, string][];
   terms: [string, string][]; documents: { name: string; version: string; id?: string; category?: string; source?: string; status?: string; visibility?: string }[];
   listedAt?: string; opensAt?: string; closesAt?: string; supplyUnits?: number; availableUnits?: number;
   lockup?: string; assetVersion?: string; instrumentVersion?: string; offeringVersion?: string;

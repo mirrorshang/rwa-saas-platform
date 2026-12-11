@@ -1,9 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { v11DisclosureIssues } from "./v11Disclosure.ts";
-import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure.ts";
+import { buildPublishedOfferingDisclosure, publicAssetFacts, publicAssetImages } from "./v11PublishedDisclosure.ts";
 import { emptyState } from "./data.ts";
 import { ensureProjects, confirmIssuerOffering } from "./issuerModule01.ts";
+
+test("住宅图片只从确认快照按顺序披露", () => {
+  const front = "data:image/png;base64,YQ==", room = "data:image/jpeg;base64,Yg==";
+  const asset = { subtype: "住宅物业", images: [{ id: "A", name: "front.png", dataUrl: front }, { id: "B", name: "room.jpg", dataUrl: room }] };
+  const snapshot = structuredClone(asset);
+  asset.images.reverse();
+  assert.deepEqual(publicAssetImages(snapshot), [{ src: front }, { src: room }]);
+  assert.deepEqual(publicAssetImages({ ...snapshot, subtype: "单笔企业借款债权" }), []);
+  assert.deepEqual(publicAssetImages({ ...snapshot, images: [{ id: "bad", name: "bad", dataUrl: "javascript:alert(1)" }] }), []);
+});
 
 const file = (id, source, visibility = "公开") => ({ id, name: `${source}.pdf`, category: source, status: "可引用", version: 1, visibility });
 const asset = { id: "AST", name: "住宅", category: "房地产", subtype: "住宅物业", version: 2, status: "Ready", location: "北京", details: { address: "公开地址", monthlyRentCny: 8000, owner: "内部权利人" }, publicFields: ["address"], files: [file("FA", "权属证明", "内部")] };
@@ -40,6 +50,15 @@ test("公开 DTO 只含授权字段与文件，且冻结后不随原对象变化
     offeringTerms: { name: "住宅发行", round: "第 1 期", tokens: 100, price: 100, minimum: 100, start: "2026-12-01", end: "2027-01-01", summary: "风险自负", riskDisclosure: "空置风险" }, returnDisclosure: { kind: "未提供" },
   } };
   const dto = buildPublishedOfferingDisclosure(publication);
+  const percentagePublication = structuredClone(publication);
+  percentagePublication.confirmedOffering.instrument = {
+    ...percentagePublication.confirmedOffering.instrument,
+    mappingSchemaVersion: 3, totalRights: 50, tokenCap: 1000, legalUnitsPerToken: 0.05,
+    terms: { ...instrument.terms, tokenLegalMapping: "每 Token 对应 0.05% 收益参与比例" },
+  };
+  const percentageDto = buildPublishedOfferingDisclosure(percentagePublication);
+  assert.equal(percentageDto.right.tokenMapping, "每 Token 对应 0.05% 收益参与比例");
+  assert.equal(percentageDto.right.legalUnitsPerToken, 0.05);
   const debtPublication = structuredClone(publication);
   debtPublication.confirmedOffering.instrument.type = "债权";
   debtPublication.confirmedOffering.instrument.terms = { ...instrument.terms, principal: "100", annualRate: "12", interestMethod: "Actual/365 Fixed", frequency: "每月付息", repayment: "到期一次还本金", debtor: "底层债务人", tokenLegalMapping: "每 Token 对应 1 U 投资者名义债权" };

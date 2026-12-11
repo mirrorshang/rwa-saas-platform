@@ -62,7 +62,7 @@ function Status({ value }: { value: string }) { return <span className={'status 
 function AssetVisual({ o, large = false }: { o: Offering; large?: boolean }) {
   const template = o.listing === 'pending' && !o.sourcePublicationId;
   if (o.equity) return <div className={'asset-visual equity-asset-visual' + (large ? ' asset-visual-large' : '')}><div className="template-visual" role="img" aria-label="非上市普通股权益示意图"><b>DIRECT EQUITY</b><strong>非上市普通股</strong><small>股份权益 · 发行文件为准</small></div><span>权益示意图</span></div>;
-  return <div className={'asset-visual' + (large ? ' asset-visual-large' : '')}>{template ? <div className="template-visual" role="img" aria-label={o.category + '资产类型示意，暂无项目实拍'}><b>{assetGroup(o)}</b><strong>{o.category}</strong><small>ASSET PREVIEW</small></div> : <img src={visual(o)} alt={o.category + '示意配图，非项目实拍'} />}<span>{template ? '资产类型示意' : '配图仅作示意'}</span></div>;
+  return <div className={'asset-visual' + (large ? ' asset-visual-large' : '')}>{template ? <div className="template-visual" role="img" aria-label={o.category + '资产类型示意，暂无项目实拍'}><b>{assetGroup(o)}</b><strong>{o.category}</strong><small>ASSET PREVIEW</small></div> : <img src={o.assetImages?.[0] || visual(o)} alt={o.assetImages?.length ? `${o.title}房产封面` : o.category + '示意配图，非项目实拍'} />}<span>{template ? '资产类型示意' : o.assetImages?.length ? '已发布房产图片' : '配图仅作示意'}</span></div>;
 }
 function Card({ c, o }: { c: Channel; o: Offering }) {
   const facts = investmentFacts(o);
@@ -154,6 +154,7 @@ function Detail({ c, o }: { c: Channel; o: Offering }) {
     {demoHostEnabled() && o.sourcePublicationId && <p className="hint">本页资产、企业、合同与收益资料为关联的模拟演示数据；不代表真实资产或法律文件。</p>}
     <div className="detail-grid"><div className="detail-main">
       <AssetVisual o={o} large />
+      {o.assetImages?.length ? <section className="asset-photo-gallery" aria-label="房产图片集">{o.assetImages.map((src, index) => <figure key={index}><img src={src} alt={`${o.title}房产图片 ${index + 1}`} /><figcaption>{index === 0 ? '封面 · ' : ''}{index + 1} / {o.assetImages!.length}</figcaption></figure>)}</section> : null}
       <div className="detail-facts"><div><small>底层资产</small><strong>{assetGroup(o)} · {o.category}</strong></div><div><small>投资者取得的权益</small><strong>{o.right}</strong></div><div><small>{previewOnly ? '开放状态' : '最低认购额'}</small><strong>{previewOnly ? '尚未开放' : priceU(o.minimumCents)}</strong></div></div>
       {!previewOnly && <div className="content-panel return-highlight"><small>{o.right === '债权' ? '合同收益条款' : '核心投资回报指标'}</small><h2>{o.yieldLine}</h2><p>{o.right === '债权' ? '固定利率用于按合同计息；实际支付仍取决于债务人履约，不等于保证兑付。' : '以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。'}</p></div>}
       {previewOnly && <Notice>此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。</Notice>}

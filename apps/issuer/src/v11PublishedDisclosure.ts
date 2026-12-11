@@ -23,10 +23,16 @@ export function publicAssetFacts(asset: Asset): { key: string; label: string; va
     });
 }
 
+/** V11-018: publish only residential display photos from the already confirmed Asset snapshot, in saved order. */
+export function publicAssetImages(asset: Asset): { src: string }[] {
+  if (asset.subtype !== "住宅物业") return [];
+  return (asset.images || []).filter(item => /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(item.dataUrl)).map(item => ({ src: item.dataUrl }));
+}
+
 export interface PublishedOfferingDisclosure {
   schemaVersion: typeof DISCLOSURE_SCHEMA;
   source: { publicationId: string; offeringId: string; assetId: string; assetVersion: number | null; instrumentId: string; instrumentVersion: string | null; confirmedAt: string; publishedAt: string };
-  asset: { name: string; category: string; subtype: string; location: string | null; holder?: string | null; facts: ReturnType<typeof publicAssetFacts> };
+  asset: { name: string; category: string; subtype: string; location: string | null; holder?: string | null; facts: ReturnType<typeof publicAssetFacts>; images: ReturnType<typeof publicAssetImages> };
   issuer: { legalName: string | null; jurisdiction: string | null; slug: string | null };
   right: { type: "股权" | "债权" | "收益参与权"; description: string | null; legalIssuer: string | null; responsibleParty?: string | null; underlyingDebtor?: string | null; contractFixedAnnualRatePercent?: number; tokenMapping: string | null; legalUnitsPerToken?: number; terms: { label: string; value: string }[];
     schedule?: { startDate: string | null; maturityDate: string | null; termArrangement: string | null; paymentFrequency: string | null; distributionFrequency: string | null; repayment: string | null; exitArrangement: string | null } };
@@ -76,9 +82,9 @@ export function buildPublishedOfferingDisclosure(publication: PublicationSnapsho
   return {
     schemaVersion: DISCLOSURE_SCHEMA,
     source: { publicationId: publication.id, offeringId: publication.offeringId, assetId: asset.id, assetVersion: asset.version || null, instrumentId: instrument.id, instrumentVersion: instrument.version || null, confirmedAt: snap.confirmedAt, publishedAt: publication.publishedAt },
-    asset: { name: asset.name, category: asset.category, subtype: asset.subtype, location: asset.location || null, holder: assetFacts.find(fact => fact.key === "owner" || fact.key === "creditor")?.value || null, facts: assetFacts },
+    asset: { name: asset.name, category: asset.category, subtype: asset.subtype, location: asset.location || null, holder: assetFacts.find(fact => fact.key === "owner" || fact.key === "creditor")?.value || null, facts: assetFacts, images: publicAssetImages(asset) },
     issuer: { legalName: snap.issuer?.legalName || null, jurisdiction: snap.issuer?.jurisdiction || null, slug: snap.issuer?.slug || null },
-    right: { type: instrument.type, description: termText(instrument.terms?.rightsDescription), legalIssuer: termText(instrument.terms?.shareIssuer || instrument.terms?.responsibleParty), responsibleParty: termText(instrument.terms?.responsibleParty), underlyingDebtor: instrument.type === "债权" ? termText(instrument.terms?.debtor) : null, ...(instrument.type === "债权" ? { contractFixedAnnualRatePercent: Number(instrument.terms?.annualRate) } : {}), tokenMapping: termText(instrument.terms?.tokenLegalMapping), ...(instrument.mappingSchemaVersion === 2 ? { legalUnitsPerToken: instrument.legalUnitsPerToken } : {}), terms: (termKeys[instrument.type] || []).filter(([key]) => instrument.terms?.[key] !== undefined && instrument.terms[key] !== "").map(([key, label]) => ({ label: directEquity && key === "shareCount" ? "本权益授权股份上限" : label, value: String(instrument.terms![key]) })), schedule: {
+    right: { type: instrument.type, description: termText(instrument.terms?.rightsDescription), legalIssuer: termText(instrument.terms?.shareIssuer || instrument.terms?.responsibleParty), responsibleParty: termText(instrument.terms?.responsibleParty), underlyingDebtor: instrument.type === "债权" ? termText(instrument.terms?.debtor) : null, ...(instrument.type === "债权" ? { contractFixedAnnualRatePercent: Number(instrument.terms?.annualRate) } : {}), tokenMapping: termText(instrument.terms?.tokenLegalMapping), ...([2, 3].includes(instrument.mappingSchemaVersion || 0) ? { legalUnitsPerToken: instrument.legalUnitsPerToken } : {}), terms: (termKeys[instrument.type] || []).filter(([key]) => instrument.terms?.[key] !== undefined && instrument.terms[key] !== "").map(([key, label]) => ({ label: directEquity && key === "shareCount" ? "本权益授权股份上限" : label, value: String(instrument.terms![key]) })), schedule: {
       startDate: termText(instrument.terms?.startDate), maturityDate: termText(instrument.terms?.maturityDate),
       termArrangement: instrument.type === "股权" ? termText(instrument.terms?.termArrangement) : instrument.type === "债权" ? "固定期限" : null,
       paymentFrequency: instrument.type === "债权" ? termText(instrument.terms?.frequency) : null,

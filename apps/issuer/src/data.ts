@@ -240,6 +240,8 @@ export interface Order {
   termsRevision?: number;
   quotedPrice?: number;
   refundStatus?: "待核实" | "处理中" | "已核实到账";
+  /** Authorized KYC state captured at subscription time, never inferred from current Investor. */
+  kycAtOrder?: string;
 }
 
 export interface Payment {

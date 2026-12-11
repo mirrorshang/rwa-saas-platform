@@ -68,6 +68,7 @@ export function createMockOrder(
     id, investorId, offeringId, requested: quantity, confirmed: 0, amount: quantity * confirmedTerms.price,
     status: "待付款", payment: "未付款", delivery: "未开始", created: businessDate,
     environment: "Sandbox", requestKey, termsRevision: offering.revision, quotedPrice: confirmedTerms.price,
+    kycAtOrder: investor.kyc,
   }] });
 }
 

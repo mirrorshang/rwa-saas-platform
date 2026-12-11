@@ -154,3 +154,12 @@ RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多�
 | `releaseAmountMinor`、`transferAmountMinor` | Transfer 金额与交付意图释放金额一致，且不超过托管金额；单位为 USDT 最小单位。 |
 | `Payment.refundEvidence` | 可选平台授权退款观察；`unknown` 不算成功；仅最终确认的原付款对应 Transfer 计入已退款。 |
 | 钱包余额、交易记录 | 无可信余额来源显示待核实；认购款自动入账仅从已核实 Transfer 投影，不从 PaymentEscrowed 或旧结算记录推断。 |
+
+## Batch 09 Issuer 订单与持有人显示字段
+
+| 字段 | 口径 |
+|---|---|
+| `Order.kycAtOrder` | 新 Mock 订单创建时固定投资者 KYC 时点值；历史缺失显示未记录，不读取当前 KYC 伪装历史。 |
+| `Order`、`Payment`、`Allocation`、`Holder`、`TokenRecord` | 订单页分别引用原业务记录；企业到账和退款继续复用 Batch 08 的证据投影，旧完成标签不作为权威结果。 |
+| `Holder.rights`、`Instrument.type/unit/version` | 以 Offering 确认时 Instrument 版本确定股、USDT 本金、收益参与比例或权益单位；Token 数量独立。 |
+| `HolderSnapshot.lines`、`Distribution.holderSnapshotId` | Record Date 历史快照按原 ID/日期/版本展示，分配批次反向引用同一快照；不从当前持仓重算。 |

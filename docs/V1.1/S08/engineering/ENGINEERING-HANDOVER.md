@@ -53,3 +53,7 @@ GitHub PR、远端 HEAD 和生产服务状态不以本地文档推断；本地 S
 ## Batch 08 Issuer 前端交接
 
 `apps/issuer/src/fundsView.ts` 是本批只读证据投影。接入真实服务时须提供原始 Payment/Refund Intent、最终交易、Mint Log、USDT Transfer Log、Offering 固定钱包快照、配售和有效登记，不得直接写入「企业到账」布尔值。余额须由独立可信钱包余额服务提供；当前前端留空。退款和普通转出入口均未接入真实服务。Website Issuer Workspace 与 V/M 按用户最新要求延后，不以本批 Issuer CI 代表它们通过。
+
+## Batch 09 Issuer 前端交接
+
+独立投资者页已移除，底层 Investor/KYC 关系保留；旧深链跳转订单页。`Order.kycAtOrder` 为新 Mock 订单时点快照，生产应从权威准入快照读取。订单页仅引用已有付款、托管、配售、登记、Mint、退款与企业收款证据；持有人页仅引用有效权益、Token 操作和已冻结 Record Date 快照。历史 Mock 缺权威数据时显示未记录/待核实。V/M 页面 V11-046 延后至人工验收，不以 Issuer 通过代替跨端验收。

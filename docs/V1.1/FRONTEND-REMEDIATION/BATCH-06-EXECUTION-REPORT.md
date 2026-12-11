@@ -17,11 +17,12 @@
 
 ## 变更文件
 
-- `apps/issuer/src/App.tsx`：阶段入口、关联业务、版本记录与检查按钮。
+- `apps/issuer/src/App.tsx`、`issuerPage.test.mjs`：阶段入口、关联业务、版本记录、检查按钮及页面流程断言。
 - 本报告及夜间汇总。
 
 ## 验证与风险
 
 - `git diff --check` PASS；`v11Instrument.test.mjs` 8/8 PASS（既有映射规则回归）。
+- 首次 [Issuer Run 27](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48691578731) 157/158，失败为页面流程测试仍查找旧按钮文案；已更新测试中的两处资产入口和两处 Offering 入口，并新增 Ready 后不显示资料检查的断言，待复验。首次失败不作为通过证据。
 - TypeScript、Lint、Build、完整 CI、浏览器流程、Console、截图、跨端展示与人工验收均 NOT VERIFIED；独立工作树未安装依赖，截图路径：无。
 - 本批状态 PARTIAL。V11-017/018/019/020 尚不满足完整验收，不得作为 Batch 07 的已通过依赖；台账保持待统一整改。

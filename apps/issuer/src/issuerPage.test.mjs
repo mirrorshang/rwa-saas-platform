@@ -128,7 +128,8 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     await scanFiles(readState().assets[0].files);
     await clickButton("完成资料检查");
     assert.equal(JSON.parse(localStorage.getItem("rwa-issuer-state-v4")).assets[0].status, "Ready");
-    await clickButton("配置该资产的权益结构");
+    assert.equal([...document.querySelectorAll("button")].some(item => normalized(item.textContent) === "完成资料检查"), false, "Ready 后不再显示资料检查");
+    await clickButton("配置权益结构");
     await fillFields(residentialRightFields);
     await selectFiles("residential-right", 1);
     await setPublicPermission("权益文件公开权限");
@@ -150,7 +151,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     assert.equal(JSON.parse(localStorage.getItem("rwa-issuer-state-v4")).instruments[0].status, "Ready");
     await clickButton("资产管理");
     await click(document.querySelector("table tbody tr"));
-    await clickButton("新建该资产的 Offering");
+    await clickButton("新建 Offering");
     await setField("Offering 名称", "朝阳住宅租金收益参与权首期");
     await setField("投资者展示摘要", "住宅租金收益参与权 Mock 首期");
     await setField("主要发行风险", "租金可能波动，投资可能损失；不承诺收益。");
@@ -203,7 +204,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     assert.ok(debtAssetRow);
     await click(debtAssetRow);
     await clickButton("完成资料检查");
-    await clickButton("配置该资产的权益结构");
+    await clickButton("配置权益结构");
     await fillFields(debtRightFields);
     const getPrincipal = () => [...document.querySelectorAll("label")].find(l => l.textContent.includes("投资者本金总额"))?.querySelector("input");
     const template = label => [...document.querySelectorAll(".choice-cards button")].find(b => b.querySelector("b")?.textContent === label);
@@ -247,7 +248,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     assert.equal(debtInstrument.terms.interestMethod, "Actual/365 Fixed");
     await clickButton("资产管理");
     await click([...document.querySelectorAll("table tbody tr")].find((row) => row.textContent.includes("华北物流")));
-    await clickButton("新建该资产的 Offering");
+    await clickButton("新建 Offering");
     await setField("Offering 名称", "华北物流投资者债权首期");
     await setField("投资者展示摘要", "企业借款债权 Mock 发行测试");
     await setField("主要发行风险", "债务人可能违约，债权本息可能无法按时收回。");

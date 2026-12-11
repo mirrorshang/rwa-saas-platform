@@ -22,6 +22,7 @@
 - Batch 02 首次 CI 因页面测试使用旧映射确认文案而失败；已更新测试并在 Run 16 复验通过。首次失败不计作成功证据。
 - Batch 03 首次 Issuer CI 因页面测试仍断言旧 CNY 示例数值而失败；已修正。后续文案补丁曾修改债权 Token 映射的历史持久化字符串，导致 [Issuer Run 21](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48658980922) 失败；已恢复内部字符串并在页面预览转换为 USDT，最终 Run 22 复验通过。失败结果不计为通过。
 - Batch 04 V11-009 默认字段披露触及公开 DTO 权限边界，自动审批两次拒绝；尚待用户确认，不绕过。Batch 06 独立分支未包含 Batch 04，后续整合须显式复核。
+- Batch 06 首次 [Issuer Run 27](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48691578731) 因页面级测试使用旧入口文案失败（157/158）；已更新测试，需等待后续 CI 复验。该失败不计作通过。
 - 本地独立 worktree 尚无前端依赖和浏览器预览；产品页面视觉、Console 与截图不能由 CI 构建结果替代。
 - 真实资金、托管、登记、Mint、退款、链上监听及生产 Gate 均不在本次前端实现范围，仍 NOT VERIFIED。
 

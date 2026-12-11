@@ -8,10 +8,9 @@ export const DISCLOSURE_SCHEMA = "1.1.0" as const;
 
 export function publicAssetFacts(asset: Asset): { key: string; label: string; value: string }[] {
   const labels: Record<string, string> = assetTemplates[asset.subtype as AssetTemplateName]?.fields || {};
-  const allowed = new Set(asset.publicFields || []);
-  const validEquityRatio = ["ownershipPercent", "ownershipDenominator", "ownershipHolder"].every(key => allowed.has(key) && String(asset.details?.[key] ?? "").trim());
+  const validEquityRatio = ["ownershipPercent", "ownershipDenominator", "ownershipHolder"].every(key => String(asset.details?.[key] ?? "").trim());
   const legacyMoneyKeys = new Set<string>(Object.values(residentialMoneyFields).map(field => field.legacy));
-  return Object.entries(labels).filter(([key]) => !(asset.moneySchemaVersion === 1 && legacyMoneyKeys.has(key)) && allowed.has(key) && asset.details?.[key] !== undefined && String(asset.details[key]).trim() !== "" &&
+  return Object.entries(labels).filter(([key]) => !(asset.moneySchemaVersion === 1 && legacyMoneyKeys.has(key)) && asset.details?.[key] !== undefined && String(asset.details[key]).trim() !== "" &&
       (!(["ownershipPercent", "ownershipDenominator", "ownershipHolder"].includes(key)) || validEquityRatio))
     .flatMap(([key, label]) => {
       const kind = (Object.keys(residentialMoneyFields) as ResidentialMoneyKind[]).find(name => residentialMoneyFields[name].amount === key);

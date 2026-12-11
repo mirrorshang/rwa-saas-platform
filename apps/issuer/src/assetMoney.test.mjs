@@ -13,7 +13,7 @@ test("historical residential amounts preserve explicit currencies without conver
   assert.deepEqual(residentialMoney(asset, "netRent"), { amount: 8500, currency: "AED" });
   assert.equal(formatResidentialMoney(asset, "netRent"), "AED 8,500");
   assert.deepEqual(["agreedPrice", "appraisal", "monthlyRent", "netRent"].map(kind => residentialMoneyIssue(asset, kind, kind !== "netRent")), [null, null, null, null]);
-  assert.deepEqual(publicAssetFacts(asset).filter(x => x.key.endsWith("Amount")).map(x => x.value), ["AED 10000", "AED 8500"]);
+  assert.deepEqual(publicAssetFacts(asset).filter(x => x.key.endsWith("Amount")).map(x => x.value), ["AED 2000000", "AED 1900000", "AED 10000", "AED 8500"]);
 });
 
 test("V1.1 residential amounts accept USDT and reject foreign currency", () => {
@@ -42,6 +42,6 @@ test("historical CNY fields retain their exact CNY meaning", () => {
   assert.equal(next.netRentAmount, "0");
   assert.equal(next.netRentCurrency, "CNY");
   assert.equal(next.netRentCny, "0");
-  assert.deepEqual(publicAssetFacts({ subtype: "住宅物业", details, publicFields: ["netRentCny"] }).map(x => x.value), ["0"]);
-  assert.deepEqual(publicAssetFacts({ subtype: "住宅物业", details: { ...details, netRentAmount: "8500", netRentCurrency: "AED" }, moneySchemaVersion: 1, publicFields: ["netRentCny"] }), []);
+  assert.deepEqual(publicAssetFacts({ subtype: "住宅物业", details, publicFields: ["netRentCny"] }).map(x => x.value), ["1900000", "8000", "0"]);
+  assert.deepEqual(publicAssetFacts({ subtype: "住宅物业", details: { ...details, netRentAmount: "8500", netRentCurrency: "AED" }, moneySchemaVersion: 1, publicFields: ["netRentCny"] }).filter(x => x.key === "netRentCny"), []);
 });

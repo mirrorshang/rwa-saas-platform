@@ -47,14 +47,15 @@ test("公开 DTO 只含授权字段与文件，且冻结后不随原对象变化
   assert.equal(debtDto.right.contractFixedAnnualRatePercent, 12);
   assert.equal(debtDto.return.kind, "未提供");
   assert.equal(dto.schemaVersion, "1.1.0");
-  assert.equal(dto.asset.facts.length, 1);
+  assert.equal(dto.asset.facts.length, 3);
   assert.equal(dto.asset.facts[0].value, "公开地址");
   assert.deepEqual(dto.documents.map(x => x.id), ["FI", "FO"]);
   assert.equal(dto.channels.mListingApproved, false);
   assert.deepEqual(dto.right.schedule, { startDate: "2026-12-01", maturityDate: "2027-12-01", termArrangement: null, paymentFrequency: null, distributionFrequency: "每月", repayment: null, exitArrangement: "到期终止" });
   const json = JSON.stringify(dto);
-  assert.ok(!json.includes("内部权利人"));
-  assert.ok(!json.includes("monthlyRentCny"));
+  assert.ok(json.includes("内部权利人"));
+  assert.ok(json.includes("monthlyRentCny"));
+  assert.ok(!json.includes('"visibility":"内部"'));
   const priorAddress = asset.details.address, priorPrice = offering.price;
   try {
     asset.details.address = "改后地址";
@@ -64,13 +65,13 @@ test("公开 DTO 只含授权字段与文件，且冻结后不随原对象变化
   } finally { asset.details.address = priorAddress; offering.price = priorPrice; }
 });
 
-test("六类资产模板公开字段取白名单且未经授权不外泄", () => {
+test("六类资产公开字段只取模板白名单，内部扩展字段不外泄", () => {
   for (const subtype of ["住宅物业", "写字楼", "商业商铺", "工业园/仓储物流物业", "非上市企业普通股权", "单笔企业借款债权"]) {
     assert.deepEqual(publicAssetFacts({ subtype, details: { secret: "不可见" }, publicFields: ["secret"] }), []);
   }
 });
 
-test("六类资产重要估值、经营、租金和债权字段仅按逐项授权展示", () => {
+test("六类资产已填写模板字段默认公开，历史勾选状态不再遗漏字段", () => {
   const cases = [
     ["住宅物业", "appraisalCny", "1900000", "monthlyRentCny", "8000"],
     ["写字楼", "occupancyRate", "85", "valuation", "2000000"],
@@ -87,7 +88,7 @@ test("六类资产重要估值、经营、租金和债权字段仅按逐项授�
     assert.ok(!JSON.stringify(facts).includes("不可公开"));
   }
   const equity = { subtype: "非上市企业普通股权", details: { ownershipPercent: "20", ownershipDenominator: "全部已发行普通股", ownershipHolder: "已核实持有人" }, publicFields: ["ownershipPercent"] };
-  assert.deepEqual(publicAssetFacts(equity), []);
+  assert.equal(publicAssetFacts(equity).length, 3);
   equity.publicFields = ["ownershipPercent", "ownershipDenominator", "ownershipHolder"];
   assert.equal(publicAssetFacts(equity).length, 3);
 });

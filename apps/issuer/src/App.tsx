@@ -76,6 +76,7 @@ import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, create
 import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, fundClaimBatch, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
 import { canonicalTokenMapping, isValidIsoDate, mappedUnitsPerToken, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
+import { instrumentCapacityView } from "./instrumentCapacityView";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { DIRECT_EQUITY_SUBTYPE, calculateEquityDividend, equityAssetMissing, equityCapital, equityOfferingMissing, equityDisclosureFilesForTransaction, recordExternalEquityCapital, type EquityTerms, type EquityTransaction } from "./directEquity";
 import { confirmEquityDividend, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
@@ -4774,6 +4775,7 @@ function DrawerPanel({
   const assetOfferings = asset ? state.offerings.filter((item) => item.assetId === asset.id) : [];
   const ins = state.instruments.find((x) => x.id === drawer.id);
   const instrumentOfferings = ins ? state.offerings.filter((item) => item.instrumentId === ins.id) : [];
+  const capacityView = ins ? instrumentCapacityView(ins, instrumentOfferings, state.allocations) : null;
   const off = state.offerings.find((x) => x.id === drawer.id);
   const readinessReport = state.readinessReports.find((item) => item.offeringId === off?.id);
   const readinessStale = !!off && !!readinessReport && readinessReport.fingerprint !== readinessFingerprint(state, off.id);
@@ -5241,7 +5243,7 @@ function DrawerPanel({
               </Button>
             </>
           )}
-          {ins && (
+          {ins && capacityView && (
             <>
               <DetailHero title={ins.name} id={ins.id} status={ins.status} />
               <div className="detail-grid">
@@ -5251,17 +5253,22 @@ function DrawerPanel({
                 <D label="Token 最大份数" value={ins.tokenCap.toLocaleString()} />
               </div>
               <Section title="容量分配">
-                <div className="capacity large">
-                  <span style={{ width: `${(ins.used / ins.tokenCap) * 100}%` }} />
+                <div className="capacity large segmented" aria-label="已确认配售、有效预留与剩余可发行容量">
+                  <span className="allocated" style={{ width: `${capacityView.allocatedPercent}%` }} />
+                  <span className="reserved" style={{ width: `${capacityView.reservedPercent}%` }} />
                 </div>
-                <div className="capacity-labels">
-                  <span>
-                    已占用 <b>{ins.used.toLocaleString()}</b>
-                  </span>
-                  <span>
-                    剩余 <b>{(ins.tokenCap - ins.used).toLocaleString()}</b>
-                  </span>
+                <div className="capacity-labels capacity-breakdown">
+                  <span>已确认配售 <b>{capacityView.allocatedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} {ins.unit}</b></span>
+                  <span>有效发行预留 <b>{capacityView.reservedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} {ins.unit}</b></span>
+                  <span>剩余可发行 <b>{capacityView.remainingRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} {ins.unit}</b></span>
                 </div>
+                {capacityView.warnings.map(message => <div className="banner warning" key={message}>{message}</div>)}
+                {!capacityView.lines.length && <p className="body-copy">尚无发行期次，当前授权额度尚未被发行方案占用。</p>}
+                {capacityView.lines.map(item => <div className="file-box" key={item.id}>
+                  <span><b>{item.name}</b><small>{item.start} 至 {item.end} · {item.version || "尚未确认权益版本"}{item.confirmedAt ? ` · 确认于 ${item.confirmedAt}` : ""}</small></span>
+                  <span>{item.draft ? `草稿／尚未占用（拟发行 ${item.proposedTokens} Token）` : `${item.occupiedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} ${ins.unit} · ${item.percent}%（配售 ${item.allocatedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })}，预留 ${item.reservedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })}）`}</span>
+                  <Status value={item.status} />
+                </div>)}
                 <div className="formula">
                   <span>每 Token 对应权益</span>
                   <b>

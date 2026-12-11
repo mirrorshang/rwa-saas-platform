@@ -1191,6 +1191,20 @@ td:last-child {
   height: 7px;
   margin: 10px 0;
 }
+.capacity.segmented {
+  display: flex;
+}
+.capacity.segmented span {
+  border-radius: 0;
+}
+.capacity.segmented .reserved {
+  background: #ee9b48;
+}
+.capacity-breakdown {
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
 .capacity-labels {
   display: flex;
   justify-content: space-between;

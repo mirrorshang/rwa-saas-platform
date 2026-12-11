@@ -13,19 +13,20 @@
 | V11-017 | 部分实现：Issuer 新草稿从股份数量、投资者 USDT 本金或收益参与比例派生权益总量，移除重复输入；新版收益参与比例采用最多 8 位小数的精确映射，原 `mappingSchemaVersion: 2` 快照语义不改；披露 DTO 输出百分比映射与每 Token 比例。Website Issuer Workspace、V/M 页面实测与历史发布回归尚未完成。 |
 | V11-018 | 未实施。多图排序、首图封面及确认发行时的历史图片快照仍待开发。 |
 | V11-019 | 未实施。当前 Issuer Mock Asset 仅有 Draft/Ready 和版本号，保存时可替换当前记录，确认发行引用后直接禁止编辑；尚不满足批准的新 AssetVersion、Preparing 与删除保护全流程。不得把当前版本号视为完整版本历史。 |
-| V11-020 | 部分实现：权益详情用真实关联 Offering 显示历史发行与版本记录，未有关联时不显示误导性历史冻结提示；区分已确认快照与缺少快照的旧记录，完成权益检查仅在 Draft 显示。逐期权益容量、共享容量账本、操作布局及 Active 后续发行尚未实现。 |
+| V11-020 | 部分实现：权益详情从真实 Offering、配售与有效预留计算逐期权益容量和百分比，Draft 不占用，释放未售容量只扣一次；对缺快照、容量不一致提示核对。历史发行与版本记录按真实引用展示，完成权益检查仅在 Draft 显示。共享容量账本、完整操作布局及 Active 后续发行尚未实现。 |
 
 ## 变更文件
 
-- `apps/issuer/src/App.tsx`、`data.ts`、`v11Instrument.ts`、`issuerModule01.ts`、`v11PublishedDisclosure.ts`：阶段入口、类型专属映射、披露、版本记录与检查按钮。
-- `issuerPage.fixture.mjs`、`issuerPage.test.mjs`、`v11Instrument.test.mjs`、`v11Disclosure.test.mjs`：页面与映射回归。
+- `apps/issuer/src/App.tsx`、`index.css`、`data.ts`、`v11Instrument.ts`、`issuerModule01.ts`、`v11PublishedDisclosure.ts`、`instrumentCapacityView.ts`：阶段入口、类型专属映射、披露、逐期容量、版本记录与检查按钮。
+- `issuerPage.fixture.mjs`、`issuerPage.test.mjs`、`v11Instrument.test.mjs`、`v11Disclosure.test.mjs`、`instrumentCapacityView.test.mjs`：页面、映射与容量回归。
 - `docs/PRODUCT/V1.1-PRD-DELTA.md`、`docs/V1.1/S08/engineering/DATA-DICTIONARY.md`、本报告及夜间汇总。
 
 ## 验证与风险
 
-- `git diff --check` PASS；映射改动后相关权益、披露与发行模块 Node 测试 23/23 PASS。
+- `git diff --check` PASS；容量改动后相关权益、披露、发行及容量模块 Node 测试 26/26 PASS。
 - 首次 [Issuer Run 27](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48691578731) 157/158，失败为页面流程测试仍查找旧按钮文案；已更新测试中的两处资产入口和两处 Offering 入口，并新增 Ready 后不显示资料检查的断言，待复验。首次失败不作为通过证据。
 - [Issuer Run 28](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48691925159) 对入口与版本提示检查通过：自动测试、TypeScript、Build PASS；该结果早于权益映射修改，不能作为映射提交的最终门禁。
 - [Issuer Run 29](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48693056783) 158/159，页面流程测试在切换债权草稿到股权模板后仍按旧通用总量保存，未填写股数导致草稿未保存；测试已改为填写股权自身的股份数量，待复验。该失败不计为通过。
-- Lint、映射改动后 TypeScript/Build/完整 CI、浏览器流程、Console、截图、跨端展示与人工验收均 NOT VERIFIED；独立工作树未安装依赖，截图路径：无。
+- [Issuer Run 30](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48693366809) 对 V11-017 映射提交自动测试、TypeScript、Build PASS。后续逐期容量改动尚待完整 CI。
+- Lint、容量改动后 TypeScript/Build/完整 CI、浏览器流程、Console、截图、跨端展示与人工验收均 NOT VERIFIED；独立工作树未安装依赖，截图路径：无。
 - 本批状态 PARTIAL。V11-017/018/019/020 尚不满足完整验收，不得作为 Batch 07 的已通过依赖；台账保持待统一整改。

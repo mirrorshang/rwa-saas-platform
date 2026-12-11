@@ -81,6 +81,7 @@ import { assetDeleteIssue, deleteUnreferencedAsset, saveAssetVersion } from "./a
 import { deleteUnreferencedInstrument, instrumentDeleteIssue, saveInstrumentVersion } from "./instrumentLifecycle";
 import { deleteUnreferencedOffering, effectiveOfferingStatus, offeringDeleteIssue } from "./offeringLifecycle";
 import { checkDraftOfferingConditions, confirmAndLaunchSandboxOffering } from "./issuerOfferingLaunch";
+import { receiptView, refundView } from "./fundsView";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { DIRECT_EQUITY_SUBTYPE, calculateEquityDividend, equityAssetMissing, equityCapital, equityOfferingMissing, equityDisclosureFilesForTransaction, recordExternalEquityCapital, type EquityTerms, type EquityTransaction } from "./directEquity";
 import { confirmEquityDividend, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
@@ -227,9 +228,11 @@ function parseRoute(): InitialRoute {
   const matched = nav.find((item) => item.id === parts[0]);
   const routeModule = matched?.id || "dashboard";
   const queryTab = new URLSearchParams(window.location.search).get("tab");
+  if (routeModule === "funds" && queryTab === "募集款结算")
+    window.history.replaceState({}, "", "/funds?tab=" + encodeURIComponent("收款与对账") + "&notice=legacy-settlement-removed");
   return {
     module: routeModule,
-    tab: queryTab || tabDefaults[routeModule],
+    tab: routeModule === "funds" && queryTab === "募集款结算" ? "收款与对账" : queryTab || tabDefaults[routeModule],
     workspace: null,
   };
 }
@@ -352,7 +355,7 @@ const nav: { id: ModuleId; label: string; icon: typeof Home; tabs?: string[] }[]
     id: "funds",
     label: "资金与结算",
     icon: CircleDollarSign,
-    tabs: ["收款与对账", "退款与异常", "募集款结算"],
+    tabs: ["收款与对账", "退款与异常"],
   },
   {
     id: "token",
@@ -614,7 +617,7 @@ function App() {
   }, [toast]);
 
   const go = (id: ModuleId, nextTab?: string, replace = false) => {
-    const targetTab = nextTab ?? tabDefaults[id];
+    const targetTab = id === "funds" && nextTab === "募集款结算" ? "收款与对账" : nextTab ?? tabDefaults[id];
     setModule(id);
     setTab(targetTab);
     setMobileNav(false);
@@ -2185,75 +2188,70 @@ function FundsPage({
   toast: (s: string) => void;
 }) {
   const [search, setSearch] = useState("");
+  const [offeringFilter, setOfferingFilter] = useState("全部 Offering");
+  const fundRows = state.payments.map(payment => ({ payment, view: receiptView(state, payment) }))
+    .filter(({ payment, view }) =>
+      (payment.id + payment.orderId + (view.offering?.name || "") + (view.offering?.id || "")).toLowerCase().includes(search.toLowerCase())
+      && (offeringFilter === "全部 Offering" || view.offering?.id === offeringFilter));
   if (tab === "收款与对账")
     return (
       <div>
         <PageHeader
           eyebrow="FUNDS & RECONCILIATION"
           title="收款与对账"
-          description="投资者付款网络固定为 OP Mainnet / USDT；到账不等于已完成企业结算。"
-          actions={
-            <Button variant="secondary" disabled>
-              <RefreshCcw size={16} />
-              对账服务暂未开放
-            </Button>
-          }
+          description="只读查看付款托管、配售、登记、Mint 与企业实际到账。付款匹配不代表企业到账。"
         />
+        {new URLSearchParams(window.location.search).get("notice") === "legacy-settlement-removed" &&
+          <div className="banner warning">V1.1 已取消募集款结算，认购款在有效登记后自动释放；请在收款与对账查看资金进度。</div>}
+        <div className="info-bar"><ShieldCheck size={17} /><span>仅有同交易 Mint 和最终确认的 USDT Transfer 证据，才计入企业到账；缺少权威链上证据时显示待核实。页面不提供手工对账或划拨。</span></div>
         <div className="metric-grid small">
           <div className="metric">
-            <span>应收总额</span>
-            <strong>{formatU(state.payments.reduce((n, p) => n + p.expected, 0))}</strong>
+            <span>付款记录</span>
+            <strong>{fundRows.length}</strong>
           </div>
           <div className="metric">
-            <span>实收总额</span>
-            <strong>{formatU(state.payments.reduce((n, p) => n + p.received, 0))}</strong>
+            <span>合约托管已核实</span>
+            <strong>{fundRows.filter(row => row.view.escrowStatus === "已托管（最终确认）").length}</strong>
           </div>
           <div className="metric">
-            <span>最终匹配</span>
-            <strong>{state.payments.filter((p) => p.status === "最终匹配").length}</strong>
+            <span>企业实际到账（已核实）</span>
+            <strong>{formatU(fundRows.reduce((sum, row) => sum + row.view.receivedAmountMinor, 0) / 1_000_000)}</strong>
           </div>
           <div className="metric">
-            <span>异常待处理</span>
-            <strong>{state.payments.filter((p) => p.status === "金额不符").length}</strong>
+            <span>到账待核实</span>
+            <strong>{fundRows.filter(row => row.view.receiptStatus === "待核实").length}</strong>
           </div>
         </div>
         <div className="card table-card">
           <Toolbar search={search} setSearch={setSearch} />
+          <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
           <div className="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>付款引用</th>
-                  <th>订单</th>
-                  <th>应收</th>
-                  <th>实收</th>
-                  <th>网络 / 资产</th>
-                  <th>付款状态</th>
-                  <th>时间</th>
+                  <th>付款 / 订单</th>
+                  <th>Offering</th>
+                  <th>托管 / 匹配</th>
+                  <th>配售 / 登记</th>
+                  <th>Mint</th>
+                  <th>企业到账</th>
+                  <th>同步时间</th>
                   <th />
                 </tr>
               </thead>
               <tbody>
-                {state.payments
-                  .filter((p) => (p.id + p.orderId).includes(search))
-                  .map((p) => (
+                {fundRows.map(({ payment: p, view }) => (
                     <tr key={p.id} onClick={() => setDrawer({ type: "payment-detail", id: p.id })}>
                       <td>
                         <b>{p.id}</b>
-                        <small>交易引用</small>
+                        <small>{p.orderId}</small>
                       </td>
-                      <td>{p.orderId}</td>
-                      <td>{formatU(p.expected)}</td>
-                      <td>
-                        <b>{formatU(p.received)}</b>
-                      </td>
-                      <td>
-                        OP Mainnet<small>USDT</small>
-                      </td>
-                      <td>
-                        <Status value={p.status} />
-                      </td>
-                      <td>{p.time}</td>
+                      <td>{view.offering?.name || "待核实"}<small>{view.offering?.id || "—"}</small></td>
+                      <td><Status value={view.escrowStatus} /><small>匹配：{view.paymentStatus}</small></td>
+                      <td>{view.allocationStatus}<small>{view.registrationStatus}</small></td>
+                      <td><Status value={view.mintStatus} /></td>
+                      <td><Status value={view.receiptStatus} />{view.receivedAmountMinor > 0 && <small>{formatU(view.receivedAmountMinor / 1_000_000)}</small>}</td>
+                      <td>{view.lastSyncedAt}</td>
                       <td>
                         <ChevronRight size={15} />
                       </td>
@@ -2261,7 +2259,7 @@ function FundsPage({
                   ))}
               </tbody>
             </table>
-            {!state.payments.length && (
+            {!fundRows.length && (
               <Empty
                 title="暂无收款记录"
                 text="当前没有投资者付款。请先核对认购订单及付款请求，待收款结果完成核实后在此查看。"
@@ -2277,44 +2275,46 @@ function FundsPage({
         <PageHeader
           eyebrow="REFUNDS & EXCEPTIONS"
           title="退款与异常"
-          description="异常先回到原始付款与订单核查；结果待核实时不直接重试，避免重复退款。"
+          description="只读追踪原付款、异常与平台授权退款。结果待核实时查询原任务，不重复提交。"
         />
+        <div className="info-bar"><ShieldCheck size={17} /><span>退款由平台授权服务执行；Issuer 不可发起、批准、重试或手工确认退款。无权威退款交易证据时不显示退款成功。</span></div>
         <div className="card table-card">
-          {state.payments.filter((p) => !["最终匹配", "待付款"].includes(p.status)).length ? (
+          <Toolbar search={search} setSearch={setSearch} />
+          <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
+          {fundRows.filter(({ payment }) => payment.refundEvidence || !["最终匹配", "待付款"].includes(payment.status)).length ? (
             <div className="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>异常编号</th>
-                    <th>关联订单</th>
+                    <th>原付款 / 订单</th>
+                    <th>Offering</th>
                     <th>异常来源</th>
-                    <th>应退 / 差额</th>
-                    <th>处理状态</th>
-                    <th>建议动作</th>
+                    <th>原托管金额</th>
+                    <th>退款意图 / 授权</th>
+                    <th>退款状态</th>
+                    <th>已核实退款</th>
                     <th />
                   </tr>
                 </thead>
                 <tbody>
-                  {state.payments
-                    .filter((p) => !["最终匹配", "待付款"].includes(p.status))
-                    .map((p) => (
+                  {fundRows.filter(({ payment }) => payment.refundEvidence || !["最终匹配", "待付款"].includes(payment.status))
+                    .map(({ payment: p, view }) => (
                       <tr
                         key={p.id}
                         onClick={() => setDrawer({ type: "payment-detail", id: p.id })}
                       >
                         <td>
-                          <b>EXC-{p.id.slice(-4)}</b>
-                          <small>{p.id}</small>
+                          <b>{p.id}</b>
+                          <small>{p.orderId}</small>
                         </td>
-                        <td>{p.orderId}</td>
+                        <td>{view.offering?.name || "待核实"}</td>
                         <td>
                           <Status value={p.status} />
                         </td>
-                        <td>{formatU(Math.abs(p.expected - p.received))}</td>
-                        <td>
-                          <Status value="待人工核对" />
-                        </td>
-                        <td>查询原付款处理</td>
+                        <td>{view.escrowStatus === "已托管（最终确认）" ? formatU(view.evidence!.escrowAmountMinor / 1_000_000) : "待核实"}</td>
+                        <td>{refundView(p).intentId}<small>{refundView(p).authorization}</small></td>
+                        <td><Status value={refundView(p).status} /></td>
+                        <td>{refundView(p).refundedAmountMinor ? formatU(refundView(p).refundedAmountMinor / 1_000_000) : "—"}</td>
                         <td>
                           <ChevronRight size={15} />
                         </td>
@@ -2329,67 +2329,7 @@ function FundsPage({
         </div>
       </div>
     );
-  const settlement = state.offerings.map((o) => {
-    const ops = state.orders.filter((x) => x.offeringId === o.id);
-    const ps = state.payments.filter(
-      (p) => ops.some((x) => x.id === p.orderId) && p.status === "最终匹配",
-    );
-    return { o, amount: ps.reduce((n, p) => n + p.received, 0) };
-  });
-  return (
-    <div>
-      <PageHeader
-        eyebrow="SETTLEMENT"
-        title="募集款结算"
-        description="按 Offering 区分企业新股募集款与出售股东老股转让款。老股到账不计入企业新增融资。"
-      />
-      <div className="card table-card">
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Offering</th>
-                <th>确认到账</th>
-                <th>受限金额</th>
-                <th>可结算</th>
-                <th>最终收款钱包</th>
-                <th>结算状态</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {settlement.map(({ o, amount }) => (
-                <tr key={o.id} onClick={() => setDrawer({ type: "offering-detail", id: o.id })}>
-                  <td>
-                    <b>{o.name}</b>
-                    <small>{o.equity?.transaction === "existing_share_transfer" ? "老股转让款 · 归属出售股东" : o.equity?.transaction === "new_issue" ? "新股募集款 · 归属发行企业" : o.id}</small>
-                  </td>
-                  <td>{formatU(amount)}</td>
-                  <td>{o.equity ? "待核实" : formatU(amount * 0.1)}</td>
-                  <td>
-                    <b>{o.equity ? "待核实" : formatU(amount * 0.9)}</b>
-                  </td>
-                  <td>{state.wallets.find((w) => w.id === o.walletId)?.name || "未选择"}{o.equity?.transaction === "existing_share_transfer" && <small>企业代收不改变出售方经济归属</small>}</td>
-                  <td>
-                    <Status value={o.equity ? (amount ? "结算依据待核实" : "等待资金") : amount ? "可申请结算" : "等待资金"} />
-                  </td>
-                  <td>
-                    <ChevronRight size={15} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {!settlement.length && (
-            <Empty
-              title="暂无募集款结算"
-              text="当前没有 Offering。先完成 Asset、Instrument 和 Offering 草稿准备；最终匹配到账后才会出现可结算金额。"
-            />
-          )}
-        </div>
-      </div>
-    </div>
-  );
+  return <div className="banner warning">V1.1 已取消募集款结算。请在「收款与对账」查看只读资金进度。</div>;
 }
 
 function TokenPage({
@@ -3135,6 +3075,12 @@ function CompanyPage({
           <ShieldCheck size={17} />
           <span>每个 Offering 固定引用选定的钱包。切换企业默认钱包不会改写历史 Offering。</span>
         </div>
+        <div className="metric-grid small">
+          <div className="metric"><span>已绑定钱包</span><strong>{state.wallets.length}</strong></div>
+          <div className="metric"><span>已验证钱包</span><strong>{state.wallets.filter(wallet => wallet.status === "已验证").length}</strong></div>
+          <div className="metric"><span>USDT 余额</span><strong>待核实</strong><small>缺少可信链上余额来源</small></div>
+          <div className="metric"><span>已核实认购款自动入账</span><strong>{formatU(state.payments.reduce((sum, payment) => sum + receiptView(state, payment).receivedAmountMinor, 0) / 1_000_000)}</strong></div>
+        </div>
         <div className="wallet-grid">
           {state.wallets.map((w) => (
             <div className="card wallet-card" key={w.id}>
@@ -3168,6 +3114,7 @@ function CompanyPage({
                   <small>验证状态</small>
                   <Status value={w.status} />
                 </span>
+                <span><small>USDT 余额</small><b>待核实</b></span>
               </div>
               <div className="wallet-actions">
                 <Button
@@ -5872,7 +5819,7 @@ function DrawerPanel({
                   <b>{formatU(payment.expected)}</b>
                 </div>
                 <div>
-                  <span>实收</span>
+                  <span>旧 Mock 记录金额</span>
                   <b>{formatU(payment.received)}</b>
                 </div>
                 <div>
@@ -5884,9 +5831,30 @@ function DrawerPanel({
                 <div className="detail-grid">
                   <D label="网络 / 资产" value="OP Mainnet / USDT" />
                   <D label="记录时间" value={payment.time} />
-                  <D label="来源" value="网络结果记录" />
-                  <D label="最终匹配" value={payment.status === "最终匹配" ? "是" : "否"} />
+                  <D label="来源" value={payment.fundsEvidence ? "资金证据观察" : "旧 Mock 记录；权威证据待核实"} />
+                  <D label="付款匹配" value={payment.status} />
+                  <D label="托管状态" value={receiptView(state, payment).escrowStatus} />
+                  <D label="配售状态" value={receiptView(state, payment).allocationStatus} />
+                  <D label="登记状态" value={receiptView(state, payment).registrationStatus} />
+                  <D label="Mint 状态" value={receiptView(state, payment).mintStatus} />
+                  <D label="企业实际到账" value={receiptView(state, payment).receiptStatus} />
+                  <D label="到账金额" value={receiptView(state, payment).receivedAmountMinor ? formatU(receiptView(state, payment).receivedAmountMinor / 1_000_000) : "待核实"} />
+                  <D label="原付款意图" value={payment.fundsEvidence?.paymentIntentId || payment.intentId || "未记录"} />
+                  <D label="托管交易" value={payment.fundsEvidence?.escrowTxHash || "未记录"} />
+                  <D label="Mint / 自动释放交易" value={payment.fundsEvidence?.deliveryTxHash || "未记录"} />
+                  <D label="USDT Transfer Log" value={payment.fundsEvidence?.transferLogIndex === undefined ? "未记录" : String(payment.fundsEvidence.transferLogIndex)} />
+                  <D label="数据同步时间" value={receiptView(state, payment).lastSyncedAt} />
                 </div>
+              </Section>
+              <Section title="退款与异常（只读）">
+                <div className="detail-grid">
+                  <D label="退款意图" value={refundView(payment).intentId} />
+                  <D label="平台授权" value={refundView(payment).authorization} />
+                  <D label="退款状态" value={refundView(payment).status} />
+                  <D label="已核实退款" value={refundView(payment).refundedAmountMinor ? formatU(refundView(payment).refundedAmountMinor / 1_000_000) : "—"} />
+                  <D label="退款交易" value={payment.refundEvidence?.txHash || "未记录"} />
+                </div>
+                <p className="body-copy">Unknown 请查询原退款意图和交易；Issuer 无退款发起、批准、重试权限。</p>
               </Section>
               <div className="info-note">
                 <AlertCircle size={17} />
@@ -5949,9 +5917,28 @@ function DrawerPanel({
               <div className="detail-grid">
                 <D label="钱包类型" value={wallet.type} />
                 <D label="网络" value={wallet.network} />
+                <D label="收款资产" value="USDT" />
+                <D label="USDT 余额" value="待核实（缺少可信余额来源）" />
                 <D label="默认钱包" value={wallet.isDefault ? "是" : "否"} />
-                <D label="绑定时间" value="2026-08-18" />
+                <D label="绑定时间" value="未记录" />
               </div>
+              <Section title="链上交易记录">
+                {state.payments.filter(payment => {
+                  const view = receiptView(state, payment);
+                  return view.receivedAmountMinor > 0 && view.evidence?.transferTo?.toLowerCase() === wallet.address.toLowerCase();
+                }).map(payment => {
+                  const view = receiptView(state, payment);
+                  return <p className="body-copy" key={payment.id}>认购款自动入账 · {formatU(view.receivedAmountMinor / 1_000_000)} · {view.evidence?.deliveryTxHash} · {payment.orderId}</p>;
+                })}
+                {!state.payments.some(payment => {
+                  const view = receiptView(state, payment);
+                  return view.receivedAmountMinor > 0 && view.evidence?.transferTo?.toLowerCase() === wallet.address.toLowerCase();
+                }) && <p className="body-copy">暂无已核实的链上交易。历史 Mock 付款和结算记录不计为钱包入账。</p>}
+              </Section>
+              <Section title="普通转出">
+                <p className="body-copy">受控转出需独立授权和可信钱包服务；当前前端仅展示入口，未接入签名或链上提交。认购退款由平台授权服务执行，不使用普通转出。</p>
+                <Button variant="secondary" disabled>转出服务未开放</Button>
+              </Section>
               <Section title="引用检查">
                 <p className="body-copy">
                   当前有 {state.offerings.filter((o) => o.walletId === wallet.id).length} 个

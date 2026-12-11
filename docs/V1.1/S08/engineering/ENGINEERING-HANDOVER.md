@@ -49,3 +49,7 @@ GitHub PR、远端 HEAD 和生产服务状态不以本地文档推断；本地 S
 ## 5. 未决事项
 
 真实数据库 schema、RBAC 细节、Provider 选型、法域/地区、钱包托管、链上部署、法定登记、法律文件和生产资金账本尚未完成确认。遇到这些事项应标记为待产品、法务、安全或工程负责人确认，不能从 Mock 推断生产结论。
+
+## Batch 08 Issuer 前端交接
+
+`apps/issuer/src/fundsView.ts` 是本批只读证据投影。接入真实服务时须提供原始 Payment/Refund Intent、最终交易、Mint Log、USDT Transfer Log、Offering 固定钱包快照、配售和有效登记，不得直接写入「企业到账」布尔值。余额须由独立可信钱包余额服务提供；当前前端留空。退款和普通转出入口均未接入真实服务。Website Issuer Workspace 与 V/M 按用户最新要求延后，不以本批 Issuer CI 代表它们通过。

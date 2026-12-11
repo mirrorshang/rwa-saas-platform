@@ -2154,10 +2154,18 @@ function FundsPage({
 }) {
   const [search, setSearch] = useState("");
   const [offeringFilter, setOfferingFilter] = useState("全部 Offering");
+  const [fundStatusFilter, setFundStatusFilter] = useState("全部资金状态");
+  const [refundStatusFilter, setRefundStatusFilter] = useState("全部退款状态");
   const fundRows = state.payments.map(payment => ({ payment, view: receiptView(state, payment) }))
     .filter(({ payment, view }) =>
       (payment.id + payment.orderId + (view.offering?.name || "") + (view.offering?.id || "")).toLowerCase().includes(search.toLowerCase())
       && (offeringFilter === "全部 Offering" || view.offering?.id === offeringFilter));
+  const receiptRows = fundRows.filter(({ view }) => fundStatusFilter === "全部资金状态"
+    || (fundStatusFilter === "已核实托管" && view.escrowStatus === "已托管（最终确认）")
+    || (fundStatusFilter === "企业已到账" && view.receiptStatus === "企业实际到账")
+    || (fundStatusFilter === "待核实" && view.receiptStatus === "待核实"));
+  const exceptionRows = fundRows.filter(({ payment }) => payment.refundEvidence || !["最终匹配", "待付款"].includes(payment.status))
+    .filter(({ payment }) => refundStatusFilter === "全部退款状态" || refundView(payment).status === refundStatusFilter);
   if (tab === "收款与对账")
     return (
       <div>
@@ -2172,24 +2180,25 @@ function FundsPage({
         <div className="metric-grid small">
           <div className="metric">
             <span>付款记录</span>
-            <strong>{fundRows.length}</strong>
+            <strong>{receiptRows.length}</strong>
           </div>
           <div className="metric">
             <span>合约托管已核实</span>
-            <strong>{fundRows.filter(row => row.view.escrowStatus === "已托管（最终确认）").length}</strong>
+            <strong>{receiptRows.filter(row => row.view.escrowStatus === "已托管（最终确认）").length}</strong>
           </div>
           <div className="metric">
             <span>企业实际到账（已核实）</span>
-            <strong>{formatU(fundRows.reduce((sum, row) => sum + row.view.receivedAmountMinor, 0) / 1_000_000)}</strong>
+            <strong>{formatU(receiptRows.reduce((sum, row) => sum + row.view.receivedAmountMinor, 0) / 1_000_000)}</strong>
           </div>
           <div className="metric">
             <span>到账待核实</span>
-            <strong>{fundRows.filter(row => row.view.receiptStatus === "待核实").length}</strong>
+            <strong>{receiptRows.filter(row => row.view.receiptStatus === "待核实").length}</strong>
           </div>
         </div>
         <div className="card table-card">
           <Toolbar search={search} setSearch={setSearch} />
           <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
+          <label>资金状态 <select value={fundStatusFilter} onChange={event => setFundStatusFilter(event.target.value)}>{["全部资金状态", "已核实托管", "企业已到账", "待核实"].map(value => <option key={value}>{value}</option>)}</select></label>
           <div className="table-wrap">
             <table>
               <thead>
@@ -2205,7 +2214,7 @@ function FundsPage({
                 </tr>
               </thead>
               <tbody>
-                {fundRows.map(({ payment: p, view }) => (
+                {receiptRows.map(({ payment: p, view }) => (
                     <tr key={p.id} onClick={() => setDrawer({ type: "payment-detail", id: p.id })}>
                       <td>
                         <b>{p.id}</b>
@@ -2224,7 +2233,7 @@ function FundsPage({
                   ))}
               </tbody>
             </table>
-            {!fundRows.length && (
+            {!receiptRows.length && (
               <Empty
                 title="暂无收款记录"
                 text="当前没有投资者付款。请先核对认购订单及付款请求，待收款结果完成核实后在此查看。"
@@ -2246,7 +2255,9 @@ function FundsPage({
         <div className="card table-card">
           <Toolbar search={search} setSearch={setSearch} />
           <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
-          {fundRows.filter(({ payment }) => payment.refundEvidence || !["最终匹配", "待付款"].includes(payment.status)).length ? (
+          <label>退款状态 <select value={refundStatusFilter} onChange={event => setRefundStatusFilter(event.target.value)}>{["全部退款状态", "待核实", "待平台授权", "退款处理中", "退款结果待核实", "退款失败", "退款成功（最终确认）"].map(value => <option key={value}>{value}</option>)}</select></label>
+          <div className="metric-grid small"><div className="metric"><span>待核实 / 异常</span><strong>{exceptionRows.filter(row => ["待核实", "退款结果待核实"].includes(refundView(row.payment).status)).length}</strong></div><div className="metric"><span>待平台授权</span><strong>{exceptionRows.filter(row => refundView(row.payment).status === "待平台授权").length}</strong></div><div className="metric"><span>退款处理中</span><strong>{exceptionRows.filter(row => refundView(row.payment).status === "退款处理中").length}</strong></div><div className="metric"><span>已核实退款金额</span><strong>{formatU(exceptionRows.reduce((sum, row) => sum + refundView(row.payment).refundedAmountMinor, 0) / 1_000_000)}</strong></div></div>
+          {exceptionRows.length ? (
             <div className="table-wrap">
               <table>
                 <thead>
@@ -2256,14 +2267,14 @@ function FundsPage({
                     <th>异常来源</th>
                     <th>原托管金额</th>
                     <th>退款意图 / 授权</th>
+                    <th>退款资格</th>
                     <th>退款状态</th>
                     <th>已核实退款</th>
                     <th />
                   </tr>
                 </thead>
                 <tbody>
-                  {fundRows.filter(({ payment }) => payment.refundEvidence || !["最终匹配", "待付款"].includes(payment.status))
-                    .map(({ payment: p, view }) => (
+                  {exceptionRows.map(({ payment: p, view }) => (
                       <tr
                         key={p.id}
                         onClick={() => setDrawer({ type: "payment-detail", id: p.id })}
@@ -2278,6 +2289,7 @@ function FundsPage({
                         </td>
                         <td>{view.escrowStatus === "已托管（最终确认）" ? formatU(view.evidence!.escrowAmountMinor / 1_000_000) : "待核实"}</td>
                         <td>{refundView(p).intentId}<small>{refundView(p).authorization}</small></td>
+                        <td>{refundView(p).eligibility}</td>
                         <td><Status value={refundView(p).status} /></td>
                         <td>{refundView(p).refundedAmountMinor ? formatU(refundView(p).refundedAmountMinor / 1_000_000) : "—"}</td>
                         <td>
@@ -5905,11 +5917,16 @@ function DrawerPanel({
               <Section title="退款与异常（只读）">
                 <div className="detail-grid">
                   <D label="退款意图" value={refundView(payment).intentId} />
+                  <D label="退款资格" value={refundView(payment).eligibility} />
+                  <D label="异常来源" value={refundView(payment).exceptionSource} />
                   <D label="平台授权" value={refundView(payment).authorization} />
                   <D label="退款状态" value={refundView(payment).status} />
                   <D label="已核实退款" value={refundView(payment).refundedAmountMinor ? formatU(refundView(payment).refundedAmountMinor / 1_000_000) : "—"} />
                   <D label="退款交易" value={payment.refundEvidence?.txHash || "未记录"} />
+                  <D label="退款收款地址" value={payment.refundEvidence?.recipient || "未记录"} />
+                  <D label="最后状态时间" value={refundView(payment).lastUpdatedAt} />
                 </div>
+                {refundView(payment).attempts.map(attempt => <p className="body-copy" key={attempt.number}>原退款意图尝试 #{attempt.number} · {attempt.status} · {attempt.txHash || "交易未记录"} · {attempt.at}</p>)}
                 <p className="body-copy">Unknown 请查询原退款意图和交易；Issuer 无退款发起、批准、重试权限。</p>
               </Section>
               <div className="info-note">
@@ -5991,9 +6008,29 @@ function DrawerPanel({
                   return view.receivedAmountMinor > 0 && view.evidence?.transferTo?.toLowerCase() === wallet.address.toLowerCase();
                 }) && <p className="body-copy">暂无已核实的链上交易。历史 Mock 付款和结算记录不计为钱包入账。</p>}
               </Section>
+              <Section title="外部收款">
+                <div className="detail-grid">
+                  <D label="当前选中钱包" value={wallet.name} />
+                  <D label="收款网络" value={wallet.network} />
+                  <D label="支持的收款资产" value="USDT（OP Mainnet）" />
+                  <D label="完整收款地址" value={wallet.address} />
+                  <D label="收款二维码" value="待钱包地址服务核实后生成" />
+                </div>
+                <p className="body-copy">请先核对网络、USDT Token 合约及地址。复制地址或展示收款信息不代表转入已到账；只有最终确认的 Transfer 才能形成交易记录。</p>
+              </Section>
               <Section title="普通转出">
-                <p className="body-copy">受控转出需独立授权和可信钱包服务；当前前端仅展示入口，未接入签名或链上提交。认购退款由平台授权服务执行，不使用普通转出。</p>
-                <Button variant="secondary" disabled>转出服务未开放</Button>
+                <div className="detail-grid">
+                  <D label="转出钱包" value={wallet.name} />
+                  <D label="网络 / 资产" value={`${wallet.network} / USDT`} />
+                  <D label="可用余额" value="待核实" />
+                  <D label="网络费用" value="待核实" />
+                  <D label="授权方式" value={wallet.type.includes("MPC") ? "MPC/Signer 受控授权" : "钱包所有者外部签名"} />
+                  <D label="原转出任务" value="未创建" />
+                </div>
+                <label className="field"><span>目标地址</span><input placeholder="0x…（仅可预览，服务未开放）" /></label>
+                <label className="field"><span>转出数量（USDT）</span><input type="number" min="0" step="0.000001" placeholder="需有可信可用余额" /></label>
+                <p className="body-copy">提交前须核对地址、数量、可用余额、费用和最终授权；Unknown 查询原任务。当前无可信余额、Signer 或钱包服务，不能提交或伪造签名。认购退款由平台授权服务执行，不使用普通转出。</p>
+                <Button variant="secondary" disabled>确认转出（服务未开放）</Button>
               </Section>
               <Section title="引用检查">
                 <p className="body-copy">

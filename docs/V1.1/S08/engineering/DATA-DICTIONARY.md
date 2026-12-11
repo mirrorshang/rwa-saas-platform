@@ -163,3 +163,7 @@ RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多�
 | `Order`、`Payment`、`Allocation`、`Holder`、`TokenRecord` | 订单页分别引用原业务记录；企业到账和退款继续复用 Batch 08 的证据投影，旧完成标签不作为权威结果。 |
 | `Holder.rights`、`Instrument.type/unit/version` | 以 Offering 确认时 Instrument 版本确定股、USDT 本金、收益参与比例或权益单位；Token 数量独立。 |
 | `HolderSnapshot.lines`、`Distribution.holderSnapshotId` | Record Date 历史快照按原 ID/日期/版本展示，分配批次反向引用同一快照；不从当前持仓重算。 |
+
+## Issuer 累计集成退款展示补充
+
+`Payment.refundEvidence.eligibility`、`exceptionSource`、`attempts[]`、`lastUpdatedAt` 是可选只读字段。资格、授权、尝试和资金最终结果分离；缺字段显示待核实/未记录。退款成功还需原付款引用、原付款人地址、原托管合约、USDT Token、Chain ID、金额及最终 Transfer 相符。单个 `RefundIntent` 可关联多次尝试，但不能因新尝试或 Unknown 重算退款成功金额。真实服务须提供可信原始证据。

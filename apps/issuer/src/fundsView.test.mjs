@@ -59,13 +59,17 @@ test("duplicate transfer log is held for reconciliation instead of double counte
 
 test("refund Unknown is not success and final transfer requires original reference", () => {
   const payment = { id: "PAY-1", orderId: "ORD-1", expected: 1, received: 1, status: "最终匹配", time: "now",
+    fundsEvidence: { paymentIntentId: "INT-1", payerAddress: addr("a"), escrowContract: addr("b"), tokenAddress: addr("c"), chainId: 10, escrowTxHash: hash("1"), escrowFinal: true, escrowAmountMinor: 1_000_000 },
     refundEvidence: { refundIntentId: "REF-1", originalPaymentId: "PAY-1", authorizationRef: "AUTH-1", status: "unknown",
       amountMinor: 1_000_000, recipient: addr("a"), txHash: hash("3"), transferLogIndex: 0,
-      transferTokenAddress: addr("c"), transferFrom: addr("b"), transferTo: addr("a"), transferAmountMinor: 1_000_000, final: true } };
+      chainId: 10, transferTokenAddress: addr("c"), transferFrom: addr("b"), transferTo: addr("a"), transferAmountMinor: 1_000_000, final: true } };
   assert.equal(refundView(payment).refundedAmountMinor, 0);
   payment.refundEvidence.status = "refunded";
   assert.equal(refundView(payment).refundedAmountMinor, 1_000_000);
   payment.refundEvidence.originalPaymentId = "OTHER";
+  assert.equal(refundView(payment).refundedAmountMinor, 0);
+  payment.refundEvidence.originalPaymentId = "PAY-1";
+  payment.refundEvidence.transferTokenAddress = addr("d");
   assert.equal(refundView(payment).refundedAmountMinor, 0);
 });
 

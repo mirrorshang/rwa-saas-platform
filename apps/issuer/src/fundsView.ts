@@ -2,6 +2,7 @@ import type { AppState, Payment } from "./data.ts";
 
 export interface FundsEvidence {
   paymentIntentId: string;
+  payerAddress?: string;
   escrowContract: string;
   tokenAddress: string;
   chainId: number;
@@ -38,6 +39,7 @@ export interface RefundEvidence {
   txHash?: string;
   transferLogIndex?: number;
   transferTokenAddress?: string;
+  chainId?: number;
   transferFrom?: string;
   transferTo?: string;
   transferAmountMinor?: number;
@@ -96,8 +98,16 @@ export function receiptView(state: AppState, payment: Payment) {
 
 export function refundView(payment: Payment) {
   const evidence = payment.refundEvidence;
+  const original = payment.fundsEvidence;
   const refunded = !!evidence && evidence.status === "refunded" && !!evidence.authorizationRef
     && evidence.originalPaymentId === payment.id
+    && !!original?.escrowFinal && validAddress(original.payerAddress)
+    && evidence.chainId === original.chainId
+    && address(evidence.transferTokenAddress) === address(original.tokenAddress)
+    && address(evidence.transferFrom) === address(original.escrowContract)
+    && address(evidence.recipient) === address(original.payerAddress)
+    && Number.isSafeInteger(original.escrowAmountMinor)
+    && evidence.amountMinor <= original.escrowAmountMinor
     && validHash(evidence.txHash) && Number.isSafeInteger(evidence.transferLogIndex)
     && evidence.transferLogIndex! >= 0 && validAddress(evidence.transferTokenAddress)
     && validAddress(evidence.transferFrom)

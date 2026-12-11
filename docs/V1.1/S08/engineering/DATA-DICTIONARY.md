@@ -166,4 +166,4 @@ RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多�
 
 ## Issuer 累计集成退款展示补充
 
-`Payment.refundEvidence.eligibility`、`exceptionSource`、`attempts[]`、`lastUpdatedAt` 是可选只读字段。资格、授权、尝试和资金最终结果分离；缺字段显示待核实/未记录。单个 `RefundIntent` 可关联多次尝试，但不能因新尝试或 Unknown 重算退款成功金额。真实服务须提供可信原始证据。
+`Payment.refundEvidence.eligibility`、`exceptionSource`、`attempts[]`、`lastUpdatedAt` 是可选只读字段。资格、授权、尝试和资金最终结果分离；缺字段显示待核实/未记录。退款成功还需原付款引用、原付款人地址、原托管合约、USDT Token、Chain ID、金额及最终 Transfer 相符。单个 `RefundIntent` 可关联多次尝试，但不能因新尝试或 Unknown 重算退款成功金额。真实服务须提供可信原始证据。

@@ -25,6 +25,7 @@
 
 - `git diff --check` PASS；映射改动后相关权益、披露与发行模块 Node 测试 23/23 PASS。
 - 首次 [Issuer Run 27](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48691578731) 157/158，失败为页面流程测试仍查找旧按钮文案；已更新测试中的两处资产入口和两处 Offering 入口，并新增 Ready 后不显示资料检查的断言，待复验。首次失败不作为通过证据。
-- [Issuer Run 28](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48691925159) 对入口与版本提示检查通过：自动测试、TypeScript、Build PASS。后续权益映射改动尚未提交 CI，不能沿用 Run 28 作为最终门禁。
+- [Issuer Run 28](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48691925159) 对入口与版本提示检查通过：自动测试、TypeScript、Build PASS；该结果早于权益映射修改，不能作为映射提交的最终门禁。
+- [Issuer Run 29](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48693056783) 158/159，页面流程测试在切换债权草稿到股权模板后仍按旧通用总量保存，未填写股数导致草稿未保存；测试已改为填写股权自身的股份数量，待复验。该失败不计为通过。
 - Lint、映射改动后 TypeScript/Build/完整 CI、浏览器流程、Console、截图、跨端展示与人工验收均 NOT VERIFIED；独立工作树未安装依赖，截图路径：无。
 - 本批状态 PARTIAL。V11-017/018/019/020 尚不满足完整验收，不得作为 Batch 07 的已通过依赖；台账保持待统一整改。

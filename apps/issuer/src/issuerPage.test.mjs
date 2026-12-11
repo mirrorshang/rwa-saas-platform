@@ -213,6 +213,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     assert.equal(getPrincipal().value, "400000", "点击当前模板保留本金");
     await click(template("股权"));
     assert.equal(getPrincipal(), undefined);
+    await setField("股份数量", "400000");
     await setField("是否涉及已有 SPV", "不涉及");
     await clickButton("保存权益草稿");
     const otherDraft = readState().instruments.find(i => i.name.includes("华北物流"));

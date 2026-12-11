@@ -83,6 +83,7 @@ import { publishEquityAnnouncement, saveEquityAnnouncement, type EquityAnnouncem
 import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure";
 import { authorizedPublicFile } from "./v11Disclosure";
 import { formatResidentialMoney, normalizedResidentialDetails, residentialMoney, residentialMoneyFields, residentialMoneyIssue } from "./assetMoney";
+import { assetValueBasis, assetValueDisplay } from "./assetValue";
 import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
 import { confirmJointEquityPayment, syncJointOrders } from "./jointOrderSync";
 import { submitKybApplication } from "./issuerKyb";
@@ -166,6 +167,7 @@ const assetAppraisalLabel = (asset: Asset) =>
     : Number(asset.details?.valuation || asset.value || 0) > 0
       ? formatU(Number(asset.details?.valuation || asset.value))
       : "未提供";
+
 
 const offeringRaised = (state: AppState, offeringId: string) => {
   const orderIds = state.orders
@@ -1418,8 +1420,7 @@ function AssetsPage({
                   <tr>
                     <th>资产</th>
                     <th>分类</th>
-                    <th>资产金额 / 规模</th>
-                    <th>第三方评估</th>
+                     <th>资产价值</th>
                     <th>资料状态</th>
                     <th>权益结构</th>
                     <th>Offering</th>
@@ -1442,19 +1443,8 @@ function AssetsPage({
                           <small>{a.subtype}</small>
                         </td>
                         <td>
-                          <b>{assetAmountDisplay(a)}</b>
-                          <small>
-                             {a.subtype === "住宅物业" ? (a.moneySchemaVersion === 2 ? "资产金额（USDT）" : "历史原币金额；未换算为 USDT") : assetAmountLabel(a)}
-                          </small>
-                        </td>
-                        <td>
-                          <b>{assetAppraisalLabel(a)}</b>
-                          <small>
-                            评估日{" "}
-                            {String(
-                              a.details?.appraisalDate || a.details?.valuationDate || "尚未填写",
-                            )}
-                          </small>
+                           <b>{assetValueDisplay(a)}</b>
+                           <small>{assetValueBasis(a)}</small>
                         </td>
                         <td>
                           <Status value={a.status} />
@@ -5170,7 +5160,7 @@ function DrawerPanel({
               {asset.subtype !== "住宅物业" && <Section title="投资者公开字段预览">
                 <p className="body-copy">仅预览已逐项勾选且有值的资产事实。草稿预览不代表发行获准；待开放模板没有价格、收益率或认购入口。</p>
                 <div className="detail-grid">{publicAssetFacts(asset).map(fact => <D key={fact.key} label={fact.label} value={fact.value} />)}</div>
-                {!publicAssetFacts(asset).length && <p className="body-copy">暂无获准公开的资产字段；缺失内容保持未披露。</p>}
+                {!publicAssetFacts(asset).length && <p className="body-copy">暂无已填写的资产模板字段；缺失内容保持未披露。</p>}
               </Section>}
               <Section title="权属与估值">
                 <p className="body-copy">
@@ -6041,7 +6031,6 @@ function CreateAsset({
       Object.entries(existing?.details || {}).map(([key, value]) => [key, String(value)]),
     ) as Record<string, string>),
     files: existing?.files?.map((file) => ({ ...file })) || ([] as BusinessFile[]),
-    publicFields: existing?.publicFields || ([] as string[]),
   });
   const legacyResidential = existing?.subtype === "住宅物业" && (Object.keys(residentialMoneyFields) as (keyof typeof residentialMoneyFields)[])
     .some(kind => { const value = residentialMoney(existing, kind); return value && value.currency !== "USDT"; });
@@ -6078,7 +6067,6 @@ function CreateAsset({
         }));
         return { ...current, name: !current.name || /^演示.*资产$/.test(current.name) ? `演示${subtype}资产` : current.name, location: current.location || demoLocation,
           details: { ...current.details, ...details }, files,
-          publicFields: Object.keys(assetTemplates[subtype].fields).filter(key => !!details[key]),
         };
       });
       toast('已填充当前资产模板演示资料；请在正式表单核对并保存');
@@ -6131,7 +6119,6 @@ function CreateAsset({
       location: form.location,
       address: form.details.address,
       details: { ...form.details },
-      publicFields: [...form.publicFields],
       assetSchemaVersion: 2,
       moneySchemaVersion: form.subtype === "住宅物业" ? 2 : undefined,
       files: form.files,
@@ -6206,7 +6193,6 @@ function CreateAsset({
               subtype: e.target.value === "房地产" ? "住宅物业" : e.target.value === "企业股权" ? "非上市企业普通股权" : "单笔企业借款债权",
               details: e.target.value === "企业股权" ? { equityMode: "直接持股", investee: state.company?.name || "" } : {},
               files: [],
-              publicFields: [],
             })
           }
         >
@@ -6582,8 +6568,7 @@ function CreateAsset({
         {Object.entries(assetTemplates[form.subtype as AssetTemplateName]?.fields || {}).map(([key, label]) => <label className="field" key={key}><span>{label}</span><input value={form.details[key] || ""} onChange={(e) => setDetail(key, e.target.value)} /></label>)}
         {(assetTemplates[form.subtype as AssetTemplateName]?.evidence || []).map(category => <Fragment key={category}>{upload(category, category, false)}</Fragment>)}
       </>}
-      <div className="form-section-title"><b>获准公开的资产字段</b><small>仅勾选有依据且允许披露的事实；未勾选字段不进入投资者数据</small></div>
-      {Object.entries(assetTemplates[form.subtype as AssetTemplateName]?.fields || {}).map(([key, label]) => <label className="field" key={`public-${key}`}><span><input type="checkbox" checked={form.publicFields.includes(key)} disabled={!form.details[key]} onChange={(e) => setForm(current => ({ ...current, publicFields: e.target.checked ? [...current.publicFields, key] : current.publicFields.filter(field => field !== key) }))} /> {label} · {form.details[key] || "待填写"}</span></label>)}
+      <p className="body-copy">已填写的资产模板字段将在确认发行后进入投资者公开披露；未填写字段不展示。证明文件仍单独按公开权限控制。</p>
       <div className="sticky-actions">
         <Button onClick={save}>保存资产草稿</Button>
       </div>
@@ -6886,6 +6871,9 @@ function CreateInstrument({
                   >
                     <option value="">请选择</option>
                     <option>每月</option>
+                     <option>每季度</option>
+                     <option>每半年</option>
+                     <option>每年</option>
                   </select>
                 </label>
               </div>

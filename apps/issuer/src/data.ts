@@ -31,7 +31,7 @@ export interface Asset {
   category: string;
   subtype: string;
   value: number;
-  status: "Draft" | "Ready";
+  status: "Draft" | "Preparing" | "Ready" | "Restricted" | "Archived";
   updated: string;
   location?: string;
   address?: string;
@@ -40,6 +40,8 @@ export interface Asset {
   assetSchemaVersion?: 2;
   moneySchemaVersion?: 1 | 2;
   files?: BusinessFile[];
+  /** Ordered residential display photos; first item is the investor cover. Kept apart from legal files. */
+  images?: { id: string; name: string; dataUrl: string }[];
   missing?: string[];
   version?: number;
   /** Evidenced capital baselines, including registrations already counted in each total. */
@@ -64,14 +66,14 @@ export interface Instrument {
   unit: string;
   tokenCap: number;
   used: number;
-  status: "Draft" | "Ready";
+  status: "Draft" | "Preparing" | "Ready" | "Active" | "Suspended" | "Terminating" | "Terminated";
   updated: string;
   terms?: Record<string, string | number>;
   files?: BusinessFile[];
   missing?: string[];
   termsSchemaVersion?: 2;
   /** New draft writes use a confirmed numeric mapping; absent on frozen historical records. */
-  mappingSchemaVersion?: 2;
+  mappingSchemaVersion?: 2 | 3;
   legalUnitsPerToken?: number;
   mappingBasisFileId?: string;
   mappingBasisFileVersion?: number;
@@ -485,7 +487,11 @@ export interface AppState {
   planEnd: string;
   autoRenew: boolean;
   assets: Asset[];
+  /** Previous immutable asset versions in the Issuer Mock; historical Offering snapshots remain authoritative. */
+  assetVersionHistory?: { assetId: string; version: number; snapshot: Asset }[];
   instruments: Instrument[];
+  /** Earlier immutable terms for the same Instrument ID and shared capacity ledger. */
+  instrumentVersionHistory?: { instrumentId: string; version: string; snapshot: Instrument }[];
   projects: Project[];
   offerings: Offering[];
   readinessReports: ReadinessReport[];

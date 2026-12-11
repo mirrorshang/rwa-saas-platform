@@ -75,7 +75,10 @@ import { advanceSandboxIssuance, checkIssuanceReadiness, readinessFingerprint, r
 import { allocateMockOrder, approveMockInvestorKyc, createHolderSnapshot, createMockInvestor, createMockOrder, deliverMockTokens, equityOrderMoney, recordMockPayment, registerMockHolder } from "./issuerModule03";
 import { confirmRentBatch, confirmRentReport, createRentBatch, createRentReport, fundClaimBatch, payMockDistributionLine, splitBySnapshot } from "./issuerModule04";
 import { completeDebt, confirmDebtBatch, createDebtInterestBatch, createDebtPrincipalBatch, createDebtSchedule, disposeDebtTokens, settleDebtRegistry } from "./issuerModule05";
-import { canonicalTokenMapping, isValidIsoDate, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
+import { canonicalTokenMapping, isValidIsoDate, mappedUnitsPerToken, spvRoleOptions, spvRoles, v11InstrumentMissing } from "./v11Instrument";
+import { instrumentCapacityView } from "./instrumentCapacityView";
+import { assetDeleteIssue, deleteUnreferencedAsset, saveAssetVersion } from "./assetLifecycle";
+import { deleteUnreferencedInstrument, instrumentDeleteIssue, saveInstrumentVersion } from "./instrumentLifecycle";
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { DIRECT_EQUITY_SUBTYPE, calculateEquityDividend, equityAssetMissing, equityCapital, equityOfferingMissing, equityDisclosureFilesForTransaction, recordExternalEquityCapital, type EquityTerms, type EquityTransaction } from "./directEquity";
 import { confirmEquityDividend, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
@@ -102,7 +105,7 @@ type ModuleId =
   | "revenue"
   | "reports"
   | "company";
-type Drawer = null | { type: string; id?: string; eventId?: string };
+type Drawer = null | { type: string; id?: string; eventId?: string; newVersion?: boolean };
 
 const nowLabel = () =>
   new Date().toLocaleString("zh-CN", { hour12: false }).replace(/\//g, "-").replace(/\s/g, " ");
@@ -991,7 +994,7 @@ function WorkspaceRouter({
           />
         )}
         {workspace.type === "instrument-create" && (
-          <CreateInstrument state={state} setState={setState} close={close} toast={toast} preferredAssetId={workspace.id} existing={state.instruments.find(item => item.id === workspace.id)} />
+          <CreateInstrument state={state} setState={setState} close={close} toast={toast} preferredAssetId={workspace.id} existing={state.instruments.find(item => item.id === workspace.id)} newVersion={workspace.newVersion} />
         )}
         {workspace.type === "offering-create" && (
           <CreateOffering state={state} setState={setState} close={close} toast={toast} preferredAssetId={workspace.id} />
@@ -1376,6 +1379,7 @@ function AssetsPage({
 }) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("全部状态");
+  const [instrumentFilter, setInstrumentFilter] = useState(() => new URLSearchParams(window.location.search).get("instrument") || "");
   if (tab === "资产管理") {
     const rows = state.assets.filter(
       (a) =>
@@ -1515,7 +1519,7 @@ function AssetsPage({
                   <th>权益结构</th>
                   <th>所属资产</th>
                   <th>类型 / 版本</th>
-                  <th>法定权益总量</th>
+                  <th>权益授权总量</th>
                   <th>Token 容量</th>
                   <th>占用 / 剩余</th>
                   <th>状态</th>
@@ -1577,6 +1581,7 @@ function AssetsPage({
   const rows = state.offerings.filter(
     (o) =>
       (o.name + o.id).toLowerCase().includes(search.toLowerCase()) &&
+      (!instrumentFilter || o.instrumentId === instrumentFilter) &&
       (filter === "全部状态" || o.status === filter),
   );
   return (
@@ -1594,6 +1599,12 @@ function AssetsPage({
           </>
         }
       />
+      {instrumentFilter && <div className="info-note">当前只显示权益结构 {state.instruments.find(row => row.id === instrumentFilter)?.name || instrumentFilter} 的发行期次。<button onClick={() => {
+        setInstrumentFilter("");
+        const url = new URL(window.location.href);
+        url.searchParams.delete("instrument");
+        window.history.replaceState({}, "", url.pathname + url.search);
+      }}>查看全部发行</button></div>}
       <div className="card table-card">
         <Toolbar
           search={search}
@@ -4761,7 +4772,11 @@ function DrawerPanel({
   };
   if (drawer.type === "portal-preview") return <PortalPreview state={state} close={close} />;
   const asset = state.assets.find((x) => x.id === drawer.id);
+  const assetInstrument = asset ? state.instruments.find((item) => item.assetId === asset.id) : undefined;
+  const assetOfferings = asset ? state.offerings.filter((item) => item.assetId === asset.id) : [];
   const ins = state.instruments.find((x) => x.id === drawer.id);
+  const instrumentOfferings = ins ? state.offerings.filter((item) => item.instrumentId === ins.id) : [];
+  const capacityView = ins ? instrumentCapacityView(ins, instrumentOfferings, state.allocations) : null;
   const off = state.offerings.find((x) => x.id === drawer.id);
   const readinessReport = state.readinessReports.find((item) => item.offeringId === off?.id);
   const readinessStale = !!off && !!readinessReport && readinessReport.fingerprint !== readinessFingerprint(state, off.id);
@@ -4859,7 +4874,7 @@ function DrawerPanel({
       ...s,
       assets: s.assets.map((item) =>
         item.id === current.id
-          ? { ...item, missing, status: missing.length ? "Draft" : "Ready", updated: "刚刚" }
+          ? { ...item, missing, status: missing.length ? (item.status === "Draft" ? "Draft" : "Preparing") : "Ready", updated: "刚刚" }
           : item,
       ),
       activities: [
@@ -4880,12 +4895,12 @@ function DrawerPanel({
   };
   const runInstrumentCheck = (current: Instrument) => {
     const parent = state.assets.find((item) => item.id === current.assetId);
-    const missing = instrumentMissing(current, parent);
+    const missing = [...(parent?.status === "Ready" ? [] : ["上游 Asset 未 Ready，须先完成资产检查"]), ...instrumentMissing(current, parent)];
     setState((s) => ensureProjects({
       ...s,
       instruments: s.instruments.map((item) =>
         item.id === current.id
-          ? { ...item, missing, status: missing.length ? "Draft" : "Ready", updated: "刚刚" }
+          ? { ...item, missing, status: missing.length ? (item.status === "Draft" ? "Draft" : "Preparing") : "Ready", updated: "刚刚" }
           : item,
       ),
       activities: [
@@ -5003,6 +5018,43 @@ function DrawerPanel({
             <div className="eyebrow">RWA ISSUER</div>
             <h2>{titleMap[drawer.type] || "业务详情"}</h2>
           </div>
+          {drawer.type === "asset-detail" && asset && <details className="detail-more-menu">
+            <summary>更多操作</summary>
+            <div className="detail-more-content">
+              <p>历史版本：{(state.assetVersionHistory || []).filter(row => row.assetId === asset.id).map(row => `v${row.version}`).join("、") || "暂无"}；当前 v{asset.version || 1}</p>
+              <button disabled={Boolean(assetDeleteIssue(state, asset.id))} onClick={() => {
+                const issue = assetDeleteIssue(state, asset.id);
+                if (issue) return toast(issue);
+                if (!window.confirm(`删除未被引用的资产 ${asset.name}？此操作无法撤销。`)) return;
+                setState(current => {
+                  const result = deleteUnreferencedAsset(current, asset.id);
+                  queueMicrotask(() => toast(result.error || "资产已删除"));
+                  return result.state;
+                });
+                close();
+              }}>删除资产</button>
+              {assetDeleteIssue(state, asset.id) && <small>{assetDeleteIssue(state, asset.id)}</small>}
+            </div>
+          </details>}
+          {drawer.type === "instrument-detail" && ins && <details className="detail-more-menu">
+            <summary>更多操作</summary>
+            <div className="detail-more-content">
+              <p>历史版本：{(state.instrumentVersionHistory || []).filter(row => row.instrumentId === ins.id).map(row => row.version).join("、") || "暂无"}；当前 {ins.version}</p>
+              {["Ready", "Active"].includes(ins.status) && <button onClick={() => setDrawer({ type: "instrument-create", id: ins.id, newVersion: true })}>创建权益新版本</button>}
+              <button disabled={Boolean(instrumentDeleteIssue(state, ins.id))} onClick={() => {
+                const issue = instrumentDeleteIssue(state, ins.id);
+                if (issue) return toast(issue);
+                if (!window.confirm(`删除未被引用的权益结构 ${ins.name}？此操作无法撤销。`)) return;
+                setState(current => {
+                  const result = deleteUnreferencedInstrument(current, ins.id);
+                  queueMicrotask(() => toast(result.error || "权益结构已删除"));
+                  return result.state;
+                });
+                close();
+              }}>删除权益结构</button>
+              {instrumentDeleteIssue(state, ins.id) && <small>{instrumentDeleteIssue(state, ins.id)}</small>}
+            </div>
+          </details>}
           <button onClick={requestClose}>
             {inline ? <ArrowLeft size={20} /> : <X size={20} />}
           </button>
@@ -5053,7 +5105,7 @@ function DrawerPanel({
             />
           )}
           {drawer.type === "instrument-create" && (
-            <CreateInstrument state={state} setState={setState} close={close} toast={toast} preferredAssetId={drawer.id} existing={state.instruments.find(item => item.id === drawer.id)} />
+            <CreateInstrument state={state} setState={setState} close={close} toast={toast} preferredAssetId={drawer.id} existing={state.instruments.find(item => item.id === drawer.id)} newVersion={drawer.newVersion} />
           )}
           {drawer.type === "offering-create" && (
             <CreateOffering state={state} setState={setState} close={close} toast={toast} preferredAssetId={drawer.id} />
@@ -5131,6 +5183,12 @@ function DrawerPanel({
                   </p>
                 </Section>
               )}
+              {asset.subtype === "住宅物业" && <Section title="房产图片">
+                {asset.images?.length ? <div className="property-image-grid">{asset.images.map((item, index) => <figure key={item.id}>
+                  <img src={item.dataUrl} alt={`${asset.name}房产图片 ${index + 1}`} />
+                  <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>
+                </figure>)}</div> : <p className="body-copy">尚未添加房产图片；不影响资料检查。</p>}
+              </Section>}
               {asset.subtype === "单笔企业借款债权" && asset.details && (
                 <Section title="底层借款债权事实">
                   <div className="detail-grid">
@@ -5194,53 +5252,35 @@ function DrawerPanel({
                     ))}
                   </div>
                 ) : null}
-                <div className={asset.subtype === "住宅物业" ? "asset-check-action" : undefined}>
+                {(["Draft", "Preparing"] as const).includes(asset.status as "Draft" | "Preparing") && <div className={asset.subtype === "住宅物业" ? "asset-check-action" : undefined}>
                   <Button variant="secondary" onClick={() => runAssetCheck(asset)}>
                     <ClipboardCheck size={15} />
                     完成资料检查
                   </Button>
-                </div>
+                </div>}
               </Section>
-              <Section title="关联业务">
-                <LinkRow
-                  label="当前权益结构"
-                  value={state.instruments.find((i) => i.assetId === asset.id)?.name || "尚未配置"}
-                  onClick={() => {
-                    close();
-                    go("assets", "权益结构");
-                  }}
-                />
-                <LinkRow
-                  label="发行期次"
-                  value={`${state.offerings.filter((o) => o.assetId === asset.id).length} 个 Offering`}
-                  onClick={() => {
-                    close();
-                    go("assets", "发行管理");
-                  }}
-                />
-                {!state.instruments.some((item) => item.assetId === asset.id) && (asset.status === "Ready" || (asset.assetSchemaVersion === 2 && asset.status === "Draft" && !closedLoopSubtype(asset.subtype))) && (
-                  <Button onClick={() => setDrawer({ type: "instrument-create", id: asset.id })}>配置该资产的权益结构</Button>
-                )}
-                {state.instruments.some((item) => item.assetId === asset.id && item.status === "Ready") && (
-                  <Button onClick={() => setDrawer({ type: "offering-create", id: asset.id })}>新建该资产的 Offering</Button>
-                )}
-              </Section>
-              <Button
-                variant="secondary"
-                disabled={state.offerings.some(
-                  (offering) => offering.assetId === asset.id && offering.confirmed,
-                )}
-                onClick={() => setDrawer({ type: "asset-edit", id: asset.id })}
-              >
-                {state.offerings.some(
-                  (offering) => offering.assetId === asset.id && offering.confirmed,
-                )
-                  ? "已被确认 Offering 引用，禁止覆盖"
-                  : "继续编辑资产草稿"}
-              </Button>
+              {asset.status === "Ready" && !assetInstrument && <Section title="下一步：配置权益结构">
+                <p className="body-copy">资产资料已就绪。请先配置权益结构并完成权益检查，再创建发行方案。</p>
+                <Button onClick={() => setDrawer({ type: "instrument-create", id: asset.id })}>配置权益结构</Button>
+              </Section>}
+              {assetInstrument && !["Ready", "Active"].includes(assetInstrument.status) && <Section title="权益结构配置">
+                <p className="body-copy">{assetInstrument.name} · {assetInstrument.status}。权益检查完成前不能新建 Offering。</p>
+                <Button onClick={() => setDrawer({ type: "instrument-create", id: assetInstrument.id })}>继续完善权益结构</Button>
+              </Section>}
+              {(assetInstrument && ["Ready", "Active"].includes(assetInstrument.status) || assetOfferings.length > 0) && <Section title="关联业务">
+                {assetInstrument && ["Ready", "Active"].includes(assetInstrument.status) && <LinkRow label="当前权益结构" value={assetInstrument.name} onClick={() => { close(); go("assets", "权益结构"); }} />}
+                {assetOfferings.length > 0 && <LinkRow label="发行期次" value={`${assetOfferings.length} 个 Offering`} onClick={() => { close(); go("assets", "发行管理"); }} />}
+                {asset.status === "Ready" && assetInstrument && ["Ready", "Active"].includes(assetInstrument.status) && assetInstrument.used < assetInstrument.tokenCap && <Button onClick={() => setDrawer({ type: "offering-create", id: asset.id })}>新建 Offering</Button>}
+              </Section>}
+              {["Draft", "Preparing", "Ready"].includes(asset.status) && <Button variant="secondary" onClick={() => setDrawer({ type: "asset-edit", id: asset.id })}>
+                {assetOfferings.some(row => row.confirmed) ? "创建资产新版本" : "编辑资产资料"}
+              </Button>}
+              {(state.assetVersionHistory || []).some(row => row.assetId === asset.id) && <Section title="资产版本记录">
+                {(state.assetVersionHistory || []).filter(row => row.assetId === asset.id).map(row => <p className="body-copy" key={`${row.assetId}-${row.version}`}>v{row.version} · {row.snapshot.name} · 已保留历史资料和文件</p>)}
+              </Section>}
             </>
           )}
-          {ins && (
+          {ins && capacityView && (
             <>
               <DetailHero title={ins.name} id={ins.id} status={ins.status} />
               <div className="detail-grid">
@@ -5250,23 +5290,28 @@ function DrawerPanel({
                 <D label="Token 最大份数" value={ins.tokenCap.toLocaleString()} />
               </div>
               <Section title="容量分配">
-                <div className="capacity large">
-                  <span style={{ width: `${(ins.used / ins.tokenCap) * 100}%` }} />
+                <div className="capacity large segmented" aria-label="已确认配售、有效预留与剩余可发行容量">
+                  <span className="allocated" style={{ width: `${capacityView.allocatedPercent}%` }} />
+                  <span className="reserved" style={{ width: `${capacityView.reservedPercent}%` }} />
                 </div>
-                <div className="capacity-labels">
-                  <span>
-                    已占用 <b>{ins.used.toLocaleString()}</b>
-                  </span>
-                  <span>
-                    剩余 <b>{(ins.tokenCap - ins.used).toLocaleString()}</b>
-                  </span>
+                <div className="capacity-labels capacity-breakdown">
+                  <span>已确认配售 <b>{capacityView.allocatedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} {ins.unit}</b></span>
+                  <span>有效发行预留 <b>{capacityView.reservedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} {ins.unit}</b></span>
+                  <span>剩余可发行 <b>{capacityView.remainingRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} {ins.unit}</b></span>
                 </div>
+                {capacityView.warnings.map(message => <div className="banner warning" key={message}>{message}</div>)}
+                {!capacityView.lines.length && <p className="body-copy">尚无发行期次，当前授权额度尚未被发行方案占用。</p>}
+                {capacityView.lines.map(item => <div className="file-box" key={item.id}>
+                  <span><b>{item.name}</b><small>{item.start} 至 {item.end} · {item.version || "尚未确认权益版本"}{item.confirmedAt ? ` · 确认于 ${item.confirmedAt}` : ""}</small></span>
+                  <span>{item.draft ? `草稿／尚未占用（拟发行 ${item.proposedTokens} Token）` : `${item.occupiedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} ${ins.unit} · ${item.percent}%（配售 ${item.allocatedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })}，预留 ${item.reservedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })}）`}</span>
+                  <Status value={item.status} />
+                </div>)}
                 <div className="formula">
                   <span>每 Token 对应权益</span>
                   <b>
-                    {ins.totalRights / ins.tokenCap} {ins.unit}
+                    {mappedUnitsPerToken(ins) ?? ins.totalRights / ins.tokenCap} {ins.unit}
                   </b>
-                  <Status value="精确可整除" />
+                  <Status value={ins.mappingSchemaVersion === 3 ? "按比例精确映射" : "精确可整除"} />
                 </div>
               </Section>
               <Section title="法律权利与现金流条款">
@@ -5305,11 +5350,12 @@ function DrawerPanel({
                   <D label="与底层资产关系" value={ins.spv.assetRelationship} /><D label="与发行企业关系" value={ins.spv.issuerRelationship} />
                 </div>}
               </Section>
-              <Section title="版本守卫">
-                <p className="body-copy">
-                  历史 Offering 已冻结引用 {ins.version}
-                  。创建新版本不会静默覆盖既有订单、条款或交易快照。
-                </p>
+              {instrumentOfferings.length > 0 && <Section title="历史发行与版本记录">
+                {instrumentOfferings.map((item) => <p className="body-copy" key={item.id}>
+                  {item.name} · {item.status} · {item.confirmed ? `已确认引用 ${item.instrumentVersion || item.confirmationSnapshot?.instrument.version || "历史版本待核对"}，确认时间 ${item.confirmationSnapshot?.confirmedAt || "历史记录待核对"}。${item.confirmationSnapshot ? "历史权益与文件快照保留；如需调整，请创建新版本。" : "旧记录缺少确认快照，须先核对历史版本证据。"}` : "发行方案尚未确认；修改权益后，确认前须重新核对最新版本。"}
+                </p>)}
+              </Section>}
+              <Section title="核心文件与权益检查">
                 {ins.files?.map((file) => (
                   <div className="file-box" key={file.id}>
                     <FileText size={18} />
@@ -5328,12 +5374,14 @@ function DrawerPanel({
                     ))}
                   </div>
                 ) : null}
-                <Button variant="secondary" onClick={() => runInstrumentCheck(ins)}>
+                {["Draft", "Preparing"].includes(ins.status) && <Button variant="secondary" onClick={() => runInstrumentCheck(ins)}>
                   <ClipboardCheck size={15} />
                   完成权益检查
-                </Button>
-                {canEditInstrument(state, ins.id) && (ins.status === "Draft" || state.offerings.some(item => item.instrumentId === ins.id && !item.confirmed)) && <Button variant="secondary" onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>修正当前权益草稿</Button>}
-                {state.offerings.some(item => item.instrumentId === ins.id && item.confirmed) && <p className="body-copy">该权益版本已被已确认发行方案引用，不能原地修改法律条款。</p>}
+                </Button>}
+                {["Draft", "Preparing"].includes(ins.status) && <Button variant="secondary" onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>编辑权益草稿</Button>}
+                {["Ready", "Active"].includes(ins.status) && <div className="instrument-detail-actions"><Button variant="secondary" disabled={!canEditInstrument(state, ins.id)} onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>编辑权益结构</Button><Button onClick={() => { close(); go("assets", "发行管理"); const url = new URL(window.location.href); url.searchParams.set("instrument", ins.id); window.history.replaceState({}, "", url.pathname + url.search); }}>发行管理</Button></div>}
+                {["Ready", "Active"].includes(ins.status) && !canEditInstrument(state, ins.id) && <p className="body-copy">当前权益版本已被确认发行引用；如需修改，请从更多操作创建新版本。</p>}
+                {(state.instrumentVersionHistory || []).some(row => row.instrumentId === ins.id) && <p className="body-copy">历史版本：{(state.instrumentVersionHistory || []).filter(row => row.instrumentId === ins.id).map(row => row.version).join("、")}；已确认发行继续使用原版本。</p>}
               </Section>
             </>
           )}
@@ -6032,6 +6080,7 @@ function CreateAsset({
       Object.entries(existing?.details || {}).map(([key, value]) => [key, String(value)]),
     ) as Record<string, string>),
     files: existing?.files?.map((file) => ({ ...file })) || ([] as BusinessFile[]),
+    images: existing?.images?.map((item) => ({ ...item })) || ([] as NonNullable<Asset["images"]>),
   });
   const legacyResidential = existing?.subtype === "住宅物业" && (Object.keys(residentialMoneyFields) as (keyof typeof residentialMoneyFields)[])
     .some(kind => { const value = residentialMoney(existing, kind); return value && value.currency !== "USDT"; });
@@ -6096,14 +6145,30 @@ function CreateAsset({
       files: [...current.files.filter((file) => file.category !== category), ...next],
     }));
   };
+  const addImages = async (list: FileList | null) => {
+    if (!list?.length) return;
+    const selected = Array.from(list);
+    if (selected.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type))) return toast("房产图片仅支持 JPG、PNG 或 WebP");
+    try {
+      const images = await Promise.all(selected.map(file => new Promise<NonNullable<Asset["images"]>[number]>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => typeof reader.result === "string" && /^data:image\/(?:jpeg|png|webp);base64,/.test(reader.result)
+          ? resolve({ id: crypto.randomUUID(), name: file.name, dataUrl: reader.result }) : reject(new Error("图片格式无效"));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      })));
+      setForm(current => ({ ...current, images: [...current.images, ...images] }));
+    } catch { toast("房产图片读取失败，请重新选择"); }
+  };
+  const moveImage = (from: number, to: number) => setForm(current => {
+    if (from < 0 || to < 0 || from >= current.images.length || to >= current.images.length || from === to) return current;
+    const images = [...current.images];
+    images.splice(to, 0, images.splice(from, 1)[0]);
+    return { ...current, images };
+  });
   const save = () => {
     if (legacyResidential) return toast("历史非 USDT 资产保留原币金额；请勿将旧金额直接改写为 USDT");
     if (!form.name || !form.location) return toast("请至少填写资产名称和所在地后保存草稿");
-    if (
-      existing &&
-      state.offerings.some((offering) => offering.assetId === existing.id && offering.confirmed)
-    )
-      return toast("该 Asset 已被确认发行的 Offering 引用，不能静默覆盖；请保留历史版本");
     const id = existing?.id || newAssetId;
     const a: Asset = {
       id,
@@ -6115,7 +6180,7 @@ function CreateAsset({
         form.subtype === "住宅物业"
           ? 0
           : Number(form.details.outstanding || form.details.valuation || 0),
-      status: "Draft",
+       status: existing?.status === "Draft" ? "Draft" : "Preparing",
       updated: "刚刚",
       location: form.location,
       address: form.details.address,
@@ -6123,30 +6188,24 @@ function CreateAsset({
       assetSchemaVersion: 2,
       moneySchemaVersion: form.subtype === "住宅物业" ? 2 : undefined,
       files: form.files,
+      images: form.images.map(item => ({ ...item })),
       version: existing ? (existing.version || 1) + 1 : 1,
     };
     a.missing = assetMissing(a, state);
     setState((s) => {
-      const latest = existing && s.assets.find((item) => item.id === existing.id);
-      if ((!existing && s.assets.some((item) => item.id === id)) ||
-          (existing && (!latest || latest.version !== existing.version || s.offerings.some((item) => item.assetId === existing.id && item.confirmed)))) {
-        queueMicrotask(() => toast("资产已保存或版本已变化，请返回列表核对；未重复创建或覆盖"));
-        return s;
-      }
+       const result = saveAssetVersion(s, a, existing ? existing.version || 1 : undefined);
+       if (result.error) {
+         queueMicrotask(() => toast(result.error!));
+         return s;
+       }
       queueMicrotask(() => {
         toast(a.missing?.length
           ? `资产${existing ? "修改" : ""}草稿已保存，尚缺 ${a.missing?.length || 0} 项；请按缺项补充`
           : "资产资料已保存，请重新运行资料检查");
         close();
       });
-      return ensureProjects({
-        ...s,
-        assets: existing ? s.assets.map((asset) => asset.id === existing.id ? a : asset) : [a, ...s.assets],
-        instruments: existing
-          ? s.instruments.map((instrument) => instrument.assetId === existing.id
-              ? { ...instrument, status: "Draft", missing: [...new Set([...(instrument.missing || []), "上游 Asset 修改后需重新检查"])] }
-              : instrument)
-          : s.instruments,
+       return ensureProjects({
+         ...result.state,
         activities: [newActivity("资产与发行", a.id, existing ? "编辑资产草稿" : "创建资产草稿"), ...s.activities],
       });
     });
@@ -6391,7 +6450,15 @@ function CreateAsset({
           {upload("房产权属证明", "权属证明")}
           {upload("第三方估值依据", "估值依据")}
           {upload("租赁合同", "租赁合同")}
-          {upload("房产图片", "房产图片", false)}
+          <div className="field file-upload-field"><span>房产图片（可选，首图为封面）</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={event => { void addImages(event.target.files); event.target.value = ""; }} />
+            <small>图片属于资产展示资料，与权属、估值及租赁文件分开管理。拖动或使用排序按钮调整顺序。</small>
+            {form.images.length > 0 && <div className="property-image-grid">{form.images.map((item, index) => <figure key={item.id} draggable onDragStart={event => event.dataTransfer.setData("text/plain", item.id)} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); moveImage(form.images.findIndex(image => image.id === event.dataTransfer.getData("text/plain")), index); }}>
+              <img src={item.dataUrl} alt={`房产图片 ${index + 1}`} />
+              <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>
+              <div className="property-image-actions"><button type="button" disabled={index === 0} onClick={() => moveImage(index, index - 1)}>上移</button><button type="button" disabled={index === form.images.length - 1} onClick={() => moveImage(index, index + 1)}>下移</button><button type="button" onClick={() => setForm(current => ({ ...current, images: current.images.filter(image => image.id !== item.id) }))}>移除</button></div>
+            </figure>)}</div>}
+          </div>
         </>
       )}
       {debt && (
@@ -6571,6 +6638,7 @@ function CreateAsset({
       </>}
       <p className="body-copy">已填写的资产模板字段将在确认发行后进入投资者公开披露；未填写字段不展示。证明文件仍单独按公开权限控制。</p>
       <div className="sticky-actions">
+        <Button variant="secondary" onClick={close}>取消</Button>
         <Button onClick={save}>保存资产草稿</Button>
       </div>
     </div>
@@ -6584,6 +6652,7 @@ function CreateInstrument({
   toast,
   preferredAssetId,
   existing,
+  newVersion,
 }: {
   state: AppState;
   setState: React.Dispatch<React.SetStateAction<AppState>>;
@@ -6591,8 +6660,9 @@ function CreateInstrument({
   toast: (s: string) => void;
   preferredAssetId?: string;
   existing?: Instrument;
+  newVersion?: boolean;
 }) {
-  const available = state.assets.filter((a) => a.id === existing?.assetId || !state.instruments.some((i) => i.assetId === a.id));
+  const available = state.assets.filter((a) => a.id === existing?.assetId || (a.status === "Ready" && !state.instruments.some((i) => i.assetId === a.id)));
   const [newInstrumentId] = useState(() => existing?.id || `INS-${crypto.randomUUID()}-V1`);
   const [assetId, setAssetId] = useState(existing?.assetId || available.find((item) => item.id === preferredAssetId)?.id || available[0]?.id || "");
   const selectedAsset = available.find((asset) => asset.id === assetId);
@@ -6601,7 +6671,6 @@ function CreateInstrument({
     selectedAsset?.subtype === "单笔企业借款债权" ? "债权" : selectedAsset?.subtype === "非上市企业普通股权" ? "股权" : "收益参与权";
   const [type, setType] = useState<Instrument["type"]>(existing?.type || suggestedType);
   const [name, setName] = useState(existing?.name || "");
-  const [total, setTotal] = useState(existing ? String(existing.totalRights) : "");
   const [cap, setCap] = useState(existing ? String(existing.tokenCap) : "");
   const [terms, setTerms] = useState<Record<string, string>>(Object.fromEntries(Object.entries(existing?.terms || (directEquity ? {
     responsibleParty: state.company?.name || "", shareIssuer: state.company?.name || "", shareClass: "普通股", termArrangement: "无固定期限",
@@ -6609,9 +6678,12 @@ function CreateInstrument({
     informationRights: "依章程和法律文件查阅获准信息", liquidationRights: "清偿优先债权后依法参与剩余财产分配",
     preemptiveRights: "按章程及有效文件确定", lockTerms: "无额外锁定", exitArrangement: "按章程和适用规则转让，平台不保证退出",
   } : {})).map(([key,value]) => [key,String(value)])));
+  const total = type === "股权" ? terms.shareCount || "" : type === "债权" ? terms.principal || "" : terms.participationRate || "";
+  const mappingDraft = { type, totalRights: Number(total), tokenCap: Number(cap), terms, mappingSchemaVersion: type === "收益参与权" ? 3 as const : 2 as const };
+  const unitsPerToken = mappedUnitsPerToken(mappingDraft);
   const [templateDrafts, setTemplateDrafts] = useState<NonNullable<Instrument["templateDrafts"]>>(existing?.templateDrafts || {});
   const [files, setFiles] = useState<BusinessFile[]>(existing?.files?.map(file => ({ ...file })) || []);
-  const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.mappingBasisFileVersion === existing?.files?.find(file => file.category === "核心协议")?.version && existing?.legalUnitsPerToken === existing?.totalRights / existing?.tokenCap));
+  const [mappingConfirmed, setMappingConfirmed] = useState(Boolean(existing?.mappingConfirmedAt && existing.mappingSchemaVersion === (existing.type === "收益参与权" ? 3 : 2) && existing?.mappingBasisFileId === existing?.files?.find(file => file.category === "核心协议")?.id && existing?.mappingBasisFileVersion === existing?.files?.find(file => file.category === "核心协议")?.version && existing?.legalUnitsPerToken === mappedUnitsPerToken(existing)));
   const [spvMode, setSpvMode] = useState<Instrument["spvMode"]>(existing?.spvMode || (directEquity ? "不涉及" : undefined));
   const [spv, setSpv] = useState<ExistingSpv>(existing?.spv ? structuredClone(existing.spv) : {
     id: `SPV-${crypto.randomUUID()}`, legalName: "", jurisdiction: "", registrationNumber: "", role: "权益发行主体", roles: [],
@@ -6644,7 +6716,6 @@ function CreateInstrument({
         distributableBasis: '实际收入扣除约定税费成本后的净收入', expiryArrangement: '到期终止，不承诺本金返还' };
       const terms = type === '股权' ? equity : type === '债权' ? debt : revenue;
       setName(`${selectedAsset.name}${type}`);
-      setTotal(type === '股权' ? '100000' : type === '债权' ? '500000' : '25000');
       setCap(type === '债权' ? '5000' : type === '股权' ? '100000' : '25000');
       setTerms(terms);
       setFiles([{ id: `DEMO-CORE-${newInstrumentId}`, name: `演示${type}核心协议.pdf`, category: '核心协议',
@@ -6659,7 +6730,8 @@ function CreateInstrument({
   const setSpvFile = (key: "registrationFile" | "assetAuthorityFile" | "rightsFile", name: string) =>
     setSpv(current => ({ ...current, [key]: { ...current[key], id: `FILE-MOCK-${crypto.randomUUID()}`, name, status: "待扫描", visibility: "内部" } }));
   const setTerm = (key: string, value: string) => {
-    if (key === "shareClass") setMappingConfirmed(false);
+    if (["shareClass", "shareCount", "principal", "participationRate"].includes(key)) setMappingConfirmed(false);
+    if (directEquity && key === "shareCount") setCap(value);
     setTerms((current) => ({ ...current, [key]: value }));
   };
   const chooseCoreFile = (list: FileList | null) => {
@@ -6679,44 +6751,40 @@ function CreateInstrument({
   };
   const save = () => {
     if (!assetId) return toast("每项 Asset 只能有一套当前有效 Instrument");
-    if (existing && !canEditInstrument(state, existing.id)) return toast("已确认或已发布 Offering 引用该权益版本，不能覆盖；请保留历史版本");
+    if (existing && !newVersion && !canEditInstrument(state, existing.id)) return toast("当前权益版本不能直接编辑；请从更多操作创建新版本");
     if (!spvMode) return toast("请根据文件明确确认是否涉及已有 SPV；未知不等于不涉及");
-    if (
-      !Number.isSafeInteger(Number(total)) || Number(total) <= 0 ||
-      !Number.isSafeInteger(Number(cap)) || Number(cap) <= 0 ||
-      Number(total) % Number(cap) !== 0
-    )
-      return toast("权益总量必须能被 Token 份数精确整除");
+    if (unitsPerToken === null)
+      return toast(type === "收益参与权" ? "收益参与比例须在 8 位小数精度内与 Token 份数精确映射" : "权益总量必须能被 Token 份数精确整除");
     const a = state.assets.find((x) => x.id === assetId)!;
     const i: Instrument = {
       id: newInstrumentId,
       assetId,
       name: name || `${a.name}${type}`,
       type,
-      version: existing?.version || "v1",
+       version: existing ? `v${Number(/^v(\d+)$/.exec(existing.version)?.[1] || 0) + 1}` : "v1",
       totalRights: Number(total),
-      unit: type === "股权" ? "普通股" : type === "债权" ? "U 本金" : "收益权单位",
+      unit: type === "股权" ? "普通股" : type === "债权" ? "U 本金" : "% 收益参与比例",
       tokenCap: Number(cap),
       used: existing?.used || 0,
-      status: "Draft",
+       status: !existing || existing.status === "Draft" ? "Draft" : "Preparing",
       termsSchemaVersion: 2,
-      mappingSchemaVersion: 2,
-      legalUnitsPerToken: Number(total) / Number(cap),
+      mappingSchemaVersion: mappingDraft.mappingSchemaVersion,
+      legalUnitsPerToken: unitsPerToken,
       mappingBasisFileId: files.find(file => file.category === "核心协议")?.id,
       mappingBasisFileVersion: files.find(file => file.category === "核心协议")?.version,
       mappingConfirmedAt: mappingConfirmed ? new Date().toISOString() : undefined,
       updated: "刚刚",
       templateDrafts: { ...templateDrafts, [type]: { ...terms } },
-      terms: { ...terms, ...(directEquity ? { shareIssuer: state.company?.name || "", shareClass: "普通股", shareCount: Number(total), termArrangement: "无固定期限", maturityDate: "" } : {}), tokenLegalMapping: canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }) },
+      terms: { ...terms, ...(directEquity ? { shareIssuer: state.company?.name || "", shareClass: "普通股", shareCount: Number(total), termArrangement: "无固定期限", maturityDate: "" } : {}), tokenLegalMapping: canonicalTokenMapping(mappingDraft) },
       files,
       spvMode,
       spv: spvMode === "已有SPV" ? { ...spv, role: (spv.roles?.[0] || spv.role), roles: spvRoles(spv) as ExistingSpv["roles"] } : undefined,
     };
     i.missing = instrumentMissing(i, a);
     setState((s) => {
-      const current = existing && s.instruments.find(item => item.id === existing.id);
-      if (existing ? (!current || current.version !== existing.version || !canEditInstrument(s, existing.id)) : s.instruments.some((item) => item.id === i.id || item.assetId === assetId)) {
-        queueMicrotask(() => toast(existing ? "权益草稿状态已变化或被发行引用，请刷新后核对" : "该资产已有权益结构草稿，未重复创建"));
+      const result = saveInstrumentVersion(s, i, existing?.version, Boolean(newVersion));
+      if (result.error) {
+        queueMicrotask(() => toast(result.error!));
         return s;
       }
       queueMicrotask(() => {
@@ -6725,7 +6793,7 @@ function CreateInstrument({
           : "权益草稿已保存，请运行 Ready 检查");
         close();
       });
-      return { ...s, instruments: existing ? s.instruments.map(item => item.id === i.id ? i : item) : [i, ...s.instruments], activities: [newActivity("资产与发行", i.id, existing ? "编辑权益结构草稿" : "创建权益结构草稿"), ...s.activities] };
+      return ensureProjects({ ...result.state, activities: [newActivity("资产与发行", i.id, existing ? "编辑权益结构草稿" : "创建权益结构草稿"), ...s.activities] });
     });
   };
   return (
@@ -6897,7 +6965,7 @@ function CreateInstrument({
               <div className="fields two">
                 <label className="field"><span>股份发行主体 *</span><input value={directEquity ? state.company?.name || "" : terms.shareIssuer || ""} readOnly={directEquity} onChange={(e) => setTerm("shareIssuer", e.target.value)} /></label>
                 <label className="field"><span>股份类别 *</span><input value={directEquity ? "普通股" : terms.shareClass || ""} readOnly={directEquity} onChange={(e) => setTerm("shareClass", e.target.value)} /></label>
-                <label className="field"><span>{directEquity ? "本权益授权股份上限 *" : "股份数量 *"}</span><input type="number" value={directEquity ? total : terms.shareCount || ""} readOnly={directEquity} onChange={(e) => setTerm("shareCount", e.target.value)} /></label>
+                <label className="field"><span>{directEquity ? "本权益授权股份上限 *" : "股份数量 *"}</span><input type="number" value={terms.shareCount || ""} onChange={(e) => setTerm("shareCount", e.target.value)} /></label>
                 <label className="field"><span>权益期限 *</span><select value={directEquity ? "无固定期限" : terms.termArrangement || ""} disabled={directEquity} onChange={(e) => setTerms(current => ({ ...current, termArrangement: e.target.value, maturityDate: e.target.value === "无固定期限" ? "" : current.maturityDate }))}><option value="">请选择</option><option>无固定期限</option><option>固定期限</option></select></label>
               </div>
               <label className="field"><span>表决权 *</span><textarea rows={2} value={terms.votingRights || ""} onChange={(e) => setTerm("votingRights", e.target.value)} /></label>
@@ -6907,7 +6975,7 @@ function CreateInstrument({
               <label className="field"><span>{directEquity ? "退出安排 *" : "退出与锁定 *"}</span><textarea rows={2} value={terms.exitArrangement || ""} onChange={(e) => setTerm("exitArrangement", e.target.value)} /></label>
             </>
           )}
-            <div className="info-note"><ShieldCheck size={17} /><p>Token 与法律权益映射由授权权益总量和 Token 份数生成：{Number(total) > 0 && Number(cap) > 0 && Number.isSafeInteger(Number(total) / Number(cap)) ? canonicalTokenMapping({ type, totalRights: Number(total), tokenCap: Number(cap), terms }).replace(" U 投资者名义债权", " USDT 投资者名义债权") : "请先填写可整除的正整数数量"}。认购金额不用于推算债权本金。</p></div>
+            <div className="info-note"><ShieldCheck size={17} /><p>Token 与法律权益映射由{type === "股权" ? "股份数量" : type === "债权" ? "投资者本金总额" : "收益参与比例"}和 Token 份数生成：{unitsPerToken !== null ? canonicalTokenMapping(mappingDraft).replace(" U 投资者名义债权", " USDT 投资者名义债权") : "请填写可精确分配的数量或比例"}。认购金额不用于推算债权本金。</p></div>
           <div className="form-section-title"><b>法律主体与 SPV</b><small>{directEquity ? "本期直接普通股不涉及 SPV 股权" : "仅配置已有 SPV；主体关系须有文件依据"}</small></div>
             <label className="field"><span>是否涉及已有 SPV *</span><select value={directEquity ? "不涉及" : spvMode || ""} disabled={directEquity} onChange={(e) => setSpvMode(e.target.value ? e.target.value as Instrument["spvMode"] : undefined)}><option value="">请选择</option><option value="不涉及">不涉及 SPV</option><option value="已有SPV">涉及已有 SPV</option></select></label>
           {spvMode === "已有SPV" && <>
@@ -6942,22 +7010,16 @@ function CreateInstrument({
           </div>
           <div className="fields two">
             <label className="field">
-              <span>{directEquity ? "本权益授权股份上限 *" : "法定权益总量 *"}</span>
-               <input type="number" value={total} onChange={(e) => { setTotal(e.target.value); if (directEquity) setCap(e.target.value); setMappingConfirmed(false); }} />
-            </label>
-            <label className="field">
               <span>Token 最大份数 *</span>
                <input type="number" value={cap} onChange={(e) => { setCap(e.target.value); setMappingConfirmed(false); }} />
             </label>
           </div>
-          <div className={`formula ${Number(total) % Number(cap) === 0 ? "ok" : "bad"}`}>
-            <span>每 Token 对应权益量</span>
+          <div className={`formula ${unitsPerToken !== null ? "ok" : "bad"}`}>
+            <span>{type === "股权" ? "每 Token 对应股份" : type === "债权" ? "每 Token 对应债权本金" : "每 Token 对应收益参与比例"}</span>
             <b>
-              {Number(total) && Number(cap)
-                ? `${Number(total) / Number(cap)} ${type === "债权" ? "U 本金" : "份权益"}`
-                : 0}
+              {unitsPerToken === null ? "待填写" : `${unitsPerToken} ${type === "股权" ? "股" : type === "债权" ? "USDT" : "%"}`}
             </b>
-            <Status value={Number(total) % Number(cap) === 0 ? "精确可整除" : "不可整除"} />
+            <Status value={unitsPerToken !== null ? "精确映射" : "尚未精确映射"} />
           </div>
           <label className="mapping-confirmation">
             <input type="checkbox" checked={mappingConfirmed} onChange={(e) => setMappingConfirmed(e.target.checked)} />
@@ -6972,6 +7034,7 @@ function CreateInstrument({
             {files[0] && <select aria-label="权益文件公开权限" value={files[0].visibility || "内部"} onChange={(e) => setFiles(current => current.map(file => ({ ...file, visibility: e.target.value as BusinessFile["visibility"] })))}><option>内部</option><option>公开</option><option>授权投资者</option></select>}
           </label>
           <div className="sticky-actions">
+            <Button variant="secondary" onClick={close}>取消</Button>
             <Button onClick={save}>{existing ? "保存权益草稿修改" : "保存权益草稿"}</Button>
           </div>
         </>
@@ -6999,7 +7062,7 @@ function CreateOffering({
 }) {
   const ready = state.instruments.filter(
     (i) =>
-      (i.status === "Ready" || i.id === existing?.instrumentId) &&
+      (["Ready", "Active"].includes(i.status) || i.id === existing?.instrumentId) &&
       state.assets.find((asset) => asset.id === i.assetId)?.status === "Ready",
   );
   const [instrumentId, setInstrumentId] = useState(existing?.instrumentId || ready.find((item) => item.assetId === preferredAssetId)?.id || ready[0]?.id || "");
@@ -7178,7 +7241,7 @@ function CreateOffering({
       const latestInstrument = s.instruments.find((item) => item.id === ins.id);
       const latestAsset = s.assets.find((item) => item.id === ins.assetId);
       const current = existing && s.offerings.find((item) => item.id === existing.id);
-      if (!latestInstrument || !latestAsset || latestInstrument.status !== "Ready" || latestAsset.status !== "Ready" || !s.wallets.some(w => w.id === walletId && w.status === "已验证") || Number(tokens) > latestInstrument.tokenCap - latestInstrument.used ||
+      if (!latestInstrument || !latestAsset || !["Ready", "Active"].includes(latestInstrument.status) || latestAsset.status !== "Ready" || !s.wallets.some(w => w.id === walletId && w.status === "已验证") || Number(tokens) > latestInstrument.tokenCap - latestInstrument.used ||
           (existing && (!current || current.confirmed || current.revision !== (existing.revision || 1)))) {
         queueMicrotask(() => toast("草稿已变化或剩余容量不足，请刷新后重试"));
         return s;

@@ -10,10 +10,25 @@ export const isValidIsoDate = (value: unknown): value is string => {
 export const spvRoleOptions = ["底层资产持有人", "权益发行主体", "偿付主体", "收益责任主体"] as const;
 export const spvRoles = (spv: ExistingSpv): string[] => Array.isArray(spv.roles) ? spv.roles : spv.role ? [spv.role] : [];
 
-export function canonicalTokenMapping(instrument: Pick<Instrument, "type" | "totalRights" | "tokenCap" | "terms">): string {
-  const units = instrument.totalRights / instrument.tokenCap;
+type MappingInput = Pick<Instrument, "type" | "totalRights" | "tokenCap" | "terms"> & Partial<Pick<Instrument, "mappingSchemaVersion">>;
+
+export function mappedUnitsPerToken(instrument: MappingInput): number | null {
+  const { totalRights, tokenCap } = instrument;
+  if (!Number.isFinite(totalRights) || totalRights <= 0 || !Number.isSafeInteger(tokenCap) || tokenCap <= 0) return null;
+  if (instrument.type === "收益参与权" && instrument.mappingSchemaVersion === 3) {
+    const scaled = totalRights * 100_000_000;
+    const rounded = Math.round(scaled);
+    if (!Number.isSafeInteger(rounded) || Math.abs(scaled - rounded) > 0.00001 || rounded % tokenCap !== 0) return null;
+    return rounded / tokenCap / 100_000_000;
+  }
+  return Number.isSafeInteger(totalRights) && totalRights % tokenCap === 0 ? totalRights / tokenCap : null;
+}
+
+export function canonicalTokenMapping(instrument: MappingInput): string {
+  const units = mappedUnitsPerToken(instrument) ?? instrument.totalRights / instrument.tokenCap;
   if (instrument.type === "债权") return `每 Token 对应 ${units} U 投资者名义债权`;
   if (instrument.type === "股权") return `每 Token 对应 ${units} 股${String(instrument.terms?.shareClass || "").trim()}`;
+  if (instrument.mappingSchemaVersion === 3) return `每 Token 对应 ${units}% 收益参与比例`;
   return `每 Token 对应 ${units} 份收益参与权益单位`;
 }
 
@@ -53,14 +68,15 @@ export function v11InstrumentMissing(instrument: Instrument, asset?: Asset): str
   }
   if (!asset || asset.status !== "Ready") missing.push("上游 Asset 尚未 Ready");
   if (!instrument.files?.some(file => file.category === "核心协议" && file.status === "可引用")) missing.push("核心协议须可引用");
-  if (!Number.isSafeInteger(instrument.totalRights) || !Number.isSafeInteger(instrument.tokenCap) ||
-    instrument.totalRights <= 0 || instrument.tokenCap <= 0 || instrument.totalRights % instrument.tokenCap !== 0)
-    missing.push("权益总量必须与 Token 份数精确映射");
-  if (v11 && instrument.mappingSchemaVersion !== 2)
+  const incomePercentageMapping = instrument.type === "收益参与权" && instrument.mappingSchemaVersion === 3;
+  const units = mappedUnitsPerToken(instrument);
+  if (units === null) missing.push(incomePercentageMapping ? "收益参与比例须在 8 位小数精度内与 Token 份数精确映射" : "权益总量必须与 Token 份数精确映射");
+  if (incomePercentageMapping && Number(terms.participationRate) !== instrument.totalRights) missing.push("收益参与比例与映射总量不一致");
+  if (v11 && instrument.mappingSchemaVersion !== 2 && !incomePercentageMapping)
     missing.push("存量权益草稿须重新确认数值映射及依据");
-  if (instrument.mappingSchemaVersion === 2) {
+  if (instrument.mappingSchemaVersion === 2 || incomePercentageMapping) {
     const core = instrument.files?.find(file => file.category === "核心协议" && file.id === instrument.mappingBasisFileId);
-    if (!Number.isSafeInteger(instrument.legalUnitsPerToken) || instrument.legalUnitsPerToken !== instrument.totalRights / instrument.tokenCap ||
+    if (units === null || instrument.legalUnitsPerToken !== units ||
       instrument.terms?.tokenLegalMapping !== canonicalTokenMapping(instrument)) missing.push("Token 与法律权益数值映射不一致");
     if (!core || core.status !== "可引用" || !Number.isSafeInteger(core.version) || core.version !== instrument.mappingBasisFileVersion || !instrument.mappingConfirmedAt) missing.push("企业须依据当前版本的可引用核心权益文件确认数值映射");
   }

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { canonicalTokenMapping, spvRoles, v11InstrumentMissing } from "./v11Instrument.ts";
+import { canonicalTokenMapping, mappedUnitsPerToken, spvRoles, v11InstrumentMissing } from "./v11Instrument.ts";
 
 const file = (category = "核心协议") => ({ id: "F1", name: "Mock.pdf", category, version: 1, status: "可引用" });
 const asset = { id: "AST", status: "Ready" };
@@ -23,6 +23,18 @@ test("债权仍须有效投资者本金、利率、计息与精准映射", () =>
   const instrument = base("债权", { maturityDate: "2028-12-01", principal: "100", annualRate: "12", interestMethod: "Actual/365 Fixed", frequency: "每月付息", repayment: "到期一次还本金", debtor: "债务人" });
   assert.deepEqual(v11InstrumentMissing(instrument, asset), []);
   assert.ok(v11InstrumentMissing({ ...instrument, terms: { ...instrument.terms, principal: "99" } }, asset).some(x => x.includes("名义本金")));
+});
+
+test("收益参与权按合同百分比精确映射，历史单位映射保持原值", () => {
+  const old = base("收益参与权", { maturityDate: "2027-12-01", revenueSource: "租金", distributableBasis: "净额", participationRate: "50", frequency: "每月", expiryArrangement: "到期终止" });
+  assert.equal(canonicalTokenMapping(old), "每 Token 对应 1 份收益参与权益单位");
+  const current = { ...old, mappingSchemaVersion: 3, totalRights: 50, tokenCap: 1000, legalUnitsPerToken: 0.05 };
+  current.terms = { ...old.terms, tokenLegalMapping: canonicalTokenMapping(current) };
+  assert.equal(mappedUnitsPerToken(current), 0.05);
+  assert.equal(current.terms.tokenLegalMapping, "每 Token 对应 0.05% 收益参与比例");
+  assert.deepEqual(v11InstrumentMissing(current, asset), []);
+  assert.ok(v11InstrumentMissing({ ...current, terms: { ...current.terms, participationRate: "49" } }, asset).some(x => x.includes("映射总量不一致")));
+  assert.ok(v11InstrumentMissing({ ...current, tokenCap: 3 }, asset).some(x => x.includes("8 位小数精度")));
 });
 
 test("已有 SPV 缺法律主体或证明时不能 Ready", () => {

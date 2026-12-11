@@ -18,7 +18,7 @@
 | 07 | V11-025/033/035/036/038，Issuer | [#47](https://github.com/mirrorshang/rwa-saas-platform/pull/47)，`c3dd4768f8355f0144e4b960f2c92cb33af8cfa8` | [CI Run 46](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48706606653)：测试、TypeScript、Build PASS | 浏览器截图、Console、人工验收 NOT VERIFIED |
 | 08 | V11-039/043/044/045，Issuer | [#48](https://github.com/mirrorshang/rwa-saas-platform/pull/48)，`c47face8bea0e9be3cc808e8f03e0c799d554415` | [CI Run 47](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48708168314)：183/183、TypeScript、Build PASS | 余额、二维码、转出与生产证据源未接入；浏览器截图、Console、人工验收 NOT VERIFIED |
 | 09 | V11-040/041/042，Issuer；V11-046 V/M 延后 | [#49](https://github.com/mirrorshang/rwa-saas-platform/pull/49)，`025510bb2bd0329639abc095c922df9d46af5643` | [CI Run 48](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48709452441)：183/183、TypeScript、Build PASS | 浏览器截图、Console、人工验收 NOT VERIFIED；历史 KYC/登记证据缺失显示待核实 |
-| Issuer 集成补齐 | V11-039/044/045 尚缺的页面筛选、退款尝试及转出预览 | `codex/v11-issuer-integration`；以本分支 Draft PR 和 CI 为准 | 待集成 CI | 真实钱包/签名、二维码、付款/退款/链上服务、人工验收 NOT VERIFIED |
+| Issuer 集成补齐 | V11-039/044/045 页面筛选、退款尝试及转出预览 | `codex/v11-issuer-integration` / [#50](https://github.com/mirrorshang/rwa-saas-platform/pull/50)，代码提交 `1a3768398bf1bc571a4d12718c5ecd00f9aa3a7d` | [CI Run 49](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48710251887)：184/184、TypeScript、Build PASS | 真实钱包/签名、二维码、付款/退款/链上服务、人工验收 NOT VERIFIED |
 
 ## 未通过与风险
 

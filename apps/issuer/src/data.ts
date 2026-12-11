@@ -128,6 +128,8 @@ export type ReturnDisclosure =
       period: string;
       incomeBasis: "净收益" | "毛收益";
       includesAppreciation: boolean;
+      /** Single V1.1 form field. Legacy drafts may still carry split assumptions and fees. */
+      calculationNotes?: string;
       assumptions: string;
       feesAndTaxes: string;
       evidence: string;

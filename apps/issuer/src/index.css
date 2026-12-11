@@ -3498,6 +3498,9 @@ td:last-child {
   color: #273248;
   font-size: 13px;
 }
+.offering-create-form .form-section-title b {
+  font-size: 18px;
+}
 .asset-create-form .form-section-title b {
   font-size: 16px;
 }

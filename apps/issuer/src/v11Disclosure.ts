@@ -9,16 +9,19 @@ export function v11DisclosureIssues(offering: Pick<Offering, "disclosureSchemaVe
   const issues: string[] = [];
   const disclosure = offering.returnDisclosure;
   if (!disclosure) issues.push("投资回报披露未选择");
-  if (!offering.riskDisclosure?.trim()) issues.push("主要发行风险未披露");
+  if (!offering.riskDisclosure?.trim()) issues.push("主要投资风险未披露");
   if (disclosure && disclosure.kind !== "未提供") {
     if (!Number.isFinite(disclosure.minPercent) ||
       (disclosure.maxPercent !== undefined && (!Number.isFinite(disclosure.maxPercent) || disclosure.maxPercent < disclosure.minPercent)))
       issues.push("预期年化数值或区间无效");
     if (disclosure.priceAtCalculation !== offering.price) issues.push("发行价格变化，须重新确认预期回报测算");
+    if (disclosure.includesAppreciation && instrument?.type !== "股权") issues.push("当前权益不包含资本增值权利，不能披露含资本增值的回报率");
+    if ((disclosure.kind === "发行方预期年化回报率") !== disclosure.includesAppreciation) issues.push("预期回报标签与资本增值口径不一致");
+    const unifiedNotes = disclosure.calculationNotes?.trim();
     for (const [value, label] of [
       [disclosure.calculatedAt, "测算日期"], [disclosure.period, "测算期间"],
-      [disclosure.incomeBasis, "收益口径"], [disclosure.assumptions, "收益及估值假设"],
-      [disclosure.feesAndTaxes, "费用税费处理"], [disclosure.evidence, "测算依据"],
+      [disclosure.incomeBasis, "收益口径"], [unifiedNotes || disclosure.assumptions, "收益测算说明或收益及估值假设"],
+      [unifiedNotes || disclosure.feesAndTaxes, "收益测算说明或费用税费处理"], [disclosure.evidence, "测算依据"],
       [disclosure.risks, "风险提示"],
     ]) if (!value?.trim()) issues.push(`${label}缺失`);
   }

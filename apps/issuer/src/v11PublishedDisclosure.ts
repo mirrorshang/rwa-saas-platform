@@ -69,7 +69,7 @@ export function buildPublishedOfferingDisclosure(publication: PublicationSnapsho
   const assetFacts = publicAssetFacts(asset);
   const reportedReturn: PublishedOfferingDisclosure["return"] = expected && expected.kind !== "未提供"
     ? { kind: expected.kind, minPercent: expected.minPercent, maxPercent: expected.maxPercent,
-        methodology: { priceAtCalculation: expected.priceAtCalculation, calculatedAt: expected.calculatedAt, period: expected.period, incomeBasis: expected.incomeBasis, includesAppreciation: expected.includesAppreciation, assumptions: expected.assumptions, feesAndTaxes: expected.feesAndTaxes, evidence: expected.evidence, risks: expected.risks },
+        methodology: { priceAtCalculation: expected.priceAtCalculation, calculatedAt: expected.calculatedAt, period: expected.period, incomeBasis: expected.incomeBasis, includesAppreciation: expected.includesAppreciation, ...(expected.calculationNotes ? { calculationNotes: expected.calculationNotes } : {}), assumptions: expected.calculationNotes || expected.assumptions, feesAndTaxes: expected.calculationNotes || expected.feesAndTaxes, evidence: expected.evidence, risks: expected.calculationNotes ? off.riskDisclosure || expected.risks : expected.risks },
         warning: "发行方预期测算，非承诺收益；实际收益以合法应付事件为准" }
     : { kind: "未提供", warning: directEquity ? "股息依有效分红决议，无固定收益" : "未提供发行方预期年化回报" };
   return {

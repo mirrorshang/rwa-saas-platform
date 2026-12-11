@@ -5,6 +5,7 @@ import { v11DisclosureIssues } from "./v11Disclosure.ts";
 import { v11InstrumentMissing } from "./v11Instrument.ts";
 import { closedLoopSubtype } from "./v11AssetTemplates.ts";
 import { DIRECT_EQUITY_SUBTYPE, equityAssetMissing, equityCapital, equityCommittedUnits, equityOfferingMissing } from "./directEquity.ts";
+import { minimumSubscriptionIssue } from "./offeringAmount.ts";
 
 export const ISSUER_STORAGE_KEY = "rwa-issuer-state-v4";
 export const LEGACY_ISSUER_STORAGE_KEY = "rwa-issuer-state-v3";
@@ -460,7 +461,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     !wallet?.status.includes("已验证") ? "收款钱包未验证" : "",
     !offering.disclosureFiles?.some((file) => file.category === "发行披露" && file.status === "可引用") ? "发行披露文件不可引用" : "",
     !Number.isInteger(offering.tokens) || offering.tokens <= 0 ? "发行份数无效" : "",
-    !Number.isFinite(offering.price) || offering.price <= 0 || !Number.isFinite(offering.minimum) || (offering.minimum || 0) <= 0 ? "价格或最低认购金额无效" : "",
+    minimumSubscriptionIssue(offering.price, offering.minimum, offering.tokens) || "",
     !offering.start || !offering.end || offering.start >= offering.end ? "认购时间窗口无效" : "",
     instrument && offering.tokens > instrument.tokenCap - instrument.used ? "授权容量不足" : "",
     ...v11DisclosureIssues(offering, instrument),

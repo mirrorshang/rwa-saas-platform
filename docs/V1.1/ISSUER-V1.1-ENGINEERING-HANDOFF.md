@@ -65,3 +65,7 @@ S02 已独立提交：Issuer b12b04180a1d2db13db21947fce65b4445e851ab；V/M e70e
 最终工程结果：Issuer75/75、V/M92/92；TypeScript与Build0；控制台9/9、入口门控7/7、宿主隔离1/1；原草稿/业务模块/祖先30项保护检查通过。Chrome证据包括双发行2流程19页、统一中心37项、Listing/订单跨端28项、最终页面7页。失败运行保留，不能当作PASS引用。
 
 历史两条SPV隔离保留，合法新发布BLOCKED。真实文件、资金、身份、法律、登记、链上服务NOT VERIFIED。S04全站验收、全部组合异常、生产安全与Provider接入不在本轮。停止在S03联合验收，等待产品负责人审核。
+
+## 2026-12-11 Batch 05 Issuer 前端整改交接
+
+产品负责人已要求后续批次专注 Issuer，已交付批次不回改，V/M 与 Website 留待各端人工验收时整改。Issuer 新建 Offering 的数量、单价、最低额和日期无演示默认值；演示助手独立填充。`offeringAmount.ts` 按 USDT 分整数校验保存及确认，最低额不得向上取整或超过目标。回报表单一入口、三种模式；`calculationNotes` 合并新表单说明，旧分字段草稿仍可编辑；改价需主动核对。`v11Disclosure.ts` 复核资本增值口径、风险摘要和公开文件，`v11PublishedDisclosure.ts` 从固定快照导出兼容现有 DTO 的数据。当前仅为前端 Mock，人工浏览器验收及正式服务未完成。

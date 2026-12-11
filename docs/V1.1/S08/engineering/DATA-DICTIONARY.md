@@ -112,3 +112,13 @@ RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多�
 | `RentReport` | `sourceAmount`、`sourceCurrency`、`deductionsU`、`netU` | 新上报只接受 USDT，`exchangeRate=1` 为旧模型兼容值，不是人工汇率；旧原币报告保留原值与原汇率，不迁改。 |
 
 上述为前端 Mock 字段口径，不代表服务端数据结构已落地。
+
+## Batch 05 Issuer Offering 表单字段
+
+| 字段 | 输入及校验 | 确认快照 / 公开投影 |
+|---|---|---|
+| `tokens`、`price`、`minimum` | 新建为空；数量正整数，USDT 金额最多两位小数；最低额为单价整数倍且不超过目标 | 确认再次校验；历史不迁改 |
+| `returnDisclosure.kind`、`minPercent`、`maxPercent?` | 未提供 / 单值 / 区间；有依据的 0 与负数有效，空值与非有限数拒绝 | 延续 V1.1.0 DTO 枚举；Issuer 预览按口径标注总回报率 |
+| `returnDisclosure.calculationNotes?` | 新单框合并假设、费用税费和测算依据说明；旧分字段可读取 | 随确认快照固定；导出兼容旧分字段消费者 |
+| `returnDisclosure.evidence`、`priceAtCalculation` | 文件名称与版本可追溯；价格经主动核对记录，改价失效 | 与日期、期间、净/毛、资本增值口径一同固定 |
+| `riskDisclosure`、`disclosureFiles[category=发行披露]` | 一份主要投资风险摘要；PDF 公开、可引用、版本有效方能确认 | 摘要及文件随确认快照固定，文件权限独立控制 |

@@ -69,3 +69,7 @@ S02 已独立提交：Issuer b12b04180a1d2db13db21947fce65b4445e851ab；V/M e70e
 ## 2026-12-11 Batch 05 Issuer 前端整改交接
 
 产品负责人已要求后续批次专注 Issuer，已交付批次不回改，V/M 与 Website 留待各端人工验收时整改。Issuer 新建 Offering 的数量、单价、最低额和日期无演示默认值；演示助手独立填充。`offeringAmount.ts` 按 USDT 分整数校验保存及确认，最低额不得向上取整或超过目标。回报表单一入口、三种模式；`calculationNotes` 合并新表单说明，旧分字段草稿仍可编辑；改价需主动核对。`v11Disclosure.ts` 复核资本增值口径、风险摘要和公开文件，`v11PublishedDisclosure.ts` 从固定快照导出兼容现有 DTO 的数据。当前仅为前端 Mock，人工浏览器验收及正式服务未完成。
+
+## 2026-12-11 Batch 06 Issuer 版本与容量交接
+
+`assetLifecycle.ts`、`instrumentLifecycle.ts` 实施资产/权益版本保留及无引用删除；`issuerModule01.ts` 装载校验历史版本，旧 Project/Offering 可继续引用有效历史权益版本。`App.tsx` 重新检查上游资料，Offering 草稿重新保存才更新当前 Asset/Instrument 版本，确认函数再次校验。`issuerModule02.ts` 发布成功时权益进入 Active；Ready/Active 有足额容量及 Ready Asset 才能创建下一期。旧确认及发布快照按原记录保留。操作均为 Issuer Mock；生产服务及人工验收未验证。

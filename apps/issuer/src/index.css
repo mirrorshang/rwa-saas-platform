@@ -1191,6 +1191,53 @@ td:last-child {
   height: 7px;
   margin: 10px 0;
 }
+.capacity.segmented {
+  display: flex;
+}
+.capacity.segmented span {
+  border-radius: 0;
+}
+.capacity.segmented .reserved {
+  background: #ee9b48;
+}
+.capacity-breakdown {
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.property-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.property-image-grid figure {
+  margin: 0;
+  border: 1px solid #dce5e2;
+  border-radius: 8px;
+  padding: 8px;
+  background: #fff;
+}
+.property-image-grid img {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.property-image-grid figcaption {
+  font-size: 11px;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+.property-image-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 7px;
+}
+.property-image-actions button {
+  font-size: 11px;
+}
 .capacity-labels {
   display: flex;
   justify-content: space-between;
@@ -2341,6 +2388,13 @@ td:last-child {
 .drawer-head h2 {
   font-size: 18px;
 }
+.detail-more-menu { position: relative; margin-left: auto; margin-right: 12px; font-size: 13px; }
+.detail-more-menu summary { cursor: pointer; color: #445b58; }
+.detail-more-content { position: absolute; right: 0; top: 28px; z-index: 10; width: 260px; padding: 12px; background: #fff; border: 1px solid #dfe6e4; border-radius: 8px; box-shadow: 0 8px 24px #10282020; }
+.detail-more-content p, .detail-more-content small { display: block; margin: 0 0 8px; line-height: 1.5; }
+.drawer-head .detail-more-content button { width: auto; height: auto; display: block; padding: 6px 10px; }
+.detail-more-content button:disabled { opacity: .55; cursor: not-allowed; }
+.instrument-detail-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .drawer-head button,
 .demo-head > button {
   width: 32px;

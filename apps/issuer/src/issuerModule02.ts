@@ -188,6 +188,7 @@ export function resolveSandboxIssuance(state: AppState, id: string, result: "suc
     ...state,
     issuanceTasks: state.issuanceTasks.map(item => item.id === task.id ? { ...item, status, updatedAt: now, reason: result === "failed" ? failureReason.trim() || "Sandbox 模拟执行失败（测试注入）" : result === "unknown" ? "Sandbox 模拟执行结果未返回；请查询原任务" : undefined, mockContractReference: result === "success" ? reference : item.mockContractReference } : item),
     offerings: state.offerings.map(item => item.id !== id ? item : result === "success" ? { ...item, publicationStatus: "Sandbox 已发布", contractStatus: "模拟已部署", tokenIssuanceStatus: "未发行" } : result === "failed" ? { ...item, contractStatus: "部署失败" } : item),
+    instruments: result === "success" ? state.instruments.map(item => item.id === state.offerings.find(offering => offering.id === id)?.instrumentId && item.status === "Ready" ? { ...item, status: "Active" as const } : item) : state.instruments,
     publications: result === "success" ? [...state.publications, {
       id: `PUB-${id}`, offeringId: id, taskId: task.id, environment: "Sandbox",
       publishedAt: now, confirmedOffering: structuredClone(state.offerings.find(item => item.id === id)!.confirmationSnapshot!), mockContractReference: reference,

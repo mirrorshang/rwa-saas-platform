@@ -4770,7 +4770,10 @@ function DrawerPanel({
   };
   if (drawer.type === "portal-preview") return <PortalPreview state={state} close={close} />;
   const asset = state.assets.find((x) => x.id === drawer.id);
+  const assetInstrument = asset ? state.instruments.find((item) => item.assetId === asset.id) : undefined;
+  const assetOfferings = asset ? state.offerings.filter((item) => item.assetId === asset.id) : [];
   const ins = state.instruments.find((x) => x.id === drawer.id);
+  const instrumentOfferings = ins ? state.offerings.filter((item) => item.instrumentId === ins.id) : [];
   const off = state.offerings.find((x) => x.id === drawer.id);
   const readinessReport = state.readinessReports.find((item) => item.offeringId === off?.id);
   const readinessStale = !!off && !!readinessReport && readinessReport.fingerprint !== readinessFingerprint(state, off.id);
@@ -5203,37 +5206,26 @@ function DrawerPanel({
                     ))}
                   </div>
                 ) : null}
-                <div className={asset.subtype === "住宅物业" ? "asset-check-action" : undefined}>
+                {asset.status === "Draft" && <div className={asset.subtype === "住宅物业" ? "asset-check-action" : undefined}>
                   <Button variant="secondary" onClick={() => runAssetCheck(asset)}>
                     <ClipboardCheck size={15} />
                     完成资料检查
                   </Button>
-                </div>
+                </div>}
               </Section>
-              <Section title="关联业务">
-                <LinkRow
-                  label="当前权益结构"
-                  value={state.instruments.find((i) => i.assetId === asset.id)?.name || "尚未配置"}
-                  onClick={() => {
-                    close();
-                    go("assets", "权益结构");
-                  }}
-                />
-                <LinkRow
-                  label="发行期次"
-                  value={`${state.offerings.filter((o) => o.assetId === asset.id).length} 个 Offering`}
-                  onClick={() => {
-                    close();
-                    go("assets", "发行管理");
-                  }}
-                />
-                {!state.instruments.some((item) => item.assetId === asset.id) && (asset.status === "Ready" || (asset.assetSchemaVersion === 2 && asset.status === "Draft" && !closedLoopSubtype(asset.subtype))) && (
-                  <Button onClick={() => setDrawer({ type: "instrument-create", id: asset.id })}>配置该资产的权益结构</Button>
-                )}
-                {state.instruments.some((item) => item.assetId === asset.id && item.status === "Ready") && (
-                  <Button onClick={() => setDrawer({ type: "offering-create", id: asset.id })}>新建该资产的 Offering</Button>
-                )}
-              </Section>
+              {asset.status === "Ready" && !assetInstrument && <Section title="下一步：配置权益结构">
+                <p className="body-copy">资产资料已就绪。请先配置权益结构并完成权益检查，再创建发行方案。</p>
+                <Button onClick={() => setDrawer({ type: "instrument-create", id: asset.id })}>配置权益结构</Button>
+              </Section>}
+              {assetInstrument && assetInstrument.status !== "Ready" && <Section title="权益结构配置">
+                <p className="body-copy">{assetInstrument.name} · {assetInstrument.status}。权益检查完成前不能新建 Offering。</p>
+                <Button onClick={() => setDrawer({ type: "instrument-create", id: assetInstrument.id })}>继续完善权益结构</Button>
+              </Section>}
+              {(assetInstrument?.status === "Ready" || assetOfferings.length > 0) && <Section title="关联业务">
+                {assetInstrument?.status === "Ready" && <LinkRow label="当前权益结构" value={assetInstrument.name} onClick={() => { close(); go("assets", "权益结构"); }} />}
+                {assetOfferings.length > 0 && <LinkRow label="发行期次" value={`${assetOfferings.length} 个 Offering`} onClick={() => { close(); go("assets", "发行管理"); }} />}
+                {asset.status === "Ready" && assetInstrument?.status === "Ready" && <Button onClick={() => setDrawer({ type: "offering-create", id: asset.id })}>新建 Offering</Button>}
+              </Section>}
               <Button
                 variant="secondary"
                 disabled={state.offerings.some(
@@ -5314,11 +5306,12 @@ function DrawerPanel({
                   <D label="与底层资产关系" value={ins.spv.assetRelationship} /><D label="与发行企业关系" value={ins.spv.issuerRelationship} />
                 </div>}
               </Section>
-              <Section title="版本守卫">
-                <p className="body-copy">
-                  历史 Offering 已冻结引用 {ins.version}
-                  。创建新版本不会静默覆盖既有订单、条款或交易快照。
-                </p>
+              {instrumentOfferings.length > 0 && <Section title="历史发行与版本记录">
+                {instrumentOfferings.map((item) => <p className="body-copy" key={item.id}>
+                  {item.name} · {item.status} · {item.confirmed ? `已确认引用 ${item.instrumentVersion || item.confirmationSnapshot?.instrument.version || "历史版本待核对"}，确认时间 ${item.confirmationSnapshot?.confirmedAt || "历史记录待核对"}。${item.confirmationSnapshot ? "历史权益与文件快照保留；如需调整，请创建新版本。" : "旧记录缺少确认快照，须先核对历史版本证据。"}` : "发行方案尚未确认；修改权益后，确认前须重新核对最新版本。"}
+                </p>)}
+              </Section>}
+              <Section title="核心文件与权益检查">
                 {ins.files?.map((file) => (
                   <div className="file-box" key={file.id}>
                     <FileText size={18} />
@@ -5337,10 +5330,10 @@ function DrawerPanel({
                     ))}
                   </div>
                 ) : null}
-                <Button variant="secondary" onClick={() => runInstrumentCheck(ins)}>
+                {ins.status === "Draft" && <Button variant="secondary" onClick={() => runInstrumentCheck(ins)}>
                   <ClipboardCheck size={15} />
                   完成权益检查
-                </Button>
+                </Button>}
                 {canEditInstrument(state, ins.id) && (ins.status === "Draft" || state.offerings.some(item => item.instrumentId === ins.id && !item.confirmed)) && <Button variant="secondary" onClick={() => setDrawer({ type: "instrument-create", id: ins.id })}>修正当前权益草稿</Button>}
                 {state.offerings.some(item => item.instrumentId === ins.id && item.confirmed) && <p className="body-copy">该权益版本已被已确认发行方案引用，不能原地修改法律条款。</p>}
               </Section>
@@ -6606,7 +6599,7 @@ function CreateInstrument({
   preferredAssetId?: string;
   existing?: Instrument;
 }) {
-  const available = state.assets.filter((a) => a.id === existing?.assetId || !state.instruments.some((i) => i.assetId === a.id));
+  const available = state.assets.filter((a) => a.id === existing?.assetId || (a.status === "Ready" && !state.instruments.some((i) => i.assetId === a.id)));
   const [newInstrumentId] = useState(() => existing?.id || `INS-${crypto.randomUUID()}-V1`);
   const [assetId, setAssetId] = useState(existing?.assetId || available.find((item) => item.id === preferredAssetId)?.id || available[0]?.id || "");
   const selectedAsset = available.find((asset) => asset.id === assetId);

@@ -33,9 +33,10 @@
 | `netRentCheckedAt` | 净租核验时间 | ISO 时间 | 有净租时应记录 | 否 | 服务端审计 |
 | `termsSchemaVersion` | 权益结构版本 | 整数 | V1.1 新结构为 `2` | 否 | Instrument |
 | `type` | 权益类型 | `股权/债权/收益参与权` | 只能三选一 | 草稿可变 | 企业选择 |
-| `totalRights` | 法律权益总量 | 正整数 | 与 Token 数精确整除 | 修改需重核 | 权益文件 |
-| `tokenCap` | Token 总量 | 正整数 | 与总权益精确整除 | 修改需重核 | 发行结构 |
-| `legalUnitsPerToken` | 每 Token 法律单位 | 正整数 | 必须等于总量/Token 数 | 否 | 数值映射 |
+| `totalRights` | 当前权益映射总量 | 股权为股份数、债权为 USDT 名义本金、收益参与权新版为百分比数值 | 新 Issuer 草稿从 `shareCount`、`principal` 或 `participationRate` 派生，不再独立录入；旧映射版本保留原义 | 修改需重核 | 权益文件与类型专属字段 |
+| `tokenCap` | Token 总量 | 正整数 | 股权、债权与权益量精确整除；新版收益参与比例按小数精度精确映射 | 修改需重核 | 发行结构 |
+| `mappingSchemaVersion` | Token 映射口径版本 | `2` 或 `3` | 历史 `2` 保持原单位；新版收益参与比例使用 `3`，不得静默重写已确认快照 | 否 | Issuer Mock 映射 |
+| `legalUnitsPerToken` | 每 Token 法律权益 | 股权为股数、债权为 USDT 本金、收益参与权新版为百分比 | 必须与总量及 Token 数精确对应；新版收益参与比例最多 8 位小数，合计不得因舍入失真 | 否 | 数值映射 |
 | `mappingBasisFileId` | 映射依据文件 ID | 字符串 | 必须是可引用核心协议 | 否 | 文件快照 |
 | `mappingBasisFileVersion` | 映射依据版本 | 正整数 | 必须匹配当前文件版本 | 否 | 文件快照 |
 | `mappingConfirmedAt` | 映射确认时间 | ISO 时间 | 企业确认后生成 | 否 | 审计 |
@@ -52,7 +53,7 @@
 | 股权 | `exitArrangement`、`termArrangement`、`maturityDate` | 退出安排和固定/无固定期限 |
 | 债权 | `debtor`、`principal`、`annualRate` | 债务人、投资者名义本金、合同固定年利率 |
 | 债权 | `interestMethod`、`frequency`、`repayment` | `Actual/365 Fixed`、每月付息、到期一次还本金 |
-| 收益参与权 | `revenueSource`、`distributableBasis`、`participationRate` | 收益来源、可分配口径、参与比例 |
+| 收益参与权 | `revenueSource`、`distributableBasis`、`participationRate` | 收益来源、可分配口径、参与比例；新版 `participationRate` 是 Token 映射总比例的唯一输入来源，旧版本保持原单位解释 |
 
 ## 3. Offering 与投后字段
 

@@ -452,7 +452,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     asset?.subtype === DIRECT_EQUITY_SUBTYPE && (!offering.equity || equityAssetMissing(asset, state.company, state.sandboxClock).length) ? "直接普通股股本与名册依据未通过复核" : "",
     ...equityOfferingMissing(state, offering),
     instrument?.status !== "Ready" ? "Instrument 未 Ready" : "",
-    offering.disclosureSchemaVersion === 2 && instrument && (instrument.termsSchemaVersion !== 2 || instrument.mappingSchemaVersion !== 2 || !instrument.spvMode || v11InstrumentMissing(instrument, asset).length) ? "新版 Instrument 条款、映射或 SPV 证明未通过复核" : "",
+    offering.disclosureSchemaVersion === 2 && instrument && (instrument.termsSchemaVersion !== 2 || (instrument.mappingSchemaVersion !== 2 && !(instrument.type === "收益参与权" && instrument.mappingSchemaVersion === 3)) || !instrument.spvMode || v11InstrumentMissing(instrument, asset).length) ? "新版 Instrument 条款、映射或 SPV 证明未通过复核" : "",
     instrument?.type === "债权" && instrument.terms?.interestMethod !== ACTUAL_365_FIXED ? "债权计息方式须为 Actual/365 Fixed" : "",
     !project || project.assetId !== asset?.id || project.instrumentId !== instrument?.id || project.instrumentVersion !== instrument?.version ? "Project 关联或版本冲突" : "",
     project?.status !== "Ready" ? "Project 未 Ready" : "",

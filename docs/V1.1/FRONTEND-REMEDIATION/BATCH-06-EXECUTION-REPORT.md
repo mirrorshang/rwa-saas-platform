@@ -10,19 +10,21 @@
 | 问题 | 状态与证据 |
 |---|---|
 | V11-012 | 部分实现：资产资料检查仅在 Draft 显示；Ready 且无权益结构时引导配置；权益 Draft 时引导继续完善且不显示新建 Offering；权益 Ready 且资产 Ready 时显示新建 Offering；真实 Offering 存在时才显示关联发行。新建权益结构的资产列表仅包含 Ready Asset，保留已有草稿编辑。尚待浏览器状态流转验收。 |
-| V11-017 | 未实施。类型专属权益量、收益参与比例精度和跨端映射需要统一修改及历史快照回归。 |
+| V11-017 | 部分实现：Issuer 新草稿从股份数量、投资者 USDT 本金或收益参与比例派生权益总量，移除重复输入；新版收益参与比例采用最多 8 位小数的精确映射，原 `mappingSchemaVersion: 2` 快照语义不改；披露 DTO 输出百分比映射与每 Token 比例。Website Issuer Workspace、V/M 页面实测与历史发布回归尚未完成。 |
 | V11-018 | 未实施。多图排序、首图封面及确认发行时的历史图片快照仍待开发。 |
 | V11-019 | 未实施。当前 Issuer Mock Asset 仅有 Draft/Ready 和版本号，保存时可替换当前记录，确认发行引用后直接禁止编辑；尚不满足批准的新 AssetVersion、Preparing 与删除保护全流程。不得把当前版本号视为完整版本历史。 |
 | V11-020 | 部分实现：权益详情用真实关联 Offering 显示历史发行与版本记录，未有关联时不显示误导性历史冻结提示；区分已确认快照与缺少快照的旧记录，完成权益检查仅在 Draft 显示。逐期权益容量、共享容量账本、操作布局及 Active 后续发行尚未实现。 |
 
 ## 变更文件
 
-- `apps/issuer/src/App.tsx`、`issuerPage.test.mjs`：阶段入口、关联业务、版本记录、检查按钮及页面流程断言。
-- 本报告及夜间汇总。
+- `apps/issuer/src/App.tsx`、`data.ts`、`v11Instrument.ts`、`issuerModule01.ts`、`v11PublishedDisclosure.ts`：阶段入口、类型专属映射、披露、版本记录与检查按钮。
+- `issuerPage.fixture.mjs`、`issuerPage.test.mjs`、`v11Instrument.test.mjs`、`v11Disclosure.test.mjs`：页面与映射回归。
+- `docs/PRODUCT/V1.1-PRD-DELTA.md`、`docs/V1.1/S08/engineering/DATA-DICTIONARY.md`、本报告及夜间汇总。
 
 ## 验证与风险
 
-- `git diff --check` PASS；`v11Instrument.test.mjs` 8/8 PASS（既有映射规则回归）。
+- `git diff --check` PASS；映射改动后相关权益、披露与发行模块 Node 测试 23/23 PASS。
 - 首次 [Issuer Run 27](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48691578731) 157/158，失败为页面流程测试仍查找旧按钮文案；已更新测试中的两处资产入口和两处 Offering 入口，并新增 Ready 后不显示资料检查的断言，待复验。首次失败不作为通过证据。
-- TypeScript、Lint、Build、完整 CI、浏览器流程、Console、截图、跨端展示与人工验收均 NOT VERIFIED；独立工作树未安装依赖，截图路径：无。
+- [Issuer Run 28](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48691925159) 对入口与版本提示检查通过：自动测试、TypeScript、Build PASS。后续权益映射改动尚未提交 CI，不能沿用 Run 28 作为最终门禁。
+- Lint、映射改动后 TypeScript/Build/完整 CI、浏览器流程、Console、截图、跨端展示与人工验收均 NOT VERIFIED；独立工作树未安装依赖，截图路径：无。
 - 本批状态 PARTIAL。V11-017/018/019/020 尚不满足完整验收，不得作为 Batch 07 的已通过依赖；台账保持待统一整改。

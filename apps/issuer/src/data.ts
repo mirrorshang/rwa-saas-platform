@@ -71,7 +71,7 @@ export interface Instrument {
   missing?: string[];
   termsSchemaVersion?: 2;
   /** New draft writes use a confirmed numeric mapping; absent on frozen historical records. */
-  mappingSchemaVersion?: 2;
+  mappingSchemaVersion?: 2 | 3;
   legalUnitsPerToken?: number;
   mappingBasisFileId?: string;
   mappingBasisFileVersion?: number;

@@ -40,6 +40,15 @@ test("公开 DTO 只含授权字段与文件，且冻结后不随原对象变化
     offeringTerms: { name: "住宅发行", round: "第 1 期", tokens: 100, price: 100, minimum: 100, start: "2026-12-01", end: "2027-01-01", summary: "风险自负", riskDisclosure: "空置风险" }, returnDisclosure: { kind: "未提供" },
   } };
   const dto = buildPublishedOfferingDisclosure(publication);
+  const percentagePublication = structuredClone(publication);
+  percentagePublication.confirmedOffering.instrument = {
+    ...percentagePublication.confirmedOffering.instrument,
+    mappingSchemaVersion: 3, totalRights: 50, tokenCap: 1000, legalUnitsPerToken: 0.05,
+    terms: { ...instrument.terms, tokenLegalMapping: "每 Token 对应 0.05% 收益参与比例" },
+  };
+  const percentageDto = buildPublishedOfferingDisclosure(percentagePublication);
+  assert.equal(percentageDto.right.tokenMapping, "每 Token 对应 0.05% 收益参与比例");
+  assert.equal(percentageDto.right.legalUnitsPerToken, 0.05);
   const debtPublication = structuredClone(publication);
   debtPublication.confirmedOffering.instrument.type = "债权";
   debtPublication.confirmedOffering.instrument.terms = { ...instrument.terms, principal: "100", annualRate: "12", interestMethod: "Actual/365 Fixed", frequency: "每月付息", repayment: "到期一次还本金", debtor: "底层债务人", tokenLegalMapping: "每 Token 对应 1 U 投资者名义债权" };

@@ -138,7 +138,7 @@ test("正式应用按钮可创建住宅和债权并走到各自发行准备", as
     assert.equal(document.querySelector('.mapping-confirmation input[type="checkbox"]').checked, false, '修改数量应使映射确认失效');
     await clickButton("保存权益草稿");
     assert.equal(readState().instruments.length, 0, "不可整除不得保存权益");
-    assert.match(document.body.textContent, /权益总量必须能被 Token 份数精确整除/);
+    assert.match(document.body.textContent, /收益参与比例须在 8 位小数精度内与 Token 份数精确映射/);
     await setField("Token 最大份数", "25000");
     await confirmMappingAndSpv();
     await clickButton("保存权益草稿");

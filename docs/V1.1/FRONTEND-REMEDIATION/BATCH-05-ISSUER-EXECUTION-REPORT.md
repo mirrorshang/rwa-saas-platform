@@ -23,6 +23,7 @@
 ## 验证与验收边界
 
 - 针对性 Node 测试 10/10 PASS；本地 Issuer 全套 162/164 PASS。另两项页面测试因工作树缺少 `jsdom` 在加载阶段失败，不能记为代码失败或测试通过。本地未安装依赖。
-- `git diff --check` PASS。TypeScript、Production Build、含 `jsdom` 页面测试和远端 CI：待提交后核验。
+- `git diff --check` PASS。[Issuer CI Run 40](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48700858685)：164/164 测试、TypeScript、Production Build PASS。首次 CI 因页面测试仍使用旧字段名失败；已更新测试并复验通过。
 - Issuer 浏览器流程、Console、截图、产品负责人手工验收：NOT VERIFIED。截图路径：无。
 - V/M、Website 页面适配与人工验收：按用户最新范围延后；不能将本批 Issuer 检查解释为跨端通过。PR 保持 Draft/Open/Unmerged，不关闭问题台账。
+- 独立提交 `385fa910`、`1d941a73`；Draft [PR #45](https://github.com/mirrorshang/rwa-saas-platform/pull/45)，Base 为 Batch 04 最新分支。

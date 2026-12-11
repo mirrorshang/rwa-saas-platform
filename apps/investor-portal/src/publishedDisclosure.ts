@@ -52,6 +52,12 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
         throw new Error('直接普通股披露的股份、股本或资金归属无效');
     }
     if (!Array.isArray(asset.facts) || !Array.isArray(right.terms) || !Array.isArray(dto.documents) || !Array.isArray(dto.risks)) throw new Error('披露字段列表无效');
+    if (asset.images !== undefined && (!Array.isArray(asset.images) || asset.subtype !== '住宅物业' && asset.images.length > 0)) throw new Error('房产图片列表无效');
+    const assetImages = (asset.images || []).map((item: unknown) => {
+      const row = object(item);
+      if (!row || typeof row.src !== 'string' || !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(row.src)) throw new Error('房产图片格式无效');
+      return row.src;
+    });
     const facts: [string,string][] = asset.facts.map((item: unknown) => { const row = object(item); if (!row) throw new Error('资产公开字段无效'); return [requiredText(row, 'label'), requiredText(row, 'value')]; });
     if (asset.subtype === '住宅物业') for (const [keys, label] of [[['netRentAmount', 'netRentCny'], '核实净租金'], [['netRentPeriod'], '净租金核算期间'], [['netRentCheckedAt'], '净租金核对日期']] as const)
       if (!asset.facts.some((item: unknown) => keys.some(key => object(item)?.key === key))) facts.push([label, '未提供']);
@@ -93,7 +99,8 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
       title: requiredText(offering, 'name'), category: category(requiredText(asset, 'subtype')), place: optionalText(asset.location) || '地区待披露',
       right: type, status: '即将开放', priceCents: unitPrice, minimumCents: minimum, maxUnits: 0,
       supplyUnits: offering.totalUnits as number, listing: approvedListing ? 'active' : 'pending',
-      image: requiredText(asset, 'subtype') === '单笔企业借款债权' ? images.debt : images.residence,
+      image: assetImages[0] || (requiredText(asset, 'subtype') === '单笔企业借款债权' ? images.debt : images.residence),
+      assetImages,
       yieldLine: returnLine, summary: optionalText(offering.summary) || '以获准公开的发行文件为准',
       features: [['资产类别', requiredText(asset, 'subtype')], ['所在地区', optionalText(asset.location) || '待披露'], ...facts],
       terms: normalizedTerms, documents,

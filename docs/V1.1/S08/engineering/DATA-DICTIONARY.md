@@ -22,6 +22,8 @@
 | 对象/字段 | 含义 | 类型/单位 | 必填与校验 | 可编辑 | 来源 |
 |---|---|---|---|---|---|
 | `assetSchemaVersion` | 资产结构版本 | 整数 | 新建 V1.1 为 `2` | 否，版本化 | Asset |
+| `Asset.images[]` | 住宅展示图片，数组顺序即展示顺序，首图为封面 | `{id,name,dataUrl}[]`（仅前端 Mock） | 仅 JPG/PNG/WebP；可为空；与法律文件分开，确认时随 Asset 固定快照 | 草稿可排序/移除 | Issuer 住宅资产表单 |
+| `PublishedOfferingDisclosure.asset.images[]` | 已确认住宅图片公开快照 | `{src}[]` | 只取确认时的 Asset 顺序；非住宅为空；V/M 校验图片数据 URL | 否 | Publication 固定 DTO |
 | `publicFields` | 获准公开的资产字段白名单 | 字符串数组 | 只能引用有值且获授权字段 | 是，生成新版本 | 企业逐项授权 |
 | `assetVersion` | 资产事实版本 | 整数 | 发布时固定 | 草稿可编辑 | AssetVersion |
 | `moneySchemaVersion` | USDT 金额结构版本 | 整数 | V1.1 新金额为 `1`；金额单位统一 USDT | 否 | 资产模板 |

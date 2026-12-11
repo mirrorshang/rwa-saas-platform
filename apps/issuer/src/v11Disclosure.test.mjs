@@ -1,9 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { v11DisclosureIssues } from "./v11Disclosure.ts";
-import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11PublishedDisclosure.ts";
+import { buildPublishedOfferingDisclosure, publicAssetFacts, publicAssetImages } from "./v11PublishedDisclosure.ts";
 import { emptyState } from "./data.ts";
 import { ensureProjects, confirmIssuerOffering } from "./issuerModule01.ts";
+
+test("住宅图片只从确认快照按顺序披露", () => {
+  const front = "data:image/png;base64,YQ==", room = "data:image/jpeg;base64,Yg==";
+  const asset = { subtype: "住宅物业", images: [{ id: "A", name: "front.png", dataUrl: front }, { id: "B", name: "room.jpg", dataUrl: room }] };
+  const snapshot = structuredClone(asset);
+  asset.images.reverse();
+  assert.deepEqual(publicAssetImages(snapshot), [{ src: front }, { src: room }]);
+  assert.deepEqual(publicAssetImages({ ...snapshot, subtype: "单笔企业借款债权" }), []);
+  assert.deepEqual(publicAssetImages({ ...snapshot, images: [{ id: "bad", name: "bad", dataUrl: "javascript:alert(1)" }] }), []);
+});
 
 const file = (id, source, visibility = "公开") => ({ id, name: `${source}.pdf`, category: source, status: "可引用", version: 1, visibility });
 const asset = { id: "AST", name: "住宅", category: "房地产", subtype: "住宅物业", version: 2, status: "Ready", location: "北京", details: { address: "公开地址", monthlyRentCny: 8000, owner: "内部权利人" }, publicFields: ["address"], files: [file("FA", "权属证明", "内部")] };

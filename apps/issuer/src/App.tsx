@@ -5145,6 +5145,12 @@ function DrawerPanel({
                   </p>
                 </Section>
               )}
+              {asset.subtype === "住宅物业" && <Section title="房产图片">
+                {asset.images?.length ? <div className="property-image-grid">{asset.images.map((item, index) => <figure key={item.id}>
+                  <img src={item.dataUrl} alt={`${asset.name}房产图片 ${index + 1}`} />
+                  <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>
+                </figure>)}</div> : <p className="body-copy">尚未添加房产图片；不影响资料检查。</p>}
+              </Section>}
               {asset.subtype === "单笔企业借款债权" && asset.details && (
                 <Section title="底层借款债权事实">
                   <div className="detail-grid">
@@ -6041,6 +6047,7 @@ function CreateAsset({
       Object.entries(existing?.details || {}).map(([key, value]) => [key, String(value)]),
     ) as Record<string, string>),
     files: existing?.files?.map((file) => ({ ...file })) || ([] as BusinessFile[]),
+    images: existing?.images?.map((item) => ({ ...item })) || ([] as NonNullable<Asset["images"]>),
     publicFields: existing?.publicFields || ([] as string[]),
   });
   const legacyResidential = existing?.subtype === "住宅物业" && (Object.keys(residentialMoneyFields) as (keyof typeof residentialMoneyFields)[])
@@ -6107,6 +6114,27 @@ function CreateAsset({
       files: [...current.files.filter((file) => file.category !== category), ...next],
     }));
   };
+  const addImages = async (list: FileList | null) => {
+    if (!list?.length) return;
+    const selected = Array.from(list);
+    if (selected.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type))) return toast("房产图片仅支持 JPG、PNG 或 WebP");
+    try {
+      const images = await Promise.all(selected.map(file => new Promise<NonNullable<Asset["images"]>[number]>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => typeof reader.result === "string" && /^data:image\/(?:jpeg|png|webp);base64,/.test(reader.result)
+          ? resolve({ id: crypto.randomUUID(), name: file.name, dataUrl: reader.result }) : reject(new Error("图片格式无效"));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      })));
+      setForm(current => ({ ...current, images: [...current.images, ...images] }));
+    } catch { toast("房产图片读取失败，请重新选择"); }
+  };
+  const moveImage = (from: number, to: number) => setForm(current => {
+    if (from < 0 || to < 0 || from >= current.images.length || to >= current.images.length || from === to) return current;
+    const images = [...current.images];
+    images.splice(to, 0, images.splice(from, 1)[0]);
+    return { ...current, images };
+  });
   const save = () => {
     if (legacyResidential) return toast("历史非 USDT 资产保留原币金额；请勿将旧金额直接改写为 USDT");
     if (!form.name || !form.location) return toast("请至少填写资产名称和所在地后保存草稿");
@@ -6135,6 +6163,7 @@ function CreateAsset({
       assetSchemaVersion: 2,
       moneySchemaVersion: form.subtype === "住宅物业" ? 2 : undefined,
       files: form.files,
+      images: form.images.map(item => ({ ...item })),
       version: existing ? (existing.version || 1) + 1 : 1,
     };
     a.missing = assetMissing(a, state);
@@ -6404,7 +6433,15 @@ function CreateAsset({
           {upload("房产权属证明", "权属证明")}
           {upload("第三方估值依据", "估值依据")}
           {upload("租赁合同", "租赁合同")}
-          {upload("房产图片", "房产图片", false)}
+          <div className="field file-upload-field"><span>房产图片（可选，首图为封面）</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={event => { void addImages(event.target.files); event.target.value = ""; }} />
+            <small>图片属于资产展示资料，与权属、估值及租赁文件分开管理。拖动或使用排序按钮调整顺序。</small>
+            {form.images.length > 0 && <div className="property-image-grid">{form.images.map((item, index) => <figure key={item.id} draggable onDragStart={event => event.dataTransfer.setData("text/plain", item.id)} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); moveImage(form.images.findIndex(image => image.id === event.dataTransfer.getData("text/plain")), index); }}>
+              <img src={item.dataUrl} alt={`房产图片 ${index + 1}`} />
+              <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>
+              <div className="property-image-actions"><button type="button" disabled={index === 0} onClick={() => moveImage(index, index - 1)}>上移</button><button type="button" disabled={index === form.images.length - 1} onClick={() => moveImage(index, index + 1)}>下移</button><button type="button" onClick={() => setForm(current => ({ ...current, images: current.images.filter(image => image.id !== item.id) }))}>移除</button></div>
+            </figure>)}</div>}
+          </div>
         </>
       )}
       {debt && (

@@ -18,6 +18,20 @@ const dto = () => ({
 });
 const images = { residence: 'residence.svg', debt: 'debt.svg' };
 
+test('住宅确认图片的首图用于 V/M 封面，详情保留顺序，非法来源拒绝', () => {
+  const item = dto();
+  const front = 'data:image/png;base64,YQ==', room = 'data:image/webp;base64,Yg==';
+  item.channels.mListingApproved = true;
+  item.asset.images = [{ src: front }, { src: room }];
+  const [offering] = loadPublishedDisclosures([item], images, ['test-issuer--OFF-1']);
+  assert.equal(offering.image, front);
+  assert.deepEqual(offering.assetImages, [front, room]);
+  assert.equal(visibleOfferings([offering], { kind: 'v', issuerSlug: 'test-issuer' }).length, 1);
+  assert.equal(visibleOfferings([offering], { kind: 'm' }).length, 1);
+  assert.throws(() => loadPublishedDisclosures([{ ...item, asset: { ...item.asset, images: [{ src: 'javascript:alert(1)' }] } }], images), /房产图片格式/);
+  assert.throws(() => loadPublishedDisclosures([{ ...item, asset: { ...item.asset, subtype: '写字楼' } }], images), /房产图片列表/);
+});
+
 test('direct equity disclosure preserves shares and transaction while hiding seller identity', () => {
   const item = dto();
   item.asset.subtype = '非上市企业普通股权';

@@ -171,3 +171,17 @@ RefundIntent 是一笔业务退款，RefundObservation 按交易尝试一对多�
 ## Issuer 独立收尾显示字段
 
 `issuerWalletQr(address)` 仅接受 EVM 形状地址，UI 还须验证钱包状态与 OP Mainnet 网络；二维码只编码地址，标识 Sandbox，不携带私钥、签名或付款金额。`holderRightsHistory` 为只读投影，按 Offering 固定 Instrument 版本、Allocation、Holder、确认转让 Token 事件及已付债权本金清偿证据校验前后数量；缺证据返回待核实原因，不持久化第二套权益账。
+
+## 2026-12-12 标准验收 Sandbox 字段（非生产契约替代）
+
+| 字段 | 语义及边界 |
+|---|---|
+| `AppState.sandboxWalletLedger` | 可选，仅`environment=Sandbox`；`asOf`及独立transactions事实，不能从付款匹配推钱包余额。 |
+| `transactions` | walletId、direction、type、amountMinor（USDT 10^-6整数）、from/to、txHash、logIndex、at、sourceRef、状态；类型为external_transfer / subscription_proceeds_auto_receipt / general_transfer。 |
+| `AppState.sandboxEscrowBalances` | 可选，asOf+paymentId/amountMinor/sourceRef的明确托管状态快照；UI不现场拿托管付款减到账估余额。 |
+| `OfferingSnapshot.walletType/networkId/walletSnapshotVersion` | 新确认可选字段，与原walletId/address、confirmedAt一起固定；旧快照缺字段显示未记录，不迁移伪造。 |
+| `FundsEvidence.environment/paymentLogIndex/observedBlock/confirmations/syncStatus` | 可选观察元数据；Sandbox明确标记；缺源不推断生产确认。 |
+| `FundsEvidence.deliveryConfirmedAt` | 原交付最终确认时点；后续名册清偿只能在有有效登记≤交付<清偿的时点依据时保留历史到账。 |
+| `RefundEvidence.failureReason` | 可选平台失败原因；缺源展示待平台核查；不授权Issuer重试。 |
+
+`receivedAmountMinor`还须等于实际配售Token数量×本期固定单价，且Mint和USDT Transfer同交易最终确认。标准数据为独立tenant `issuer-v11-acceptance`，不改旧tenant或冻结历史。生产事件幂等、余额服务、历史登记验证仍须独立工程Gate。

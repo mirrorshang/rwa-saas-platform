@@ -2,13 +2,13 @@
 
 日期：2026-12-12（UTC+8）。范围：PR #52 后的 Issuer 定向前端候选，不重新全范围审计。
 
-**结论：目前不能判定当前 Issuer 全部已批准产品方案已经完整落实并可恢复最终人工验收。** 本轮补齐主要代码、Mock 数据和自动门禁，但要求的浏览器专项、原 PARTIAL 补测、真实 CSV 下载、1280/1440 UI 与 Console 均被当前会话内置浏览器不可用阻断；V11-034 易读性仍待定向核对。正式产品/手册文档回填最初被自动审批阻断，经用户明确批准按候选附录更新后已完成同步，保留冻结版本及历史原文。不能以自动化通过替代浏览器结果，也不将生产服务或暂缓模块混入当前前端缺口。
+**结论：目前不能判定当前 Issuer 全部已批准产品方案已经完整落实并可恢复最终人工验收。** 本轮补齐主要代码、Mock 数据和自动门禁，但要求的浏览器专项、原 PARTIAL 补测、真实 CSV 下载、1280/1440 UI 与 Console 均被当前会话内置浏览器不可用阻断；日期和检查文案已补齐，页面易读性仍待定向核对。正式产品/手册文档回填最初被自动审批阻断，经用户明确批准按候选附录更新后已完成同步，保留冻结版本及历史原文。不能以自动化通过替代浏览器结果，也不将生产服务或暂缓模块混入当前前端缺口。
 
 ## A. 基线、修改及结果
 
 - 正式 main 经 GitHub REST 核实：`c4ba267babda5744ff4ad04df517579e78252291`，未修改。
 - PR #52 经核实 Draft/Open/未合并，HEAD `6c618de0271f83df9d7c51a10efb6aae95fba24e`；新分支从该提交建立，不修改其历史分支。
-- 当前代码提交：`26f993525e64d0e7588f012ae46da3d9677a11de`。
+- 当前代码提交：`65f771f71888afbc86fc9be6607fe8cce3c04295`。
 - 新分支：`codex/v11-issuer-final-closure`；[Draft PR #53](https://github.com/mirrorshang/rwa-saas-platform/pull/53)，base 为 `codex/v11-issuer-browser-acceptance`。不合并、不转 Ready。
 - 原工作区和其他账户数据保留；历史 PR52 报告未改，累计结果仍引用[原全范围报告](ISSUER-FULL-BROWSER-ACCEPTANCE-REPORT.md)。
 
@@ -16,7 +16,7 @@
 |---|---|---|---|
 | 008/048最小项 | 工作台 U 和把付款匹配称到账；资金DEC | App.tsx 使用原资金摘要，改最终托管匹配金额、USDT；图表去重；不开发完整报表 | 资金基准测试PASS；浏览器BLOCKED；048完整专项DEFERRED |
 | 033 | 固定方案和股权字段不全；当前股权PRD | App.tsx 从 offeringTerms/资产/权益/项目固定快照回显；新股/老股、授权、出售方来源、持股、网络、地址、类型、版本、确认时间及文件；data.ts/issuerModule01.ts 新快照固定walletStatus | 类型/构建PASS；浏览器BLOCKED；历史缺值明确未记录，不覆盖旧快照 |
-| 034 | ISO及工程词；用户化表达/UTC+8 | issuerPresentation.ts统一时间；本轮订单、资金、持有人历史及Record Date固定时间接入；生命周期中文状态与说明 | 日期边界测试PASS；浏览器BLOCKED；部分检查来源仍保留 Asset/Instrument/Ready 等词，完整易读性尚未收口 |
+| 034 | ISO及工程词；用户化表达/UTC+8 | issuerPresentation.ts统一时间；本轮订单、资金、持有人历史及Record Date固定时间接入；生命周期中文状态与说明 | 日期边界测试PASS；浏览器BLOCKED；检查区工程词已转换中文业务表达，完整易读性尚待浏览器核对 |
 | 038 | 原bool检查和不完整状态；永久台账七状态/四态 | issuerOfferingLaunch.ts四态；offeringLifecycle.ts统一状态/暂停/截止/结束/结算/完成/安全撤回；OfferingLifecycleActions.tsx操作确认与留痕；issuerModule02.ts原任务重试/查询及发布前复核；issuerModule03.ts拒绝暂停/已结束新增订单 | 正反例与幂等、容量、快照、原任务测试PASS；13项浏览器专项均BLOCKED，不标完成验收 |
 | 039 | 异常授权无独立事实；仅Sandbox钱包范围 | sandboxWallet.ts原授权请求，失败不扣、Unknown不计成功并阻断新转出；SandboxWalletTransfer.tsx三种模拟响应和原请求查询 | 异常授权测试PASS；绑定/解绑/默认钱包及UI异常补测BLOCKED；真实签名NOT VERIFIED |
 | 041 | 异常订单笼统待付款；既有手册批准已完成订单导出 | fundsSummary.ts订单付款失败/Unknown/金额异常标签；App.tsx列表/筛选/详情独立阶段、差额及金额；按当前筛选导出已完成且有到账证据订单，不含个人资料 | 类型/原资金测试PASS；真实CSV下载与完整筛选组合BLOCKED |
@@ -39,7 +39,7 @@
 | 019 | 保留已有状态/版本/引用/删除函数与测试 | Restricted/Archived、删除允许/禁止及取消分支浏览器补测BLOCKED |
 | 020 | 保留已有权益生命周期/容量/历史实现与测试 | Suspended/Terminating/Terminated及操作权限浏览器补测BLOCKED |
 | 033 | 固定股权/钱包回显已修改 | 浏览器补测BLOCKED；历史缺源按未记录显示 |
-| 034 | 日期和相关说明已修改 | 工程词仍有遗留，用户化表达PARTIAL；页面核对BLOCKED |
+| 034 | 日期和相关说明已修改 | 检查区工程词及日期已修改；页面核对BLOCKED |
 | 036 | 原草稿删除确认及函数保护保留 | 确认/取消/下游引用真实点击补测BLOCKED |
 | 038 | 核心函数、界面及增量场景已实施，自动正反例PASS | 完整13项浏览器专项BLOCKED，不能宣称闭环验收 |
 | 039 | Sandbox余额/二维码原PASS保留；新增异常授权自动PASS | 绑定/解绑/默认/异常界面BLOCKED；真实服务独立NOT VERIFIED |
@@ -114,7 +114,7 @@
 |---|---|
 | 本地全量一次有效执行 | 206项：205PASS/1FAIL；失败为原任务测试使用残缺快照，新增复核触发缺源异常。此前只读沙箱导致Vite无法写缓存的运行中止，不计有效全量。 |
 | 失败修复后定向复测 | jointTestState / issuerModule02 / finalClosureScenarios 共19/19PASS；保留原幂等断言，改用合法前端业务生成测试夹具，缺源复核补阻断保护；没有再次重复本地全量。 |
-| 最终代码CI | [Issuer tests, typecheck and build：SUCCESS](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/48969916146)，对应完整代码SHA 26f993525e64d0e7588f012ae46da3d9677a11de；CI重新执行仓库全量test、TypeScript和Build。 |
+| 最终代码CI | [Issuer tests, typecheck and build：SUCCESS](https://github.com/mirrorshang/rwa-saas-platform/pull/53/checks)，对应完整代码SHA 65f771f71888afbc86fc9be6607fe8cce3c04295；CI重新执行仓库全量test、TypeScript和Build。 |
 | TypeScript / Build | 本地PASS；Build有现有500kB以上chunk提示，未扩展为打包重构。 |
 | Git diff check | PASS；最终提交与PR保持独立。 |
 | 数据一致性 | PASS：追加、容量、金额、原记录、加载恢复；不更改冻结Record Date。 |
@@ -134,4 +134,4 @@
 - 最新候选入口：[http://127.0.0.1:5193/issuer](http://127.0.0.1:5193/issuer)。服务使用该工作树；启动脚本注入`issuer-candidate-sha`meta，最终运行SHA随交付提交核验，完整最终文档提交另见PR最新HEAD和交付回复。
 - 登录：登录页“体验V1.1标准验收数据（Sandbox）”；已有账户可从演示助手切换。新模拟邮箱验证码246810，仅本地演示。
 - 增量恢复：标准账户→演示助手→添加最终收口场景。若需恢复原标准，使用既有“恢复演示场景”确认并保留当前账户备份，再显式追加；不清其他账户、旧工作区或V/M。
-- 未完成项：浏览器接入恢复后的本报告D全部定向操作、实际下载检查、视觉及Console；V11-034工程词收口。当前保留Draft候选，不扩大开发，尚不满足用户定义的最终收口停止条件。
+- 未完成项：浏览器接入恢复后的本报告D全部定向操作、实际下载检查、视觉及Console；V11-034页面可读性复验。当前保留Draft候选，不扩大开发，尚不满足用户定义的最终收口停止条件。

@@ -101,6 +101,9 @@ export interface OfferingSnapshot {
   project: Project;
   walletId: string;
   walletAddress: string;
+  walletType?: string;
+  networkId?: number;
+  walletSnapshotVersion?: number;
   disclosureFiles: BusinessFile[];
   reservedTokens: number;
   returnDisclosure?: ReturnDisclosure;
@@ -470,6 +473,9 @@ export interface Activity {
 }
 
 export interface AppState {
+  /** Explicit local Sandbox transfer facts, never a production balance source. */
+  sandboxWalletLedger?: import('./sandboxWallet.ts').SandboxWalletLedger;
+  sandboxEscrowBalances?: { asOf: string; lines: { paymentId: string; amountMinor: number; sourceRef: string }[] };
   company: null | {
     name: string;
     type: string;

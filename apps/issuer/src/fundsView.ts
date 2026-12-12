@@ -1,6 +1,11 @@
 import type { AppState, Payment } from "./data.ts";
 
 export interface FundsEvidence {
+  environment?: 'Sandbox';
+  paymentLogIndex?: number;
+  observedBlock?: number;
+  confirmations?: number;
+  syncStatus?: '已同步'|'延迟'|'异常'|'待核实';
   paymentIntentId: string;
   payerAddress?: string;
   escrowContract: string;
@@ -21,6 +26,7 @@ export interface FundsEvidence {
   releaseAmountMinor?: number;
   transferChainId?: number;
   deliveryFinal?: boolean;
+  deliveryConfirmedAt?: string;
   lastSyncedAt?: string;
 }
 
@@ -33,6 +39,7 @@ export interface RefundEvidence {
   attempts?: { number: number; txHash?: string; status: "submitted" | "unknown" | "failed" | "reverted" | "refunded"; at: string }[];
   lastUpdatedAt?: string;
   authorizationRef?: string;
+  failureReason?: string;
   status: "pending_authorization" | "submitted" | "unknown" | "failed" | "refunded";
   amountMinor: number;
   recipient?: string;
@@ -67,7 +74,14 @@ export function receiptView(state: AppState, payment: Payment) {
     && validHash(evidence.escrowTxHash) && evidence.chainId > 0 && evidence.escrowFinal
     && Number.isSafeInteger(evidence.escrowAmountMinor) && evidence.escrowAmountMinor > 0;
   const registered = !!holder && holder.registration === "登记有效" && !!holder.effectiveAt;
-  const received = escrowed && !duplicateTransfer && !!offering?.confirmationSnapshot && !!allocation && registered
+  const registrationAtDelivery = registered || (!!holder?.effectiveAt && holder.registration === '模拟已清偿'
+    && Number.isFinite(Date.parse(evidence?.deliveryConfirmedAt || ''))
+    && Date.parse(holder.effectiveAt) <= Date.parse(evidence!.deliveryConfirmedAt!)
+    && Date.parse(evidence!.deliveryConfirmedAt!) < Date.parse(holder.settledAt || ''));
+  const fixedPrice = offering?.confirmationSnapshot?.offeringTerms?.price ?? order?.quotedPrice
+    ?? (order && order.requested > 0 ? order.amount / order.requested : undefined);
+  const allocatedAmountMinor = allocation && fixedPrice !== undefined ? Math.round(allocation.quantity * fixedPrice * 1_000_000) : undefined;
+  const received = escrowed && !duplicateTransfer && !!offering?.confirmationSnapshot && !!allocation && registrationAtDelivery
     && !!evidence?.deliveryIntentId && validHash(evidence.deliveryTxHash)
     && evidence.deliveryTxHash === evidence.mintTxHash
     && validHash(evidence.mintTxHash)
@@ -82,6 +96,7 @@ export function receiptView(state: AppState, payment: Payment) {
     && Number.isSafeInteger(evidence.transferAmountMinor)
     && evidence.transferAmountMinor! > 0
     && evidence.transferAmountMinor === evidence.releaseAmountMinor
+    && evidence.transferAmountMinor === allocatedAmountMinor
     && evidence.transferAmountMinor! <= evidence.escrowAmountMinor;
   return {
     order, offering, holder, allocation, evidence,
@@ -89,7 +104,7 @@ export function receiptView(state: AppState, payment: Payment) {
     escrowStatus: escrowed ? "已托管（最终确认）" : "待核实",
     allocationStatus: allocation?.status || "待核实",
     registrationStatus: registered ? "登记有效" : holder?.registration || "待核实",
-    mintStatus: received ? "已最终确认" : "待核实",
+    mintStatus: received ? "已最终确认" : registered && !evidence?.deliveryIntentId ? '待交付' : "待核实",
     receiptStatus: received ? "企业实际到账" : "待核实",
     receivedAmountMinor: received ? evidence!.transferAmountMinor! : 0,
     lastSyncedAt: evidence?.lastSyncedAt || "未记录",

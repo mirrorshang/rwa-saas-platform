@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { testHostEnabled } from "./testHost";
 import { jointTestEnabled } from "./jointTestState";
-import { AppState, companyDemo } from "./data";
+import { AppState, companyDemo, emptyState } from "./data";
 import { refreshSandboxSale } from "./issuerModule02";
-import { activeDemoIssuer } from "./IssuerDemoAccess";
-import { clearJointDemoStorage } from "../../shared/demoReset";
+import { activeDemoIssuer, enterDemoIssuer } from "./IssuerDemoAccess";
+import { ACCEPTANCE_TENANT, acceptanceSandbox } from './acceptanceSandbox';
+import { cedarDemoState } from './cedarDemoState';
+import { ISSUER_STORAGE_KEY, serializeIssuerState } from './issuerModule01';
 
 type Props = {
   state: AppState;
@@ -92,17 +94,28 @@ export function QuickTestAssistant({ state, setState, toast }: Props) {
     setDate(date.toISOString().slice(0, 10));
   };
   const reset = () => {
-    if (!window.confirm('恢复当前演示场景？这会清除关联的 Issuer、V、M 演示操作记录。')) return;
-    clearJointDemoStorage(localStorage, sessionStorage);
     const issuer = activeDemoIssuer();
-    if (issuer) localStorage.removeItem(`rwa-v11-demo-issuer:${issuer}`);
-    localStorage.removeItem('rwa-issuer-state-v4');
-    location.reload();
+    if (!issuer) return toast('请先选择一个 Sandbox 演示账号');
+    if (!window.confirm(`恢复当前 Issuer Sandbox 场景（${issuer}）？仅替换本账号的企业及业务演示记录；不会清除其他账号、旧工作区或 V/M 数据。恢复前会保留当前完整备份。`)) return;
+    const raw = localStorage.getItem(ISSUER_STORAGE_KEY);
+    const backup = `rwa-v11-issuer-backup:${issuer}:${Date.now()}`;
+    try {
+      if (raw) localStorage.setItem(backup, raw);
+      const next = issuer === ACCEPTANCE_TENANT ? acceptanceSandbox() : issuer === 'cedar-demo' ? cedarDemoState() : structuredClone(emptyState);
+      const saved = serializeIssuerState(next);
+      localStorage.setItem(`rwa-v11-demo-issuer:${issuer}`, saved);
+      localStorage.setItem(ISSUER_STORAGE_KEY, saved);
+      if (next.sandboxClock) localStorage.setItem('rwa-v11-demo-business-date', next.sandboxClock);
+      else localStorage.removeItem('rwa-v11-demo-business-date');
+      sessionStorage.removeItem('rwa-issuer-detail-route');
+      location.href = '/issuer';
+    } catch { toast('恢复未完成；请检查浏览器存储空间。原始备份保留，不清除现有记录。'); }
   };
 
   return <div className="quick-test-assistant">
     {open && <section className="quick-test-panel" aria-label="演示助手">
-      <header><div><strong>演示助手</strong><small>{state.company?.name || '新企业'}</small></div><button type="button" onClick={() => setOpen(false)} aria-label="关闭">×</button></header>
+      <header><div><strong>Sandbox · 演示助手</strong><small>{state.company?.name || '新企业'}</small></div><button type="button" onClick={() => setOpen(false)} aria-label="关闭演示助手">×</button></header>
+      <div className="quick-test-section"><b>标准验收场景</b><p>仅为本地模拟；不产生真实支付、登记或链上操作。</p><button type="button" onClick={() => enterDemoIssuer(ACCEPTANCE_TENANT)}>切换 V1.1 标准验收数据</button></div>
       <div className="quick-test-section"><b>企业资料与审核</b><div className="quick-test-actions"><button type="button" onClick={fillCompany}>填充企业资料</button><button type="button" onClick={() => setKyb("审核中")}>审核中</button><button type="button" onClick={() => setKyb("待补件")}>待补件</button><button type="button" onClick={() => setKyb("已通过")}>KYB 通过</button></div></div>
       <div className="quick-test-section"><b>套餐</b><div className="quick-test-actions"><button type="button" onClick={() => { setState(current => ({ ...current, plan: "Free" })); toast("套餐已切换为 Free"); }}>Free</button><button type="button" onClick={() => { setState(current => ({ ...current, plan: "Standard", planEnd: "2027-11-13" })); toast("套餐已切换为 Standard"); }}>Standard</button></div></div>
       <div className="quick-test-section"><b>资料与钱包</b><div className="quick-test-actions"><button type="button" onClick={markFilesReady}>文件可引用</button><button type="button" onClick={verifyWallets}>钱包已验证</button></div></div>

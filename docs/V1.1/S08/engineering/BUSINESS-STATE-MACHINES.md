@@ -121,3 +121,11 @@ RefundObservation:
 - 链上事件监听和定时核验均为状态同步机制；链上成功但数据库失败只补同步，不重复 Mint/Release。
 - Unknown 必须查询原交易/意图；仅明确回滚且业务前置条件仍有效时才允许受控重试。
 - Issuer 管理员只读查看资金/退款状态；不领取、不划拨、不确认到账、不发起退款。
+
+## 2026-12-12 浏览器验收补充
+
+标准Sandbox普通转出为：输入→地址/6位精度/余额检查→预览→模拟MPC或所有者授权→本地独立流水；requestId幂等，仅影响当前钱包，不操作托管款或退款。它不表示生产签名、广播或Unknown恢复已实现。
+
+新到期演示经全部月息和本金支付、名册清偿、Token处置后完成，不以Burn反推法律义务完成。历史到账投影核对原交付确认时点，不因后续名册清偿而删除过去的最终Transfer。
+
+产品批准的Offering七主状态和暂停叠加规则保持不变。当前前端尚缺Settling/Completed及完整暂停/截止调整权限，六检查也未完成BLOCKED/UNKNOWN；详见[浏览器报告](../../FRONTEND-REMEDIATION/ISSUER-FULL-BROWSER-ACCEPTANCE-REPORT.md)。不得把现有bool预检查或Sandbox任务成功交接为完整状态机已实施。

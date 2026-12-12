@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "acceptance": "node scripts/start-acceptance.mjs",
     "dev": "vite",
     "build": "vite build",
     "test": "node --test src/*.test.mjs",

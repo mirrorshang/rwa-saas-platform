@@ -2144,6 +2144,7 @@ td:last-child {
   color: #7ec4bd;
 }
 .current-plan h2 {
+  color: #fff;
   font-size: 24px;
   margin-top: 4px;
 }
@@ -5463,7 +5464,6 @@ tbody tr:hover {
 
 .section-heading h3,
 .step-title h2,
-.current-plan h2,
 .plan h3 {
   color: #1d293d;
 }
@@ -6379,14 +6379,21 @@ td small {
 .asset-check-action { margin-top: 20px; }
 .drawer.inline .detail-hero { background: #232323; }
 
-.quick-test-assistant { position: fixed; right: 22px; bottom: 22px; z-index: 100; font-size: 13px; }
-.quick-test-panel { margin-left: auto; }
+.quick-test-assistant { position: fixed; left: 18px; bottom: 18px; z-index: 100; font-size: 13px; }
+.quick-test-panel { position: absolute; left: 244px; bottom: 0; }
+.sandbox-wallet-transaction { padding: 12px 0; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
+.sandbox-transfer .field { margin-bottom: 16px; }
+.file-box > .status { flex: 0 0 auto; align-self: center; }
+.fund-filter-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding: 0 18px 18px; }
+.fund-filter-grid label { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: #666; font-size: 12px; }
+.fund-filter-grid select, .fund-filter-grid input { width: 100%; min-width: 0; height: 38px; border: 1px solid #dedede; border-radius: 6px; background: #fff; padding: 8px; }
+@media (max-width: 1000px) { .fund-filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 620px) {
   .topbar .crumb { display: none; }
   .topbar-actions { gap: 4px; }
   .account-trigger { max-width: 140px; }
   .quick-test-assistant { position: static; margin: 0 16px 20px; text-align: right; }
-  .quick-test-panel { width: min(330px, 100%); text-align: left; }
+  .quick-test-panel { position: static; width: min(330px, 100%); text-align: left; }
 }
 .quick-test-toggle { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 11px 15px; color: #fff; background: #e84b19; box-shadow: 0 8px 24px rgba(30,30,30,.22); cursor: pointer; font-weight: 700; }
 .quick-test-panel { width: 330px; max-height: min(650px, calc(100vh - 110px)); overflow: auto; margin-bottom: 10px; padding: 15px; border: 1px solid #e5dfd9; border-radius: 12px; background: #fff; box-shadow: 0 16px 44px rgba(30,30,30,.18); }

@@ -2,7 +2,7 @@
 
 日期：2026-12-12（UTC+8）。范围：PR #52 后的 Issuer 定向前端候选，不重新全范围审计。
 
-**结论：目前不能判定当前 Issuer 全部已批准产品方案已经完整落实并可恢复最终人工验收。** 本轮补齐主要代码、Mock 数据和自动门禁，但要求的浏览器专项、原 PARTIAL 补测、真实 CSV 下载、1280/1440 UI 与 Console 均被当前会话内置浏览器不可用阻断；V11-034 易读性仍待定向核对。既有正式产品/手册文档回填另被自动审批阻断，已形成可审核候选附录。不能以自动化通过替代这些结果，也不将生产服务或暂缓模块混入当前前端缺口。
+**结论：目前不能判定当前 Issuer 全部已批准产品方案已经完整落实并可恢复最终人工验收。** 本轮补齐主要代码、Mock 数据和自动门禁，但要求的浏览器专项、原 PARTIAL 补测、真实 CSV 下载、1280/1440 UI 与 Console 均被当前会话内置浏览器不可用阻断；V11-034 易读性仍待定向核对。正式产品/手册文档回填最初被自动审批阻断，经用户明确批准按候选附录更新后已完成同步，保留冻结版本及历史原文。不能以自动化通过替代浏览器结果，也不将生产服务或暂缓模块混入当前前端缺口。
 
 ## A. 基线、修改及结果
 
@@ -120,13 +120,13 @@
 | 数据一致性 | PASS：追加、容量、金额、原记录、加载恢复；不更改冻结Record Date。 |
 | 浏览器实际操作 | BLOCKED：listTabs、createBrowserTab及getState均返回当前会话无Local browser access，browser清单为空；未占用用户Chrome或鼠标键盘。 |
 | CSV实际下载 / 截图 / UI1280与1440 / Console | BLOCKED，无本轮新实际证据。用户已批准保存位置D:\RWA-SAAS-Issuer-V11-Validation-Dependencies\final-closure-evidence；未伪造导出文件或截图。 |
-| 正式文档回填 | BLOCKED：自动审批认为可能涉及冻结/历史基线；现有原文保留，[产品同步候选附录](ISSUER-FINAL-CLOSURE-PRODUCT-ADDENDUM.md)可审核，永久台账已更新。 |
+| 正式文档回填 | PASS：最初自动审批因冻结/历史风险拒绝，经用户明确授权后按[同步附录](ISSUER-FINAL-CLOSURE-PRODUCT-ADDENDUM.md)更新当前PRD/Delta、流程、状态机、字典、手册及交接文档；冻结版本与历史原文保留，永久台账更新。 |
 | 产品负责人最终人工验收 | NOT VERIFIED，所有本次项目未关闭。 |
 | 暂缓及生产边界 | DEFERRED：Token/收益分配/报表完整专项、V/M、Website；NOT VERIFIED：真实后端/钱包/链上/登记/支付/退款。 |
 
 代码文件（28个）：App.tsx、data.ts、directEquity.ts、directEquity.test.mjs、issuerModule01.ts、issuerModule02.ts、issuerModule03.ts、issuerOfferingLaunch.ts、jointTestState.test.mjs、offeringLifecycle.ts、v11PublishedDisclosure.ts、QuickTestAssistant.tsx、SandboxWalletTransfer.tsx、sandboxWallet.ts、index.css、IssuerPortalDetail.tsx、OfferingLifecycleActions.tsx、conditionResults.test.mjs、finalClosureScenarios.ts、finalClosureScenarios.test.mjs、fundsSummary.ts、fundsSummary.test.mjs、holderExport.ts、holderExport.test.mjs、issuerPresentation.ts、offeringClosure.test.mjs、sandboxWalletAuthorization.test.mjs（以上在apps/issuer/src），及apps/issuer/scripts/start-acceptance.mjs。
 
-文档文件：本报告、产品同步候选附录、原永久台账docs/BUG-TRACKING/V1.1-MANUAL-TEST-ISSUE-REGISTER.md。没有改历史报告、冻结文档或V/M/Website。
+文档文件（11个）：本报告、产品同步候选附录、原永久台账docs/BUG-TRACKING/V1.1-MANUAL-TEST-ISSUE-REGISTER.md；docs/PRODUCT下V1.1-PRD-DELTA.md、V1.1-DIRECT-EQUITY-UI-READY-PRD.md、V1.1-FUNDS-AND-SETTLEMENT-UI-READY-PRD.md、V1.1-JOINT-BUSINESS-FLOW.md；docs/V1.1/S08/engineering下BUSINESS-STATE-MACHINES.md和DATA-DICTIONARY.md；docs/V1.1/S08/issuer/ISSUER-V1.1-USER-MANUAL.md；docs/V1.1/ISSUER-V1.1-ENGINEERING-HANDOFF.md。当前文档均以新增日期段同步，保留历史原文；没有改历史报告、冻结版本或V/M/Website。
 
 ### 实际入口与恢复
 
@@ -134,4 +134,4 @@
 - 最新候选入口：[http://127.0.0.1:5193/issuer](http://127.0.0.1:5193/issuer)。服务使用该工作树；启动脚本注入`issuer-candidate-sha`meta，最终运行SHA随交付提交核验，完整最终文档提交另见PR最新HEAD和交付回复。
 - 登录：登录页“体验V1.1标准验收数据（Sandbox）”；已有账户可从演示助手切换。新模拟邮箱验证码246810，仅本地演示。
 - 增量恢复：标准账户→演示助手→添加最终收口场景。若需恢复原标准，使用既有“恢复演示场景”确认并保留当前账户备份，再显式追加；不清其他账户、旧工作区或V/M。
-- 未完成项：浏览器接入恢复后的本报告D全部定向操作、实际下载检查、视觉及Console；V11-034工程词收口；批准后将候选附录回填现有当前文档。当前停止扩大开发，保留Draft候选，尚不满足用户定义的最终收口停止条件。
+- 未完成项：浏览器接入恢复后的本报告D全部定向操作、实际下载检查、视觉及Console；V11-034工程词收口。当前保留Draft候选，不扩大开发，尚不满足用户定义的最终收口停止条件。

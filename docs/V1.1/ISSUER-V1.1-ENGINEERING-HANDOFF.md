@@ -1,5 +1,15 @@
 # Issuer SaaS V1.1 工程师增量交接说明
 
+## 2026-12-12 当前定向候选交接（已授权同步）
+
+以[Draft PR #53](https://github.com/mirrorshang/rwa-saas-platform/pull/53)、[最终报告](FRONTEND-REMEDIATION/ISSUER-FINAL-CLOSURE-REPORT.md)及[同步附录](FRONTEND-REMEDIATION/ISSUER-FINAL-CLOSURE-PRODUCT-ADDENDUM.md)为最新候选入口；浏览器接入BLOCKED，尚未最终验收。以下历史交接原文保留。
+
+`offeringLifecycle.ts`统一七状态/受控操作，`issuerOfferingLaunch.ts`提供四态，`OfferingLifecycleActions.tsx`承接原因确认、原任务重试/查询及结算阻断。`directEquity.ts`仅取消当前recipient/collectionBasis必填guard，保留来源/授权/股本保护；`issuerModule01.ts`固定钱包状态且兼容容量释放持久化。
+
+`fundsSummary.ts`只读去重和UTC+8发生时点统计，`holderExport.ts`接当前权限筛选，`IssuerPortalDetail.tsx`接本企业发布快照/公开白名单，`finalClosureScenarios.ts`幂等追加；钱包异常授权在`sandboxWallet.ts`保留原请求，无真实签名。均由App.tsx接入，V/M及Website未改。
+
+未来服务端必须权威复核租户、权限、版本、当前条件、容量、状态和唯一任务，并原子保存审计。Unknown查询原Intent，不重复金融操作；同交易Mint/Transfer最终性、退款资格及去重不能信任浏览器。真实API、数据库、签名和链上服务不在本轮。
+
 > **后续资金规则更新（2026-12-11）：**本文件第 9 行原“老股款项的收款操作与出售方经济归属须分别建模”已被 [DEC-V1.1-FUNDS-20261211](../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md) 取代。新股/老股认购款均先进入 Offering 合约托管；有效登记后 Mint 与 USDT 自动转入 Offering 固定企业收款钱包在同一笔交易完成。平台只记录老股股份来源及转让授权，不配置出售方收款钱包、不管理企业对出售方的线下付款。
 
 ## 2026-12-10 普通股模块增量

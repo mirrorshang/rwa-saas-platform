@@ -57,6 +57,24 @@ test("duplicate transfer log is held for reconciliation instead of double counte
   assert.equal(receiptView(state, duplicate).receivedAmountMinor, 0);
 });
 
+test("a transfer that differs from actual allocation times frozen price cannot prove receipt", () => {
+  const { state, payment } = receiptFixture();
+  payment.fundsEvidence.transferAmountMinor = 1_000_000;
+  payment.fundsEvidence.releaseAmountMinor = 1_000_000;
+  assert.equal(receiptView(state,payment).receivedAmountMinor,0);
+});
+
+test("subsequent evidenced principal settlement preserves historical issuer receipt", () => {
+  const { state, payment } = receiptFixture();
+  const holder = state.holders.find(h => h.orderId === payment.orderId);
+  holder.registration = '模拟已清偿';
+  holder.settledAt = '2026-12-01T08:00:00Z';
+  payment.fundsEvidence.deliveryConfirmedAt = '2026-10-08T15:00:00Z';
+  assert.equal(receiptView(state,payment).receivedAmountMinor,120_000_000_000);
+  holder.settledAt = '2026-10-01T08:00:00Z';
+  assert.equal(receiptView(state,payment).receivedAmountMinor,0);
+});
+
 test("refund Unknown is not success and final transfer requires original reference", () => {
   const payment = { id: "PAY-1", orderId: "ORD-1", expected: 1, received: 1, status: "最终匹配", time: "now",
     fundsEvidence: { paymentIntentId: "INT-1", payerAddress: addr("a"), escrowContract: addr("b"), tokenAddress: addr("c"), chainId: 10, escrowTxHash: hash("1"), escrowFinal: true, escrowAmountMinor: 1_000_000 },

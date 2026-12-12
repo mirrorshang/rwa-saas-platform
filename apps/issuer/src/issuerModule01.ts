@@ -494,6 +494,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     issuer: state.company ? { legalName: state.company.name, jurisdiction: state.company.country, slug: state.portal.slug || undefined } : undefined,
     asset: structuredClone(asset!), instrument: structuredClone({ ...instrument!, templateDrafts: undefined }), project: structuredClone(project!),
     walletId: wallet!.id, walletAddress: wallet!.address,
+    walletType: wallet!.type, networkId: 10, walletSnapshotVersion: 1,
     disclosureFiles: structuredClone(offering.disclosureFiles || []), reservedTokens: offering.tokens,
     returnDisclosure: offering.returnDisclosure ? structuredClone(offering.returnDisclosure) : undefined,
     disclosureSchemaVersion: offering.disclosureSchemaVersion,

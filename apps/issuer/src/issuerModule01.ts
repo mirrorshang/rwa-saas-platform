@@ -253,11 +253,12 @@ export function validateIssuerState(state: AppState): string[] {
           terms.start !== offering.start || terms.end !== offering.end || terms.round !== offering.round)
         reasons.push(`${offering.id} 的确认快照或发行条款冲突`);
     }
-    if (offering.releasedCapacity !== undefined && (!offering.equity || !offering.confirmed
+    if (offering.releasedCapacity !== undefined && (!offering.confirmed
       || offering.status !== "已结束" || offering.subscriptionStatus !== "已结束"
       || !Number.isSafeInteger(offering.releasedCapacity) || offering.releasedCapacity < 0
       || offering.releasedCapacity > offering.tokens
-      || (equityCommittedUnits(state, offering) ?? Infinity) > offering.tokens - offering.releasedCapacity))
+      || (offering.equity ? (equityCommittedUnits(state, offering) ?? Infinity) : state.allocations.filter(a=>a.offeringId===offering.id).reduce((n,a)=>n+a.quantity,0)) > offering.tokens - offering.releasedCapacity
+      || (!offering.equity && offering.phase!=='Completed' && !offering.withdrawnAt)))
       reasons.push(`${offering.id} 的未售容量释放记录无效`);
   }
   for (const order of state.orders) if (!offeringIds.has(order.offeringId)) reasons.push(`${order.id} 的 Offering 不存在`);
@@ -494,7 +495,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     issuer: state.company ? { legalName: state.company.name, jurisdiction: state.company.country, slug: state.portal.slug || undefined } : undefined,
     asset: structuredClone(asset!), instrument: structuredClone({ ...instrument!, templateDrafts: undefined }), project: structuredClone(project!),
     walletId: wallet!.id, walletAddress: wallet!.address,
-    walletType: wallet!.type, networkId: 10, walletSnapshotVersion: 1,
+    walletType: wallet!.type, walletStatus: wallet!.status, networkId: 10, walletSnapshotVersion: 1,
     disclosureFiles: structuredClone(offering.disclosureFiles || []), reservedTokens: offering.tokens,
     returnDisclosure: offering.returnDisclosure ? structuredClone(offering.returnDisclosure) : undefined,
     disclosureSchemaVersion: offering.disclosureSchemaVersion,

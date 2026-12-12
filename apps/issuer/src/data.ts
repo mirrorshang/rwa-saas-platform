@@ -102,6 +102,7 @@ export interface OfferingSnapshot {
   walletId: string;
   walletAddress: string;
   walletType?: string;
+  walletStatus?: string;
   networkId?: number;
   walletSnapshotVersion?: number;
   disclosureFiles: BusinessFile[];
@@ -142,6 +143,12 @@ export type ReturnDisclosure =
     };
 
 export interface Offering {
+  phase?: 'Draft'|'Confirmed'|'Published'|'Active'|'Ended'|'Settling'|'Completed';
+  pause?: { source: 'issuer'|'system'; reason: string; at: string; resolvedAt?: string };
+  effectiveEnd?: string;
+  closedAt?: string;
+  withdrawnAt?: string;
+  lifecycleHistory?: { action: string; before: string; after: string; reason: string; actor: string; at: string }[];
   id: string;
   /** V1.1 direct ordinary share terms; absent for all historical offerings. */
   equity?: import("./directEquity.ts").EquityTerms;
@@ -177,6 +184,7 @@ export interface Offering {
 }
 
 export interface ReadinessGroup {
+  result?: 'PASS'|'PENDING'|'BLOCKED'|'UNKNOWN';
   key: number;
   title: string;
   passed: boolean;

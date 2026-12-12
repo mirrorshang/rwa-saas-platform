@@ -1,5 +1,18 @@
 # V1.1 业务状态机
 
+## 2026-12-12 当前Issuer Offering状态（产品负责人授权同步）
+
+```text
+Draft → Confirmed → Published → Active → Ended → Settling → Completed
+                               + 暂停叠加
+条件：PASS / PENDING / BLOCKED / UNKNOWN
+任务：已提交 / 执行中 / 已核验 / 失败 / Unknown
+```
+
+七主状态中文：草稿、已确认、已发布、认购中、已结束、结算中、已完成。Ready不是额外主状态。暂停不释放容量；系统风险暂停不能由企业解除。截止调整留原因、前后值、操作人、时间，另存有效截止；Ended禁新增认购及改时间。Settling核对原业务和退款，Unknown不可完成；安全撤回有在途任务或下游业务即阻断。Completed不代表资产履约结束。
+
+实现与验收见[最终报告](../../FRONTEND-REMEDIATION/ISSUER-FINAL-CLOSURE-REPORT.md)；旧记录由有效状态函数兼容计算，下方原状态描述保留作历史阅读，不作为新的Offering主状态定义。
+
 以下状态根据当前源码和已批准产品规则整理。未出现于代码或既有规则的状态不在本文件新增。
 
 ## 1. 资产、权益和 Offering

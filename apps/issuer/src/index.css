@@ -6416,3 +6416,17 @@ td small {
 .issuer-demo-login button { min-height: 44px; padding: 10px 14px; border: 0; border-radius: 10px; background: #181c24; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .issuer-demo-login button:hover { background: #343d4d; }
 .issuer-demo-login hr { width: 100%; border: 0; border-top: 1px solid #e5e7eb; }
+.portal-photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0; }
+.portal-photo-grid img { width:100%; aspect-ratio:8/5; object-fit:cover; border-radius:12px; }
+.portal-project-detail { overflow-wrap:anywhere; }
+.portal-project-detail h1 { font-size:30px; margin:24px 0 12px; }
+.portal-project-detail h2 { font-size:22px; margin:28px 0 14px; }
+.portal-project-detail p { line-height:1.7; margin:12px 0; }
+.portal-project-detail dl { padding:20px; background:#f8f9fa; border-radius:12px; }
+.portal-project-detail dt { color:#68717e; font-size:12px; }
+.portal-project-detail dd { margin:6px 0 14px; }
+.lifecycle-actions { padding:24px; border:1px solid #e4e7ec; border-radius:12px; margin:20px 0; overflow-wrap:anywhere; }
+.lifecycle-actions p { line-height:1.7; margin:10px 0; }
+.lifecycle-actions h3 { font-size:18px; margin:0 0 12px; }
+.lifecycle-actions .control-row { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; }
+@media(max-width:800px) { .portal-photo-grid { grid-template-columns:1fr; } }

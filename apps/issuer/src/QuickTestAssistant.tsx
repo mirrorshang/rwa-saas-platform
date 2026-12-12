@@ -6,6 +6,7 @@ import { refreshSandboxSale } from "./issuerModule02";
 import { activeDemoIssuer, enterDemoIssuer } from "./IssuerDemoAccess";
 import { ACCEPTANCE_TENANT, acceptanceSandbox } from './acceptanceSandbox';
 import { cedarDemoState } from './cedarDemoState';
+import { appendFinalClosureScenarios } from './finalClosureScenarios';
 import { ISSUER_STORAGE_KEY, serializeIssuerState } from './issuerModule01';
 
 type Props = {
@@ -115,7 +116,7 @@ export function QuickTestAssistant({ state, setState, toast }: Props) {
   return <div className="quick-test-assistant">
     {open && <section className="quick-test-panel" aria-label="演示助手">
       <header><div><strong>Sandbox · 演示助手</strong><small>{state.company?.name || '新企业'}</small></div><button type="button" onClick={() => setOpen(false)} aria-label="关闭演示助手">×</button></header>
-      <div className="quick-test-section"><b>标准验收场景</b><p>仅为本地模拟；不产生真实支付、登记或链上操作。</p><button type="button" onClick={() => enterDemoIssuer(ACCEPTANCE_TENANT)}>切换 V1.1 标准验收数据</button></div>
+      <div className="quick-test-section"><b>标准验收场景</b><p>仅为本地模拟；不产生真实支付、登记或链上操作。</p><button type="button" onClick={() => enterDemoIssuer(ACCEPTANCE_TENANT)}>切换 V1.1 标准验收数据</button><button type="button" onClick={() => { try { const next = appendFinalClosureScenarios(state); setState(next); toast(next === state ? '最终收口场景已存在，未重复添加' : '已增量添加最终收口场景，原记录保留'); } catch (error) { toast(error instanceof Error ? error.message : '添加未完成'); } }}>添加最终收口场景</button></div>
       <div className="quick-test-section"><b>企业资料与审核</b><div className="quick-test-actions"><button type="button" onClick={fillCompany}>填充企业资料</button><button type="button" onClick={() => setKyb("审核中")}>审核中</button><button type="button" onClick={() => setKyb("待补件")}>待补件</button><button type="button" onClick={() => setKyb("已通过")}>KYB 通过</button></div></div>
       <div className="quick-test-section"><b>套餐</b><div className="quick-test-actions"><button type="button" onClick={() => { setState(current => ({ ...current, plan: "Free" })); toast("套餐已切换为 Free"); }}>Free</button><button type="button" onClick={() => { setState(current => ({ ...current, plan: "Standard", planEnd: "2027-11-13" })); toast("套餐已切换为 Standard"); }}>Standard</button></div></div>
       <div className="quick-test-section"><b>资料与钱包</b><div className="quick-test-actions"><button type="button" onClick={markFilesReady}>文件可引用</button><button type="button" onClick={verifyWallets}>钱包已验证</button></div></div>

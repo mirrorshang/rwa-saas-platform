@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { AppState, Wallet } from './data';
-import { sandboxWalletBalance, transferSandboxWallet } from './sandboxWallet';
+import { sandboxWalletBalance, transferSandboxWallet, authorizeSandboxWallet, querySandboxWalletAuthorization } from './sandboxWallet';
 
 export function SandboxWalletTransfer({ state, wallet, setState }: { state: AppState; wallet: Wallet; setState: React.Dispatch<React.SetStateAction<AppState>> }) {
   const [recipient,setRecipient] = useState('');
@@ -8,6 +8,7 @@ export function SandboxWalletTransfer({ state, wallet, setState }: { state: AppS
   const [review,setReview] = useState(false);
   const [message,setMessage] = useState('');
   const [requestId,setRequestId] = useState('');
+  const [outcome,setOutcome] = useState<'success'|'failed'|'unknown'>('success');
   const balance = sandboxWalletBalance(state,wallet.id);
   const preview = () => {
     const id = `SBOUT-${crypto.randomUUID()}`;
@@ -24,11 +25,13 @@ export function SandboxWalletTransfer({ state, wallet, setState }: { state: AppS
     {review && <div className="card">
       <h4>确认 Sandbox 模拟转出</h4><p className="body-copy">{wallet.network} · USDT · {wallet.name}</p><p className="body-copy">目标：{recipient}</p><p>数量：{amount} USDT</p>
       <button className="btn secondary" onClick={() => setReview(false)}>返回修改</button>{' '}
+      <label className="field"><span>Sandbox 授权响应场景</span><select value={outcome} onChange={e=>setOutcome(e.target.value as typeof outcome)}><option value="success">授权成功</option><option value="failed">授权失败</option><option value="unknown">结果待核实</option></select></label>
       <button className="btn primary" onClick={() => {
-        setState(current => { const result = transferSandboxWallet(current,{walletId: wallet.id,recipient,amount,requestId,at: new Date().toISOString()}); queueMicrotask(() => setMessage(result.error || 'Sandbox 转出已模拟完成；未发生真实交易')); return result.state; });
+        setState(current => { const result = authorizeSandboxWallet(current,{walletId: wallet.id,recipient,amount,requestId,at: new Date().toISOString()},outcome); queueMicrotask(() => setMessage(result.error || (outcome==='success'?'Sandbox 转出已模拟完成；未发生真实交易':outcome==='failed'?'模拟授权失败；未扣款或广播':'原授权结果待核实；未计成功，请查询原请求'))); return result.state; });
         setReview(false);
       }}>{wallet.type.includes('MPC') ? '模拟 MPC 授权并转出' : '模拟所有者授权并转出'}</button>
     </div>}
     {message && <p role="status">{message}</p>}
+    {state.sandboxWalletLedger?.authorizations?.filter(a=>a.walletId===wallet.id).map(a=><div className="file-box" key={a.requestId}><span>{a.requestId} · {a.amount} USDT · {a.reason}</span>{a.status==='unknown'&&<button onClick={()=>{const r=querySandboxWalletAuthorization(state,a.requestId);setMessage(r.error||'已查询原授权请求：结果仍待核实，未重复扣款');}}>查询原授权请求</button>}</div>)}
   </div>;
 }

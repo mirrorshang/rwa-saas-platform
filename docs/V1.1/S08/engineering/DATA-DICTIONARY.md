@@ -1,5 +1,21 @@
 # V1.1 字段字典
 
+## 2026-12-12 当前Issuer增量（已授权同步）
+
+| 字段/投影 | 当前定义 |
+|---|---|
+| Offering.phase / effectiveOfferingPhase | 七主状态；旧记录兼容计算，列表/筛选/详情/操作共用。 |
+| Offering.pause | issuer/system、原因、时间和解除时间；Active叠加，不释放容量。 |
+| Offering.effectiveEnd / lifecycleHistory | 当前截止及变更原因、前后值、操作人、时间；不覆盖原end及快照。 |
+| ReadinessGroup.result | PASS/PENDING/BLOCKED/UNKNOWN；passed仅兼容旧记录。 |
+| confirmationSnapshot.walletStatus | 新快照固定验证状态；钱包类型、地址、网络、版本同样固定，历史缺值不回填。 |
+| equity.recipient / collectionBasis | 可选历史字段，当前不录入、不作必填guard；新股/老股均企业钱包。 |
+| fundsSummary | 原账去重的只读投影；UTC+8各事件时点，当前托管快照不回推历史。 |
+| holderExportRows | 当前筛选内脱敏引用、权益版本/独立单位、Token、历史/来源，不含姓名邮箱证件。 |
+| SandboxWalletLedger.authorizations | 原授权请求及响应；失败/Unknown不扣款，Unknown阻断新转出并查询原请求。 |
+
+完整语义见[同步附录](../../FRONTEND-REMEDIATION/ISSUER-FINAL-CLOSURE-PRODUCT-ADDENDUM.md)，不是已部署数据库结构；下方历史字段记录保留。
+
 ## 普通股增量字段（2026-12-10，候选）
 
 | 对象 | 字段 | 语义与约束 |

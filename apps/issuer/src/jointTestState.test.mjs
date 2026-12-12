@@ -4,6 +4,9 @@ import { emptyState } from './data.ts';
 import { JOINT_TEST_APPLICATIONS, JOINT_TEST_PUBLICATIONS, JOINT_TEST_INCOME, JOINT_TEST_CLAIM_EVENTS, JOINT_TEST_CLAIM_OUTCOMES, JOINT_TEST_ISSUER_OUTCOMES, jointClaimEvents, jointPaidIncomes, jointPublications, jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimRequests, syncJointIssuerOutcomes } from './jointTestState.ts';
 import { syncJointOrders } from './jointOrderSync.ts';
 import { readinessFingerprint } from './issuerModule02.ts';
+import {acceptanceSandbox} from './acceptanceSandbox.ts';
+import {ensureProjects} from './issuerModule01.ts';
+import {confirmAndLaunchSandboxOffering} from './issuerOfferingLaunch.ts';
 
 const file = (id, category) => ({ id, name: `${category}.pdf`, category, status: '可引用', version: 1, visibility: '公开' });
 const asset = { id: 'AST', name: '迪拜住宅', category: '房地产', subtype: '住宅物业', version: 2, status: 'Ready', location: 'Dubai, UAE', moneySchemaVersion: 1, details: { address: 'Dubai Marina, UAE', agreedPriceAmount: '2000000', agreedPriceCurrency: 'AED', appraisalAmount: '1900000', appraisalCurrency: 'AED', monthlyRentAmount: '10000', monthlyRentCurrency: 'AED', netRentAmount: '8500', netRentCurrency: 'AED' }, publicFields: ['address', 'netRentAmount'], files: [] };
@@ -92,11 +95,13 @@ test('independent scan changes only the original pending file, retaining the ass
 });
 
 test('original issuance task accepts processing, Unknown query and one published result', () => {
-  const state = structuredClone(emptyState);
-  state.offerings = [{ id: 'OFF-1', start: '2026-12-01', end: '2027-01-01',
-    confirmationSnapshot: { issuer: { slug: 'test-issuer' }, asset: { id: 'AST-1' } } }];
+  const base=acceptanceSandbox(),draft=structuredClone(base.offerings.find(o=>o.id==='SBO-RE-NEXT'));
+  draft.id='OFF-1';draft.projectId=undefined;
+  const prepared=ensureProjects({...structuredClone(emptyState),company:base.company,kybStatus:base.kybStatus,plan:base.plan,planEnd:base.planEnd,portal:base.portal,sandboxClock:base.sandboxClock,assets:[base.assets.find(a=>a.id===draft.assetId)],instruments:[{...base.instruments.find(i=>i.id===draft.instrumentId),status:'Ready',used:0}],wallets:base.wallets,offerings:[draft]});
+  const launched=confirmAndLaunchSandboxOffering(prepared,'OFF-1',1,true,'2026-12-01T08:00:00Z');
+  assert.equal(launched.error,undefined);
+  const state=launched.state;
   const fingerprint = readinessFingerprint(state, 'OFF-1');
-  state.issuanceTasks = [{ id: 'ISS-OFF-1', offeringId: 'OFF-1', status: '已提交', readinessFingerprint: fingerprint }];
   const rows = [];
   const storage = { getItem: key => key === JOINT_TEST_ISSUER_OUTCOMES ? JSON.stringify(rows) : null };
   const record = (id, action, result, expectedFingerprint = fingerprint) =>

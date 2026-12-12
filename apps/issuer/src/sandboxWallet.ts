@@ -5,7 +5,7 @@ export interface SandboxWalletTransaction {
   amountMinor: number; from: string; to: string; txHash: string; logIndex: number; at: string; sourceRef: string;
   status: 'Sandbox 最终确认'; requestId?: string;
 }
-export interface SandboxWalletLedger { environment: 'Sandbox'; asOf: string; transactions: SandboxWalletTransaction[] }
+export interface SandboxWalletLedger { environment: 'Sandbox'; asOf: string; transactions: SandboxWalletTransaction[]; authorizations?: {requestId:string;walletId:string;recipient:string;amount:string;at:string;status:'success'|'failed'|'unknown';reason:string}[] }
 
 export function sandboxWalletBalance(state: AppState, walletId: string): number | undefined {
   if (state.sandboxWalletLedger?.environment !== 'Sandbox' || !state.wallets.some(w => w.id === walletId)) return undefined;
@@ -19,6 +19,7 @@ export function transferSandboxWallet(state: AppState, input: { walletId: string
   const wallet = state.wallets.find(w => w.id === input.walletId);
   if (ledger?.environment !== 'Sandbox' || !wallet || wallet.network !== 'OP Mainnet' || wallet.status !== '已验证') return no('仅支持已验证的本地 Sandbox 钱包');
   if (ledger.transactions.some(t => t.requestId === input.requestId)) return { state };
+  if (ledger.authorizations?.some(a=>a.walletId===input.walletId && a.status==='unknown')) return no('原授权结果待核实，请查询原请求；不可重复转出');
   if (!/^0x[a-f\d]{40}$/i.test(input.recipient) || /^0x0{40}$/i.test(input.recipient) || input.recipient.toLowerCase() === wallet.address.toLowerCase()) return no('目标地址无效或与转出钱包相同');
   const match = /^(\d+)(?:\.(\d{1,6}))?$/.exec(input.amount);
   const amount = match ? Number(BigInt(match[1]) * 1_000_000n + BigInt((match[2] || '').padEnd(6,'0'))) : 0;
@@ -28,4 +29,16 @@ export function transferSandboxWallet(state: AppState, input: { walletId: string
   const transaction: SandboxWalletTransaction = { id: input.requestId, requestId: input.requestId, walletId: wallet.id, direction: 'out', type: 'general_transfer',
     amountMinor: amount, from: wallet.address, to: input.recipient, txHash: 'SANDBOX-' + input.requestId, logIndex: 0, at: input.at, sourceRef: 'Sandbox 模拟授权；未签名或广播真实交易', status: 'Sandbox 最终确认' };
   return { state: { ...state, sandboxWalletLedger: { ...ledger, asOf: input.at, transactions: [...ledger.transactions,transaction] } } };
+}
+
+export function authorizeSandboxWallet(state:AppState,input:Parameters<typeof transferSandboxWallet>[1],outcome:'success'|'failed'|'unknown'):{state:AppState;error?:string} {
+  const original=state.sandboxWalletLedger?.authorizations?.find(a=>a.requestId===input.requestId);
+  if(original) return original.walletId===input.walletId&&original.recipient===input.recipient&&original.amount===input.amount?{state}:{state,error:'原请求参数不可变更'};
+  const validated=transferSandboxWallet(state,input);
+  if(validated.error)return validated;
+  const next=outcome==='success'?validated.state:state;
+  return {state:{...next,sandboxWalletLedger:{...next.sandboxWalletLedger!,authorizations:[...(next.sandboxWalletLedger!.authorizations||[]),{...input,status:outcome,reason:outcome==='success'?'Sandbox 授权及转出完成':outcome==='failed'?'Sandbox 模拟授权拒绝；未扣款或广播':'Sandbox 模拟授权结果未返回；查询原请求，不重复提交'}]}}};
+}
+export function querySandboxWalletAuthorization(state:AppState,requestId:string):{state:AppState;error?:string} {
+  return state.sandboxWalletLedger?.authorizations?.some(a=>a.requestId===requestId)?{state}:{state,error:'原授权请求不存在'};
 }

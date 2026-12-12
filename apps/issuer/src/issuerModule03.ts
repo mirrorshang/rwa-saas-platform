@@ -1,4 +1,5 @@
 import { reconstructHolders } from "./holderHistory.ts";
+import { effectiveOfferingPhase, effectiveOfferingEnd, offeringIsPaused } from './offeringLifecycle.ts';
 import { equityRegistrationMissing } from "./directEquity.ts";
 import type { AppState, Investor } from "./data";
 import { nextNumericId } from "./issuerModule01.ts";
@@ -47,9 +48,11 @@ export function createMockOrder(
   if (state.orders.some(row => row.requestKey === requestKey && requestKey)) return unchanged(state);
   const offering = state.offerings.find(row => row.id === offeringId);
   const investor = state.investors.find(row => row.id === investorId);
+  if (offering && offeringIsPaused(offering)) return unchanged(state,'本期认购已暂停');
+  if (offering && ['Ended','Settling','Completed'].includes(effectiveOfferingPhase(offering))) return unchanged(state,'本期认购已结束');
   if (!offering?.confirmationSnapshot || offering.publicationStatus !== "Sandbox 已发布" || offering.subscriptionStatus !== "Sandbox 认购中")
     return unchanged(state, "Offering 尚未 Sandbox 发布并开放认购");
-  if (!businessDate || businessDate < offering.start || businessDate > offering.end)
+  if (!businessDate || businessDate < offering.start || businessDate > effectiveOfferingEnd(offering))
     return unchanged(state, "当前日期不在认购窗口内");
   if (!investor || investor.environment !== "Sandbox" || investor.kyc !== "有效通过")
     return unchanged(state, "模拟投资者 KYC 尚未通过");

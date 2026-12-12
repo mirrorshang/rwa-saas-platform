@@ -1,6 +1,7 @@
 import type { AppState, Asset } from './data';
 import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure';
 import { issuerDate } from './issuerPresentation';
+import {effectiveOfferingEnd,effectiveOfferingStatus} from './offeringLifecycle';
 
 // Only the inert, original Sandbox illustration format is accepted in this preview.
 export function issuerPreviewImages(asset: Asset): string[] {
@@ -23,9 +24,11 @@ export function IssuerPortalDetail({ state, id, back }: {state: AppState; id: st
   try { dto = buildPublishedOfferingDisclosure(publication); }
   catch (error) { return <section className="portal-offerings"><button onClick={back}>返回门户预览</button><p>公开披露待核实：{error instanceof Error ? error.message : '快照缺失'}</p></section>; }
   const money = (value: number) => `${value.toLocaleString()} USDT`;
+  const current = state.offerings.find(o=>o.id===id);
   return <section className="portal-offerings portal-project-detail">
     <button className="btn secondary" onClick={back}>返回门户预览</button>
     <h1>{dto.offering.name}</h1><p>{dto.source.offeringId} · {dto.offering.round} · 只读公开快照预览</p>
+    <p>当前发行状态：{current ? effectiveOfferingStatus(current) : '待核实'}；当前有效认购截止：{current ? effectiveOfferingEnd(current) : '待核实'}（UTC+8）。下方确认期间保留原始发行方案。</p>
     <div className="portal-photo-grid">{issuerPreviewImages(publication.confirmedOffering.asset).map((src,i) => <img key={i} src={src} alt={`${dto.asset.name} 图片 ${i+1}（Sandbox 示意）`} />)}</div>
     <h2>发行企业与资产</h2><p>{dto.issuer.legalName} · {dto.issuer.jurisdiction}</p><h3>{dto.asset.name}</h3><p>{dto.asset.subtype} · {dto.asset.location}</p>
     <dl className="detail-grid">{dto.asset.facts.map(f => <div key={f.key}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>

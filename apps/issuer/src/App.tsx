@@ -84,7 +84,7 @@ import { checkDraftOfferingConditions, confirmAndLaunchSandboxOffering } from ".
 import { receiptView, refundView } from "./fundsView";
 import { holderRightsHistory } from "./holderHistory";
 import { issuerWalletQr } from "./issuerWalletQr";
-import { sandboxWalletBalance } from './sandboxWallet';
+import { sandboxWalletBalance, setDefaultSandboxWallet, walletUnbindIssue, unbindUnusedSandboxWallet } from './sandboxWallet';
 import { SandboxWalletTransfer } from './SandboxWalletTransfer';
 import { OfferingLifecycleActions } from './OfferingLifecycleActions';
 import { IssuerPortalDetail } from './IssuerPortalDetail';
@@ -1960,7 +1960,7 @@ function InvestorsPage({
             filters={["待付款", "付款失败", "付款结果待核实", "付款金额异常", "待配售", "待登记", "待交付", "已完成", "异常"]}
           />
           <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
-          <div className="table-wrap">
+          <div className="table-wrap orders-table-wrap">
             <table>
               <thead>
                 <tr>
@@ -2211,7 +2211,7 @@ function FundsPage({
           </div>
           <div className="metric">
             <span>待处理托管金额</span>
-            <strong>{pendingEscrow === undefined ? '待核实' : formatU(pendingEscrow/1_000_000)}</strong><small>当前快照 · {state.sandboxEscrowBalances?.asOf || '无托管账本来源'}</small>
+            <strong>{pendingEscrow === undefined ? '待核实' : formatU(pendingEscrow/1_000_000)}</strong><small>当前快照 · {state.sandboxEscrowBalances?.asOf ? `${issuerDate(state.sandboxEscrowBalances.asOf)}（UTC+8）` : '无托管账本来源'}</small>
           </div>
           <div className="metric">
             <span>企业实际到账（已核实）</span>
@@ -3140,16 +3140,9 @@ function CompanyPage({
                 {!w.isDefault && (
                   <Button
                     variant="secondary"
+                    disabled={w.status !== '已验证' || w.network !== 'OP Mainnet'}
                     onClick={() => {
-                      setState((s) => ({
-                        ...s,
-                        wallets: s.wallets.map((x) => ({ ...x, isDefault: x.id === w.id })),
-                        activities: [
-                          newActivity("企业管理", w.id, "设为企业默认钱包"),
-                          ...s.activities,
-                        ],
-                      }));
-                      toast("默认钱包已切换，不影响现有 Offering");
+                      setState(s=>{const r=setDefaultSandboxWallet(s,w.id);queueMicrotask(()=>toast(r.error||'默认钱包已切换，不影响现有 Offering'));return r.error?s:{...r.state,activities:[newActivity('企业管理',w.id,'设为企业默认钱包'),...s.activities]};});
                     }}
                   >
                     设为默认
@@ -3239,7 +3232,7 @@ function Kyb({
       if (result.changed && demoHostEnabled()) {
         const at = new Date().toISOString();
         const outcome = (rows: unknown[]) => ({ getItem: (key: string) => key === 'rwa-v11-joint-issuer-outcomes' ? JSON.stringify(rows) : null });
-        reviewed = syncJointIssuerOutcomes(reviewed, outcome([{ id: `demo-kyb-${reviewed.kybApplication}`, action: 'kyb', targetId: reviewed.kybApplication, result: 'approved', at }]));
+        reviewed = syncJointIssuerOutcomes(reviewed, outcome([{ id: `demo-kyb-${reviewed.kybApplication}-${at}`, action: 'kyb', targetId: reviewed.kybApplication, result: 'approved', at }]));
         const wallet = reviewed.wallets.find(item => item.status === '生成中');
         if (wallet) reviewed = syncJointIssuerOutcomes(reviewed, outcome([{ id: `demo-wallet-${wallet.id}`, action: 'wallet', targetId: wallet.id, result: 'ready', at }]));
         queueMicrotask(() => toast('演示 KYB 已通过，企业 MPC 钱包已就绪'));
@@ -5857,7 +5850,7 @@ function DrawerPanel({
                 <D label="登记权益" value={`${holder.rights.toLocaleString()} ${holderUnit}`} />
                 <D label="登记来源" value={holder.source || "未记录"} />
                 <D label="登记事件" value={holder.registrationEventId || holder.allocationId || "未记录"} />
-                <D label="生效时间" value={holder.effectiveAt || "未记录"} />
+                <D label="生效时间" value={issuerDate(holder.effectiveAt)} />
                 {holderInstrument?.type === "收益参与权" && <>
                   <D label="合同收益参与比例" value={holderInstrument.terms?.participationRate === undefined ? "未记录" : `${holderInstrument.terms.participationRate}%`} />
                   <D label="持有人参与权益" value={`${holder.rights.toLocaleString()} ${holderUnit}`} />
@@ -5880,7 +5873,7 @@ function DrawerPanel({
                 <p className="body-copy">业务锁仓、Token 合约锁仓及法律/合同权益限制分别核验；缺少独立权威来源时不推断限制状态。</p>
               </Section>
               <Section title="权益变动与来源记录">
-                <p className="body-copy">当前权益来自 {holder.source || "来源待核实"}；关联订单 {holder.orderId}、配售 {holder.allocationId || "未记录"}、登记事件 {holder.registrationEventId || "未记录"}，生效于 {holder.effectiveAt || "未记录"}。</p>
+                <p className="body-copy">当前权益来自 {holder.source || "来源待核实"}；关联订单 {holder.orderId}、配售 {holder.allocationId || "未记录"}、登记事件 {holder.registrationEventId || "未记录"}，生效于 {issuerDate(holder.effectiveAt)}。</p>
                 {rightsHistory?.entries.map(entry => <p className="body-copy" key={entry.sourceRef}>{entry.type} · {entry.before.toLocaleString()} → {entry.after.toLocaleString()} {holderUnit} · {issuerDate(entry.at)} · {entry.sourceRef} · {entry.status}</p>)}
                 {rightsHistory?.reason && <p className="body-copy">{rightsHistory.reason}</p>}
                 <p className="body-copy">Token 操作独立记录，不从 Token 余额反推上述法律或合同权益。</p>
@@ -6079,10 +6072,10 @@ function DrawerPanel({
               </div>
               <Section title="链上交易记录">
                 {state.sandboxWalletLedger && <>
-                  <p className="body-copy">Sandbox 本地模拟事实 · 数据截至 {state.sandboxWalletLedger.asOf}；以下不是生产链上凭证。</p>
+                  <p className="body-copy">Sandbox 本地模拟事实 · 数据截至 {issuerDate(state.sandboxWalletLedger.asOf)}（UTC+8）；以下不是生产链上凭证。</p>
                   {state.sandboxWalletLedger.transactions.filter(t => t.walletId === wallet.id).map(t => <div className="sandbox-wallet-transaction" key={t.id}>
                     <b>{t.type === 'subscription_proceeds_auto_receipt' ? '认购款自动入账' : t.direction === 'out' ? '普通转出' : '外部转入'} · {formatU6(t.amountMinor / 1_000_000)}</b>
-                    <p className="body-copy">{t.status} · {t.at}</p><p className="body-copy">{t.sourceRef}</p>
+                    <p className="body-copy">{t.status} · {issuerDate(t.at)}（UTC+8）</p><p className="body-copy">{t.sourceRef}</p>
                     <p className="body-copy">TX {t.txHash} · Log {t.logIndex}</p><p className="body-copy">{t.from} → {t.to}</p>
                   </div>)}
                 </>}
@@ -6133,6 +6126,8 @@ function DrawerPanel({
                   当前有 {state.offerings.filter((o) => o.walletId === wallet.id).length} 个
                   Offering 引用此钱包。有引用或属于最后一个默认钱包时不可解绑。
                 </p>
+                <p className="body-copy">{walletUnbindIssue(state,wallet.id) || '该自有钱包无发行引用、交易或授权历史，可以解绑配置。'}</p>
+                <Button variant="secondary" disabled={!!walletUnbindIssue(state,wallet.id)} onClick={()=>{if(!window.confirm('确认解绑此未使用的自有钱包配置？不会删除任何交易或发行历史。'))return;setState(s=>{const r=unbindUnusedSandboxWallet(s,wallet.id);queueMicrotask(()=>{toast(r.error||'未使用自有钱包已解绑');if(!r.error)close();});return r.state;});}}>解绑未使用自有钱包</Button>
               </Section>
             </>
           )}
@@ -8433,7 +8428,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
                 <article key={o.id}>
                   <div className={`property p${i + 1}`}>
                     <div className="property-shape" />
-                    <Status value={o.status} />
+                    <Status value={effectiveOfferingStatus(o)} />
                   </div>
                   <div>
                     <small>

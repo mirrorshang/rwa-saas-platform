@@ -7,6 +7,23 @@ export interface SandboxWalletTransaction {
 }
 export interface SandboxWalletLedger { environment: 'Sandbox'; asOf: string; transactions: SandboxWalletTransaction[]; authorizations?: {requestId:string;walletId:string;recipient:string;amount:string;at:string;status:'success'|'failed'|'unknown';reason:string}[] }
 
+export function setDefaultSandboxWallet(state:AppState,id:string):{state:AppState;error?:string} {
+ const w=state.wallets.find(w=>w.id===id);
+ if(!w||w.status!=='已验证'||w.network!=='OP Mainnet'||!/^0x[a-f\d]{40}$/i.test(w.address))return {state,error:'仅已验证的 OP Mainnet 企业钱包可设为默认'};
+ return {state:{...state,wallets:state.wallets.map(w=>({...w,isDefault:w.id===id}))}};
+}
+export function walletUnbindIssue(state:AppState,id:string):string|undefined {
+ const w=state.wallets.find(w=>w.id===id);
+ if(!w)return '钱包不存在';
+ if(w.isDefault)return '默认钱包不可解绑，请先选择已验证的其他默认钱包';
+ if(w.type!=='自有钱包')return '仅允许解绑未使用的自有钱包';
+ if(state.offerings.some(o=>o.walletId===id||o.confirmationSnapshot?.walletId===id)||state.publications.some(p=>p.confirmedOffering.walletId===id))return '已有发行方案或历史快照引用，不可解绑';
+ if(state.sandboxWalletLedger?.transactions.some(t=>t.walletId===id)||state.sandboxWalletLedger?.authorizations?.some(a=>a.walletId===id))return '存在钱包交易或授权历史，不可解绑';
+}
+export function unbindUnusedSandboxWallet(state:AppState,id:string):{state:AppState;error?:string} {
+ const error=walletUnbindIssue(state,id);return error?{state,error}:{state:{...state,wallets:state.wallets.filter(w=>w.id!==id)}};
+}
+
 export function sandboxWalletBalance(state: AppState, walletId: string): number | undefined {
   if (state.sandboxWalletLedger?.environment !== 'Sandbox' || !state.wallets.some(w => w.id === walletId)) return undefined;
   const rows = state.sandboxWalletLedger.transactions.filter(t => t.walletId === walletId);

@@ -8,6 +8,7 @@ export function submitKybApplication(state: AppState, company: NonNullable<AppSt
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(company.email.trim())) return { state, changed: false, error: '请填写有效的联系人邮箱' };
   if (!state.kybFiles.length) return { state, changed: false, error: '请先选择企业注册证明材料' };
   if (declarations.length !== 2 || !declarations.every(Boolean)) return { state, changed: false, error: '请勾选两项声明后提交' };
-  if (!applicationId.trim() || applicationId === state.kybApplication) return { state, changed: false, error: '申请编号无效，请刷新后重新核对' };
-  return { changed: true, error: undefined, state: { ...state, company: { ...company }, kybStatus: '审核中' as const, kybStep: 5, kybApplication: applicationId } };
+  const supplement = state.kybStatus === '待补件' && !!state.kybApplication;
+  if (!supplement && (!applicationId.trim() || applicationId === state.kybApplication)) return { state, changed: false, error: '申请编号无效，请刷新后重新核对' };
+  return { changed: true, error: undefined, state: { ...state, company: { ...company }, kybStatus: '审核中' as const, kybStep: 5, kybApplication: supplement ? state.kybApplication : applicationId } };
 }

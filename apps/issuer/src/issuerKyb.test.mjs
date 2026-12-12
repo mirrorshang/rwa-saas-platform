@@ -28,5 +28,8 @@ test('KYB repeated submissions preserve original application and reviewed compan
   assert.equal(repeated.state.company.name, prepared.company.name);
   assert.equal(submitKybApplication({ ...first.state, kybStatus: '已通过' }, prepared.company, [true, true], 'KYB-2').changed, false);
   const supplements = { ...first.state, kybStatus: '待补件' };
-  assert.equal(submitKybApplication(supplements, prepared.company, [true, true], 'KYB-2').changed, true);
+  const resubmitted = submitKybApplication(supplements, prepared.company, [true, true], 'KYB-2');
+  assert.equal(resubmitted.changed, true);
+  assert.equal(resubmitted.state.kybApplication, 'KYB-1');
+  assert.equal(submitKybApplication(supplements, prepared.company, [true, true], 'KYB-1').changed, true);
 });

@@ -32,6 +32,19 @@ test('direct equity asset only requires aggregate capital and private evidence',
   assert.match(equityAssetMissing({ ...state.assets[0], files: [] }, state.company, state.sandboxClock).join(' '), /股东名册/);
 });
 
+test('ordinary shares use the fixed corporate wallet without seller collection requirements', () => {
+  for (const transaction of ['new_issue', 'existing_share_transfer']) {
+    const state = fixture(transaction);
+    delete state.offerings[0].equity.recipient;
+    delete state.offerings[0].equity.collectionBasis;
+    assert.deepEqual(equityOfferingMissing(state, state.offerings[0]), []);
+    if (transaction === 'existing_share_transfer') {
+      state.offerings[0].equity.seller.transferableShares = 1;
+      assert.match(equityOfferingMissing(state,state.offerings[0]).join(' '), /授权/);
+    }
+  }
+});
+
 test('new issue changes total shares only after effective registration', () => {
   const state = fixture();
   const holder = { id: 'HOL-E', investorId: 'INV-E', orderId: 'ORD-E', offeringId: 'OFF-E', rights: 60000, tokens: 0, registration: '登记生效', lock: '', lockUntil: '', reconciliation: '', effectiveAt: '2026-12-08' };

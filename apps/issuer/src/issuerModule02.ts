@@ -1,5 +1,6 @@
 import type { AppState, Asset, Instrument, Offering, ReadinessGroup, ReadinessReport } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
+import { effectiveOfferingEnd } from './offeringLifecycle.ts';
 import { DIRECT_EQUITY_SUBTYPE, equityAssetMissing, equityCapital, equityCommittedUnits, equityOfferingMissing } from "./directEquity.ts";
 
 export type IssuanceResult = { state: AppState; changed: boolean; error?: string };
@@ -29,7 +30,7 @@ export function readinessFingerprint(state: AppState, id: string): string {
   return JSON.stringify({
     company: state.company?.name, kyb: state.kybStatus, plan: state.plan, planEnd: state.planEnd,
     asset: state.assets.find(item => item.id === offering?.assetId),
-    instrument: state.instruments.find(item => item.id === offering?.instrumentId),
+    instrument: instrumentTerms(state.instruments.find(item => item.id === offering?.instrumentId)),
     project: state.projects.find(item => item.id === offering?.projectId),
     offering: offering && { ...offering, status: undefined, contractStatus: undefined, publicationStatus: undefined, subscriptionStatus: undefined, tokenIssuanceStatus: undefined },
     wallet: state.wallets.find(item => item.id === offering?.walletId),
@@ -57,15 +58,15 @@ export function checkIssuanceReadiness(state: AppState, id: string, checkedAt: s
       ...assetFiles.filter(category => !fileReady(asset?.files, category)).map(category => `缺少可引用文件：${category}`),
       asset?.missing?.length ? `资产资料仍缺：${asset.missing.join("、")}` : "",
       asset?.subtype === DIRECT_EQUITY_SUBTYPE ? equityAssetMissing(asset, state.company, dateOnly(checkedAt)).join("；") : "",
-      !snap || snap.asset.id !== asset?.id || snap.asset.version !== asset?.version || off?.assetVersion !== asset?.version ? "Asset 版本与确认快照不一致" : "",
+      !snap || snap.asset?.id !== asset?.id || snap.asset?.version !== asset?.version || off?.assetVersion !== asset?.version ? "Asset 版本与确认快照不一致" : "",
       snap && JSON.stringify(assetTerms(asset)) !== JSON.stringify(assetTerms(snap.asset)) ? "Asset 内容与固定快照不一致" : "",
     ].filter(Boolean), "assets"),
     group(3, "Instrument 条款、容量与版本", [
        !instrument || !["Ready", "Active"].includes(instrument.status) ? "Instrument 未 Ready 或 Active" : "",
       instrument?.missing?.length ? `权益条款仍缺：${instrument.missing.join("、")}` : "",
-      !snap || snap.instrument.id !== instrument?.id || snap.instrument.version !== instrument?.version || off?.instrumentVersion !== instrument?.version ? "Instrument 版本与确认快照不一致" : "",
+      !snap || snap.instrument?.id !== instrument?.id || snap.instrument?.version !== instrument?.version || off?.instrumentVersion !== instrument?.version ? "Instrument 版本与确认快照不一致" : "",
       snap && JSON.stringify(instrumentTerms(instrument)) !== JSON.stringify(instrumentTerms(snap.instrument)) ? "Instrument 条款与固定快照不一致" : "",
-      !project || project.id !== snap?.project.id || project.instrumentVersion !== instrument?.version ? "Project 关联或版本不一致" : "",
+      !project || project.id !== snap?.project?.id || project.instrumentVersion !== instrument?.version ? "Project 关联或版本不一致" : "",
       !instrument || !off || instrument.used < off.tokens || instrument.used > instrument.tokenCap ? "权益容量预留不一致或超额" : "",
       instrument?.type === "债权" && instrument.terms?.interestMethod !== ACTUAL_365_FIXED ? "债权计息口径必须为 Actual/365 Fixed" : "",
     ].filter(Boolean), "assets"),
@@ -130,6 +131,8 @@ export function advanceSandboxIssuance(state: AppState, id: string, now: string)
   const task = (state.issuanceTasks || []).find(item => item.offeringId === id);
   if (!task || task.status !== "已提交") return { state, changed: false, error: "只有已提交任务可进入执行；Unknown 须查询原任务" };
   if (task.readinessFingerprint !== readinessFingerprint(state, id)) return { state, changed: false, error: "提交后关键资料或版本已变化；请核对原任务" };
+  const issue = checkIssuanceReadiness(state,id,now).groups.find(g=>!g.passed);
+  if(issue) return {state,changed:false,error:issue.reasons.join('；')};
   return { changed: true, state: {
     ...state,
     issuanceTasks: state.issuanceTasks.map(item => item.id === task.id ? { ...item, status: "执行中", updatedAt: now } : item),
@@ -156,7 +159,9 @@ export function refreshSandboxSale(state: AppState, date: string): AppState {
   const released = new Map<string, number>();
   const offerings = state.offerings.map(off => {
     if (off.publicationStatus !== "Sandbox 已发布") return off;
-    if (off.equity && day > off.end && off.releasedCapacity === undefined) {
+    if (off.closedAt || off.phase === 'Settling' || off.phase === 'Completed') return off;
+    const end=effectiveOfferingEnd(off);
+    if (off.equity && day > end && off.releasedCapacity === undefined) {
       const instrument = state.instruments.find(row => row.id === off.instrumentId);
       const capital = equityCapital(state, off.assetId, day);
       const committed = equityCommittedUnits(state, off);
@@ -166,7 +171,7 @@ export function refreshSandboxSale(state: AppState, date: string): AppState {
         return { ...off, releasedCapacity: amount, subscriptionStatus: "已结束" as const, status: "已结束" as const };
       }
     }
-    const subscriptionStatus: NonNullable<Offering["subscriptionStatus"]> = off.releasedCapacity !== undefined || day > off.end ? "已结束" : day < off.start ? "未开放" : "Sandbox 认购中";
+    const subscriptionStatus: NonNullable<Offering["subscriptionStatus"]> = off.releasedCapacity !== undefined || day > end ? "已结束" : day < off.start ? "未开放" : "Sandbox 认购中";
     const status: Offering["status"] = subscriptionStatus === "未开放" ? "待开始" : subscriptionStatus === "已结束" ? "已结束" : "认购中";
     return { ...off, subscriptionStatus, status };
   });
@@ -180,6 +185,10 @@ export function resolveSandboxIssuance(state: AppState, id: string, result: "suc
   const task = (state.issuanceTasks || []).find(item => item.offeringId === id);
   if (!task || !["执行中", "Unknown"].includes(task.status)) return { state, changed: false, error: "请先执行原任务；已核验任务不可重复发布" };
   if (result === "success" && task.readinessFingerprint !== readinessFingerprint(state, id)) return { state, changed: false, error: "关键资料或版本已变化，原任务不得核验发布" };
+  if (result === 'success') {
+    const issue=checkIssuanceReadiness(state,id,now).groups.find(g=>!g.passed);
+    if(issue) return {state,changed:false,error:issue.reasons.join('；')};
+  }
   if (result === "success" && (!state.offerings.find(item => item.id === id)?.confirmationSnapshot || state.publications.some(item => item.offeringId === id)))
     return { state, changed: false, error: "固定确认快照缺失或发布快照已存在" };
   const status = result === "success" ? "已核验" : result === "failed" ? "失败" : "Unknown";

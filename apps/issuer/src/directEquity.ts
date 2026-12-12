@@ -19,7 +19,8 @@ export interface EquityTerms {
   transaction: EquityTransaction;
   authorizedShares: number;
   capitalVersion: number;
-  recipient: string;
+  /** Legacy compatibility only. Current proceeds always use the Offering corporate wallet. */
+  recipient?: string;
   collectionBasis?: string;
   seller?: {
     name: string;
@@ -198,7 +199,6 @@ export function equityOfferingMissing(state: AppState, offering: Offering): stri
   if (capital && terms.capitalVersion !== capital.version) missing.push("股本版本已变化，请重新核对");
   if (state.offerings.some(row => row.id !== offering.id && row.assetId === offering.assetId && row.equity && ["认购中", "未开始", "暂停"].includes(row.status))) missing.push("当前企业已有活动股权发行");
   if (terms.transaction === "new_issue") {
-    if (terms.recipient.trim() !== state.company?.name?.trim()) missing.push("新股募集款归属方须为发行企业");
     if (!referenced(offering.disclosureFiles?.find(file => file.category === "增发决议及授权"))) missing.push("缺少可引用的增发决议及授权");
     if (!referenced(offering.disclosureFiles?.find(file => file.category === "股份认购协议"))) missing.push("缺少可引用的股份认购协议");
   } else {
@@ -215,8 +215,6 @@ export function equityOfferingMissing(state: AppState, offering: Offering): stri
       return sum + (prior?.equity?.transaction === "existing_share_transfer" && prior.equity.seller?.sourceRef === seller?.sourceRef && effectiveRegistration(holder.registration) ? holder.rights : 0);
     }, 0);
     if (seller?.sourceRef && previouslyRegistered + shares > seller.transferableShares) missing.push("同一股份来源的剩余转让授权不足");
-    if (terms.recipient.trim() !== seller?.name.trim()) missing.push("老股转让款经济归属方须为出售股东");
-    if (!terms.collectionBasis?.trim()) missing.push("请提供出售方授权收款依据");
     if (!referenced(offering.disclosureFiles?.find(file => file.category === "股份转让协议"))) missing.push("缺少可引用的股份转让协议");
     if (!referenced(offering.disclosureFiles?.find(file => file.category === "出售方持股证明"))) missing.push("缺少可引用的出售方持股证明");
     if (!referenced(offering.disclosureFiles?.find(file => file.category === "转让授权"))) missing.push("缺少可引用的转让授权");

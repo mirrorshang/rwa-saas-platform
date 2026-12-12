@@ -86,6 +86,13 @@ import { holderRightsHistory } from "./holderHistory";
 import { issuerWalletQr } from "./issuerWalletQr";
 import { sandboxWalletBalance } from './sandboxWallet';
 import { SandboxWalletTransfer } from './SandboxWalletTransfer';
+import { OfferingLifecycleActions } from './OfferingLifecycleActions';
+import { IssuerPortalDetail } from './IssuerPortalDetail';
+import { effectiveOfferingPhase, effectiveOfferingEnd, offeringIsPaused, offeringPhaseLabels } from './offeringLifecycle';
+import { conditionResultLabel } from './issuerOfferingLaunch';
+import { issuerDate, issuerBusinessDay, downloadCsv } from './issuerPresentation';
+import { holderExportRows } from './holderExport';
+import { canonicalFundPayments, fundsSummary, inIssuerPeriod, orderDisplayStatus } from './fundsSummary';
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
 import { DIRECT_EQUITY_SUBTYPE, calculateEquityDividend, equityAssetMissing, equityCapital, equityOfferingMissing, equityDisclosureFilesForTransaction, recordExternalEquityCapital, type EquityTerms, type EquityTransaction } from "./directEquity";
 import { confirmEquityDividend, createEquityDividend, saveEquityDividendDraft, deleteEquityDividendDraft } from "./equityDividend";
@@ -398,10 +405,10 @@ const tabDefaults: Record<ModuleId, string> = {
 };
 
 function Status({ value }: { value: string }) {
-  const tone = /Ready|已通过|有效|完成|最终|一致|认购中|Standard|已验证|可用/.test(value)
-    ? "success"
-    : /异常|失败|未通过|到期|差异|Unknown|暂停/.test(value)
-      ? "danger"
+  const tone = /异常|失败|未通过|到期|差异|Unknown|暂停|暂不可发行/.test(value)
+    ? "danger"
+    : /Ready|已通过|有效|完成|最终|一致|认购中|Standard|已验证|可用/.test(value)
+      ? "success"
       : /待|处理中|审核|核验|草稿|Draft|宽限|未起算/.test(value)
         ? "warning"
         : "neutral";
@@ -1164,10 +1171,8 @@ function Dashboard({
       </div>
     );
 
-  const raised = state.payments
-    .filter((p) => p.status === "最终匹配")
-    .reduce((n, p) => n + p.received, 0);
-  const matchedPayments = state.payments.filter((payment) => payment.status === "最终匹配");
+  const raised = fundsSummary(state, {}).escrowMinor / 1_000_000;
+  const matchedPayments = canonicalFundPayments(state).filter((payment) => receiptView({...state,payments:canonicalFundPayments(state)},payment).escrowStatus === '已托管（最终确认）');
   const maxMatchedPayment = Math.max(...matchedPayments.map((payment) => payment.received), 0);
   const completion = state.assets.length
     ? Math.round(
@@ -1225,7 +1230,7 @@ function Dashboard({
           <span>进行中 Offering</span>
           <strong>
             {
-              state.offerings.filter((o) => ["认购中", "待开始", "准备就绪"].includes(o.status))
+              state.offerings.filter((o) => ['Confirmed','Published','Active','Settling'].includes(effectiveOfferingPhase(o)))
                 .length
             }
           </strong>
@@ -1235,9 +1240,9 @@ function Dashboard({
           <div className="metric-icon green">
             <CircleDollarSign size={19} />
           </div>
-          <span>已确认到账</span>
-          <strong>{formatU(raised).replace(" USDT", "")}</strong>
-          <small>U · 已完成最终匹配</small>
+          <span>最终托管匹配金额</span>
+          <strong>{formatU(raised)}</strong>
+          <small>付款匹配不等于企业钱包到账</small>
         </div>
         <div className="metric">
           <div className="metric-icon amber">
@@ -1254,7 +1259,7 @@ function Dashboard({
         <div className="card overview-card">
           <div className="card-title">
             <span>发行运营概览</span>
-            <small>与“已确认到账”使用同一付款数据源</small>
+            <small>与“最终托管匹配金额”使用同一付款数据源</small>
           </div>
           {matchedPayments.length ? (
             <>
@@ -1281,7 +1286,7 @@ function Dashboard({
               <div className="chart-legend">
                 <span>
                   <i className="blue" />
-                  最终匹配到账 · 共 {formatU(raised)}
+                  最终托管匹配 · 共 {formatU(raised)}
                 </span>
               </div>
             </>
@@ -1597,7 +1602,7 @@ function AssetsPage({
     (o) =>
       (o.name + o.id).toLowerCase().includes(search.toLowerCase()) &&
       (!instrumentFilter || o.instrumentId === instrumentFilter) &&
-      (filter === "全部状态" || effectiveOfferingStatus(o) === filter),
+      (filter === "全部状态" || (filter==='已暂停'?offeringIsPaused(o):offeringPhaseLabels[effectiveOfferingPhase(o)]===filter)),
   );
   return (
     <div>
@@ -1626,7 +1631,7 @@ function AssetsPage({
           setSearch={setSearch}
           filter={filter}
           setFilter={setFilter}
-          filters={["草稿", "准备就绪", "待开始", "认购中", "暂停", "已结束"]}
+          filters={["草稿", "已确认", "已发布", "认购中", "已暂停", "已结束", "结算中", "已完成"]}
         />
         <div className="table-wrap">
           <table>
@@ -1684,7 +1689,7 @@ function AssetsPage({
                     </td>
                     <td>
                       {o.start}
-                      <small>至 {o.end} · UTC+8</small>
+                      <small>至 {effectiveOfferingEnd(o)} · UTC+8{o.effectiveEnd ? '（已调整，详情查看留痕）' : ''}</small>
                     </td>
                     <td>
                       <Status value={effectiveOfferingStatus(o)} />
@@ -1889,7 +1894,7 @@ function InvestorsPage({
 }) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("全部状态");
-  const [offeringFilter, setOfferingFilter] = useState("全部 Offering");
+  const [offeringFilter, setOfferingFilter] = useState(() => new URLSearchParams(window.location.search).get('offering') || "全部 Offering");
   const [assetFilter, setAssetFilter] = useState("全部资产");
   const [instrumentFilter, setInstrumentFilter] = useState("全部权益结构");
   const [rightsTypeFilter, setRightsTypeFilter] = useState("全部权益类型");
@@ -1927,7 +1932,7 @@ function InvestorsPage({
         (o.id + state.investors.find((i) => i.id === o.investorId)?.name)
           .toLowerCase()
           .includes(search.toLowerCase()) &&
-        (filter === "全部状态" || (filter === '异常' ? o.status === '异常' || ['失败','Unknown','金额不符'].includes(o.payment) : o.status === filter)) &&
+        (filter === "全部状态" || (filter === '异常' ? o.status === '异常' || ['失败','Unknown','金额不符'].includes(o.payment) : orderDisplayStatus(o) === filter)) &&
         (offeringFilter === "全部 Offering" || o.offeringId === offeringFilter),
     );
     return (
@@ -1937,9 +1942,9 @@ function InvestorsPage({
           title="认购订单"
           description="按订单追踪付款托管、配售、有效登记、Mint、Token 交付与企业实际到账；各阶段独立核实。"
           actions={
-            <Button variant="secondary" disabled>
+            <Button variant="secondary" onClick={() => downloadCsv('已完成订单-当前筛选.csv', [['订单编号','投资者编号','Offering','申请Token','实配Token','报价USDT','托管USDT','企业到账USDT','退款USDT','整体状态'], ...rows.filter(o=>o.status==='已完成').flatMap(o=>{const p=state.payments.find(p=>p.orderId===o.id),v=p&&receiptView(state,p);return v?.receivedAmountMinor ? [[o.id,o.investorId,o.offeringId,o.requested,o.confirmed,o.amount,v.evidence!.escrowAmountMinor/1e6,v.receivedAmountMinor/1e6,refundView(p!).refundedAmountMinor/1e6,orderDisplayStatus(o)]] : [];})])}>
               <Upload size={16} />
-              导出服务暂未开放
+              导出当前筛选已完成订单 CSV
             </Button>
           }
         />
@@ -1952,7 +1957,7 @@ function InvestorsPage({
             setSearch={setSearch}
             filter={filter}
             setFilter={setFilter}
-            filters={["待付款", "待配售", "待登记", "待交付", "已完成", "异常"]}
+            filters={["待付款", "付款失败", "付款结果待核实", "付款金额异常", "待配售", "待登记", "待交付", "已完成", "异常"]}
           />
           <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
           <div className="table-wrap">
@@ -2000,7 +2005,7 @@ function InvestorsPage({
                         <small>{view?.escrowStatus === "已托管（最终确认）" ? formatU(view.evidence!.escrowAmountMinor / 1_000_000) : "托管金额待核实"}</small>
                       </td>
                       <td>
-                        <Status value={o.status === "已完成" && view?.receiptStatus !== "企业实际到账" ? "待核实" : o.status} />
+                        <Status value={o.status === "已完成" && view?.receiptStatus !== "企业实际到账" ? "待核实" : orderDisplayStatus(o)} />
                         {o.status === "已完成" && view?.receiptStatus !== "企业实际到账" && <small>旧 Mock 状态：已完成</small>}
                       </td>
                       <td>
@@ -2010,8 +2015,8 @@ function InvestorsPage({
                         {view?.allocationStatus || "待核实"}<small>{view?.registrationStatus || "待核实"}</small>
                       </td>
                       <td>{view?.mintStatus || "待核实"}<small>{o.delivery}</small></td>
-                      <td><Status value={view?.receiptStatus || "待核实"} /></td>
-                      <td>{refund?.status || "无记录"}</td>
+                      <td><Status value={view?.receiptStatus || "待核实"} />{view?.receivedAmountMinor? <small>{formatU6(view.receivedAmountMinor/1e6)}</small>:null}</td>
+                      <td>{refund?.status || "无记录"}{view?.allocation&&view.evidence&&<small>未配售差额 {formatU6(Math.max(0,view.evidence.escrowAmountMinor-view.allocation.quantity*(view.offering?.confirmationSnapshot?.offeringTerms.price||o.quotedPrice||0)*1e6)/1e6)}</small>}</td>
                       <td>
                         <ChevronRight size={15} />
                       </td>
@@ -2052,10 +2057,7 @@ function InvestorsPage({
         title="持有人管理"
         description="按权益类型查看平台登记的权益、Token 表示和 Record Date 历史快照；不以 Token 余额推断法律或合同权益。"
         actions={
-          <Button variant="secondary" disabled>
-            <RefreshCcw size={16} />
-            对账服务暂未开放
-          </Button>
+          <Button variant="secondary" onClick={()=>downloadCsv('issuer-holders-filtered.csv',holderExportRows(state,rows))} disabled={!rows.length}>导出当前筛选持有人 CSV</Button>
         }
       />
       <div className="metric-grid small"><div className="metric"><span>当前筛选持有人</span><strong>{rows.length}</strong></div><div className="metric"><span>登记有效</span><strong>{rows.filter(row => row.registration === "登记有效").length}</strong></div><div className="metric"><span>关联 Record Date 快照</span><strong>{state.holderSnapshots.filter(snapshot => rows.some(row => snapshot.lines.some(line => line.holderId === row.id))).length}</strong></div></div>
@@ -2119,7 +2121,7 @@ function InvestorsPage({
                       <Status value={h.registration === "模拟已清偿" ? "已清偿" : h.registration} />
                     </td>
                     <td>
-                      {h.settledAt || h.effectiveAt || "未记录"}
+                      {issuerDate(holderRightsHistory(state,h).entries.at(-1)?.at || h.settledAt || h.effectiveAt)}
                     </td>
                     <td>
                       <Status value={h.reconciliation} />
@@ -2167,13 +2169,15 @@ function FundsPage({
   const [exceptionFilter, setExceptionFilter] = useState('全部异常类型');
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
-  const inPeriod = (at: string) => (!fromDate || at.slice(0,10) >= fromDate) && (!toDate || at.slice(0,10) <= toDate);
-  const fundRows = state.payments.map(payment => ({ payment, view: receiptView(state, payment) }))
+  const inPeriod = (at: string) => inIssuerPeriod(at,fromDate,toDate);
+  const canonicalState={...state,payments:canonicalFundPayments(state)};
+  const totals=fundsSummary(state,{offeringId:offeringFilter==='全部 Offering'?undefined:offeringFilter,from:fromDate,to:toDate});
+  const fundRows = canonicalState.payments.map(payment => ({ payment, view: receiptView(canonicalState, payment) }))
     .filter(({ payment, view }) =>
       (payment.id + payment.orderId + (view.offering?.name || "") + (view.offering?.id || "") + (payment.intentId || '') + (payment.fundsEvidence?.escrowTxHash || '') + (payment.fundsEvidence?.deliveryTxHash || '') + (payment.refundEvidence?.refundIntentId || '') + (payment.refundEvidence?.txHash || '')).toLowerCase().includes(search.toLowerCase())
       && (offeringFilter === "全部 Offering" || view.offering?.id === offeringFilter))
     .sort((a,b) => b.payment.time.localeCompare(a.payment.time));
-  const receiptRows = fundRows.filter(({ view, payment }) => inPeriod(payment.time)
+  const receiptRows = fundRows.filter(({ view, payment }) => (fundStatusFilter === '企业已到账' ? inPeriod(view.evidence?.deliveryConfirmedAt || '') : inPeriod(payment.time) || inPeriod(view.evidence?.deliveryConfirmedAt || ''))
     && (registrationFilter === '全部登记状态' || view.registrationStatus === registrationFilter)
     && (deliveryFilter === '全部交付状态' || view.mintStatus === deliveryFilter)
     && (syncFilter === '全部同步状态' || (view.evidence?.syncStatus || '待核实') === syncFilter)
@@ -2185,8 +2189,8 @@ function FundsPage({
     .filter(({ payment }) => inPeriod(payment.refundEvidence?.lastUpdatedAt || payment.time)
       && (exceptionFilter === '全部异常类型' || refundView(payment).exceptionSource === exceptionFilter)
       && (refundStatusFilter === "全部退款状态" || refundView(payment).status === refundStatusFilter));
-  const statsRows = state.payments.map(payment => ({payment,view:receiptView(state,payment)})).filter(({view}) => offeringFilter === '全部 Offering' || view.offering?.id === offeringFilter);
-  const pendingEscrow = state.sandboxEscrowBalances?.lines.filter(line => statsRows.some(r => r.payment.id === line.paymentId)).reduce((n,l) => n+l.amountMinor,0);
+  const statsRows = canonicalState.payments.map(payment => ({payment,view:receiptView(canonicalState,payment)})).filter(({view}) => offeringFilter === '全部 Offering' || view.offering?.id === offeringFilter);
+  const pendingEscrow = totals.pendingMinor;
   if (tab === "收款与对账")
     return (
       <div>
@@ -2197,11 +2201,13 @@ function FundsPage({
         />
         {new URLSearchParams(window.location.search).get("notice") === "legacy-settlement-removed" &&
           <div className="banner warning">V1.1 已取消募集款结算，认购款在有效登记后自动释放；请在收款与对账查看资金进度。</div>}
-        <div className="info-bar"><ShieldCheck size={17} /><span>仅有同交易 Mint 和最终确认的 USDT Transfer 证据，才计入企业到账；缺少权威链上证据时显示待核实。页面不提供手工对账或划拨。</span></div>
+        <div className="info-bar"><ShieldCheck size={17} /><span>仅有同交易 Mint 和最终确认的 USDT Transfer 证据，才计入企业到账；缺少权威链上证据时显示待核实。日期按 UTC+8 事件发生时间；当前待处理托管为余额快照，不回推历史。统计随 Offering 和日期筛选，表格可叠加状态筛选。</span></div>
+        {totals.issues.map(issue=><div className="banner warning" key={issue}>{issue}</div>)}
+        <div className="metric-grid small"><div className="metric"><span>实际配售金额</span><strong>{formatU6(totals.allocatedMinor/1e6)}</strong><small>按配售发生时间</small></div><div className="metric"><span>最终退款金额</span><strong>{formatU6(totals.refundedMinor/1e6)}</strong><small>按退款最终记录时间</small></div><div className="metric"><span>独立外部钱包转入</span><strong>{formatU6(totals.externalMinor/1e6)}</strong><small>本企业钱包 · 独立于 Offering 认购款</small></div></div>
         <div className="metric-grid small">
           <div className="metric">
             <span>已托管并匹配金额</span>
-            <strong>{formatU(statsRows.filter(r=>inPeriod(r.payment.time) && r.view.escrowStatus === '已托管（最终确认）').reduce((n,r)=>n+r.view.evidence!.escrowAmountMinor,0)/1_000_000)}</strong><small>所选期间累计 · Sandbox</small>
+            <strong>{formatU6(totals.escrowMinor/1e6)}</strong><small>所选期间累计 · Sandbox</small>
           </div>
           <div className="metric">
             <span>待处理托管金额</span>
@@ -2209,7 +2215,7 @@ function FundsPage({
           </div>
           <div className="metric">
             <span>企业实际到账（已核实）</span>
-            <strong>{formatU(statsRows.filter(r=>inPeriod(r.view.evidence?.lastSyncedAt || '')).reduce((sum, row) => sum + row.view.receivedAmountMinor, 0) / 1_000_000)}</strong><small>所选期间累计 · 最终 Transfer</small>
+            <strong>{formatU6(totals.receivedMinor/1e6)}</strong><small>按实际到账发生时间 · 最终 Transfer</small>
           </div>
           <div className="metric">
             <span>待核查异常</span>
@@ -5452,7 +5458,8 @@ function DrawerPanel({
                       orderIds.includes(payment.orderId) && payment.status === "最终匹配",
                   )
                   .reduce((sum, payment) => sum + payment.received, 0);
-                const target = off.tokens * off.price;
+                const terms = off.confirmationSnapshot?.offeringTerms || off;
+                const target = terms.tokens * terms.price;
                 const previewAsset = off.confirmationSnapshot?.asset || state.assets.find(item => item.id === off.assetId);
                 const previewInstrument = off.confirmationSnapshot?.instrument || state.instruments.find(item => item.id === off.instrumentId);
                 const previewReturn = off.confirmationSnapshot?.returnDisclosure || off.returnDisclosure;
@@ -5462,29 +5469,31 @@ function DrawerPanel({
                     <DetailHero
                       title={off.name}
                       id={`${off.id} · ${off.round}`}
-                      status={off.subscriptionStatus?.replace(/^Sandbox /, "") || off.status}
+                      status={effectiveOfferingStatus(off)}
                     />
                     <Section title="01 发行方案基本信息">
                     <div className="detail-grid">
-                      <D label="Token 发行份数" value={off.tokens.toLocaleString()} />
-                      <D label="每 Token 价格" value={formatU(off.price)} />
-                      <D label={off.equity?.transaction === "existing_share_transfer" ? "转让总额" : "募集目标"} value={formatU(target)} />
-                       {off.confirmed && <D label={off.equity?.transaction === "existing_share_transfer" ? "已匹配转让款" : "已募集金额"} value={formatU(raised)} />}
-                       {off.confirmed && <D label={off.equity?.transaction === "existing_share_transfer" ? "剩余待匹配转让款" : "剩余募集金额"} value={formatU(Math.max(0, target - raised))} />}
+                      <D label="Token 发行份数" value={terms.tokens.toLocaleString()} />
+                      <D label="每 Token 价格" value={formatU(terms.price)} />
+                      <D label={terms.equity?.transaction === "existing_share_transfer" ? "转让总额" : "募集目标"} value={formatU(target)} />
+                       {off.confirmed && <D label={terms.equity?.transaction === "existing_share_transfer" ? "已匹配转让款" : "已募集金额"} value={formatU(raised)} />}
+                       {off.confirmed && <D label={terms.equity?.transaction === "existing_share_transfer" ? "剩余待匹配转让款" : "剩余募集金额"} value={formatU(Math.max(0, target - raised))} />}
                        {!off.confirmed && <D label="容量状态" value="拟发行，尚未预留" />}
-                      <D label="最低认购" value={formatU(off.minimum || 0)} />
-                       <D label="对应最少 Token" value={off.price > 0 && (off.minimum || 0) > 0 ? String((off.minimum || 0) / off.price) : "待填写"} />
+                      <D label="最低认购" value={formatU(terms.minimum || 0)} />
+                       <D label="对应最少 Token" value={terms.price > 0 && (terms.minimum || 0) > 0 ? String((terms.minimum || 0) / terms.price) : "待填写"} />
                        <D label="当前可用 Token 容量" value={state.instruments.find(i => i.id === off.instrumentId) ? String(Math.max(0, state.instruments.find(i => i.id === off.instrumentId)!.tokenCap - state.instruments.find(i => i.id === off.instrumentId)!.used)) : "待核实"} />
                       <D label="合约状态" value={off.contractStatus?.replace(/^模拟/, "") || "未申请"} />
                       <D label="发布状态" value={off.publicationStatus?.replace(/^Sandbox /, "") || "未发布"} />
                       <D label="Token" value={off.tokenIssuanceStatus || "未发行"} />
                       {off.publicationStatus === "Sandbox 已发布" && <D label="当前业务日期" value={state.sandboxClock || "未设置"} />}
-                      <D label="认购开始日期（UTC+8）" value={off.start || "未填写"} />
-                      <D label="认购截止日期（UTC+8）" value={off.end || "未填写"} />
+                      <D label="认购开始日期（UTC+8）" value={terms.start || "未填写"} />
+                      <D label="原确认截止日期（UTC+8）" value={terms.end || "未填写"} />
+                      {off.effectiveEnd && <D label="当前有效截止日期（UTC+8）" value={off.effectiveEnd} />}
                     </div>
                     </Section>
+                    {terms.equity && <Section title="直接股权发行方案"><div className="detail-grid"><D label="交易方式" value={terms.equity.transaction === "new_issue" ? "新股增发" : "单一出售方老股转让"}/><D label="授权发行股数" value={terms.equity.authorizedShares.toLocaleString()}/><D label="股本核验版本" value={String(terms.equity.capitalVersion)}/><D label="发行前已发行股本" value={off.confirmationSnapshot?.equityCapitalBeforeShares?.toLocaleString() || "尚未固定"}/><D label="收款安排" value="Offering 固定企业收款钱包；老股线下对价由企业自行处理"/>{terms.equity.seller && <><D label="单一出售方" value={terms.equity.seller.name}/><D label="出售方核验引用" value={terms.equity.seller.identityRef}/><D label="已核实持股 / 可转让授权" value={`${terms.equity.seller.verifiedShares} / ${terms.equity.seller.transferableShares} 股`}/><D label="股份来源 / 核验日期" value={`${terms.equity.seller.sourceRef} / ${issuerDate(terms.equity.seller.checkedAt)}`}/></>}</div></Section>}
                     <Section title="02 项目简介与投资者披露">
-                      <p className="body-copy">{off.summary || "尚未填写项目简介"}</p>
+                      <p className="body-copy">{terms.summary || "尚未填写项目简介"}</p>
                        {!previewReturn || previewReturn.kind === "未提供" ? <p className="body-copy">预期回报：未提供</p> : <div className="detail-grid">
                          <D label="预期回报口径" value={previewReturn.kind === "发行方预期年化回报率" ? "发行方预期年化总回报率" : previewReturn.kind} />
                          <D label="预期回报" value={`${previewReturn.minPercent}${typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}%（非承诺）`} />
@@ -5499,7 +5508,7 @@ function DrawerPanel({
                     </Section>
                     <Section title="03 关联资产、权益与资料">
                       <div className="detail-grid">
-                        <D label="所属发行项目" value={state.projects.find((item) => item.id === off.projectId)?.name || "待核对"} />
+                        <D label="所属发行项目" value={(off.confirmationSnapshot?.project || state.projects.find((item) => item.id === off.projectId))?.name || "待核对"} />
                          <D label="关联资产" value={`${previewAsset?.name || "待核对"} · ${off.assetId}`} />
                          <D label="权益结构" value={`${previewInstrument?.name || "待核对"} · ${previewInstrument?.type || "待核对"}`} />
                         <D label={off.publicationStatus === "Sandbox 已发布" ? "实际发布版本" : off.confirmed ? "本期已确认版本" : "拟引用版本"} value={`资产资料版本 ${off.assetVersion || "待核对"} · 权益结构版本 ${off.instrumentVersion || "待核对"} · 发行方案版本 ${off.revision || "待核对"}`} />
@@ -5530,9 +5539,9 @@ function DrawerPanel({
                         }}
                       />
                        <div className="detail-grid">
-                         <D label="收款网络 / 验证状态" value={(() => { const wallet = state.wallets.find(w => w.id === off.walletId); return wallet ? `${wallet.network} · ${wallet.status}` : "钱包待核对"; })()} />
+                         <D label="收款网络 / 验证状态" value={off.confirmationSnapshot ? `OP Mainnet (${off.confirmationSnapshot.networkId ?? "历史未记录"}) · 确认时状态：${off.confirmationSnapshot.walletStatus || "历史未记录"}` : (() => { const wallet = state.wallets.find(w => w.id === off.walletId); return wallet ? `${wallet.network} · ${wallet.status}` : "钱包待核对"; })()} />
                          {off.confirmationSnapshot && <><D label="固定钱包类型" value={off.confirmationSnapshot.walletType || '历史快照未记录'} /><D label="固定网络 / 钱包快照版本" value={`${off.confirmationSnapshot.networkId ?? '历史未记录'} / ${off.confirmationSnapshot.walletSnapshotVersion ?? '历史未记录'}`} /></>}
-                         <D label="发行风险文件" value={(off.confirmationSnapshot?.disclosureFiles || off.disclosureFiles || []).filter(file => file.category === "发行披露").map(file => `${file.name} · v${file.version || "待核对"} · ${file.status} · ${file.visibility || "内部"}`).join("；") || "未上传"} />
+                         <D label="本期发行及股份来源文件" value={(off.confirmationSnapshot?.disclosureFiles || off.disclosureFiles || []).map(file => `${file.category}：${file.name} · v${file.version || "待核对"} · ${file.status} · ${file.visibility || "内部"}`).join("；") || "未上传"} />
                        </div>
                       <LinkRow
                         label="发行披露"
@@ -5552,7 +5561,7 @@ function DrawerPanel({
                         <D label="项目及资产" value={`${off.name} · ${previewAsset?.name || "待核实"}`} />
                         <D label="权益类型" value={previewInstrument?.type || "待核实"} />
                         <D label="核心回报指标" value={previewReturn && previewReturn.kind !== "未提供" ? `${previewReturn.kind} ${previewReturn.minPercent}${typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}% · 非承诺` : previewInstrument?.type === "债权" ? `合同固定年利率 ${previewInstrument.terms?.annualRate || "待核实"}% · 非保证兑付` : previewInstrument?.type === "股权" ? "股息依有效决议 · 不保证分红" : "未提供预期年化"} />
-                        <D label="每份价格 / 最低认购" value={`${formatU(off.price)} / ${formatU(off.minimum || 0)}`} />
+                        <D label="每份价格 / 最低认购" value={`${formatU(terms.price)} / ${formatU(terms.minimum || 0)}`} />
                         <D label="权益期限" value={`${previewInstrument?.terms?.startDate || "待核实"} 至 ${previewInstrument?.terms?.maturityDate || previewInstrument?.terms?.termArrangement || "待核实"}`} />
                         <D label="分配 / 付息周期" value={String(previewInstrument?.terms?.frequency || previewInstrument?.terms?.dividendRights || "以权益文件为准")} />
                         <D label="SPV" value={previewInstrument?.spvMode === "不涉及" ? "不涉及 SPV" : previewInstrument?.spv?.legalName || "待核实"} />
@@ -5586,7 +5595,7 @@ function DrawerPanel({
                             else setDrawer({type:'offering-edit',id:off.id});
                           }}>查看来源资料</button>
                         </span>
-                        <Status value={group.passed ? "已通过" : "待补充"} />
+                        <Status value={conditionResultLabel(group.result || (group.passed?'PASS':'PENDING'))} />
                       </div>)}
                     </Section>
                     <Section title="06 平台执行服务状态">
@@ -5611,6 +5620,7 @@ function DrawerPanel({
                       {off.confirmed && <p className="body-copy">本期发行方案已确认，历史快照及容量预留已固定；请查看原发行任务结果。</p>}
                     </Section>
                     <p className="body-copy">Sandbox 仅模拟发行资料与状态；公开发行、付款、法定登记和链上交易仍须相应业务准入。</p>
+                    <OfferingLifecycleActions state={state} offering={off} setState={setState} toast={toast} go={(m,t)=>{close();go(m,t);if(m==='investors'){const url=new URL(window.location.href);url.searchParams.set('offering',off.id);window.history.replaceState({},'',url);}}} />
                   </>
                 );
               })()}
@@ -5648,7 +5658,7 @@ function DrawerPanel({
               <DetailHero
                 title={order.id}
                 id={`${state.investors.find((i) => i.id === order.investorId)?.name} · ${order.created}`}
-                status={order.status === "已完成" && orderFunds?.receiptStatus !== "企业实际到账" ? "待核实" : order.status}
+                status={orderDisplayStatus(order)}
               />
               <div className="quote">
                 <span>固定订单报价快照</span>
@@ -5686,7 +5696,7 @@ function DrawerPanel({
                 <div className="detail-grid">
                   <D label="原付款引用" value={orderPayment?.id || "未记录"} />
                   <D label="付款状态" value={orderPayment?.status || "未付款"} />
-                  <D label="付款记录时间" value={orderPayment?.time || "未记录"} />
+                  <D label="付款记录时间（UTC+8）" value={issuerDate(orderPayment?.time)} />
                   <D label="网络 / 资产" value="OP Mainnet / USDT" />
                   <D label="托管状态" value={orderFunds?.escrowStatus || "待核实"} />
                   <D label="已核实托管金额" value={orderFunds?.escrowStatus === "已托管（最终确认）" ? formatU(orderFunds.evidence!.escrowAmountMinor / 1_000_000) : "待核实"} />
@@ -5701,7 +5711,7 @@ function DrawerPanel({
                   <D label="登记状态" value={orderFunds?.registrationStatus || "待核实"} />
                   <D label="持有人 / 登记引用" value={orderHolder?.id || "未记录"} />
                   <D label="登记来源" value={orderHolder?.source || "未记录；不得推断外部法定登记"} />
-                  <D label="登记生效时间" value={orderHolder?.effectiveAt || "未记录"} />
+                  <D label="登记生效时间" value={issuerDate(orderHolder?.effectiveAt)} />
                 </div>
               </Section>
               <Section title="Token Mint 与交付">
@@ -5721,7 +5731,7 @@ function DrawerPanel({
                   <D label="已核实到账金额" value={orderFunds?.receivedAmountMinor ? formatU(orderFunds.receivedAmountMinor / 1_000_000) : "待核实"} />
                   <D label="USDT Transfer 交易" value={orderFunds?.evidence?.deliveryTxHash || "未记录"} />
                   <D label="USDT Transfer Log Index" value={orderFunds?.evidence?.transferLogIndex === undefined ? "未记录" : String(orderFunds.evidence.transferLogIndex)} />
-                  <D label="同步时间" value={orderFunds?.lastSyncedAt || "未记录"} />
+                  <D label="同步时间" value={issuerDate(orderFunds?.lastSyncedAt)} />
                 </div>
               </Section>
               <Section title="退款与异常">
@@ -5858,26 +5868,28 @@ function DrawerPanel({
                   <D label="名册范围" value="仅平台登记 RWA 股份，非企业完整股东名册" />
                 </>}
               </div>
-              <Section title="业务锁仓">
+              <Section title="Token 锁仓与法律 / 合同限制">
                 <div className="detail-grid">
                   <D label="锁仓状态" value={holder.registration === "模拟已清偿" && holder.tokens === 0 ? "已结束" : holder.lock} />
                   <D label="锁仓到期" value={holder.lockUntil} />
-                  <D label="起算依据" value="Token 实际最终交付" />
+                  <D label="限制范围" value="本持有人对应的 Token 转移；不等同法律或合同权益冻结" />
+                  <D label="Token 锁仓来源" value={state.tokens.filter(t=>t.orderId===holder.orderId && t.operation==='Mint / 交付').map(t=>`${t.id} · ${t.status} · ${issuerDate(t.time)}`).join('；') || '未记录，锁仓起算待核实'} />
+                  <D label="起算依据" value="以对应 Token 最终交付及锁仓记录为准；缺少记录时待核实" />
                   <D label="法律 / 管理冻结" value="未记录；不得从 Token 锁仓推断" />
                 </div>
                 <p className="body-copy">业务锁仓、Token 合约锁仓及法律/合同权益限制分别核验；缺少独立权威来源时不推断限制状态。</p>
               </Section>
               <Section title="权益变动与来源记录">
                 <p className="body-copy">当前权益来自 {holder.source || "来源待核实"}；关联订单 {holder.orderId}、配售 {holder.allocationId || "未记录"}、登记事件 {holder.registrationEventId || "未记录"}，生效于 {holder.effectiveAt || "未记录"}。</p>
-                {rightsHistory?.entries.map(entry => <p className="body-copy" key={entry.sourceRef}>{entry.type} · {entry.before.toLocaleString()} → {entry.after.toLocaleString()} {holderUnit} · {entry.at} · {entry.sourceRef} · {entry.status}</p>)}
+                {rightsHistory?.entries.map(entry => <p className="body-copy" key={entry.sourceRef}>{entry.type} · {entry.before.toLocaleString()} → {entry.after.toLocaleString()} {holderUnit} · {issuerDate(entry.at)} · {entry.sourceRef} · {entry.status}</p>)}
                 {rightsHistory?.reason && <p className="body-copy">{rightsHistory.reason}</p>}
                 <p className="body-copy">Token 操作独立记录，不从 Token 余额反推上述法律或合同权益。</p>
-                {state.tokens.filter(record => record.holderId === holder.id || record.orderId === holder.orderId || record.sourceHolderId === holder.id || record.targetHolderId === holder.id).map(record => <p className="body-copy" key={record.id}>Token 操作：{record.id} · {record.operation} · {record.amount} Token · {record.status} · {record.time}</p>)}
+                {state.tokens.filter(record => record.holderId === holder.id || record.orderId === holder.orderId || record.sourceHolderId === holder.id || record.targetHolderId === holder.id).map(record => <p className="body-copy" key={record.id}>Token 操作：{record.id} · {record.operation} · {record.amount} Token · {record.status} · {issuerDate(record.time)}</p>)}
               </Section>
               <Section title="Record Date 历史快照与分配">
                 {holderSnapshots.map(snapshot => {
                   const line = snapshot.lines.find(item => item.holderId === holder.id)!;
-                  return <p className="body-copy" key={snapshot.id}>{snapshot.id} · Record Date {snapshot.recordDate} · 固定于 {snapshot.createdAt} · {line.rights.toLocaleString()} {holderUnit} · 权益版本 {snapshot.instrumentVersion} · 来源 {line.orderId} / {line.holderId}</p>;
+                  return <p className="body-copy" key={snapshot.id}>{snapshot.id} · Record Date {snapshot.recordDate} · 固定于 {issuerDate(snapshot.createdAt)} · {line.rights.toLocaleString()} {holderUnit} · 权益版本 {snapshot.instrumentVersion} · 来源 {line.orderId} / {line.holderId}</p>;
                 })}
                 {!holderSnapshots.length && <p className="body-copy">暂无引用该持有人的 Record Date 快照；当前持仓不回填历史快照。</p>}
                 {holderDistributions.map(batch => <p className="body-copy" key={batch.id}>分配批次 {batch.id} · {batch.eventType || "收益分配"} · 快照 {batch.holderSnapshotId || "历史未记录"} · {batch.status}</p>)}
@@ -5951,7 +5963,7 @@ function DrawerPanel({
               <Section title="付款证据">
                 <div className="detail-grid">
                   <D label="网络 / 资产" value="OP Mainnet / USDT" />
-                  <D label="记录时间" value={payment.time} />
+                  <D label="记录时间" value={issuerDate(payment.time)} />
                   <D label="来源" value={payment.environment === 'Sandbox' ? 'Sandbox 模拟事件；不是真实链上凭证' : "旧 Mock 记录；权威证据待核实"} />
                   <D label="付款合约" value={payment.fundsEvidence?.escrowContract || '未记录'} />
                   <D label="USDT 合约标识" value={payment.fundsEvidence?.tokenAddress || '未记录'} />
@@ -5973,7 +5985,7 @@ function DrawerPanel({
                   <D label="USDT Transfer Log" value={payment.fundsEvidence?.transferLogIndex === undefined ? "未记录" : String(payment.fundsEvidence.transferLogIndex)} />
                   <D label="固定企业收款目标" value={receiptView(state,payment).offering?.confirmationSnapshot?.walletAddress || '未记录'} />
                   <D label="登记引用 / 来源" value={receiptView(state,payment).holder ? `${receiptView(state,payment).holder!.id} / Sandbox 平台登记` : '未记录'} />
-                  <D label="数据同步时间" value={receiptView(state, payment).lastSyncedAt} />
+                  <D label="数据同步时间" value={issuerDate(receiptView(state, payment).lastSyncedAt)} />
                 </div>
               </Section>
               <Section title="退款与异常（只读）">
@@ -7305,7 +7317,6 @@ function CreateOffering({
   const [sellerTransferableShares, setSellerTransferableShares] = useState(String(existing?.equity?.seller?.transferableShares || ""));
   const [sellerCheckedAt, setSellerCheckedAt] = useState(existing?.equity?.seller?.checkedAt || "");
   const [sellerSourceRef, setSellerSourceRef] = useState(existing?.equity?.seller?.sourceRef || "");
-  const [collectionBasis, setCollectionBasis] = useState(existing?.equity?.collectionBasis || "");
   const [name, setName] = useState(existing?.name || "");
   const [tokens, setTokens] = useState(existing?.tokens === undefined ? "" : String(existing.tokens));
   const [price, setPrice] = useState(existing?.price === undefined ? "" : String(existing.price));
@@ -7346,8 +7357,6 @@ function CreateOffering({
     transaction: equityTransaction,
     authorizedShares: Number(authorizedShares),
     capitalVersion: capital?.version || 0,
-    recipient: equityTransaction === "new_issue" ? state.company?.name || "" : sellerName,
-    collectionBasis: equityTransaction === "existing_share_transfer" ? collectionBasis : undefined,
     seller: equityTransaction === "existing_share_transfer" ? { name: sellerName, identityRef: sellerIdentityRef, verifiedShares: Number(sellerVerifiedShares), transferableShares: Number(sellerTransferableShares), checkedAt: sellerCheckedAt, sourceRef: sellerSourceRef } : undefined,
   } : undefined;
   const plannedShares = Number(tokens) * sharesPerToken;
@@ -7359,11 +7368,11 @@ function CreateOffering({
         const old = equityTransaction === "existing_share_transfer";
         setName(old ? '普通股老股转让演示' : '普通股新股增发演示');
         setTokens('100000'); setPrice('10'); setMinimum('10'); setAuthorizedShares('100000');
-        setSummary(old ? '单一股东转让已持有普通股；款项经济归属出售股东。' : '发行企业新增普通股；股息按有效决议分配。');
+        setSummary(old ? '单一股东转让已持有普通股；认购款自动进入企业固定钱包，线下对价由企业处理。' : '发行企业新增普通股；股息按有效决议分配。');
         setRiskDisclosure('普通股可能亏损，股息不保证；转让受章程和适用规则限制。');
         setStart(state.sandboxClock); setEnd('2027-02-28');
         setWalletId(state.wallets.find(wallet => wallet.isDefault && wallet.status === '已验证')?.id || '');
-        if (old) { setSellerName('演示出售股东'); setSellerIdentityRef('演示身份依据'); setSellerVerifiedShares('400000'); setSellerTransferableShares('100000'); setSellerCheckedAt(state.sandboxClock); setSellerSourceRef('演示持股证明'); setCollectionBasis('出售方授权发行企业代收，经济归属出售方'); }
+        if (old) { setSellerName('演示出售股东'); setSellerIdentityRef('演示身份依据'); setSellerVerifiedShares('400000'); setSellerTransferableShares('100000'); setSellerCheckedAt(state.sandboxClock); setSellerSourceRef('演示持股证明'); }
         const categories = ['发行披露', ...(old ? ['出售方持股证明', '转让授权', '股份转让协议'] : ['增发决议及授权', '股份认购协议'])];
         setDisclosureFiles(categories.map((category, index) => ({ id: `DEMO-EQUITY-${newOfferingId}-${index}`, name: `演示${category}.pdf`, category, status: '可引用', version: 1, visibility: category === '发行披露' ? '公开' : '内部' })));
         toast('已填充当前股权发行方案；请在正式表单核对并保存');
@@ -7535,10 +7544,9 @@ function CreateOffering({
           <label className="field"><span>发行企业</span><input value={state.company?.name || "待核对"} readOnly /></label>
           <label className="field"><span>交易前已发行总股数</span><input value={capital?.issued ?? "待核对"} readOnly /></label>
           <label className="field"><span>本次授权可{equityTransaction === "new_issue" ? "增发" : "转让"}股数 *</span><input type="number" min="1" step="1" value={authorizedShares} onChange={e => setAuthorizedShares(e.target.value)} /></label>
-          <label className="field"><span>资金经济归属方</span><input value={equityTransaction === "new_issue" ? state.company?.name || "待核对" : sellerName || "待填写出售方"} readOnly /></label>
         </div>
         {equityTransaction === "existing_share_transfer" && <>
-          <div className="info-note"><ShieldCheck size={17} /><p>仅录入本次出售方；发行企业可凭授权代收，转让款仍归出售股东，不计入企业新增融资。</p></div>
+          <div className="info-note"><ShieldCheck size={17} /><p>仅核对本次单一出售方与股份来源。认购款经本期支付合约托管，有效登记并交付后自动转入固定企业钱包；企业向原股东支付线下对价由企业自行处理。</p></div>
           <div className="fields two">
             <label className="field"><span>出售股东法定名称 *</span><input value={sellerName} onChange={e => setSellerName(e.target.value)} /></label>
             <label className="field"><span>必要身份依据 *</span><input value={sellerIdentityRef} onChange={e => setSellerIdentityRef(e.target.value)} /></label>
@@ -7547,7 +7555,6 @@ function CreateOffering({
             <label className="field"><span>出售方持股核对日 *</span><input type="date" value={sellerCheckedAt} onChange={e => setSellerCheckedAt(e.target.value)} /></label>
             <label className="field"><span>股份来源依据 *</span><input value={sellerSourceRef} onChange={e => setSellerSourceRef(e.target.value)} /></label>
           </div>
-          <label className="field"><span>授权收款及出售方经济归属依据 *</span><textarea value={collectionBasis} onChange={e => setCollectionBasis(e.target.value)} /></label>
         </>}
         {(equityTransaction === "new_issue" ? ["增发决议及授权", "股份认购协议"] : ["出售方持股证明", "转让授权", "股份转让协议"]).map(category => <label className="field file-upload-field" key={category}><span>{category} *</span><input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={e => addEquityFile(category, e.target.files?.[0])} /><small>{disclosureFiles.find(file => file.category === category)?.name || "未选择；确认前须可引用"}</small></label>)}
         <div className="info-note"><ShieldCheck size={17} /><p>按本期全部完成登记估算：计划 {Number.isFinite(plannedShares) ? plannedShares.toLocaleString() : "待核对"} 股；总股本 {capital ? (equityTransaction === "new_issue" ? capital.issued + plannedShares : capital.issued).toLocaleString() : "待核对"} 股；实际股本仅随有效登记更新。</p></div>
@@ -8346,6 +8353,8 @@ function CreateDistribution({
 }
 
 function PortalPreview({ state, close }: { state: AppState; close: () => void }) {
+  const [selected, setSelected] = useState<string>();
+  const visible = state.offerings.filter(o => ['Published','Active'].includes(effectiveOfferingPhase(o)) && state.publications.some(p => p.offeringId === o.id && p.confirmedOffering.issuer?.slug === state.portal.slug));
   return (
     <div className="portal-full">
       <header>
@@ -8361,6 +8370,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
         <div className="demo-tag">站点预览</div>
       </header>
       <main>
+        {selected ? <IssuerPortalDetail state={state} id={selected} back={() => setSelected(undefined)} /> : <>
         <section className="portal-hero">
           <div>
             <span>REAL-WORLD ASSETS · VERIFIED DISCLOSURE</span>
@@ -8389,7 +8399,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
             </div>
             <div className="portal-stat">
               <small>当前展示项目</small>
-              <b>{state.offerings.filter((o) => ["认购中", "待开始"].includes(o.status)).length}</b>
+              <b>{visible.length}</b>
               <span>门户内容预览</span>
             </div>
           </div>
@@ -8418,8 +8428,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
             <p>以下内容仅用于只读预览，不构成投资建议或真实认购邀请。</p>
           </div>
           <div className="offering-showcase">
-            {state.offerings
-              .filter((o) => ["认购中", "待开始"].includes(o.status))
+            {visible
               .map((o, i) => (
                 <article key={o.id}>
                   <div className={`property p${i + 1}`}>
@@ -8452,7 +8461,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
                         <b>{formatU(o.price)}</b>
                       </span>
                     </div>
-                    <button onClick={() => alert("当前预览不提供 KYC、支付或认购操作。")}>
+                    <button onClick={() => setSelected(o.id)}>
                       查看项目详情 <ArrowRight size={15} />
                     </button>
                   </div>
@@ -8460,6 +8469,7 @@ function PortalPreview({ state, close }: { state: AppState; close: () => void })
               ))}
           </div>
         </section>
+        </>}
       </main>
       <footer>
         <div>

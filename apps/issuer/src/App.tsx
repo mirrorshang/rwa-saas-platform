@@ -90,7 +90,7 @@ import { OfferingLifecycleActions } from './OfferingLifecycleActions';
 import { IssuerPortalDetail } from './IssuerPortalDetail';
 import { effectiveOfferingPhase, effectiveOfferingEnd, offeringIsPaused, offeringPhaseLabels } from './offeringLifecycle';
 import { conditionResultLabel } from './issuerOfferingLaunch';
-import { issuerDate, issuerBusinessDay, downloadCsv } from './issuerPresentation';
+import { issuerDate, issuerBusinessDay, issuerBusinessText, downloadCsv } from './issuerPresentation';
 import { holderExportRows } from './holderExport';
 import { canonicalFundPayments, fundsSummary, inIssuerPeriod, orderDisplayStatus } from './fundsSummary';
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
@@ -5576,17 +5576,17 @@ function DrawerPanel({
                       <p className="body-copy">以下根据当前资料只读预检查；最终发起时再次核验并固定版本。检查不产生容量预留。</p>
                       {draftConditions?.groups.map(group => <div className="file-box" key={group.key}>
                         <ClipboardCheck size={18} />
-                        <span><b>{group.key}. {group.title}</b>
+                        <span><b>{group.key}. {issuerBusinessText(group.title)}</b>
                           <small>检查目的：{['核验企业身份和套餐准入','确保本期资产资料完整且可引用','核验权益映射、授权容量和固定版本','核验认购数量、价格、日期和最低金额','核验登记后自动释放的企业钱包目标','核验投资者披露、风险和责任依据'][group.key - 1]}</small>
                           <small>{[
                             `企业准入：KYB ${state.kybStatus}；套餐 ${state.plan}，有效期 ${state.planEnd || '未记录'}`,
-                            `资产资料：${off.assetId}，版本 ${off.assetVersion}；资料状态 ${state.assets.find(a => a.id === off.assetId)?.status || '缺失'}`,
+                            `资产资料：${off.assetId}，版本 ${off.assetVersion}；资料状态 ${issuerBusinessText(state.assets.find(a => a.id === off.assetId)?.status || '缺失')}`,
                             `权益映射与容量：${off.instrumentId} ${off.instrumentVersion}；本期 ${off.tokens} Token；授权 ${state.instruments.find(i => i.id === off.instrumentId)?.tokenCap ?? '未记录'} Token`,
                             `认购规则：${off.tokens} × ${off.price} USDT；最低 ${off.minimum} USDT；${off.start} 至 ${off.end}（UTC+8）`,
                             `企业收款配置：${off.walletId}；${state.wallets.find(w => w.id === off.walletId)?.network || '缺失'}；${state.wallets.find(w => w.id === off.walletId)?.status || '未验证'}；投资者付款目标为本期支付合约`,
                             `公开披露：${off.disclosureFiles?.length || 0} 份文件；风险摘要${off.riskDisclosure ? '已填写' : '缺失'}；权限和版本由当前文件核验`,
                           ][group.key - 1]}</small>
-                          <small>{group.reasons.length ? group.reasons.join("；") : '当前适用条件已通过'} · 来源：当前 Sandbox 对象及文件 · {new Date(draftConditions.checkedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})}</small>
+                          <small>{group.reasons.length ? issuerBusinessText(group.reasons.join("；")) : '当前适用条件已通过'} · 来源：当前 Sandbox 对象及文件 · {issuerDate(draftConditions.checkedAt)}</small>
                           <button type="button" className="condition-source" onClick={() => {
                             if (group.key === 2) setDrawer({type:'asset-detail',id:off.assetId});
                             else if (group.key === 3) setDrawer({type:'instrument-detail',id:off.instrumentId});

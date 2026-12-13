@@ -1,5 +1,22 @@
 # V1.1 字段字典
 
+## 2026-12-13 Issuer 投后字段补充（当前实现）
+
+| 字段 / 投影 | 定义与约束 |
+|---|---|
+| RentReport.amountBasis | 新记录固定 property-net-v1，缺失的旧未确认报告须重新核实，不直接套新公式 |
+| assetId / sourceReportId | 物业身份 / 同物业同期间共用源报告；不同期次引用同源，不复制全额池 |
+| periodFrom / periodTo / recordDate | 收益期间起止 / 固定有效登记日期，彼此独立 |
+| sourceAmount / deductionsU / netU | 整物业收入USDT / 扣项 / 净收益；新记录无FX录入，最多6位小数 |
+| propertyRentAllocation | 固定合同及登记映射→绝对参与比例；净收益×比例，不把已售比例归一；BigInt微USDT，最大余数、同余按holderId |
+| debtPrincipalView | authorized参考上限 / registered原有效登记 / paid有效最终本金支付 / outstanding实际未偿；缺源undefined而不是0 |
+| DistributionBatch.createdAt / confirmedAt | 本次实际创建 / 待复核→已确认提交时间；旧历史不回填，不以Record Date代替确认时间 |
+| Activity.sourceRef / actor / version / reason / offeringId | 原意图或源对象 / 最小脱敏操作者 / 权益版本（有来源时）/ 原因 / 期次关联 |
+| reportProjection.query / asOf | type、assetId、offeringId、from、to统一scope；UTC+8日期；asOf为当前投影时间，非历史期末余额 |
+| Token证据投影 | 原任务、业务对象、登记、钱包、hash、独立Log/区块/最终性；缺钱包、合约身份或Mint区块不得判最终一致 |
+
+权益单位按房地产合同参与%、债权USDT名义本金、普通股股数展示，Token份数独立。字段可选不等于可推断：旧事实缺源须明确待核实。详见[最终交付报告](../../FRONTEND-REMEDIATION/ISSUER-POST-INVESTMENT-FINAL-DELIVERY-REPORT.md)。
+
 ## 2026-12-12 当前Issuer增量（已授权同步）
 
 | 字段/投影 | 当前定义 |

@@ -1,5 +1,18 @@
 # 工程师总交接指南
 
+## 2026-12-13 Issuer PI-01～04 累计候选交接
+
+当前实现只涉及Issuer前端、Mock和文档；以[批准规格](../../../PRODUCT/V1.1-ISSUER-POST-INVESTMENT-UI-READY-PRD.md)及[最终交付报告](../../FRONTEND-REMEDIATION/ISSUER-POST-INVESTMENT-FINAL-DELIVERY-REPORT.md)为入口，历史报告保留。
+
+- 复用 postInvestmentPresentation / tokenEvidence / postInvestmentLifecycle / rentEntitlements / postInvestmentReports 投影，禁止新增第二套资金、登记或容量账本。报表资金使用既有fundsSummary去重。
+- recordBusinessChanges在App状态提交边界记录实际变化和新批次时间；初始数据不回填历史。拒绝记录与成功记录区分；幂等依赖业务对象及原请求。
+- 新租金固定property-net-v1，来源/多期/重叠/比例/微USDT尾差由业务函数检查。旧确认历史保留独立事实；不批量迁移已付金额。
+- Token证据旧数据仍缺可信接收钱包、合约身份及Mint独立区块。真实接入必须来自授权服务，不能从付款网络推断或用静态勾选补齐。
+- 启动apps/issuer/scripts/start-post-investment-candidate.mjs，独立5195，动态注入Git HEAD meta；不要停旧服务。验收脚本verify-post-investment-browser.mjs使用已有Playwright和独立headless配置。
+- 231/231、TypeScript及Build通过，构建仍有chunk>500kB提示；两CSV已真实下载，证据归档于报告同级ISSUER-POST-INVESTMENT-EVIDENCE。PNG留本机cache，因未安装Git LFS不提交二进制、不安装工具。
+
+PR55保留Draft/Open/Unmerged，base为PR54分支；main、PR53、PR54不改。最终文档HEAD、CI和运行meta在PR及本机final-delivery-version.json核对，不将源码SHA当作文档最终HEAD。产品最终人工验收、生产服务和未覆盖角色/异常路径均未完成。
+
 ## 1. 先固定读取版本
 
 优先核对：

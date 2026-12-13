@@ -1,0 +1,72 @@
+{
+  "sourceSha": "508990ed6ab9f77efdc69327b59fbe1dfc8787e2",
+  "rebase": "Preserved remote product-design documents through a7d6eaf3. Issuer source tree is identical to browser-tested original commit 29f32ece8e1b1790922ed245fdc22ed24c18b14c; git diff 29f32ece 508990ed -- apps/issuer is empty.",
+  "browser": {
+    "at": "2026-12-13T15:35:41.745Z",
+    "sha": "29f32ece8e1b1790922ed245fdc22ed24c18b14c",
+    "cases": [
+      {
+        "id": "summary-and-two-widths",
+        "status": "PASS"
+      },
+      {
+        "id": "versioned-drawers-public-permission",
+        "status": "PASS"
+      },
+      {
+        "id": "capital-blockers-specific-actions",
+        "status": "PASS"
+      },
+      {
+        "id": "single-checklist-correct-return-and-declaration",
+        "status": "PASS"
+      },
+      {
+        "id": "console",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "scope": "fresh isolated browser, controlled fixture; user storage not accessed"
+  },
+  "checks": {
+    "relatedTests": "11/11 PASS",
+    "typeScript": "PASS",
+    "build": "PASS; existing >500kB chunk warning",
+    "diffCheck": "PASS"
+  },
+  "artifacts": [
+    {
+      "path": "apps/issuer/.candidate-cache/offering-review-ui-final/summary-1280.png",
+      "sha256": "611adbd95e9b6ec86a06760cdbdeb5b177dbe7863be8b25b6a29ef796d534813",
+      "visuallyReviewed": true
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/offering-review-ui-final/asset-drawer-1440.png",
+      "sha256": "514560de0ea69bd7acc9b728bb942fc6d4f11ffcabb36228ddafe217891f1209",
+      "visuallyReviewed": true
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/offering-review-ui-final/checks-final-1280.png",
+      "sha256": "1c41b988407259fa057056da7ca65851c344efb711cffac84937d70c8c1167d4",
+      "visuallyReviewed": true
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/offering-review-ui-final/capital-blockers-1440.png",
+      "sha256": "947fe92987e20b3f1b41e69876906245ed3541f64779f9aeac044dec3b8ac77a",
+      "visuallyReviewed": true
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/offering-review-ui-tests.log",
+      "sha256": "0d0292dd9c673a0a0f5993a08a066042e9af7ac433aaed168c1ca918ffa3f0ef"
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/offering-review-ui-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/offering-review-ui-build.log",
+      "sha256": "5d84a71d2e71b39e835faa68370073feddcebee582685c62dbcfc0d1e42ceab1"
+    }
+  ]
+}

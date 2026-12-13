@@ -1,0 +1,51 @@
+{
+  "sourceSha": "f39a8bef96199dfbb46db2d4c295296d6e542242",
+  "baselineSha": "19cf3796c91869d756011763334e3548f49a3c06",
+  "revisionNote": "Browser exercised the final implementation in the worktree before its unchanged source was committed as sourceSha. Browser meta records baselineSha at that time; final serving meta is checked separately after delivery.",
+  "browser": {
+    "at": "2026-12-13T15:57:23.821Z",
+    "sha": "19cf3796c91869d756011763334e3548f49a3c06",
+    "cases": [
+      {
+        "id": "summary-and-two-widths",
+        "status": "PASS"
+      },
+      {
+        "id": "versioned-drawers-public-permission",
+        "status": "PASS"
+      },
+      {
+        "id": "capital-blockers-specific-actions",
+        "status": "PASS"
+      },
+      {
+        "id": "single-checklist-correct-return-and-declaration",
+        "status": "PASS"
+      },
+      {
+        "id": "console",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "scope": "fresh isolated browser, controlled fixture; user storage not accessed"
+  },
+  "checks": {
+    "typeScript": "PASS",
+    "build": "PASS; existing chunk warning",
+    "diffCheck": "PASS",
+    "typography": "Label/value/title font sizes and family equal existing detail fields; action size/family equals existing secondary button; actions bottom-aligned; cover <=80px high at 1280/1440"
+  },
+  "screenshots": [
+    {
+      "path": "apps/issuer/.candidate-cache/offering-review-ui-typography-final/summary-1280.png",
+      "sha256": "4cf8f743fa0147afc7a3a6716ea693cddb4174537b7eaa301798c613fd0c4d10",
+      "visuallyReviewed": true
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/offering-review-ui-typography-final/summary-1440.png",
+      "sha256": "8d30d0ce2af2ac83a16cd532bf1a202ddd7f5cd44a36e9368740330d06887461",
+      "visuallyReviewed": true
+    }
+  ]
+}

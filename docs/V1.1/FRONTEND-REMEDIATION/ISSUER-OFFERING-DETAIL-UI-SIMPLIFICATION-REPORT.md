@@ -1,5 +1,15 @@
 # Issuer 发行详情精简修复记录
 
+## 2026-12-13 字体与布局一致性补修
+
+用户确认字段和交互无误后，授权仅统一视觉。沿用原页字体栈；摘要及抽屉字段标签10px、数值12px，与原详情字段实测一致，摘要标题12px/600、辅助说明10～11px。采用页面既有颜色变量、16px间距和标准secondary按钮。封面为104×76缩略图，两卡标题与字段对齐、字段两列、操作按钮底部对齐；钱包及公开预览同步视觉，不改变字段、快照、权限或门禁。
+
+源码提交f39a8bef96199dfbb46db2d4c295296d6e542242，修改OfferingReviewSummary.tsx、index.css及verify-offering-review-ui.mjs。独立浏览器5项通过，新增实测字体族/字号与原页标签、数值及按钮相同的断言，并核对按钮基线、缩略图尺寸及1280/1440无横溢；两种宽度截图已实际查看。TypeScript、Build、diff check通过；保留原大chunk提示。无新增业务逻辑，不为纯视觉改动新增业务单测。此前11项回归为上一轮结果，本轮业务行为由上述5项定向浏览器复验，最终全量以PR最新CI为准。
+
+用户现有Sandbox未访问或重置。保持已修复、待产品负责人复测，PR55 Draft/Open/Unmerged。[本次文本证据与截图摘要](ISSUER-OFFERING-DETAIL-TYPOGRAPHY-EVIDENCE.json)；最终HEAD及CI在PR描述与交付回复，本机版本记录为apps/issuer/.candidate-cache/offering-typography-final-version.json。
+
+以下保留此前精简实施记录。
+
 2026-12-13；基线742e333513ee10c62dfd70a92228716d542ea58f，沿用[Draft PR55](https://github.com/mirrorshang/rwa-saas-platform/pull/55)。用户已确认“关键发行摘要＋同页按需查完整资料＋明确阻断提示”的方案，本次替代上一轮默认铺开03/04及重复检查清单的呈现方式。
 
 ## 实际变更

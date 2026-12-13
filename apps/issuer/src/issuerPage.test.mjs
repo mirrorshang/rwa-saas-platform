@@ -177,7 +177,7 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     await clickButton("发行管理");
     assert.equal([...document.querySelectorAll('button')].some(item => normalized(item.textContent) === '查看发行准备资料'), false, '列表不能直接打开任意发行的准备资料');
     await click(document.querySelector("table tbody tr"));
-    assert.deepEqual([...document.querySelectorAll('.drawer-section > h3')].map(item => item.textContent).slice(0, 4), ['01 发行方案基本信息', '02 项目简介与投资者披露', '03 关联资产、权益与资料', '04 投资者公开信息预览']);
+    assert.deepEqual([...document.querySelectorAll('.drawer-section > h3')].map(item => item.textContent).slice(0, 4), ['01 发行方案基本信息', '02 项目简介与投资者披露', '03 关联资产与权益摘要', '04 投资者公开资料']);
     assert.equal(findButton("确认并发起演示发行").disabled, true, "待扫描披露须阻断最终操作");
     assert.equal(readState().offerings[0].confirmed, false, "待扫描披露不得确认发行");
     assert.equal(readState().instruments[0].used, 0, "失败确认不得占用权益容量");

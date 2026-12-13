@@ -1,4 +1,17 @@
 import type {AppState,Offering} from './data.ts';
+export type CorrectionTarget='company'|'asset'|'rights'|'wallet'|'return'|'settings'|'disclosure'|'capital'|'related-offerings';
+/** Presentation guidance only. The original issuance guards remain authoritative. */
+export function offeringConditionActions(key:number,reasons:string[]):{target:CorrectionTarget;label:string}[]{
+ const actions=new Map<CorrectionTarget,string>();
+ for(const reason of reasons){
+   if(key===4&&/股本.*(?:变化|版本|核对)/.test(reason))actions.set('capital','核对股本及引用版本');
+   if(key===4&&/已有活动.*股权发行|已有.*(?:进行中|活动).*发行/.test(reason))actions.set('related-offerings','查看关联发行');
+   if(key===4&&/股本.*(?:变化|版本|核对)|已有活动.*股权发行/.test(reason))continue;
+   const target:CorrectionTarget=key===1?'company':key===2?'asset':key===3?'rights':key===5?'wallet':key===6?'disclosure':/测算|预期|预测|回报/.test(reason)?'return':'settings';
+   actions.set(target,{company:'完善企业准入资料',asset:'补充资产资料',rights:'核对权益及版本',wallet:'核对收款钱包',disclosure:'补充发行披露文件',return:'完善回报测算',settings:'核对发行设置',capital:'核对股本', 'related-offerings':'查看关联发行'}[target]);
+ }
+ return [...actions].map(([target,label])=>({target,label}));
+}
 /** Read the intended version, never silently substitute a newer editable object. */
 export function offeringReviewSource(state:AppState,off:Offering){
  const publication=state.publications.find(p=>p.offeringId===off.id);

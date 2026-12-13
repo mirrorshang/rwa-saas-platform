@@ -109,8 +109,9 @@ import { formatResidentialMoney, normalizedResidentialDetails, residentialMoney,
 import { assetValueBasis, assetValueDisplay } from "./assetValue";
 import { residentialReferenceIssues } from "./residentialReference";
 import { readRasterImage } from "./imageUpload";
-import {offeringReviewSource} from './offeringReview';
-import {AssetReview,InstrumentReview,ReviewFiles,ConditionSummary,correctionLabel} from './OfferingReviewDetails';
+import {offeringReviewSource,type CorrectionTarget} from './offeringReview';
+import {ConditionSummary,ConditionReminder} from './OfferingReviewDetails';
+import {OfferingReviewSummary} from './OfferingReviewSummary';
 import {IssuerSiteSettings} from './IssuerSiteSettings';
 import {publishIssuerSite} from './issuerSite';
 import { amountCents, exactMinimumTokens, minimumSubscriptionIssue } from "./offeringAmount";
@@ -4078,13 +4079,15 @@ function DrawerPanel({
   const issuanceTask = state.issuanceTasks.find((item) => item.offeringId === off?.id);
   const publication = state.publications.find((item) => item.offeringId === off?.id);
   const draftConditions = off && drawer.type === "offering-detail" ? checkDraftOfferingConditions(state, off.id, new Date().toISOString()) : null;
-  const correctCondition=(key:number)=>{
+  const correctCondition=(key:number,target?:CorrectionTarget)=>{
     if(!off)return;
+    if(target==='capital'){setDrawer({type:'asset-detail',id:off.assetId,returnOfferingId:off.id});return;}
+    if(target==='related-offerings'){go('assets','发行管理');const url=new URL(window.location.href);url.searchParams.set('instrument',off.instrumentId);window.history.replaceState({},'',url);return;}
     if(key===1){close();go('company','企业资料与 KYB');return;}
     if(key===2){setDrawer({type:'asset-edit',id:off.assetId,returnOfferingId:off.id});return;}
     if(key===3){setDrawer({type:'instrument-create',id:off.instrumentId,returnOfferingId:off.id});return;}
     if(key===5){setDrawer({type:'wallet-detail',id:off.walletId,returnOfferingId:off.id});return;}
-    setDrawer({type:'offering-edit',id:off.id,returnOfferingId:off.id,focus:key===4?'return':'disclosure'});
+    setDrawer({type:'offering-edit',id:off.id,returnOfferingId:off.id,focus:target==='return'?'return':key===6?'disclosure':'settings'});
   };
   const launchOffering = (current: Offering) => setState(latest => {
     const result = confirmAndLaunchSandboxOffering(latest, current.id, current.revision || 1, declarationFor === current.id, new Date().toISOString());
@@ -4845,118 +4848,21 @@ function DrawerPanel({
                        </div>}
                        <p className="body-copy">主要投资风险：{off.confirmationSnapshot?.offeringTerms.riskDisclosure || off.riskDisclosure || "未填写"}</p>
                     </Section>
-                    <Section title="03 关联资产、权益与资料">
-                      <p className="body-copy">{review.source}；以下在当前页面核对完整业务资料，历史快照不随当前对象修改。</p>
-                      <details open><summary>资产完整资料与图片</summary><AssetReview asset={previewAsset}/><ReviewFiles files={previewAsset?.files||[]}/></details>
-                      <details open><summary>权益完整条款、映射及容量</summary><InstrumentReview instrument={previewInstrument} state={state} offering={off}/><ReviewFiles files={previewInstrument?.files||[]}/></details>
-                      <div className="detail-grid">
-                        <D label="所属发行项目" value={(off.confirmationSnapshot?.project || state.projects.find((item) => item.id === off.projectId))?.name || "待核对"} />
-                         <D label="关联资产" value={`${previewAsset?.name || "待核对"} · ${off.assetId}`} />
-                         <D label="权益结构" value={`${previewInstrument?.name || "待核对"} · ${previewInstrument?.type || "待核对"}`} />
-                        <D label={off.publicationStatus === "Sandbox 已发布" ? "实际发布版本" : off.confirmed ? "本期已确认版本" : "拟引用版本"} value={`资产资料版本 ${off.assetVersion || "待核对"} · 权益结构版本 ${off.instrumentVersion || "待核对"} · 发行方案版本 ${off.revision || "待核对"}`} />
-                        {off.confirmed && <D label="本期确认时间（UTC+8）" value={off.confirmationSnapshot?.confirmedAt ? new Date(off.confirmationSnapshot.confirmedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}) : "历史版本未记录"} />}
-                      </div>
-                      <LinkRow
-                        label="资产档案"
-                        value={state.assets.find((a) => a.id === off.assetId)?.name || ""}
-                        onClick={() => {
-                          close();
-                          go("assets", "资产管理");
-                        }}
-                      />
-                      <LinkRow
-                        label="权益结构"
-                        value={state.instruments.find((i) => i.id === off.instrumentId)?.name || ""}
-                        onClick={() => {
-                          close();
-                          go("assets", "权益结构");
-                        }}
-                      />
-                      <LinkRow
-                        label="企业收款钱包"
-                         value={off.confirmationSnapshot ? `${off.confirmationSnapshot.walletId} · ${off.confirmationSnapshot.walletAddress}` : state.wallets.find((w) => w.id === off.walletId)?.name || "未选择"}
-                        onClick={() => {
-                          close();
-                          go("company", "钱包管理");
-                        }}
-                      />
-                       <div className="detail-grid">
-                         {!off.confirmationSnapshot&&<D label="企业收款钱包类型 / 地址" value={(()=>{const w=state.wallets.find(w=>w.id===off.walletId);return w?w.type+' / '+w.address:'未选择';})()}/>}
-                         <D label="收款网络 / 验证状态" value={off.confirmationSnapshot ? `OP Mainnet (${off.confirmationSnapshot.networkId ?? "历史未记录"}) · 确认时状态：${off.confirmationSnapshot.walletStatus || "历史未记录"}` : (() => { const wallet = state.wallets.find(w => w.id === off.walletId); return wallet ? `${wallet.network} · ${wallet.status}` : "钱包待核对"; })()} />
-                         {off.confirmationSnapshot && <><D label="固定钱包类型" value={off.confirmationSnapshot.walletType || '历史快照未记录'} /><D label="固定网络 / 钱包快照版本" value={`${off.confirmationSnapshot.networkId ?? '历史未记录'} / ${off.confirmationSnapshot.walletSnapshotVersion ?? '历史未记录'}`} /></>}
-                         <D label="本期发行及股份来源文件" value={(off.confirmationSnapshot?.disclosureFiles || off.disclosureFiles || []).map(file => `${file.category}：${file.name} · v${file.version || "待核对"} · ${file.status} · ${file.visibility || "内部"}`).join("；") || "未上传"} />
-                       </div>
-                      <LinkRow
-                        label="发行披露"
-                        value={
-                          off.disclosureFiles?.[0]
-                            ? `${off.disclosureFiles[0].name} · ${off.disclosureFiles[0].status}`
-                            : "未上传"
-                        }
-                        onClick={() =>
-                          toast("发行披露文件只能通过创建或编辑草稿选择；文件完成核验后才可引用")
-                        }
-                      />
+                    <Section title="03 关联资产与权益摘要">
+                      <OfferingReviewSummary state={state} offering={off}/>
                     </Section>
-                    <Section title="04 投资者公开信息预览">
-                      <details open><summary>公开资产字段与图片</summary><AssetReview asset={previewAsset} publicOnly/></details>
-                      <details open><summary>公开权益条款</summary><InstrumentReview instrument={previewInstrument} state={state} offering={off} publicOnly/></details>
-                      <p className="body-copy">{off.confirmed ? "以下使用已确认的固定版本。" : "以下为草稿预览；确认后才会冻结版本。"} 公开发行与上架仍须完成相应审核。</p>
-                      <div className="detail-grid">
-                        <D label="发行摘要" value={terms.summary||'未填写'}/>
-                        <D label="主要投资风险" value={terms.riskDisclosure||'未填写'}/>
-                        <D label="认购开放 / 当前有效截止" value={terms.start+' / '+(off.effectiveEnd||terms.end)}/>
-                        {previewReturn&&previewReturn.kind!=='未提供'&&<><D label="公开测算日期 / 预测期间" value={(previewReturn.calculatedAt||'未提供')+' / '+(previewReturn.period||'未提供')}/><D label="公开收益测算说明" value={previewReturn.calculationNotes||[previewReturn.assumptions,previewReturn.feesAndTaxes].filter(Boolean).join('；')||'未提供'}/><D label="公开测算依据" value={previewReturn.evidence||'未提供'}/></>}
-                        <D label="项目及资产" value={`${off.name} · ${previewAsset?.name || "待核实"}`} />
-                        <D label="权益类型" value={previewInstrument?.type || "待核实"} />
-                        <D label="核心回报指标" value={previewReturn && previewReturn.kind !== "未提供" ? `${previewReturn.kind} ${previewReturn.minPercent}${typeof previewReturn.maxPercent === "number" ? `–${previewReturn.maxPercent}` : ""}% · 非承诺` : previewInstrument?.type === "债权" ? `合同固定年利率 ${previewInstrument.terms?.annualRate || "待核实"}% · 非保证兑付` : previewInstrument?.type === "股权" ? "股息依有效决议 · 不保证分红" : "未提供预期年化"} />
-                        <D label="每份价格 / 最低认购" value={`${formatU(terms.price)} / ${formatU(terms.minimum || 0)}`} />
-                        <D label="权益期限" value={`${previewInstrument?.terms?.startDate || "待核实"} 至 ${previewInstrument?.terms?.maturityDate || previewInstrument?.terms?.termArrangement || "待核实"}`} />
-                        <D label="分配 / 付息周期" value={String(previewInstrument?.terms?.frequency || previewInstrument?.terms?.dividendRights || "以权益文件为准")} />
-                        <D label="SPV" value={previewInstrument?.spvMode === "不涉及" ? "不涉及 SPV" : previewInstrument?.spv?.legalName || "待核实"} />
-                        <D label="法律权利主体" value={String(previewInstrument?.terms?.shareIssuer || previewInstrument?.terms?.responsibleParty || "待核实")} />
-                        <D label="退出 / 偿还" value={String(previewInstrument?.terms?.exitArrangement || previewInstrument?.terms?.repayment || previewInstrument?.terms?.expiryArrangement || "以权益文件为准")} />
-                      </div>
-                      <p className="body-copy">已授权公开文件：{previewFiles.length ? previewFiles.map(file => `${file.name} v${file.version}`).join("、") : "暂无；不能确认新版披露"}</p>
-                      <ReviewFiles files={previewFiles} publicOnly/>
+                    <Section title="04 投资者公开资料">
+                      <OfferingReviewSummary state={state} offering={off} publicPreview/>
                       {publication && off.disclosureSchemaVersion === 2 && <Button variant="secondary" onClick={() => { try { const dto = buildPublishedOfferingDisclosure(publication); const blob = new Blob([JSON.stringify(dto, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${off.id}-published-disclosure-v1.1.json`; anchor.click(); URL.revokeObjectURL(url); toast("已从本次发布快照导出公开披露文件"); } catch (error) { toast(error instanceof Error ? error.message : "披露导出失败"); } }}>导出已发布披露数据 JSON</Button>}
                       {publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(localStorage, window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(localStorage, publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? '上架申请已提交，等待平台审核' : '本次发布的上架申请已存在或资料不完整')}>申请总投资者平台上架</Button>}
                     </Section>
                     <Section title="05 发行条件检查">
-                      <p className="body-copy">以下根据当前资料只读预检查；最终发起时再次核验并固定版本。检查不产生容量预留。</p>
                       {draftConditions&&<ConditionSummary report={draftConditions} onCorrect={correctCondition}/>}
-                      {draftConditions?.groups.map(group => <div className="file-box" key={group.key}>
-                        <ClipboardCheck size={18} />
-                        <span><b>{group.key}. {issuerBusinessText(group.title)}</b>
-                          <small>检查目的：{['核验企业身份和套餐准入','确保本期资产资料完整且可引用','核验权益映射、授权容量和固定版本','核验认购数量、价格、日期和最低金额','核验登记后自动释放的企业钱包目标','核验投资者披露、风险和责任依据'][group.key - 1]}</small>
-                          <small>{[
-                            `企业准入：KYB ${state.kybStatus}；套餐 ${state.plan}，有效期 ${state.planEnd || '未记录'}`,
-                            `资产资料：${off.assetId}，版本 ${off.assetVersion}；资料状态 ${issuerBusinessText(state.assets.find(a => a.id === off.assetId)?.status || '缺失')}`,
-                            `权益映射与容量：${off.instrumentId} ${off.instrumentVersion}；本期 ${off.tokens} Token；授权 ${state.instruments.find(i => i.id === off.instrumentId)?.tokenCap ?? '未记录'} Token`,
-                            `认购规则：${off.tokens} × ${off.price} USDT；最低 ${off.minimum} USDT；${off.start} 至 ${off.end}（UTC+8）`,
-                            `企业收款配置：${off.walletId}；${state.wallets.find(w => w.id === off.walletId)?.network || '缺失'}；${state.wallets.find(w => w.id === off.walletId)?.status || '未验证'}；投资者付款目标为本期支付合约`,
-                            `公开披露：${off.disclosureFiles?.length || 0} 份文件；风险摘要${off.riskDisclosure ? '已填写' : '缺失'}；权限和版本由当前文件核验`,
-                          ][group.key - 1]}</small>
-                          <small>{group.reasons.length ? issuerBusinessText(group.reasons.join("；")) : '当前适用条件已通过'} · 来源：当前 Sandbox 对象及文件 · {issuerDate(draftConditions.checkedAt)}</small>
-                          <button type="button" className="condition-source" onClick={()=>correctCondition(group.key)}>{correctionLabel(group.key)}</button>
-                        </span>
-                        <Status value={conditionResultLabel(group.result || (group.passed?'PASS':'PENDING'))} />
-                      </div>)}
+                      <p className="body-copy">Sandbox 演示；真实发行服务尚未开放。最终发起时重新核验，检查不产生容量预留。</p>
                     </Section>
-                    <Section title="06 平台执行服务状态">
-                      <div className="detail-grid">
-                        <D label="当前环境" value="Sandbox 演示" />
-                        <D label="发行任务" value={issuanceTask ? `${issuanceTask.id} · ${issuanceTask.status}` : "尚未发起"} />
-                        <D label="发布结果" value={publication ? `演示已发布 · ${publication.id}` : "尚未发布"} />
-                        <D label="真实发行服务" value="尚未开放" />
-                      </div>
-                      {issuanceTask?.reason && <p className="body-copy">原任务原因：{issuanceTask.reason}</p>}
-                      <p className="body-copy">任务受理与演示发布均不代表真实付款、法定登记或 Token 交付。</p>
-                      {demoHostEnabled() && issuanceTask && ["已提交", "执行中"].includes(issuanceTask.status) && <Button variant="secondary" onClick={() => completeDemoIssuance(off)}>完成演示发行</Button>}
-                    </Section>
-                    <Section title="07 企业责任声明与最终操作">
+                    <Section title="06 企业责任声明与最终操作">
                       {!off.confirmed && off.status === "草稿" && <>
-                        {draftConditions&&<ConditionSummary report={draftConditions} onCorrect={correctCondition}/>}
+                        {draftConditions&&<ConditionReminder report={draftConditions}/>}
                         <label className="offering-declaration"><input type="checkbox" checked={declarationFor === off.id} onChange={event => setDeclarationFor(event.target.checked ? off.id : "")} /><span>我已核对本期发行资料、风险披露、收款钱包及 Sandbox 演示责任</span></label>
                         <p role="status">{declarationFor===off.id?'责任声明已确认；资料改变后须重新阅读并勾选。':'请阅读并勾选责任声明；资料发生变化后须重新确认。'}</p>
                         <div className="instrument-detail-actions">
@@ -4967,6 +4873,7 @@ function DrawerPanel({
                       {off.confirmed && <p className="body-copy">本期发行方案已确认，历史快照及容量预留已固定；请查看原发行任务结果。</p>}
                     </Section>
                     <p className="body-copy">Sandbox 仅模拟发行资料与状态；公开发行、付款、法定登记和链上交易仍须相应业务准入。</p>
+                    {demoHostEnabled()&&issuanceTask&&["已提交","执行中"].includes(issuanceTask.status)&&<Button variant="secondary" onClick={()=>completeDemoIssuance(off)}>完成演示发行</Button>}
                     {off.confirmed&&<OfferingLifecycleActions state={state} offering={off} setState={setState} toast={toast} go={(m,t)=>{close();go(m,t);if(m==='investors'){const url=new URL(window.location.href);url.searchParams.set('offering',off.id);window.history.replaceState({},'',url);}}} />}
                   </>
                 );
@@ -6871,7 +6778,7 @@ function CreateOffering({
         {(equityTransaction === "new_issue" ? ["增发决议及授权", "股份认购协议"] : ["出售方持股证明", "转让授权", "股份转让协议"]).map(category => <label className="field file-upload-field" key={category}><span>{category} *</span><input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={e => addEquityFile(category, e.target.files?.[0])} /><small>{disclosureFiles.find(file => file.category === category)?.name || "未选择；确认前须可引用"}</small></label>)}
         <div className="info-note"><ShieldCheck size={17} /><p>按本期全部完成登记估算：计划 {Number.isFinite(plannedShares) ? plannedShares.toLocaleString() : "待核对"} 股；总股本 {capital ? (equityTransaction === "new_issue" ? capital.issued + plannedShares : capital.issued).toLocaleString() : "待核对"} 股；实际股本仅随有效登记更新。</p></div>
       </>}
-      <div className="form-section-title"><b>发行与认购设置</b><small>按 USDT 金额填写；最低认购额须对应整数份 Token</small></div>
+      <div className="form-section-title" id="offering-settings"><b>发行与认购设置</b><small>按 USDT 金额填写；最低认购额须对应整数份 Token</small></div>
       <div className="fields two">
         <label className="field">
           <span>发行 Token 数量 *</span>

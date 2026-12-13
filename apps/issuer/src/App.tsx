@@ -1,4 +1,5 @@
 import { TokenManagement } from "./TokenManagement";
+import { TokenOperationDetail, TokenContractDetail } from "./TokenEvidenceViews";
 import { LifecycleCards, LifecycleDetail, MaturitySummary, DistributionBasis } from "./IssuerLifecycleViews";
 import { RentReportForm, RentBatchForm } from "./RentForms";
 import { fixedInstrument, rightsUnit } from "./postInvestmentPresentation";
@@ -4409,6 +4410,7 @@ function DrawerPanel({
     "holder-detail": "持有人详情",
     "payment-detail": "付款详情",
     "token-detail": "Token 操作详情",
+    "contract-detail": "Token 合约及容量详情",
     "lifecycle-detail": "存续履约详情",
     "wallet-detail": "钱包详情",
     "wallet-create": "绑定钱包",
@@ -5707,44 +5709,8 @@ function DrawerPanel({
             </>
           )}
           {drawer.type === 'lifecycle-detail' && <LifecycleDetail state={state} id={(drawer.id||'').replace(/^LIF:/,'')} setDrawer={setDrawer} />}
-          {token && (
-            <>
-              <DetailHero title={token.id} id={token.tx} status={token.status} />
-              <div className="detail-grid">
-                <D label="操作类型" value={token.operation.replace(/模拟/g, "")} />
-                <D label="Token 数量" value={token.amount.toLocaleString()} />
-                <D label="来源订单" value={token.orderId} />
-                <D label="事件时间（UTC+8）" value={issuerDate(token.time)} />
-              </div>
-              <Section title="受控守卫">
-                <div className="guard-list">
-                  <span>
-                    <Check size={15} />
-                    订单已确认
-                  </span>
-                  <span>
-                    <Check size={15} />
-                    付款最终匹配
-                  </span>
-                  <span>
-                    <Check size={15} />
-                    授权容量充足
-                  </span>
-                  <span>
-                    <Check size={15} />
-                    配售决定存在
-                  </span>
-                </div>
-              </Section>
-              <div className="banner warning">
-                <AlertCircle size={17} />
-                <div>
-                  <b>网络结果记录</b>
-                  <p>交易引用尚待链上服务核验，不能作为合约部署或权益凭证交付的依据。</p>
-                </div>
-              </div>
-            </>
-          )}
+          {drawer.type === "contract-detail" && <TokenContractDetail state={state} id={(drawer.id||'').replace(/^CONTRACT:/,'')} setDrawer={setDrawer} toast={toast} />}
+          {token && <TokenOperationDetail state={state} token={token} setDrawer={setDrawer} toast={toast} />}
           {wallet && (
             <>
               <DetailHero title={wallet.name} id={wallet.id} status={wallet.status} />

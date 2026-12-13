@@ -1,7 +1,7 @@
 import type { AppState, Instrument } from './data.ts';
 import { inIssuerPeriod } from './fundsSummary.ts';
 
-export type TokenQuery = { assetId?: string; instrumentId?: string; offeringId?: string; operation?: string; status?: string; from?: string; to?: string; search?: string };
+export type TokenQuery = { assetId?: string; instrumentId?: string; offeringId?: string; operation?: string; status?: string; deployment?:string; reconciliation?:string; network?:string; from?: string; to?: string; search?: string };
 export function filterTokenRecords(state: AppState, query: TokenQuery = {}) {
   return state.tokens.filter(row => {
     const offering = state.offerings.find(o => o.id === row.offeringId);

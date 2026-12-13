@@ -341,6 +341,9 @@ export interface TokenRecord {
 }
 
 export interface Distribution {
+  confirmedAt?: string;
+  createdAt?: string;
+  rentBasis?: { schema: 'property-net-v1'; assetId: string; sourceReportId: string; netMicro: number; ratioPercent: string; targetMicro: number };
   id: string;
   offeringId: string;
   period: string;
@@ -385,6 +388,12 @@ export interface Distribution {
 }
 
 export interface RentReport {
+  amountBasis?: 'property-net-v1';
+  assetId?: string;
+  sourceReportId?: string;
+  periodFrom?: string;
+  periodTo?: string;
+  note?: string;
   id: string;
   offeringId: string;
   period: string;

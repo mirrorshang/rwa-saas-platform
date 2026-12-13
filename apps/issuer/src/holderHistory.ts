@@ -1,6 +1,7 @@
 import type { AppState, Distribution, Holder, HolderSnapshot } from "./data.ts";
 import { isValidIsoDate } from "./v11Instrument.ts";
 import { allocateByRights } from "./distributionAmounts.ts";
+import { propertyRentAllocation, propertyRentSourceError } from './rentEntitlements.ts';
 
 /** Business dates use Asia/Shanghai. A date-only source denotes that business day. */
 export function businessDay(at: string): string {
@@ -155,10 +156,19 @@ export function distributionHistoryError(state: AppState, batch: Distribution): 
       const sourceAmount = report.sourceAmount ?? report.sourceAmountCny;
       const expectedNet = Math.round(((sourceAmount || 0) / report.exchangeRate - report.deductionsU + Number.EPSILON) * 1e6) / 1e6;
       if (!Number.isFinite(sourceAmount) || !sourceAmount || sourceAmount <= 0 || report.netU !== expectedNet
-        || batch.gross !== report.netU || batch.sourceAmount !== sourceAmount
+        || batch.sourceAmount !== sourceAmount
         || batch.sourceCurrency !== (report.sourceCurrency ?? "CNY") || batch.exchangeRate !== report.exchangeRate)
         throw Error("收益分配金额与原始收入依据不一致");
-      const expected = allocateByRights(report.netU, snapshot.lines);
+      let expected;
+      if(report.amountBasis==='property-net-v1'){
+        const sourceError=propertyRentSourceError(state,report,batch.id);if(sourceError)throw Error(sourceError);
+        const calculation=propertyRentAllocation(instrument,snapshot.lines,report.netU);
+        if(batch.gross!==calculation.gross||batch.rentBasis?.schema!=='property-net-v1'||batch.rentBasis.assetId!==offering.assetId||batch.rentBasis.sourceReportId!==(report.sourceReportId||report.id)||batch.rentBasis.netMicro!==Math.round(report.netU*1e6)||batch.rentBasis.ratioPercent!==calculation.ratioPercent||batch.rentBasis.targetMicro!==Math.round(batch.gross*1e6))throw Error('物业收益和合同绝对参与比例计算依据不一致');
+        expected=calculation.items;
+      } else {
+        if(!['已确认','支付完成'].includes(batch.status)||batch.gross!==report.netU)throw Error('历史租金金额范围待核实，未确认草稿须重新上报');
+        expected=allocateByRights(report.netU,snapshot.lines);
+      }
       if (!batch.items || batch.items.length !== expected.length || new Set(batch.items.map(row => row.holderId)).size !== expected.length
         || batch.items.some(row => !expected.some(line => line.holderId === row.holderId && line.investorId === row.investorId
           && line.basis === row.basis && line.amount === row.amount)))

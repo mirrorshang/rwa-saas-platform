@@ -200,13 +200,14 @@ export function acceptanceSandbox(): AppState {
 
   // Rent sources, frozen history, reviewed distribution and individual payments.
   apply(createHolderSnapshot(state,'SBO-RE-RENT','2026-11-30','2026-12-01T00:00:00Z'));
-  apply(createRentReport(state,{ offeringId: 'SBO-RE-RENT',period: '2026-11',recordDate: '2026-11-30',sourceAmount: 800,deductionsU: 200,proofFile: sandboxFile('SBR-RENT','收益依据'),at: '2026-12-01T01:00:00Z' }));
-  const report = state.rentReports[0];
-  apply(confirmRentReport(state,report.id,'2026-12-01T02:00:00Z'));
-  apply(createRentBatch(state,report.id,'2026-12-01T03:00:00Z','push'));
-  const rentBatch = state.distributions[0];
-  apply(confirmRentBatch(state,rentBatch.id));
-  for (const line of rentBatch.items || []) apply(payMockDistributionLine(state,rentBatch.id,line.holderId,`SB-DPAY-${line.holderId}`,'success','2026-12-02T02:00:00Z'));
+  // Immutable PR52/53 historical facts: preserve the original 600 / 300 / 300.
+  // This import is not a new rent-calculation path; all new reports use property-net-v1.
+  const report = {id:'RPT-3001',offeringId:'SBO-RE-RENT',period:'2026-11',recordDate:'2026-11-30',sourceAmount:800,sourceCurrency:'USDT',exchangeRate:1,deductionsU:200,netU:600,proofFile:sandboxFile('SBR-RENT','收益依据'),status:'已确认' as const,environment:'Sandbox' as const,createdAt:'2026-12-01T01:00:00Z',confirmedAt:'2026-12-01T02:00:00Z'};
+  state.rentReports.push(report);
+  const snapshot=state.holderSnapshots.find(s=>s.offeringId===report.offeringId&&s.recordDate===report.recordDate)!;
+  const rentBatch={id:'DST-1001',offeringId:report.offeringId,period:report.period,recordDate:report.recordDate,gross:600,status:'已确认',recipients:snapshot.lines.length,eventType:'租金收益' as const,instrumentId:state.offerings.find(o=>o.id===report.offeringId)!.instrumentId,reportId:report.id,holderSnapshotId:snapshot.id,calculationStatus:'已计算' as const,paymentStatus:'未发起' as const,paymentMethod:'push' as const,sourceAmount:800,sourceCurrency:'USDT',exchangeRate:1,proofFile:structuredClone(report.proofFile),items:snapshot.lines.map(l=>({holderId:l.holderId,investorId:l.investorId,basis:l.rights,amount:300,status:'待支付'}))};
+  state.distributions.push(rentBatch);
+  for (const line of rentBatch.items) apply(payMockDistributionLine(state,rentBatch.id,line.holderId,`SB-DPAY-${line.holderId}`,'success','2026-12-02T02:00:00Z'));
   // Monthly debt interest remains independent from principal obligations.
   apply(createDebtSchedule(state,'SBO-DEBT-C','2026-12-01T00:00:00Z'));
   const interest = state.debtInterestEvents.find(e => e.offeringId === 'SBO-DEBT-C' && e.recordDate >= '2026-11-07' && e.recordDate <= ACCEPTANCE_DATE);

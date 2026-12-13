@@ -19,6 +19,8 @@ function fixture() {
   const instrument = state.instruments.find(row => row.id === offering.instrumentId);
   instrument.type = "收益参与权";
   offering.confirmationSnapshot.instrument.type = "收益参与权";
+  // This synthetic post-migration scenario needs an explicit verified whole-property mapping.
+  for (const ins of [instrument,offering.confirmationSnapshot.instrument]) Object.assign(ins,{terms:{...ins.terms,participationRate:100},mappingSchemaVersion:2,legalUnitsPerToken:ins.totalRights/ins.tokenCap,mappingBasisFileId:'AUD-CORE',mappingBasisFileVersion:1,mappingConfirmedAt:'2026-11-01',files:[{id:'AUD-CORE',name:'contract.pdf',category:'核心协议',status:'可引用',version:1}]});
   state.tokens = state.tokens.filter(token => token.operation === "Mint / 交付");
   state.holders = state.holders.map(holder => {
     const allocation = state.allocations.find(row => row.id === holder.allocationId);

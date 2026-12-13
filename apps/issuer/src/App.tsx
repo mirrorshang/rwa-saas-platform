@@ -1,4 +1,6 @@
 import { TokenManagement } from "./TokenManagement";
+import { LifecycleCards, LifecycleDetail, MaturitySummary, DistributionBasis } from "./IssuerLifecycleViews";
+import { RentReportForm, RentBatchForm } from "./RentForms";
 import { fixedInstrument, rightsUnit } from "./postInvestmentPresentation";
 import { debtItems } from "./debtEntitlements.ts";
 import { internalControlAllowed } from './testHost';
@@ -2383,49 +2385,8 @@ function RevenuePage({
             </Button></>
           }
         />
-        <div className="lifecycle-grid">
-          {state.offerings
-            .filter((o) => o.status !== "草稿")
-            .map((o) => {
-              const ins = state.instruments.find((i) => i.id === o.instrumentId);
-              return (
-                <div className="card lifecycle" key={o.id}>
-                  <div>
-                    <Status value={o.status} />
-                    <span>{ins?.type}</span>
-                  </div>
-                  <h3>{o.name}</h3>
-                  <p>
-                    {ins?.type === "债权"
-                      ? `${ins.terms?.frequency || "付息频率未设置"} · ${ins.terms?.repayment || "还本方式未设置"}`
-                      : ins?.type === "股权"
-                        ? "合法股息 · 依公司决议"
-                        : `租金收益参与 · ${ins?.terms?.frequency || "频率未设置"}`}
-                  </p>
-                  {o.equity && <div className="detail-grid"><D label="已登记 RWA 股份" value={`${state.holders.filter(holder => holder.offeringId === o.id && holder.registration === "登记有效").reduce((sum, holder) => sum + holder.rights, 0).toLocaleString()} 股`} /><D label="平台股东" value={`${new Set(state.holders.filter(holder => holder.offeringId === o.id && holder.registration === "登记有效").map(holder => holder.investorId)).size} 名`} /><D label="最近股息" value={state.distributions.filter(row => row.eventType === "股息分配" && row.equityDividend?.assetId === o.assetId).at(-1)?.period || "暂无"} /></div>}
-                  {!o.equity && <><div className="progress-row">
-                    <span>存续进度</span>
-                    <b>{o.status === "已结束" ? "68%" : "24%"}</b>
-                  </div>
-                  <div className="thin-progress">
-                    <i style={{ width: o.status === "已结束" ? "68%" : "24%" }} />
-                  </div></>}
-                  {o.equity && <button onClick={() => setDrawer({ type: "equity-dividend-create", id: o.assetId })}>创建股息分配 <ArrowRight size={14} /></button>}
-                  {o.equity && <button onClick={() => setDrawer({ type: "equity-announcement-create", id: o.assetId })}>发布公告 <ArrowRight size={14} /></button>}
-                  <button onClick={() => setDrawer({ type: "offering-detail", id: o.id })}>
-                    查看存续详情 <ArrowRight size={14} />
-                  </button>
-                </div>
-              );
-            })}
-          {!state.offerings.some((offering) => offering.status !== "草稿") && (
-            <Empty
-              title="暂无存续项目"
-              text="当前没有已确认的 Offering。完成发行确认后，项目期限、收益事件和到期事项会显示在这里。"
-            />
-          )}
-        </div>
-        <div className="card table-card"><h3 className="p-5">住宅租金上报</h3><div className="table-wrap"><table><thead><tr><th>上报编号</th><th>Offering／周期</th><th>Record Date</th><th>可分配净额</th><th>证明</th><th>状态／下一步</th></tr></thead><tbody>{state.rentReports.map(report => <tr key={report.id}><td>{report.id}</td><td>{report.offeringId} · {report.period}</td><td>{report.recordDate}</td><td>{formatU(report.netU)}</td><td>{report.proofFile.name} · {report.proofFile.status}</td><td><Status value={report.status} /> {report.status === "待确认" && <Button variant="secondary" onClick={() => setState(current => { const result = confirmRentReport(current, report.id, new Date().toISOString()); queueMicrotask(() => toast(result.error || (result.changed ? "租金上报已确认；可创建分配批次" : "该上报已确认"))); return result.state; })}>确认租金上报</Button>}{report.status === "资料待扫描" && <small>下一步：等待证明文件核验</small>}</td></tr>)}</tbody></table>{!state.rentReports.length && <Empty title="暂无住宅租金上报" text="先上传实际租金收入证明并上报本期可分配净额。" />}</div></div>
+        <LifecycleCards state={state} setDrawer={setDrawer} />
+        <div className="card table-card"><h3 className="p-5">住宅租金上报</h3><div className="table-wrap"><table><thead><tr><th>上报编号</th><th>Offering／周期</th><th>Record Date</th><th>物业净收益 / 基数</th><th>证明</th><th>状态／下一步</th></tr></thead><tbody>{state.rentReports.map(report => <tr key={report.id}><td>{report.id}</td><td>{report.offeringId} · {report.period}</td><td>{report.recordDate}</td><td>{formatU6(report.netU)}<small>{report.amountBasis === "property-net-v1" ? "整个物业净收益；待乘绝对参与比例" : "历史金额范围待核实"}</small></td><td>{report.proofFile.name} · {report.proofFile.status}</td><td><Status value={report.status} /> {report.status === "待确认" && <Button variant="secondary" onClick={() => setState(current => { const result = confirmRentReport(current, report.id, new Date().toISOString()); queueMicrotask(() => toast(result.error || (result.changed ? "租金上报已确认；可创建分配批次" : "该上报已确认"))); return result.state; })}>确认租金上报</Button>}{report.status === "资料待扫描" && <small>下一步：等待证明文件核验</small>}</td></tr>)}</tbody></table>{!state.rentReports.length && <Empty title="暂无住宅租金上报" text="先上传实际租金收入证明并上报本期可分配净额。" />}</div></div>
         {state.equityAnnouncements.length > 0 && <div className="card table-card"><h3 className="p-5">企业公告</h3><div className="table-wrap"><table><thead><tr><th>类型</th><th>标题</th><th>受众</th><th>状态</th><th>发布时间 / 操作</th></tr></thead><tbody>{state.equityAnnouncements.map(notice=><tr key={notice.id}><td>{notice.type}</td><td>{notice.title}</td><td>{notice.audience==='registered'?'已登记股东':'公开'}</td><td>{notice.status==='published'?'已发布':'草稿'}</td><td>{notice.publishedAt?.slice(0,10)||'—'}{notice.status==='draft'&&<Button variant="secondary" onClick={()=>setDrawer({type:'equity-announcement-create',id:notice.id})}>继续编辑</Button>}</td></tr>)}</tbody></table></div></div>}
         <DebtLifecyclePanel state={state} setState={setState} setDrawer={setDrawer} toast={toast} />
       </div>
@@ -2462,7 +2423,7 @@ function RevenuePage({
                   <th>分配批次</th>
                   <th>Offering / 周期</th>
                   <th>Record Date</th>
-                  <th>收益总额</th>
+                  <th>实际应付合计（本金独立）</th>
                   <th>收款人数</th>
                   <th>注资 / 支付状态</th>
                   <th />
@@ -2514,79 +2475,7 @@ function RevenuePage({
         title="到期与退出"
         description="分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。"
       />
-      <div className="card table-card">
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>权益 / Offering</th>
-                <th>退出类型</th>
-                <th>预计到期</th>
-                <th>原始本金 / 权益</th>
-                <th>已偿还本金</th>
-                <th>剩余未偿本金</th>
-                <th>授权状态</th>
-                <th>资金执行</th>
-                <th>Token 处置</th>
-              </tr>
-            </thead>
-            <tbody>
-              {state.offerings.map((o) => {
-                const ins = state.instruments.find((i) => i.id === o.instrumentId);
-                const originalPrincipal =
-                  ins?.type === "债权"
-                    ? Number(ins.terms?.principal || ins.totalRights || 0)
-                    : 0;
-                const paidPrincipal =
-                  ins?.type === "债权"
-                    ? paidDebtPrincipal(state, o.id)
-                    : 0;
-                const outstandingPrincipal = Math.max(0, originalPrincipal - paidPrincipal);
-                const principalStatus =
-                  ins?.type !== "债权"
-                    ? "按权益条款"
-                    : outstandingPrincipal === 0 && originalPrincipal > 0
-                      ? "已结清"
-                      : paidPrincipal > 0
-                        ? "部分偿还"
-                        : "未开始";
-                return (
-                  <tr key={o.id}>
-                    <td>
-                      <b>{o.name}</b>
-                      <small>{ins?.type}</small>
-                    </td>
-                    <td>{ins?.type === "债权" ? "到期还本付息" : "权益退出 / 续期"}</td>
-                    <td>{String(ins?.terms?.maturityDate || "权益到期日未设置")}</td>
-                    <td>
-                      {ins?.type === "债权"
-                        ? formatU(originalPrincipal)
-                        : `${ins?.totalRights.toLocaleString()} ${ins?.unit}`}
-                    </td>
-                    <td>{ins?.type === "债权" ? formatU(paidPrincipal) : "—"}</td>
-                    <td>
-                      {ins?.type === "债权" ? (
-                        <b>{formatU(outstandingPrincipal)}</b>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                    <td>
-                      <Status value={principalStatus} />
-                    </td>
-                    <td>
-                      {ins?.type === "债权" ? principalStatus : "未开始"}
-                    </td>
-                    <td>{ins?.type === "债权" ? state.debtCompletions.some(row => row.offeringId === o.id)
-                      ? "清偿完成" : state.tokens.some(row => row.offeringId === o.id && row.operation === "到期模拟处置")
-                        ? "已处置" : "待处置" : "未开始"}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <MaturitySummary state={state} />
       <DebtMaturityPanel state={state} setState={setState} setDrawer={setDrawer} toast={toast} />
     </div>
   );
@@ -2616,12 +2505,12 @@ function DebtLifecyclePanel({ state, setState, setDrawer, toast }: {
           queueMicrotask(() => toast(result.error || (result.changed ? "债权付息计划已生成；每期应付事件可查询" : "计划已有记录")));
           return result.state;
         })}>生成债权付息计划</Button>}
-        {schedule && <div className="table-wrap"><table><thead><tr><th>周期／计息天数</th><th>应付日／Record Date</th><th>应付利息</th><th>快照</th><th>批次／支付</th><th>下一步</th></tr></thead><tbody>
+        {schedule && <div className="table-wrap"><table><thead><tr><th>周期／计息天数</th><th>应付日／Record Date</th><th>授权上限参考利息</th><th>快照实际应付利息</th><th>快照</th><th>批次／支付</th><th>下一步</th></tr></thead><tbody>
           {events.map(event => {
             const batch = state.distributions.find(row => row.interestEventId === event.id);
             const snapshot = state.holderSnapshots.find(row => row.offeringId === offering.id && row.recordDate === event.recordDate);
             return <tr key={event.id}><td>{event.period} · {event.days} 天</td><td>{event.dueDate}<small>Record Date {event.recordDate}</small></td>
-              <td>{formatU6(event.amount)}</td><td>{snapshot?.id || <Button variant="secondary" disabled={state.sandboxClock < event.recordDate} onClick={() => fixSnapshot(offering.id, event.recordDate)}>固定 Record Date 快照</Button>}</td><td>{batch ? `${batch.id} · ${batch.status} · ${batch.paymentStatus || "未发起"}` : "尚无批次"}</td>
+              <td>{formatU6(event.amount)}<small>按授权上限测算，非本期实际应付</small></td><td>{batch ? formatU6(batch.gross) : snapshot ? (() => { try { return formatU6(debtItems(state,snapshot,event.amount).reduce((n,l)=>n+Math.round(l.amount*1e6),0)/1e6); } catch { return "待核实"; } })() : "待固定有效本金快照"}</td><td>{snapshot?.id || <Button variant="secondary" disabled={state.sandboxClock < event.recordDate} onClick={() => fixSnapshot(offering.id, event.recordDate)}>固定 Record Date 快照</Button>}</td><td>{batch ? `${batch.id} · ${batch.status} · ${batch.paymentStatus || "未发起"}` : "尚无批次"}</td>
               <td>{batch ? <Button variant="secondary" onClick={() => setDrawer({ type: "distribution-detail", id: batch.id })}>查看批次</Button>
                 : <Button variant="secondary" onClick={() => setDrawer({ type: "debt-interest-create", id: offering.id, eventId: event.id })}>创建月息批次</Button>}</td></tr>;
           })}
@@ -2643,7 +2532,7 @@ function DebtMaturityPanel({ state, setState, setDrawer, toast }: { state: AppSt
       const settled = state.holders.filter(row => row.offeringId === schedule.offeringId && row.registration === "模拟已清偿");
       const disposed = state.tokens.filter(row => row.offeringId === schedule.offeringId && row.operation === "到期模拟处置");
       return <div key={schedule.id} className="body-copy mt-4">
-        <b>{schedule.offeringId}</b> · 到期 {schedule.maturityDate} · 本金 {formatU6(schedule.principal)} · 本金批次 {batch ? `${batch.id}／${batch.status}／${batch.paymentStatus || "未发起"}` : "未创建"} · 名册已更新 {settled.length} 人 · Token 已处置 {disposed.length} 笔 · {completion ? "清偿完成" : "尚有未结事项"}
+        <b>{schedule.offeringId}</b> · 到期 {schedule.maturityDate} · 授权本金参考 {formatU6(schedule.principal)} · 本金批次 {batch ? `${batch.id}／${batch.status}／${batch.paymentStatus || "未发起"}` : "未创建"} · 名册已更新 {settled.length} 人 · Token 已处置 {disposed.length} 笔 · {completion ? "清偿完成" : "尚有未结事项"}
         <div className="control-row">{!state.holderSnapshots.some(row => row.offeringId === schedule.offeringId && row.recordDate === schedule.maturityDate) && <Button variant="secondary" disabled={state.sandboxClock < schedule.maturityDate} onClick={() => setState(current => {
           const result = createHolderSnapshot(current, schedule.offeringId, schedule.maturityDate, new Date().toISOString());
           queueMicrotask(() => toast(result.error || (result.changed ? "到期日持有人快照已固定" : "该日期快照已有记录")));
@@ -4520,6 +4409,7 @@ function DrawerPanel({
     "holder-detail": "持有人详情",
     "payment-detail": "付款详情",
     "token-detail": "Token 操作详情",
+    "lifecycle-detail": "存续履约详情",
     "wallet-detail": "钱包详情",
     "wallet-create": "绑定钱包",
     "distribution-detail": "分配批次详情",
@@ -5816,6 +5706,7 @@ function DrawerPanel({
               </div>
             </>
           )}
+          {drawer.type === 'lifecycle-detail' && <LifecycleDetail state={state} id={(drawer.id||'').replace(/^LIF:/,'')} setDrawer={setDrawer} />}
           {token && (
             <>
               <DetailHero title={token.id} id={token.tx} status={token.status} />
@@ -5940,6 +5831,7 @@ function DrawerPanel({
           {dist && (
             <>
               <DetailHero title={dist.id} id={dist.period} status={dist.status} />
+              <DistributionBasis state={state} batch={dist} />
               <div className="quote">
                 <span>{dist.eventType || "收益分配"}候选总额</span>
                 <strong>{formatU6(dist.gross)}</strong>
@@ -7539,41 +7431,7 @@ function CreateWallet({
   );
 }
 
-function CreateRentReport({ state, setState, close, toast }: {
-  state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>; close: () => void; toast: (message: string) => void;
-}) {
-  const offerings = state.offerings.filter(offering => offering.publicationStatus === "Sandbox 已发布" && state.instruments.find(row => row.id === offering.instrumentId)?.type === "收益参与权");
-  const [offeringId, setOfferingId] = useState(offerings[0]?.id || "");
-  const asset = state.assets.find(row => row.id === offerings.find(offering => offering.id === offeringId)?.assetId);
-  const legacyCurrency = String(asset?.details?.netRentCurrency || asset?.details?.monthlyRentCurrency || "");
-  const [period, setPeriod] = useState("2026-12");
-  const [recordDate, setRecordDate] = useState("2026-12-31");
-  const [sourceAmount, setSourceAmount] = useState("");
-  const [deductions, setDeductions] = useState("0");
-  const [proofFile, setProofFile] = useState<BusinessFile>();
-  const net = Number(sourceAmount) - Number(deductions);
-  const save = () => {
-    if (!proofFile) return toast("请上传实际租金收入证明 PDF");
-    const input = { offeringId, period, recordDate, sourceAmount: Number(sourceAmount), sourceCurrency: "USDT", deductionsU: Number(deductions), proofFile, at: new Date().toISOString() };
-    const preview = createRentReport(state, input);
-    if (preview.error) return toast(preview.error);
-    setState(current => createRentReport(current, input).state);
-    toast("住宅租金已上报；证明文件核验后可确认上报");
-    close();
-  };
-  return <div className="create-form">
-    <label className="field"><span>住宅 Offering *</span><select value={offeringId} onChange={event => setOfferingId(event.target.value)}>{offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name} · {offering.id}</option>)}</select></label>
-    {!offerings.length && <div className="banner warning">请先完成住宅 Offering 发布。</div>}
-    <div className="fields two"><label className="field"><span>收益周期 *</span><input value={period} onChange={event => setPeriod(event.target.value)} placeholder="YYYY-MM" /></label><label className="field"><span>Record Date *</span><input type="date" value={recordDate} onChange={event => setRecordDate(event.target.value)} /></label></div>
-    {legacyCurrency && legacyCurrency !== "USDT" && <div className="banner warning">关联资产含历史 {legacyCurrency} 金额，当前不支持换算为 USDT 上报；请保留原值并核对有效 USDT 依据。</div>}
-    <div className="fields two"><label className="field"><span>本期实际净租金（USDT）*</span><input type="number" min="0" value={sourceAmount} onChange={event => setSourceAmount(event.target.value)} /></label><label className="field"><span>费用／扣除（USDT）</span><input type="number" min="0" value={deductions} onChange={event => setDeductions(event.target.value)} /></label></div>
-    <p className="body-copy">请依据实际收款证明填写 USDT 金额；资产披露的净租金不自动作为本期应付金额。</p>
-    <label className="field"><span>已有收益证明引用</span><select value={proofFile?.id || ""} onChange={event => setProofFile(state.mockEvidenceFiles.find(file => file.id === event.target.value))}><option value="">不引用已有证明；选择 PDF 文件</option>{state.mockEvidenceFiles.map(file => <option key={file.id} value={file.id}>{file.name} · {file.status}</option>)}</select><small>请核对证明文件与实际收款依据；资料记录不等于收款凭证。</small></label>
-    <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setProofFile({ id: `FILE-${Date.now()}`, name: file.name, category: "收益依据", status: demoHostEnabled() ? "可引用" : "待扫描", version: 1 }); }} /><small>{proofFile?.name || "未选择文件"} · {demoHostEnabled() ? '演示文件自动核验' : '文件须完成核验'}</small></label>
-    <div className="target"><span>本期可分配净额</span><strong>{Number.isFinite(net) && net > 0 ? formatU(net) : "—"}</strong></div>
-    <Button onClick={save} disabled={!!legacyCurrency && legacyCurrency !== "USDT"}>保存租金上报</Button>
-  </div>;
-}
+function CreateRentReport(props: Parameters<typeof RentReportForm>[0]) { return <RentReportForm {...props} />; }
 
 function EquityAnnouncementForm({ state, setState, close, toast, assetOrDraftId }: {
   state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>; close: () => void;
@@ -7786,32 +7644,7 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
   </div>;
 }
 
-function CreateRentBatch({ state, setState, close, toast }: {
-  state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>; close: () => void; toast: (message: string) => void;
-}) {
-  const reports = state.rentReports.filter(report => report.status === "已确认");
-  const [reportId, setReportId] = useState(reports[0]?.id || "");
-  const [paymentMethod, setPaymentMethod] = useState<"push" | "claim">("push");
-  const report = reports.find(row => row.id === reportId);
-  const snapshot = state.holderSnapshots.find(row => row.offeringId === report?.offeringId && row.recordDate === report?.recordDate);
-  let preview: ReturnType<typeof splitBySnapshot> = [];
-  try { if (report && snapshot) preview = splitBySnapshot(report.netU, snapshot.lines); } catch { /* 显示缺失快照 */ }
-  const save = () => {
-    const result = createRentBatch(state, reportId, new Date().toISOString(), paymentMethod);
-    if (result.error) return toast(result.error);
-    setState(current => createRentBatch(current, reportId, new Date().toISOString(), paymentMethod).state);
-    toast("住宅租金分配批次已计算；请核对明细并确认批次");
-    close();
-  };
-  return <div className="create-form">
-    <label className="field"><span>已确认的租金上报 *</span><select value={reportId} onChange={event => setReportId(event.target.value)}>{reports.map(row => <option key={row.id} value={row.id}>{row.id} · {row.offeringId} · {row.period} · {formatU(row.netU)}</option>)}</select></label>
-    {!reports.length && <div className="banner warning">尚无已确认的住宅租金上报，请先到「存续管理」完成上报和证明扫描。</div>}
-    <p className="body-copy">Record Date：{report?.recordDate || "—"}；固定快照：{snapshot?.id || "缺失，请先固定持有人快照"}。金额保留六位小数，尾差分配给权益最多的持有人。</p>
-    <label className="field"><span>本批支付安排 *</span><select value={paymentMethod} onChange={event => setPaymentMethod(event.target.value as "push" | "claim")}><option value="push">直接支付</option><option value="claim">投资者领取</option></select><small>确认批次后锁定。领取批次还须核验备付；未备付不会向投资者显示可领取。</small></label>
-    {preview.map(line => <div className="split-row" key={line.holderId}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.basis.toLocaleString()} 权益单位</small></span><b>{formatU6(line.amount)}</b></div>)}
-    <Button onClick={save}>创建分配批次</Button>
-  </div>;
-}
+function CreateRentBatch(props: Parameters<typeof RentBatchForm>[0]) { return <RentBatchForm {...props} />; }
 
 function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferingId, preferredEventId }: {
   state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>;

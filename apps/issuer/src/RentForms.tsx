@@ -1,0 +1,46 @@
+import { useState } from 'react';
+import type { Dispatch,SetStateAction } from 'react';
+import type { AppState,BusinessFile } from './data';
+import { createRentBatch,createRentReport } from './issuerModule04';
+import { propertyRentAllocation } from './rentEntitlements';
+import { fixedInstrument,rightsUnit } from './postInvestmentPresentation';
+import { demoHostEnabled } from './testHost';
+import { PiFields } from './PostInvestmentUi';
+type Props={state:AppState;setState:Dispatch<SetStateAction<AppState>>;close:()=>void;toast:(s:string)=>void};
+const money=(n:number)=>`${n.toLocaleString('zh-CN',{maximumFractionDigits:6})} USDT`;
+export function RentReportForm({state,setState,close,toast}:Props) {
+  const offerings=state.offerings.filter(o=>o.publicationStatus==='Sandbox 已发布'&&fixedInstrument(state,o.id)?.type==='收益参与权');
+  const [offeringId,setOfferingId]=useState(offerings[0]?.id||''),[period,setPeriod]=useState('2026-12'),[recordDate,setRecordDate]=useState('2026-12-31');
+  const [periodFrom,setFrom]=useState('2026-12-01'),[periodTo,setTo]=useState('2026-12-31');
+  const [income,setIncome]=useState(''),[cost,setCost]=useState('0'),[proof,setProof]=useState<BusinessFile>(),[note,setNote]=useState(''),[sourceId,setSourceId]=useState('');
+  const assetId=offerings.find(o=>o.id===offeringId)?.assetId,net=Number(income)-Number(cost);
+  const sources=state.rentReports.filter(r=>r.assetId===assetId&&r.period===period&&r.amountBasis==='property-net-v1'&&r.sourceReportId===r.id);
+  const selectSource=(id:string)=>{setSourceId(id);const r=sources.find(r=>r.id===id);if(r){setIncome(String(r.sourceAmount));setCost(String(r.deductionsU));setRecordDate(r.recordDate);setFrom(r.periodFrom!);setTo(r.periodTo!);setProof(r.proofFile);}};
+  const upload=async(file?:File)=>{if(!file)return;const bytes=new Uint8Array(await file.slice(0,5).arrayBuffer());if(!/\.pdf$/i.test(file.name)||new TextDecoder().decode(bytes)!=='%PDF-'){setProof(undefined);toast('请上传有效的 PDF 收益证明');return;}setProof({id:`FILE-${Date.now()}`,name:file.name,category:'收益依据',status:demoHostEnabled()?'可引用':'待扫描',version:1});};
+  const save=()=>{if(!proof)return toast('请上传实际租金收入证明 PDF');const input={offeringId,period,recordDate,periodFrom,periodTo,sourceAmount:Number(income),sourceCurrency:'USDT',deductionsU:Number(cost),sourceReportId:sourceId||undefined,proofFile:proof,note,at:new Date().toISOString()};const r=createRentReport(state,input);if(r.error)return toast(r.error);setState(s=>{const result=createRentReport(s,input);queueMicrotask(()=>{toast(result.error||'物业租金已上报；核对证明后确认');if(result.changed)close();});return result.state;});};
+  return <div className="create-form"><div className="info-bar">方案A：录入整个物业本期收入及费用，不要先乘发行比例。实际应分＝物业净收益×登记日有效合同绝对比例。</div>
+    <label className="field"><span>适用房地产发行期次 *</span><select value={offeringId} onChange={e=>{setOfferingId(e.target.value);setSourceId('');}}>{offerings.map(o=><option key={o.id} value={o.id}>{state.assets.find(a=>a.id===o.assetId)?.name} · {o.id}</option>)}</select></label>
+    <label className="field"><span>收益周期 *</span><input value={period} onChange={e=>{setPeriod(e.target.value);setSourceId('');}} placeholder="YYYY-MM"/></label>
+    <div className="fields two"><label className="field"><span>收益期间开始 *</span><input type="date" value={periodFrom} onChange={e=>setFrom(e.target.value)}/></label><label className="field"><span>收益期间结束 *</span><input type="date" value={periodTo} onChange={e=>setTo(e.target.value)}/></label></div>
+    <label className="field"><span>Record Date *</span><input type="date" value={recordDate} onChange={e=>setRecordDate(e.target.value)}/></label>
+    <label className="field"><span>同物业同期间原收益来源</span><select value={sourceId} onChange={e=>selectSource(e.target.value)}><option value="">首次上报（如已有来源必须引用）</option>{sources.map(r=><option key={r.id} value={r.id}>{r.id} · {money(r.netU)}</option>)}</select></label>
+    <div className="fields two"><label className="field"><span>整个物业总租金收入（USDT）*</span><input type="number" min="0" step="0.000001" value={income} disabled={!!sourceId} onChange={e=>setIncome(e.target.value)}/></label><label className="field"><span>费用扣项（USDT）*</span><input type="number" min="0" step="0.000001" value={cost} disabled={!!sourceId} onChange={e=>setCost(e.target.value)}/></label></div>
+    <PiFields rows={[["物业净收益",Number.isFinite(net)&&income!==''?money(net):'待录入'],['资产来源',assetId||'缺失'],['本期权益来源',offeringId||'缺失']]}/>
+    <label className="field"><span>已有收益证明引用</span><select value={proof?.id||''} onChange={e=>setProof(state.mockEvidenceFiles.find(f=>f.id===e.target.value))}><option value="">上传 PDF 或选择合法来源</option>{state.mockEvidenceFiles.filter(f=>f.category==='收益依据').map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
+    <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={e=>void upload(e.target.files?.[0])}/><small>{proof?.name||'未选择文件'} · {proof?.status||'待核验'}</small></label>
+    <label className="field"><span>必要说明</span><textarea value={note} onChange={e=>setNote(e.target.value)}/></label>
+    <button className="btn primary" onClick={save}>保存租金上报</button></div>;
+}
+export function RentBatchForm({state,setState,close,toast}:Props) {
+  const reports=state.rentReports.filter(r=>r.status==='已确认');
+  const [reportId,setReportId]=useState(reports[0]?.id||''),[method,setMethod]=useState<'push'|'claim'>('push');
+  const report=reports.find(r=>r.id===reportId),snapshot=state.holderSnapshots.find(s=>s.offeringId===report?.offeringId&&s.recordDate===report?.recordDate);
+  let value:ReturnType<typeof propertyRentAllocation>|undefined,error='';
+  try{if(!report?.amountBasis)throw Error('历史已确认金额保留原值；不能以不明基数再建批次');if(!snapshot)throw Error('请先固定 Record Date 持有人快照');value=propertyRentAllocation(fixedInstrument(state,report.offeringId)!,snapshot.lines,report.netU);}catch(e){error=String(e);}
+  const save=()=>{const r=createRentBatch(state,reportId,new Date().toISOString(),method);if(r.error)return toast(r.error);setState(s=>{const next=createRentBatch(s,reportId,new Date().toISOString(),method);queueMicrotask(()=>{toast(next.error||'租金批次已计算，待核对确认');if(next.changed)close();});return next.state;});};
+  return <div className="create-form"><label className="field"><span>已确认的租金上报 *</span><select value={reportId} onChange={e=>setReportId(e.target.value)}>{reports.map(r=><option key={r.id} value={r.id}>{r.id} · {r.offeringId} · {r.period}</option>)}</select></label>
+    <p className="body-copy">Record Date {report?.recordDate||'未记录'} · 快照 {snapshot?.id||'缺失'} · 物业源 {report?.sourceReportId||'历史待核实'}<br/>六位精度，按余数从大到小、同余数按持有人ID分配微USDT尾差。</p>
+    {error&&<div className="banner warning">{error}</div>}{value&&<><PiFields rows={[["物业净收益",money(report!.netU)],['有效绝对参与比例',value.ratioPercent+'%'],['本次实际应分',money(value.gross)],['未归属本期余额',money(value.remaining)+'（跨期合计另核）']]}/>{value.items.map(l=><div className="split-row" key={l.holderId}><span>{l.holderId}<small>{l.basis} {rightsUnit(fixedInstrument(state,report!.offeringId))}</small></span><b>{money(l.amount)}</b></div>)}</>}
+    <label className="field"><span>本批支付安排 *</span><select value={method} onChange={e=>setMethod(e.target.value as 'push'|'claim')}><option value="push">直接支付</option><option value="claim">投资者领取</option></select></label>
+    <button className="btn primary" onClick={save}>创建分配批次</button></div>;
+}

@@ -1,6 +1,9 @@
 import { distributionSafetyError } from "./distributionSafety.ts";
 import { equityDividendClaimReady } from "./equityDividend.ts";
 import { allocateByRights } from "./distributionAmounts.ts";
+import { microAmount, propertyRentAllocation, propertyRentSourceError } from './rentEntitlements.ts';
+import { verifyHolderSnapshot } from './holderHistory.ts';
+import { isValidIsoDate } from './v11Instrument.ts';
 import type { AppState, BusinessFile, Distribution, RentReport } from "./data.ts";
 import { nextNumericId } from "./issuerModule01.ts";
 import type { MockResult } from "./issuerModule03.ts";
@@ -13,12 +16,16 @@ export function createRentReport(state: AppState, input: {
   offeringId: string; period: string; recordDate: string; sourceAmountCny?: number;
   sourceAmount?: number; sourceCurrency?: string;
   exchangeRate?: number; deductionsU: number; proofFile: BusinessFile; at: string;
+  sourceReportId?: string; periodFrom?: string; periodTo?: string; note?: string;
 }): MockResult {
   const offering = state.offerings.find(row => row.id === input.offeringId);
   const instrument = state.instruments.find(row => row.id === offering?.instrumentId);
   if (!offering || instrument?.type !== "收益参与权" || offering.publicationStatus !== "Sandbox 已发布") return noChange(state, "请选择已 Sandbox 发布的住宅收益 Offering");
   if (!/^\d{4}-\d{2}$/.test(input.period) || !/^\d{4}-\d{2}-\d{2}$/.test(input.recordDate) || input.recordDate.slice(0, 7) !== input.period)
     return noChange(state, "收益周期与 Record Date 不一致");
+  if(!isValidIsoDate(input.recordDate)||!isValidIsoDate(input.period+'-01'))return noChange(state,'收益期间或登记日无效');
+  const periodFrom=input.periodFrom||input.period+'-01', periodTo=input.periodTo||new Date(Date.UTC(Number(input.period.slice(0,4)),Number(input.period.slice(5)),0)).toISOString().slice(0,10);
+  if(!isValidIsoDate(periodFrom)||!isValidIsoDate(periodTo)||periodFrom>periodTo||periodFrom.slice(0,7)!==input.period||periodTo.slice(0,7)!==input.period)return noChange(state,'收益期间起止日期不一致');
   if (state.rentReports.some(row => row.offeringId === input.offeringId && row.period === input.period)) return noChange(state, "本期租金已上报，不能重复创建");
   if (input.sourceAmountCny !== undefined || (input.sourceCurrency && input.sourceCurrency !== "USDT") || (input.exchangeRate !== undefined && input.exchangeRate !== 1))
     return noChange(state, "新租金上报仅支持 USDT；历史原币记录保留原值，不在此换算");
@@ -30,14 +37,20 @@ export function createRentReport(state: AppState, input: {
   const assetCurrency = asset?.details?.netRentCurrency || asset?.details?.monthlyRentCurrency;
   if (assetCurrency && assetCurrency !== sourceCurrency) return noChange(state, "租金上报币种与当前资产原币不一致");
   const netU = round6(sourceAmount - input.deductionsU);
+  try { microAmount(sourceAmount);microAmount(input.deductionsU); }catch(e){return noChange(state,String(e));}
+  if(input.deductionsU>sourceAmount)return noChange(state,'费用扣项不得超过物业总收入');
   if (netU <= 0) return noChange(state, "本期可分配净额必须大于零");
   if (!input.proofFile?.name || input.proofFile.category !== "收益依据") return noChange(state, "缺少实际租金收入证明文件引用");
   const id = nextNumericId("RPT", state.rentReports, 3000);
   const report: RentReport = { id, offeringId: input.offeringId, period: input.period, recordDate: input.recordDate,
+    amountBasis:'property-net-v1',assetId:offering.assetId,sourceReportId:input.sourceReportId||id,periodFrom,periodTo,note:input.note,
     sourceAmount, sourceCurrency,
     exchangeRate: 1, deductionsU: input.deductionsU,
     netU, proofFile: structuredClone(input.proofFile), status: input.proofFile.status === "可引用" ? "待确认" : "资料待扫描",
     environment: "Sandbox", createdAt: input.at };
+  const existing=state.rentReports.filter(r=>state.offerings.find(o=>o.id===r.offeringId)?.assetId===offering.assetId&&r.period===input.period);
+  if(existing.length&&!input.sourceReportId)return noChange(state,'同物业同期间已有源记录，请引用原物业收益，不能复制全额池');
+  if(input.sourceReportId){const source=state.rentReports.find(r=>r.id===input.sourceReportId&&r.amountBasis==='property-net-v1'&&r.assetId===offering.assetId&&r.period===input.period);if(!source||source.sourceReportId!==source.id||source.recordDate!==input.recordDate||source.netU!==netU||source.sourceAmount!==sourceAmount||source.deductionsU!==input.deductionsU||source.periodFrom!==periodFrom||source.periodTo!==periodTo)return noChange(state,'物业源记录、金额或快照日期不一致');}
   return yesChange({ ...state, rentReports: [...state.rentReports, report] });
 }
 
@@ -73,12 +86,15 @@ export function createRentBatch(state: AppState, reportId: string, at: string, p
     return noChange(state, "缺少对应 Record Date 的固定持有人快照或权益版本不符");
   if (state.distributions.some(row => row.offeringId === report.offeringId && row.eventType === "租金收益" && row.period === report.period && row.status !== "已作废"))
     return noChange(state, "同一 Offering 和收益周期已有分配批次");
+  const sourceError=propertyRentSourceError(state,report);if(sourceError)return noChange(state,sourceError);
   let items: NonNullable<Distribution["items"]>;
-  try { items = splitBySnapshot(report.netU, snapshot.lines); }
+  let calculation:ReturnType<typeof propertyRentAllocation>;
+  try { verifyHolderSnapshot(state,snapshot);calculation=propertyRentAllocation(offering.confirmationSnapshot!.instrument,snapshot.lines,report.netU);items=calculation.items;if(!items.length||items.some(l=>l.amount<=0))throw Error('有效比例为零或金额低于最小支付单位，不能创建正额批次'); }
   catch (error) { return noChange(state, String(error)); }
   const id = nextNumericId("DST", state.distributions, 1000);
   const batch: Distribution = { id, offeringId: report.offeringId, period: report.period, recordDate: report.recordDate,
-    gross: report.netU, status: "待复核", recipients: items.length, eventType: "租金收益", instrumentId: offering.instrumentId,
+    gross: calculation.gross, status: "待复核", recipients: items.length, eventType: "租金收益", instrumentId: offering.instrumentId,
+    createdAt:at,rentBasis:{schema:'property-net-v1',assetId:offering.assetId,sourceReportId:report.sourceReportId||report.id,netMicro:Number(microAmount(report.netU)),ratioPercent:calculation.ratioPercent,targetMicro:Number(microAmount(calculation.gross))},
     reportId: report.id, holderSnapshotId: snapshot.id, calculationStatus: "已计算", paymentStatus: "未发起",
     paymentMethod, ...(paymentMethod === "claim" ? { fundingStatus: "未备付" as const } : {}),
     sourceAmount: report.sourceAmount ?? report.sourceAmountCny, sourceCurrency: report.sourceCurrency ?? "CNY", exchangeRate: report.exchangeRate,
@@ -98,7 +114,7 @@ export function confirmRentBatch(state: AppState, batchId: string): MockResult {
   const snapshot = state.holderSnapshots.find(row => row.id === batch.holderSnapshotId);
   const offering = state.offerings.find(row => row.id === batch.offeringId);
   if (report?.status !== "已确认" || report.period !== batch.period || report.recordDate !== batch.recordDate
-    || report.offeringId !== batch.offeringId || report.netU !== batch.gross
+    || report.offeringId !== batch.offeringId || !batch.rentBasis
     || snapshot?.recordDate !== batch.recordDate || snapshot?.offeringId !== batch.offeringId
     || !offering || snapshot.instrumentVersion !== offering.instrumentVersion)
     return noChange(state, "收益上报或持有人快照引用失效");
@@ -107,7 +123,7 @@ export function confirmRentBatch(state: AppState, batchId: string): MockResult {
     return noChange(state, "分配明细与固定持有人快照不一致");
   if (round6(batch.items?.reduce((sum, line) => sum + line.amount, 0) || 0) !== batch.gross) return noChange(state, "分配明细与总额不一致");
   return yesChange({ ...state, distributions: state.distributions.map(row => row.id === batchId
-    ? { ...row, status: "已确认", items: row.items?.map(line => ({ ...line, status: "待支付" })) } : row) });
+    ? { ...row, status: "已确认", confirmedAt:new Date().toISOString(),items: row.items?.map(line => ({ ...line, status: "待支付" })) } : row) });
 }
 
 /** External funding result for an existing Claim batch; no investor event or payment is created here. */

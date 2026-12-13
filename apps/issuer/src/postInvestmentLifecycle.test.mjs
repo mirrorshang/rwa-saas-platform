@@ -17,3 +17,9 @@ test('分类履约只纳入有效登记或实际义务，不纳入未发布草�
   assert.equal(lifecycleView(s,'SBO-DEBT-B').status,'存续完成');
   assert.equal(lifecycleView(s,'SBO-RE-RENT').status,'存续中');
 });
+
+test('已交付订单缺少原登记不能把实际本金显示为零',()=>{
+  const s=acceptanceSandbox();s.holders=s.holders.filter(h=>h.offeringId!=='SBO-DEBT-A');
+  assert.equal(debtPrincipalView(s,'SBO-DEBT-A').outstanding,undefined);
+  assert.match(debtPrincipalView(s,'SBO-DEBT-A').issue,/登记/);
+});

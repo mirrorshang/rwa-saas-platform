@@ -7,6 +7,7 @@ export function debtPrincipalView(state:AppState,offeringId:string) {
   const unknown=(issue:string)=>({authorized:ins?.totalRights,registered:undefined as number|undefined,paid:undefined as number|undefined,outstanding:undefined as number|undefined,issue,scope});
   if(ins?.type!=='债权')return unknown('缺少固定债权权益版本');
   const holders=state.holders.filter(h=>h.offeringId===offeringId);
+  if(state.orders.some(o=>o.offeringId===offeringId&&(['已完成','待交付'].includes(o.status)||o.delivery==='模拟最终交付')&&holders.filter(h=>h.orderId===o.id).length!==1))return unknown('已登记/交付订单缺少唯一原登记，实际本金待核实');
   const original=holders.filter(h=>!h.registrationEventId),seen=new Set<string>();let registered=0;
   for(const h of original){
     const a=state.allocations.find(a=>a.id===h.allocationId&&a.offeringId===offeringId&&a.orderId===h.orderId&&a.investorId===h.investorId&&a.status==='已配售');

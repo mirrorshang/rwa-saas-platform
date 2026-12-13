@@ -44,7 +44,7 @@ export function tokenContractView(state:AppState,offering:Offering) {
   const quantities=state.tokens.filter(t=>t.offeringId===offering.id),valid=quantities.filter(t=>!state.tokens.some(other=>other!==t&&(other.id===t.id||other.operation===t.operation&&other.orderId===t.orderId&&t.operation==='Mint / 交付')));
   const minted=valid.filter(t=>t.operation==='Mint / 交付'&&['模拟确认','最终确认'].includes(t.status)).reduce((n,t)=>n+t.amount,0);
   const disposed=valid.filter(t=>t.operation.includes('处置')&&t.status==='模拟完成').reduce((n,t)=>n+t.amount,0);
-  const holders=state.holders.filter(h=>h.offeringId===offering.id),historyKnown=holders.every(h=>!holderRightsHistory(state,h).reason);
+  const holders=state.holders.filter(h=>h.offeringId===offering.id),historyKnown=holders.every(h=>!holderRightsHistory(state,h).reason)&&(!quantities.length||holders.length>0);
   const publication=state.publications.find(p=>p.offeringId===offering.id),task=state.issuanceTasks.find(t=>t.offeringId===offering.id);
   return {fixed,current,capacity,publication,task,authorizedTokens:ins?.tokenCap,plannedTokens:offering.tokens,
     allocatedTokens:capacity&&units?Math.round(capacity.allocatedRights/units):undefined,reservedTokens:capacity&&units?Math.round(capacity.reservedRights/units):undefined,remainingTokens:capacity&&!capacity.warnings.length&&units?Math.round(capacity.remainingRights/units):undefined,

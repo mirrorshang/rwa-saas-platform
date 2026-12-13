@@ -481,6 +481,11 @@ export interface MockEvent {
 }
 
 export interface Activity {
+  sourceRef?: string;
+  actor?: string;
+  version?: string;
+  reason?: string;
+  offeringId?: string;
   id: string;
   time: string;
   module: string;

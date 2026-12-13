@@ -1,4 +1,6 @@
 import { TokenManagement } from "./TokenManagement";
+import { IssuerReports } from "./IssuerReports";
+import { recordBusinessChanges, operationLogRows } from "./businessAudit";
 import { TokenOperationDetail, TokenContractDetail } from "./TokenEvidenceViews";
 import { LifecycleCards, LifecycleDetail, MaturitySummary, DistributionBasis } from "./IssuerLifecycleViews";
 import { RentReportForm, RentBatchForm } from "./RentForms";
@@ -201,17 +203,7 @@ const offeringRaised = (state: AppState, offeringId: string) => {
     .reduce((sum, payment) => sum + payment.received, 0);
 };
 
-const operationRows = (state: AppState): AppState["activities"] => [
-  ...state.activities,
-  ...state.mockEvents.map((event) => ({
-    id: `MOCK-${event.id}`,
-    time: event.time,
-    module: "业务事件",
-    object: event.detail.match(/ORD-[A-Z0-9-]+/)?.[0] || event.offeringId,
-    action: event.type.replace(/Mock\s*|模拟/g, ""),
-    result: event.result === "Sandbox Mock" ? "已记录" : event.result,
-  })),
-];
+const operationRows = operationLogRows;
 
 type InitialRoute = { module: ModuleId; tab: string; workspace: Drawer };
 
@@ -571,7 +563,8 @@ function App() {
   const initialRoute = parseRoute();
   const [initialLoad] = useState(() => loadIssuerState(localStorage, emptyState));
   const lastStoredRaw = useRef<string | null>(initialLoad.source === "v4" ? initialLoad.readRaw || null : null);
-  const [state, setState] = useState<AppState>(() => refreshSandboxSale(initialLoad.state, localStorage.getItem('rwa-v11-demo-business-date') || initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));
+  const [state, setRawState] = useState<AppState>(() => refreshSandboxSale(initialLoad.state, localStorage.getItem('rwa-v11-demo-business-date') || initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));
+  const setState: React.Dispatch<React.SetStateAction<AppState>> = update => setRawState(previous => recordBusinessChanges(previous, typeof update === "function" ? update(previous) : update));
   const [storageIssue, setStorageIssue] = useState<StorageIssue | undefined>(initialLoad.issue);
   const [importError, setImportError] = useState("");
   const [module, setModule] = useState<ModuleId>(initialRoute.module);
@@ -905,7 +898,7 @@ function App() {
                       toast={setToast}
                     />
                   )}
-                  {module === "reports" && <ReportsPage state={state} tab={tab} />}
+                  {module === "reports" && <ReportsPage state={state} tab={tab} toast={setToast} setDrawer={setDrawer} />}
                   {module === "company" && (
                     <CompanyPage
                       state={state}
@@ -2549,209 +2542,7 @@ function DebtMaturityPanel({ state, setState, setDrawer, toast }: { state: AppSt
   </div>;
 }
 
-function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
-  const [search, setSearch] = useState("");
-  if (tab === "操作记录")
-    return (
-      <div>
-        <PageHeader
-          eyebrow="AUDIT LOG"
-          title="操作记录"
-          description="记录草稿保存、编辑、检查、确认和关键企业操作；纯浏览、筛选和取消不会写入记录。"
-          actions={
-            <Button variant="secondary">
-              <Upload size={16} />
-              导出脱敏记录
-            </Button>
-          }
-        />
-        <div className="info-bar">
-          <ShieldCheck size={17} />
-          <span>
-            请核对操作记录的业务来源与处理结果；正式审计凭证以相关服务记录为准。
-          </span>
-        </div>
-        <div className="card table-card">
-          <Toolbar search={search} setSearch={setSearch} />
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>时间</th>
-                  <th>模块</th>
-                  <th>业务对象</th>
-                  <th>动作</th>
-                  <th>结果</th>
-                  <th>来源</th>
-                </tr>
-              </thead>
-              <tbody>
-                {operationRows(state)
-                  .filter((a) => (a.object + a.module + a.action).includes(search))
-                  .map((a) => (
-                    <tr key={a.id}>
-                      <td>{issuerDate(a.time)}<small>UTC+8</small></td>
-                      <td>{a.module}</td>
-                      <td>
-                        <b>{a.object}</b>
-                      </td>
-                      <td>{a.action}</td>
-                      <td>
-                        <Status value={a.result} />
-                      </td>
-                      <td>
-                        业务操作人员
-                        <small>
-                          {a.id.startsWith("MOCK-")
-                            ? "业务事件"
-                            : /^ACT-0\d+$/.test(a.id)
-                              ? "初始记录"
-                              : "业务操作"}
-                        </small>
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-            {!operationRows(state).length && (
-              <Empty
-                title="暂无操作记录"
-                text="保存企业、资产、权益或 Offering 草稿，或执行检查与确认后，记录会出现在这里。"
-              />
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  const raised = state.payments
-    .filter((p) => p.status === "最终匹配")
-    .reduce((n, p) => n + p.received, 0);
-  const categoryColors = ["#2856c7", "#6d54c7", "#d58a2d", "#2f8b69", "#8b5d48"];
-  const categoryCounts = Object.entries(
-    state.assets.reduce<Record<string, number>>((counts, asset) => {
-      counts[asset.category] = (counts[asset.category] || 0) + 1;
-      return counts;
-    }, {}),
-  );
-  let categoryCursor = 0;
-  const categoryGradient = categoryCounts.length
-    ? `conic-gradient(${categoryCounts
-        .map(([, count], index) => {
-          const start = categoryCursor;
-          categoryCursor += (count / state.assets.length) * 100;
-          return `${categoryColors[index % categoryColors.length]} ${start}% ${categoryCursor}%`;
-        })
-        .join(",")})`
-    : "#edf0f4";
-  const orderCount = state.orders.length;
-  const funnelRows = [
-    ["提交订单", orderCount],
-    ["付款最终匹配", state.payments.filter((p) => p.status === "最终匹配").length],
-    ["完成配售", state.holders.length],
-    ["Token 最终交付", state.tokens.filter((t) => t.operation === 'Mint / 交付' && ['最终确认','模拟确认'].includes(t.status)).length],
-  ] as const;
-  return (
-    <div>
-      <PageHeader
-        eyebrow="BUSINESS INTELLIGENCE"
-        title="业务报表"
-        description="基于当前企业业务记录聚合，不创建第二份账本。"
-        actions={
-          <Button variant="secondary">
-            <Upload size={16} />
-            导出脱敏报表
-          </Button>
-        }
-      />
-      <div className="report-filters">
-        <select>
-          <option>全部 Asset</option>
-          {state.assets.map((a) => (
-            <option key={a.id}>{a.name}</option>
-          ))}
-        </select>
-        <select>
-          <option>全部 Offering</option>
-          {state.offerings.map((o) => (
-            <option key={o.id}>{o.name}</option>
-          ))}
-        </select>
-        <select>
-          <option>最近 12 个月</option>
-        </select>
-      </div>
-      <div className="metric-grid">
-        <div className="metric">
-          <span>USDT 债权规模（不含住宅历史原币价格）</span>
-          <strong>
-            {formatU(state.assets.filter((asset) => asset.subtype === "单笔企业借款债权").reduce((n, asset) => n + assetAgreedValueU(asset), 0))}
-          </strong>
-          <small>{state.assets.filter((asset) => asset.subtype === "单笔企业借款债权").length} 项债权资产 · 不等于第三方评估</small>
-        </div>
-        <div className="metric">
-          <span>目标募资总额</span>
-          <strong>{formatU(state.offerings.filter(o => o.equity?.transaction !== "existing_share_transfer").reduce((n, o) => n + o.tokens * o.price, 0))}</strong>
-          <small>不含老股转让款</small>
-        </div>
-        <div className="metric">
-          <span>最终匹配资金（含老股转让款）</span>
-          <strong>{formatU(raised)}</strong>
-          <small>有付款证据</small>
-        </div>
-        <div className="metric">
-          <span>已交付 Token</span>
-          <strong>
-            {state.tokens
-              .filter((t) => t.operation === 'Mint / 交付' && ['最终确认','模拟确认'].includes(t.status))
-              .reduce((n, t) => n + t.amount, 0)
-              .toLocaleString()}
-          </strong>
-          <small>包含明确标记的 Sandbox 模拟交付</small>
-        </div>
-      </div>
-      <div className="report-grid">
-        <div className="card donut-card">
-          <div className="card-title">
-            <span>资产类别分布</span>
-          </div>
-          <div className="donut" style={{ background: categoryGradient }}>
-            <div>
-              <b>{state.assets.length}</b>
-              <small>资产</small>
-            </div>
-          </div>
-          <div className="donut-legend">
-            {categoryCounts.map(([category, count], index) => (
-              <span key={category}>
-                <i style={{ background: categoryColors[index % categoryColors.length] }} />
-                {category}{" "}
-                <b>{state.assets.length ? Math.round((count / state.assets.length) * 100) : 0}%</b>
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="card funnel">
-          <div className="card-title">
-            <span>认购转化漏斗</span>
-          </div>
-          {funnelRows.map((x) => (
-            <div className="funnel-row" key={String(x[0])}>
-              <span>{x[0]}</span>
-              <div>
-                <i
-                  style={{
-                    width: `${orderCount ? Math.min(100, (Number(x[1]) / orderCount) * 100) : 0}%`,
-                  }}
-                />
-              </div>
-              <b>{x[1]}</b>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+function ReportsPage(props: Parameters<typeof IssuerReports>[0]) { return <IssuerReports {...props} />; }
 
 function CompanyPage({
   state,
@@ -7645,16 +7436,16 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
       {debtOfferings.map(offering => <option key={offering.id} value={offering.id}>{offering.id} · {offering.name}</option>)}
     </select></label>
     {kind === "interest" && <label className="field"><span>应付利息事件 *</span><select value={event?.id || ""} onChange={e => setSelectedEventId(e.target.value)}>
-      {events.map(row => <option key={row.id} value={row.id}>{row.period} · {row.days} 天 · {formatU6(row.amount)} · 应付 {row.dueDate}</option>)}
+      {events.map(row => <option key={row.id} value={row.id}>{row.period} · {row.days} 天 · 授权上限参考 {formatU6(row.amount)} · 应付 {row.dueDate}</option>)}
     </select></label>}
     <div className="detail-grid"><D label="固定付息计划" value={schedule?.id || "缺失，请到存续管理生成"} />
       <D label="Record Date" value={recordDate || "—"} /><D label="持有人快照" value={snapshot?.id || "缺失，请先固定"} />
       <D label="当前业务日期" value={state.sandboxClock || "未设置"} /></div>
-    {kind === "interest" && event && <p className="body-copy">Actual/365 Fixed：{schedule?.principal.toLocaleString()} USDT × {schedule?.annualRate}% × {event.days} 天 ÷ 365；{event.accrualFrom} 至 {event.accrualTo}。到期后不生成正常利息。</p>}
+    {kind === "interest" && event && <p className="body-copy">授权上限参考（不是实际应付）：{schedule?.principal.toLocaleString()} USDT × {schedule?.annualRate}% × {event.days} 天 ÷ 365；{event.accrualFrom} 至 {event.accrualTo}。实际应付按下方冻结的有效登记名义本金快照计算；到期后不生成正常利息。</p>}
     <label className="field"><span>本批支付安排 *</span><select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as "push" | "claim")}><option value="push">直接支付</option><option value="claim">投资者领取</option></select><small>确认批次后锁定；领取须核验备付及原持有人资格。债权本金仍按固定计划与快照核对。</small></label>
     <div className="target"><span>{kind === "interest" ? "本期应付利息" : "到期应偿本金"}</span><strong>{formatU6(preview.reduce((sum, line) => sum + Math.round(line.amount * 1e6), 0) / 1e6)}</strong></div>
     {previewError && <div role="alert" className="banner warning">{previewError}</div>}
-    <h3>固定快照分配预览</h3>{preview.map(line => <div className="split-row" key={line.holderId}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.basis.toLocaleString()} 权益单位</small></span><b>{formatU6(line.amount)}</b></div>)}
+    <h3>固定快照分配预览</h3>{preview.map(line => <div className="split-row" key={line.holderId}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.basis.toLocaleString()} USDT 名义本金</small></span><b>{formatU6(line.amount)}</b></div>)}
     <Button disabled={!preview.length || Boolean(previewError)} onClick={save}>创建{kind === "interest" ? "月息" : "本金偿还"}批次</Button>
   </div>;
 }

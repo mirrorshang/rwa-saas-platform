@@ -6458,3 +6458,12 @@ td small {
 .pi-page .btn.primary { background:#2856c7; border-color:#2856c7; color:white; }
 .pi-page .btn.secondary { background:white; color:#2856c7; }
 .drawer .detail-grid b,.drawer-section .detail-grid b { overflow-wrap:anywhere; }
+.pi-report-section { margin:26px 0; }
+.pi-report-section h2 { font-size:20px; margin:16px 0; font-weight:600; }
+.pi-report-section .metric-grid { grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+.pi-report-section .metric { min-width:0; }
+.pi-report-section strong { display:block; font-size:26px; overflow-wrap:anywhere; }
+.pi-report-section strong small { font-size:12px; font-weight:400; }
+.pi-report-section .metric>small { display:block; line-height:1.7; }
+.pi-report-section details { font-size:12px; overflow-wrap:anywhere; margin-top:10px; }
+.pi-report-section summary { color:#2856c7; cursor:pointer; }

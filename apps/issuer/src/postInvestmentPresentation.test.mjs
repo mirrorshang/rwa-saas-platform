@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { emptyState } from './data.ts';
 import { filterTokenRecords, rightsUnit } from './postInvestmentPresentation.ts';
 import { issuerBusinessDay } from './issuerPresentation.ts';
+import { csvText } from './issuerPresentation.ts';
 
 test('Token查询同时应用资产、期次、类型、状态、UTC+8自然日和搜索', () => {
   const state = structuredClone(emptyState);
@@ -22,4 +23,13 @@ test('权益单位区分绝对参与比例、USDT名义本金、股数，缺源�
   assert.equal(rightsUnit({type:'债权',unit:'USDT'}),'USDT 名义本金');
   assert.equal(rightsUnit({type:'股权',unit:'股'}),'股');
   assert.match(rightsUnit(undefined),/待核实/);
+});
+
+test('CSV保留BOM、双引号转义，空白前缀公式不得注入',()=>{
+  const value=csvText([['指标','数值'],[' \t=SUM(A1)','a"b'],['+cmd','@cmd']]);
+  assert.ok(value.startsWith('\uFEFF'));assert.ok(value.includes('"\' \t=SUM(A1)"'));assert.ok(value.includes('"a""b"'));assert.ok(value.includes('"\'+cmd"'));
+});
+
+test('无时区的旧事件时间按UTC+8业务时间读取，不能随运行机器时区跨日',()=>{
+  assert.equal(issuerBusinessDay('2026-12-13 23:30:00'),'2026-12-13');
 });

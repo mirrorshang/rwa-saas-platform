@@ -6,6 +6,7 @@ import { v11InstrumentMissing } from "./v11Instrument.ts";
 import { closedLoopSubtype } from "./v11AssetTemplates.ts";
 import { DIRECT_EQUITY_SUBTYPE, equityAssetMissing, equityCapital, equityCommittedUnits, equityOfferingMissing } from "./directEquity.ts";
 import { minimumSubscriptionIssue } from "./offeringAmount.ts";
+import { residentialReferenceIssues } from "./residentialReference.ts";
 
 export const ISSUER_STORAGE_KEY = "rwa-issuer-state-v4";
 export const LEGACY_ISSUER_STORAGE_KEY = "rwa-issuer-state-v3";
@@ -469,6 +470,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     state.plan !== "Standard" ? "Mock Standard 未生效" : "",
     offering.disclosureSchemaVersion === 2 && !state.portal.slug ? "投资者门户标识未配置" : "",
     asset?.status !== "Ready" ? "Asset 未 Ready" : "",
+    ...(asset ? residentialReferenceIssues(asset) : []),
     asset && !closedLoopSubtype(asset.subtype) ? "该资产模板尚未完成发行及投后闭环" : "",
     asset?.subtype === DIRECT_EQUITY_SUBTYPE && (!offering.equity || equityAssetMissing(asset, state.company, state.sandboxClock).length) ? "直接普通股股本与名册依据未通过复核" : "",
     ...equityOfferingMissing(state, offering),

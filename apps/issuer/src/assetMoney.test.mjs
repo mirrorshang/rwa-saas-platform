@@ -3,6 +3,14 @@ import assert from "node:assert/strict";
 import { formatResidentialMoney, normalizedResidentialDetails, residentialMoney, residentialMoneyIssue } from "./assetMoney.ts";
 import { publicAssetFacts } from "./v11PublishedDisclosure.ts";
 
+test("required reference monthly net rent accepts an actual zero while unknown stays missing", () => {
+  const asset = { moneySchemaVersion: 2, details: { netRentCurrency: "USDT" } };
+  assert.match(residentialMoneyIssue(asset, "netRent", true), /参考月净租金/);
+  assert.equal(residentialMoneyIssue({ ...asset, details: { ...asset.details, netRentAmount: "0" } }, "netRent", true), null);
+  assert.equal(residentialMoneyIssue(asset, "monthlyRent", false), null);
+  assert.ok(residentialMoneyIssue({ ...asset, details: { ...asset.details, netRentAmount: "-1" } }, "netRent", true));
+});
+
 test("historical residential amounts preserve explicit currencies without conversion or location inference", () => {
   const asset = { subtype: "住宅物业", location: "Dubai", moneySchemaVersion: 1, details: {
     agreedPriceAmount: "2000000", agreedPriceCurrency: "AED",

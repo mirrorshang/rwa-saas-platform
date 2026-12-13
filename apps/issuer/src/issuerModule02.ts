@@ -1,5 +1,6 @@
 import type { AppState, Asset, Instrument, Offering, ReadinessGroup, ReadinessReport } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
+import { residentialReferenceIssues } from "./residentialReference.ts";
 import { effectiveOfferingEnd } from './offeringLifecycle.ts';
 import { DIRECT_EQUITY_SUBTYPE, equityAssetMissing, equityCapital, equityCommittedUnits, equityOfferingMissing } from "./directEquity.ts";
 
@@ -55,6 +56,7 @@ export function checkIssuanceReadiness(state: AppState, id: string, checkedAt: s
     ].filter(Boolean), "company"),
     group(2, "Asset 资料、文件与 Ready", [
       !asset || asset.status !== "Ready" ? "Asset 未 Ready" : "",
+      ...(asset ? residentialReferenceIssues(asset) : []),
       ...assetFiles.filter(category => !fileReady(asset?.files, category)).map(category => `缺少可引用文件：${category}`),
       asset?.missing?.length ? `资产资料仍缺：${asset.missing.join("、")}` : "",
       asset?.subtype === DIRECT_EQUITY_SUBTYPE ? equityAssetMissing(asset, state.company, dateOnly(checkedAt)).join("；") : "",

@@ -3,6 +3,7 @@ import { authorizedPublicFile, v11DisclosureIssues } from "./v11Disclosure.ts";
 import { spvRoles, v11InstrumentMissing } from "./v11Instrument.ts";
 import { assetTemplates, type AssetTemplateName } from "./v11AssetTemplates.ts";
 import { residentialMoney, residentialMoneyFields, type ResidentialMoneyKind } from "./assetMoney.ts";
+import { validPropertyImage } from './residentialReference.ts';
 
 export const DISCLOSURE_SCHEMA = "1.1.0" as const;
 
@@ -10,7 +11,7 @@ export function publicAssetFacts(asset: Asset): { key: string; label: string; va
   const labels: Record<string, string> = assetTemplates[asset.subtype as AssetTemplateName]?.fields || {};
   const validEquityRatio = ["ownershipPercent", "ownershipDenominator", "ownershipHolder"].every(key => String(asset.details?.[key] ?? "").trim());
   const legacyMoneyKeys = new Set<string>(Object.values(residentialMoneyFields).map(field => field.legacy));
-  return Object.entries(labels).filter(([key]) => !(asset.moneySchemaVersion === 1 && legacyMoneyKeys.has(key)) && asset.details?.[key] !== undefined && String(asset.details[key]).trim() !== "" &&
+  return Object.entries(labels).filter(([key]) => !(asset.moneySchemaVersion === 2 && key === 'netRentCheckedAt') && !(asset.moneySchemaVersion === 1 && legacyMoneyKeys.has(key)) && asset.details?.[key] !== undefined && String(asset.details[key]).trim() !== "" &&
       (!(["ownershipPercent", "ownershipDenominator", "ownershipHolder"].includes(key)) || validEquityRatio))
     .flatMap(([key, label]) => {
       const kind = (Object.keys(residentialMoneyFields) as ResidentialMoneyKind[]).find(name => residentialMoneyFields[name].amount === key);
@@ -25,7 +26,7 @@ export function publicAssetFacts(asset: Asset): { key: string; label: string; va
 /** V11-018: publish only residential display photos from the already confirmed Asset snapshot, in saved order. */
 export function publicAssetImages(asset: Asset): { src: string }[] {
   if (asset.subtype !== "住宅物业") return [];
-  return (asset.images || []).filter(item => /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(item.dataUrl)).map(item => ({ src: item.dataUrl }));
+  return (asset.images || []).filter(item => validPropertyImage(item.dataUrl)).map(item => ({ src: item.dataUrl }));
 }
 
 export interface PublishedOfferingDisclosure {

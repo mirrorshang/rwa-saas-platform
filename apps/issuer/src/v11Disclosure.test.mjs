@@ -1,4 +1,5 @@
 import test from "node:test";
+import { referenceFacts } from "../test-fixtures/residential-reference.mjs";
 import assert from "node:assert/strict";
 import { v11DisclosureIssues } from "./v11Disclosure.ts";
 import { buildPublishedOfferingDisclosure, publicAssetFacts, publicAssetImages } from "./v11PublishedDisclosure.ts";
@@ -134,7 +135,7 @@ test("Offering 确认二次复核 V1.1 权益、公开文件和回报，并冻�
   state.portal.slug = "v11-demo";
   state.kybStatus = "已通过";
   state.plan = "Standard";
-  state.assets = [{ ...asset, value: 10000 }];
+  state.assets = [{ ...asset, ...structuredClone(referenceFacts), details:{...asset.details,...referenceFacts.details}, value: 10000 }];
   state.instruments = [{ ...instrument, assetId: "AST", name: "权益", totalRights: 100, tokenCap: 100, used: 0, termsSchemaVersion: 2, terms: { ...instrument.terms, startDate: "2026-12-01", maturityDate: "2027-12-01", frequency: "每月", expiryArrangement: "到期终止" } }];
   state.wallets = [{ id: "W", name: "Mock 钱包", address: "0x1111111111111111111111111111111111111111", network: "OP", status: "已验证", isDefault: true }];
   state.offerings = [{ ...offering, assetId: "AST", instrumentId: "INS", name: "住宅首期", round: "第 1 期", start: "2026-12-01", end: "2027-01-01", status: "草稿", walletId: "W", summary: "Mock 项目", assetVersion: 2, instrumentVersion: "v2", revision: 1 }];

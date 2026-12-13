@@ -108,6 +108,8 @@ import { buildPublishedOfferingDisclosure, publicAssetFacts } from "./v11Publish
 import { authorizedPublicFile } from "./v11Disclosure";
 import { formatResidentialMoney, normalizedResidentialDetails, residentialMoney, residentialMoneyFields, residentialMoneyIssue } from "./assetMoney";
 import { assetValueBasis, assetValueDisplay } from "./assetValue";
+import { residentialReferenceIssues } from "./residentialReference";
+import { readRasterImage } from "./imageUpload";
 import { amountCents, exactMinimumTokens, minimumSubscriptionIssue } from "./offeringAmount";
 import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
 import { confirmJointEquityPayment, syncJointOrders } from "./jointOrderSync";
@@ -294,10 +296,11 @@ function assetMissing(asset: Asset, state: AppState): string[] {
     ];
     const missing = fields.filter(([key]) => !details[key]).map(([, label]) => label);
     if (Number(details.area) <= 0) missing.push("建筑面积必须大于 0");
-    for (const kind of ["agreedPrice", "appraisal", "monthlyRent", "netRent"] as const) {
-      const issue = residentialMoneyIssue(asset, kind, kind !== "netRent");
+    for (const kind of ["agreedPrice", "appraisal"] as const) {
+      const issue = residentialMoneyIssue(asset, kind, true);
       if (issue) missing.push(issue);
     }
+    missing.push(...residentialReferenceIssues(asset));
     if (
       details.leaseStart &&
       details.leaseEnd &&
@@ -4650,17 +4653,16 @@ function DrawerPanel({
                       label="合同月租金"
                       value={`${formatResidentialMoney(asset, "monthlyRent")} / 月`}
                     />
-                    <D label="核实净租金" value={formatResidentialMoney(asset, "netRent")} />
-                    <D label="净租金核算期间" value={String(asset.details.netRentPeriod || "未填写")} />
-                    <D label="净租金核对日期" value={String(asset.details.netRentCheckedAt || "未填写")} />
-                    <D label="租金频率" value={String(asset.details.frequency || "未填写")} />
+                    <D label="参考月净租金" value={formatResidentialMoney(asset, "netRent")} />
+                    <D label="净租金参考期间" value={String(asset.details.netRentPeriod || "未填写")} />
+                    <D label="租金收取周期" value={String(asset.details.frequency || "未填写")} />
                     <D
                       label="租赁期间"
                       value={`${asset.details.leaseStart || "—"} 至 ${asset.details.leaseEnd || "—"}`}
                     />
                   </div>
                   <p className="body-copy">
-                    资产约定价格、第三方评估、租赁合同金额与 Token 募集额分别记录，不互相替代。
+                    参考月净租金为所选期间的物业月均净收益，仅供发行前测算参考，不等于投资者预期收益率，也不直接生成实际分配。租金收取周期与权益合同分配周期独立。
                   </p>
                 </Section>
               )}
@@ -4668,7 +4670,7 @@ function DrawerPanel({
                 {asset.images?.length ? <div className="property-image-grid">{asset.images.map((item, index) => <figure key={item.id}>
                   <img src={item.dataUrl} alt={`${asset.name}房产图片 ${index + 1}`} />
                   <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>
-                </figure>)}</div> : <p className="body-copy">尚未添加房产图片；不影响资料检查。</p>}
+                </figure>)}</div> : <p className="body-copy">缺少房产图片：可暂存草稿，至少补充1张有效图片后才能通过资料检查或发起新发行。</p>}
               </Section>}
               {asset.subtype === "单笔企业借款债权" && asset.details && (
                 <Section title="底层借款债权事实">
@@ -5836,13 +5838,7 @@ function CreateAsset({
     const selected = Array.from(list);
     if (selected.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type))) return toast("房产图片仅支持 JPG、PNG 或 WebP");
     try {
-      const images = await Promise.all(selected.map(file => new Promise<NonNullable<Asset["images"]>[number]>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => typeof reader.result === "string" && /^data:image\/(?:jpeg|png|webp);base64,/.test(reader.result)
-          ? resolve({ id: crypto.randomUUID(), name: file.name, dataUrl: reader.result }) : reject(new Error("图片格式无效"));
-        reader.onerror = () => reject(reader.error);
-        reader.readAsDataURL(file);
-      })));
+      const images = await Promise.all(selected.map(async file => ({id:crypto.randomUUID(),name:file.name,dataUrl:await readRasterImage(file)})));
       setForm(current => ({ ...current, images: [...current.images, ...images] }));
     } catch { toast("房产图片读取失败，请重新选择"); }
   };
@@ -6096,24 +6092,26 @@ function CreateAsset({
               />
             </label>
             <label className="field">
-              <span>合同月租金（USDT）*</span>
+              <span>合同月租金（USDT，选填）</span>
               <input
                 type="number"
                 value={form.details.monthlyRentAmount ?? ""}
                 onChange={(e) => setDetail("monthlyRentAmount", e.target.value)}
               />
             </label>
-            <label className="field"><span>核实净租金（USDT）</span><input type="number" value={form.details.netRentAmount ?? ""} onChange={(e) => setDetail("netRentAmount", e.target.value)} /></label>
-            <label className="field"><span>净租金核算期间</span><input value={form.details.netRentPeriod || ""} onChange={(e) => setDetail("netRentPeriod", e.target.value)} /></label>
-            <label className="field"><span>净租金核对日期</span><input type="date" value={form.details.netRentCheckedAt || ""} onChange={(e) => setDetail("netRentCheckedAt", e.target.value)} /></label>
+            <label className="field"><span>参考月净租金（USDT）*</span><input type="number" min="0" step="0.000001" value={form.details.netRentAmount ?? ""} onChange={(e) => setDetail("netRentAmount", e.target.value)} /><small>所选期间整个物业扣费后的月均净收益，仅作测算参考；实际为零可填0，未知请暂留空保存草稿。实际分配仍按当期实际净收益及合同参与比例计算。</small></label>
+            <label className="field"><span>净租金参考期间 *</span><input type="month" value={form.details.netRentPeriod || ""} onChange={(e) => setDetail("netRentPeriod", e.target.value)} /></label>
             <label className="field">
-              <span>租金频率 *</span>
+              <span>租金收取周期 *</span>
               <select
                 value={form.details.frequency || ""}
                 onChange={(e) => setDetail("frequency", e.target.value)}
               >
                 <option value="">请选择</option>
                 <option>按月</option>
+                <option>按季度</option>
+                <option>按半年</option>
+                <option>按年</option>
               </select>
             </label>
             <label className="field">
@@ -6139,9 +6137,10 @@ function CreateAsset({
         </>
       )}
       {form.category === '房地产' && (
-          <div className="field file-upload-field"><span>房产图片（可选，首图为封面）</span>
+          <div className="field file-upload-field"><span>房产图片 *（至少上传1张，首图为封面）</span>
             <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={event => { void addImages(event.target.files); event.target.value = ""; }} />
             <small>图片属于资产展示资料，与权属、估值及租赁文件分开管理。拖动或使用排序按钮调整顺序。</small>
+            {!form.images.length&&<p role="status" className="banner warning">缺少房产图片；可保存草稿，补图后才能通过资料检查及新发行。</p>}
             {form.images.length > 0 && <div className="property-image-grid">{form.images.map((item, index) => <figure key={item.id} draggable onDragStart={event => event.dataTransfer.setData("text/plain", item.id)} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); moveImage(form.images.findIndex(image => image.id === event.dataTransfer.getData("text/plain")), index); }}>
               <img src={item.dataUrl} alt={`房产图片 ${index + 1}`} />
               <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>

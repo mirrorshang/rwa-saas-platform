@@ -4,13 +4,24 @@ const hash=(s:string)=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCo
 /** Observe committed local transitions. This does not infer or backfill initial historical actions. */
 export function recordBusinessChanges(before:AppState,next:AppState,at=new Date().toISOString()):AppState {
   if(before===next)return next;
+  const bulkImport=before.company?.registration!==next.company?.registration||next.assets.length>before.assets.length+1||next.offerings.length>before.offerings.length+1;
+  if(!bulkImport){
+    // Only an actual new commit / confirmation transition gets a timestamp. Never backfill old rows.
+    const distributions=next.distributions.map(row=>{
+      const prior=before.distributions.find(b=>b.id===row.id);
+      if(!prior)return {...row,createdAt:row.createdAt||at};
+      if(prior.status==='待复核'&&row.status==='已确认'&&!row.confirmedAt)return {...row,confirmedAt:at};
+      return row;
+    });
+    if(distributions.some((b,i)=>b!==next.distributions[i]))next={...next,distributions};
+  }
   const logs:Activity[]=[];
   const add=(module:string,object:string,action:string,result:string,sourceRef:string,signature:string,offeringId?:string)=>{
     const id='AUD-'+hash([module,object,action,signature].join('|'));
     if(next.activities.some(a=>a.id===id)||logs.some(a=>a.id===id))return;
     logs.push({id,time:at,module,object,action,result,sourceRef,offeringId,actor:'企业管理员 / 系统Sandbox',version:next.offerings.find(o=>o.id===offeringId)?.instrumentVersion,reason:result==='Unknown'?'原任务结果待核实':undefined});
   };
-  if(before.company?.registration!==next.company?.registration||next.assets.length>before.assets.length+1||next.offerings.length>before.offerings.length+1){
+  if(bulkImport){
     add('演示数据','当前企业','载入独立模拟场景','已载入（不补造历史）','当前用户显式载入',JSON.stringify([next.assets.map(a=>a.id),next.offerings.map(o=>o.id)]));
   }else{
     const collections:[keyof AppState,string,string][]=[['rentReports','收益与分配','租金上报'],['debtSchedules','收益与分配','生成债息计划'],['holderSnapshots','收益与分配','冻结Record Date快照'],['distributions','收益与分配','分配批次'],['distributionPayments','收益与分配','支付结果'],['tokens','Token管理','Token操作'],['debtCompletions','收益与分配','清偿完成'],['issuanceTasks','资产与发行','原发行任务结果']];

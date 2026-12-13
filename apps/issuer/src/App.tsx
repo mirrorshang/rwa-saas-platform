@@ -1,3 +1,5 @@
+import { TokenManagement } from "./TokenManagement";
+import { fixedInstrument, rightsUnit } from "./postInvestmentPresentation";
 import { debtItems } from "./debtEntitlements.ts";
 import { internalControlAllowed } from './testHost';
 import { Fragment, useEffect, useRef, useState } from "react";
@@ -2346,203 +2348,7 @@ function FundsPage({
   return <div className="banner warning">V1.1 已取消募集款结算。请在「收款与对账」查看只读资金进度。</div>;
 }
 
-function TokenPage({
-  state,
-  tab,
-  setDrawer,
-  toast,
-}: {
-  state: AppState;
-  tab: string;
-  setDrawer: (d: Drawer) => void;
-  toast: (s: string) => void;
-}) {
-  if (tab === "合约管理")
-    return (
-      <div>
-        <PageHeader
-          eyebrow="TOKEN CONTRACTS"
-          title="合约管理"
-          description="Token 部署网络与投资者 USDT 付款网络相互独立。请从具体发行详情提交发行任务，并在此核对合约状态。"
-        />
-        <div className="contract-grid">
-          {state.offerings.map((o, i) => {
-            const ins = state.instruments.find((x) => x.id === o.instrumentId);
-            return (
-              <div className="card contract" key={o.id}>
-                <div className="contract-top">
-                  <div className="token-symbol">{["BJO", "BJ2", "NWH", "YHD"][i] || "RWA"}</div>
-                  <Status value={o.contractStatus?.replace(/^模拟/, "") || "未申请"} />
-                </div>
-                <h3>{o.name} Token</h3>
-                <p>
-                  {o.id} · {ins?.id}
-                </p>
-                <div className="contract-stats">
-                  <span>
-                    <small>标准</small>
-                    <b>ERC-3643</b>
-                  </span>
-                  <span>
-                    <small>授权总量</small>
-                    <b>{o.tokens.toLocaleString()}</b>
-                  </span>
-                  <span>
-                    <small>部署网络</small>
-                    <b>{o.contractStatus === "模拟已部署" ? state.payments.some(p => p.fundsEvidence?.environment === 'Sandbox' && p.fundsEvidence.chainId === 10 && state.orders.find(order => order.id === p.orderId)?.offeringId === o.id) ? 'OP Mainnet · Sandbox' : '网络待核实' : "尚未部署"}</b>
-                  </span>
-                  <span>
-                    <small>已交付</small>
-                    <b>
-                      {state.tokens
-                        .filter((t) => t.offeringId === o.id && t.operation === 'Mint / 交付' && ['最终确认','模拟确认'].includes(t.status))
-                        .reduce((n, t) => n + t.amount, 0)
-                        .toLocaleString()}
-                    </b>
-                  </span>
-                </div>
-                <button onClick={() => setDrawer({ type: "offering-detail", id: o.id })}>
-                  查看关联发行 <ArrowRight size={14} />
-                </button>
-              </div>
-            );
-          })}
-          {!state.offerings.length && (
-            <Empty
-              icon={Token}
-              title="暂无 Token 合约记录"
-              text="当前没有 Offering。请先准备资产、权益与发行方案，通过发行确认后再提交发行任务。"
-            />
-          )}
-        </div>
-      </div>
-    );
-  if (tab === "Token 操作")
-    return (
-      <div>
-        <PageHeader
-          eyebrow="CONTROLLED OPERATIONS"
-          title="Token 操作"
-          description="Mint、交付、Burn 与限制操作分别核对订单、付款、配售和容量；相关结果在此按原业务来源查看。"
-        />
-        <div className="card table-card">
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>操作记录</th>
-                  <th>类型</th>
-                  <th>业务来源</th>
-                  <th>Token 数量</th>
-                  <th>执行状态</th>
-                  <th>事件时间</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {state.tokens.map((t) => (
-                  <tr key={t.id} onClick={() => setDrawer({ type: "token-detail", id: t.id })}>
-                    <td>
-                      <b>{t.id}</b>
-                      <small>{t.tx}</small>
-                    </td>
-                    <td>{t.operation.replace(/模拟/g, "")}</td>
-                    <td>
-                      {t.orderId}
-                      <small>{t.offeringId}</small>
-                    </td>
-                    <td>
-                      <b>{t.amount.toLocaleString()}</b>
-                    </td>
-                    <td>
-                      <Status value={t.status} />
-                    </td>
-                    <td>{t.time}</td>
-                    <td>
-                      <ChevronRight size={15} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {!state.tokens.length && (
-              <Empty
-                icon={Token}
-                title="暂无 Token 操作"
-                text="当前没有 Mint 或交付记录。请先完成认购、付款核实和配售，并从关联订单核对交付结果。"
-              />
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  return (
-    <div>
-      <PageHeader
-        eyebrow="ON-CHAIN RECONCILIATION"
-        title="链上记录与对账"
-        description="将业务指令、网络结果和持有人登记差异放在同一视图中，分别核对各阶段状态。"
-      />
-      <div className="info-bar">
-        <AlertCircle size={17} />
-        <span>交易引用与网络结果尚待核验。链上服务暂未开放，请勿将当前记录作为到账或交付凭证。</span>
-      </div>
-      <div className="card table-card">
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>交易 / Intent</th>
-                <th>来源</th>
-                <th>网络</th>
-                <th>最终性</th>
-                <th>登记 / Token 对账</th>
-                <th>结果</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {state.tokens.map((t) => {
-                const h = state.holders.find((h) => h.orderId === t.orderId);
-                return (
-                  <tr key={t.id}>
-                    <td>
-                      <b>{t.tx}</b>
-                      <small>{t.id}</small>
-                    </td>
-                    <td>{t.orderId}</td>
-                    <td>
-                      {state.payments.some(p => p.fundsEvidence?.environment === 'Sandbox' && p.fundsEvidence.chainId === 10 && p.orderId === t.orderId) ? 'OP Mainnet · Sandbox' : '网络待核实'}<small>Token 网络</small>
-                    </td>
-                    <td>
-                      <Status value={t.status} />
-                    </td>
-                    <td>
-                      {h ? `${h.rights.toLocaleString()} / ${h.tokens.toLocaleString()}` : "待登记"}
-                    </td>
-                    <td>
-                      <Status value={h?.reconciliation || "待确认"} />
-                    </td>
-                    <td>
-                      <ChevronRight size={15} />
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          {!state.tokens.length && (
-            <Empty
-              title="暂无链上对账记录"
-              text="Token 操作取得网络最终性记录后，才能与法定登记和持有人余额进行对账。"
-            />
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
+function TokenPage(props: Parameters<typeof TokenManagement>[0]) { return <TokenManagement {...props} />; }
 function RevenuePage({
   state,
   tab,
@@ -2894,7 +2700,7 @@ function ReportsPage({ state, tab }: { state: AppState; tab: string }) {
                   .filter((a) => (a.object + a.module + a.action).includes(search))
                   .map((a) => (
                     <tr key={a.id}>
-                      <td>{a.time}</td>
+                      <td>{issuerDate(a.time)}<small>UTC+8</small></td>
                       <td>{a.module}</td>
                       <td>
                         <b>{a.object}</b>
@@ -6017,7 +5823,7 @@ function DrawerPanel({
                 <D label="操作类型" value={token.operation.replace(/模拟/g, "")} />
                 <D label="Token 数量" value={token.amount.toLocaleString()} />
                 <D label="来源订单" value={token.orderId} />
-                <D label="事件时间" value={token.time} />
+                <D label="事件时间（UTC+8）" value={issuerDate(token.time)} />
               </div>
               <Section title="受控守卫">
                 <div className="guard-list">
@@ -6168,7 +5974,7 @@ function DrawerPanel({
                       <span>
                         {state.investors.find((i) => i.id === line.investorId)?.name}
                         <small>
-                          {h?.id} · {line.basis.toLocaleString()} {dist.equityDividend ? "股" : "权益单位"} · {line.status}
+                          {h?.id} · {line.basis.toLocaleString()} {dist.equityDividend ? "股" : rightsUnit(fixedInstrument(state, dist.offeringId))} · {line.status}
                         </small>
                         {dist.paymentMethod === "claim" && <small>原领取请求：{line.claimRequestId || "尚未发起"} · 结果：{line.claimState || "待领取"} · 付款记录：{claimPayment?.id || "未生成"}</small>}
                       </span>

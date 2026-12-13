@@ -1,5 +1,6 @@
 export type Channel = { kind: 'm' } | { kind: 'v'; issuerSlug: string };
 export type Offering = {
+  siteImages?:string[];
   id: string; issuerId: string; issuerSlug: string; issuerName: string; title: string;
   category: string; place: string; right: string; status: string; priceCents: number;
   minimumCents: number | null; maxUnits: number; listing: 'active' | 'pending';

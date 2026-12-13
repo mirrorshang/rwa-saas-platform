@@ -10,10 +10,15 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     url: "http://127.0.0.1/",
   });
   const previous = {};
-  for (const name of ["window", "document", "navigator", "localStorage", "sessionStorage", "HTMLElement", "Event", "MouseEvent"]) {
+  for (const name of ["window", "document", "navigator", "localStorage", "sessionStorage", "HTMLElement", "Event", "MouseEvent", "FileReader", "Image"]) {
     previous[name] = globalThis[name];
     Object.defineProperty(globalThis, name, { configurable: true, value: name === "window" ? dom.window : dom.window[name] });
   }
+  // JSDOM has no image decoder. The real browser upload/decode path is tested separately.
+  Object.defineProperty(globalThis,"Image",{configurable:true,value:class{
+    naturalWidth=1;naturalHeight=1;onload;onerror;
+    set src(value){queueMicrotask(()=>this.onload?.());}
+  }});
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   localStorage.setItem("rwa-issuer-state-v4", initialPageState());
   localStorage.setItem("rwa-v11-demo-issuer-active", "page-test@example.test");
@@ -76,9 +81,10 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
       assert.equal(inputs.length, expectedCount, `${prefix}: real file selectors`);
       for (const [index, input] of inputs.entries()) {
         await delay(2);
-        const file = new dom.window.File(["%PDF-1.4\n% Fictional test input only"], `${prefix}-${index + 1}.pdf`, { type: "application/pdf" });
+        const image=input.accept.startsWith('image/');
+        const file = image?new dom.window.File([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/6WQAAAAASUVORK5CYII=','base64')],`${prefix}-photo.png`,{type:'image/png'}):new dom.window.File(["%PDF-1.4\n% Fictional test input only"], `${prefix}-${index + 1}.pdf`, { type: "application/pdf" });
         Object.defineProperty(input, "files", { configurable: true, value: [file] });
-        await act(async () => { input.dispatchEvent(new dom.window.Event("change", { bubbles: true })); });
+        await act(async () => { input.dispatchEvent(new dom.window.Event("change", { bubbles: true }));if(image)await delay(20); });
       }
     };
     const confirmMappingAndSpv = async () => {

@@ -16,7 +16,7 @@ const category = (subtype: string) => subtype === '商业商铺' ? '商铺' : su
 const pair = (label: string, value: unknown): [string,string] | null => optionalText(value) ? [label, String(value)] : null;
 
 /** The JSON is produced by Issuer's published snapshot exporter; no financial term is recreated here. */
-export function loadPublishedDisclosures(raw: unknown, images: { residence: string; debt: string }, approvedMListingIds: readonly string[] = [], localListingDecisions?: readonly LocalListingDecision[]): Offering[] {
+export function loadPublishedDisclosures(raw: unknown, images: { residence: string; debt: string }, approvedMListingIds: readonly string[] = [], localListingDecisions?: readonly LocalListingDecision[], savedIssuerSite=false): Offering[] {
   if (!Array.isArray(raw)) throw new Error('披露数据根结构无效');
   const seen = new Set<string>();
   return raw.map((value, index) => {
@@ -48,7 +48,7 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
         !Number.isSafeInteger(equity.plannedShares) || Number(equity.plannedShares) !== Number(equity.sharesPerUnit) * Number(offering.totalUnits) ||
         !Number.isSafeInteger(equity.capitalBeforeShares) || Number(equity.capitalBeforeShares) <= 0 ||
         equity.capitalAfterFullShares !== Number(equity.capitalBeforeShares) + (equity.transaction === 'new_issue' ? Number(equity.plannedShares) : 0) ||
-        equity.proceedsTo !== (equity.transaction === 'new_issue' ? '发行企业' : '出售股东') || !/^0x[a-fA-F0-9]{40}$/.test(String(equity.collectionWalletAddress || '')) || dto.spv !== null)
+        equity.proceedsTo !== (savedIssuerSite || equity.transaction === 'new_issue' ? '发行企业' : '出售股东') || !/^0x[a-fA-F0-9]{40}$/.test(String(equity.collectionWalletAddress || '')) || dto.spv !== null)
         throw new Error('直接普通股披露的股份、股本或资金归属无效');
     }
     if (!Array.isArray(asset.facts) || !Array.isArray(right.terms) || !Array.isArray(dto.documents) || !Array.isArray(dto.risks)) throw new Error('披露字段列表无效');
@@ -57,7 +57,7 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
       if (!asset.facts.some((item: unknown) => keys.some(key => object(item)?.key === key))) facts.push([label, '未提供']);
     const terms: [string,string][] = right.terms.map((item: unknown) => { const row = object(item); if (!row) throw new Error('权益条款无效'); const label = requiredText(row, 'label'); const value = requiredText(row, 'value'); return [label, label === '参与比例' && /^\d+(?:\.\d+)?$/.test(value) ? `${value}%` : value]; });
     const normalizedTerms = [pair('投资者法律权利', right.description), pair('每 Token 权益映射', right.tokenMapping), ...terms].filter((item): item is [string,string] => item !== null);
-    if (directEquity && equity) normalizedTerms.push(['交易方式', equity.transaction === 'new_issue' ? '企业新股增发' : '单一股东老股转让'], ['每份对应股份', `${equity.sharesPerUnit} 股普通股`], ['本期计划股份', `${equity.plannedShares} 股`], ['资金经济归属方', String(equity.proceedsTo)]);
+    if (directEquity && equity) normalizedTerms.push(['交易方式', equity.transaction === 'new_issue' ? '企业新股增发' : '单一股东老股转让'], ['每份对应股份', `${equity.sharesPerUnit} 股普通股`], ['本期计划股份', `${equity.plannedShares} 股`], [savedIssuerSite?'收款安排':'资金经济归属方', savedIssuerSite?'固定企业收款钱包；老股线下对价由企业自行处理':String(equity.proceedsTo)]);
     if (type === '债权') normalizedTerms.push(...[pair('合同固定年利率', typeof right.contractFixedAnnualRatePercent === 'number' ? `${right.contractFixedAnnualRatePercent}%（非保证兑付）` : kind === '合同固定年利率' ? `${returned.minPercent}%（非保证兑付）` : null)].filter((item): item is [string,string] => item !== null));
     const documents = dto.documents.map((item: unknown) => { const row = object(item); if (!row || !Number.isSafeInteger(row.version) || (row.version as number) <= 0) throw new Error('公开文件版本无效'); if (row.visibility !== '公开' || row.status !== '可引用') throw new Error('文件未授权公开'); return { id: requiredText(row, 'id'), name: requiredText(row, 'name'), category: requiredText(row, 'category'), source: requiredText(row, 'source'), version: `v${row.version}`, status: '可引用', visibility: '公开' }; });
     if (!documents.some(d => d.source === 'Instrument' && d.category === '核心协议') || !documents.some(d => d.source === 'Offering' && d.category === '发行披露')) throw new Error('缺少公开权益或发行文件');

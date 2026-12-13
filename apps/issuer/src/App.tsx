@@ -94,7 +94,6 @@ import { issuerWalletQr } from "./issuerWalletQr";
 import { sandboxWalletBalance, setDefaultSandboxWallet, walletUnbindIssue, unbindUnusedSandboxWallet } from './sandboxWallet';
 import { SandboxWalletTransfer } from './SandboxWalletTransfer';
 import { OfferingLifecycleActions } from './OfferingLifecycleActions';
-import { IssuerPortalDetail } from './IssuerPortalDetail';
 import { effectiveOfferingPhase, effectiveOfferingEnd, offeringIsPaused, offeringPhaseLabels } from './offeringLifecycle';
 import { conditionResultLabel } from './issuerOfferingLaunch';
 import { issuerDate, issuerBusinessDay, issuerBusinessText, downloadCsv } from './issuerPresentation';
@@ -112,6 +111,8 @@ import { residentialReferenceIssues } from "./residentialReference";
 import { readRasterImage } from "./imageUpload";
 import {offeringReviewSource} from './offeringReview';
 import {AssetReview,InstrumentReview,ReviewFiles,ConditionSummary,correctionLabel} from './OfferingReviewDetails';
+import {IssuerSiteSettings} from './IssuerSiteSettings';
+import {publishIssuerSite} from './issuerSite';
 import { amountCents, exactMinimumTokens, minimumSubscriptionIssue } from "./offeringAmount";
 import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
 import { confirmJointEquityPayment, syncJointOrders } from "./jointOrderSync";
@@ -592,6 +593,7 @@ function App() {
     } else {
       lastStoredRaw.current = result.raw || serializeIssuerState(state);
       if (jointTestEnabled(localStorage, window.location.hostname)) publishJointState(localStorage, state);
+      if(demoHostEnabled()){try{publishIssuerSite(localStorage,state);}catch{setToast('网站公开资料同步失败，请保留当前数据并核对本机存储');}}
     }
   }, [state, storageIssue]);
   useEffect(() => {
@@ -1723,173 +1725,8 @@ function AssetsPage({
   );
 }
 
-function PortalPage({
-  state,
-  setState,
-  setDrawer,
-  toast,
-}: {
-  state: AppState;
-  setState: React.Dispatch<React.SetStateAction<AppState>>;
-  setDrawer: (d: Drawer) => void;
-  toast: (s: string) => void;
-}) {
-  const [form, setForm] = useState({ ...state.portal });
-  const [dirty, setDirty] = useState(false);
-  const valid =
-    /^(?!-)(?!.*--)[a-z0-9-]{3,32}(?<!-)$/.test(form.slug) &&
-    !["admin", "api", "login", "support", "system"].includes(form.slug);
-  const standard = state.plan === "Standard";
-  const save = () => {
-    if (!standard) return toast("开通 Standard 后可保存投资者门户配置");
-    if (!form.name || !valid) return toast("请检查必填字段和 URL 前缀");
-    setState((s) => ({ ...s, portal: { ...form, saved: true } }));
-    setDirty(false);
-    toast("门户配置已保存");
-  };
-  return (
-    <div>
-      <PageHeader
-        eyebrow="INVESTOR PORTAL"
-        title="投资者门户"
-        description="配置企业展示信息与平台域名下的专属站点，并进入只读投资者视角预览。"
-        actions={
-          <Button variant="secondary" onClick={() => setDrawer({ type: "portal-preview" })}>
-            <ExternalLink size={16} />
-            打开完整预览
-          </Button>
-        }
-      />
-      {!standard && (
-        <div className="banner warning">
-          <LockKeyhole size={18} />
-          <div>
-            <b>Free 套餐</b>
-            <p>
-              Free 套餐可准备企业资料与资产草稿；完成 KYB 并开通 Standard 后，方可保存投资者门户配置。
-            </p>
-          </div>
-        </div>
-      )}
-      <div className="portal-layout">
-        <div className="card form-card">
-          <div className="section-heading">
-            <div>
-              <h3>网站配置</h3>
-              <p>品牌信息用于本企业的投资者门户预览。</p>
-            </div>
-            <Status value={state.portal.saved ? "配置已保存" : "未创建"} />
-          </div>
-          <div className="logo-upload">
-            <div className="logo-preview">{form.logo || "星"}</div>
-            <div>
-              <b>企业 Logo</b>
-              <small>PNG、JPG 或 SVG，建议 1:1</small>
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setForm({ ...form, logo: form.logo ? "" : "星" });
-                  setDirty(true);
-                }}
-              >
-                <Upload size={15} />
-                {form.logo ? "移除" : "选择文件"}
-              </Button>
-            </div>
-          </div>
-          <label className="field">
-            <span>网站展示名称 *</span>
-            <input
-              value={form.name}
-              placeholder="例如：星河资产投资者门户"
-              onChange={(e) => {
-                setForm({ ...form, name: e.target.value });
-                setDirty(true);
-              }}
-            />
-          </label>
-          <label className="field">
-            <span>企业专属 URL 前缀 *</span>
-            <div className="url-field">
-              <input
-                value={form.slug}
-                placeholder="galaxy-assets"
-                onChange={(e) => {
-                  setForm({ ...form, slug: e.target.value.toLowerCase() });
-                  setDirty(true);
-                }}
-              />
-              <em>.issuer.example</em>
-            </div>
-            <small className={form.slug && !valid ? "error" : ""}>
-              {form.slug
-                ? valid
-                  ? "地址格式有效；实际域名以服务开通结果为准"
-                  : "需为 3–32 位小写字母、数字或中划线，且不可使用保留词"
-                : "仅支持平台统一域名，不是自定义顶级域名"}
-            </small>
-          </label>
-          <div className="form-actions">
-            <Button
-              variant="ghost"
-              disabled={!dirty}
-              onClick={() => {
-                setForm({ ...state.portal });
-                setDirty(false);
-              }}
-            >
-              取消修改
-            </Button>
-            <Button disabled={!dirty} onClick={save}>
-              保存配置
-            </Button>
-          </div>
-        </div>
-        <div className="card preview-mini">
-          <div className="browser-bar">
-            <i />
-            <i />
-            <i />
-            <span>{form.slug || "your-company"}.issuer.example</span>
-          </div>
-          <div className="mini-site">
-            <div className="mini-nav">
-              <b>{form.logo || "星"}</b>
-              <span>{form.name || "您的企业门户"}</span>
-              <small>发行项目　关于企业</small>
-            </div>
-            <div className="mini-hero">
-              <span>REAL-WORLD ASSET ACCESS</span>
-              <h2>
-                发现透明、可追溯的
-                <br />
-                真实资产机会
-              </h2>
-              <p>当前门户预览仅用于核对公开信息，不构成投资建议或认购邀请。</p>
-            </div>
-            <div className="mini-cards">
-              {state.offerings
-                .filter((o) => ["认购中", "待开始"].includes(o.status))
-                .slice(0, 2)
-                .map((o) => (
-                  <div key={o.id}>
-                    <small>{o.status}</small>
-                    <b>{o.name}</b>
-                    <span>
-                      {o.equity?.transaction === "existing_share_transfer" ? "转让总额" : "募集目标"} {formatU(o.tokens * o.price)} · 已匹配{" "}
-                      {formatU(offeringRaised(state, o.id))}
-                    </span>
-                  </div>
-                ))}
-            </div>
-          </div>
-          <button className="preview-link" onClick={() => setDrawer({ type: "portal-preview" })}>
-            进入投资者视角完整预览 <ArrowRight size={14} />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+function PortalPage({state,setState,toast}: {state:AppState;setState:React.Dispatch<React.SetStateAction<AppState>>;setDrawer:(drawer:Drawer)=>void;toast:(text:string)=>void}) {
+  return <IssuerSiteSettings state={state} setState={setState} toast={toast}/>;
 }
 
 function InvestorsPage({
@@ -4229,7 +4066,6 @@ function DrawerPanel({
     "debt-principal-create": "创建到期本金偿还批次",
     catalog: "资产分类目录",
   };
-  if (drawer.type === "portal-preview") return <PortalPreview state={state} close={close} />;
   const asset = state.assets.find((x) => x.id === drawer.id);
   const assetInstrument = asset ? state.instruments.find((item) => item.assetId === asset.id) : undefined;
   const assetOfferings = asset ? state.offerings.filter((item) => item.assetId === asset.id) : [];
@@ -7765,139 +7601,6 @@ function CreateDistribution({
         </Button>
         <Button onClick={save}>创建候选批次</Button>
       </div>
-    </div>
-  );
-}
-
-function PortalPreview({ state, close }: { state: AppState; close: () => void }) {
-  const [selected, setSelected] = useState<string>();
-  const visible = state.offerings.filter(o => ['Published','Active'].includes(effectiveOfferingPhase(o)) && state.publications.some(p => p.offeringId === o.id && p.confirmedOffering.issuer?.slug === state.portal.slug));
-  return (
-    <div className="portal-full">
-      <header>
-        <button className="back-admin" onClick={close}>
-          <ArrowLeft size={15} />
-          返回 Issuer 后台
-        </button>
-        <div className="portal-brand">
-          <span>{state.portal.logo || "星"}</span>
-          <b>{state.portal.name || state.company?.name}</b>
-        </div>
-        <nav>发行项目　资产披露　关于企业</nav>
-        <div className="demo-tag">站点预览</div>
-      </header>
-      <main>
-        {selected ? <IssuerPortalDetail state={state} id={selected} back={() => setSelected(undefined)} /> : <>
-        <section className="portal-hero">
-          <div>
-            <span>REAL-WORLD ASSETS · VERIFIED DISCLOSURE</span>
-            <h1>
-              让优质真实资产
-              <br />
-              更透明地被看见
-            </h1>
-            <p>{state.company?.description}</p>
-            <button
-              onClick={() =>
-                document.getElementById("portal-offerings")?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              浏览发行项目 <ArrowRight size={16} />
-            </button>
-          </div>
-          <div className="portal-art">
-            <div className="building">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="portal-stat">
-              <small>当前展示项目</small>
-              <b>{visible.length}</b>
-              <span>门户内容预览</span>
-            </div>
-          </div>
-        </section>
-        <section className="portal-trust">
-          <span>
-            <ShieldCheck size={20} />
-            <b>企业资料</b>
-            <small>企业认证记录已通过</small>
-          </span>
-          <span>
-            <FileText size={20} />
-            <b>资产披露</b>
-            <small>版本化材料与证据</small>
-          </span>
-          <span>
-            <Activity size={20} />
-            <b>持续更新</b>
-            <small>独立业务状态记录</small>
-          </span>
-        </section>
-        <section className="portal-offerings" id="portal-offerings">
-          <div className="portal-section-title">
-            <span>FEATURED OFFERINGS</span>
-            <h2>当前发行项目</h2>
-            <p>以下内容仅用于只读预览，不构成投资建议或真实认购邀请。</p>
-          </div>
-          <div className="offering-showcase">
-            {visible
-              .map((o, i) => (
-                <article key={o.id}>
-                  <div className={`property p${i + 1}`}>
-                    <div className="property-shape" />
-                    <Status value={effectiveOfferingStatus(o)} />
-                  </div>
-                  <div>
-                    <small>
-                      {state.assets.find((a) => a.id === o.assetId)?.subtype} · {o.round}
-                    </small>
-                    <h3>{o.name}</h3>
-                    <p>
-                      {state.assets.find((a) => a.id === o.assetId)?.location || "Asia Pacific"} ·
-                      资产资料已披露
-                    </p>
-                    <div className="offer-numbers">
-                      <span>
-                        <small>目标规模</small>
-                        <b>{formatU(o.tokens * o.price)}</b>
-                      </span>
-                      <span>
-                        <small>已募集 / 剩余</small>
-                        <b>
-                          {formatU(offeringRaised(state, o.id))} /{" "}
-                          {formatU(Math.max(0, o.tokens * o.price - offeringRaised(state, o.id)))}
-                        </b>
-                      </span>
-                      <span>
-                        <small>每 Token</small>
-                        <b>{formatU(o.price)}</b>
-                      </span>
-                    </div>
-                    <button onClick={() => setSelected(o.id)}>
-                      查看项目详情 <ArrowRight size={15} />
-                    </button>
-                  </div>
-                </article>
-              ))}
-          </div>
-        </section>
-        </>}
-      </main>
-      <footer>
-        <div>
-          <div className="portal-brand">
-            <span>{state.portal.logo || "星"}</span>
-            <b>{state.portal.name || state.company?.name}</b>
-          </div>
-          <p>项目资料以正式披露为准；投资可能损失本金，不构成收益承诺</p>
-        </div>
-        <small>Powered by RWA OS · Issuer Portal Preview</small>
-      </footer>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import {assetTemplates,type AssetTemplateName} from './v11AssetTemplates';
 import {publicAssetFacts,publicAssetImages} from './v11PublishedDisclosure';
 import {authorizedPublicFile} from './v11Disclosure';
 import {residentialMoneyFields,residentialMoney,type ResidentialMoneyKind} from './assetMoney';
- import {instrumentCapacityView} from './instrumentCapacityView';
+import {instrumentCapacityView} from './instrumentCapacityView';
 import {issuerDate} from './issuerPresentation';
 import {spvRoles} from './v11Instrument';
 import {conditionResultLabel} from './issuerOfferingLaunch';
@@ -32,7 +32,9 @@ export function ReviewImages({asset}:{asset:Asset}){
 }
 export function AssetReview({asset,publicOnly=false}:{asset?:Asset;publicOnly?:boolean}){
  if(!asset)return <p className="banner warning">拟引用资产版本缺失，请核对引用版本；未自动替换为新版本。</p>;
- const labels=assetTemplates[asset.subtype as AssetTemplateName]?.fields||{};
+ const labels={...(assetTemplates[asset.subtype as AssetTemplateName]?.fields||{}),
+   ...(!publicOnly&&asset.subtype==='单笔企业借款债权'?{contractNumber:'合同编号',signedDate:'合同签订日'}:{}),
+   ...(!publicOnly&&asset.subtype==='非上市企业普通股权'?{investee:'股份发行法律主体',equityMode:'持股方式',registration:'企业注册编号',jurisdiction:'注册地区'}:{})};
  const rows=publicOnly?publicAssetFacts(asset):Object.entries(labels).filter(([key])=>asset.moneySchemaVersion!==2||!key.endsWith('Cny')&&key!=='netRentCheckedAt').map(([key,label])=>{
    const kind=(Object.keys(residentialMoneyFields)as ResidentialMoneyKind[]).find(k=>residentialMoneyFields[k].amount===key);
    const money=kind?residentialMoney(asset,kind):null;

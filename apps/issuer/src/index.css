@@ -8,6 +8,10 @@
 .condition-summary ul { padding-left:20px; margin:8px 0; }
 .review-image-overlay { position:fixed; inset:0; z-index:120; padding:28px; background:#12202bea; display:flex; flex-direction:column; align-items:center; gap:16px; }
 .review-image-overlay img { max-width:100%; max-height:calc(100vh - 110px); object-fit:contain; }
+.issuer-site-settings { max-width:1000px; }
+.issuer-site-settings .form-card { margin-top:24px; }
+.issuer-site-settings .logo-preview img { width:100%; height:100%; object-fit:contain; }
+.issuer-site-settings .site-address { overflow-wrap:anywhere; font-weight:600; }
 
 @theme {
   --font-sans:

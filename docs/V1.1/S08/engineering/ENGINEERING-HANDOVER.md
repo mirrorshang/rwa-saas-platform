@@ -1,5 +1,14 @@
 # 工程师总交接指南
 
+## 2026-12-14 第二轮项目中心化已实施（待负责人复测）
+
+源码191b614b11ab037891b68a17e9060d40095dd9c2。新增projectCentered只读投影及三个局部订单/资金/分配组件；复用IssuerLifecycleViews、原OfferingLifecycleActions和RentForms/本息/股息函数，不新增数据库、项目实体、支付或审批。原资产/权益/发行创建、KYB/钱包/门户/股本更新函数与第一轮源码一致。
+
+项目深链接/revenue?offering=ID&section=overview|holders|history|materials；原/offerings/ID仍为发行档案。订单/付款/登记/Token/批次使用record和id准确定位，兼容旧中文tab/LIF引用，返回保留来源筛选。无权限/无效ID明确提示，不默认选其他项目。
+
+本地242/242、TS/Build；第二轮14项与保护8项独立浏览器通过，实际V同步验证通过。沿用5195/5196及原启动脚本，无依赖变更；未读写用户Sandbox。生产服务和未覆盖组合见[报告](../../FRONTEND-REMEDIATION/ISSUER-ROUND2-PROJECT-CENTERED-DELIVERY-20261214.md)，禁止据前端Sandbox标生产PASS。
+
+
 ## 2026-12-14 第一轮已验收保护基线
 
 产品负责人已确认第一轮九项及发行详情精简/字体补修全部人工验收通过。第二轮起点保护：累计最终源码f39a8bef96199dfbb46db2d4c295296d6e542242，已验收候选及文档收口前远端HEAD a03bf655168161ca684957f63959c733119a50da；两项CI成功。完整源码tree、CI链接、运行地址、保留分支及本次检查见[阶段收口记录](../../FRONTEND-REMEDIATION/ISSUER-ROUND1-STAGE-CLOSURE-20261214.md)。

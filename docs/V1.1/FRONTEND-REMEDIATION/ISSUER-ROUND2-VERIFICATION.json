@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-14",
+  "sourceCommit": "191b614b11ab037891b68a17e9060d40095dd9c2",
+  "sourceTree": "c896e1bce84991f337a1e46d8566d0c87fe4a402",
+  "baseline": "c49ab17c7622bc2c993fffb0d6423e8a7737a81e",
+  "automation": {
+    "issuer": {
+      "total": 242,
+      "passed": 242,
+      "failed": 0
+    },
+    "typescript": "PASS",
+    "build": "PASS",
+    "buildWarnings": [
+      "existing >500kB chunk",
+      "plugin timings"
+    ]
+  },
+  "browser": {
+    "at": "2026-12-13T17:11:58.301Z",
+    "cases": [
+      {
+        "id": "NAV-six",
+        "status": "PASS"
+      },
+      {
+        "id": "ORDER-eight-seven-csv",
+        "status": "PASS"
+      },
+      {
+        "id": "ORDER-unpaid-neutral",
+        "status": "PASS"
+      },
+      {
+        "id": "FINANCE-two-views",
+        "status": "PASS"
+      },
+      {
+        "id": "ZERO-and-four-tabs",
+        "status": "PASS"
+      },
+      {
+        "id": "HOLDER-history-export",
+        "status": "PASS"
+      },
+      {
+        "id": "ARCHIVE-fixed-and-legacy",
+        "status": "PASS"
+      },
+      {
+        "id": "RENT-project-to-batch-60",
+        "status": "PASS"
+      },
+      {
+        "id": "DEBT-interest-inline",
+        "status": "PASS"
+      },
+      {
+        "id": "EQUITY-dividend-and-announcement",
+        "status": "PASS"
+      },
+      {
+        "id": "PRINCIPAL-history-and-guards",
+        "status": "PASS"
+      },
+      {
+        "id": "OPERATIONS-frozen-and-V-sync",
+        "status": "PASS"
+      },
+      {
+        "id": "INVALID-and-widths",
+        "status": "PASS"
+      },
+      {
+        "id": "CONSOLE",
+        "status": "PASS"
+      }
+    ],
+    "errors": []
+  },
+  "round1Protection": {
+    "reviewUi": 5,
+    "assetPortal": 3,
+    "status": "PASS",
+    "functions": [
+      {
+        "name": "CreateAsset",
+        "unchanged": true,
+        "found": true
+      },
+      {
+        "name": "CreateInstrument",
+        "unchanged": true,
+        "found": true
+      },
+      {
+        "name": "CreateOffering",
+        "unchanged": true,
+        "found": true
+      },
+      {
+        "name": "PortalPage",
+        "unchanged": true,
+        "found": true
+      },
+      {
+        "name": "Kyb",
+        "unchanged": true,
+        "found": true
+      },
+      {
+        "name": "CreateWallet",
+        "unchanged": true,
+        "found": true
+      },
+      {
+        "name": "UpdateEquityCapital",
+        "unchanged": true,
+        "found": true
+      }
+    ]
+  },
+  "limitations": [
+    "Browser did not create and fully pay a new principal batch; existing full automated tests cover original positive repayment and clearance rules.",
+    "New equity decision/deduction and every Claim/Unknown combination not individually repeated in browser.",
+    "Production services, legal registration, real OP payments NOT VERIFIED."
+  ],
+  "userSandbox": "Not read, reset, imported, or modified",
+  "protectedRefs": {
+    "main": "c4ba267babda5744ff4ad04df517579e78252291",
+    "pr53": "753da71a37aaec902f6be052638222c1f1bafc08",
+    "pr54": "19931dd2021b00c791f2cc92adefd9f197b7c54b"
+  },
+  "sourceCI": {
+    "issuer": {
+      "run": 49139327480,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "crossFrontend": {
+      "run": 49139327569,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  }
+}

@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.join(root,'.candidate-cache',process.env.ISSUER_BROWSER_EVIDENCE_NAME||'browser-final');await fs.mkdir(output,{recursive:true});
-const proofPath=path.join(output,'post-investment-proof.pdf');await fs.writeFile(proofPath,(await fs.readFile(path.join(root,'test-fixtures','post-investment-proof.pdf.txt'),'utf8')).replace(/\r\n/g,'\n'));
+const proofPath=path.join(output,'post-investment-proof.pdf');await fs.writeFile(proofPath,(await fs.readFile(path.join(root,'test-fixtures','post-investment-proof.pdf.txt'),'utf8')).replace(/\r\n/g,'\n').replace(/\\x20/g,' '));
 const {chromium}=await import(process.env.ISSUER_PLAYWRIGHT_MODULE||'playwright');
 const browser=await chromium.launch({headless:true,...(process.env.ISSUER_CHROMIUM_PATH?{executablePath:process.env.ISSUER_CHROMIUM_PATH}:{})});
 const context=await browser.newContext({acceptDownloads:true,viewport:{width:1440,height:1000}}),page=await context.newPage();

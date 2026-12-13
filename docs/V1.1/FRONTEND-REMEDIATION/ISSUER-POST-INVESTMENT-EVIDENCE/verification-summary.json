@@ -251,6 +251,7 @@
   "notes": [
     "Initial in-app filechooser/download event tools were BLOCKED; later real independent Playwright PDF uploads and two CSV downloads passed.",
     "Browser script locator issues were corrected within two rounds; earlier failures remain recorded here, not product PASS claims.",
-    "Screenshots were saved and visually inspected locally. Binary evidence remains in the approved worktree cache; no Git LFS installation was performed."
+    "Screenshots were saved and visually inspected locally. Binary evidence remains in the approved worktree cache; no Git LFS installation was performed.",
+    "Final PDF fixture xref trailing spaces are stored as text escapes and restored before upload. Restored bytes equal the browser-tested PDF; SHA256 9a011489e293457a70e88d7a6d203d81f6ab97830037acdbe2248f3919e7ca1b. No application source changes."
   ]
 }

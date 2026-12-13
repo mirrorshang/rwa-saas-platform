@@ -41,7 +41,7 @@
 
 [机器证据索引](ISSUER-POST-INVESTMENT-EVIDENCE/verification-summary.json)保留各次attempt和最终结果、CSV/PNG的SHA256。最初内置文件选择/下载通道阻塞，后改用已安装Playwright成功；脚本按钮定位错误在最多两轮内修正，失败记录保留，不能隐藏或算成产品PASS。源码无变化不重复全量。
 
-本机PNG位置为apps/issuer/.candidate-cache/browser-followup下token-1280.png、token-1440.png、report-1280.png、report-1440.png，及browser-version/log-1280.png；均已实际看过。因全局Git LFS filter存在但git-lfs未安装，二进制不入库，不安装新工具；文本PDF夹具经脚本生成实际上传PDF。
+本机PNG位置为apps/issuer/.candidate-cache/browser-followup下token-1280.png、token-1440.png、report-1280.png、report-1440.png，及browser-version/log-1280.png；均已实际看过。因全局Git LFS filter存在但git-lfs未安装，二进制不入库，不安装新工具；文本PDF夹具经脚本生成实际上传PDF。最终全分支diff检查发现PDF xref格式尾空格，改为文本转义并由脚本还原；与已上传PDF逐字节相同，SHA256为9a011489e293457a70e88d7a6d203d81f6ab97830037acdbe2248f3919e7ca1b。业务源码和已验收PDF内容未变，全分支diff check通过。
 
 ### 变更文件清单
 

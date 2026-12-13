@@ -1,3 +1,4 @@
+import {isPublished} from './projectCentered';
 import {useEffect,useRef,useState} from 'react';
 import type {AppState,Offering} from './data';
 import {offeringReviewSource} from './offeringReview';
@@ -48,7 +49,7 @@ export function OfferingReviewSummary({state,offering:off,publicPreview=false}:P
      {panel==='asset'&&<><AssetReview asset={asset}/><h3>资产证明文件</h3><ReviewFiles files={asset?.files||[]}/></>}
      {panel==='rights'&&<><InstrumentReview instrument={ins} state={state} offering={off}/><h3>权益证明文件</h3><ReviewFiles files={ins?.files||[]}/></>}
      {panel==='public'&&<><h3>资产与图片</h3><AssetReview asset={asset} publicOnly/><h3>投资者权益</h3><InstrumentReview instrument={ins} state={state} offering={off} publicOnly/>
-      <h3>本期发行条款</h3><Fields rows={[{label:'发行名称',value:terms.name},{label:'Token份数',value:terms.tokens.toLocaleString('en-US')},{label:'每Token价格',value:terms.price.toLocaleString('en-US')+' USDT'},{label:'最低认购',value:terms.minimum===undefined?undefined:terms.minimum.toLocaleString('en-US')+' USDT'},{label:'认购期间（UTC+8）',value:terms.start+' 至 '+(off.effectiveEnd||terms.end)},{label:'项目摘要',value:terms.summary},{label:'主要投资风险',value:terms.riskDisclosure}]}/>
+      <h3>本期发行条款</h3><Fields rows={[{label:'发行名称',value:terms.name},{label:'Token份数',value:terms.tokens.toLocaleString('en-US')},{label:'每Token价格',value:terms.price.toLocaleString('en-US')+' USDT'},{label:'最低认购',value:terms.minimum===undefined?undefined:terms.minimum.toLocaleString('en-US')+' USDT'},{label:'认购期间（UTC+8）',value:terms.start+' 至 '+(isPublished(state,off)?terms.end:off.effectiveEnd||terms.end)},{label:'项目摘要',value:terms.summary},{label:'主要投资风险',value:terms.riskDisclosure}]}/>
       <h3>回报披露</h3>{!review.expected||review.expected.kind==='未提供'?<p>未提供发行方预期回报。</p>:<Fields rows={[{label:'回报口径',value:review.expected.kind},{label:'年化数值（非承诺）',value:review.expected.minPercent+(review.expected.maxPercent===undefined?'':'—'+review.expected.maxPercent)+'%'},{label:'测算日期 / 预测期间',value:(review.expected.calculatedAt||'未提供')+' / '+(review.expected.period||'未提供')},{label:'测算说明',value:review.expected.calculationNotes||[review.expected.assumptions,review.expected.feesAndTaxes].filter(Boolean).join('；')},{label:'测算依据',value:review.expected.evidence}]}/>}
       <h3>已授权公开文件</h3><ReviewFiles files={publicFiles} publicOnly/></>}
     </div>

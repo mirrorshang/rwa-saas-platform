@@ -1,5 +1,6 @@
 import type { AppState } from './data.ts';
 import { fixedInstrument } from './postInvestmentPresentation.ts';
+import { isPublished } from './projectCentered.ts';
 import { holderRightsHistory } from './holderHistory.ts';
 
 export function debtPrincipalView(state:AppState,offeringId:string) {
@@ -33,12 +34,13 @@ export function lifecycleView(state:AppState,offeringId:string) {
   const offering=state.offerings.find(o=>o.id===offeringId),ins=fixedInstrument(state,offeringId);
   if(!offering||!ins)return undefined;
   const holders=state.holders.filter(h=>h.offeringId===offeringId),batches=state.distributions.filter(b=>b.offeringId===offeringId||b.equityDividend&&b.items?.some(l=>l.offeringId===offeringId));
-  if(!holders.some(h=>['登记有效','模拟已清偿'].includes(h.registration))&&!batches.length&&!state.debtSchedules.some(s=>s.offeringId===offeringId))return undefined;
+  if(!isPublished(state,offering)&&!holders.some(h=>['登记有效','模拟已清偿'].includes(h.registration))&&!batches.length&&!state.debtSchedules.some(s=>s.offeringId===offeringId))return undefined;
   const debt=ins.type==='债权'?debtPrincipalView(state,offeringId):undefined;
   const exception=batches.some(b=>b.blockedReason||['Unknown','失败'].includes(b.paymentStatus||''))||!!debt?.issue;
   const complete=ins.type==='债权'&&debt?.outstanding===0&&state.debtCompletions.some(c=>c.offeringId===offeringId)&&batches.every(b=>['支付完成','已作废'].includes(b.status));
-  const status=exception?'待处理异常':complete?'存续完成':ins.type==='债权'&&String(ins.terms?.maturityDate||'')<=state.sandboxClock?'待清偿或终止':'存续中';
+  const obligations=holders.some(h=>['登记有效','模拟已清偿'].includes(h.registration))||batches.length>0||state.debtSchedules.some(s=>s.offeringId===offeringId);
+  const status=!obligations?'尚未产生履约义务':exception?'待处理异常':complete?'存续完成':ins.type==='债权'&&String(ins.terms?.maturityDate||'')<=state.sandboxClock?'待清偿或终止':'存续中';
   const events=[...state.rentReports.filter(r=>r.offeringId===offeringId).map(r=>({at:r.confirmedAt||r.createdAt,text:`租金上报 ${r.id} · ${r.status}`})),...batches.map(b=>({at:b.paidAt||b.confirmedAt||b.createdAt||b.recordDate,text:`${b.eventType} ${b.id} · ${b.status}`})),...state.tokens.filter(t=>t.offeringId===offeringId).map(t=>({at:t.time,text:`${t.operation} ${t.id} · ${t.status}`}))].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)||a.text.localeCompare(b.text));
-  const next=exception?'核对异常来源和原请求':complete?'暂无待办（本期平台已完成）':ins.type==='债权'?'核对利息计划、冻结快照及本息未结清事项':ins.type==='股权'?'按已有公司决议处理；无决议时暂无待办':'按合同周期上报物业净收益并核对分配';
+  const next=!obligations?'查看认购情况及发布后操作':exception?'核对异常来源和原请求':complete?'暂无待办（本期平台已完成）':ins.type==='债权'?'核对利息计划、冻结快照及本息未结清事项':ins.type==='股权'?'按已有公司决议处理；无决议时暂无待办':'按合同周期上报物业净收益并核对分配';
   return {offering,ins,holders,batches,debt,status,next,latest:events[0]};
 }

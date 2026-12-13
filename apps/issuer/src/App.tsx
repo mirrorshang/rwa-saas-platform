@@ -1,3 +1,8 @@
+import {OrderList,OrderDetail} from './IssuerOrderViews';
+import {FundsRecords,PaymentDetail} from './IssuerFundsViews';
+import {DistributionRecords,BatchPaymentSummary} from './IssuerDistributionRecords';
+import {isPublished,publicationResult} from './projectCentered';
+import './projectCentered.css';
 import { TokenManagement } from "./TokenManagement";
 import { IssuerReports } from "./IssuerReports";
 import { recordBusinessChanges, operationLogRows } from "./businessAudit";
@@ -213,6 +218,7 @@ const operationRows = operationLogRows;
 
 type InitialRoute = { module: ModuleId; tab: string; workspace: Drawer };
 
+const canonicalTab=(module:ModuleId,tab?:string)=>module==='funds'&&['收款与对账','募集款结算'].includes(tab||'')?'收款记录':module==='revenue'&&tab==='收益分配'?'分配记录':module==='revenue'&&['存续管理','到期与退出'].includes(tab||'')?'项目运营':module==='investors'&&tab==='投资者管理'?'认购订单':tab||tabDefaults[module];
 function parseRoute(): InitialRoute {
   const parts = window.location.pathname.split("/").filter(Boolean).map(decodeURIComponent);
   const detailRoutes: Record<string, { module: ModuleId; tab: string; type: string }> = {
@@ -239,19 +245,16 @@ function parseRoute(): InitialRoute {
       sessionStorage.removeItem("rwa-issuer-detail-route");
     }
   }
-  const matched = nav.find((item) => item.id === parts[0]);
-  const routeModule = matched?.id || "dashboard";
-  const queryTab = new URLSearchParams(window.location.search).get("tab");
-  if (routeModule === "funds" && queryTab === "募集款结算")
-    window.history.replaceState({}, "", "/funds?tab=" + encodeURIComponent("收款与对账") + "&notice=legacy-settlement-removed");
-  if (routeModule === "investors" && queryTab === "投资者管理")
-    window.history.replaceState({}, "", "/investors?tab=" + encodeURIComponent("认购订单") + "&notice=investor-list-removed");
-  return {
-    module: routeModule,
-    tab: routeModule === "funds" && queryTab === "募集款结算" ? "收款与对账"
-      : routeModule === "investors" && queryTab === "投资者管理" ? "认购订单" : queryTab || tabDefaults[routeModule],
-    workspace: null,
-  };
+  const matched=nav.find(item=>item.id===parts[0]);let module=matched?.id||'dashboard';const q=new URLSearchParams(window.location.search),old=q.get('tab')||'';let tab=canonicalTab(module,old),workspace:Drawer=null;
+  if(module==='investors'&&old==='持有人管理'){module='revenue';tab='项目运营';q.set('notice','holders-moved');if(q.get('offering'))workspace={type:'lifecycle-detail',id:q.get('offering')!,focus:'holders'};else if(q.get('holderId'))workspace={type:'holder-detail',id:q.get('holderId')!};}
+  if(!workspace&&module==='revenue'&&q.get('offering')&&tab==='项目运营')workspace={type:'lifecycle-detail',id:q.get('offering')!.replace(/^LIF:/,''),focus:q.get('section')||'overview'};
+  if(q.get('record')&&['order-detail','payment-detail','holder-detail','token-detail','distribution-detail'].includes(q.get('record')!))workspace={type:q.get('record')!,id:q.get('id')||''};
+  if(old==='到期与退出'){q.set('notice','maturity-moved');if(!q.get('offering'))q.set('due','1');}
+  if(old==='募集款结算')q.set('notice','legacy-settlement-removed');
+  if(old==='投资者管理')q.set('notice','investor-list-removed');
+  if(old==='持有人管理'&&workspace?.type==='lifecycle-detail')q.set('section','holders');
+  if(old&&old!==tab){q.set('tab',tab);window.history.replaceState(window.history.state,'','/'+module+'?'+q);}
+  return {module,tab,workspace};
 }
 
 function routeFor(module: ModuleId, tab = tabDefaults[module]) {
@@ -260,6 +263,9 @@ function routeFor(module: ModuleId, tab = tabDefaults[module]) {
 }
 
 function detailRoute(surface: NonNullable<Drawer>) {
+  if(surface.type==='lifecycle-detail'&&surface.id)return '/revenue?tab='+encodeURIComponent('项目运营')+'&offering='+encodeURIComponent(surface.id.replace(/^LIF:/,''))+'&section='+encodeURIComponent(surface.focus||'overview');
+  const recordModule:Record<string,string>={'order-detail':'investors','holder-detail':'revenue','payment-detail':'funds','distribution-detail':'revenue','token-detail':'token'};
+  if(recordModule[surface.type]&&surface.id)return '/'+recordModule[surface.type]+'?record='+surface.type+'&id='+encodeURIComponent(surface.id)+(surface.type==='distribution-detail'?'&tab='+encodeURIComponent('分配记录'):'');
   const base =
     surface.type === "asset-detail"
       ? "assets"
@@ -367,13 +373,13 @@ const nav: { id: ModuleId; label: string; icon: typeof Home; tabs?: string[] }[]
     id: "investors",
     label: "投资者与认购",
     icon: UsersRound,
-    tabs: ["认购订单", "持有人管理", "RWA 股东名册"],
+    tabs: ["认购订单", "RWA 股东名册"],
   },
   {
     id: "funds",
-    label: "资金与结算",
+    label: "资金管理",
     icon: CircleDollarSign,
-    tabs: ["收款与对账", "退款与异常"],
+    tabs: ["收款记录", "退款与异常"],
   },
   {
     id: "token",
@@ -383,9 +389,9 @@ const nav: { id: ModuleId; label: string; icon: typeof Home; tabs?: string[] }[]
   },
   {
     id: "revenue",
-    label: "收益与分配",
+    label: "投后管理",
     icon: BarChart3,
-    tabs: ["存续管理", "收益分配", "到期与退出"],
+    tabs: ["项目运营", "分配记录"],
   },
   { id: "reports", label: "数据与报表", icon: TableProperties, tabs: ["业务报表", "操作记录"] },
   {
@@ -401,9 +407,9 @@ const tabDefaults: Record<ModuleId, string> = {
   assets: "资产管理",
   portal: "",
   investors: "认购订单",
-  funds: "收款与对账",
+  funds: "收款记录",
   token: "合约管理",
-  revenue: "存续管理",
+  revenue: "项目运营",
   reports: "业务报表",
   company: "企业资料与 KYB",
 };
@@ -618,6 +624,7 @@ function App() {
       setTab(route.tab);
       setWorkspace(route.workspace);
       setDrawer(null);
+      window.requestAnimationFrame?.(()=>window.scrollTo(0,window.history.state?.scroll||0));
     };
     window.addEventListener("popstate", restoreRoute);
     return () => window.removeEventListener("popstate", restoreRoute);
@@ -637,8 +644,8 @@ function App() {
   }, [toast]);
 
   const go = (id: ModuleId, nextTab?: string, replace = false) => {
-    const targetTab = id === "funds" && nextTab === "募集款结算" ? "收款与对账"
-      : id === "investors" && nextTab === "投资者管理" ? "认购订单" : nextTab ?? tabDefaults[id];
+    if(id==='investors'&&nextTab==='持有人管理'){id='revenue';nextTab='项目运营';}
+    const targetTab=canonicalTab(id,nextTab);
     setModule(id);
     setTab(targetTab);
     setMobileNav(false);
@@ -654,6 +661,7 @@ function App() {
       setDrawer(null);
       return;
     }
+    if(['rent-report-create','rent-batch-create','debt-interest-create','debt-principal-create','equity-dividend-create','equity-announcement-create','distribution-create'].includes(surface.type)&&(state.plan!=='Standard'||state.kybStatus!=='已通过')){setToast('需企业认证通过并使用 Standard 套餐后办理履约事项');return;}
     if (surface.type === "issuance-readiness") surface = { type: "offering-detail", id: surface.id };
     const pageTypes = [
       "asset-create",
@@ -667,12 +675,13 @@ function App() {
       setWorkspace(surface);
       setDrawer(null);
       const url = detailRoute(surface);
-      if (url) window.history.pushState({}, "", url);
+      if (url) window.history.pushState({rwaReturn:window.location.pathname+window.location.search,scroll:window.scrollY}, "", url);
     } else {
       setDrawer(surface);
     }
   };
   const closeWorkspace = () => {
+    if(window.history.state?.rwaReturn){window.history.back();return;}
     if (workspace?.type === "issuance-readiness" && workspace.id) {
       openSurface({ type: "offering-detail", id: workspace.id });
       return;
@@ -697,6 +706,9 @@ function App() {
       go("revenue", "收益分配");
       return;
     }
+    if(workspace?.type==='lifecycle-detail'||workspace?.type==='holder-detail'){go('revenue','项目运营');return;}
+    if(workspace?.type==='order-detail'){go('investors','认购订单');return;}
+    if(workspace?.type==='payment-detail'){go('funds','收款记录');return;}
     setWorkspace(null);
   };
   const unread = visibleMessages(state).filter((m) => !m.read).length;
@@ -706,7 +718,7 @@ function App() {
 
   if (window.location.pathname === '/test-controls/issuer') {
     if (!internalControlAllowed()) return <main><h1>页面不可用</h1></main>;
-    return <><DemoConsole state={state} setState={setState} close={() => window.parent.postMessage({type:'rwa-close-controls'},location.origin)} go={go} toast={setToast} />{toast && <p role="status" className="toast">{toast}</p>}</>;
+    return <><DemoConsole state={state} setState={setState} close={() => window.parent.postMessage({type:'rwa-close-controls'},window.location.origin)} go={go} toast={setToast} />{toast && <p role="status" className="toast">{toast}</p>}</>;
   }
   if (storageIssue) {
     const exportOriginal = () => {
@@ -864,7 +876,7 @@ function App() {
           ) : (
             <>
               {module === "dashboard" && (
-                <Dashboard state={state} go={go} />
+                <Dashboard state={state} go={go} setDrawer={openSurface} />
               )}
               {module !== "dashboard" && restricted && module !== "company" ? (
                 <Restricted state={state} goKyb={() => go("company", "企业资料与 KYB")} />
@@ -1053,9 +1065,11 @@ function WorkspaceRouter({
 function Dashboard({
   state,
   go,
+  setDrawer,
 }: {
   state: AppState;
   go: (m: ModuleId, t?: string) => void;
+  setDrawer:(d:Drawer)=>void;
 }) {
   if (!state.company)
     return (
@@ -1348,7 +1362,7 @@ function Dashboard({
           {state.distributions
             .filter((d) => d.status === "待注资")
             .map((d) => (
-              <button key={d.id} onClick={() => go("revenue", "收益分配")}>
+              <button key={d.id} onClick={() => setDrawer({type:'distribution-detail',id:d.id})}>
                 <span className="task-icon cyan">
                   <CreditCard size={17} />
                 </span>
@@ -1614,7 +1628,7 @@ function AssetsPage({
     (o) =>
       (o.name + o.id).toLowerCase().includes(search.toLowerCase()) &&
       (!instrumentFilter || o.instrumentId === instrumentFilter) &&
-      (filter === "全部状态" || (filter==='已暂停'?offeringIsPaused(o):offeringPhaseLabels[effectiveOfferingPhase(o)]===filter)),
+      (filter === "全部状态" || publicationResult(state,o)===filter),
   );
   return (
     <div>
@@ -1643,7 +1657,7 @@ function AssetsPage({
           setSearch={setSearch}
           filter={filter}
           setFilter={setFilter}
-          filters={["草稿", "已确认", "已发布", "认购中", "已暂停", "已结束", "结算中", "已完成"]}
+          filters={["草稿", "待发布 / 发行处理中", "已发布", "发行任务失败", "结果待核实", "发布前已撤回"]}
         />
         <div className="table-wrap">
           <table>
@@ -1653,9 +1667,8 @@ function AssetsPage({
                 <th>关联资产 / 权益结构</th>
                 <th>发行 Token 数量</th>
                 <th>每 Token 价格 / 募集目标</th>
-                <th>已匹配金额 / 剩余目标</th>
                 <th>认购时间</th>
-                <th>认购状态</th>
+                <th>发布结果</th>
                 <th />
               </tr>
             </thead>
@@ -1695,19 +1708,15 @@ function AssetsPage({
                       {formatU(o.price)}
                       <small>{o.equity?.transaction === "existing_share_transfer" ? "转让总额" : "募集目标"} {formatU(target)}</small>
                     </td>
-                    <td>
-                      <b>{formatU(raised)}</b>
-                      <small>剩余 {formatU(Math.max(0, target - raised))}</small>
-                    </td>
-                    <td>
+<td>
                       {o.start}
-                      <small>至 {effectiveOfferingEnd(o)} · UTC+8{o.effectiveEnd ? '（已调整，详情查看留痕）' : ''}</small>
+                      <small>至 {o.confirmationSnapshot?.offeringTerms.end||o.end} · UTC+8（原期限）</small>
                     </td>
                     <td>
-                      <Status value={effectiveOfferingStatus(o)} />
+                      <Status value={publicationResult(state,o)} />
                     </td>
                     <td>
-                      <ChevronRight size={15} />
+                      {isPublished(state,o)?<button className="btn secondary" onClick={e=>{e.stopPropagation();setDrawer({type:'lifecycle-detail',id:o.id});}}>项目运营</button>:<ChevronRight size={15}/>}
                     </td>
                   </tr>
                 );
@@ -1748,7 +1757,8 @@ function InvestorsPage({
   if (tab === "RWA 股东名册") return (
     <div>
       <PageHeader eyebrow="EQUITY REGISTER" title="RWA 股东名册" description="仅记录平台实际完成登记的普通股。企业完整法定股东名册由企业或有权登记机构维护。" />
-      {state.assets.filter(asset => asset.subtype === DIRECT_EQUITY_SUBTYPE).map(asset => {
+      <div className="r2-toolbar"><label>普通股资产<select value={assetFilter} onChange={e=>setAssetFilter(e.target.value)}><option>全部资产</option>{state.assets.filter(a=>a.subtype===DIRECT_EQUITY_SUBTYPE).map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select></label><input aria-label="查询平台股东" value={search} onChange={e=>setSearch(e.target.value)} placeholder="脱敏股东或登记编号"/></div>
+      {state.assets.filter(asset => asset.subtype === DIRECT_EQUITY_SUBTYPE&&(assetFilter==='全部资产'||asset.id===assetFilter)).map(asset => {
         const capital = equityCapital(state, asset.id, state.sandboxClock);
         const registered = state.holders.filter(holder => state.offerings.some(offering => offering.id === holder.offeringId && offering.assetId === asset.id && offering.equity) && holder.registration === "登记有效");
         return <div className="card p-5" key={asset.id}>
@@ -1764,7 +1774,7 @@ function InvestorsPage({
           <div className="control-row"><Button variant="secondary" onClick={() => setDrawer({ type: "asset-detail", id: asset.id })}>查看股本及名册依据</Button><Button onClick={() => setDrawer({ type: "equity-capital-update", id: asset.id })}>更新股本信息</Button></div>
           {asset.capitalVersions && <div className="table-wrap"><table><thead><tr><th>股本版本有效日</th><th>当日已发行总股数</th><th>内部名册及股本证明</th></tr></thead><tbody>{asset.capitalVersions.map(version => <tr key={version.checkedAt}><td>{version.checkedAt}</td><td>{version.issuedShares.toLocaleString()} 股</td><td>{version.evidence.name} · v{version.evidence.version || 1}</td></tr>)}</tbody></table></div>}
           <div className="table-wrap"><table><thead><tr><th>平台股东</th><th>已登记股数</th><th>企业持股比例</th><th>来源渠道</th><th>登记日期</th><th>来源订单及状态</th></tr></thead><tbody>
-            {registered.map(holder => { const investor = state.investors.find(row => row.id === holder.investorId); const channel = investor?.requestKey?.startsWith("joint:/m:") ? "M" : investor?.requestKey?.startsWith("joint:/v/") ? "V" : "Issuer"; return <tr key={holder.id} onClick={() => setDrawer({ type: "holder-detail", id: holder.id })}>
+            {registered.filter(h=>(h.id+h.investorId+(state.investors.find(i=>i.id===h.investorId)?.name||'')).toLowerCase().includes(search.toLowerCase())).map(holder => { const investor = state.investors.find(row => row.id === holder.investorId); const channel = investor?.requestKey?.startsWith("joint:/m:") ? "M" : investor?.requestKey?.startsWith("joint:/v/") ? "V" : "Issuer"; return <tr key={holder.id} onClick={() => setDrawer({ type: "holder-detail", id: holder.id })}>
               <td>{investor?.name || holder.investorId}</td><td>{holder.rights.toLocaleString()} 股</td><td>{capital ? `${(holder.rights / capital.issued * 100).toFixed(6)}%` : "待核实"}</td><td>{channel}</td><td>{holder.effectiveAt?.slice(0, 10) || "待核实"}</td><td>{holder.orderId} · {holder.registration}</td>
             </tr>; })}
           </tbody></table>{!registered.length && <Empty title="暂无 RWA 股东登记" text="有效认购完成配售及股东登记后，股份才会计入本名册。" />}</div>
@@ -1773,226 +1783,7 @@ function InvestorsPage({
       {!state.assets.some(asset => asset.subtype === DIRECT_EQUITY_SUBTYPE) && <Empty title="暂无普通股资产" text="请先在资产管理创建企业直接持股普通股资产。" />}
     </div>
   );
-  if (tab === "认购订单") {
-    const rows = state.orders.filter(
-      (o) =>
-        (o.id + state.investors.find((i) => i.id === o.investorId)?.name)
-          .toLowerCase()
-          .includes(search.toLowerCase()) &&
-        (filter === "全部状态" || (filter === '异常' ? o.status === '异常' || ['失败','Unknown','金额不符'].includes(o.payment) : orderDisplayStatus(o) === filter)) &&
-        (offeringFilter === "全部 Offering" || o.offeringId === offeringFilter),
-    );
-    return (
-      <div>
-        <PageHeader
-          eyebrow="SUBSCRIPTIONS"
-          title="认购订单"
-          description="按订单追踪付款托管、配售、有效登记、Mint、Token 交付与企业实际到账；各阶段独立核实。"
-          actions={
-            <Button variant="secondary" onClick={() => downloadCsv('已完成订单-当前筛选.csv', [['订单编号','投资者编号','Offering','申请Token','实配Token','报价USDT','托管USDT','企业到账USDT','退款USDT','整体状态'], ...rows.filter(o=>o.status==='已完成').flatMap(o=>{const p=state.payments.find(p=>p.orderId===o.id),v=p&&receiptView(state,p);return v?.receivedAmountMinor ? [[o.id,o.investorId,o.offeringId,o.requested,o.confirmed,o.amount,v.evidence!.escrowAmountMinor/1e6,v.receivedAmountMinor/1e6,refundView(p!).refundedAmountMinor/1e6,orderDisplayStatus(o)]] : [];})])}>
-              <Upload size={16} />
-              导出当前筛选已完成订单 CSV
-            </Button>
-          }
-        />
-        {new URLSearchParams(window.location.search).get("notice") === "investor-list-removed" &&
-          <div className="banner warning">独立投资者管理页面已取消；请在订单和持有人记录中查看授权的脱敏信息。</div>}
-        <div className="info-bar"><ShieldCheck size={17} /><span>历史订单的 KYC 时点快照缺失时显示未记录；当前 KYC 状态不回填历史。旧 Mock 的付款匹配和 Token 最终交付不证明企业到账。</span></div>
-        <div className="card table-card">
-          <Toolbar
-            search={search}
-            setSearch={setSearch}
-            filter={filter}
-            setFilter={setFilter}
-            filters={["待付款", "付款失败", "付款结果待核实", "付款金额异常", "待配售", "待登记", "待交付", "已完成", "异常"]}
-          />
-          <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
-          <div className="table-wrap orders-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>订单 / 下单时间</th>
-                  <th>投资者（脱敏）</th>
-                  <th>Asset / Offering</th>
-                  <th>申请 / 实配</th>
-                  <th>报价 / 已核实托管</th>
-                  <th>订单状态</th>
-                  <th>付款 / 托管</th>
-                  <th>配售 / 登记</th>
-                  <th>Mint / 交付</th>
-                  <th>企业到账</th>
-                  <th>退款</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((o) => {
-                  const inv = state.investors.find((i) => i.id === o.investorId);
-                  const off = state.offerings.find((x) => x.id === o.offeringId);
-                  const payment = state.payments.find(row => row.orderId === o.id);
-                  const view = payment ? receiptView(state, payment) : null;
-                  const refund = payment ? refundView(payment) : null;
-                  return (
-                    <tr key={o.id} onClick={() => setDrawer({ type: "order-detail", id: o.id })}>
-                      <td>
-                        <b>{o.id}</b>
-                        <small>{o.created}</small>
-                      </td>
-                      <td>{inv?.name || "待核实"}<small>{o.investorId}</small></td>
-                      <td>
-                        {off?.name}
-                        <small>{state.assets.find(asset => asset.id === off?.assetId)?.name || "资产待核实"} · {o.offeringId}</small>
-                      </td>
-                      <td>
-                        {o.requested.toLocaleString()} / {view?.allocation?.quantity.toLocaleString() || "待核实"}
-                        <small>Token</small>
-                      </td>
-                      <td>
-                        <b>{formatU(o.amount)}</b>
-                        <small>{view?.escrowStatus === "已托管（最终确认）" ? formatU(view.evidence!.escrowAmountMinor / 1_000_000) : "托管金额待核实"}</small>
-                      </td>
-                      <td>
-                        <Status value={o.status === "已完成" && view?.receiptStatus !== "企业实际到账" ? "待核实" : orderDisplayStatus(o)} />
-                        {o.status === "已完成" && view?.receiptStatus !== "企业实际到账" && <small>旧 Mock 状态：已完成</small>}
-                      </td>
-                      <td>
-                        <Status value={payment?.status || "未付款"} /><small>{view?.escrowStatus || "待核实"}</small>
-                      </td>
-                      <td>
-                        {view?.allocationStatus || "待核实"}<small>{view?.registrationStatus || "待核实"}</small>
-                      </td>
-                      <td>{view?.mintStatus || "待核实"}<small>{o.delivery}</small></td>
-                      <td><Status value={view?.receiptStatus || "待核实"} />{view?.receivedAmountMinor? <small>{formatU6(view.receivedAmountMinor/1e6)}</small>:null}</td>
-                      <td>{refund?.status || "无记录"}{view?.allocation&&view.evidence&&<small>未配售差额 {formatU6(Math.max(0,view.evidence.escrowAmountMinor-view.allocation.quantity*(view.offering?.confirmationSnapshot?.offeringTerms.price||o.quotedPrice||0)*1e6)/1e6)}</small>}</td>
-                      <td>
-                        <ChevronRight size={15} />
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-            {!rows.length && (
-              <Empty
-                title="暂无认购订单"
-                text="当前没有投资者认购记录。请先确认并发布 Offering，再从投资者门户完成认购。"
-              />
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-  const rows = state.holders.filter(
-    (h) => {
-      const offering = state.offerings.find(row => row.id === h.offeringId);
-      const instrument = offering?.confirmationSnapshot?.instrument || state.instruments.find(row => row.id === offering?.instrumentId);
-      return (h.id + state.investors.find((i) => i.id === h.investorId)?.name)
-        .toLowerCase()
-        .includes(search.toLowerCase()) &&
-      (filter === "全部状态" || h.registration === (filter === "已清偿" ? "模拟已清偿" : filter)) &&
-      (offeringFilter === "全部 Offering" || h.offeringId === offeringFilter) &&
-      (assetFilter === "全部资产" || offering?.assetId === assetFilter) &&
-      (instrumentFilter === "全部权益结构" || instrument?.id === instrumentFilter) &&
-      (rightsTypeFilter === "全部权益类型" || instrument?.type === rightsTypeFilter);
-    },
-  );
-  return (
-    <div>
-      <PageHeader
-        eyebrow="HOLDER REGISTER"
-        title="持有人管理"
-        description="按权益类型查看平台登记的权益、Token 表示和 Record Date 历史快照；不以 Token 余额推断法律或合同权益。"
-        actions={
-          <Button variant="secondary" onClick={()=>downloadCsv('issuer-holders-filtered.csv',holderExportRows(state,rows))} disabled={!rows.length}>导出当前筛选持有人 CSV</Button>
-        }
-      />
-      <div className="metric-grid small"><div className="metric"><span>当前筛选持有人</span><strong>{rows.length}</strong></div><div className="metric"><span>登记有效</span><strong>{rows.filter(row => row.registration === "登记有效").length}</strong></div><div className="metric"><span>关联 Record Date 快照</span><strong>{state.holderSnapshots.filter(snapshot => rows.some(row => snapshot.lines.some(line => line.holderId === row.id))).length}</strong></div></div>
-      <div className="card table-card">
-        <Toolbar
-          search={search}
-          setSearch={setSearch}
-          filter={filter}
-          setFilter={setFilter}
-          filters={["登记有效", "登记处理中", "已清偿"]}
-        />
-        <div className="control-row">
-          <label>资产 <select value={assetFilter} onChange={event => setAssetFilter(event.target.value)}><option>全部资产</option>{state.assets.map(asset => <option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
-          <label>权益结构 <select value={instrumentFilter} onChange={event => setInstrumentFilter(event.target.value)}><option>全部权益结构</option>{state.instruments.map(instrument => <option key={instrument.id} value={instrument.id}>{instrument.name}</option>)}</select></label>
-          <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
-          <label>权益类型 <select value={rightsTypeFilter} onChange={event => setRightsTypeFilter(event.target.value)}><option>全部权益类型</option>{["收益参与权", "股权", "债权"].map(type => <option key={type}>{type}</option>)}</select></label>
-        </div>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>持有人</th>
-                <th>Asset / Offering</th>
-                <th>权益类型 / 结构</th>
-                <th>登记权益</th>
-                <th>Token 持有</th>
-                <th>法定登记</th>
-                <th>最近权益变动</th>
-                <th>对账</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((h) => {
-                const inv = state.investors.find((i) => i.id === h.investorId);
-                const off = state.offerings.find((o) => o.id === h.offeringId);
-                const instrument = off?.confirmationSnapshot?.instrument || state.instruments.find(row => row.id === off?.instrumentId);
-                const unit = instrument?.type === "股权" ? "股" : instrument?.type === "债权" ? "USDT 名义本金" : instrument?.mappingSchemaVersion === 3 ? "% 收益参与比例" : instrument?.unit || "权益单位";
-                return (
-                  <tr key={h.id} onClick={() => setDrawer({ type: "holder-detail", id: h.id })}>
-                    <td>
-                      <b>{inv?.name || "持有人待核实"}</b>
-                      <small>{h.investorId} · {h.id}</small>
-                    </td>
-                    <td>
-                      {off?.name}
-                      <small>{h.offeringId}</small>
-                    </td>
-                    <td>
-                      {instrument?.type || "类型待核实"}<small>{instrument?.name || "权益结构待核实"} · {instrument?.version || "版本未记录"}</small>
-                    </td>
-                    <td>
-                      <b>{h.rights.toLocaleString()}</b>
-                      <small>{unit}</small>
-                    </td>
-                    <td>
-                      <b>{h.tokens.toLocaleString()}</b>
-                      <small>Token</small>
-                    </td>
-                    <td>
-                      <Status value={h.registration === "模拟已清偿" ? "已清偿" : h.registration} />
-                    </td>
-                    <td>
-                      {issuerDate(holderRightsHistory(state,h).entries.at(-1)?.at || h.settledAt || h.effectiveAt)}
-                    </td>
-                    <td>
-                      <Status value={h.reconciliation} />
-                    </td>
-                    <td>
-                      <ChevronRight size={15} />
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          {!rows.length && (
-            <Empty
-              title="暂无持有人记录"
-              text="认购订单完成付款匹配与配售后，还需完成法定登记才会形成持有人记录。"
-            />
-          )}
-        </div>
-      </div>
-      <div className="info-bar"><ShieldCheck size={17} /><span>Record Date 快照：{state.holderSnapshots.length} 份；仅纳入登记生效且日期不晚于 Record Date 的持有人。快照一经固定不随当前名单变化。</span></div>
-      {state.holderSnapshots.length > 0 && <div className="card p-5"><h3>已固定的持有人快照</h3>{state.holderSnapshots.map(snapshot => <p key={snapshot.id} className="body-copy">{snapshot.id} · {snapshot.offeringId} · Record Date {snapshot.recordDate} · {snapshot.lines.length} 人 · 权益合计 {snapshot.lines.reduce((sum, line) => sum + line.rights, 0).toLocaleString()}</p>)}</div>}
-    </div>
-  );
+  return <OrderList state={state} setDrawer={setDrawer}/>;
 }
 
 function FundsPage({
@@ -2006,191 +1797,7 @@ function FundsPage({
   setDrawer: (d: Drawer) => void;
   toast: (s: string) => void;
 }) {
-  const [search, setSearch] = useState("");
-  const [offeringFilter, setOfferingFilter] = useState("全部 Offering");
-  const [fundStatusFilter, setFundStatusFilter] = useState("全部资金状态");
-  const [refundStatusFilter, setRefundStatusFilter] = useState("全部退款状态");
-  const [registrationFilter, setRegistrationFilter] = useState('全部登记状态');
-  const [deliveryFilter, setDeliveryFilter] = useState('全部交付状态');
-  const [syncFilter, setSyncFilter] = useState('全部同步状态');
-  const [exceptionFilter, setExceptionFilter] = useState('全部异常类型');
-  const [fromDate, setFromDate] = useState('');
-  const [toDate, setToDate] = useState('');
-  const inPeriod = (at: string) => inIssuerPeriod(at,fromDate,toDate);
-  const canonicalState={...state,payments:canonicalFundPayments(state)};
-  const totals=fundsSummary(state,{offeringId:offeringFilter==='全部 Offering'?undefined:offeringFilter,from:fromDate,to:toDate});
-  const fundRows = canonicalState.payments.map(payment => ({ payment, view: receiptView(canonicalState, payment) }))
-    .filter(({ payment, view }) =>
-      (payment.id + payment.orderId + (view.offering?.name || "") + (view.offering?.id || "") + (payment.intentId || '') + (payment.fundsEvidence?.escrowTxHash || '') + (payment.fundsEvidence?.deliveryTxHash || '') + (payment.refundEvidence?.refundIntentId || '') + (payment.refundEvidence?.txHash || '')).toLowerCase().includes(search.toLowerCase())
-      && (offeringFilter === "全部 Offering" || view.offering?.id === offeringFilter))
-    .sort((a,b) => b.payment.time.localeCompare(a.payment.time));
-  const receiptRows = fundRows.filter(({ view, payment }) => (fundStatusFilter === '企业已到账' ? inPeriod(view.evidence?.deliveryConfirmedAt || '') : inPeriod(payment.time) || inPeriod(view.evidence?.deliveryConfirmedAt || ''))
-    && (registrationFilter === '全部登记状态' || view.registrationStatus === registrationFilter)
-    && (deliveryFilter === '全部交付状态' || view.mintStatus === deliveryFilter)
-    && (syncFilter === '全部同步状态' || (view.evidence?.syncStatus || '待核实') === syncFilter)
-    && (fundStatusFilter === "全部资金状态"
-    || (fundStatusFilter === "已核实托管" && view.escrowStatus === "已托管（最终确认）")
-    || (fundStatusFilter === "企业已到账" && view.receiptStatus === "企业实际到账")
-    || (fundStatusFilter === "待核实" && view.receiptStatus === "待核实")));
-  const exceptionRows = fundRows.filter(({ payment }) => payment.refundEvidence || !["最终匹配", "待付款"].includes(payment.status))
-    .filter(({ payment }) => inPeriod(payment.refundEvidence?.lastUpdatedAt || payment.time)
-      && (exceptionFilter === '全部异常类型' || refundView(payment).exceptionSource === exceptionFilter)
-      && (refundStatusFilter === "全部退款状态" || refundView(payment).status === refundStatusFilter));
-  const statsRows = canonicalState.payments.map(payment => ({payment,view:receiptView(canonicalState,payment)})).filter(({view}) => offeringFilter === '全部 Offering' || view.offering?.id === offeringFilter);
-  const pendingEscrow = totals.pendingMinor;
-  if (tab === "收款与对账")
-    return (
-      <div>
-        <PageHeader
-          eyebrow="FUNDS & RECONCILIATION"
-          title="收款与对账"
-          description="只读查看付款托管、配售、登记、Mint 与企业实际到账。付款匹配不代表企业到账。"
-        />
-        {new URLSearchParams(window.location.search).get("notice") === "legacy-settlement-removed" &&
-          <div className="banner warning">V1.1 已取消募集款结算，认购款在有效登记后自动释放；请在收款与对账查看资金进度。</div>}
-        <div className="info-bar"><ShieldCheck size={17} /><span>仅有同交易 Mint 和最终确认的 USDT Transfer 证据，才计入企业到账；缺少权威链上证据时显示待核实。日期按 UTC+8 事件发生时间；当前待处理托管为余额快照，不回推历史。统计随 Offering 和日期筛选，表格可叠加状态筛选。</span></div>
-        {totals.issues.map(issue=><div className="banner warning" key={issue}>{issue}</div>)}
-        <div className="metric-grid small"><div className="metric"><span>实际配售金额</span><strong>{formatU6(totals.allocatedMinor/1e6)}</strong><small>按配售发生时间</small></div><div className="metric"><span>最终退款金额</span><strong>{formatU6(totals.refundedMinor/1e6)}</strong><small>按退款最终记录时间</small></div><div className="metric"><span>独立外部钱包转入</span><strong>{formatU6(totals.externalMinor/1e6)}</strong><small>本企业钱包 · 独立于 Offering 认购款</small></div></div>
-        <div className="metric-grid small">
-          <div className="metric">
-            <span>已托管并匹配金额</span>
-            <strong>{formatU6(totals.escrowMinor/1e6)}</strong><small>所选期间累计 · Sandbox</small>
-          </div>
-          <div className="metric">
-            <span>待处理托管金额</span>
-            <strong>{pendingEscrow === undefined ? '待核实' : formatU(pendingEscrow/1_000_000)}</strong><small>当前快照 · {state.sandboxEscrowBalances?.asOf ? `${issuerDate(state.sandboxEscrowBalances.asOf)}（UTC+8）` : '无托管账本来源'}</small>
-          </div>
-          <div className="metric">
-            <span>企业实际到账（已核实）</span>
-            <strong>{formatU6(totals.receivedMinor/1e6)}</strong><small>按实际到账发生时间 · 最终 Transfer</small>
-          </div>
-          <div className="metric">
-            <span>待核查异常</span>
-            <strong>{statsRows.filter(row => inPeriod(row.payment.time) && (['失败','Unknown','金额不符'].includes(row.payment.status) || ['延迟','异常'].includes(row.view.evidence?.syncStatus || '') || ['unknown','failed'].includes(row.payment.refundEvidence?.status || ''))).length}</strong><small>所选期间 · 需核查付款、退款或同步</small>
-          </div>
-        </div>
-        <div className="card table-card">
-          <Toolbar search={search} setSearch={setSearch} />
-          <div className="fund-filter-grid">
-          <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
-          <label>资金状态 <select value={fundStatusFilter} onChange={event => setFundStatusFilter(event.target.value)}>{["全部资金状态", "已核实托管", "企业已到账", "待核实"].map(value => <option key={value}>{value}</option>)}</select></label>
-          <label>登记状态<select value={registrationFilter} onChange={e=>setRegistrationFilter(e.target.value)}>{['全部登记状态','登记有效','待核实'].map(v=><option key={v}>{v}</option>)}</select></label>
-          <label>交付状态<select value={deliveryFilter} onChange={e=>setDeliveryFilter(e.target.value)}>{['全部交付状态','已最终确认','待交付','待核实'].map(v=><option key={v}>{v}</option>)}</select></label>
-          <label>同步状态<select value={syncFilter} onChange={e=>setSyncFilter(e.target.value)}>{['全部同步状态','已同步','延迟','异常','待核实'].map(v=><option key={v}>{v}</option>)}</select></label>
-          <label>开始日期<input type="date" value={fromDate} onChange={e=>setFromDate(e.target.value)} /></label><label>结束日期<input type="date" value={toDate} onChange={e=>setToDate(e.target.value)} /></label>
-          </div>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>付款 / 订单</th>
-                  <th>Offering</th>
-                  <th>托管 / 匹配</th>
-                  <th>配售 / 登记</th>
-                  <th>Mint</th>
-                  <th>企业到账</th>
-                  <th>同步时间</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {receiptRows.map(({ payment: p, view }) => (
-                    <tr key={p.id} onClick={() => setDrawer({ type: "payment-detail", id: p.id })}>
-                      <td>
-                        <b>{p.id}</b>
-                        <small>{p.orderId}</small>
-                      </td>
-                      <td>{view.offering?.name || "待核实"}<small>{view.offering?.id || "—"}</small></td>
-                      <td><Status value={view.escrowStatus} /><small>匹配：{view.paymentStatus}</small></td>
-                      <td>{view.allocationStatus}<small>{view.registrationStatus}</small></td>
-                      <td><Status value={view.mintStatus} /></td>
-                      <td><Status value={view.receiptStatus} />{view.receivedAmountMinor > 0 && <small>{formatU(view.receivedAmountMinor / 1_000_000)}</small>}</td>
-                      <td>{/T.*Z$/.test(view.lastSyncedAt) ? new Date(view.lastSyncedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'}) : view.lastSyncedAt}</td>
-                      <td>
-                        <ChevronRight size={15} />
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-            {!receiptRows.length && (
-              <Empty
-                title="暂无收款记录"
-                text="当前没有投资者付款。请先核对认购订单及付款请求，待收款结果完成核实后在此查看。"
-              />
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  if (tab === "退款与异常")
-    return (
-      <div>
-        <PageHeader
-          eyebrow="REFUNDS & EXCEPTIONS"
-          title="退款与异常"
-          description="只读追踪原付款、异常与平台授权退款。结果待核实时查询原任务，不重复提交。"
-        />
-        <div className="info-bar"><ShieldCheck size={17} /><span>退款由平台授权服务执行；Issuer 不可发起、批准、重试或手工确认退款。无权威退款交易证据时不显示退款成功。</span></div>
-        <div className="card table-card">
-          <Toolbar search={search} setSearch={setSearch} />
-          <div className="fund-filter-grid">
-          <label>Offering <select value={offeringFilter} onChange={event => setOfferingFilter(event.target.value)}><option>全部 Offering</option>{state.offerings.map(offering => <option key={offering.id} value={offering.id}>{offering.name}</option>)}</select></label>
-          <label>退款状态 <select value={refundStatusFilter} onChange={event => setRefundStatusFilter(event.target.value)}>{["全部退款状态", "待核实", "待平台授权", "退款处理中", "退款结果待核实", "退款失败", "退款成功（最终确认）"].map(value => <option key={value}>{value}</option>)}</select></label>
-          <label>异常类型<select value={exceptionFilter} onChange={e=>setExceptionFilter(e.target.value)}><option>全部异常类型</option>{[...new Set(fundRows.map(r=>refundView(r.payment).exceptionSource))].map(v=><option key={v}>{v}</option>)}</select></label>
-          <label>开始日期<input type="date" value={fromDate} onChange={e=>setFromDate(e.target.value)} /></label><label>结束日期<input type="date" value={toDate} onChange={e=>setToDate(e.target.value)} /></label>
-          </div>
-          <div className="metric-grid small"><div className="metric"><span>待核实 / 异常</span><strong>{exceptionRows.filter(row => ["待核实", "退款结果待核实"].includes(refundView(row.payment).status)).length}</strong></div><div className="metric"><span>待平台授权</span><strong>{exceptionRows.filter(row => refundView(row.payment).status === "待平台授权").length}</strong></div><div className="metric"><span>退款处理中</span><strong>{exceptionRows.filter(row => refundView(row.payment).status === "退款处理中").length}</strong></div><div className="metric"><span>已核实退款金额</span><strong>{formatU(exceptionRows.reduce((sum, row) => sum + refundView(row.payment).refundedAmountMinor, 0) / 1_000_000)}</strong></div></div>
-          {exceptionRows.length ? (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>原付款 / 订单</th>
-                    <th>Offering</th>
-                    <th>异常来源</th>
-                    <th>原托管金额</th>
-                    <th>退款意图 / 授权</th>
-                    <th>退款资格</th>
-                    <th>退款状态</th>
-                    <th>已核实退款</th>
-                    <th />
-                  </tr>
-                </thead>
-                <tbody>
-                  {exceptionRows.map(({ payment: p, view }) => (
-                      <tr
-                        key={p.id}
-                        onClick={() => setDrawer({ type: "payment-detail", id: p.id })}
-                      >
-                        <td>
-                          <b>{p.id}</b>
-                          <small>{p.orderId}</small>
-                        </td>
-                        <td>{view.offering?.name || "待核实"}</td>
-                        <td>
-                          <Status value={refundView(p).exceptionSource} />
-                        </td>
-                        <td>{view.escrowStatus === "已托管（最终确认）" ? formatU(view.evidence!.escrowAmountMinor / 1_000_000) : "待核实"}</td>
-                        <td>{refundView(p).intentId}<small>{refundView(p).authorization}</small></td>
-                        <td>{refundView(p).eligibility}</td>
-                        <td><Status value={refundView(p).status} /></td>
-                        <td>{refundView(p).refundedAmountMinor ? formatU(refundView(p).refundedAmountMinor / 1_000_000) : "—"}</td>
-                        <td>
-                          <ChevronRight size={15} />
-                        </td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <Empty title="暂无退款或异常" text="异常付款、迟到账与退款记录会显示在这里。" />
-          )}
-        </div>
-      </div>
-    );
-  return <div className="banner warning">V1.1 已取消募集款结算。请在「收款与对账」查看只读资金进度。</div>;
+  return <FundsRecords state={state} tab={tab} setDrawer={setDrawer}/>;
 }
 
 function TokenPage(props: Parameters<typeof TokenManagement>[0]) { return <TokenManagement {...props} />; }
@@ -2207,125 +1814,12 @@ function RevenuePage({
   setDrawer: (d: Drawer) => void;
   toast: (s: string) => void;
 }) {
-  const startDistribution = () => {
-    if (state.plan !== "Standard")
-      return toast(
-        `当前套餐为 ${state.plan}：Free 可准备 Asset / Instrument / Offering，但不能进行收益运营`,
-      );
-    setDrawer({ type: tab === "存续管理" ? "rent-report-create" : "rent-batch-create" });
-  };
-  if (tab === "存续管理")
-    return (
-      <div>
-        <PageHeader
-          eyebrow="LIFECYCLE"
-          title="存续管理"
-          description="按权益类型管理应披露事项、实际收益上报与到期提醒；预期年化不参与实际计算。"
-          actions={
-            <><Button variant="secondary" onClick={() => setDrawer({ type: "equity-dividend-create" })}>创建股息分配</Button><Button onClick={startDistribution}>
-              <Plus size={16} />
-              上报住宅净租金
-            </Button></>
-          }
-        />
-        <LifecycleCards state={state} setDrawer={setDrawer} />
-        <div className="card table-card"><h3 className="p-5">住宅租金上报</h3><div className="table-wrap"><table><thead><tr><th>上报编号</th><th>Offering／周期</th><th>Record Date</th><th>物业净收益 / 基数</th><th>证明</th><th>状态／下一步</th></tr></thead><tbody>{state.rentReports.map(report => <tr key={report.id}><td>{report.id}</td><td>{report.offeringId} · {report.period}</td><td>{report.recordDate}</td><td>{formatU6(report.netU)}<small>{report.amountBasis === "property-net-v1" ? "整个物业净收益；待乘绝对参与比例" : "历史金额范围待核实"}</small></td><td>{report.proofFile.name} · {report.proofFile.status}</td><td><Status value={report.status} /> {report.status === "待确认" && <Button variant="secondary" onClick={() => setState(current => { const result = confirmRentReport(current, report.id, new Date().toISOString()); queueMicrotask(() => toast(result.error || (result.changed ? "租金上报已确认；可创建分配批次" : "该上报已确认"))); return result.state; })}>确认租金上报</Button>}{report.status === "资料待扫描" && <small>下一步：等待证明文件核验</small>}</td></tr>)}</tbody></table>{!state.rentReports.length && <Empty title="暂无住宅租金上报" text="先上传实际租金收入证明并上报本期可分配净额。" />}</div></div>
-        {state.equityAnnouncements.length > 0 && <div className="card table-card"><h3 className="p-5">企业公告</h3><div className="table-wrap"><table><thead><tr><th>类型</th><th>标题</th><th>受众</th><th>状态</th><th>发布时间 / 操作</th></tr></thead><tbody>{state.equityAnnouncements.map(notice=><tr key={notice.id}><td>{notice.type}</td><td>{notice.title}</td><td>{notice.audience==='registered'?'已登记股东':'公开'}</td><td>{notice.status==='published'?'已发布':'草稿'}</td><td>{notice.publishedAt?.slice(0,10)||'—'}{notice.status==='draft'&&<Button variant="secondary" onClick={()=>setDrawer({type:'equity-announcement-create',id:notice.id})}>继续编辑</Button>}</td></tr>)}</tbody></table></div></div>}
-        <DebtLifecyclePanel state={state} setState={setState} setDrawer={setDrawer} toast={toast} />
-      </div>
-    );
-  if (tab === "收益分配")
-    return (
-      <div>
-        <PageHeader
-          eyebrow="DISTRIBUTIONS"
-          title="收益分配"
-          description="以 Record Date 法定名册和实际有效权益数量为依据，核对每名持有人的分配金额。"
-          actions={
-            <><Button variant="secondary" onClick={() => setDrawer({ type: "equity-dividend-create" })}>创建股息分配</Button><Button onClick={startDistribution}>
-              <Plus size={16} />
-              创建住宅租金批次
-            </Button></>
-          }
-        />
-        {state.rentReports.filter(report => report.status === '已确认').map(report => {
-          const snapshot = state.holderSnapshots.find(row => row.offeringId === report.offeringId && row.recordDate === report.recordDate);
-          return <div className="card p-5" key={report.id}><strong>{state.offerings.find(row => row.id === report.offeringId)?.name} · {report.period}</strong>
-            <p className="body-copy">Record Date {report.recordDate} · {snapshot ? `持有人快照 ${snapshot.id} 已固定` : '待固定持有人快照'}</p>
-            {!snapshot && <Button variant="secondary" disabled={Boolean(state.sandboxClock && state.sandboxClock < report.recordDate)} onClick={() => setState(current => {
-              const result = createHolderSnapshot(current, report.offeringId, report.recordDate, new Date().toISOString());
-              queueMicrotask(() => toast(result.error || 'Record Date 持有人快照已固定'));
-              return result.state;
-            })}>固定 Record Date 快照</Button>}</div>;
-        })}
-        <div className="card table-card">
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>分配批次</th>
-                  <th>Offering / 周期</th>
-                  <th>Record Date</th>
-                  <th>实际应付合计（本金独立）</th>
-                  <th>收款人数</th>
-                  <th>注资 / 支付状态</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {state.distributions.map((d) => (
-                  <tr
-                    key={d.id}
-                    onClick={() => setDrawer({ type: "distribution-detail", id: d.id })}
-                  >
-                    <td>
-                      <b>{d.id}</b>
-                      <small>{d.eventType || "历史收益"} · 分配批次</small>
-                    </td>
-                    <td>
-                      {state.offerings.find((o) => o.id === d.offeringId)?.name}
-                      <small>{d.period}</small>
-                    </td>
-                    <td>{d.recordDate}</td>
-                    <td>
-                      <b>{formatU6(d.gross)}</b>
-                    </td>
-                    <td>{d.recipients} 名</td>
-                    <td>
-                      <Status value={d.status} />{d.paymentStatus && <small>支付：{d.paymentStatus}</small>}
-                    </td>
-                    <td>
-                      <ChevronRight size={15} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {!state.distributions.length && (
-              <Empty
-                title="暂无收益分配批次"
-                text="需先有已确认 Offering、有效法定持有人和 Record Date 快照；租金批次还需实际收入证明。"
-              />
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  return (
-    <div>
-      <PageHeader
-        eyebrow="MATURITY & EXIT"
-        title="到期与退出"
-        description="分别呈现债权还本、股权退出与收益权到期，不把 Burn 自动视为法律义务履行。"
-      />
-      <MaturitySummary state={state} />
-      <DebtMaturityPanel state={state} setState={setState} setDrawer={setDrawer} toast={toast} />
-    </div>
-  );
+  if(tab==='分配记录')return <DistributionRecords state={state} setDrawer={setDrawer}/>;
+  return <div><PageHeader eyebrow="PROJECT OPERATIONS" title="项目运营" description="按发行项目管理认购、持有人及后续履约事项"/><LifecycleCards state={state} setDrawer={setDrawer}/></div>;
 }
 
-function DebtLifecyclePanel({ state, setState, setDrawer, toast }: {
-  state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>;
+function DebtLifecyclePanel({ state, setState, setDrawer, toast, offeringId }: {
+  offeringId?:string; state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>;
   setDrawer: (d: Drawer) => void; toast: (s: string) => void;
 }) {
   const fixSnapshot = (offeringId: string, recordDate: string) => setState(current => {
@@ -2333,7 +1827,7 @@ function DebtLifecyclePanel({ state, setState, setDrawer, toast }: {
     queueMicrotask(() => toast(result.error || (result.changed ? "Record Date 持有人快照已固定" : "该日期快照已有记录")));
     return result.state;
   });
-  const debts = state.offerings.filter(offering => state.instruments.some(instrument =>
+  const debts = state.offerings.filter(offering => (!offeringId||offering.id===offeringId)&& state.instruments.some(instrument =>
     instrument.id === offering.instrumentId && instrument.type === "债权"));
   if (!debts.length) return null;
   return <div className="card table-card mt-5">
@@ -2353,7 +1847,7 @@ function DebtLifecyclePanel({ state, setState, setDrawer, toast }: {
             const batch = state.distributions.find(row => row.interestEventId === event.id);
             const snapshot = state.holderSnapshots.find(row => row.offeringId === offering.id && row.recordDate === event.recordDate);
             return <tr key={event.id}><td>{event.period} · {event.days} 天</td><td>{event.dueDate}<small>Record Date {event.recordDate}</small></td>
-              <td>{formatU6(event.amount)}<small>按授权上限测算，非本期实际应付</small></td><td>{batch ? formatU6(batch.gross) : snapshot ? (() => { try { return formatU6(debtItems(state,snapshot,event.amount).reduce((n,l)=>n+Math.round(l.amount*1e6),0)/1e6); } catch { return "待核实"; } })() : "待固定有效本金快照"}</td><td>{snapshot?.id || <Button variant="secondary" disabled={state.sandboxClock < event.recordDate} onClick={() => fixSnapshot(offering.id, event.recordDate)}>固定 Record Date 快照</Button>}</td><td>{batch ? `${batch.id} · ${batch.status} · ${batch.paymentStatus || "未发起"}` : "尚无批次"}</td>
+              <td>{formatU6(event.amount)}<small>按授权上限测算，非本期实际应付</small></td><td>{batch ? formatU6(batch.gross) : snapshot ? (() => { try { return formatU6(debtItems(state,snapshot,event.amount).reduce((n,l)=>n+Math.round(l.amount*1e6),0)/1e6); } catch { return "待核实"; } })() : "待固定有效本金快照"}</td><td>{snapshot?.id || '在履约流程内准备'}</td><td>{batch ? `${batch.id} · ${batch.status} · ${batch.paymentStatus || "未发起"}` : "尚无批次"}</td>
               <td>{batch ? <Button variant="secondary" onClick={() => setDrawer({ type: "distribution-detail", id: batch.id })}>查看批次</Button>
                 : <Button variant="secondary" onClick={() => setDrawer({ type: "debt-interest-create", id: offering.id, eventId: event.id })}>创建月息批次</Button>}</td></tr>;
           })}
@@ -2363,9 +1857,9 @@ function DebtLifecyclePanel({ state, setState, setDrawer, toast }: {
   </div>;
 }
 
-function DebtMaturityPanel({ state, setState, setDrawer, toast }: { state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>; setDrawer: (d: Drawer) => void; toast: (s: string) => void }) {
+function DebtMaturityPanel({ state, setState, setDrawer, toast, offeringId }: { offeringId?:string; state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>; setDrawer: (d: Drawer) => void; toast: (s: string) => void }) {
   const [disposalPreview, setDisposalPreview] = useState<{ offeringId: string; holders: { id: string; tokens: number; registration: string }[] }>();
-  const debts = state.debtSchedules;
+  const debts = state.debtSchedules.filter(s=>!offeringId||s.offeringId===offeringId);
   if (!debts.length) return null;
   return <div className="card table-card mt-5 p-5">
     <h3>独立本金偿还与清偿</h3>
@@ -2376,11 +1870,7 @@ function DebtMaturityPanel({ state, setState, setDrawer, toast }: { state: AppSt
       const disposed = state.tokens.filter(row => row.offeringId === schedule.offeringId && row.operation === "到期模拟处置");
       return <div key={schedule.id} className="body-copy mt-4">
         <b>{schedule.offeringId}</b> · 到期 {schedule.maturityDate} · 授权本金参考 {formatU6(schedule.principal)} · 本金批次 {batch ? `${batch.id}／${batch.status}／${batch.paymentStatus || "未发起"}` : "未创建"} · 名册已更新 {settled.length} 人 · Token 已处置 {disposed.length} 笔 · {completion ? "清偿完成" : "尚有未结事项"}
-        <div className="control-row">{!state.holderSnapshots.some(row => row.offeringId === schedule.offeringId && row.recordDate === schedule.maturityDate) && <Button variant="secondary" disabled={state.sandboxClock < schedule.maturityDate} onClick={() => setState(current => {
-          const result = createHolderSnapshot(current, schedule.offeringId, schedule.maturityDate, new Date().toISOString());
-          queueMicrotask(() => toast(result.error || (result.changed ? "到期日持有人快照已固定" : "该日期快照已有记录")));
-          return result.state;
-        })}>固定到期日持有人快照</Button>}{!batch ? <Button variant="secondary" onClick={() => setDrawer({ type: "debt-principal-create", id: schedule.offeringId })}>创建到期本金偿还批次</Button>
+        <div className="control-row">{!batch ? <Button variant="secondary" onClick={() => setDrawer({ type: "debt-principal-create", id: schedule.offeringId })}>创建到期本金偿还批次</Button>
           : <Button variant="secondary" onClick={() => setDrawer({ type: "distribution-detail", id: batch.id })}>查看本金批次</Button>}</div>
         <div className="control-row"><Button variant="secondary" disabled={Boolean(completion) || settled.length > 0} onClick={() => setState(current => { const result = settleDebtRegistry(current, schedule.offeringId); queueMicrotask(() => toast(result.error || "本息已核对，名册清偿已更新")); return result.state; })}>核对并更新清偿名册</Button><Button variant="secondary" disabled={!settled.length || Boolean(completion) || disposed.length > 0} onClick={() => setDisposalPreview({ offeringId: schedule.offeringId, holders: state.holders.filter(h => h.offeringId === schedule.offeringId).map(h => ({ id: h.id, tokens: h.tokens, registration: h.registration })) })}>核对 Token 处置</Button><Button variant="secondary" disabled={Boolean(completion) || !disposed.length} onClick={() => setState(current => { const result = completeDebt(current, schedule.offeringId, current.sandboxClock); queueMicrotask(() => toast(result.error || "清偿已完成")); return result.state; })}>确认清偿完成</Button></div>
         {!completion && <small>下一步：付清全部月息与本金，核对名册更新、Token 处置和清偿确认。{state.sandboxClock < schedule.maturityDate ? `当前业务日期 ${state.sandboxClock} 早于到期日。` : ""}</small>}
@@ -4053,7 +3543,7 @@ function DrawerPanel({
     "payment-detail": "付款详情",
     "token-detail": "Token 操作详情",
     "contract-detail": "Token 合约及容量详情",
-    "lifecycle-detail": "存续履约详情",
+    "lifecycle-detail": "项目运营详情",
     "wallet-detail": "钱包详情",
     "wallet-create": "绑定钱包",
     "distribution-detail": "分配批次详情",
@@ -4078,7 +3568,7 @@ function DrawerPanel({
   const readinessStale = !!off && !!readinessReport && readinessReport.fingerprint !== readinessFingerprint(state, off.id);
   const issuanceTask = state.issuanceTasks.find((item) => item.offeringId === off?.id);
   const publication = state.publications.find((item) => item.offeringId === off?.id);
-  const draftConditions = off && drawer.type === "offering-detail" ? checkDraftOfferingConditions(state, off.id, new Date().toISOString()) : null;
+  const draftConditions = off && !isPublished(state,off) && drawer.type === "offering-detail" ? checkDraftOfferingConditions(state, off.id, new Date().toISOString()) : null;
   const correctCondition=(key:number,target?:CorrectionTarget)=>{
     if(!off)return;
     if(target==='capital'){setDrawer({type:'asset-detail',id:off.assetId,returnOfferingId:off.id});return;}
@@ -4191,7 +3681,8 @@ function DrawerPanel({
   const invalidCoreDetail =
     (drawer.type === "asset-detail" && !asset) ||
     (drawer.type === "instrument-detail" && !ins) ||
-    ((drawer.type === "offering-detail" || drawer.type === "issuance-readiness") && !off);
+    ((drawer.type === "offering-detail" || drawer.type === "issuance-readiness") && !off)||
+      (drawer.type==='order-detail'&&!order)||(drawer.type==='holder-detail'&&!holder)||(drawer.type==='payment-detail'&&!payment)||(drawer.type==='distribution-detail'&&!dist);
   const runAssetCheck = (current: Asset) => {
     const missing = assetMissing(current, state);
     setState((s) => ensureProjects({
@@ -4457,13 +3948,13 @@ function DrawerPanel({
           {drawer.type === "distribution-create" && (
             <CreateDebtBatch state={state} setState={setState} close={close} toast={toast} kind="interest" />
           )}
-          {drawer.type === "rent-report-create" && <CreateRentReport state={state} setState={setState} close={close} toast={toast} />}
-          {drawer.type === "rent-batch-create" && <CreateRentBatch state={state} setState={setState} close={close} toast={toast} />}
-          {drawer.type === "equity-dividend-create" && <CreateEquityDividend state={state} setState={setState} close={close} toast={toast} preferredAssetId={drawer.id} />}
+          {drawer.type === "rent-report-create" && <CreateRentReport state={state} setState={setState} close={close} toast={toast} preferredOfferingId={drawer.id} onCreated={id=>setDrawer({type:"lifecycle-detail",id,focus:"history"})} />}
+          {drawer.type === "rent-batch-create" && <CreateRentBatch state={state} setState={setState} close={close} toast={toast} preferredReportId={drawer.id} onCreated={id=>setDrawer({type:"distribution-detail",id})} />}
+          {drawer.type === "equity-dividend-create" && <CreateEquityDividend state={state} setState={setState} close={close} toast={toast} preferredAssetId={drawer.id} onCreated={id=>setDrawer({type:"distribution-detail",id})} />}
           {drawer.type === "equity-capital-update" && <UpdateEquityCapital state={state} setState={setState} close={close} toast={toast} assetId={drawer.id} />}
           {drawer.type === "equity-announcement-create" && <EquityAnnouncementForm state={state} setState={setState} close={close} toast={toast} assetOrDraftId={drawer.id} />}
-          {drawer.type === "debt-interest-create" && <CreateDebtBatch state={state} setState={setState} close={close} toast={toast} kind="interest" preferredOfferingId={drawer.id} preferredEventId={drawer.eventId} />}
-          {drawer.type === "debt-principal-create" && <CreateDebtBatch state={state} setState={setState} close={close} toast={toast} kind="principal" preferredOfferingId={drawer.id} />}
+          {drawer.type === "debt-interest-create" && <CreateDebtBatch state={state} setState={setState} close={close} toast={toast} kind="interest" preferredOfferingId={drawer.id} preferredEventId={drawer.eventId} onCreated={id=>setDrawer({type:"distribution-detail",id})} />}
+          {drawer.type === "debt-principal-create" && <CreateDebtBatch state={state} setState={setState} close={close} toast={toast} kind="principal" preferredOfferingId={drawer.id} onCreated={id=>setDrawer({type:"distribution-detail",id})} />}
           {asset && drawer.type === "asset-detail" && (
             <>
               <DetailHero title={asset.name} id={asset.code} status={asset.status} />
@@ -4811,26 +4302,24 @@ function DrawerPanel({
                     <DetailHero
                       title={off.name}
                       id={`${off.id} · ${off.round}`}
-                      status={effectiveOfferingStatus(off)}
+                      status={isPublished(state,off)?"已发布 · 固定发行档案":effectiveOfferingStatus(off)}
                     />
                     <Section title="01 发行方案基本信息">
                     <div className="detail-grid">
                       <D label="Token 发行份数" value={terms.tokens.toLocaleString()} />
                       <D label="每 Token 价格" value={formatU(terms.price)} />
                       <D label={terms.equity?.transaction === "existing_share_transfer" ? "转让总额" : "募集目标"} value={formatU(target)} />
-                       {off.confirmed && <D label={terms.equity?.transaction === "existing_share_transfer" ? "已匹配转让款" : "已募集金额"} value={formatU(raised)} />}
-                       {off.confirmed && <D label={terms.equity?.transaction === "existing_share_transfer" ? "剩余待匹配转让款" : "剩余募集金额"} value={formatU(Math.max(0, target - raised))} />}
+
                        {!off.confirmed && <D label="容量状态" value="拟发行，尚未预留" />}
                       <D label="最低认购" value={formatU(terms.minimum || 0)} />
                        <D label="对应最少 Token" value={terms.price > 0 && (terms.minimum || 0) > 0 ? String((terms.minimum || 0) / terms.price) : "待填写"} />
-                       <D label="当前可用 Token 容量" value={state.instruments.find(i => i.id === off.instrumentId) ? String(Math.max(0, state.instruments.find(i => i.id === off.instrumentId)!.tokenCap - state.instruments.find(i => i.id === off.instrumentId)!.used)) : "待核实"} />
+                       {!isPublished(state,off)&&<D label="当前可用 Token 容量" value={state.instruments.find(i => i.id === off.instrumentId) ? String(Math.max(0, state.instruments.find(i => i.id === off.instrumentId)!.tokenCap - state.instruments.find(i => i.id === off.instrumentId)!.used)) : "待核实"} />}
                       <D label="合约状态" value={off.contractStatus?.replace(/^模拟/, "") || "未申请"} />
                       <D label="发布状态" value={off.publicationStatus?.replace(/^Sandbox /, "") || "未发布"} />
-                      <D label="Token" value={off.tokenIssuanceStatus || "未发行"} />
-                      {off.publicationStatus === "Sandbox 已发布" && <D label="当前业务日期" value={state.sandboxClock || "未设置"} />}
+                      {!isPublished(state,off)&&<D label="Token" value={off.tokenIssuanceStatus || "未发行"} />}
                       <D label="认购开始日期（UTC+8）" value={terms.start || "未填写"} />
                       <D label={off.confirmed?"原确认截止日期（UTC+8）":"认购截止日期（UTC+8）"} value={terms.end || "未填写"} />
-                      {off.effectiveEnd && <D label="当前有效截止日期（UTC+8）" value={off.effectiveEnd} />}
+                      {!isPublished(state,off)&&off.effectiveEnd && <D label="当前有效截止日期（UTC+8）" value={off.effectiveEnd} />}
                     </div>
                     </Section>
                     {terms.equity && <Section title="直接股权发行方案"><div className="detail-grid"><D label="交易方式" value={terms.equity.transaction === "new_issue" ? "新股增发" : "单一出售方老股转让"}/><D label="授权发行股数" value={terms.equity.authorizedShares.toLocaleString()}/><D label="股本核验版本" value={String(terms.equity.capitalVersion)}/><D label="发行前已发行股本" value={off.confirmationSnapshot?.equityCapitalBeforeShares?.toLocaleString() || "尚未固定"}/><D label="收款安排" value="Offering 固定企业收款钱包；老股线下对价由企业自行处理"/>{terms.equity.seller && <><D label="单一出售方" value={terms.equity.seller.name}/><D label="出售方核验引用" value={terms.equity.seller.identityRef}/><D label="已核实持股 / 可转让授权" value={`${terms.equity.seller.verifiedShares} / ${terms.equity.seller.transferableShares} 股`}/><D label="股份来源 / 核验日期" value={`${terms.equity.seller.sourceRef} / ${issuerDate(terms.equity.seller.checkedAt)}`}/></>}</div></Section>}
@@ -4854,10 +4343,10 @@ function DrawerPanel({
                     <Section title="04 投资者公开资料">
                       <OfferingReviewSummary state={state} offering={off} publicPreview/>
                       {publication && off.disclosureSchemaVersion === 2 && <Button variant="secondary" onClick={() => { try { const dto = buildPublishedOfferingDisclosure(publication); const blob = new Blob([JSON.stringify(dto, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${off.id}-published-disclosure-v1.1.json`; anchor.click(); URL.revokeObjectURL(url); toast("已从本次发布快照导出公开披露文件"); } catch (error) { toast(error instanceof Error ? error.message : "披露导出失败"); } }}>导出已发布披露数据 JSON</Button>}
-                      {publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(localStorage, window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(localStorage, publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? '上架申请已提交，等待平台审核' : '本次发布的上架申请已存在或资料不完整')}>申请总投资者平台上架</Button>}
+                      {!isPublished(state,off) && publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(localStorage, window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(localStorage, publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? '上架申请已提交，等待平台审核' : '本次发布的上架申请已存在或资料不完整')}>申请总投资者平台上架</Button>}
                     </Section>
                     <Section title="05 发行条件检查">
-                      {draftConditions&&<ConditionSummary report={draftConditions} onCorrect={correctCondition}/>}
+                      {isPublished(state,off)?<p className="body-copy">{readinessReport?'原发布检查已记录；以下档案按发布时固定版本保存。':'历史检查明细未记录；不以当前资料重新判定历史发行。'}</p>:draftConditions&&<ConditionSummary report={draftConditions} onCorrect={correctCondition}/>}
                       <p className="body-copy">Sandbox 演示；真实发行服务尚未开放。最终发起时重新核验，检查不产生容量预留。</p>
                     </Section>
                     <Section title="06 企业责任声明与最终操作">
@@ -4874,7 +4363,8 @@ function DrawerPanel({
                     </Section>
                     <p className="body-copy">Sandbox 仅模拟发行资料与状态；公开发行、付款、法定登记和链上交易仍须相应业务准入。</p>
                     {demoHostEnabled()&&issuanceTask&&["已提交","执行中"].includes(issuanceTask.status)&&<Button variant="secondary" onClick={()=>completeDemoIssuance(off)}>完成演示发行</Button>}
-                    {off.confirmed&&<OfferingLifecycleActions state={state} offering={off} setState={setState} toast={toast} go={(m,t)=>{close();go(m,t);if(m==='investors'){const url=new URL(window.location.href);url.searchParams.set('offering',off.id);window.history.replaceState({},'',url);}}} />}
+                    {isPublished(state,off)&&<Button variant="primary" onClick={()=>setDrawer({type:"lifecycle-detail",id:off.id})}>进入项目运营</Button>}
+                    {off.confirmed&&!isPublished(state,off)&&<OfferingLifecycleActions state={state} offering={off} setState={setState} toast={toast} go={(m,t)=>{close();go(m,t);if(m==='investors'){const url=new URL(window.location.href);url.searchParams.set('offering',off.id);window.history.replaceState({},'',url);}}} />}
                   </>
                 );
               })()}
@@ -4907,174 +4397,7 @@ function DrawerPanel({
               </Section>
             </>
           )}
-          {order && (
-            <>
-              <DetailHero
-                title={order.id}
-                id={`${state.investors.find((i) => i.id === order.investorId)?.name} · ${order.created}`}
-                status={orderDisplayStatus(order)}
-              />
-              <div className="quote">
-                <span>固定订单报价快照</span>
-                <strong>{formatU(order.amount)}</strong>
-                <small>
-                  {order.requested.toLocaleString()} Token ×{" "}
-                  {formatU(order.amount / order.requested)}
-                </small>
-              </div>
-              <div className="detail-grid">
-                <D
-                  label="投资者"
-                  value={`${state.investors.find((i) => i.id === order.investorId)?.name || "投资者待核实"} · ${order.investorId}`}
-                />
-                <D
-                  label="所属 Offering"
-                  value={`${state.offerings.find((offering) => offering.id === order.offeringId)?.name || "发行项目待核实"} · ${order.offeringId}`}
-                />
-                <D
-                  label="申请 / 确认数量"
-                  value={`${order.requested} / ${order.confirmed} Token`}
-                />
-                <D label="认购金额" value={formatU(order.amount)} />
-                <D label="下单时间" value={order.created} />
-                <D label="投资者类型" value={state.investors.find(row => row.id === order.investorId)?.type || "待核实"} />
-                <D label="下单时 KYC 快照" value={order.kycAtOrder || "未记录 / 待核实"} />
-                {state.offerings.find(row => row.id === order.offeringId)?.equity && <>
-                  <D label="实际配售股数" value={state.allocations.find(row => row.orderId === order.id)?.rights.toLocaleString() || "待确认"} />
-                  <D label="旧 Mock 付款记录" value={formatU(equityOrderMoney(state, order.id)?.received || 0)} />
-                  <D label="候选应退差额" value={formatU(equityOrderMoney(state, order.id)?.refundDue || 0)} />
-                  <D label="旧 Mock 退款状态" value={equityOrderMoney(state, order.id)?.refundStatus || "无差额"} />
-                </>}
-              </div>
-              <Section title="付款与合约托管">
-                <div className="detail-grid">
-                  <D label="原付款引用" value={orderPayment?.id || "未记录"} />
-                  <D label="付款状态" value={orderPayment?.status || "未付款"} />
-                  <D label="付款记录时间（UTC+8）" value={issuerDate(orderPayment?.time)} />
-                  <D label="网络 / 资产" value="OP Mainnet / USDT" />
-                  <D label="托管状态" value={orderFunds?.escrowStatus || "待核实"} />
-                  <D label="已核实托管金额" value={orderFunds?.escrowStatus === "已托管（最终确认）" ? formatU(orderFunds.evidence!.escrowAmountMinor / 1_000_000) : "待核实"} />
-                  <D label="付款合约" value={orderFunds?.evidence?.escrowContract || "未记录"} />
-                  <D label="付款 TX Hash" value={orderFunds?.evidence?.escrowTxHash || "未记录"} />
-                </div>
-              </Section>
-              <Section title="配售与有效登记">
-                <div className="detail-grid">
-                  <D label="配售引用" value={orderFunds?.allocation?.id || "未记录"} />
-                  <D label="实配数量" value={orderFunds?.allocation ? `${orderFunds.allocation.quantity} Token` : "待核实"} />
-                  <D label="登记状态" value={orderFunds?.registrationStatus || "待核实"} />
-                  <D label="持有人 / 登记引用" value={orderHolder?.id || "未记录"} />
-                  <D label="登记来源" value={orderHolder?.source || "未记录；不得推断外部法定登记"} />
-                  <D label="登记生效时间" value={issuerDate(orderHolder?.effectiveAt)} />
-                </div>
-              </Section>
-              <Section title="Token Mint 与交付">
-                <div className="detail-grid">
-                  <D label="Mint 状态" value={orderFunds?.mintStatus || "待核实"} />
-                  <D label="旧 Mock 交付状态" value={order.delivery} />
-                  <D label="Token 操作引用" value={orderToken?.id || "未记录"} />
-                  <D label="Token 数量" value={orderToken ? `${orderToken.amount} Token` : "待核实"} />
-                  <D label="Mint 交易" value={orderFunds?.evidence?.mintTxHash || "未记录"} />
-                  <D label="Mint Log Index" value={orderFunds?.evidence?.mintLogIndex === undefined ? "未记录" : String(orderFunds.evidence.mintLogIndex)} />
-                </div>
-              </Section>
-              <Section title="企业资金自动释放">
-                <div className="detail-grid">
-                  <D label="企业收款钱包快照" value={orderOffering?.confirmationSnapshot?.walletAddress || "未记录"} />
-                  <D label="企业实际到账" value={orderFunds?.receiptStatus || "待核实"} />
-                  <D label="已核实到账金额" value={orderFunds?.receivedAmountMinor ? formatU(orderFunds.receivedAmountMinor / 1_000_000) : "待核实"} />
-                  <D label="USDT Transfer 交易" value={orderFunds?.evidence?.deliveryTxHash || "未记录"} />
-                  <D label="USDT Transfer Log Index" value={orderFunds?.evidence?.transferLogIndex === undefined ? "未记录" : String(orderFunds.evidence.transferLogIndex)} />
-                  <D label="同步时间" value={issuerDate(orderFunds?.lastSyncedAt)} />
-                </div>
-              </Section>
-              <Section title="退款与异常">
-                <div className="detail-grid">
-                  <D label="退款意图" value={orderRefund?.intentId || "未创建"} />
-                  <D label="平台授权" value={orderRefund?.authorization || "待核实"} />
-                  <D label="退款状态" value={orderRefund?.status || "待核实"} />
-                  <D label="已核实退款金额" value={orderRefund?.refundedAmountMinor ? formatU(orderRefund.refundedAmountMinor / 1_000_000) : "—"} />
-                </div>
-              </Section>
-              {state.offerings.find(row => row.id === order.offeringId)?.equity && <EquityOrderActions state={state} setState={setState} orderId={order.id} toast={toast} />}
-              <div className="event-flow">
-                {[
-                  ["订单", "已提交"],
-                  ["付款", orderPayment?.status || "未付款"],
-                  ["托管", orderFunds?.escrowStatus || "待核实"],
-                  ["配售", orderFunds?.allocationStatus || "待核实"],
-                  ["登记", orderFunds?.registrationStatus || "待核实"],
-                  ["Mint", orderFunds?.mintStatus || "待核实"],
-                  ["企业到账", orderFunds?.receiptStatus || "待核实"],
-                ].map((x, i) => (
-                  <div
-                    key={String(x[0])}
-                    className={i === 0 || (!["未", "待", "Unknown", "失败", "异常"].some(term => String(x[1]).includes(term))) ? "active" : ""}
-                  >
-                    <span>{i + 1}</span>
-                    <b>{x[0]}</b>
-                    <small>{x[1]}</small>
-                  </div>
-                ))}
-              </div>
-              <Section title="独立业务记录">
-                <LinkRow
-                  label="付款记录"
-                  value={state.payments.find((p) => p.orderId === order.id)?.id || "尚无"}
-                  onClick={() => {
-                    close();
-                    go("funds", "收款与对账");
-                  }}
-                />
-                <LinkRow
-                  label="持有人 / 登记"
-                  value={state.holders.find((h) => h.orderId === order.id)?.id || "尚未形成"}
-                  onClick={() => {
-                    close();
-                    go("investors", "持有人管理");
-                  }}
-                />
-                <LinkRow
-                  label="Token 操作"
-                  value={state.tokens.find((t) => t.orderId === order.id)?.id || "尚未发起"}
-                  onClick={() => {
-                    close();
-                    go("token", "Token 操作");
-                  }}
-                />
-              </Section>
-              <Section title="异常与操作历史">
-                <div className="detail-grid">
-                  <D
-                    label="异常原因"
-                    value={
-                      order.status === "异常"
-                        ? state.payments.find((payment) => payment.orderId === order.id)?.status ||
-                          "需要人工核查"
-                        : "当前无异常"
-                    }
-                  />
-                  <D label="订单创建时间" value={order.created} />
-                </div>
-                {orderHistory.length ? (
-                  orderHistory.map((activity) => (
-                    <div className="history-line" key={activity.id}>
-                      <span>{activity.time}</span>
-                      <b>
-                        {activity.action}
-                        <small>
-                          {activity.module} · {activity.object}
-                        </small>
-                      </b>
-                      <Status value={activity.result} />
-                    </div>
-                  ))
-                ) : (
-                  <p className="body-copy">当前没有与此订单、付款、登记或 Token 记录关联的操作日志。</p>
-                )}
-              </Section>
-            </>
-          )}
+          {order && drawer.type==='order-detail' && <><OrderDetail state={state} order={order} setDrawer={setDrawer} toast={toast}/>{state.offerings.find(o=>o.id===order.offeringId)?.equity&&<EquityOrderActions state={state} setState={setState} orderId={order.id} toast={toast}/>}</>}
           {holder && (
             <>
               <DetailHero
@@ -5197,81 +4520,8 @@ function DrawerPanel({
               </Section>
             </>
           )}
-          {payment && (
-            <>
-              <DetailHero title={payment.id} id={payment.orderId} status={payment.status} />
-              <div className="money-compare">
-                <div>
-                  <span>应收</span>
-                  <b>{formatU(payment.expected)}</b>
-                </div>
-                <div>
-                  <span>旧 Mock 记录金额</span>
-                  <b>{formatU(payment.received)}</b>
-                </div>
-                <div>
-                  <span>差额</span>
-                  <b>{formatU(payment.received - payment.expected)}</b>
-                </div>
-              </div>
-              <Section title="付款证据">
-                <div className="detail-grid">
-                  <D label="网络 / 资产" value="OP Mainnet / USDT" />
-                  <D label="记录时间" value={issuerDate(payment.time)} />
-                  <D label="来源" value={payment.environment === 'Sandbox' ? 'Sandbox 模拟事件；不是真实链上凭证' : "旧 Mock 记录；权威证据待核实"} />
-                  <D label="付款合约" value={payment.fundsEvidence?.escrowContract || '未记录'} />
-                  <D label="USDT 合约标识" value={payment.fundsEvidence?.tokenAddress || '未记录'} />
-                  <D label="付款钱包（脱敏）" value={payment.fundsEvidence?.payerAddress ? payment.fundsEvidence.payerAddress.slice(0,8) + '…' + payment.fundsEvidence.payerAddress.slice(-6) : '未记录'} />
-                  <D label="付款 Log Index" value={payment.fundsEvidence?.paymentLogIndex === undefined ? '未记录' : String(payment.fundsEvidence.paymentLogIndex)} />
-                  <D label="区块 / 确认数" value={payment.fundsEvidence?.observedBlock ? `${payment.fundsEvidence.observedBlock} / ${payment.fundsEvidence.confirmations ?? '待核实'}（Sandbox）` : '未记录'} />
-                  <D label="付款匹配" value={payment.status} />
-                  <D label="托管状态" value={receiptView(state, payment).escrowStatus} />
-                  <D label="配售状态" value={receiptView(state, payment).allocationStatus} />
-                  <D label="登记状态" value={receiptView(state, payment).registrationStatus} />
-                  <D label="Mint 状态" value={receiptView(state, payment).mintStatus} />
-                  <D label="企业实际到账" value={receiptView(state, payment).receiptStatus} />
-                  <D label="到账金额" value={receiptView(state, payment).receivedAmountMinor ? formatU(receiptView(state, payment).receivedAmountMinor / 1_000_000) : "待核实"} />
-                  <D label="原付款意图" value={payment.fundsEvidence?.paymentIntentId || payment.intentId || "未记录"} />
-                  <D label="托管交易" value={payment.fundsEvidence?.escrowTxHash || "未记录"} />
-                  <D label="Mint / 自动释放交易" value={payment.fundsEvidence?.deliveryTxHash || "未记录"} />
-                  <D label="原交付意图" value={payment.fundsEvidence?.deliveryIntentId || '未记录'} />
-                  <D label="Mint Log Index" value={payment.fundsEvidence?.mintLogIndex === undefined ? '未记录' : String(payment.fundsEvidence.mintLogIndex)} />
-                  <D label="USDT Transfer Log" value={payment.fundsEvidence?.transferLogIndex === undefined ? "未记录" : String(payment.fundsEvidence.transferLogIndex)} />
-                  <D label="固定企业收款目标" value={receiptView(state,payment).offering?.confirmationSnapshot?.walletAddress || '未记录'} />
-                  <D label="登记引用 / 来源" value={receiptView(state,payment).holder ? `${receiptView(state,payment).holder!.id} / Sandbox 平台登记` : '未记录'} />
-                  <D label="数据同步时间" value={issuerDate(receiptView(state, payment).lastSyncedAt)} />
-                </div>
-              </Section>
-              <Section title="退款与异常（只读）">
-                <div className="detail-grid">
-                  <D label="退款意图" value={refundView(payment).intentId} />
-                  <D label="退款资格" value={refundView(payment).eligibility} />
-                  <D label="异常来源" value={refundView(payment).exceptionSource} />
-                  <D label="平台授权" value={refundView(payment).authorization} />
-                  <D label="退款状态" value={refundView(payment).status} />
-                  <D label="已核实退款" value={refundView(payment).refundedAmountMinor ? formatU(refundView(payment).refundedAmountMinor / 1_000_000) : "—"} />
-                  <D label="退款交易" value={payment.refundEvidence?.txHash || "未记录"} />
-                  <D label="退款收款地址（脱敏）" value={payment.refundEvidence?.recipient ? payment.refundEvidence.recipient.slice(0,8) + '…' + payment.refundEvidence.recipient.slice(-6) : "未记录"} />
-                  <D label="退款金额" value={payment.refundEvidence ? formatU(payment.refundEvidence.amountMinor/1_000_000) : '尚未创建退款'} />
-                  <D label="退款 Transfer Log / 最终性" value={payment.refundEvidence?.transferLogIndex === undefined ? '未记录 / 未最终确认' : `${payment.refundEvidence.transferLogIndex} / ${payment.refundEvidence.final ? 'Sandbox 最终确认' : '待核实'}`} />
-                  <D label="最后状态时间" value={refundView(payment).lastUpdatedAt} />
-                  {payment.refundEvidence?.status === 'failed' && <D label="失败原因" value={payment.refundEvidence.failureReason || '原因待平台核查；请保留原退款意图与交易'} />}
-                </div>
-                {refundView(payment).attempts.map(attempt => <p className="body-copy" key={attempt.number}>原退款意图尝试 #{attempt.number} · {attempt.status} · {attempt.txHash || "交易未记录"} · {attempt.at}</p>)}
-                <p className="body-copy">Unknown 请查询原退款意图和交易；Issuer 无退款发起、批准、重试权限。</p>
-              </Section>
-              <Section title="关联业务记录">
-                <Button variant="secondary" onClick={()=>setDrawer({type:'order-detail',id:payment.orderId})}>查看原订单</Button>
-                {receiptView(state,payment).offering && <Button variant="secondary" onClick={()=>setDrawer({type:'offering-detail',id:receiptView(state,payment).offering!.id})}>查看关联发行</Button>}
-                {state.tokens.find(t=>t.orderId===payment.orderId) && <Button variant="secondary" onClick={()=>setDrawer({type:'token-detail',id:state.tokens.find(t=>t.orderId===payment.orderId)!.id})}>查看 Token 交付记录</Button>}
-              </Section>
-              <div className="info-note">
-                <AlertCircle size={17} />
-                <p>本页不提供手工伪造付款入口。异常需回到原交易证据核查。</p>
-              </div>
-            </>
-          )}
-          {drawer.type === 'lifecycle-detail' && <LifecycleDetail state={state} id={(drawer.id||'').replace(/^LIF:/,'')} setDrawer={setDrawer} />}
+          {payment && drawer.type==='payment-detail' && <PaymentDetail state={state} payment={payment} setDrawer={setDrawer} toast={toast}/>}
+          {drawer.type === 'lifecycle-detail' && (()=>{const id=(drawer.id||'').replace(/^LIF:/,''),o=state.offerings.find(o=>o.id===id);return <LifecycleDetail key={id+(drawer.focus||'overview')} state={state} id={id} setDrawer={setDrawer} setState={setState} toast={toast} operations={o&&isPublished(state,o)?<><OfferingLifecycleActions state={state} offering={o} setState={setState} toast={toast} go={(m,t)=>{if(t==='持有人管理'){setDrawer({type:'lifecycle-detail',id,focus:'holders'});return;}go(m,t);const q=new URL(window.location.href);q.searchParams.set('offering',id);window.history.replaceState({},'',q);}}/>{state.publications.some(p=>p.offeringId===id)&&o.disclosureSchemaVersion===2&&jointTestEnabled(localStorage,window.location.hostname)&&<Button variant="secondary" onClick={()=>{const pub=state.publications.find(p=>p.offeringId===id)!;toast(submitJointListingApplication(localStorage,pub.id,id,pub.confirmedOffering.issuer?.slug||'',new Date().toISOString())?'上架申请已提交':'申请已存在或资料不完整');}}>申请总投资者平台上架</Button>}</>:undefined} fulfillment={<><DebtLifecyclePanel state={state} offeringId={id} setState={setState} setDrawer={setDrawer} toast={toast}/><DebtMaturityPanel state={state} offeringId={id} setState={setState} setDrawer={setDrawer} toast={toast}/></>}/>;})()}
           {drawer.type === "contract-detail" && <TokenContractDetail state={state} id={(drawer.id||'').replace(/^CONTRACT:/,'')} setDrawer={setDrawer} toast={toast} />}
           {token && <TokenOperationDetail state={state} token={token} setDrawer={setDrawer} toast={toast} />}
           {wallet && (
@@ -5360,7 +4610,7 @@ function DrawerPanel({
           {dist && (
             <>
               <DetailHero title={dist.id} id={dist.period} status={dist.status} />
-              <DistributionBasis state={state} batch={dist} />
+              <DistributionBasis state={state} batch={dist} /><BatchPaymentSummary state={state} batch={dist}/><Button variant="secondary" onClick={()=>setDrawer({type:"lifecycle-detail",id:dist.offeringId})}>返回所属项目</Button>
               <div className="quote">
                 <span>{dist.eventType || "收益分配"}候选总额</span>
                 <strong>{formatU6(dist.gross)}</strong>
@@ -5390,6 +4640,7 @@ function DrawerPanel({
                 {(dist.items || []).map((line) => {
                   const h = state.holders.find((holder) => holder.id === line.holderId);
                   const claimPayment = dist.paymentMethod === "claim" ? state.distributionPayments.find(payment => payment.batchId === dist.id && payment.holderId === line.holderId && payment.intentId === `claim:${line.claimRequestId}`) : undefined;
+                  const evidence=state.distributionPayments.filter(p=>p.batchId===dist.id&&p.holderId===line.holderId);const success=evidence.filter(p=>p.status==='已支付'&&p.amount===line.amount);const unknown=evidence.some(p=>p.status==='Unknown'||p.status==='已支付'&&p.amount!==line.amount)||new Set(success.map(p=>p.intentId+':'+p.amount)).size>1;const paid=unknown?undefined:success.length?line.amount:0;
                   return (
                     <div className="split-row" key={line.holderId}>
                       <span>
@@ -5399,7 +4650,7 @@ function DrawerPanel({
                         </small>
                         {dist.paymentMethod === "claim" && <small>原领取请求：{line.claimRequestId || "尚未发起"} · 结果：{line.claimState || "待领取"} · 付款记录：{claimPayment?.id || "未生成"}</small>}
                       </span>
-                      <b>{formatU6(line.amount)}</b>
+                      <b>应付 {formatU6(line.amount)}<small>已付 {paid===undefined?"待核实":formatU6(paid)} / 未付 {paid===undefined?"待核实":formatU6(line.amount-paid)}</small></b>
                     </div>
                   );
                 })}
@@ -7000,7 +6251,7 @@ function EquityAnnouncementForm({ state, setState, close, toast, assetOrDraftId 
   };
   return <div className="create-form">
     <p className="body-copy">公告以当前企业为主体发布。股东会议和表决在平台外进行；已读不构成法定送达。</p>
-    <label className="field"><span>普通股资产 *</span><select value={assetId} onChange={event=>setAssetId(event.target.value)}>{assets.map(asset=><option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
+    <label className="field"><span>普通股资产 *</span><select disabled={!!assetOrDraftId} value={assetId} onChange={event=>setAssetId(event.target.value)}>{assets.map(asset=><option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
     <label className="field"><span>公告类型 *</span><select value={type} onChange={event=>setType(event.target.value as EquityAnnouncementType)}>{(['经营/财务信息','股东会议通知','会议决议','股息公告','重大事项/退出安排'] as EquityAnnouncementType[]).map(value=><option key={value}>{value}</option>)}</select></label>
     <label className="field"><span>受众 *</span><select value={audience} onChange={event=>setAudience(event.target.value as 'public'|'registered')}><option value="registered">本企业已登记股东</option><option value="public">公开</option></select></label>
     <label className="field"><span>标题 *</span><input value={title} onChange={event=>setTitle(event.target.value)} /></label>
@@ -7078,9 +6329,9 @@ function EquityOrderActions({ state, setState, orderId, toast }: {
   </Section>;
 }
 
-function CreateEquityDividend({ state, setState, close, toast, preferredAssetId }: {
+function CreateEquityDividend({ state, setState, close, toast, preferredAssetId, onCreated }: {
   state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>; close: () => void;
-  toast: (message: string) => void; preferredAssetId?: string;
+  toast: (message: string) => void; preferredAssetId?: string;onCreated?:(id:string)=>void;
 }) {
   const assets = state.assets.filter(asset => asset.subtype === DIRECT_EQUITY_SUBTYPE);
   const [assetId, setAssetId] = useState(preferredAssetId || assets[0]?.id || "");
@@ -7125,13 +6376,7 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
       currency: "USDT" };
     const result = createEquityDividend(state, input);
     if (!result.changed) return toast(result.error || "无法创建股息批次");
-    setState(current => {
-      const generated = createEquityDividend(current, input);
-      return generated.changed && draftId
-        ? deleteEquityDividendDraft(generated.state, draftId).state : generated.state;
-    });
-    toast("股息明细和登记日快照已固定，请确认分配批次");
-    close();
+    setState(current=>{const next=createEquityDividend(current,input);const updated=next.changed&&draftId?deleteEquityDividendDraft(next.state,draftId).state:next.state;queueMicrotask(()=>{toast(next.error||'股息明细和登记日快照已固定，请确认原批次');const batch=updated.distributions.find(b=>b.equityDividend?.eventKey===eventKey&&updated.offerings.find(o=>o.id===b.offeringId)?.assetId===assetId);if(next.changed&&batch&&onCreated)onCreated(batch.id);else if(next.changed)close();});return updated;});
   };
   const saveDraft = () => {
     const input = { assetId, eventKey, title, period, resolutionDate, recordDate, paymentDate,
@@ -7149,9 +6394,9 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
     toast("股息草稿已删除"); close();
   };
   return <div className="create-form">
-    {state.equityDividendDrafts.length > 0 && <label className="field"><span>继续编辑已有股息草稿</span><select value={draftId} onChange={event => loadDraft(event.target.value)}><option value="">新建分红事项</option>{state.equityDividendDrafts.map(row => <option key={row.id} value={row.id}>{row.title} · {row.recordDate}</option>)}</select></label>}
+    {state.equityDividendDrafts.length > 0 && <label className="field"><span>继续编辑已有股息草稿</span><select value={draftId} onChange={event => loadDraft(event.target.value)}><option value="">新建分红事项</option>{state.equityDividendDrafts.filter(d=>!preferredAssetId||d.assetId===preferredAssetId).map(row => <option key={row.id} value={row.id}>{row.title} · {row.recordDate}</option>)}</select></label>}
     <p className="body-copy">依据有效分红决议，为当前企业全体合资格普通股计算。平台仅列示已登记 RWA 股东；外部股东按合计展示。</p>
-    <label className="field"><span>普通股资产 *</span><select value={assetId} onChange={event => setAssetId(event.target.value)}><option value="">请选择</option>{assets.map(asset => <option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
+    <label className="field"><span>普通股资产 *</span><select disabled={!!preferredAssetId} value={assetId} onChange={event => setAssetId(event.target.value)}><option value="">请选择</option>{assets.map(asset => <option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
     <label className="field"><span>分红事项编号 *</span><input value={eventKey} onChange={event => setEventKey(event.target.value)} placeholder="企业决议或事项唯一编号" /></label>
     <label className="field"><span>分红名称 *</span><input value={title} onChange={event => setTitle(event.target.value)} placeholder="例如：2026 年度普通股分红" /></label>
     <label className="field"><span>分红所属期间 *</span><input value={period} onChange={event => setPeriod(event.target.value)} placeholder="例如：2026 年度" /></label>
@@ -7165,6 +6410,7 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
     <label className="field"><span>分红决议文件 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setResolutionFile({ id: `DIV-FILE-${Date.now()}`, name: file.name, category: "分红决议", status: demoHostEnabled() ? "可引用" : "待扫描", version: 1, visibility: "授权投资者" }); }} /><small>{resolutionFile?.name || "未选择文件"} · {resolutionFile?.status || "待上传"}</small></label>
     {previewError && <div className="banner warning">{previewError}</div>}
     {preview && <><div className="detail-grid"><D label="每股股息" value={formatU6(Number(approvedAmountU) / eligibleShares)} /><D label="平台毛额" value={formatU6((Number(BigInt(Math.round(Number(approvedAmountU) * 1e6))) - Number(preview.externalGrossMicroU)) / 1e6)} /><D label="外部股东毛额" value={formatU6(Number(preview.externalGrossMicroU) / 1e6)} /><D label="平台需备付净额" value={formatU6(Number(preview.platformNetMicroU) / 1e6)} /></div>{preview.lines.map(line => <div className="split-row" key={line.holderIds[0]}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.shares.toLocaleString()} 股 · 毛额 {formatU6(Number(line.grossMicroU) / 1e6)} · 扣项 <input aria-label={`${line.holderIds[0]} 扣项 USDT`} inputMode="decimal" value={deductionsU[line.holderIds[0]] || ""} onChange={event => setDeductionsU(current => ({ ...current, [line.holderIds[0]]: event.target.value }))} placeholder="0" /></small></span><b>{formatU6(Number(line.netMicroU) / 1e6)}</b></div>)}</>}
+    {state.distributions.filter(b=>b.equityDividend?.eventKey===eventKey&&state.offerings.find(o=>o.id===b.offeringId)?.assetId===assetId).map(b=><Button key={b.id} variant="secondary" onClick={()=>onCreated?.(b.id)}>继续原股息批次 {b.id}</Button>)}
     <div className="control-row"><Button variant="secondary" onClick={saveDraft} disabled={!!legacyDraft}>保存草稿</Button><Button onClick={save} disabled={!!legacyDraft || recordDate > state.sandboxClock}>生成股息批次</Button>{draftId && <Button variant="secondary" onClick={removeDraft}>删除草稿</Button>}</div>
     {recordDate > state.sandboxClock && <p className="body-copy">登记日尚未到达，仅可保存草稿；到日后重新核对股本与历史持有人快照。</p>}
   </div>;
@@ -7172,9 +6418,9 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId 
 
 function CreateRentBatch(props: Parameters<typeof RentBatchForm>[0]) { return <RentBatchForm {...props} />; }
 
-function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferingId, preferredEventId }: {
+function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferingId, preferredEventId, onCreated }: {
   state: AppState; setState: React.Dispatch<React.SetStateAction<AppState>>;
-  close: () => void; toast: (s: string) => void; kind: "interest" | "principal"; preferredOfferingId?: string; preferredEventId?: string;
+  close: () => void; toast: (s: string) => void; kind: "interest" | "principal"; preferredOfferingId?: string; preferredEventId?: string;onCreated?:(id:string)=>void;
 }) {
   const debtOfferings = state.offerings.filter(offering => state.instruments.some(instrument =>
     instrument.id === offering.instrumentId && instrument.type === "债权"));
@@ -7182,8 +6428,7 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
   const [paymentMethod, setPaymentMethod] = useState<"push" | "claim">("push");
   const events = state.debtInterestEvents.filter(event => event.offeringId === offeringId);
   const [selectedEventId, setSelectedEventId] = useState(preferredEventId || "");
-  const event = events.find(row => row.id === selectedEventId) || events.find(row =>
-    !state.distributions.some(batch => batch.interestEventId === row.id)) || events[0];
+  const event = selectedEventId ? events.find(row=>row.id===selectedEventId) : (events.find(row=>!state.distributions.some(batch=>batch.interestEventId===row.id))||events[0]);
   const schedule = state.debtSchedules.find(row => row.offeringId === offeringId);
   const recordDate = kind === "interest" ? event?.recordDate : schedule?.maturityDate;
   const snapshot = state.holderSnapshots.find(row => row.offeringId === offeringId && row.recordDate === recordDate);
@@ -7195,23 +6440,22 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
     const result = kind === "interest"
       ? createDebtInterestBatch(state, event?.id || "", paymentMethod) : createDebtPrincipalBatch(state, offeringId, paymentMethod);
     if (result.error) return toast(result.error);
-    setState(current => (kind === "interest"
-      ? createDebtInterestBatch(current, event!.id, paymentMethod) : createDebtPrincipalBatch(current, offeringId, paymentMethod)).state);
-    toast(kind === "interest" ? "债权月息批次待复核；请进入详情确认" : "到期本金偿还批次待复核；请进入详情确认");
-    close();
+    setState(current=>{const next=kind==='interest'?createDebtInterestBatch(current,event!.id,paymentMethod):createDebtPrincipalBatch(current,offeringId,paymentMethod);queueMicrotask(()=>{toast(next.error||'批次已创建，请核对原分配记录');const batch=next.state.distributions.find(b=>kind==='interest'?b.interestEventId===event?.id:b.offeringId===offeringId&&b.eventType==='债权本金');if(next.changed&&batch&&onCreated)onCreated(batch.id);else if(next.changed)close();});return next.state;});
   };
   return <div className="create-form">
-    <label className="field"><span>债权 Offering *</span><select value={offeringId} onChange={e => { setOfferingId(e.target.value); setSelectedEventId(""); }}>
+    <label className="field"><span>债权 Offering *</span><select disabled={!!preferredOfferingId} value={offeringId} onChange={e => { setOfferingId(e.target.value); setSelectedEventId(""); }}>
       {debtOfferings.map(offering => <option key={offering.id} value={offering.id}>{offering.id} · {offering.name}</option>)}
     </select></label>
     {kind === "interest" && <label className="field"><span>应付利息事件 *</span><select value={event?.id || ""} onChange={e => setSelectedEventId(e.target.value)}>
       {events.map(row => <option key={row.id} value={row.id}>{row.period} · {row.days} 天 · 授权上限参考 {formatU6(row.amount)} · 应付 {row.dueDate}</option>)}
     </select></label>}
-    <div className="detail-grid"><D label="固定付息计划" value={schedule?.id || "缺失，请到存续管理生成"} />
-      <D label="Record Date" value={recordDate || "—"} /><D label="持有人快照" value={snapshot?.id || "缺失，请先固定"} />
+    <div className="detail-grid"><D label="固定付息计划" value={schedule?.id || "缺失，请在本项目生成计划"} />
+      <D label="Record Date" value={recordDate || "—"} /><D label="持有人快照" value={snapshot?.id || "待准备，使用下方流程"} />
       <D label="当前业务日期" value={state.sandboxClock || "未设置"} /></div>
     {kind === "interest" && event && <p className="body-copy">授权上限参考（不是实际应付）：{schedule?.principal.toLocaleString()} USDT × {schedule?.annualRate}% × {event.days} 天 ÷ 365；{event.accrualFrom} 至 {event.accrualTo}。实际应付按下方冻结的有效登记名义本金快照计算；到期后不生成正常利息。</p>}
     <label className="field"><span>本批支付安排 *</span><select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as "push" | "claim")}><option value="push">直接支付</option><option value="claim">投资者领取</option></select><small>确认批次后锁定；领取须核验备付及原持有人资格。债权本金仍按固定计划与快照核对。</small></label>
+    {!snapshot&&recordDate&&<Button variant="secondary" disabled={state.sandboxClock<recordDate} onClick={()=>setState(current=>{if(current.sandboxClock<recordDate){queueMicrotask(()=>toast('登记日尚未到达'));return current;}const result=createHolderSnapshot(current,offeringId,recordDate,new Date().toISOString());queueMicrotask(()=>toast(result.error||'登记日权益名册已准备'));return result.state;})}>准备登记日权益名册并试算</Button>}
+    {state.distributions.filter(b=>kind==='interest'?b.interestEventId===event?.id:b.offeringId===offeringId&&b.eventType==='债权本金').map(b=><Button key={b.id} variant="secondary" onClick={()=>onCreated?.(b.id)}>继续原批次 {b.id}</Button>)}
     <div className="target"><span>{kind === "interest" ? "本期应付利息" : "到期应偿本金"}</span><strong>{formatU6(preview.reduce((sum, line) => sum + Math.round(line.amount * 1e6), 0) / 1e6)}</strong></div>
     {previewError && <div role="alert" className="banner warning">{previewError}</div>}
     <h3>固定快照分配预览</h3>{preview.map(line => <div className="split-row" key={line.holderId}><span>{state.investors.find(row => row.id === line.investorId)?.name || line.investorId}<small>{line.basis.toLocaleString()} USDT 名义本金</small></span><b>{formatU6(line.amount)}</b></div>)}

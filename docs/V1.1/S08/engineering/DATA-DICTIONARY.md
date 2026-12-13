@@ -1,5 +1,15 @@
 # V1.1 字段字典
 
+## 2026-12-13 人工验收第一轮字段实施
+
+- Asset.details.monthlyRentAmount：合同月均租金，选填；netRentAmount：整个物业的参考月净租金，Ready必填且0有效，不直接用于实际分配；netRentPeriod：必填YYYY-MM参考月份，旧netRentCheckedAt仅保留历史读取，不在新表单录入。
+- Asset.details.frequency：租金收取周期（按月/按季度/按半年/按年），与Instrument.terms.frequency独立，不自动覆盖后者。Asset.images至少一张有效图才可Ready或用于新发行；新上传实际解码，多图顺序及首图封面保留。
+- Offering复核：Draft读取拟引用版本，版本缺失明确阻断、不静默换新；确认后读取固定确认/发布快照。责任声明绑定确认资料指纹，资料变化即失效。
+- rwa-v11-issuer-sites：本地受控公开网站映射，schemaVersion=1、issuerId（企业登记标识）、slug、name、logo（图片dataURL）、publications（已发布公开DTO+当前phase/paused/effectiveEnd/capacity/businessDate）、issues。不包含用户账户、投资者身份及内部账本，不构成生产租户隔离方案。
+- 已保存slug可为固定发布身份提供当前网站别名，不改写原发布快照；旧文字Logo只作缺图兼容，不冒充已上传图片。正式域名与生产存储另行交接。
+
+见[本轮报告](../../FRONTEND-REMEDIATION/ISSUER-FINAL-MANUAL-ROUND1-FIX-REPORT.md)，历史定义及冻结原文保留。
+
 ## 2026-12-13 Issuer 投后字段补充（当前实现）
 
 | 字段 / 投影 | 定义与约束 |

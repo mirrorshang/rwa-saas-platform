@@ -1,0 +1,16 @@
+vite v6.4.6 building for production...
+
+(!) outDir C:\Users\82623\.codex\worktrees\v11-issuer-post-investment-remediation\rwa-saas-platform\apps\issuer\.candidate-cache\investor-build is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+✓ 63 modules transformed.
+rendering chunks...
+computing gzip size...
+../issuer/.candidate-cache/investor-build/index.html                                0.48 kB │ gzip:   0.33 kB
+../issuer/.candidate-cache/investor-build/assets/dev01r-debt-CYHY1vIg.png       2,142.41 kB
+../issuer/.candidate-cache/investor-build/assets/dev01r-hero-CN80V8tP.png       2,260.81 kB
+../issuer/.candidate-cache/investor-build/assets/dev01r-residence-C9zKoTgL.png  3,575.82 kB
+../issuer/.candidate-cache/investor-build/assets/index-DVjkW96_.css                29.81 kB │ gzip:   6.48 kB
+../issuer/.candidate-cache/investor-build/assets/index-zQ8vcUp3.js                435.32 kB │ gzip: 125.36 kB
+✓ built in 1.43s

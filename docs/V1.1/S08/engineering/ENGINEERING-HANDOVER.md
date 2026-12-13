@@ -1,5 +1,15 @@
 # 工程师总交接指南
 
+## 2026-12-13 人工验收第一轮交接
+
+本轮只按最新台账第一至第三组实施，保留fc90f0dd及其6个负责人文档提交。三模块代码提交d48db118、192a4169、cfbbfbd6；详见[本轮报告](../../FRONTEND-REMEDIATION/ISSUER-FINAL-MANUAL-ROUND1-FIX-REPORT.md)。
+
+residentialReference与既有金额读取共用新Ready/发行二次检查；imageUpload实际解码；offeringReview固定来源版本，OfferingReviewDetails不扩大文件权限；声明随readinessFingerprint失效。旧界面测试输入更新至新字段并加入必要图片，原业务断言保留。
+
+start-post-investment-candidate同时启动Issuer5195与V内部5196（base/investor-app），5195将/v和/investor-app代理到现有V应用。共享仅rwa-v11-issuer-sites受控公开注册表；不是新API、服务器数据持久化或生产隔离方案。生产域名/DNS、租户唯一前缀全局校验与权限须后端工程实现。浏览器存储按origin隔离，本地测试入口须从同一5195站点打开；不要只复制一个缺少配置的跨端口URL。
+
+V仅改品牌/公开站点读取、项目图片及状态展示；老股固定企业钱包口径通过仅限savedIssuerSite的读取选项承接，保留其他渠道原行为和测试。无M/Website业务重构，无资金/Token/收益/报表回改。235/235 Issuer及V相关24项、两端类型/构建通过；浏览器真实验证和剩余限制见报告。停止后等待人工复测。
+
 ## 2026-12-13 Issuer PI-01～04 累计候选交接
 
 当前实现只涉及Issuer前端、Mock和文档；以[批准规格](../../../PRODUCT/V1.1-ISSUER-POST-INVESTMENT-UI-READY-PRD.md)及[最终交付报告](../../FRONTEND-REMEDIATION/ISSUER-POST-INVESTMENT-FINAL-DELIVERY-REPORT.md)为入口，历史报告保留。

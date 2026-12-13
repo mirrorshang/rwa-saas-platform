@@ -12,6 +12,9 @@ const {chromium}=await import(process.env.ISSUER_PLAYWRIGHT_MODULE||'file:///C:/
 const browser=await chromium.launch({headless:true,executablePath:process.env.ISSUER_CHROMIUM_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const results=[],consoleErrors=[];
 let siteUrl;
+const html=await (await fetch('http://127.0.0.1:5195/issuer')).text();
+const sha=html.match(/name="issuer-candidate-sha" content="([a-f0-9]+)"/)?.[1];
+if(process.env.ISSUER_EXPECTED_SHA)assert.equal(sha,process.env.ISSUER_EXPECTED_SHA);
 const click=(p,name)=>p.getByRole('button',{name,exact:true}).click();
 const body=p=>p.locator('body').innerText();
 function fixture(){
@@ -149,7 +152,7 @@ try{
  });
  await run('CONSOLE',async()=>assert.deepEqual(consoleErrors,[]));
 }finally{
- await fs.writeFile(path.join(output,'results.json'),JSON.stringify({at:new Date().toISOString(),origin:'http://127.0.0.1:5195/',siteUrl,results,consoleErrors,scope:'independent browser contexts; controlled standard fixture analogue; user storage untouched'},null,2));
+ await fs.writeFile(path.join(output,'results.json'),JSON.stringify({at:new Date().toISOString(),sha,origin:'http://127.0.0.1:5195/',siteUrl,results,consoleErrors,scope:'independent browser contexts; controlled standard fixture analogue; user storage untouched'},null,2));
  await browser.close();
 }
 if(results.some(r=>r.status==='FAIL'))process.exitCode=1;

@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+.offering-declaration { display:flex; align-items:flex-start; gap:10px; line-height:1.6; padding:16px 0; cursor:pointer; }
+.offering-declaration input[type="checkbox"] { flex:0 0 18px; width:18px; height:18px; margin:4px 0 0; }
+.offering-declaration span { flex:1; }
+.condition-summary { display:block; }
+.condition-summary > div { margin-top:12px; padding-top:10px; border-top:1px solid #e5cfab; }
+.condition-summary ul { padding-left:20px; margin:8px 0; }
+.review-image-overlay { position:fixed; inset:0; z-index:120; padding:28px; background:#12202bea; display:flex; flex-direction:column; align-items:center; gap:16px; }
+.review-image-overlay img { max-width:100%; max-height:calc(100vh - 110px); object-fit:contain; }
+
 @theme {
   --font-sans:
     "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Inter, "SF Pro Text", system-ui, sans-serif;

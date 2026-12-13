@@ -11,7 +11,8 @@ export function OfferingLifecycleActions({state,offering:o,setState,toast,go}:{s
   const phase=effectiveOfferingPhase(o),paused=offeringIsPaused(o),task=state.issuanceTasks.find(t=>t.offeringId===o.id);
   const issues=phase==='Settling'?offeringCompletionIssues(state,o.id):[];
   const run=()=>{if(!action)return;const input={reason,actor:'当前Sandbox企业管理员',at:`${state.sandboxClock}T12:00:00+08:00`,end};setState(s=>{const r=transitionOffering(s,o.id,action,input);queueMicrotask(()=>{toast(r.error||'本期操作已记录，原业务与快照保留');if(!r.error){setAction(undefined);setReason('');}});return r.state;});};
-  return <section className="section lifecycle-actions"><h3>本期生命周期</h3><p><strong>{offeringPhaseLabels[phase]}</strong> · {o.withdrawnAt?'已安全撤回，保留历史':'仅表示本期发行进度，不代表底层资产履约结束'}</p>
+  if(phase==='Draft')return null;
+  return <section className="section lifecycle-actions"><h3>发行进度与操作</h3><p><strong>{offeringPhaseLabels[phase]}</strong> · {o.withdrawnAt?'已安全撤回，保留历史':'仅表示本期发行进度，不代表底层资产履约结束'}</p>
     {o.effectiveEnd&&<p>当前有效截止：{o.effectiveEnd}（UTC+8）；原确认截止：{o.end}</p>}
     {o.pause&&<p role="status">{paused?'已暂停':'暂停已解除'} · 来源：{o.pause.source==='system'?'系统风险控制':'企业操作'} · {o.pause.reason} · {issuerDate(o.pause.at)}{o.pause.resolvedAt&&`；恢复于${issuerDate(o.pause.resolvedAt)}`}</p>}
     {phase==='Confirmed'&&task&&<><p>原任务 {task.id} · {task.status==='Unknown'?'结果待核实':task.status} · 尝试 {task.attempts||1}</p>{task.status==='失败'&&<button className="btn secondary" onClick={()=>setState(s=>{const r=retryFailedSandboxIssuance(s,o.id,new Date().toISOString());queueMicrotask(()=>toast(r.error||'已重试原发行任务'));return r.state;})}>重试原发行任务</button>}{task.status==='Unknown'&&<button className="btn secondary" onClick={()=>setState(s=>{const r=resolveSandboxIssuance(s,o.id,'unknown',new Date().toISOString());queueMicrotask(()=>toast(r.error||'已查询原任务，结果仍待核实；未创建新任务'));return r.state;})}>查询原发行任务</button>}</>}

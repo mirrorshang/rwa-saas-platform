@@ -39,6 +39,17 @@ try{
    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
    const field=page.locator('.offering-review-fields > div').first();
    assert.ok((await field.locator('dd').boundingBox()).y>(await field.locator('dt').boundingBox()).y);
+   const typography=await page.evaluate(()=>{
+    const style=selector=>{const s=getComputedStyle(document.querySelector(selector));return {size:s.fontSize,family:s.fontFamily};};
+    return {label:style('.offering-review-fields dt'),value:style('.offering-review-fields dd'),standardLabel:style('.detail-grid small'),standardValue:style('.detail-grid b'),title:style('.offering-association-content h4'),action:style('.offering-reference-action'),standardAction:style('.offering-public-entry .btn')};
+   });
+   assert.deepEqual(typography.label,typography.standardLabel);
+   assert.deepEqual(typography.value,typography.standardValue);
+   assert.deepEqual(typography.title,typography.standardValue);
+   assert.deepEqual(typography.action,typography.standardAction);
+   const buttons=await page.locator('.offering-reference-action').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().bottom));
+   assert.ok(Math.abs(buttons[0]-buttons[1])<1,'summary actions align along the same baseline');
+   assert.ok((await page.locator('.offering-cover').boundingBox()).height<=80,'cover stays a compact thumbnail');
    await page.screenshot({path:path.join(output,'summary-'+width+'.png')});
   }
  });

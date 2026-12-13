@@ -6482,24 +6482,29 @@ td small {
 .pi-report-section summary { color:#2856c7; cursor:pointer; }
 
 /* Offering review: summaries on the page, complete versioned records on demand. */
-.offering-review-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 24px; margin:18px 0; }
+.offering-review-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px 0; }
 .offering-review-fields > div { min-width:0; }
-.offering-review-fields dt { color:#68788d; font-size:12px; line-height:1.5; margin-bottom:5px; }
-.offering-review-fields dd { margin:0; color:#1e3045; font-size:14px; font-weight:500; line-height:1.65; overflow-wrap:anywhere; }
+.offering-review-fields dt { color:var(--muted); font-size:10px; line-height:1.5; margin-bottom:4px; }
+.offering-review-fields dd { margin:0; color:var(--ink); font-size:12px; font-weight:600; line-height:1.6; overflow-wrap:anywhere; }
 .offering-associations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-.offering-association-card { min-width:0; border:1px solid #dfe5ee; border-radius:8px; overflow:hidden; }
-.offering-association-content { padding:18px; }
-.offering-association-content h4,.offering-wallet-summary h4 { font-size:15px; font-weight:600; margin:0 0 6px; }
-.offering-reference-meta { color:#718096; font-size:12px; margin-bottom:12px; }
-.offering-association-content > p:not(.offering-reference-meta) { font-size:13px; color:#526173; }
-.offering-association-content .offering-review-fields { grid-template-columns:1fr; gap:12px; margin:14px 0; }
-.offering-cover { width:100%; position:relative; display:block; background:#f2f5f7; padding:0; }
-.offering-cover img { width:100%; height:160px; object-fit:cover; }
-.offering-cover span { position:absolute; right:10px; bottom:10px; background:#ffffffed; padding:4px 8px; border-radius:4px; font-size:12px; }
-.offering-wallet-summary { grid-column:1/-1; padding:18px; border:1px solid #dfe5ee; border-radius:8px; }
+.offering-association-card { min-width:0; display:flex; border:1px solid var(--line); border-radius:8px; }
+.offering-association-content { flex:1; min-width:0; display:flex; flex-direction:column; padding:16px; }
+.offering-association-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; min-height:76px; }
+.offering-association-heading > div { min-width:0; }
+.offering-association-content h4,.offering-wallet-summary h4 { color:var(--ink); font-size:12px; font-weight:600; line-height:1.6; margin:0 0 4px; overflow-wrap:anywhere; }
+.offering-reference-meta { color:var(--muted); font-size:10px; line-height:1.5; margin:0; }
+.offering-reference-location { color:var(--muted); font-size:11px; line-height:1.6; margin-top:8px; }
+.offering-association-content .offering-review-fields { gap:16px; margin:16px 0 20px; }
+.offering-rights-summary .offering-review-fields > div:last-child { grid-column:1/-1; }
+.offering-reference-action { align-self:flex-start; max-width:100%; margin-top:auto; text-align:left; }
+.offering-cover { flex:0 0 104px; width:104px; height:76px; position:relative; display:block; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#f2f5f7; padding:0; }
+.offering-cover img { width:100%; height:100%; object-fit:cover; }
+.offering-cover span { position:absolute; right:4px; bottom:4px; background:#ffffffed; color:var(--ink); padding:2px 5px; border-radius:3px; font-size:10px; line-height:1.5; }
+.offering-cover:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+.offering-wallet-summary { grid-column:1/-1; padding:16px; border:1px solid var(--line); border-radius:8px; }
 .offering-public-entry { display:flex; align-items:center; justify-content:space-between; gap:20px; }
-.offering-public-entry p { font-size:14px; line-height:1.6; margin-bottom:6px; }
-.offering-public-entry small { font-size:12px; color:#718096; }
+.offering-public-entry p { color:var(--ink); font-size:11px; line-height:1.6; margin-bottom:4px; }
+.offering-public-entry small { font-size:10px; color:var(--muted); }
 .offering-public-entry .btn { flex-shrink:0; }
 .offering-check-count { display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; margin:0 0 16px; }
 .offering-check-count strong { font-size:15px; color:#20334c; }

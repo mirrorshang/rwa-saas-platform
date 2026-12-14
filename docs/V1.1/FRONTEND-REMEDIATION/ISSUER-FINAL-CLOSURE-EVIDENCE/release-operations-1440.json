@@ -1,0 +1,35 @@
+{
+  "name": "operations",
+  "path": "/revenue?tab=项目运营&closureDemo=normal",
+  "width": 1440,
+  "shape": {
+    "scroll": 1430,
+    "width": 1430
+  },
+  "headings": [
+    "  - heading \"项目运营\" [level=1]",
+    "    - heading \"南岸公馆 · 第 1 期\" [level=3]",
+    "    - heading \"澄光企业借款 · 第 1 期\" [level=3]",
+    "    - heading \"青禾公寓 · 第 1 期\" [level=3]",
+    "    - heading \"云杉住宅 · 第 1 期\" [level=3]",
+    "    - heading \"湖畔住宅 · 第 1 期\" [level=3]",
+    "    - heading \"澄光住宅 · 第 1 期\" [level=3]",
+    "    - heading \"澄光住宅 · 第 2 期\" [level=3]",
+    "    - heading \"云栖公寓 · 第 1 期\" [level=3]",
+    "    - heading \"星河住宅 · 第 1 期\" [level=3]",
+    "    - heading \"流动资金借款 · 第 1 期\" [level=3]",
+    "    - heading \"出租住宅 · 第 1 期\" [level=3]",
+    "    - heading \"出租住宅 · 第 2 期\" [level=3]",
+    "    - heading \"出租住宅 · 第 3 期\" [level=3]",
+    "    - heading \"澄光企业普通股 · 第 1 期\" [level=3]",
+    "    - heading \"晨曦公寓 · 第 1 期\" [level=3]",
+    "    - heading \"海棠公寓 · 第 1 期\" [level=3]",
+    "    - heading \"澄湾社区 · 第 1 期\" [level=3]",
+    "    - heading \"新月住宅 · 第 1 期\" [level=3]",
+    "    - heading \"运营期借款 · 第 1 期\" [level=3]",
+    "    - heading \"澄光企业普通股 · 第 2 期\" [level=3]",
+    "    - heading \"澄光企业普通股 · 第 1 期\" [level=3]",
+    "    - heading \"运营期住宅 · 第 1 期\" [level=3]"
+  ],
+  "at": "2026-12-14T06:49:48.014Z"
+}

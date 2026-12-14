@@ -1,0 +1,22 @@
+{
+  "name": "reports",
+  "path": "/reports?tab=业务报表&closureDemo=normal",
+  "width": 1280,
+  "shape": {
+    "scroll": 1270,
+    "width": 1270
+  },
+  "headings": [
+    "  - heading \"业务报表\" [level=1]",
+    "  - heading \"资产与发行\" [level=2]",
+    "  - heading \"资产类别分布\" [level=3]",
+    "  - heading \"发行目标与累计到账\" [level=3]",
+    "  - heading \"认购与资金\" [level=2]",
+    "  - heading \"实际资金发生趋势\" [level=3]",
+    "  - heading \"同一订单队列转化\" [level=3]",
+    "  - heading \"Token与持有人\" [level=2]",
+    "  - heading \"投后履约与收益\" [level=2]",
+    "  - heading \"收益类型与实际支付\" [level=3]"
+  ],
+  "at": "2026-12-14T06:49:42.138Z"
+}

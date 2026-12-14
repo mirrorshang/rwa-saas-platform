@@ -1,0 +1,6 @@
+{
+  "name": "postinvestment-original-recheck",
+  "detail": "PASS：配额降级后原piScenario正常场景及刷新可访问，原14期次和原20000USDT示例保持；旧持久化原文不覆盖，当前修改会话保存。最初配额失败截图保留",
+  "url": "http://127.0.0.1:5195/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&piScenario=normal&search=PFO-&scope=%E5%BD%93%E5%89%8D%E8%BF%90%E8%90%A5&view=projects&taskFilter=%E5%85%A8%E9%83%A8%E5%BE%85%E5%8A%9E",
+  "at": "2026-12-14T06:56:11.014Z"
+}

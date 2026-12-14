@@ -1,0 +1,14 @@
+[
+  {
+    "name": "发行创建表单刷新",
+    "detail": "刷新仍为创建发行方案，record=offering-create，未落到其他对象",
+    "url": "http://127.0.0.1:5200/assets?tab=%E5%8F%91%E8%A1%8C%E7%AE%A1%E7%90%86&record=offering-create&closureDemo=normal",
+    "at": "2026-12-14T06:11:14.709Z"
+  },
+  {
+    "name": "项目运营-运营概览",
+    "detail": "200/400 Token、到账22000/44000USDT，与持有人名册两人一致，单位及事件时间清晰",
+    "url": "http://127.0.0.1:5200/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=overview&closureDemo=normal",
+    "at": "2026-12-14T06:11:37.089Z"
+  }
+]

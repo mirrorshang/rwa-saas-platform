@@ -1,0 +1,6 @@
+{
+  "name": "wallet-recheck",
+  "detail": "标题去内部前缀、交易按实际时间倒序，完整Hash/Log/地址按需展开；余额千分位；测试Gas与真实边界清楚",
+  "url": "http://127.0.0.1:5200/company?record=wallet-detail&id=SBW-MPC&tab=%E9%92%B1%E5%8C%85%E7%AE%A1%E7%90%86&closureDemo=normal",
+  "at": "2026-12-14T06:29:57.208Z"
+}

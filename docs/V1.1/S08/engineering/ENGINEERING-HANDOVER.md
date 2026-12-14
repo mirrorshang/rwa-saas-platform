@@ -1,5 +1,21 @@
 # 工程师总交接指南
 
+> 最终演示存储补充：切换原投后专项时清理的仅为本轮closure命名空间（私有预置与公开投影均可重建），原账号及原pi专项持久化原文保留。原pi数据写入遇QuotaExceededError时，当前修改降级保存到同一pi前缀的sessionStorage，读取优先本会话，退出浏览器后重新读取原持久化；不删除或覆盖原文，不把存储失败算成功。若会话也不足则仍进入原保护页。完整场景切换会恢复对应预置，勿把演示会话当长期数据保存。
+
+## 2026-12-14 最终产品收口工程接续
+
+基线91ba8d9972f7baad1f8290882630e958831a7787，开发独立分支codex/v11-final-product-closure，最终正常快进推送PR55累计分支，禁止force/main合并/改PR53或PR54。最终源码SHA、CI与运行对齐以[最终报告](../../FRONTEND-REMEDIATION/ISSUER-V1.1-FINAL-PRODUCT-CLOSURE-REPORT.md)实际回执为准。
+
+新只读issuerAnalytics复用reportProjection/fundsSummary/fulfillmentTasks/tokenContractInventory，页面和analyticsCsvRows共用结果。fundsSummary按快照钱包筛选；receiptView与订单汇总针对本payment，事件键保留chain/hash/log；退款按原payment。不得替换为UI累计或新增业务账本。
+
+issuerStatus按域显示且不改枚举；issuerPresentation统一UTC+8、原精度、csvText BOM与公式防护；issuerNavigation/useRouteFilter提供详情归属、表单深链和查询保留。finalProduct.css只覆盖最终展示。完整演示finalProductDemo复用原模型，独立前缀v6；仅公开issuer-sites投影跨到V，issuerPublicScope在显式参数下禁止回退原存储。
+
+后端接口仍须提供租户权限、稳定业务对象/事件ID、chain/hash/log/最终性、原任务幂等、固定版本与钱包、各类实际事件时间及精度、当前余额asOf、批次逐人应付/可信备付/开放资格/最终支付。图表不补造缺失历史；返回未知值并标口径。部署只允许本地前端候选，不推断生产服务可用。
+
+最终验证命令：Issuer node --test src/*.test.mjs，tsc --noEmit -p tsconfig.json，vite build；V/M受影响postInvestment/postInvestmentSafety/publishedDisclosure/issuerSites/issuerPublicScope测试、tsc及build。新测试已纳入默认测试命令，实际结果以证据日志及GitHub CI为准。真实KYC/KYB、法定权益登记、生产合约部署、RPC/Signer、真实链上监听、生产USDT支付、生产Claim、实际共享合约资金隔离、后台调度、真实通知及尚未建设的下架审批闭环均为 **NOT VERIFIED**。
+
+---
+
 ## 2026-12-14 V11-073／074／075 集成现行说明
 
 本节记录 2026-12-14 总控明确授权的 V11-073／074／075 集成，优先于下文对应专项“待实施／待复测／待授权”及旧三合约分区描述；历史原文、第一次 Token 人工验收未通过及原证据保留。产品负责人对两个原候选的结论为“暂定人工验收通过”，不等同于生产验证或所有历史组合通过。原候选：V11-073 源码 `0e3b54a1a20a3b2f1c0262fa43b0d67056d8c750`、文档 HEAD `9db309e1282bd81eb5d12c2cd5396acb880f4cc2`；V11-074／075 源码 `18df43cbcefcef745c19922c23d2c9aa6a217eea`、文档 HEAD `7217add1d6c3e2b5a208f77f8cc384f934e37cd6`。

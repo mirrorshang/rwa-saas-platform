@@ -1,0 +1,6 @@
+{
+  "name": "login-new-account",
+  "detail": "保留原账户；reserved example.test独立新企业测试邮箱验证码登录成功；空邮箱拒绝；原账户没有重置",
+  "url": "http://127.0.0.1:5200/issuer",
+  "at": "2026-12-14T06:39:25.103Z"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "holder-detail",
+  "detail": "法律权益与Token分开，历史快照和本金收益边界保留；原历史状态文字需统一显示而不改原记录",
+  "url": "http://127.0.0.1:5200/revenue?record=holder-detail&id=HOL-3014&closureDemo=normal",
+  "at": "2026-12-14T06:31:06.810Z"
+}

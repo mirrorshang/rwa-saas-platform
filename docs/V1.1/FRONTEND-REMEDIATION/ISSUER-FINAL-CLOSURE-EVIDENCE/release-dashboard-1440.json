@@ -1,0 +1,19 @@
+{
+  "name": "dashboard",
+  "path": "/issuer?closureDemo=normal",
+  "width": 1440,
+  "shape": {
+    "scroll": 1430,
+    "width": 1430
+  },
+  "headings": [
+    "  - heading \"澄光资产科技有限公司\" [level=1]",
+    "  - heading \"当前履约待办\" [level=2]",
+    "  - heading \"近期实际资金\" [level=2]",
+    "  - heading \"常用入口\" [level=2]",
+    "  - heading \"重点发行与运营项目\" [level=2]",
+    "  - heading \"业务提醒\" [level=2]",
+    "  - heading \"最近业务动态\" [level=2]"
+  ],
+  "at": "2026-12-14T06:49:27.125Z"
+}

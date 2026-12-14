@@ -1,0 +1,6 @@
+{
+  "name": "dashboard-empty",
+  "detail": "项目/到账/持有人/待办均0；无发行、无动态提供明确空态，无虚构增长",
+  "url": "http://127.0.0.1:5200/issuer?closureDemo=empty",
+  "at": "2026-12-14T06:23:38.890Z"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "wallet-validation",
+  "detail": "钱包详情保留网络/USDT/原认购到账与独立外部转入；空目标与数量的转出预览被拒绝；解绑门禁禁用",
+  "url": "http://127.0.0.1:5200/company?record=wallet-detail&id=SBW-MPC&tab=%E9%92%B1%E5%8C%85%E7%AE%A1%E7%90%86&closureDemo=normal",
+  "at": "2026-12-14T06:24:37.690Z"
+}

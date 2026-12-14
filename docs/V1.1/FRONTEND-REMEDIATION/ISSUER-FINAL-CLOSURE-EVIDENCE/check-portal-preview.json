@@ -1,0 +1,6 @@
+{
+  "name": "portal-preview",
+  "detail": "配置保存及打开实际V端通过；项目详情保留closureDemo且使用同企业公开投影。发现首页链接丢场景、企业链接重复问号，待修复复验",
+  "url": "http://127.0.0.1:5200/portal?closureDemo=normal",
+  "at": "2026-12-14T06:21:50.305Z"
+}

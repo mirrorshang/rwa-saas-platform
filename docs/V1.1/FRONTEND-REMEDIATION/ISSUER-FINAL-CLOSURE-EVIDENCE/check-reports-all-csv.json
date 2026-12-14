@@ -1,0 +1,6 @@
+{
+  "name": "reports-all-csv",
+  "detail": "实际点击导出，浏览器download事件成功并取得文件路径；累计到账299700、当前托管9000、独立Token表、本金收益分开。待文件内容核对",
+  "url": "http://127.0.0.1:5200/reports?tab=%E4%B8%9A%E5%8A%A1%E6%8A%A5%E8%A1%A8&closureDemo=normal",
+  "at": "2026-12-14T06:22:54.531Z"
+}

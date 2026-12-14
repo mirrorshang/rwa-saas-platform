@@ -1,0 +1,6 @@
+{
+  "name": "postinvestment-original-entry",
+  "detail": "FAIL首次复验：原piScenario页面触发localStorage配额保护（QuotaExceededError）；未声称通过，原记录保留。待释放仅本任务公开预览缓存并复验",
+  "url": "http://127.0.0.1:5195/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&piScenario=normal&search=PFO-&scope=%E5%BD%93%E5%89%8D%E8%BF%90%E8%90%A5&view=projects&taskFilter=%E5%85%A8%E9%83%A8%E5%BE%85%E5%8A%9E",
+  "at": "2026-12-14T06:53:19.841Z"
+}

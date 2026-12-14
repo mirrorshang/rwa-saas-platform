@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-14T01:43:15.865Z",
+  "sha": "f3e1fc155ce02e8192b848d5058014e4dbf8a790",
+  "cases": [
+    {
+      "id": "summary-and-two-widths",
+      "status": "PASS"
+    },
+    {
+      "id": "versioned-drawers-public-permission",
+      "status": "PASS"
+    },
+    {
+      "id": "capital-blockers-specific-actions",
+      "status": "PASS"
+    },
+    {
+      "id": "single-checklist-correct-return-and-declaration",
+      "status": "PASS"
+    },
+    {
+      "id": "console",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "scope": "fresh isolated browser, controlled fixture; user storage not accessed"
+}

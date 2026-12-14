@@ -1,5 +1,13 @@
 # 工程师总交接指南
 
+## 2026-12-14 V11-073 Token 专项交接
+
+源码 ac4baa234eb7f50b30dde689a0e12f3c7d8adead，继续原分支 codex/v11-issuer-post-investment-remediation / Draft PR55；已修复待产品负责人复测，不合并。三类合约及交易页面依据[最终统一优化PRD §2～8](../../../PRODUCT/V1.1-ISSUER-FINAL-OPTIMIZATION-PRD.md)，其他全局优化及V11-074未实施。
+
+tokenManagementQuery.ts 为只读查询：复用 tokenRecordView / receiptView / refundView / canonicalFundPayments / instrumentCapacityView；可选 tokenQueryEvidence 仅企业范围内稳定身份、兼容版本及source-linked链上观察，无金额/余额。没有生产适配器；现有缺身份期次独立待核实，原分配无Hash回执保留业务记录。fixture仅被测试脚本调用，不向真实用户状态自动注入。新工程师须落实三类真实网络/地址/版本、每期Mint额度与全局上限、真实原子回滚、退款、批次隔离/冻结权益/防重、监听最终性/重组及租户授权，不能将Sandbox地址或界面状态当可信外部依据。
+
+Issuer全量248、类型与构建及Token/保护浏览器通过；末次无效旧Token ID补修已定向复验和类型检查。构建大chunk提示保留。自动化不能代替本金新批次完整支付、股息全部边缘组合及生产服务验证，原V11-047未关闭。保护函数与基线一致；未修改原资金/Token证据实现或其他模块源码。候选5195/5196原服务继续使用，不重置负责人Sandbox。[交付、命令、证据及缺源清单](../../FRONTEND-REMEDIATION/ISSUER-TOKEN-MANAGEMENT-FINAL-OPTIMIZATION-DELIVERY.md)。
+
 ## 2026-12-14 第二轮项目中心化已实施（待负责人复测）
 
 源码191b614b11ab037891b68a17e9060d40095dd9c2。新增projectCentered只读投影及三个局部订单/资金/分配组件；复用IssuerLifecycleViews、原OfferingLifecycleActions和RentForms/本息/股息函数，不新增数据库、项目实体、支付或审批。原资产/权益/发行创建、KYB/钱包/门户/股本更新函数与第一轮源码一致。

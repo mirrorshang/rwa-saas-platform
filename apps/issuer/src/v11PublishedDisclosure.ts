@@ -49,7 +49,7 @@ export interface PublishedOfferingDisclosure {
 const termKeys: Record<string, [string, string][]> = {
   "股权": [["shareIssuer", "股份发行主体"], ["shareClass", "股份类别"], ["shareCount", "股份数量"], ["votingRights", "表决权"], ["dividendRights", "股息安排"], ["informationRights", "知情权"], ["preemptiveRights", "优先认购权"], ["lockTerms", "锁定期"], ["liquidationRights", "清算安排"], ["exitArrangement", "退出与锁定"], ["termArrangement", "权益期限"]],
   "债权": [["principal", "投资者名义本金"], ["debtor", "债务人"], ["interestMethod", "计息规则"], ["frequency", "付息周期"], ["repayment", "本金偿还"], ["maturityDate", "权益到期日"]],
-  "收益参与权": [["revenueSource", "收益来源"], ["distributableBasis", "可分配收益口径"], ["participationRate", "参与比例"], ["frequency", "分配周期"], ["expiryArrangement", "退出安排"]],
+  "收益参与权": [["revenueSource", "收益来源"], ["distributableBasis", "可分配收益口径"], ["participationRate", "参与比例"], ["frequency", "分配周期"], ["expiryArrangement", "退出安排"],["firstPeriodFrom","首个收益期间开始"],["firstPeriodTo","首个收益期间结束"],["firstPaymentDate","首次租金收益发放日期"],["paymentDateRule","后续发放规则"],["paymentDay","合同固定发放日"],["recordDateRule","权益登记日规则"],["allowFinalSettlement","到期后最后结算安排"]],
 };
 const termText = (value: unknown): string | null => typeof value === "string" && value.trim() ? value.trim() : typeof value === "number" && Number.isFinite(value) ? String(value) : null;
 

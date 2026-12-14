@@ -137,6 +137,8 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     assert.equal([...document.querySelectorAll("button")].some(item => normalized(item.textContent) === "完成资料检查"), false, "Ready 后不再显示资料检查");
     await clickButton("配置权益结构");
     await fillFields(residentialRightFields);
+    const rightStart=residentialRightFields.find(([label])=>label.includes("权益起始日"))?.[1]||"2026-12-01";
+    await fillFields([["首个收益期间开始",rightStart],["首个收益期间结束",rightStart.slice(0,7)+"-28"],["首次租金收益发放日期",rightStart.slice(0,4)+"-"+String(Number(rightStart.slice(5,7))+1).padStart(2,"0")+"-05"],["后续发放日期规则","固定日"],["合同固定发放日","5"],["权益登记日规则","收益期间最后一天"],["合同允许到期后最后一期结算","是"]]);
     await selectFiles("residential-right", 1);
     await setPublicPermission("权益文件公开权限");
     await confirmMappingAndSpv();

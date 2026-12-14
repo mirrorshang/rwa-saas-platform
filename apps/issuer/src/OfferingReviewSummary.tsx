@@ -1,3 +1,4 @@
+import {FulfillmentPreview} from './FulfillmentTermsFields';
 import {isPublished} from './projectCentered';
 import {useEffect,useRef,useState} from 'react';
 import type {AppState,Offering} from './data';
@@ -38,7 +39,7 @@ export function OfferingReviewSummary({state,offering:off,publicPreview=false}:P
    </div>
    <div className="offering-association-card offering-rights-summary"><div className="offering-association-content"><div className="offering-association-heading"><div><h4>{ins?.name||'权益引用待核对'}</h4><p className="offering-reference-meta">{ins?.type||'未记录'} · {off.instrumentVersion||'版本待核对'}</p></div></div>
     <Fields rows={[{label:'本期对应法律权益',value:qty===undefined?'映射待核实':qty.toLocaleString('en-US',{maximumFractionDigits:8})+' '+ins!.unit},{label:'每Token映射',value:ins?.terms?.tokenLegalMapping||'待核实'},{label:'权益期限',value:ins?.terms?.termArrangement==='无固定期限'?'无固定期限':(ins?.terms?.startDate||'待核实')+' 至 '+(ins?.terms?.maturityDate||'待核实')},{label:'分配 / 付息安排',value:ins?.terms?.frequency||ins?.terms?.dividendRights},{label:'退出 / 偿还安排',value:ins?.terms?.repayment||ins?.terms?.expiryArrangement||ins?.terms?.exitArrangement}]}/>
-    <button type="button" className="btn secondary offering-reference-action" onClick={()=>open('rights')}>查看本期引用的权益条款</button></div></div>
+    {ins&&<details><summary>固定履约日期及计划预览</summary><FulfillmentPreview instrument={ins}/></details>}<button type="button" className="btn secondary offering-reference-action" onClick={()=>open('rights')}>查看本期引用的权益条款</button></div></div>
    <div className="offering-wallet-summary"><h4>企业收款钱包</h4><Fields rows={[{label:'钱包类型',value:snapshot?.walletType||wallet?.type},{label:'网络 / 验证状态',value:snapshot?(snapshot.networkId===10?'OP Mainnet':'网络待核对')+' / '+(snapshot.walletStatus||'历史未记录'):wallet?.network+' / '+wallet?.status},{label:'固定收款地址',value:snapshot?.walletAddress||wallet?.address}]}/><p className="body-copy">{review.source}；完整资料按本期引用版本查看。</p></div>
   </div>}
   {panel&&<div className="offering-review-overlay">

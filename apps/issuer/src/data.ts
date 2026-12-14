@@ -341,6 +341,8 @@ export interface TokenRecord {
 }
 
 export interface Distribution {
+  /** Original local funding receipt and explicit per-batch Claim permissions; not production custody. */
+  claimProvision?: {source:"sandbox-original-batch";scope:string;fundedMicro:number;openedAt?:string;eligibleHolderIds:string[]};
   confirmedAt?: string;
   createdAt?: string;
   rentBasis?: { schema: 'property-net-v1'; assetId: string; sourceReportId: string; netMicro: number; ratioPercent: string; targetMicro: number };
@@ -388,6 +390,7 @@ export interface Distribution {
 }
 
 export interface RentReport {
+  noPayable?: {at:string;snapshotId:string;reason:string};
   amountBasis?: 'property-net-v1';
   assetId?: string;
   sourceReportId?: string;
@@ -495,6 +498,7 @@ export interface Activity {
 }
 
 export interface AppState {
+  fulfillmentReviews?: {key:string;at:string;outcome:"no-resolution"}[];
   /** Read-only contract identities and source-linked observations, not an asset or money ledger. */
   tokenQueryEvidence?: import("./tokenManagementQuery.ts").TokenQueryEvidence;
   /** Explicit local Sandbox transfer facts, never a production balance source. */

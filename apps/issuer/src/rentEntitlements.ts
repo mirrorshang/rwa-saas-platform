@@ -46,7 +46,7 @@ export function propertyRentSourceError(state:AppState,report:RentReport,batchId
     if(r.amountBasis!=='property-net-v1'||rentPeriod(r).from!==p.from||rentPeriod(r).to!==p.to||r.recordDate!==report.recordDate)return '同物业存在历史或重叠期间来源冲突，待核实';
     if((r.sourceReportId||r.id)!==(report.sourceReportId||report.id)||r.netU!==report.netU||r.sourceAmount!==report.sourceAmount||r.deductionsU!==report.deductionsU)return '同物业同期间必须引用同一物业收益来源';
   }
-  if(state.distributions.some(b=>b.id!==batchId&&b.eventType==='租金收益'&&b.offeringId===report.offeringId&&rentPeriod({period:b.period}).from<=p.to&&rentPeriod({period:b.period}).to>=p.from&&(b.status!=='已作废'||state.distributionPayments.some(p=>p.batchId===b.id&&['已支付','Unknown'].includes(p.status)))))return '相同权益及期间已有分配或未结清付款，不能重复分配';
+  if(state.distributions.some(b=>b.id!==batchId&&b.eventType==='租金收益'&&b.offeringId===report.offeringId&&rentPeriod(state.rentReports.find(r=>r.id===b.reportId)||{period:b.period}).from<=p.to&&rentPeriod(state.rentReports.find(r=>r.id===b.reportId)||{period:b.period}).to>=p.from&&(b.status!=='已作废'||state.distributionPayments.some(p=>p.batchId===b.id&&['已支付','Unknown'].includes(p.status)))))return '相同权益及期间已有分配或未结清付款，不能重复分配';
   try {
     let ratio=0;
     for(const r of [report,...related]){

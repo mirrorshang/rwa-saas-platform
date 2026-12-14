@@ -192,6 +192,10 @@ test('V order enters Issuer only through guarded investor, order, payment and ho
   assert.equal(jointClaimEvents({ ...claimState, distributions: claimState.distributions.map(row => ({ ...row, fundingStatus: '未备付' })) }).length, 0);
   claimState.distributions[0].gross = 10;
   assert.equal(jointClaimEvents(claimState).length, 1);
+  const pendingOpen=structuredClone(claimState),controlled=pendingOpen.distributions[0];controlled.claimProvision={source:'sandbox-original-batch',scope:controlled.id,fundedMicro:10000000,eligibleHolderIds:[]};
+  assert.equal(jointClaimEvents(pendingOpen).length,0,'足额备付但未开放不能发布投资者领取权限');
+  controlled.claimProvision.openedAt='2027-01-01T01:00:00Z';controlled.claimProvision.eligibleHolderIds=controlled.items.map(l=>l.holderId);assert.equal(jointClaimEvents(pendingOpen).length,1,'原合法开放后发布同一领取事件');
+  controlled.claimProvision.fundedMicro=5000000;assert.equal(jointClaimEvents(pendingOpen).length,0,'部分备付不能开放领取');
   publishJointState({ getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }, claimState);
   assert.equal(JSON.parse(values.get(JOINT_TEST_CLAIM_EVENTS))[0].publicationId, 'PUB');
   const source = jointClaimEvents(claimState)[0];

@@ -286,7 +286,8 @@ function currentJointClaimEvents(state: AppState) {
   return state.distributions.flatMap(batch => {
     if (batch.paymentMethod !== 'claim' || batch.fundingStatus !== '已备付' || !['已确认', '支付完成'].includes(batch.status)
       || !batch.holderSnapshotId || !batch.items?.length || !['租金收益', '债权利息', '债权本金', '股息分配'].includes(batch.eventType || '')
-      || !equityDividendClaimReady(batch, state.sandboxClock)) return [];
+      || !equityDividendClaimReady(batch, state.sandboxClock)
+      || (batch.claimProvision&&(!batch.claimProvision.openedAt||batch.claimProvision.scope!==batch.id||batch.claimProvision.source!=='sandbox-original-batch'||batch.claimProvision.fundedMicro<Math.round(batch.gross*1e6)))) return [];
     const snapshot = state.holderSnapshots.find(row => row.id === batch.holderSnapshotId && row.offeringId === batch.offeringId && row.recordDate === batch.recordDate);
     const publication = state.publications.find(row => row.offeringId === batch.offeringId);
     const slug = publication?.confirmedOffering?.issuer?.slug;

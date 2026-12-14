@@ -1,3 +1,4 @@
+import {publicIssuerRoute,issuerPublicScope} from './issuerPublicScope';
 import { demoHostEnabled, internalControlAllowed, testHostEnabled } from './testHost';
 import { TestWalletControls } from './TestWalletControls';
 import React, { useEffect, useState } from 'react';
@@ -35,9 +36,9 @@ const identityFor = (c: Channel): 'guest' | 'kyc' | 'ready' => {
   return scenario === 'ready' ? 'ready' : scenario === 'kyc-required' ? 'kyc' : 'guest';
 };
 const root = (c: Channel) => basePath(c);
-const url = (c: Channel, suffix = '') => root(c) + suffix;
+const url = (c: Channel, suffix = '') => publicIssuerRoute(root(c) + suffix,window.location.search);
 const assetUrl = (c: Channel, o: Offering) => url(c, '/opportunities/' + o.id);
-const companyUrl = (c: Channel, o: Offering) => url(c, '/issuers/' + o.issuerId) + '?from=' + encodeURIComponent(assetUrl(c, o));
+const companyUrl = (c: Channel, o: Offering) => url(c, '/issuers/' + o.issuerId + '?from=' + encodeURIComponent(assetUrl(c, o)));
 const brand = (c: Channel) => c.kind === 'm' ? 'RWA Invest' : savedIssuerSite?.slug===c.issuerSlug?savedIssuerSite.name:(issuers[c.issuerSlug as keyof typeof issuers]?.name || offerings.find(o => o.issuerSlug === c.issuerSlug)?.issuerName || '企业投资平台');
 const visual = (o: Offering) => o.category === '住宅物业' || o.id === 'residence-01' ? residenceImage : debtImage;
 const publicVersion = (value?: string) => value ? value.replace(/^Mock\s*(?:Asset|Rights|Offering)?\s*/i, '') : '待披露';
@@ -53,7 +54,7 @@ function Button({ href, children, secondary = false, disabled = false }: { href?
   return href && !disabled ? <a className={'button' + (secondary ? ' button-secondary' : '')} href={href}>{children}</a> : <button className={'button' + (secondary ? ' button-secondary' : '')} type="button" disabled={disabled}>{children}</button>;
 }
 function Header({ c }: { c: Channel }) {
-  return <header className="site-header"><div className="header-inner"><a className="brand" href={root(c)} aria-label={brand(c) + ' 首页'}>{c.kind === 'm' ? <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span> : savedIssuerSite?.logo ? <img className="issuer-site-logo" src={savedIssuerSite.logo} alt={brand(c)+' Logo'}/> : <span className="issuer-mark" aria-hidden="true">{brand(c).slice(0,1)}</span>}<strong>{brand(c)}</strong></a><nav aria-label="主导航"><a className={path === root(c) ? 'active' : ''} href={root(c)}>首页</a><a className={path.includes('/opportunities') ? 'active' : ''} href={url(c, '/opportunities')}>投资机会</a><a href={url(c, '/investments')}>我的投资</a></nav><div className="header-actions"><a href={url(c, '/support')}>帮助</a><a href={url(c, '/messages')}>消息</a><a className="login-link" href={url(c, '/account')}>{activeAccount(c) ? '我的账户' : '登录'}</a></div></div></header>;
+  return <header className="site-header"><div className="header-inner"><a className="brand" href={url(c)} aria-label={brand(c) + ' 首页'}>{c.kind === 'm' ? <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span> : savedIssuerSite?.logo ? <img className="issuer-site-logo" src={savedIssuerSite.logo} alt={brand(c)+' Logo'}/> : <span className="issuer-mark" aria-hidden="true">{brand(c).slice(0,1)}</span>}<strong>{brand(c)}</strong></a><nav aria-label="主导航"><a className={path === root(c) ? 'active' : ''} href={url(c)}>首页</a><a className={path.includes('/opportunities') ? 'active' : ''} href={url(c, '/opportunities')}>投资机会</a><a href={url(c, '/investments')}>我的投资</a></nav><div className="header-actions"><a href={url(c, '/support')}>帮助</a><a href={url(c, '/messages')}>消息</a><a className="login-link" href={url(c, '/account')}>{activeAccount(c) ? '我的账户' : '登录'}</a></div></div></header>;
 }
 function Footer({ c }: { c: Channel }) {
   return <footer className="footer"><div className="container footer-main"><div><strong>{brand(c)}</strong><p>真实世界资产项目信息</p></div><nav aria-label="页脚"><a href={url(c, '/disclosures')}>风险提示</a><a href={url(c, '/support')}>帮助中心</a><a href={url(c, '/terms')}>使用条款</a><a href={url(c, '/privacy')}>隐私政策</a></nav></div><p className="container footer-note">投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。</p></footer>;
@@ -85,7 +86,7 @@ function Empty({ c, title, detail, clear }: { c: Channel; title: string; detail:
   return <div className="empty"><h3>{title}</h3><p>{detail}</p>{clear ? <button type="button" className="button button-secondary" onClick={clear}>清空筛选</button> : <Button href={url(c,'/opportunities')} secondary>浏览投资机会</Button>}</div>;
 }
 function Breadcrumb({ c, tail, from }: { c: Channel; tail: string; from?: string }) {
-  return <div className="breadcrumb"><a href={root(c)}>首页</a><span>/</span><a href={from || url(c,'/opportunities')}>投资机会</a><span>/</span><span>{tail}</span></div>;
+  return <div className="breadcrumb"><a href={url(c)}>首页</a><span>/</span><a href={from || url(c,'/opportunities')}>投资机会</a><span>/</span><span>{tail}</span></div>;
 }
 function Home({ c }: { c: Channel }) {
   const all = publicOfferings(c);
@@ -243,8 +244,8 @@ function App() {
   const accountMatch = /^\/account(\/profile|\/kyc|\/wallets|\/security|\/tickets)?$/.exec(tail);
   const visible = publicOfferings(c);
   let content: React.ReactNode;
-  if (scenario === 'mock-loading' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="status"><h1>正在加载项目</h1><p>正在获取当前渠道的公开项目信息。</p><Button href={root(c)} secondary>返回首页</Button></div></main>;
-  else if (scenario === 'mock-error' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="alert"><h1>项目暂时无法显示</h1><p>当前无法核实项目信息，请稍后重试。</p><Button href={root(c)} secondary>返回首页</Button></div></main>;
+  if (scenario === 'mock-loading' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="status"><h1>正在加载项目</h1><p>正在获取当前渠道的公开项目信息。</p><Button href={url(c)} secondary>返回首页</Button></div></main>;
+  else if (scenario === 'mock-error' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="alert"><h1>项目暂时无法显示</h1><p>当前无法核实项目信息，请稍后重试。</p><Button href={url(c)} secondary>返回首页</Button></div></main>;
   else if (tail === '/') content = <Home c={c} />;
   else if (tail === '/opportunities') content = <List c={c} />;
   else if (detailMatch) { const o = visible.find(item => item.id === detailMatch[1]); content = o ? <Detail c={c} o={o} /> : <NotFound c={c} />; }
@@ -283,4 +284,4 @@ if (jointTestEnabled(localStorage, location.hostname)) {
   });
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
-if(savedSiteMode)window.addEventListener('storage',event=>{if(event.key===ISSUER_SITES_KEY)location.reload();});
+if(savedSiteMode)window.addEventListener('storage',event=>{if(event.key===(issuerPublicScope(window.location.search)?.prefix||'')+ISSUER_SITES_KEY)location.reload();});

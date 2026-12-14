@@ -34,7 +34,7 @@ export function IssuerPortalDetail({ state, id, back }: {state: AppState; id: st
     <dl className="detail-grid">{dto.asset.facts.map(f => <div key={f.key}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
     <h2>认购条款与权益</h2><p>{dto.offering.summary}</p>
     <dl className="detail-grid">{[['权益类型',dto.right.type],['每 Token 价格',money(dto.offering.unitPriceU)],['最低认购',money(dto.offering.minimumU || 0)],['发行份数',`${dto.offering.totalUnits} Token`],['发行总额',money(dto.offering.totalIssueAmountU)],['确认的认购期间',`${dto.offering.subscriptionStart} 至 ${dto.offering.subscriptionEnd}（UTC+8）`],['权益映射',dto.right.tokenMapping || '未记录'],...dto.right.terms.map(t => [t.label,t.value])].map(([label,value],i) => <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    {dto.offering.equity && <p>{dto.offering.equity.transaction === 'new_issue' ? '新股增发' : '老股转让'} · {dto.offering.equity.sharesPerUnit} 股 / Token · 收款至 Offering 固定企业钱包。企业自行处理老股线下对价。</p>}
+    {dto.offering.equity && <p>{dto.offering.equity.transaction === 'new_issue' ? '新股增发' : '老股转让'} · {dto.offering.equity.sharesPerUnit} 股 / Token · 收款至 本期发行 固定企业钱包。企业自行处理老股线下对价。</p>}
     <p>{dto.return.warning}</p><h2>风险说明</h2>{dto.risks.map((r,i) => <p key={i}>{r}</p>)}
     <h2>授权公开披露</h2>{dto.documents.map(d => <p key={`${d.source}-${d.id}`}>{d.name} · 版本 {d.version} · {d.category}</p>)}
     <p>固定版本：资产 v{dto.source.assetVersion} / 权益 {dto.source.instrumentVersion}；确认于 {issuerDate(dto.source.confirmedAt)}；发布于 {issuerDate(dto.source.publishedAt)}。</p>

@@ -1,3 +1,4 @@
+import {specialistStorage,specialistRoute} from './postInvestmentDemoStorage';
 import {useState} from 'react';
 import type {AppState} from './data';
 import {readRasterImage} from './imageUpload';
@@ -7,12 +8,12 @@ export function IssuerSiteSettings({state,setState,toast}:{state:AppState;setSta
  const savedForm={...state.portal,logo:state.portal.logo.startsWith('data:image/')?state.portal.logo:''};
  const [form,setForm]=useState(savedForm),[opening,setOpening]=useState(false);
  const dirty=JSON.stringify(form)!==JSON.stringify(savedForm);
- const issue=issuerSiteIssue(state,form,localStorage);
- const savedIssue=issuerSiteIssue(state,state.portal,localStorage);
- const savedUrl=state.portal.saved&&!savedIssue?issuerSiteUrl(window.location.origin,state.portal.slug):'';
+ const issue=issuerSiteIssue(state,form,specialistStorage(localStorage));
+ const savedIssue=issuerSiteIssue(state,state.portal,specialistStorage(localStorage));
+ const savedUrl=state.portal.saved&&!savedIssue?new URL(specialistRoute(issuerSiteUrl(window.location.origin,state.portal.slug)),window.location.origin).href:'';
  const upload=async(file?:File)=>{if(!file)return;try{const logo=await readRasterImage(file);setForm(current=>({...current,logo}));}catch(e){toast(e instanceof Error?e.message:'Logo上传失败');}};
  const save=()=>{
-   const result=saveIssuerSite(state,form,localStorage);
+   const result=saveIssuerSite(state,form,specialistStorage(localStorage));
    if(result.error)return toast(result.error);
    setState(current=>({...current,portal:result.state.portal}));
    toast('网站配置已保存；正式域名开通仍由工程师处理');
@@ -35,7 +36,7 @@ export function IssuerSiteSettings({state,setState,toast}:{state:AppState;setSta
  <section className="card form-card"><h3>网站配置</h3><p>{state.portal.saved?'配置已保存':'尚未保存网站配置'}</p>
  <div className="logo-upload"><div className="logo-preview">{/^data:image\//.test(form.logo)?<img src={form.logo} alt="企业Logo预览"/>:'未上传'}</div><label className="field"><span>企业Logo（PNG、JPG、WebP）</span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{void upload(e.target.files?.[0]);e.target.value='';}}/></label>{form.logo&&<button className="btn secondary" onClick={()=>setForm({...form,logo:''})}>移除Logo</button>}</div>
  <label className="field"><span>网站展示名称 *</span><input value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label>
- <label className="field"><span>企业专属URL前缀 *</span><div className="url-field"><em>{window.location.origin}/v/</em><input value={form.slug} onChange={e=>setForm({...form,slug:e.target.value.toLowerCase()})}/></div><small>仅支持平台统一网址下的前缀；正式域名及部署由工程师配置。本地前缀占用只在当前受控Mock记录中核对。</small></label>
+ <label className="field"><span>企业专属URL前缀 *</span><div className="url-field"><em>{window.location.origin}/v/</em><input value={form.slug} onChange={e=>setForm({...form,slug:e.target.value.toLowerCase()})}/></div><small>仅支持平台统一网址下的前缀；正式域名及部署由工程师配置。本地前缀占用只在当前受控记录中核对。</small></label>
  {issue&&<p role="status" className="banner warning">{issue}</p>}
  <div className="form-actions"><button className="btn secondary" disabled={!dirty} onClick={()=>setForm(savedForm)}>取消修改</button><button className="btn primary" disabled={!dirty||!!issue} onClick={save}>保存配置</button></div>
  </section>

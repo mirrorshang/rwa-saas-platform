@@ -37,7 +37,10 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
       if (!button) throw new Error(`找不到按钮「${text}」；当前按钮：${[...scope.querySelectorAll("button")].map((item) => normalized(item.textContent)).filter(Boolean).join("、")}`);
       return button;
     };
-    const click = async (element) => { await act(async () => { element.click(); }); };
+    let pendingHistory;
+    const nativeBack=window.history.back.bind(window.history);
+    window.history.back=()=>{pendingHistory=new Promise(resolve=>window.addEventListener('popstate',resolve,{once:true}));nativeBack();};
+    const click = async (element) => { assert.ok(element,'目标控件应存在：'+window.location.href+'；页面：'+[...document.querySelectorAll('h1,h2')].map(h=>h.textContent).join(' / '));await act(async () => { element.click(); });if(pendingHistory){await act(async()=>{await pendingHistory;});pendingHistory=undefined;} };
     const clickButton = async (text, scope) => click(findButton(text, scope));
     const readState = () => JSON.parse(localStorage.getItem("rwa-issuer-state-v4"));
     const externalResult = async (action, targetId, result) => {
@@ -159,7 +162,7 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     assert.equal(JSON.parse(localStorage.getItem("rwa-issuer-state-v4")).instruments[0].status, "Ready");
     await clickButton("资产管理");
     await click(document.querySelector("table tbody tr"));
-    await clickButton("新建 Offering");
+    await clickButton("新建本期发行");
     assert.match(document.body.textContent, /基础信息.*发行与认购设置.*投资回报披露.*风险披露/s);
     await setField("发行名称", "朝阳住宅租金收益参与权首期");
     await setField("项目简介", "住宅租金收益参与权 Mock 首期");
@@ -171,7 +174,7 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     await setField("认购结束时间", "2027-01-31");
     await selectFiles("residential-offering", 1);
     await setPublicPermission("发行文件公开权限");
-    await clickButton("保存 Offering 草稿");
+    await clickButton("保存本期发行草稿");
     const draft = JSON.parse(localStorage.getItem("rwa-issuer-state-v4"));
     assert.equal(draft.projects.length, 1);
     assert.equal(draft.offerings[0].tokens * draft.offerings[0].price, 250000);
@@ -257,7 +260,7 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     assert.equal(debtInstrument.terms.interestMethod, "Actual/365 Fixed");
     await clickButton("资产管理");
     await click([...document.querySelectorAll("table tbody tr")].find((row) => row.textContent.includes("华北物流")));
-    await clickButton("新建 Offering");
+    await clickButton("新建本期发行");
     await setField("发行名称", "华北物流投资者债权首期");
     await setField("项目简介", "企业借款债权 Mock 发行测试");
     await setField("主要投资风险", "债务人可能违约，债权本息可能无法按时收回。");
@@ -268,7 +271,7 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     await setField("认购结束时间", "2027-02-28");
     await selectFiles("debt-offering", 1);
     await setPublicPermission("发行文件公开权限");
-    await clickButton("保存 Offering 草稿");
+    await clickButton("保存本期发行草稿");
     const debtDraft = JSON.parse(localStorage.getItem("rwa-issuer-state-v4"));
     assert.equal(debtDraft.projects.length, 2);
     assert.equal(debtDraft.offerings.find((offering) => offering.name.includes("华北物流")).tokens * debtDraft.offerings.find((offering) => offering.name.includes("华北物流")).price, 400000);

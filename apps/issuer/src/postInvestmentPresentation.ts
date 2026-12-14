@@ -1,3 +1,4 @@
+import {issuerEpoch} from './issuerPresentation.ts';
 import type { AppState, Instrument } from './data.ts';
 import { inIssuerPeriod } from './fundsSummary.ts';
 
@@ -12,7 +13,7 @@ export function filterTokenRecords(state: AppState, query: TokenQuery = {}) {
       && (!query.status || row.status === query.status)
       && (!(query.from || query.to) || inIssuerPeriod(row.time, query.from, query.to))
       && (!query.search || [row.id,row.orderId,row.tx,row.offeringId].join(' ').toLowerCase().includes(query.search.toLowerCase()));
-  }).sort((a,b) => Date.parse(b.time)-Date.parse(a.time) || a.id.localeCompare(b.id));
+  }).sort((a,b) => issuerEpoch(b.time)-issuerEpoch(a.time) || a.id.localeCompare(b.id));
 }
 export function rightsUnit(instrument?: Pick<Instrument,'type'|'unit'>) {
   if (!instrument) return '权益单位待核实';

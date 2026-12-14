@@ -2,22 +2,23 @@ import type {AppState,Payment} from './data.ts';
 import {receiptView,refundView} from './fundsView.ts';
 import {issuerBusinessDay} from './issuerPresentation.ts';
 export const inIssuerPeriod=(at:string,from='',to='')=>{const d=issuerBusinessDay(at);return !!d&&(!from||d>=from)&&(!to||d<=to);};
-const escrowKey=(p:Payment)=>p.fundsEvidence?`${p.fundsEvidence.chainId}:${p.fundsEvidence.escrowTxHash.toLowerCase()}:${p.fundsEvidence.paymentLogIndex??'unknown'}`:`payment:${p.id}`;
+export const escrowKey=(p:Payment)=>p.fundsEvidence?`${p.fundsEvidence.chainId}:${p.fundsEvidence.escrowTxHash.toLowerCase()}:${p.fundsEvidence.paymentLogIndex??'unknown'}`:`payment:${p.id}`;
 /** Identical repeated observations count once. Conflicting event claims remain visible for investigation. */
 export function canonicalFundPayments(state:AppState):Payment[] {
   const seen=new Map<string,Payment>();const result:Payment[]=[];
-  for(const p of state.payments){const key=escrowKey(p),prior=seen.get(key);if(prior&&JSON.stringify([prior.orderId,prior.status,prior.fundsEvidence])===JSON.stringify([p.orderId,p.status,p.fundsEvidence]))continue;seen.set(key,p);result.push(p);}
+  for(const p of state.payments){const key=escrowKey(p),prior=seen.get(key);if(prior&&JSON.stringify([prior.orderId,prior.status,prior.intentId,prior.fundsEvidence,prior.refundEvidence])===JSON.stringify([p.orderId,p.status,p.intentId,p.fundsEvidence,p.refundEvidence]))continue;seen.set(key,p);result.push(p);}
   return result;
 }
-export function fundsSummary(state:AppState,options:{offeringId?:string;from?:string;to?:string}={}) {
+export function fundsSummary(state:AppState,options:{offeringId?:string;walletAddress?:string;from?:string;to?:string}={}) {
   const payments=canonicalFundPayments(state),viewState={...state,payments};
-  const selected=payments.filter(p=>!options.offeringId||state.orders.find(o=>o.id===p.orderId)?.offeringId===options.offeringId);
+  const selected=payments.filter(p=>{const o=state.offerings.find(o=>o.id===state.orders.find(o=>o.id===p.orderId)?.offeringId);return (!options.offeringId||o?.id===options.offeringId)&&(!options.walletAddress||o?.confirmationSnapshot?.walletAddress?.toLowerCase()===options.walletAddress.toLowerCase());});
   const period=(at:string)=>inIssuerPeriod(at,options.from,options.to),issues:string[]=[];
   const duplicateKeys=new Set(payments.filter((p,i)=>payments.some((q,j)=>i!==j&&escrowKey(p)===escrowKey(q))).map(escrowKey));
   let escrowMinor=0,receivedMinor=0,refundedMinor=0,allocatedMinor=0;
   const transfers=new Set<string>(),refunds=new Set<string>(),allocations=new Set<string>();
   for(const p of selected){const v=receiptView(viewState,p),e=v.evidence;if(duplicateKeys.has(escrowKey(p))){issues.push(`${p.id}：同一托管事件存在冲突，金额待核实`);continue;}
     if(v.escrowStatus==='已托管（最终确认）'&&period(p.time))escrowMinor+=e!.escrowAmountMinor;
+    if(e?.deliveryFinal&&!v.receivedAmountMinor)issues.push(p.id+'：交付及到账证据未通过核对，不计入实际到账');
     const transfer=e&&`${e.transferChainId}:${e.deliveryTxHash?.toLowerCase()}:${e.transferLogIndex}`;
     if(v.receivedAmountMinor&&period(e?.deliveryConfirmedAt||'')&&!transfers.has(transfer!)){receivedMinor+=v.receivedAmountMinor;transfers.add(transfer!);}
     const r=refundView(p),re=p.refundEvidence,key=re&&`${re.chainId}:${re.txHash?.toLowerCase()}:${re.transferLogIndex}`;

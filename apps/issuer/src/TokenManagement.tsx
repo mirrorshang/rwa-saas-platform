@@ -1,3 +1,4 @@
+import {issuerBusinessText} from './issuerPresentation';
 import { TokenReference as PiRef } from "./TokenReference";
 import { useState } from "react";
 import type { AppState } from "./data";
@@ -205,7 +206,7 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                 <option value="">全部授权项目</option>
                 {contracts.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.instrument?.name || c.offerings[0].name} ·{" "}
+                    {issuerBusinessText(c.instrument?.name || c.offerings[0].name)} ·{" "}
                     {c.contract?.symbol || c.offerings[0].id}
                   </option>
                 ))}
@@ -252,7 +253,7 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                 <option value="">全部期次</option>
                 {state.offerings.map((o) => (
                   <option key={o.id} value={o.id}>
-                    {o.name}
+                    {issuerBusinessText(o.name)}
                   </option>
                 ))}
               </select>

@@ -43,4 +43,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Affected VM projection and Claim safety
         working-directory: apps/investor-portal
-        run: node --test src/postInvestment.test.mjs src/postInvestmentSafety.test.mjs src/publishedDisclosure.test.mjs
+        run: node --test src/postInvestment.test.mjs src/postInvestmentSafety.test.mjs src/publishedDisclosure.test.mjs src/issuerSites.test.mjs src/issuerPublicScope.test.mjs
+      - name: Affected VM typecheck and build
+        working-directory: apps/investor-portal
+        run: pnpm build

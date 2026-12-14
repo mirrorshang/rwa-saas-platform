@@ -1,3 +1,4 @@
+import {issuerDate,issuerEpoch} from './issuerPresentation.ts';
 import type { AppState, Offering, Instrument, TokenRecord } from "./data.ts";
 import { fixedInstrument } from "./postInvestmentPresentation.ts";
 import { tokenRecordView } from "./tokenEvidence.ts";
@@ -43,16 +44,7 @@ export interface TokenQueryEvidence {
 export const isAddress = (v?: string) => !!v && /^0x[a-f\d]{40}$/i.test(v) && !/^0x0{40}$/i.test(v);
 export const isTxHash = (v?: string) => !!v && /^0x[a-f\d]{64}$/i.test(v);
 const finalToken = (t: TokenRecord) => ["模拟确认", "最终确认", "模拟完成"].includes(t.status);
-export function tokenEventTime(value?: string): string {
-  if (!value) return "未记录";
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value + "（仅日期）";
-  const precision = /[T ]\d{2}:\d{2}:\d{2}/.test(value);
-  const local = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(value);
-  const at = Date.parse(local ? value.replace(" ", "T") + "+08:00" : value);
-  if (!Number.isFinite(at)) return "未记录（时间无效）";
-  const d = new Date(at + 8 * 3600000).toISOString();
-  return d.slice(0, 10) + " " + d.slice(11, precision ? 19 : 16) + (precision ? "" : "（仅分钟）");
-}
+export const tokenEventTime=issuerDate;
 export function queryEvidence(state: AppState): TokenQueryEvidence | undefined {
   const e = state.tokenQueryEvidence;
   if (
@@ -814,7 +806,7 @@ export function tokenTransactions(
       const at = rows
         .map((e) => e.at)
         .filter((x): x is string => !!x)
-        .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+        .sort((a, b) => issuerEpoch(b) - issuerEpoch(a))[0];
       return {
         id,
         hash,
@@ -844,7 +836,7 @@ export function tokenTransactions(
     })
     .sort(
       (a, b) =>
-        (Date.parse(b.at || "") || 0) - (Date.parse(a.at || "") || 0) || a.id.localeCompare(b.id),
+        (issuerEpoch(b.at || "") || 0) - (issuerEpoch(a.at || "") || 0) || a.id.localeCompare(b.id),
     );
   if (!offeringScope) return transactions;
   return transactions.flatMap((t) => {

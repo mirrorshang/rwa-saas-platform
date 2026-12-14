@@ -1,3 +1,4 @@
+import {publicIssuerStorage} from './issuerPublicScope';
 import type { Offering } from './domain';
 import residence from './assets/residence.svg';
 import debt from './assets/debt.svg';
@@ -104,7 +105,7 @@ const requestedSiteSlug=typeof location!=='undefined'?/^\/v\/([a-z0-9-]+)(?:\/|$
 export const savedSiteMode=!!requestedSiteSlug&&issuerSiteHost();
 const savedSiteResult=(()=>{
  if(!savedSiteMode)return {};
- try{const site=readSavedSite(localStorage,requestedSiteSlug!);return site?{site,offerings:savedSiteOfferings(site,{residence,debt})}:{error:'该企业网站尚未保存或网址已变更，请从企业提供的已保存地址访问。'};}catch(error){return {error:error instanceof Error?error.message:'企业网站资料暂不可用'};}
+ try{const site=readSavedSite(publicIssuerStorage(localStorage,window.location.search),requestedSiteSlug!);return site?{site,offerings:savedSiteOfferings(site,{residence,debt})}:{error:'该企业网站尚未保存或网址已变更，请从企业提供的已保存地址访问。'};}catch(error){return {error:error instanceof Error?error.message:'企业网站资料暂不可用'};}
 })();
 export const savedIssuerSite=savedSiteResult.site;
 export const savedIssuerSiteError=savedSiteResult.error||'';

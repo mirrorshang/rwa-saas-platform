@@ -1,3 +1,4 @@
+import {issuerEpoch} from './issuerPresentation.ts';
 import type { AppState,Activity } from './data.ts';
 import { inIssuerPeriod } from './fundsSummary.ts';
 const hash=(s:string)=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(16);};
@@ -43,5 +44,5 @@ export function auditRejectedAttempt(state:AppState,module:string,object:string,
 export type LogQuery={module?:string;action?:string;result?:string;from?:string;to?:string;search?:string};
 export function operationLogRows(state:AppState,query:LogQuery={}):Activity[] {
   const rows=[...state.activities,...state.mockEvents.map(e=>({id:'MOCK-'+e.id,time:e.time,module:'业务事件',object:e.offeringId,action:e.type,result:e.result,sourceRef:e.id,actor:'系统Sandbox'}))];
-  const seen=new Set<string>();return rows.filter(a=>{if(seen.has(a.id))return false;seen.add(a.id);return (!query.module||a.module===query.module)&&(!query.action||a.action===query.action)&&(!query.result||a.result===query.result)&&(!(query.from||query.to)||inIssuerPeriod(a.time,query.from,query.to))&&(!query.search||[a.object,a.sourceRef,a.action].join(' ').toLowerCase().includes(query.search.toLowerCase()));}).sort((a,b)=>Date.parse(b.time)-Date.parse(a.time)||a.id.localeCompare(b.id));
+  const seen=new Set<string>();return rows.filter(a=>{if(seen.has(a.id))return false;seen.add(a.id);return (!query.module||a.module===query.module)&&(!query.action||a.action===query.action)&&(!query.result||a.result===query.result)&&(!(query.from||query.to)||inIssuerPeriod(a.time,query.from,query.to))&&(!query.search||[a.object,a.sourceRef,a.action].join(' ').toLowerCase().includes(query.search.toLowerCase()));}).sort((a,b)=>issuerEpoch(b.time)-issuerEpoch(a.time)||a.id.localeCompare(b.id));
 }

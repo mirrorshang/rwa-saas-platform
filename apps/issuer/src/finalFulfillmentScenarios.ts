@@ -1,3 +1,4 @@
+import {recordBusinessChanges} from './businessAudit.ts';
 import {equityCapital} from './directEquity.ts';
 import type {AppState,Instrument,Offering,Asset} from './data.ts';
 import {acceptanceSandbox,sandboxFile} from './acceptanceSandbox.ts';
@@ -9,20 +10,21 @@ import {createMockInvestor,approveMockInvestorKyc,createMockOrder,recordMockPaym
 import {createRentReport,confirmRentReport,createRentBatch,confirmRentBatch,fundClaimBatch,recordClaimRequest,recordClaimOutcome,payMockDistributionLine,confirmNoRentPayable} from './issuerModule04.ts';
 import {prepareFulfillment} from './projectFulfillment.ts';
 /** Built only by explicit isolated demo URL; original user state is never read or mutated. */
-export function finalFulfillmentScenarios(mode='normal',recipientCount=2):AppState{
- let state=acceptanceSandbox();const re=state.offerings.find(o=>o.id==='SBO-RE-NEXT')!,debt=state.offerings.find(o=>o.id==='SBO-DEBT-A')!,eq=state.offerings.find(o=>o.id==='SBO-EQ-NEW')!;
- const apply=(r:{state:AppState;error?:string})=>{if(r.error)throw Error(r.error);state=r.state;};
+export function finalFulfillmentScenarios(mode='normal',recipientCount=2,baseState?:AppState):AppState{
+ let state=baseState?structuredClone(baseState):acceptanceSandbox();const re=state.offerings.find(o=>o.id==='SBO-RE-NEXT')!,debt=state.offerings.find(o=>o.id==='SBO-DEBT-A')!,eq=state.offerings.find(o=>o.id==='SBO-EQ-NEW')!;
+ const apply=(r:{state:AppState;error?:string})=>{if(r.error)throw Error(r.error);state=baseState?recordBusinessChanges(state,r.state):r.state;};
  const templateIns=(o:Offering)=>state.instruments.find(i=>i.id===o.instrumentId)!;
  const templateAsset=(o:Offering)=>state.assets.find(a=>a.id===o.assetId)!;
+ const finalNames:Record<string,string>={MONTH:'澄光住宅',DRAFT:'青禾公寓',PARTIAL:'南岸公馆',FUNDED:'云杉住宅',OPEN:'海棠公寓',PAID:'澄湾社区',ZERO:'新月住宅',EMPTY:'晨曦公寓',QUARTER:'云栖公寓',HALF:'湖畔住宅',YEAR:'星河住宅',DEBT:'澄光企业借款',REVIEW:'澄光企业普通股',FAILED:'南溪公寓',UNKNOWN:'清川住宅'};
  function newBasis(id:string,template:Offering,terms:Record<string,string|number>){
-  const a:Asset={...structuredClone(templateAsset(template)),id:'PFA-'+id,code:'PFA-'+id,name:terms.reviewReminder?'普通股审议示例':id+' 底层资产',capitalVersions:undefined};
-  const i:Instrument={...structuredClone(templateIns(template)),id:'PFI-'+id,assetId:a.id,name:id+' 固定权益',used:0,status:'Ready',terms:{...templateIns(template).terms,...terms}};
+  const a:Asset={...structuredClone(templateAsset(template)),id:'PFA-'+id,code:'PFA-'+id,name:baseState?finalNames[id]||id:terms.reviewReminder?'普通股审议示例':id+' 底层资产',capitalVersions:undefined};
+  const i:Instrument={...structuredClone(templateIns(template)),id:'PFI-'+id,assetId:a.id,name:baseState?a.name+' · '+templateIns(template).type:id+' 固定权益',used:0,status:'Ready',terms:{...templateIns(template).terms,...terms}};
   if(id==='OPEN'&&recipientCount===500){i.totalRights=31.25;i.legalUnitsPerToken=31.25/i.tokenCap;i.terms!.participationRate=31.25;}
   i.terms!.tokenLegalMapping=canonicalTokenMapping(i);state.assets.push(a);state.instruments.push(i);return {a,i};
  }
  function publish(id:string,name:string,b:{a:Asset;i:Instrument},template:Offering,start:string,quantities:number[],tokens=400){
   state=refreshSandboxSale(state,start);
-  const o:Offering={...structuredClone(template),id,name,assetId:b.a.id,instrumentId:b.i.id,instrumentVersion:b.i.version,assetVersion:b.a.version,projectId:undefined,round:id,tokens,start,end:'2027-02-28',status:'草稿',confirmed:undefined,confirmationSnapshot:undefined,publicationStatus:undefined,revision:1,disclosureFiles:['发行披露','风险披露'].map((c,n)=>sandboxFile(id+'-'+n,c))};
+  const o:Offering={...structuredClone(template),id,name:baseState?b.a.name+' · '+(id.endsWith('-B')?'第 2 期':'第 1 期'):name,assetId:b.a.id,instrumentId:b.i.id,instrumentVersion:b.i.version,assetVersion:b.a.version,projectId:undefined,round:baseState?(id.endsWith('-B')?'第 2 期':'第 1 期'):id,walletId:baseState&&id==='PFO-PAID'?(state.wallets.find(w=>w.id!==template.walletId&&w.status==='已验证')?.id||template.walletId):template.walletId,tokens,start,end:'2027-02-28',status:'草稿',confirmed:undefined,confirmationSnapshot:undefined,publicationStatus:undefined,revision:1,disclosureFiles:['发行披露','风险披露'].map((c,n)=>sandboxFile(id+'-'+n,c))};
   if(o.equity){o.equity={...o.equity,transaction:'new_issue',seller:undefined,authorizedShares:tokens*b.i.totalRights/b.i.tokenCap,capitalVersion:equityCapital(state,b.a.id,state.sandboxClock)!.version};o.disclosureFiles!.push(...['增发决议及授权','股份认购协议'].map((c,n)=>sandboxFile(id+'-EQ-'+n,c)));}
   state=ensureProjects({...state,offerings:[...state.offerings,o]});
   const at=start+'T00:00:00+08:00';apply(confirmAndLaunchSandboxOffering(state,id,1,true,at));apply(advanceSandboxIssuance(state,id,at));apply(resolveSandboxIssuance(state,id,'success',at));

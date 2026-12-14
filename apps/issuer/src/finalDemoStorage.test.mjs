@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+test('complete demo persists only in its session namespace and routes retain mode',async()=>{
+ const store=()=>{const m=new Map([['original-user-key','preserved']]);return {get length(){return m.size},key:n=>[...m.keys()][n]??null,getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),clear:()=>m.clear()};};
+ const original=store(),session=store();globalThis.window={location:{search:'?closureDemo=normal',origin:'http://127.0.0.1:5200'}};globalThis.document={querySelector:()=>({})};globalThis.sessionStorage=session;
+ const {specialistStorage,specialistRoute}=await import('./postInvestmentDemoStorage.ts?isolated-test');
+ const scoped=specialistStorage(original);scoped.setItem('rwa-issuer-state-v4','test-final');assert.equal(scoped.getItem('rwa-issuer-state-v4'),'test-final');assert.equal(original.getItem('rwa-issuer-state-v4'),null);assert.equal(original.getItem('original-user-key'),'preserved');assert.equal(session.getItem('original-user-key'),'preserved');scoped.setItem('rwa-v11-issuer-sites','public-final');assert.equal(original.getItem('rwa-v11-issuer-sites'),null);assert.equal(original.getItem('rwa-closure-final-v6:normal:rwa-v11-issuer-sites'),'public-final');assert.equal(session.getItem('rwa-closure-final-v6:normal:rwa-v11-issuer-sites'),null);assert.match(specialistRoute('/funds?tab=收款记录'),/closureDemo=normal/);scoped.clear();assert.equal(session.getItem('original-user-key'),'preserved');assert.equal(original.getItem('original-user-key'),'preserved');
+ delete globalThis.window;delete globalThis.document;delete globalThis.sessionStorage;
+});

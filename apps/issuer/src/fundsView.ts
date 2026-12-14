@@ -67,7 +67,7 @@ export function receiptView(state: AppState, payment: Payment) {
   const duplicateTransfer = !!evidence?.deliveryTxHash && evidence.transferLogIndex !== undefined
     && state.payments.some(other => other.id !== payment.id
       && other.fundsEvidence?.transferChainId === evidence.transferChainId
-      && other.fundsEvidence?.deliveryTxHash === evidence.deliveryTxHash
+      && other.fundsEvidence?.deliveryTxHash?.toLowerCase() === evidence.deliveryTxHash?.toLowerCase()
       && other.fundsEvidence?.transferLogIndex === evidence.transferLogIndex);
   const escrowed = !!evidence && !!payment.intentId && payment.intentId === evidence.paymentIntentId
     && validAddress(evidence.escrowContract) && validAddress(evidence.tokenAddress)
@@ -81,7 +81,10 @@ export function receiptView(state: AppState, payment: Payment) {
   const fixedPrice = offering?.confirmationSnapshot?.offeringTerms?.price ?? order?.quotedPrice
     ?? (order && order.requested > 0 ? order.amount / order.requested : undefined);
   const allocatedAmountMinor = allocation && fixedPrice !== undefined ? Math.round(allocation.quantity * fixedPrice * 1_000_000) : undefined;
-  const received = escrowed && !duplicateTransfer && !!offering?.confirmationSnapshot && !!allocation && registrationAtDelivery
+  const orderReleases=new Map<string,number>();
+  for(const p of state.payments.filter(p=>p.orderId===payment.orderId)){const v=p.fundsEvidence;if(v?.deliveryFinal&&v.transferChainId===evidence?.chainId&&address(v.transferTo)===address(fixedWallet)&&validHash(v.deliveryTxHash)&&Number.isSafeInteger(v.transferAmountMinor))orderReleases.set([v.transferChainId,v.deliveryTxHash!.toLowerCase(),v.transferLogIndex].join(':'),v.transferAmountMinor!);}
+  const excessiveRelease=allocatedAmountMinor!==undefined&&[...orderReleases.values()].reduce((n,v)=>n+v,0)>allocatedAmountMinor;
+  const received = escrowed && !duplicateTransfer && !excessiveRelease && !!offering?.confirmationSnapshot && !!allocation && registrationAtDelivery
     && !!evidence?.deliveryIntentId && validHash(evidence.deliveryTxHash)
     && evidence.deliveryTxHash === evidence.mintTxHash
     && validHash(evidence.mintTxHash)

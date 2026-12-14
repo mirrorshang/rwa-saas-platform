@@ -59,17 +59,17 @@ export function IssuerDemoAccess() {
     <section className="issuer-demo-login">
       <p className="eyebrow">RWA OS · 产品演示</p>
       <h1>企业发行管理后台</h1>
-      <p>使用模拟邮箱体验新企业入驻，或直接查看已准备好的演示企业。请勿输入真实敏感资料。</p>
-      <label htmlFor="issuer-demo-email">模拟邮箱</label>
+      <p>使用测试邮箱体验企业入驻，或直接进入演示企业。请勿输入真实敏感资料。</p>
+      <label htmlFor="issuer-demo-email">邮箱</label>
       <input id="issuer-demo-email" type="email" value={email} onChange={event => { setEmail(event.target.value); setRequested(false); setError(''); }} placeholder="name@example.com" />
-      <button type="button" onClick={() => { if (!validEmail) return setError('请输入有效的模拟邮箱'); setRequested(true); setError(''); }}>获取验证码</button>
+      <button type="button" onClick={() => { if (!validEmail) return setError('请输入有效的邮箱'); setRequested(true); setError(''); }}>获取验证码</button>
       {requested && <><p role="status">演示验证码：<strong>{ISSUER_DEMO_CODE}</strong></p>
         <label htmlFor="issuer-demo-code">验证码</label>
         <input id="issuer-demo-code" inputMode="numeric" maxLength={6} value={code} onChange={event => setCode(event.target.value)} />
         <button type="button" onClick={() => { if (code !== ISSUER_DEMO_CODE) return setError('演示验证码不正确'); enterDemoIssuer(email.trim().toLowerCase()); }}>登录并体验新企业</button></>}
       {error && <p role="alert">{error}</p>}
-      <hr />
-      <button type="button" onClick={() => enterDemoIssuer(ACCEPTANCE_TENANT)}>体验 V1.1 标准验收数据（Sandbox）</button>
+      <hr /><a className="btn primary" href="/issuer?closureDemo=normal">进入最终完整验收演示</a><p>房地产、债权、股权及履约全场景，独立保存，可随时退出。</p>
+      <button type="button" onClick={() => enterDemoIssuer(ACCEPTANCE_TENANT)}>体验 V1.1 标准验收数据</button>
       <p>独立保存标准验收场景，不覆盖已有演示企业或邮箱测试记录。</p>
       <button type="button" onClick={() => enterDemoIssuer(CEDAR)}>体验演示企业 — 杉衡资本</button>
     </section>

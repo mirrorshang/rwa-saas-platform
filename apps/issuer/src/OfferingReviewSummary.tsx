@@ -1,3 +1,4 @@
+import {issuerBusinessText} from './issuerPresentation';
 import {FulfillmentPreview} from './FulfillmentTermsFields';
 import {isPublished} from './projectCentered';
 import {useEffect,useRef,useState} from 'react';
@@ -45,7 +46,7 @@ export function OfferingReviewSummary({state,offering:off,publicPreview=false}:P
   {panel&&<div className="offering-review-overlay">
    <button type="button" className="offering-review-backdrop" aria-label="关闭资料面板" onClick={()=>setPanel(undefined)}/>
    <aside className="offering-review-panel" role="dialog" aria-modal="true" aria-label={title} onKeyDown={event=>{if(event.key!=='Tab')return;const elements=event.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],summary');const first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}}>
-    <header><div><h2>{title}</h2><p>{off.name} · {review.source}</p></div><button ref={closeButton} type="button" className="btn secondary" onClick={()=>setPanel(undefined)}>关闭资料</button></header>
+    <header><div><h2>{title}</h2><p>{issuerBusinessText(off.name)} · {review.source}</p></div><button ref={closeButton} type="button" className="btn secondary" onClick={()=>setPanel(undefined)}>关闭资料</button></header>
     <div className="offering-review-panel-body">
      {panel==='asset'&&<><AssetReview asset={asset}/><h3>资产证明文件</h3><ReviewFiles files={asset?.files||[]}/></>}
      {panel==='rights'&&<><InstrumentReview instrument={ins} state={state} offering={off}/><h3>权益证明文件</h3><ReviewFiles files={ins?.files||[]}/></>}

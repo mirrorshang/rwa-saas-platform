@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import { issuerDate } from './issuerPresentation';
+import {issuerStatus} from './issuerStatus';
+import { issuerDate,issuerBusinessText } from './issuerPresentation';
 
 export function PiHeader({title,description,children}:{title:string;description:string;children?:ReactNode}) {
   return <div className="page-header"><div><h1>{title}</h1><p>{description}</p></div><div className="control-row">{children}</div></div>;
 }
 export function PiFields({rows}:{rows:[string,ReactNode][]}) {
-  return <div className="detail-grid pi-fields">{rows.map(([label,value])=><span key={label}><small>{label}</small><b>{value ?? '待核实（缺少来源）'}</b></span>)}</div>;
+  return <div className="detail-grid pi-fields">{rows.map(([label,value])=><span key={label}><small>{label}</small><b>{typeof value==='string'?issuerBusinessText(/状态|进度/.test(label)?issuerStatus('general',value):value):value ?? '待核实（缺少来源）'}</b></span>)}</div>;
 }
 export function PiSection({title,children}:{title:string;children:ReactNode}) { return <section className="drawer-section"><h3>{title}</h3>{children}</section>; }
 export function PiRef({value,toast}:{value?:string;toast:(s:string)=>void}) {

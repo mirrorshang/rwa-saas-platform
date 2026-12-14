@@ -1,7 +1,8 @@
+import { TokenReference as PiRef } from "./TokenReference";
 import { useState } from "react";
 import type { AppState } from "./data";
 import { tokenContractInventory, tokenTransactions, tokenEventTime } from "./tokenManagementQuery";
-import { PiEmpty, PiHeader, PiRef } from "./PostInvestmentUi";
+import { PiEmpty, PiHeader } from "./PostInvestmentUi";
 import { inIssuerPeriod } from "./fundsSummary";
 import "./tokenManagement.css";
 export type TokenSurface = { type: string; id?: string; focus?: string };
@@ -23,6 +24,7 @@ type Query = {
   to: string;
   scope: string;
   category: string;
+  tokenOnly: string;
 };
 const defaults: Query = {
   search: "",
@@ -36,6 +38,7 @@ const defaults: Query = {
   to: "",
   scope: "transaction",
   category: "",
+  tokenOnly: "",
 };
 const initial = (): Query => {
   const q = new URLSearchParams(window.location.search);
@@ -49,7 +52,12 @@ export const tokenBusinessText = (s: string) =>
   s
     .replace(/Sandbox\s*/g, "")
     .replace(/模拟/g, "")
-    .replace(/Unknown/g, "结果待核实");
+    .replace(/Unknown|结果待核实/g, "待核实")
+    .replace(/发行交付及资金释放/g, "认购交付与企业到账")
+    .replace(/认购付款 \/ 托管/g, "认购付款")
+    .replace(/待确认/g, "处理中")
+    .replace(/Token合约身份缺源，按原期次独立保留/g, "Token合约地址尚未记录，原发行轮次独立保留")
+    .replace(/身份待核实/g, "地址待补充");
 const category = (kind: string) =>
   /分配|收益支付|利息支付|股息支付|本金偿还/.test(kind)
     ? "投后分配"
@@ -91,13 +99,18 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
       (!query.deployment || c.status === query.deployment) &&
       (!query.offering || c.offerings.some((o) => o.id === query.offering)),
   );
-  const txs = transactions.filter(
+  const scopedTransactions = tokenTransactions(
+    state,
+    query.offering ? [query.offering] : ids ? [...ids] : undefined,
+  );
+  const txs = scopedTransactions.filter(
     (t) =>
       t.scope === query.scope &&
+      (!query.tokenOnly || t.events.some((e) => e.kind.includes("Token"))) &&
       (!query.contract || (!!selected && t.offeringIds.some((id) => ids?.has(id)))) &&
       (!query.offering || t.offeringIds.includes(query.offering)) &&
       (!query.kind || t.type === query.kind) &&
-      (!query.status || t.status === query.status) &&
+      (!query.status || tokenBusinessText(t.status) === query.status) &&
       (!query.category || category(t.type) === query.category) &&
       ((!query.from && !query.to) || inIssuerPeriod(t.at || "", query.from, query.to)) &&
       (t.hash + " " + t.sourceRefs.join(" ") + " " + JSON.stringify(t.events))
@@ -117,13 +130,23 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
         title={isContracts ? "合约管理" : "交易记录"}
         description={
           isContracts
-            ? "查看权益Token、各期认购及投后分配的合约关系"
-            : "查询发行、Token存续及投后分配的交易与业务结果"
+            ? "管理各项权益的 Token 合约与认购合约"
+            : "查询认购、Token 变动及投后分配的交易结果"
         }
       />
-      <div className="token-environment" role="note">
-        测试环境<span>本页为只读查询；测试记录与缺源状态均按原始依据保留。</span>
-      </div>
+      {!sessionStorage.getItem("rwa-token-product-demo-session") && (
+        <div className="token-list-context">
+          <span className="token-environment-tag">测试环境</span>
+          <a
+            className="btn secondary"
+            href="/token?tab=合约管理&tokenDemo=normal"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            体验完整演示
+          </a>
+        </div>
+      )}
       <form
         className="token-toolbar"
         onSubmit={(e) => {
@@ -152,7 +175,7 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
               >
                 <option value="">全部类型</option>
                 {["收益参与权", "债权", "股权"].map((t) => (
-                  <option key={t}>{t}</option>
+                  <option key={t}>{tokenBusinessText(t)}</option>
                 ))}
               </select>
             </label>
@@ -209,7 +232,7 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                 onChange={(e) => update("status", e.target.value)}
               >
                 <option value="">全部状态</option>
-                {[...new Set(transactions.map((t) => t.status))].map((t) => (
+                {[...new Set(transactions.map((t) => tokenBusinessText(t.status)))].map((t) => (
                   <option key={t}>{t}</option>
                 ))}
               </select>
@@ -289,31 +312,36 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
         </span>
       </form>
       {!isContracts && (
-        <div className="token-query-switch" role="group" aria-label="交易记录范围">
-          {[
-            ["transaction", "已记录交易"],
-            ["pending", "待处理与业务记录"],
-          ].map(([v, label]) => (
-            <button
-              className={"btn " + (query.scope === v ? "primary" : "secondary")}
-              key={v}
-              onClick={() => {
-                const q = { ...query, scope: v };
-                setQuery(q);
-                setDraft(q);
-                setPage(1);
-                remember(q);
-              }}
-            >
-              {label}
-            </button>
-          ))}
-          <span>
-            {query.scope === "pending"
-              ? "尚无可信Hash或网络的记录不作为已发生链上交易"
-              : "按网络和Hash归组，一笔交易一行"}
-          </span>
-        </div>
+        <>
+          {(query.offering || query.contract) && !isContracts && (
+            <p className="token-scope-note">
+              金额按当前项目及轮次范围显示；详情保留整笔交易与各期归属。
+            </p>
+          )}
+          <div className="token-query-switch" role="group" aria-label="交易记录范围">
+            {[
+              ["transaction", "已记录交易"],
+              ["pending", "未取得链上记录"],
+            ].map(([v, label]) => (
+              <button
+                className={"btn " + (query.scope === v ? "primary" : "secondary")}
+                key={v}
+                onClick={() => {
+                  const q = { ...query, scope: v };
+                  setQuery(q);
+                  setDraft(q);
+                  setPage(1);
+                  remember(q);
+                }}
+              >
+                {label}
+              </button>
+            ))}
+            <span>
+              {query.scope === "pending" ? "尚无可信Hash或网络的记录不作为已发生链上交易" : ""}
+            </span>
+          </div>
+        </>
       )}
       <div className="card table-card">
         <div className="table-wrap">
@@ -322,13 +350,13 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
               <tr>
                 {(isContracts
                   ? [
-                      "资产 / 权益 Token",
+                      "资产 / 权益及 Symbol",
                       "Token合约地址",
-                      "累计发行数量",
-                      "当前有效Token数量",
-                      "关联发行期次",
-                      "合约部署状态",
-                      "操作",
+                      "累计发行",
+                      "当前有效 Token",
+                      "发行轮次",
+                      "部署状态",
+                      "查看详情",
                     ]
                   : [
                       "交易时间",
@@ -350,21 +378,18 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                 ? rows.slice((current - 1) * 12, current * 12).map((c) => (
                     <tr key={c.id}>
                       <td>
-                        <b>{c.contract?.name || c.instrument?.name || "权益引用待核实"}</b>
-                        <small>
-                          {state.assets.find((a) => a.id === c.offerings[0].assetId)?.name}
-                        </small>
-                        {c.contract?.symbol ? (
-                          <small>{c.contract.symbol}</small>
-                        ) : (
-                          <small>{c.offerings[0].id} · 独立待核实引用</small>
-                        )}
+                        <b>
+                          {tokenBusinessText(
+                            c.instrument?.name || c.contract?.name || "权益名称尚未记录",
+                          )}
+                        </b>
+                        {c.contract?.symbol ? <small>{c.contract.symbol}</small> : null}
                       </td>
                       <td>
                         {c.contract?.address ? (
                           <PiRef value={c.contract.address} toast={toast} />
                         ) : (
-                          <span>未记录</span>
+                          <span className="token-muted">Token合约地址尚未记录</span>
                         )}
                       </td>
                       <td className="token-number">{amount(c.minted)}</td>
@@ -372,9 +397,8 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                       <td>{c.offerings.length} 期</td>
                       <td>
                         <b className={/失败|核实/.test(c.status) ? "token-attention" : ""}>
-                          {c.status}
+                          {tokenBusinessText(c.status)}
                         </b>
-                        {c.issues.length > 0 && <small>{c.issues[0]}</small>}
                       </td>
                       <td>
                         <div className="token-actions">
@@ -383,17 +407,6 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                             onClick={() => open({ type: "contract-detail", id: c.id })}
                           >
                             查看详情
-                          </button>
-                          <button
-                            className="token-link"
-                            onClick={() =>
-                              setDrawer({
-                                type: "token-transactions",
-                                focus: new URLSearchParams({ contract: c.id }).toString(),
-                              })
-                            }
-                          >
-                            关联交易
                           </button>
                         </div>
                       </td>
@@ -408,12 +421,16 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                       <td>
                         {t.offeringIds.map((id) => (
                           <div key={id}>
-                            {state.offerings.find((o) => o.id === id)?.name || id}
-                            <small>{id}</small>
+                            {tokenBusinessText(
+                              state.offerings.find((o) => o.id === id)?.name || id,
+                            )}
                           </div>
                         ))}
                       </td>
-                      <td>{t.type}</td>
+                      <td>
+                        {tokenBusinessText(t.type)}
+                        {t.type.includes("托管") && <small>资金由认购合约托管</small>}
+                      </td>
                       <td className="token-number">
                         {t.events.some((e) => e.kind.includes("Token"))
                           ? amount(t.tokenAmount)
@@ -425,7 +442,7 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                         ) : t.requestedMinor !== undefined ? (
                           <span>
                             {amount(t.requestedMinor / 1e6)}
-                            <small>请求金额，非已付</small>
+                            <small>申请金额 · 未计实付</small>
                           </span>
                         ) : (
                           "—"
@@ -436,9 +453,13 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                       </td>
                       <td>
                         <b className={/失败|核实/.test(t.status) ? "token-attention" : ""}>
-                          {t.status}
+                          {tokenBusinessText(t.status)}
                         </b>
-                        {t.issues.length > 0 && <small>核对待关注</small>}
+                        {t.issues.length > 0 && (
+                          <small className="token-attention">
+                            {tokenBusinessText(t.issues[0])}
+                          </small>
+                        )}
                       </td>
                       <td>
                         <button

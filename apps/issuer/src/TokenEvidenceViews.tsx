@@ -1,18 +1,19 @@
+import { TokenReference as PiRef } from "./TokenReference";
 import type { ReactNode } from "react";
 import type { AppState, TokenRecord } from "./data";
 import {
   resolveTokenContract,
   resolveTokenTransaction,
   subscriptionIdentity,
-  distributionIdentity,
   tokenEventTime,
+  tokenTransactions,
   type TokenTransaction,
 } from "./tokenManagementQuery";
 import { tokenRecordView } from "./tokenEvidence";
 import { effectiveOfferingStatus } from "./offeringLifecycle";
-import { PiEmpty, PiFields, PiRef } from "./PostInvestmentUi";
+import { PiEmpty, PiFields } from "./PostInvestmentUi";
 import { rightsUnit } from "./postInvestmentPresentation";
-import { tokenBusinessText, type TokenSurface } from "./TokenManagement";
+import { tokenBusinessText as business, type TokenSurface } from "./TokenManagement";
 type Props = {
   state: AppState;
   setDrawer: (d: TokenSurface | null) => void;
@@ -20,39 +21,72 @@ type Props = {
   back?: () => void;
 };
 const count = (n?: number, unit = "Token") =>
-  n === undefined ? "待核实" : n.toLocaleString("zh-CN", { maximumFractionDigits: 6 }) + " " + unit;
-const mask = (s?: string) =>
-  s && s.length > 18 ? s.slice(0, 8) + "…" + s.slice(-6) : s || "未记录";
-function Section({ title, children }: { title: string; children: ReactNode }) {
+  n === undefined
+    ? "待核实"
+    : n.toLocaleString("zh-CN", { maximumFractionDigits: 6 }) + (unit ? " " + unit : "");
+function Section({
+  title,
+  children,
+  action,
+}: {
+  title: string;
+  children: ReactNode;
+  action?: ReactNode;
+}) {
   return (
     <section className="token-section">
-      <h3>{title}</h3>
+      <div className="token-section-heading">
+        <h2>{title}</h2>
+        {action}
+      </div>
       {children}
     </section>
   );
 }
-function Header({ kind, title, back }: { kind: string; title: string; back?: () => void }) {
+function Header({
+  kind,
+  title,
+  subtitle,
+  back,
+}: {
+  kind: string;
+  title: string;
+  subtitle?: string;
+  back?: () => void;
+}) {
   return (
-    <>
+    <header className="token-detail-header">
       <nav className="token-breadcrumb" aria-label="Token详情位置">
-        <span>Token管理</span>
+        <span>Token 管理</span>
         <span>/</span>
         <span>{kind}</span>
         <span>/</span>
         <span>{title}</span>
       </nav>
       <div className="token-detail-title">
-        <h3>{title}</h3>
+        <div>
+          <h1>{title}</h1>
+          {subtitle && <p>{subtitle}</p>}
+        </div>
         {back && (
           <button className="btn secondary" onClick={back}>
-            返回来源
+            返回列表
           </button>
         )}
       </div>
-      <div className="token-environment">
-        测试环境<span>仅查询原合约关系与交易记录</span>
-      </div>
-    </>
+    </header>
+  );
+}
+function Metrics({ items }: { items: [string, string][] }) {
+  return (
+    <div className="token-metrics">
+      {items.map(([label, value]) => (
+        <div key={label}>
+          <span>{label}</span>
+          <strong>{value}</strong>
+        </div>
+      ))}
+    </div>
   );
 }
 export function TokenContractDetail({ state, id, setDrawer, toast, back }: Props & { id: string }) {
@@ -61,229 +95,220 @@ export function TokenContractDetail({ state, id, setDrawer, toast, back }: Props
     return (
       <div className="token-module token-detail">
         <Header kind="合约管理" title="合约未找到" back={back} />
-        <PiEmpty text="该合约引用已失效、无权访问或尚无合约来源；未跳转到其他合约。" />
+        <PiEmpty text="该合约不存在或无权访问，请返回列表查询。" />
       </div>
     );
   const c = row.contract,
     ins = row.instrument,
-    shared = distributionIdentity(state),
     ref = (v?: string) => <PiRef value={v} toast={toast} />;
-  const transactions = (offering?: string, category?: string) =>
+  const tx = (offering?: string, category?: string) =>
     setDrawer({
       type: "token-transactions",
       focus: new URLSearchParams({
         contract: row.id,
         ...(offering ? { offering } : {}),
-        ...(category ? { category } : {}),
+        ...(category === "Token存续" ? { tokenOnly: "1" } : category ? { category } : {}),
       }).toString(),
     });
   return (
     <div className="token-module token-detail">
-      <Header kind="合约管理" title={c?.name || ins?.name || row.offerings[0].name} back={back} />
+      <Header
+        kind="合约管理"
+        title={business(ins?.name || c?.name || row.offerings[0].name)}
+        subtitle={ins?.type}
+        back={back}
+      />
       {row.issues.length > 0 && (
         <div className="token-alert">
           {row.issues.map((i) => (
-            <p key={i}>{tokenBusinessText(i)}</p>
+            <p key={i}>{business(i)}</p>
           ))}
         </div>
       )}
-      <Section title="01 Token合约">
-        <PiFields
-          rows={[
-            ["Token名称", c?.name || "未独立记录"],
-            ["Symbol", c?.symbol || "未记录"],
-            ["网络", c?.chainId === 10 ? "OP Mainnet" : "待核实"],
-            ["Token合约地址", ref(c?.address)],
-            ["标准", c?.standard || "未记录"],
-            ["部署状态", row.status],
-            ["部署时间（UTC+8）", tokenEventTime(c?.deployedAt)],
-            ["最近同步（UTC+8）", tokenEventTime(c?.syncedAt)],
-            ["授权发行上限", count(ins?.tokenCap)],
-            ["累计有效Mint", count(row.minted)],
-            ["累计有效处置", count(row.disposed)],
-            ["当前有效Token", count(row.current)],
-          ]}
-        />
-        <details className="token-evidence">
-          <summary>共享容量、固定版本与原部署任务</summary>
-          <PiFields
-            rows={[
-              ["权益结构", ins?.id || "未记录"],
-              ["固定权益版本", ins?.version || "未记录"],
-              ["固定法律权益单位", rightsUnit(ins)],
-              [
-                "共享实际配售",
-                row.capacity ? count(row.capacity.allocatedRights, ins?.unit) : "待核实",
-              ],
-              ["共享预留", row.capacity ? count(row.capacity.reservedRights, ins?.unit) : "待核实"],
-              [
-                "共享剩余容量",
-                row.capacity && !row.capacity.warnings.length
-                  ? count(row.capacity.remainingRights, ins?.unit)
-                  : "待核实",
-              ],
-              ["身份来源", c?.sourceRef || "未记录；原期次独立保留"],
-            ]}
-          />
-          {row.capacity?.warnings.map((w) => (
-            <p className="token-attention" key={w}>
-              {w}
-            </p>
-          ))}
-          {row.tasks.map((t) => (
-            <p className="body-copy" key={t.id}>
-              {t.id} · {tokenBusinessText(t.status)} · 更新 {tokenEventTime(t.updatedAt)} ·{" "}
-              {t.reason || "无已记录异常"}
-            </p>
-          ))}
-          <p className="body-copy">
-            容量按既有授权账核对一次；发行计划、配售及法律登记不等于实际Token发行数量。
-          </p>
-        </details>
-      </Section>
-      <Section title="02 认购合约">
-        <div className="table-wrap">
-          <table className="token-source-table">
-            <thead>
-              <tr>
-                {[
-                  "发行期次及名称",
-                  "认购合约地址",
-                  "本期单价",
-                  "计划 / 实配Token",
-                  "认购状态",
-                  "部署状态",
-                  "关联业务",
-                ].map((s) => (
-                  <th key={s}>{s}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {row.offerings.map((o) => {
-                const identity = subscriptionIdentity(state, o),
-                  task = state.issuanceTasks.find((t) => t.offeringId === o.id);
-                return (
-                  <tr key={o.id}>
-                    <td>
-                      {o.name}
-                      <small>{o.id}</small>
-                    </td>
-                    <td>
-                      {ref(identity.address)}
-                      {identity.issue && (
-                        <small className="token-attention">{identity.issue}</small>
-                      )}
-                    </td>
-                    <td>{count(o.confirmationSnapshot?.offeringTerms.price ?? o.price, "USDT")}</td>
-                    <td>
-                      {o.confirmationSnapshot?.offeringTerms.tokens ?? o.tokens} /{" "}
-                      {state.allocations
-                        .filter((a) => a.offeringId === o.id)
-                        .reduce((n, a) => n + a.quantity, 0)}
-                    </td>
-                    <td>{effectiveOfferingStatus(o)}</td>
-                    <td>
-                      {task?.status === "失败"
-                        ? "部署失败"
-                        : task?.status === "Unknown"
-                          ? "结果待核实"
-                          : task?.status === "已核验" && identity.address
-                            ? "已部署"
-                            : task?.status === "已核验"
-                              ? "身份待核实"
-                              : task
-                                ? "部署中"
-                                : "未记录"}
-                    </td>
-                    <td>
-                      <div className="token-actions">
-                        <button
-                          className="token-link"
-                          onClick={() => setDrawer({ type: "offering-detail", id: o.id })}
-                        >
-                          发行档案
-                        </button>
-                        <button
-                          className="token-link"
-                          onClick={() => setDrawer({ type: "lifecycle-detail", id: o.id })}
-                        >
-                          项目运营
-                        </button>
-                        <button className="token-link" onClick={() => transactions(o.id)}>
-                          本期交易
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </Section>
-      <Section title="03 投后分配合约">
-        {shared.length === 1 ? (
-          <PiFields
-            rows={[
-              ["合约范围", "平台共享执行；本企业及本权益范围查询"],
-              ["共享合约地址", ref(shared[0].address)],
-              ["网络", shared[0].chainId === 10 ? "OP Mainnet" : "待核实"],
-            ]}
-          />
-        ) : (
-          <p className="token-attention">
-            {shared.length
-              ? "共享分配合约身份冲突，待核实。"
-              : "共享分配合约地址未记录；已有批次及业务回执仍可追溯。"}
-          </p>
-        )}
-        <div className="token-context-links">
-          <button className="btn secondary" onClick={() => transactions(undefined, "投后分配")}>
-            本权益分配交易
+      <Section
+        title="Token 合约"
+        action={
+          <button className="token-link" onClick={() => tx(undefined, "Token存续")}>
+            查看 Token 交易 →
           </button>
-          {state.distributions
-            .filter((b) =>
-              row.offerings.some(
-                (o) => o.id === b.offeringId || b.items?.some((l) => l.offeringId === o.id),
-              ),
-            )
-            .map((b) => (
-              <button
-                className="token-link"
-                key={b.id}
-                onClick={() => setDrawer({ type: "distribution-detail", id: b.id })}
-              >
-                分配记录 {b.id}
-              </button>
+        }
+      >
+        <div className="token-section-body">
+          <div className="token-contract-identity">
+            <div>
+              <span className="token-field-label">Token 名称</span>
+              <strong>{business(c?.name || ins?.name || "名称尚未记录")}</strong>
+              <span className="token-symbol">{c?.symbol || "Symbol 尚未记录"}</span>
+            </div>
+            <span className="token-status">{business(row.status)}</span>
+          </div>
+          <Metrics
+            items={[
+              ["授权发行上限", count(ins?.tokenCap)],
+              ["累计有效发行", count(row.minted)],
+              ["累计有效处置", count(row.disposed)],
+              ["当前有效 Token", count(row.current)],
+            ]}
+          />
+          <PiFields
+            rows={[
+              ["Token 合约地址", c?.address ? ref(c.address) : "Token合约地址尚未记录"],
+              ["部署网络", c?.chainId === 10 ? "OP Mainnet" : "网络尚未记录"],
+              ...(c?.standard ? [["Token 标准", c.standard] as [string, ReactNode]] : []),
+              ["部署时间（UTC+8）", tokenEventTime(c?.deployedAt)],
+            ]}
+          />
+          <details className="token-evidence">
+            <summary>授权容量、版本与部署凭证</summary>
+            <PiFields
+              rows={[
+                ["固定权益版本", ins?.version || "未记录"],
+                ["权益单位", rightsUnit(ins)],
+                [
+                  "共享实际配售",
+                  row.capacity ? count(row.capacity.allocatedRights, ins?.unit) : "待核实",
+                ],
+                [
+                  "共享预留",
+                  row.capacity ? count(row.capacity.reservedRights, ins?.unit) : "待核实",
+                ],
+                [
+                  "共享剩余容量",
+                  row.capacity && !row.capacity.warnings.length
+                    ? count(row.capacity.remainingRights, ins?.unit)
+                    : "待核实",
+                ],
+                ["最近同步（UTC+8）", tokenEventTime(c?.syncedAt)],
+                ["身份来源", c?.sourceRef || "原期次独立保留"],
+              ]}
+            />
+            {row.capacity?.warnings.map((w) => (
+              <p key={w}>{w}</p>
             ))}
+            {row.tasks.map((t) => (
+              <p key={t.id}>
+                {t.id} · {business(t.status)} · {tokenEventTime(t.updatedAt)} {t.reason || ""}
+              </p>
+            ))}
+            <p>共享授权容量沿用原容量口径，不以累计发行量代替占用。</p>
+          </details>
         </div>
-        <p className="body-copy">不展示全平台共享余额或其他企业内部批次。</p>
       </Section>
-      <button className="btn primary" onClick={() => transactions()}>
-        查看全部关联交易
-      </button>
+      <Section
+        title="认购合约"
+        action={<span className="token-muted">{row.offerings.length} 轮独立发行</span>}
+      >
+        <div className="token-section-body">
+          <div className="table-wrap">
+            <table className="token-subscription-table">
+              <thead>
+                <tr>
+                  {[
+                    "发行轮次",
+                    "认购合约地址",
+                    "发行单价",
+                    "已交付 / 计划 Token",
+                    "认购状态",
+                    "部署状态",
+                    "关联交易",
+                  ].map((h) => (
+                    <th key={h}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {row.offerings.map((o) => {
+                  const sub = subscriptionIdentity(state, o),
+                    task = state.issuanceTasks.find((t) => t.offeringId === o.id),
+                    mint = tokenTransactions(state, [o.id]).filter((t) =>
+                      t.events.some((e) => e.kind === "Token Mint"),
+                    ),
+                    delivered = mint.every((t) => t.tokenAmount !== undefined)
+                      ? mint.reduce((n, t) => n + (t.tokenAmount || 0), 0)
+                      : undefined;
+                  return (
+                    <tr key={o.id}>
+                      <td>
+                        <strong>{business(o.name)}</strong>
+                        <details className="token-subscription-more">
+                          <summary>合约信息</summary>
+                          <PiFields
+                            rows={[
+                              ["完整合约地址", ref(sub.address)],
+                              ["网络", sub.contract?.chainId === 10 ? "OP Mainnet" : "未记录"],
+                              ["部署时间（UTC+8）", tokenEventTime(sub.contract?.deployedAt)],
+                              ["部署任务", task?.id || "未记录"],
+                              ["来源", sub.contract?.sourceRef || "未记录"],
+                            ]}
+                          />
+                          <div className="token-context-links">
+                            <button
+                              className="token-link"
+                              onClick={() => setDrawer({ type: "offering-detail", id: o.id })}
+                            >
+                              发行档案
+                            </button>
+                            <button
+                              className="token-link"
+                              onClick={() => setDrawer({ type: "lifecycle-detail", id: o.id })}
+                            >
+                              项目运营
+                            </button>
+                          </div>
+                        </details>
+                      </td>
+                      <td>
+                        {sub.address ? ref(sub.address) : "认购合约地址尚未记录"}
+                        {sub.issue && <small className="token-attention">{sub.issue}</small>}
+                      </td>
+                      <td className="token-number">
+                        {count(o.confirmationSnapshot?.offeringTerms.price ?? o.price, "USDT")}
+                      </td>
+                      <td className="token-number">
+                        {count(delivered, "")} /{" "}
+                        {count(o.confirmationSnapshot?.offeringTerms.tokens ?? o.tokens, "")}
+                      </td>
+                      <td>{business(effectiveOfferingStatus(o))}</td>
+                      <td>
+                        <span className="token-status">
+                          {task?.status === "失败"
+                            ? "部署失败"
+                            : task?.status === "已核验" && sub.address
+                              ? "已部署"
+                              : task?.status === "Unknown"
+                                ? "待核实"
+                                : task
+                                  ? "部署中"
+                                  : "尚未记录"}
+                        </span>
+                      </td>
+                      <td>
+                        <button className="token-link" onClick={() => tx(o.id)}>
+                          查看交易 →
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </Section>
+      <div className="token-detail-bottom">
+        <button className="btn secondary" onClick={() => tx()}>
+          查看全部关联交易
+        </button>
+      </div>
     </div>
   );
 }
-export function TokenOperationDetail({
-  state,
-  token,
-  setDrawer,
-  toast,
-  back,
-}: Props & { token: TokenRecord }) {
-  const transaction = resolveTokenTransaction(state, token.id);
-  return transaction ? (
-    <TokenTransactionDetail
-      state={state}
-      transaction={transaction}
-      setDrawer={setDrawer}
-      toast={toast}
-      back={back}
-    />
+export function TokenOperationDetail({ state, token, ...props }: Props & { token: TokenRecord }) {
+  const t = resolveTokenTransaction(state, token.id);
+  return t ? (
+    <TokenTransactionDetail state={state} transaction={t} {...props} />
   ) : (
-    <PiEmpty text="原交易引用未找到；历史业务记录保留。" />
+    <PiEmpty text="原交易未找到，历史业务记录仍保留。" />
   );
 }
 export function TokenTransactionDetail({
@@ -293,104 +318,254 @@ export function TokenTransactionDetail({
   toast,
   back,
 }: Props & { transaction: TokenTransaction }) {
-  const ref = (v?: string) => <PiRef value={v} toast={toast} />;
+  const ref = (v?: string) => <PiRef value={v} toast={toast} />,
+    mask = (v?: string) => (v ? ref(v) : "地址尚未记录");
   const tokens = state.tokens.filter((x) => t.sourceRefs.includes(x.id)),
     payments = state.payments.filter((p) => t.sourceRefs.includes(p.id)),
-    distributionPayments = state.distributionPayments.filter((p) => t.sourceRefs.includes(p.id)),
+    dps = state.distributionPayments.filter((p) => t.sourceRefs.includes(p.id)),
     batches = state.distributions.filter(
-      (b) => t.sourceRefs.includes(b.id) || distributionPayments.some((p) => p.batchId === b.id),
+      (b) => t.sourceRefs.includes(b.id) || dps.some((p) => p.batchId === b.id),
     );
-  const paymentMethod = (sourceId: string) => {
-    const p = state.distributionPayments.find((p) => p.id === sourceId),
-      b = state.distributions.find((b) => b.id === p?.batchId);
-    return b?.paymentMethod === "claim"
+  const orderIds = [
+    ...new Set(payments.map((p) => p.orderId).concat(tokens.map((t) => t.orderId))),
+  ].filter((id) => state.orders.some((o) => o.id === id));
+  const holders = state.holders.filter((h) =>
+    tokens.some(
+      (t) =>
+        t.holderId === h.id ||
+        t.orderId === h.orderId ||
+        t.sourceHolderId === h.id ||
+        t.targetHolderId === h.id,
+    ),
+  );
+  const links: { label: string; type: string; id: string; primary: boolean }[] = [];
+  for (const id of orderIds)
+    links.push({
+      label: "认购订单",
+      type: "order-detail",
+      id,
+      primary: /认购付款|交付/.test(t.type),
+    });
+  for (const p of payments)
+    links.push({
+      label: t.type === "认购退款" ? "退款记录" : "收款记录",
+      type: "payment-detail",
+      id: p.id,
+      primary: /交付|退款/.test(t.type),
+    });
+  for (const b of batches)
+    links.push({ label: "分配批次", type: "distribution-detail", id: b.id, primary: true });
+  for (const h of holders)
+    links.push({
+      label: "持有人详情",
+      type: "holder-detail",
+      id: h.id,
+      primary: t.type === "Token转让",
+    });
+  for (const id of t.offeringIds) {
+    links.push(
+      { label: "发行档案", type: "offering-detail", id, primary: false },
+      { label: "项目运营", type: "lifecycle-detail", id, primary: false },
+    );
+    if (t.type === "合约部署")
+      links.push({
+        label: "权益合约详情",
+        type: "contract-detail",
+        id: "CONTRACT:" + id,
+        primary: true,
+      });
+  }
+  for (const w of state.wallets.filter((w) =>
+    t.events.some((e) =>
+      [e.to?.toLowerCase(), e.from?.toLowerCase()].includes(w.address.toLowerCase()),
+    ),
+  ))
+    links.push({ label: "企业钱包", type: "wallet-detail", id: w.id, primary: false });
+  const primary = links.filter((l) => l.primary),
+    more = links.filter((l) => !l.primary);
+  const button = (l: (typeof links)[number]) => (
+    <button
+      key={l.type + l.id}
+      className="btn secondary"
+      onClick={() => setDrawer({ type: l.type, id: l.id })}
+    >
+      {l.label}
+      {primary.filter((x) => x.label === l.label).length > 1 ? " · " + l.id : ""}
+    </button>
+  );
+  const contracts = t.contractIds
+    .map((id) => state.tokenQueryEvidence?.contracts.find((c) => c.id === id))
+    .filter((c) => !!c?.address);
+  const paymentMethod = (id: string) =>
+    state.distributions.find(
+      (b) => b.id === state.distributionPayments.find((p) => p.id === id)?.batchId,
+    )?.paymentMethod === "claim"
       ? "投资者领取"
-      : b?.paymentMethod === "push"
-        ? "直接支付"
-        : "原记录未区分";
-  };
+      : "直接支付";
   return (
     <div className="token-module token-detail">
-      <Header kind="交易记录" title={t.type} back={back} />
+      <Header
+        kind="交易记录"
+        title={business(t.type)}
+        subtitle={t.offeringIds
+          .map((id) => business(state.offerings.find((o) => o.id === id)?.name || id))
+          .join(" / ")}
+        back={back}
+      />
       {(t.issues.length > 0 || t.scope === "pending") && (
         <div className="token-alert">
           {t.scope === "pending" && (
-            <p>尚未取得可信交易Hash及网络；以下为原请求或业务回执，不作为已发生链上交易。</p>
+            <p>尚未取得可信链上记录，以下为原业务请求或回执，不代表链上已执行。</p>
           )}
           {t.issues.map((i) => (
-            <p key={i}>{tokenBusinessText(i)}</p>
+            <p key={i}>{business(i)}</p>
           ))}
         </div>
       )}
-      <Section title="01 交易基本信息">
+      <Section
+        title="交易概况"
+        action={
+          <span className={"token-status " + (/失败|核实/.test(t.status) ? "attention" : "")}>
+            {business(t.status)}
+          </span>
+        }
+      >
+        <div className="token-section-body">
+          <Metrics
+            items={[
+              ...(t.events.some((e) => e.kind.includes("Token"))
+                ? [["Token 数量", count(t.tokenAmount)] as [string, string]]
+                : []),
+              ...(t.events.some((e) => e.usdtMinor !== undefined || e.requestedMinor !== undefined)
+                ? [
+                    [
+                      "实际 USDT 金额",
+                      t.usdtMinor === undefined ? "待核实" : count(t.usdtMinor / 1e6, "USDT"),
+                    ] as [string, string],
+                  ]
+                : []),
+            ]}
+          />
+          <PiFields
+            rows={[
+              [
+                t.scope === "pending" ? "原记录时间（UTC+8）" : "交易时间（UTC+8）",
+                tokenEventTime(t.at),
+              ],
+              ["网络", t.chainId === 10 ? "OP Mainnet" : "网络尚未记录"],
+              ...(t.hash ? [["交易 Hash", ref(t.hash)] as [string, ReactNode]] : []),
+              ...contracts.map(
+                (c) =>
+                  [
+                    c!.kind === "subscription"
+                      ? "认购合约地址"
+                      : c!.kind === "distribution"
+                        ? "分配执行合约地址"
+                        : "Token 合约地址",
+                    ref(c!.address),
+                  ] as [string, ReactNode],
+              ),
+            ]}
+          />
+          {t.type.includes("托管") && (
+            <p className="token-scope-note">认购付款由认购合约托管，尚不属于企业实际到账。</p>
+          )}
+          {t.offeringIds.length > 1 && (
+            <p className="token-scope-note">
+              整笔交易 · {t.offeringIds.length} 轮发行，以下按事件展示各期归属。
+            </p>
+          )}
+        </div>
+      </Section>
+      <Section title="实际交易结果">
+        <div className="token-section-body">
+          <div className="token-result-list">
+            {t.events.map((e, i) => (
+              <article className="token-result" key={e.kind + i}>
+                <div>
+                  <h3>
+                    {e.kind === "Token Mint"
+                      ? "投资者收到 Token"
+                      : e.kind === "企业USDT到账"
+                        ? "企业钱包到账"
+                        : business(e.kind)}
+                  </h3>
+                  <span className="token-muted">
+                    {e.offeringIds
+                      .map((id) => business(state.offerings.find((o) => o.id === id)?.name || id))
+                      .join(" / ")}
+                  </span>
+                </div>
+                <div className="token-result-value">
+                  <strong>
+                    {e.verified
+                      ? e.kind.includes("Token")
+                        ? count(e.tokenAmount)
+                        : e.usdtMinor === undefined
+                          ? "—"
+                          : count(e.usdtMinor / 1e6, "USDT")
+                      : "待核实"}
+                  </strong>
+                  <span className="token-status">
+                    {e.verified
+                      ? "已确认"
+                      : business(e.status) === "已确认"
+                        ? "待核实"
+                        : business(e.status)}
+                  </span>
+                </div>
+                <div className="token-result-addresses">
+                  {e.from && <span>转出 {ref(e.from)}</span>}
+                  {e.to && <span>接收 {ref(e.to)}</span>}
+                  {e.source === "distribution-payment" && (
+                    <span>支付方式 · {paymentMethod(e.sourceId)}</span>
+                  )}
+                </div>
+                {!e.verified && (
+                  <p className="token-attention">
+                    {business(e.reason || "尚无完整有效凭证，不计成功金额。")}
+                    {e.requestedMinor !== undefined
+                      ? " 申请金额 " + count(e.requestedMinor / 1e6, "USDT")
+                      : e.tokenAmount !== undefined
+                        ? " 原记录 " + count(e.tokenAmount)
+                        : ""}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </Section>
+      <Section title="关联业务">
+        <div className="token-section-body">
+          <div className="token-context-links">{primary.map(button)}</div>
+          {!primary.length && <p className="token-muted">本次交易没有可直接查看的关联业务。</p>}
+          {more.length > 0 && (
+            <details className="token-evidence">
+              <summary>更多关联记录</summary>
+              <div className="token-related-list">
+                {more.map((l) => (
+                  <button
+                    key={l.type + l.id}
+                    className="token-link"
+                    onClick={() => setDrawer({ type: l.type, id: l.id })}
+                  >
+                    {l.label} · {l.id}
+                  </button>
+                ))}
+              </div>
+            </details>
+          )}
+        </div>
+      </Section>
+      <details className="token-technical">
+        <summary>更多交易与技术信息</summary>
         <PiFields
           rows={[
-            ["交易类型", t.type],
-            ["交易状态", t.status],
-            ["业务核对", t.issues.length ? "存在待核实事项" : "现有来源已核对"],
-            ["交易发生时间（UTC+8）", t.scope === "transaction" ? tokenEventTime(t.at) : "未记录"],
-            ["原请求 / 记录时间（UTC+8）", t.scope === "pending" ? tokenEventTime(t.at) : "—"],
             ["确认时间（UTC+8）", tokenEventTime(t.confirmedAt)],
-            ["交易Hash", ref(t.hash)],
-            ["网络", t.chainId === 10 ? "OP Mainnet" : t.chainId ? "网络需核实" : "未记录"],
-            [
-              "Token数量",
-              t.events.some((e) => e.kind.includes("Token")) ? count(t.tokenAmount) : "—",
-            ],
-            [
-              "实际USDT金额",
-              t.usdtMinor === undefined ? "未核实实际转账" : count(t.usdtMinor / 1e6, "USDT"),
-            ],
-            [
-              "关联发行期次",
-              t.offeringIds
-                .map((id) => state.offerings.find((o) => o.id === id)?.name || id)
-                .join("、"),
-            ],
-            [
-              "合约身份",
-              t.contractIds.length ? t.contractIds.join("、") : "来源地址及合约身份按下方事件核对",
-            ],
+            ["业务核对", t.issues.length ? "存在待核实事项" : "现有测试来源已核对"],
           ]}
         />
-      </Section>
-      <Section title="02 资产变动及业务结果">
-        {t.events.map((e, index) => (
-          <div className="token-event" key={e.kind + ":" + index}>
-            <h4>{e.kind}</h4>
-            <PiFields
-              rows={[
-                ["原业务来源", e.sourceId.split("|").join("、")],
-                ["结果", e.verified ? "原记录已确认" : "结果待核实"],
-                ...(e.kind.includes("Token")
-                  ? [["Token数量", count(e.tokenAmount)] as [string, string]]
-                  : [
-                      [
-                        "实际USDT",
-                        e.usdtMinor === undefined ? "未核实" : count(e.usdtMinor / 1e6, "USDT"),
-                      ] as [string, string],
-                    ]),
-                ["转出 / 付款地址", mask(e.from)],
-                ["转入 / 接收地址", mask(e.to)],
-                ["发生时间（UTC+8）", tokenEventTime(e.at)],
-                ...(e.source === "distribution-payment"
-                  ? [["支付方式", paymentMethod(e.sourceId)] as [string, string]]
-                  : []),
-              ]}
-            />
-            {e.requestedMinor !== undefined && !e.verified && (
-              <p className="body-copy">
-                请求金额 {count(e.requestedMinor / 1e6, "USDT")}，不代表已付或已到账。
-              </p>
-            )}
-          </div>
-        ))}
-        {t.events.some((e) => e.kind === "Token Mint") && (
-          <p className="body-copy">
-            Token Mint与实际USDT
-            Transfer为同一原子交付中的独立事件；可选业务释放事件不能替代实际转账。
-          </p>
-        )}
         {tokens.map((token) => {
           const v = tokenRecordView(state, token);
           return (
@@ -424,7 +599,7 @@ export function TokenTransactionDetail({
                     ["登记引用", h.id],
                     ["当前Token余额", count(h.tokens)],
                     ["当前登记权益", h.rights + " " + rightsUnit(v.instrument)],
-                    ["当前登记状态", tokenBusinessText(h.registration)],
+                    ["当前登记状态", business(h.registration)],
                   ]}
                 />
               ))}
@@ -438,137 +613,41 @@ export function TokenTransactionDetail({
             </details>
           );
         })}
-        <div className="token-context-links">
-          {t.offeringIds.map((id) => (
-            <button
-              className="btn secondary"
-              key={"off" + id}
-              onClick={() => setDrawer({ type: "offering-detail", id })}
-            >
-              发行档案 {id}
-            </button>
-          ))}
-          {t.offeringIds.map((id) => (
-            <button
-              className="btn secondary"
-              key={"project" + id}
-              onClick={() => setDrawer({ type: "lifecycle-detail", id })}
-            >
-              项目运营 {id}
-            </button>
-          ))}
-          {payments.map((p) => (
-            <button
-              className="btn secondary"
-              key={"pay" + p.id}
-              onClick={() => setDrawer({ type: "payment-detail", id: p.id })}
-            >
-              {p.refundEvidence ? "收款与退款" : "收款记录"} {p.id}
-            </button>
-          ))}
-          {[
-            ...new Set(
-              payments
-                .map((p) => p.orderId)
-                .concat(tokens.map((t) => t.orderId))
-                .filter((id) => state.orders.some((o) => o.id === id)),
-            ),
-          ].map((id) => (
-            <button
-              className="btn secondary"
-              key={id}
-              onClick={() => setDrawer({ type: "order-detail", id })}
-            >
-              认购订单 {id}
-            </button>
-          ))}
-          {state.holders
-            .filter((h) =>
-              tokens.some(
-                (t) =>
-                  t.holderId === h.id ||
-                  t.orderId === h.orderId ||
-                  t.sourceHolderId === h.id ||
-                  t.targetHolderId === h.id,
-              ),
-            )
-            .map((h) => (
-              <button
-                className="btn secondary"
-                key={h.id}
-                onClick={() => setDrawer({ type: "holder-detail", id: h.id })}
-              >
-                登记详情 {h.id}
-              </button>
-            ))}
-          {batches.map((b) => (
-            <button
-              className="btn secondary"
-              key={b.id}
-              onClick={() => setDrawer({ type: "distribution-detail", id: b.id })}
-            >
-              分配记录 {b.id}
-            </button>
-          ))}
-          {state.wallets
-            .filter((w) =>
-              t.events.some(
-                (e) =>
-                  e.to?.toLowerCase() === w.address.toLowerCase() ||
-                  e.from?.toLowerCase() === w.address.toLowerCase(),
-              ),
-            )
-            .map((w) => (
-              <button
-                className="btn secondary"
-                key={w.id}
-                onClick={() => setDrawer({ type: "wallet-detail", id: w.id })}
-              >
-                企业钱包 {w.name}
-              </button>
-            ))}
-        </div>
-      </Section>
-      <Section title="03 更多技术证据">
-        <details className="token-evidence">
-          <summary>事件Log、区块、原意图及同步依据</summary>
-          {t.events.map((e, i) => (
-            <div className="token-event" key={i}>
-              <PiFields
-                rows={[
-                  ["事件类型", e.kind],
-                  ["Hash", ref(e.hash)],
-                  ["Log Index", e.logIndex ?? "未记录"],
-                  ["区块", e.blockNumber ?? "未记录"],
-                  ["原Intent / 任务", ref(e.intentId)],
-                  ["来源", e.source + " / " + e.sourceId],
-                  ["完整转出地址", ref(e.from)],
-                  ["完整转入地址", ref(e.to)],
-                  ["确认时间（UTC+8）", tokenEventTime(e.confirmedAt)],
-                ]}
-              />
-            </div>
-          ))}
-          {payments.map((p) => (
+
+        {t.events.map((e, i) => (
+          <div className="token-evidence" key={i}>
+            <h3>{business(e.kind)}</h3>
             <PiFields
-              key={p.id}
               rows={[
-                ["原付款", p.id],
-                ["托管合约", ref(p.fundsEvidence?.escrowContract)],
-                ["USDT合约", ref(p.fundsEvidence?.tokenAddress)],
-                ["交付最终性", p.fundsEvidence?.deliveryFinal ? "最终确认" : "待核实"],
-                ["同步状态", p.fundsEvidence?.syncStatus || "未记录"],
-                ["最近同步（UTC+8）", tokenEventTime(p.fundsEvidence?.lastSyncedAt)],
-                ["原退款意图", ref(p.refundEvidence?.refundIntentId)],
-                ["退款授权", p.refundEvidence?.authorizationRef || "未记录"],
+                ["Hash", ref(e.hash)],
+                ["Log Index", e.logIndex ?? "未记录"],
+                ["区块", e.blockNumber ?? "未记录"],
+                ["原任务 / Intent", ref(e.intentId)],
+                ["原始业务来源", e.source + " / " + e.sourceId],
+                ["确认时间（UTC+8）", tokenEventTime(e.confirmedAt)],
+                ["事件核验", e.verified ? "已核验" : "未通过核验"],
               ]}
             />
-          ))}
-          <p className="body-copy">
-            当前仅有测试来源，未配置生产可信合约与交易服务，因此不生成链上浏览器入口。
-          </p>
-        </details>
-      </Section>
+          </div>
+        ))}
+        {payments.map((p) => (
+          <PiFields
+            key={p.id}
+            rows={[
+              ["原付款", p.id],
+              ["托管合约", ref(p.fundsEvidence?.escrowContract)],
+              ["USDT 合约", ref(p.fundsEvidence?.tokenAddress)],
+              ["同步状态", p.fundsEvidence?.syncStatus || "未记录"],
+              ["最近同步（UTC+8）", tokenEventTime(p.fundsEvidence?.lastSyncedAt)],
+              ["原退款意图", ref(p.refundEvidence?.refundIntentId)],
+              ["退款授权", p.refundEvidence?.authorizationRef || "未记录"],
+            ]}
+          />
+        ))}
+        <p className="token-muted">
+          测试环境凭证，不提供生产链上浏览器链接。真实服务 NOT VERIFIED。
+        </p>
+      </details>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { tokenProductDemo, TOKEN_DEMO_KEY, type TokenDemoMode } from './tokenDemoData';
 import {OrderList,OrderDetail} from './IssuerOrderViews';
 import {FundsRecords,PaymentDetail} from './IssuerFundsViews';
 import {DistributionRecords,BatchPaymentSummary} from './IssuerDistributionRecords';
@@ -576,9 +577,10 @@ function Restricted({ state, goKyb }: { state: AppState; goKyb: () => void }) {
 
 function App() {
   const initialRoute = parseRoute();
-  const [initialLoad] = useState(() => loadIssuerState(localStorage, emptyState));
+  const [tokenDemo] = useState<TokenDemoMode|undefined>(()=>{const q=new URLSearchParams(window.location.search).get('tokenDemo');if(q==='normal'||q==='exceptions')sessionStorage.setItem(TOKEN_DEMO_KEY,q);const mode=sessionStorage.getItem(TOKEN_DEMO_KEY);return mode==='normal'||mode==='exceptions'?mode:undefined;});
+  const [initialLoad] = useState<ReturnType<typeof loadIssuerState>>(() => tokenDemo?{state:tokenProductDemo(tokenDemo),source:'empty',readRaw:null}:loadIssuerState(localStorage, emptyState));
   const lastStoredRaw = useRef<string | null>(initialLoad.source === "v4" ? initialLoad.readRaw || null : null);
-  const [state, setRawState] = useState<AppState>(() => refreshSandboxSale(initialLoad.state, localStorage.getItem('rwa-v11-demo-business-date') || initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));
+  const [state, setRawState] = useState<AppState>(() => tokenDemo?initialLoad.state:refreshSandboxSale(initialLoad.state, localStorage.getItem('rwa-v11-demo-business-date') || initialLoad.state.sandboxClock || sandboxBusinessDate(new Date().toISOString())));
   const setState: React.Dispatch<React.SetStateAction<AppState>> = update => setRawState(previous => recordBusinessChanges(previous, typeof update === "function" ? update(previous) : update));
   const [storageIssue, setStorageIssue] = useState<StorageIssue | undefined>(initialLoad.issue);
   const [importError, setImportError] = useState("");
@@ -593,7 +595,7 @@ function App() {
   const [mobileNav, setMobileNav] = useState(false);
 
   useEffect(() => {
-    if (storageIssue) return;
+    if (tokenDemo || storageIssue) return;
     const result = persistIssuerState(localStorage, state, lastStoredRaw.current);
     if (result.error) {
       let raw = "";
@@ -606,7 +608,7 @@ function App() {
     }
   }, [state, storageIssue]);
   useEffect(() => {
-    if (!jointTestEnabled(localStorage, window.location.hostname)) return;
+    if (tokenDemo || !jointTestEnabled(localStorage, window.location.hostname)) return;
     const update = () => setState(current => jointTestEnabled(localStorage, window.location.hostname)
       ? syncJointClaimRequests(syncJointClaimFunding(syncJointOrders(syncJointIssuerOutcomes(
           localStorage.getItem('rwa-v11-demo-business-date') && localStorage.getItem('rwa-v11-demo-business-date') !== current.sandboxClock
@@ -724,7 +726,7 @@ function App() {
   const unread = visibleMessages(state).filter((m) => !m.read).length;
   const restricted = state.kybStatus !== "已通过";
   const activeMeta = nav.find((n) => n.id === module)!;
-  const demoAccount = activeDemoIssuer();
+  const demoAccount = tokenDemo ? 'token-product-demo' : activeDemoIssuer();
 
   if (window.location.pathname === '/test-controls/issuer') {
     if (!internalControlAllowed()) return <main><h1>页面不可用</h1></main>;
@@ -858,10 +860,10 @@ function App() {
               </button>
               {accountOpen && <div className="account-menu" role="menu">
                 <div className="account-menu-identity"><b>{state.company?.name || "尚未创建企业"}</b><small>{demoAccount?.includes("@") ? demoAccount : "演示企业账号"} · 企业管理员</small></div>
-                <button role="menuitem" onClick={leaveDemoIssuer}>退出演示企业</button>
+                <button role="menuitem" onClick={tokenDemo?()=>{sessionStorage.removeItem(TOKEN_DEMO_KEY);sessionStorage.removeItem('rwa-issuer-detail-route');window.location.assign('/issuer');}:leaveDemoIssuer}>退出演示企业</button>
               </div>}
             </div>
-            <button className="icon-btn account-exit" onClick={leaveDemoIssuer}>退出</button>
+            <button className="icon-btn account-exit" onClick={tokenDemo?()=>{sessionStorage.removeItem(TOKEN_DEMO_KEY);sessionStorage.removeItem('rwa-issuer-detail-route');window.location.assign('/issuer');}:leaveDemoIssuer}>退出</button>
           </div>
           {messagesOpen && (
             <Messages
@@ -872,7 +874,8 @@ function App() {
             />
           )}
         </div>
-        <div className={`page ${workspace ? "has-workspace" : ""}`}>
+        {tokenDemo&&<div className="token-demo-banner"><div><strong>Token 产品演示 · {tokenDemo==='normal'?'完整正常场景':'独立异常案例'}</strong><span>测试环境 · 虚构地址与交易 · 仅当前会话，不写入原账户</span></div><div><button onClick={()=>window.location.assign('/token?tab='+encodeURIComponent('合约管理')+'&tokenDemo='+(tokenDemo==='normal'?'exceptions':'normal'))}>{tokenDemo==='normal'?'查看异常案例':'返回正常场景'}</button><button onClick={()=>{sessionStorage.removeItem(TOKEN_DEMO_KEY);sessionStorage.removeItem('rwa-issuer-detail-route');window.location.assign('/issuer');}}>退出演示</button></div></div>}
+        <div className={`page ${workspace ? "has-workspace" : ""} ${workspace&&["contract-detail","token-detail","token-transaction-detail"].includes(workspace.type)?"token-page-workspace":""}`}>
           {workspace ? (
             <WorkspaceRouter
               workspace={workspace}
@@ -961,7 +964,7 @@ function App() {
           {toast}
         </div>
       )}
-      <QuickTestAssistant state={state} setState={setState} toast={setToast} />
+      {!tokenDemo&&<QuickTestAssistant state={state} setState={setState} toast={setToast} />}
       {mobileNav && <div className="backdrop mobile" onClick={() => setMobileNav(false)} />}
     </div>
   );
@@ -1009,7 +1012,7 @@ function WorkspaceRouter({
   };
   if (!meta) {
     return (
-      <div className="business-workspace detail-workspace">
+      <div className={`business-workspace detail-workspace ${["contract-detail","token-detail","token-transaction-detail"].includes(workspace.type)?"token-workspace":""}`}>
         <DrawerPanel
           inline
           drawer={workspace}
@@ -3838,7 +3841,7 @@ function DrawerPanel({
   return (
     <div className={`drawer-layer ${inline ? "inline" : ""}`}>
       {!inline && <div className="backdrop" onClick={requestClose} />}
-      <aside className={`drawer ${inline ? "inline" : ""}`}>
+      <aside className={`drawer ${inline ? "inline" : ""} ${["contract-detail","token-detail","token-transaction-detail"].includes(drawer.type)?"token-detail-shell":""}`}>
         <div className="drawer-head">
           <div>
             <div className="eyebrow">RWA ISSUER</div>
@@ -4692,7 +4695,7 @@ function DrawerPanel({
             </>
           )}
         </div>
-        {!["catalog", "portal-preview"].includes(drawer.type) && (
+        {!["catalog", "portal-preview", "contract-detail", "token-detail", "token-transaction-detail"].includes(drawer.type) && (
           <div className="drawer-footer">
             <Button variant="ghost" onClick={requestClose}>
               关闭
@@ -6769,5 +6772,6 @@ function CreateDistribution({
 }
 
 export default function IssuerDemoApp() {
-  return activeDemoIssuer() ? <App /> : <IssuerDemoAccess />;
+  const demo=new URLSearchParams(window.location.search).get('tokenDemo')||sessionStorage.getItem(TOKEN_DEMO_KEY);
+  return ['normal','exceptions'].includes(demo||'') || activeDemoIssuer() ? <App /> : <IssuerDemoAccess />;
 }

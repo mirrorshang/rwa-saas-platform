@@ -184,6 +184,18 @@ export function tokenContractInventory(state: AppState) {
           continue;
         }
         seen.set(key, signature);
+        if (
+          t.operation === "Mint / 交付" &&
+          (!tokenRecordView(state, t).fundsVerified ||
+            !observation ||
+            !g.contract ||
+            !isAddress(g.contract.address) ||
+            !isAddress(observation.to) ||
+            !Number.isSafeInteger(observation.blockNumber))
+        ) {
+          unknown = true;
+          continue;
+        }
         if (!Number.isFinite(t.amount) || t.amount < 0 || !finalToken(t)) {
           unknown = true;
           continue;
@@ -349,7 +361,10 @@ export interface TokenTransaction {
   requestedMinor?: number;
   scope: "transaction" | "pending";
 }
-export function tokenTransactions(state: AppState): TokenTransaction[] {
+export function tokenTransactions(
+  state: AppState,
+  offeringScope?: readonly string[],
+): TokenTransaction[] {
   const observations = queryEvidence(state)?.observations || [],
     contracts = queryEvidence(state)?.contracts || [];
   const sourceScope = (source: string, id: string) =>
@@ -485,7 +500,8 @@ export function tokenTransactions(state: AppState): TokenTransaction[] {
           kind: "Token Mint",
           hash: e.mintTxHash,
           logIndex: e.mintLogIndex,
-          tokenAmount: verified ? v.allocation?.quantity : undefined,
+          tokenAmount: verified && completeIdentity ? v.allocation?.quantity : undefined,
+          verified: verified && completeIdentity,
           reason: mintReason,
         },
         mintObservation,
@@ -716,7 +732,7 @@ export function tokenTransactions(state: AppState): TokenTransaction[] {
     rows.push(e);
     grouped.set(key, rows);
   }
-  return [...grouped.entries()]
+  const transactions = [...grouped.entries()]
     .map(([id, rows]) => {
       const unique = new Map<string, QueryEvent>(),
         issues: string[] = [];
@@ -775,7 +791,7 @@ export function tokenTransactions(state: AppState): TokenTransaction[] {
         pending = es.some((e) => e.status === "待确认"),
         status = failed
           ? "失败"
-          : es.some((e) => e.status === "结果待核实")
+          : es.some((e) => e.status === "结果待核实" || !e.verified)
             ? "结果待核实"
             : pending
               ? "待确认"
@@ -790,7 +806,6 @@ export function tokenTransactions(state: AppState): TokenTransaction[] {
       const validEvents =
         !failed &&
         !pending &&
-        status !== "结果待核实" &&
         scope === "transaction" &&
         es.every((e) => e.logIndex !== undefined || e.kind === "合约部署") &&
         !conflict &&
@@ -813,11 +828,13 @@ export function tokenTransactions(state: AppState): TokenTransaction[] {
         events: es,
         issues: [...new Set(issues)],
         tokenAmount:
-          validEvents && tokenEvents.length
+          validEvents &&
+          tokenEvents.length &&
+          es.filter((e) => e.kind.includes("Token")).every((e) => e.verified)
             ? tokenEvents.reduce((n, e) => n + (e.tokenAmount || 0), 0)
             : undefined,
         usdtMinor:
-          validEvents && moneyEvents.length
+          validEvents && moneyEvents.length && moneyEvents.every((e) => e.verified)
             ? moneyEvents.reduce((n, e) => n + (e.usdtMinor || 0), 0)
             : undefined,
         requestedMinor: rows.find((e) => e.requestedMinor !== undefined)?.requestedMinor,
@@ -828,6 +845,44 @@ export function tokenTransactions(state: AppState): TokenTransaction[] {
       (a, b) =>
         (Date.parse(b.at || "") || 0) - (Date.parse(a.at || "") || 0) || a.id.localeCompare(b.id),
     );
+  if (!offeringScope) return transactions;
+  return transactions.flatMap((t) => {
+    const events = t.events.filter((e) => e.offeringIds.some((id) => offeringScope.includes(id)));
+    if (!events.length) return [];
+    const partial = events.some((e) => e.offeringIds.some((id) => !offeringScope.includes(id)));
+    const eligible = (e: QueryEvent) =>
+      e.verified &&
+      e.status === "已确认" &&
+      e.chainId === 10 &&
+      !!e.hash &&
+      (e.logIndex !== undefined || e.kind === "合约部署");
+    const tokens = events.filter((e) => e.kind.includes("Token")),
+      money = events.filter((e) => e.usdtMinor !== undefined);
+    const blocked = t.status === "失败" || partial;
+    return [
+      {
+        ...t,
+        events,
+        offeringIds: [
+          ...new Set(
+            events.flatMap((e) => e.offeringIds.filter((id) => offeringScope.includes(id))),
+          ),
+        ],
+        tokenAmount:
+          !blocked && tokens.length && tokens.every(eligible)
+            ? tokens.reduce((n, e) => n + (e.tokenAmount || 0), 0)
+            : undefined,
+        usdtMinor:
+          !blocked && money.length && money.every(eligible)
+            ? money.reduce((n, e) => n + (e.usdtMinor || 0), 0)
+            : undefined,
+        requestedMinor: events.length === 1 ? events[0].requestedMinor : undefined,
+        issues: partial
+          ? [...t.issues, "跨期共同事件无法按本期拆分金额，请查看整笔交易及归属"]
+          : t.issues,
+      },
+    ];
+  });
 }
 export function resolveTokenTransaction(state: AppState, id: string) {
   return tokenTransactions(state).find((t) => t.id === id || t.sourceRefs.includes(id));

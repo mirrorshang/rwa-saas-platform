@@ -1,0 +1,127 @@
+[
+  {
+    "p": "README.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/BUG-TRACKING/V1.1-MANUAL-TEST-ISSUE-REGISTER.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/ENGINEERING-HANDOVER/DOCUMENTATION-INDEX.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/ENGINEERING-HANDOVER/ENGINEERING-QUICKSTART.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/ENGINEERING-HANDOVER/README.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/ENGINEERING-HANDOVER/VERSION-BASELINE.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/ISSUER/README.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/README.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/V1.1-ISSUER-DASHBOARD-REPORTS-FINAL-PRD.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/V1.1-ISSUER-FINAL-DISPLAY-SPEC.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/V1.1-ISSUER-FINAL-OPTIMIZATION-PRD.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/V1.1-ISSUER-POST-INVESTMENT-UI-READY-PRD.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/V1.1-ISSUER-PROJECT-CENTERED-UI-READY-PRD.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/V1.1-ISSUER-PROJECT-OPERATIONS-OPTIMIZATION-PRD.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/V1.1-JOINT-BUSINESS-FLOW.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/V1.1-PRD-DELTA.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-FINAL-PAGE-FIELD-REVIEW.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V1.1-FINAL-PRODUCT-CLOSURE-REPORT.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/V1.1/README.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/V1.1/S08/engineering/BUSINESS-STATE-MACHINES.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/V1.1/S08/engineering/DATA-DICTIONARY.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/V1.1/S08/engineering/ENGINEERING-HANDOVER.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/V1.1/S08/issuer/ISSUER-V1.1-USER-MANUAL.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/ENGINEERING-HANDOVER/ISSUER-V1.1.0-RELEASE.md",
+    "existing": [],
+    "new": []
+  },
+  {
+    "p": "docs/PRODUCT/ISSUER-V1.1-FINAL-PRD.md",
+    "existing": [],
+    "new": []
+  }
+]

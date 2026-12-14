@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-14",
+  "origin": "http://127.0.0.1:5205",
+  "method": "actual CUA browser UI",
+  "observed": [
+    {
+      "mode": "normal",
+      "title": "Issuer 1.1 · 企业发行管理",
+      "version": "Issuer 1.1 · 测试环境",
+      "projects": 19,
+      "receivedUSDT": 299700,
+      "holders": 33,
+      "tasks": 16
+    },
+    {
+      "mode": "exception",
+      "projects": 22,
+      "receivedUSDT": 301000,
+      "holders": 35,
+      "tasks": 18,
+      "warning": "原记录需核对，DST-1003支付与应付不一致、DST-1014支付结果待核实"
+    },
+    {
+      "mode": "empty",
+      "projects": 0,
+      "receivedUSDT": 0,
+      "holders": 0,
+      "tasks": 0,
+      "empty": "当前没有需要企业处理的履约事项；尚无发行项目"
+    },
+    {
+      "exit": "back to /issuer",
+      "result": "企业发行管理后台入驻/演示入口，无完整演示banner"
+    }
+  ],
+  "scope": "startup / version label / three scenario switching / safe exit; no new full historical visual audit"
+}

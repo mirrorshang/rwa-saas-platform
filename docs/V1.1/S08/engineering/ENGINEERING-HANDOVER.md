@@ -1,3 +1,17 @@
+## Issuer 1.1 最终前端交接（1.1.0，2026-12-14）
+
+唯一规格为[正式PRD](../../../PRODUCT/ISSUER-V1.1-FINAL-PRD.md)，实际发布/分支/测试见[发布索引](../../../ENGINEERING-HANDOVER/ISSUER-V1.1.0-RELEASE.md)。绑定已验收候选6d757044、业务源码dc8173a4，本轮无业务规则变更。下文旧版本/实施状态按日期保留；真实API均为需求契约而非已接入服务。
+
+实施阅读顺序：PRD→使用手册→[字段字典](DATA-DICTIONARY.md)→[状态机](BUSINESS-STATE-MACHINES.md)→[API与数据契约](API-AND-DATA-CONTRACT.md)→[后端待办](BACKEND-IMPLEMENTATION-BACKLOG.md)。Object ID/tenantId及版本是权威边界；固定确认/发布/登记日/逐人分配快照不可被当前资料覆盖。
+
+服务端接入必须分别实现身份/KYB与文件、资产权益版本/容量、发行任务与公开白名单、订单/托管核验、配售/登记、原子Mint+USDT释放、授权退款、计划/报告/决议/唯一批次、备付/Claim/实付、本金清偿、审计与报表投影。请求携带租户、主体权限、expectedVersion和幂等业务键；回执分submitted/processing/final/failed/reverted/unknown，不接受前端成功标签直接入账。
+
+原始链上事件先存证，chainId+规范化Hash+logIndex唯一；监听与定时游标补扫共同恢复，Unknown先核原意图/receipt；已链上成功只补投影，不再Mint/转账。登记先于同交易Mint与固定钱包Transfer，部分实配差额按原付款授权退款，企业无退款权限。租息股息/本金逐人应付冻结，跨期同决议唯一批次、shared合约按tenant/source/scope/batch隔离，服务端验证合约余额/权限/重放/重入及最终性，生产安全未验证不可直接上线。
+
+验收至少保留：历史快照不变、并发容量、重复/冲突Hash和不同Log、多付款不超配售、错误钱包/未登记/未知不计到账、退款原付款关联、租金绝对比例与尾差、多期同源、Actual/365与实际本金、股息完整分母、未到登记日、重复提交/领取、部分领取企业完成但未付、本金未实付不得清偿、跨租户与公开白名单、时区精度、CSV脱敏/公式注入。接口路径和Provider能力由工程师另行定稿，不实施本Goal之外的真实接入和部署。
+
+---
+
 # 工程师总交接指南
 
 > 最终演示存储补充：切换原投后专项时清理的仅为本轮closure命名空间（私有预置与公开投影均可重建），原账号及原pi专项持久化原文保留。原pi数据写入遇QuotaExceededError时，当前修改降级保存到同一pi前缀的sessionStorage，读取优先本会话，退出浏览器后重新读取原持久化；不删除或覆盖原文，不把存储失败算成功。若会话也不足则仍进入原保护页。完整场景切换会恢复对应预置，勿把演示会话当长期数据保存。

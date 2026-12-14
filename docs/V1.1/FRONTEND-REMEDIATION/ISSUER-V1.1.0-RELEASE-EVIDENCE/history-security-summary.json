@@ -1,0 +1,23 @@
+{
+  "scope": "all reachable HEAD blobs",
+  "commits": "241",
+  "objects": 3801,
+  "blobs": 2339,
+  "texts": 1728,
+  "lfs": 0,
+  "suspiciousPaths": [],
+  "large": [],
+  "hits": [
+    {
+      "rule": "credential-url",
+      "sha": "75f9586e623c8334ae80ecdd48f338442178802e",
+      "path": "docs/V1.1/S06/evidence/S06/residential-export.json",
+      "line": 7
+    }
+  ],
+  "resolution": {
+    "rule": "credential-url",
+    "result": "FALSE_POSITIVE",
+    "reason": "escaped JSON fictional export; parsed https://example.test URL has no username/password; regex crossed escaped JSON boundaries"
+  }
+}

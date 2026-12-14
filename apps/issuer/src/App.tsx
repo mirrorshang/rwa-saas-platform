@@ -845,7 +845,7 @@ function App() {
       <main>
         {finalDemoMode()&&<div className="closure-demo-banner"><b>最终验收演示 · 测试环境</b><span>独立虚构业务数据，不发生真实交易</span><a href="/issuer?closureDemo=normal">正常场景</a><a href="/issuer?closureDemo=exception">异常场景</a><a href="/issuer?closureDemo=empty">空数据</a><a href="/issuer" onClick={()=>sessionStorage.removeItem(detailSessionKey())}>退出完整演示</a></div>}
         {specialistDemoMode()&&!finalDemoMode()&&<div className="info-bar" style={{margin:0,borderRadius:0}}>投后专项测试环境 · 独立演示数据 · <a href="/revenue?tab=项目运营&piScenario=normal">正常场景</a> · <a href="/revenue?tab=项目运营&piScenario=exception">异常场景</a> · <a href="/issuer" onClick={()=>sessionStorage.removeItem(detailSessionKey())}>退出投后演示</a> · 业务日期 <input aria-label="演示业务日期" type="date" value={state.sandboxClock} onChange={e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value))setState(s=>prepareFulfillment(refreshSandboxSale(s,e.target.value)));}}/></div>}
-        <div className="topbar"><span className="environment-label">测试环境</span>
+        <div className="topbar"><span className="environment-label">Issuer 1.1 · 测试环境</span>
           <button className="mobile-menu" onClick={() => setMobileNav(!mobileNav)}>
             <Menu size={20} />
           </button>

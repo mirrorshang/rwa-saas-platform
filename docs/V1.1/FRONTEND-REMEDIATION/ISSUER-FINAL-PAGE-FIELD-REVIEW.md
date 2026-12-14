@@ -1,3 +1,5 @@
+> 2026-12-14正式收口补记：负责人现已对最终候选6d757044暂定人工验收通过，授权G01～G08发布。本文是前一轮实施/验证历史，旧“待最终验收/不合并”按当时任务保留；最新[正式PRD](../../PRODUCT/ISSUER-V1.1-FINAL-PRD.md)、[台账](../../BUG-TRACKING/V1.1-MANUAL-TEST-ISSUE-REGISTER.md)及[发布索引](../../ENGINEERING-HANDOVER/ISSUER-V1.1.0-RELEASE.md)为当前依据。
+
 # Issuer V1.1 最终逐页与字段审查
 
 2026-12-14 · 本清单按实际正式导航与详情/表单路由建立。PASS只指本轮明确已观察/测试的范围；负责人最终人工验收待进行。源码/全量测试通过不能替代浏览器视觉。截图位于[证据目录](ISSUER-FINAL-CLOSURE-EVIDENCE/)。

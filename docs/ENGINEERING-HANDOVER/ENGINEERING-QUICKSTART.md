@@ -1,3 +1,24 @@
+## Issuer 1.1.0 最终候选/交付运行
+
+Node 22+；Issuer使用pnpm 10.34.3，V/M沿包声明pnpm 10.34.9。依赖分别安装在各app，不把node_modules/缓存/真实.env入库。已有合法依赖可复用；安装位置由工程师确认。本仓库根无统一package.json。
+
+~~~powershell
+cd apps/issuer
+pnpm install --frozen-lockfile
+cd ../investor-portal
+pnpm install --frozen-lockfile
+cd ../issuer
+node scripts/start-post-investment-candidate.mjs
+~~~
+
+默认Issuer http://127.0.0.1:5195/issuer，V代理同源，辅端5196。若旧候选占用端口，保留旧服务，可在启动前设置ISSUER_CANDIDATE_PORT=5205、INVESTOR_CANDIDATE_PORT=5206，并统一使用新来源；端口变化不迁移原账户数据。脚本历史candidate-branch meta为旧候选名，实际版本以git HEAD及issuer-candidate-sha为准。
+
+访问 /issuer?closureDemo=normal，exception/empty为异常/空态；顶部退出回/issuer。原/token?tab=合约管理&tokenDemo=normal（异常exceptions）和/revenue?tab=项目运营&piScenario=normal（异常exception）仍可用。不要重置负责人Sandbox；切换恢复虚构预置，不用于长期持久化。
+
+生产构建：Issuer执行pnpm test、pnpm exec tsc --noEmit -p tsconfig.json、pnpm build；V/M执行包内测试/定向保护及pnpm build。旧8765统一宿主演示保留，完整closure门户预览优先使用上述同源候选脚本。真实API/链/身份/资金及部署均NOT VERIFIED，当前启动不是生产服务。
+
+---
+
 # 工程师快速开始
 
 以 `main` 为当前正式开发主线。以下命令来自现行应用配置。三个前端应用分别安装依赖；仓库没有根级 `package.json`。

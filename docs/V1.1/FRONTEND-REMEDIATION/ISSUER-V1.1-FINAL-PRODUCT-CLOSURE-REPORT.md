@@ -1,3 +1,5 @@
+> 2026-12-14正式收口补记：负责人现已对最终候选6d757044暂定人工验收通过，授权G01～G08发布。本文是前一轮实施/验证历史，旧“待最终验收/不合并”按当时任务保留；最新[正式PRD](../../PRODUCT/ISSUER-V1.1-FINAL-PRD.md)、[台账](../../BUG-TRACKING/V1.1-MANUAL-TEST-ISSUE-REGISTER.md)及[发布索引](../../ENGINEERING-HANDOVER/ISSUER-V1.1.0-RELEASE.md)为当前依据。
+
 # Issuer V1.1 最终功能与产品体验收口报告
 
 2026-12-14 · F01–F09 · V11-076 / 069 / 070 / 071 / 071-S1 / 072及两项资金一致性。

@@ -1,3 +1,21 @@
+## Issuer 1.1.0 最终字段补充与权威入口
+
+现行业务定义以[正式PRD](../../../PRODUCT/ISSUER-V1.1-FINAL-PRD.md)为准；本字典继续是唯一详细工程字段字典，下方旧日期记录保留。
+
+| 源字段/投影 | 现行语义与校验 |
+| --- | --- |
+| Offering.confirmationSnapshot.walletAddress / wallet网络与类型 | 固定企业到账目标，按地址忽略大小写筛选；当前默认钱包不可追改 |
+| Payment.escrowEvidence / deliveryEvidence / refundEvidence | 各笔付款独立，链+Hash+Log唯一；托管、同交易Mint/Transfer、退款原付款授权分别核验 |
+| reportProjection / issuerAnalytics / fundsSummary | 同源对象范围/期间/asOf，当前余额不按期间回推；未知与0分开 |
+| tokenContractInventory | 兼容权益归一，Token/各轮认购关系，Mint/current/disposed按Token分列，禁止跨Token总份数 |
+| fulfillmentTasks / batchOperationView | 固定合同派生计划/当前任务，future不当应付；企业操作状态不替代逐人实付和本金清偿 |
+| fundedMicro / openedAt / eligibleHolderIds / source / scope | 升级分配批次备付/开放/资格/来源隔离门禁，旧批次按原兼容校验 |
+| issuerStatus(domain,value) / issuerDate | 按域中文状态；UTC+8原精度，原值/毫秒/事件身份保留；细表见[显示规范](../../../PRODUCT/V1.1-ISSUER-FINAL-DISPLAY-SPEC.md) |
+
+所有接口候选均PROPOSED — NOT IMPLEMENTED；生产租户权限、真实资金与事件不可由浏览器本地值授信。
+
+---
+
 # V1.1 字段字典
 
 ## 2026-12-13 人工验收第一轮字段实施

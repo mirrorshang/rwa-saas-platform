@@ -6,7 +6,7 @@
 
 唯一页面目标：[最终统一优化 PRD §2～8](../../PRODUCT/V1.1-ISSUER-FINAL-OPTIMIZATION-PRD.md)。授权文档 f3e1fc155ce02e8192b848d5058014e4dbf8a790；原第二轮业务源码 191b614b11ab037891b68a17e9060d40095dd9c2。同步至负责人文档 221825180381b25c30962b2b2eb6304147d9dca0 后完成本次源码。
 
-本轮源码提交：**ac4baa234eb7f50b30dde689a0e12f3c7d8adead**。源码提交仅下述9文件。后续交付提交仅文档与证据，其完整 SHA 和最终 PR55 HEAD 在 [PR55 顶部交付摘要](https://github.com/mirrorshang/rwa-saas-platform/pull/55)登记；本报告随文档提交，不在自身内容中猜测尚未生成的提交哈希。可通过 git log --format=%H --all --grep='docs(issuer): deliver V11-073 token management' 查询文档提交，git rev-parse origin/codex/v11-issuer-post-investment-remediation 查询最新分支HEAD。
+本轮源码提交：**ac4baa234eb7f50b30dde689a0e12f3c7d8adead**。源码提交仅下述9文件。交付文档提交为 **ee110224d9e700e3597a7f0e0939444095154dbc**（8份文档、报告及17份证据）。随后正常合并负责人截至0346899fe0254d96a1533edcdbd0919ad36cd48c的4个纯文档提交；台账与增量PRD顶部追加段均完整保留，未改投后产品方案原文，未实施V11-074～075。最终同步提交及 PR55 HEAD 在 [PR55 顶部交付摘要](https://github.com/mirrorshang/rwa-saas-platform/pull/55)登记；本报告在同步提交中补记已存在的交付文档SHA，最终同步HEAD由PR摘要登记，避免自身SHA循环。可通过 git log --format=%H --all --grep='docs(issuer): deliver V11-073 token management' 查询文档提交，git rev-parse origin/codex/v11-issuer-post-investment-remediation 查询最新分支HEAD。
 
 沿用原 worktree / codex/v11-issuer-post-investment-remediation，不新建 PR 或分支、不 reset/force、不合并或转 Ready；PR55 保持 Draft / Open / Unmerged，base 保持 codex/v11-issuer-post-investment-audit。
 

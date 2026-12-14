@@ -163,5 +163,8 @@
       "sha256": "d553612df70427f287d55332424f3e2b9fcbad93ca56c4f0e72c61b9a1f538f2"
     }
   ],
-  "artifactHashFormat": "SHA256 of repository content; text line endings LF, trailing log spaces normalized"
+  "artifactHashFormat": "SHA256 of repository content; text line endings LF, trailing log spaces normalized",
+  "deliveryDocumentCommit": "ee110224d9e700e3597a7f0e0939444095154dbc",
+  "latestPreservedProductDocumentCommit": "0346899fe0254d96a1533edcdbd0919ad36cd48c",
+  "documentMergeValidation": "both appended headers retained; remote post-investment product spec unchanged; no apps change"
 }

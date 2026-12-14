@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-14T02:36:21.902Z",
+  "sha": "0a44dbf027da0af0fa4836bb806c010a3fc63a3a",
+  "origin": "http://127.0.0.1:5195/",
+  "results": [
+    {
+      "id": "ASSET-reference-period-images",
+      "status": "PASS"
+    },
+    {
+      "id": "CONSOLE",
+      "status": "PASS"
+    }
+  ],
+  "consoleErrors": [],
+  "scope": "independent browser contexts; controlled standard fixture analogue; user storage untouched"
+}

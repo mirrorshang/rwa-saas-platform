@@ -1,0 +1,38 @@
+{
+  "origin": "http://127.0.0.1:5198",
+  "cases": [
+    {
+      "id": "J01-rights-contract-to-correct-project",
+      "status": "PASS"
+    },
+    {
+      "id": "J02-materials-token-back-refresh",
+      "status": "PASS"
+    },
+    {
+      "id": "J03-fulfillment-batch-token-original-batch",
+      "status": "PASS"
+    },
+    {
+      "id": "J04-open-unclaimed-no-enterprise-todo-actual-money",
+      "status": "PASS"
+    },
+    {
+      "id": "J05-unconfirmed-payment-not-chain-success",
+      "status": "PASS"
+    },
+    {
+      "id": "J06-two-demos-same-session-original-storage-protected",
+      "status": "PASS"
+    },
+    {
+      "id": "J07-shared-dividend-same-hash-no-duplicate",
+      "status": "PASS"
+    },
+    {
+      "id": "J08-browser-errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

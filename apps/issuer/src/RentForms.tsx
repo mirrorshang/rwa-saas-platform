@@ -1,3 +1,5 @@
+import {useEffect} from 'react';
+import {fulfillmentTasks} from './projectFulfillment';
 import {createHolderSnapshot} from './issuerModule03';
 import {verifyHolderSnapshot} from './holderHistory';
 import { useState } from 'react';
@@ -9,12 +11,13 @@ import { propertyRentAllocation } from './rentEntitlements';
 import { fixedInstrument,rightsUnit } from './postInvestmentPresentation';
 import { demoHostEnabled } from './testHost';
 import { PiFields } from './PostInvestmentUi';
-type Props={state:AppState;setState:Dispatch<SetStateAction<AppState>>;close:()=>void;toast:(s:string)=>void;preferredOfferingId?:string;preferredReportId?:string;onCreated?:(id:string)=>void};
+type Props={state:AppState;setState:Dispatch<SetStateAction<AppState>>;close:()=>void;toast:(s:string)=>void;preferredTaskKey?:string;preferredOfferingId?:string;preferredReportId?:string;onCreated?:(id:string)=>void};
 const money=(n:number)=>`${n.toLocaleString('zh-CN',{maximumFractionDigits:6})} USDT`;
-export function RentReportForm({state,setState,close,toast,preferredOfferingId,onCreated}:Props) {
+export function RentReportForm({state,setState,close,toast,preferredOfferingId,preferredTaskKey,onCreated}:Props) {
   const offerings=state.offerings.filter(o=>o.publicationStatus==='Sandbox 已发布'&&fixedInstrument(state,o.id)?.type==='收益参与权');
-  const [offeringId,setOfferingId]=useState(preferredOfferingId||offerings[0]?.id||''),[period,setPeriod]=useState('2026-12'),[recordDate,setRecordDate]=useState('2026-12-31');
-  const [periodFrom,setFrom]=useState('2026-12-01'),[periodTo,setTo]=useState('2026-12-31');
+  const task=fulfillmentTasks(state).find(t=>t.kind==="rent"&&t.offeringId===preferredOfferingId&&(preferredTaskKey?t.key===preferredTaskKey:!t.complete&&!t.future));
+  const [offeringId,setOfferingId]=useState(preferredOfferingId||offerings[0]?.id||""),[period,setPeriod]=useState(task?(task.from.slice(0,7)===task.to.slice(0,7)?task.from.slice(0,7):task.from+"～"+task.to):state.sandboxClock.slice(0,7)),[recordDate,setRecordDate]=useState(task?.recordDate||state.sandboxClock);
+  const [periodFrom,setFrom]=useState(task?.from||state.sandboxClock.slice(0,7)+"-01"),[periodTo,setTo]=useState(task?.to||state.sandboxClock);
   const [income,setIncome]=useState(''),[cost,setCost]=useState('0'),[proof,setProof]=useState<BusinessFile>(),[note,setNote]=useState(''),[sourceId,setSourceId]=useState('');
   const assetId=offerings.find(o=>o.id===offeringId)?.assetId,net=Number(income)-Number(cost);
   const sources=state.rentReports.filter(r=>r.assetId===assetId&&r.period===period&&r.amountBasis==='property-net-v1'&&r.sourceReportId===r.id);
@@ -22,11 +25,11 @@ export function RentReportForm({state,setState,close,toast,preferredOfferingId,o
   const upload=async(file?:File)=>{if(!file)return;const bytes=new Uint8Array(await file.slice(0,5).arrayBuffer());if(!/\.pdf$/i.test(file.name)||new TextDecoder().decode(bytes)!=='%PDF-'){setProof(undefined);toast('请上传有效的 PDF 收益证明');return;}setProof({id:`FILE-${Date.now()}`,name:file.name,category:'收益依据',status:demoHostEnabled()?'可引用':'待扫描',version:1});};
   const reject=(reason:string)=>{setState(s=>auditRejectedAttempt(s,'收益与分配',offeringId,'保存租金上报',reason));toast(reason);};
   const save=()=>{if(!proof)return reject('请上传实际租金收入证明 PDF');const input={offeringId,period,recordDate,periodFrom,periodTo,sourceAmount:Number(income),sourceCurrency:'USDT',deductionsU:Number(cost),sourceReportId:sourceId||undefined,proofFile:proof,note,at:new Date().toISOString()};const r=createRentReport(state,input);if(r.error)return reject(r.error);setState(s=>{const result=createRentReport(s,input);queueMicrotask(()=>{toast(result.error||'物业租金已上报；核对证明后确认');if(result.changed){const report=result.state.rentReports.find(r=>r.offeringId===offeringId&&r.period===period);if(report&&onCreated)onCreated(report.offeringId);else close();}});return result.state;});};
-  return <div className="create-form"><div className="info-bar">方案A：录入整个物业本期收入及费用，不要先乘发行比例。实际应分＝物业净收益×登记日有效合同绝对比例。</div>
+  return <div className="create-form"><div className="info-bar">录入整个物业本期实际收入及费用，不要先乘发行比例。实际应分＝物业净收益×登记日有效合同绝对比例。</div>
     <label className="field"><span>适用房地产发行期次 *</span><select disabled={!!preferredOfferingId} value={offeringId} onChange={e=>{setOfferingId(e.target.value);setSourceId('');}}>{offerings.map(o=><option key={o.id} value={o.id}>{state.assets.find(a=>a.id===o.assetId)?.name} · {o.id}</option>)}</select></label>
-    <label className="field"><span>收益周期 *</span><input value={period} onChange={e=>{setPeriod(e.target.value);setSourceId('');}} placeholder="YYYY-MM"/></label>
+    <label className="field"><span>收益周期 *</span><input value={period} onChange={e=>{setPeriod(e.target.value);setSourceId('');}} readOnly={!!task} placeholder="YYYY-MM 或合同起止期间"/></label>
     <div className="fields two"><label className="field"><span>收益期间开始 *</span><input type="date" value={periodFrom} onChange={e=>setFrom(e.target.value)}/></label><label className="field"><span>收益期间结束 *</span><input type="date" value={periodTo} onChange={e=>setTo(e.target.value)}/></label></div>
-    <label className="field"><span>Record Date *</span><input type="date" value={recordDate} onChange={e=>setRecordDate(e.target.value)}/></label>
+    <label className="field"><span>权益登记日 *</span><input type="date" value={recordDate} onChange={e=>setRecordDate(e.target.value)}/></label>
     <label className="field"><span>同物业同期间原收益来源</span><select value={sourceId} onChange={e=>selectSource(e.target.value)}><option value="">首次上报（如已有来源必须引用）</option>{sources.map(r=><option key={r.id} value={r.id}>{r.id} · {money(r.netU)}</option>)}</select></label>
     <div className="fields two"><label className="field"><span>整个物业总租金收入（USDT）*</span><input type="number" min="0" step="0.000001" value={income} disabled={!!sourceId} onChange={e=>setIncome(e.target.value)}/></label><label className="field"><span>费用扣项（USDT）*</span><input type="number" min="0" step="0.000001" value={cost} disabled={!!sourceId} onChange={e=>setCost(e.target.value)}/></label></div>
     <PiFields rows={[["物业净收益",Number.isFinite(net)&&income!==''?money(net):'待录入'],['资产来源',assetId||'缺失'],['本期权益来源',offeringId||'缺失']]}/>
@@ -39,6 +42,7 @@ export function RentBatchForm({state,setState,close,toast,preferredReportId,onCr
   const reports=state.rentReports.filter(r=>r.status==='已确认');
   const [reportId,setReportId]=useState(preferredReportId||reports[0]?.id||''),[method,setMethod]=useState<'push'|'claim'>('push');
   const report=reports.find(r=>r.id===reportId),snapshot=state.holderSnapshots.find(s=>s.offeringId===report?.offeringId&&s.recordDate===report?.recordDate);
+  useEffect(()=>{if(!report||snapshot||report.recordDate>state.sandboxClock)return;setState(current=>{const r=createHolderSnapshot(current,report.offeringId,report.recordDate,new Date().toISOString());if(r.error)queueMicrotask(()=>toast(r.error!));return r.state;});},[report?.id,report?.recordDate]);
   let value:ReturnType<typeof propertyRentAllocation>|undefined,error='';
   try{if(!report?.amountBasis)throw Error('历史已确认金额保留原值；不能以不明基数再建批次');if(!snapshot)throw Error('请在本流程内准备登记日权益名册');verifyHolderSnapshot(state,snapshot);value=propertyRentAllocation(fixedInstrument(state,report.offeringId)!,snapshot.lines,report.netU);}catch(e){error=String(e);}
   const save=()=>{const r=createRentBatch(state,reportId,new Date().toISOString(),method);if(r.error){setState(s=>auditRejectedAttempt(s,'收益与分配',reportId,'创建租金分配批次',r.error!));return toast(r.error);}setState(s=>{const next=createRentBatch(s,reportId,new Date().toISOString(),method);queueMicrotask(()=>{toast(next.error||'租金批次已计算，待核对确认');if(next.changed){const batch=next.state.distributions.find(b=>b.reportId===reportId);if(batch&&onCreated)onCreated(batch.id);else close();}});return next.state;});};

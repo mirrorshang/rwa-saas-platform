@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-14T04:09:25.773Z",
+  "cases": [
+    {
+      "id": "ENTRY-normal-popup-original-protected",
+      "status": "PASS"
+    },
+    {
+      "id": "CONTRACT-one-equity-three-rounds-two-peer-regions",
+      "status": "PASS"
+    },
+    {
+      "id": "COPY-and-subscription-expanded",
+      "status": "PASS"
+    },
+    {
+      "id": "RELATED-token-mint-and-all-distribution",
+      "status": "PASS"
+    },
+    {
+      "id": "ATOMIC-independent-results-primary-links",
+      "status": "PASS"
+    },
+    {
+      "id": "CROSS-module-and-back-filter-history",
+      "status": "PASS"
+    },
+    {
+      "id": "CROSS-round-scope-100-30-and-full-130",
+      "status": "PASS"
+    },
+    {
+      "id": "FILTER-date-status-keyword-empty-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "LEGACY-refresh-invalid-no-default",
+      "status": "PASS"
+    },
+    {
+      "id": "EXCEPTION-separated-failed-unknown-conflict",
+      "status": "PASS"
+    },
+    {
+      "id": "UI-1920-1440-1280-final-screenshots",
+      "status": "PASS"
+    },
+    {
+      "id": "SOURCE-unverified-not-counted-browser",
+      "status": "PASS"
+    },
+    {
+      "id": "TOPBAR-exit-does-not-leave-original-account",
+      "status": "PASS"
+    },
+    {
+      "id": "STORAGE-original-identical-and-exit",
+      "status": "PASS"
+    },
+    {
+      "id": "CONSOLE",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "scope": "fresh Chrome context, actual popup entry; normal/exception/exit; original fixture localStorage unchanged; no user profile accessed"
+}

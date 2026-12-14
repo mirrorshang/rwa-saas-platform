@@ -8,7 +8,7 @@ import { tokenProductDemo } from "../src/tokenDemoData.ts";
 import { tokenTransactions, tokenContractInventory } from "../src/tokenManagementQuery.ts";
 import { chromium } from "file:///C:/Users/82623/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
-  output = path.join(root, ".candidate-cache", "token-r2-final");
+  output = process.env.TOKEN_EVIDENCE_DIR || path.join(root, ".candidate-cache", "token-r2-final");
 await fs.mkdir(output, { recursive: true });
 const browser = await chromium.launch({
     headless: true,
@@ -21,9 +21,9 @@ const browser = await chromium.launch({
   original = await context.newPage();
 const userRaw = serializeIssuerState(acceptanceSandbox());
 await context.addInitScript(
-  ({ raw }) => {
+  ({ raw, origin }) => {
     if (
-      location.origin === "http://127.0.0.1:5195" &&
+      location.origin === origin &&
       !localStorage.getItem("TOKEN-R2-ISOLATED-SEED")
     ) {
       localStorage.setItem("TOKEN-R2-ISOLATED-SEED", "yes");
@@ -32,7 +32,7 @@ await context.addInitScript(
       localStorage.setItem("rwa-v11-demo-business-date", "2026-12-12");
     }
   },
-  { raw: userRaw },
+  { raw: userRaw, origin: process.env.ISSUER_TEST_ORIGIN || "http://127.0.0.1:5195" },
 );
 const cases = [],
   errors = [];
@@ -59,7 +59,7 @@ const run = async (id, fn) => {
       .catch(() => {});
   }
 };
-const origin = "http://127.0.0.1:5195",
+const origin = process.env.ISSUER_TEST_ORIGIN || "http://127.0.0.1:5195",
   url = (p) => origin + p,
   go = (p) => page.goto(url(p)),
   click = (name) => page.getByRole("button", { name, exact: true }).click();

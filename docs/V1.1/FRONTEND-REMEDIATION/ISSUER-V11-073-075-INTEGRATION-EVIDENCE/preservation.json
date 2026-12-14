@@ -1,0 +1,79 @@
+{
+  "preserved": [
+    {
+      "path": "apps/issuer/src/TokenEvidenceViews.tsx",
+      "source": "0e3b54a1a20a3b2f1c0262fa43b0d67056d8c750",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/TokenManagement.tsx",
+      "source": "0e3b54a1a20a3b2f1c0262fa43b0d67056d8c750",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/TokenReference.tsx",
+      "source": "0e3b54a1a20a3b2f1c0262fa43b0d67056d8c750",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/tokenDemoData.ts",
+      "source": "0e3b54a1a20a3b2f1c0262fa43b0d67056d8c750",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/tokenManagementQuery.ts",
+      "source": "0e3b54a1a20a3b2f1c0262fa43b0d67056d8c750",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/tokenManagementQuery.test.mjs",
+      "source": "0e3b54a1a20a3b2f1c0262fa43b0d67056d8c750",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/jointTestState.ts",
+      "source": "18df43cbcefcef745c19922c23d2c9aa6a217eea",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/issuerModule04.ts",
+      "source": "18df43cbcefcef745c19922c23d2c9aa6a217eea",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/fulfillmentTerms.ts",
+      "source": "18df43cbcefcef745c19922c23d2c9aa6a217eea",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/projectFulfillment.ts",
+      "source": "18df43cbcefcef745c19922c23d2c9aa6a217eea",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/distributionOperations.ts",
+      "source": "18df43cbcefcef745c19922c23d2c9aa6a217eea",
+      "unchanged": true
+    },
+    {
+      "path": "apps/issuer/src/v11PublishedDisclosure.ts",
+      "source": "18df43cbcefcef745c19922c23d2c9aa6a217eea",
+      "unchanged": true
+    }
+  ],
+  "originals": [
+    {
+      "worktree": "C:/Users/82623/.codex/worktrees/v11-issuer-post-investment-remediation/rwa-saas-platform",
+      "head": "9db309e1282bd81eb5d12c2cd5396acb880f4cc2",
+      "status": ""
+    },
+    {
+      "worktree": "C:/Users/82623/.codex/worktrees/v11-issuer-post-investment-final-optimization/rwa-saas-platform",
+      "head": "7217add1d6c3e2b5a208f77f8cc384f934e37cd6",
+      "status": ""
+    }
+  ],
+  "tokenCandidate": "9db309e1282bd81eb5d12c2cd5396acb880f4cc2",
+  "postInvestmentCandidate": "7217add1d6c3e2b5a208f77f8cc384f934e37cd6",
+  "protectedMain": "c4ba267babda5744ff4ad04df517579e78252291"
+}

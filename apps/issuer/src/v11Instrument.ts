@@ -1,3 +1,4 @@
+import {fulfillmentTermIssues} from './fulfillmentTerms.ts';
 import type { Asset, ExistingSpv, Instrument } from "./data.ts";
 import { ACTUAL_365_FIXED } from "./actual365.ts";
 
@@ -126,5 +127,6 @@ export function v11InstrumentMissing(instrument: Instrument, asset?: Asset): str
     if (spv?.legalName && roles.includes("底层资产持有人") && String(asset?.details?.owner || asset?.details?.creditor || "").trim() !== spv.legalName.trim())
       missing.push("SPV 底层资产持有人与资产档案不一致或待核实");
   }
+  missing.push(...fulfillmentTermIssues(instrument));
   return missing;
 }

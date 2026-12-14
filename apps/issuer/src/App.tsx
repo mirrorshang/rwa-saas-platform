@@ -6,7 +6,8 @@ import './projectCentered.css';
 import { TokenManagement } from "./TokenManagement";
 import { IssuerReports } from "./IssuerReports";
 import { recordBusinessChanges, operationLogRows } from "./businessAudit";
-import { TokenOperationDetail, TokenContractDetail } from "./TokenEvidenceViews";
+import { TokenOperationDetail, TokenContractDetail, TokenTransactionDetail } from "./TokenEvidenceViews";
+import { resolveTokenTransaction } from "./tokenManagementQuery";
 import { LifecycleCards, LifecycleDetail, MaturitySummary, DistributionBasis } from "./IssuerLifecycleViews";
 import { RentReportForm, RentBatchForm } from "./RentForms";
 import { fixedInstrument, rightsUnit } from "./postInvestmentPresentation";
@@ -218,7 +219,7 @@ const operationRows = operationLogRows;
 
 type InitialRoute = { module: ModuleId; tab: string; workspace: Drawer };
 
-const canonicalTab=(module:ModuleId,tab?:string)=>module==='funds'&&['收款与对账','募集款结算'].includes(tab||'')?'收款记录':module==='revenue'&&tab==='收益分配'?'分配记录':module==='revenue'&&['存续管理','到期与退出'].includes(tab||'')?'项目运营':module==='investors'&&tab==='投资者管理'?'认购订单':tab||tabDefaults[module];
+const canonicalTab=(module:ModuleId,tab?:string)=>module==='token'&&['Token 操作','链上记录与对账'].includes(tab||'')?'交易记录':module==='funds'&&['收款与对账','募集款结算'].includes(tab||'')?'收款记录':module==='revenue'&&tab==='收益分配'?'分配记录':module==='revenue'&&['存续管理','到期与退出'].includes(tab||'')?'项目运营':module==='investors'&&tab==='投资者管理'?'认购订单':tab||tabDefaults[module];
 function parseRoute(): InitialRoute {
   const parts = window.location.pathname.split("/").filter(Boolean).map(decodeURIComponent);
   const detailRoutes: Record<string, { module: ModuleId; tab: string; type: string }> = {
@@ -240,7 +241,7 @@ function parseRoute(): InitialRoute {
       const restored = JSON.parse(
         sessionStorage.getItem("rwa-issuer-detail-route") || "null",
       ) as InitialRoute | null;
-      if (restored?.workspace?.type.endsWith("-detail") && restored.workspace.id) return restored;
+      if (restored?.workspace?.type.endsWith("-detail") && restored.workspace.id){if(['token-detail','token-transaction-detail','contract-detail'].includes(restored.workspace.type))return {module:'token',tab:restored.workspace.type==='contract-detail'?'合约管理':'交易记录',workspace:restored.workspace};return restored;}
     } catch {
       sessionStorage.removeItem("rwa-issuer-detail-route");
     }
@@ -248,7 +249,8 @@ function parseRoute(): InitialRoute {
   const matched=nav.find(item=>item.id===parts[0]);let module=matched?.id||'dashboard';const q=new URLSearchParams(window.location.search),old=q.get('tab')||'';let tab=canonicalTab(module,old),workspace:Drawer=null;
   if(module==='investors'&&old==='持有人管理'){module='revenue';tab='项目运营';q.set('notice','holders-moved');if(q.get('offering'))workspace={type:'lifecycle-detail',id:q.get('offering')!,focus:'holders'};else if(q.get('holderId'))workspace={type:'holder-detail',id:q.get('holderId')!};}
   if(!workspace&&module==='revenue'&&q.get('offering')&&tab==='项目运营')workspace={type:'lifecycle-detail',id:q.get('offering')!.replace(/^LIF:/,''),focus:q.get('section')||'overview'};
-  if(q.get('record')&&['order-detail','payment-detail','holder-detail','token-detail','distribution-detail'].includes(q.get('record')!))workspace={type:q.get('record')!,id:q.get('id')||''};
+  if(q.get('record')&&['order-detail','payment-detail','holder-detail','token-detail','contract-detail','token-transaction-detail','wallet-detail','distribution-detail'].includes(q.get('record')!))workspace={type:q.get('record')!,id:q.get('id')||''};
+  if(module==='token'){if(q.get('tokenId'))workspace={type:'token-detail',id:q.get('tokenId')!};if(q.get('contractId'))workspace={type:'contract-detail',id:q.get('contractId')!};if(workspace)tab=workspace.type==='contract-detail'?'合约管理':'交易记录';}
   if(old==='到期与退出'){q.set('notice','maturity-moved');if(!q.get('offering'))q.set('due','1');}
   if(old==='募集款结算')q.set('notice','legacy-settlement-removed');
   if(old==='投资者管理')q.set('notice','investor-list-removed');
@@ -264,8 +266,8 @@ function routeFor(module: ModuleId, tab = tabDefaults[module]) {
 
 function detailRoute(surface: NonNullable<Drawer>) {
   if(surface.type==='lifecycle-detail'&&surface.id)return '/revenue?tab='+encodeURIComponent('项目运营')+'&offering='+encodeURIComponent(surface.id.replace(/^LIF:/,''))+'&section='+encodeURIComponent(surface.focus||'overview');
-  const recordModule:Record<string,string>={'order-detail':'investors','holder-detail':'revenue','payment-detail':'funds','distribution-detail':'revenue','token-detail':'token'};
-  if(recordModule[surface.type]&&surface.id)return '/'+recordModule[surface.type]+'?record='+surface.type+'&id='+encodeURIComponent(surface.id)+(surface.type==='distribution-detail'?'&tab='+encodeURIComponent('分配记录'):'');
+  const recordModule:Record<string,string>={'order-detail':'investors','holder-detail':'revenue','payment-detail':'funds','distribution-detail':'revenue','token-detail':'token','contract-detail':'token','token-transaction-detail':'token','wallet-detail':'company'};
+  if(recordModule[surface.type]&&surface.id)return '/'+recordModule[surface.type]+'?record='+surface.type+'&id='+encodeURIComponent(surface.id)+(surface.type==='distribution-detail'?'&tab='+encodeURIComponent('分配记录'):surface.type==='contract-detail'?'&tab='+encodeURIComponent('合约管理'):['token-detail','token-transaction-detail'].includes(surface.type)?'&tab='+encodeURIComponent('交易记录'):surface.type==='wallet-detail'?'&tab='+encodeURIComponent('钱包管理'):'');
   const base =
     surface.type === "asset-detail"
       ? "assets"
@@ -385,7 +387,7 @@ const nav: { id: ModuleId; label: string; icon: typeof Home; tabs?: string[] }[]
     id: "token",
     label: "Token 管理",
     icon: Token,
-    tabs: ["合约管理", "Token 操作", "链上记录与对账"],
+    tabs: ["合约管理", "交易记录"],
   },
   {
     id: "revenue",
@@ -624,7 +626,7 @@ function App() {
       setTab(route.tab);
       setWorkspace(route.workspace);
       setDrawer(null);
-      window.requestAnimationFrame?.(()=>window.scrollTo(0,window.history.state?.scroll||0));
+      window.requestAnimationFrame?.(()=>window.scrollTo(0,route.module==='token'?(window.history.state?.tokenListScroll??window.history.state?.scroll??0):(window.history.state?.scroll||0)));
     };
     window.addEventListener("popstate", restoreRoute);
     return () => window.removeEventListener("popstate", restoreRoute);
@@ -662,6 +664,12 @@ function App() {
       return;
     }
     if(['rent-report-create','rent-batch-create','debt-interest-create','debt-principal-create','equity-dividend-create','equity-announcement-create','distribution-create'].includes(surface.type)&&(state.plan!=='Standard'||state.kybStatus!=='已通过')){setToast('需企业认证通过并使用 Standard 套餐后办理履约事项');return;}
+    if(surface.type==='token-transactions'){const q=new URLSearchParams(surface.focus||'');q.set('tab','交易记录');setModule('token');setTab('交易记录');setWorkspace(null);setDrawer(null);window.history.pushState({},'','/token?'+q);return;}
+    const tokenDestination=['token-detail','token-transaction-detail','contract-detail'].includes(surface.type);
+    if(tokenDestination){setModule('token');setTab(surface.type==='contract-detail'?'合约管理':'交易记录');}
+    else if(module==='token'||['token-detail','token-transaction-detail','contract-detail'].includes(workspace?.type||'')){
+      const owners:Record<string,[ModuleId,string]>={'offering-detail':['assets','发行管理'],'asset-detail':['assets','资产管理'],'instrument-detail':['assets','权益结构'],'lifecycle-detail':['revenue','项目运营'],'holder-detail':['revenue','项目运营'],'distribution-detail':['revenue','分配记录'],'order-detail':['investors','认购订单'],'payment-detail':['funds','收款记录'],'wallet-detail':['company','钱包管理']};const owner=owners[surface.type];if(owner){setModule(owner[0]);setTab(owner[1]);}
+    }
     if (surface.type === "issuance-readiness") surface = { type: "offering-detail", id: surface.id };
     const pageTypes = [
       "asset-create",
@@ -675,12 +683,14 @@ function App() {
       setWorkspace(surface);
       setDrawer(null);
       const url = detailRoute(surface);
+      if(url&&(tokenDestination||module==='token'))window.history.replaceState({...window.history.state,tokenListScroll:window.scrollY},'',window.location.href);
       if (url) window.history.pushState({rwaReturn:window.location.pathname+window.location.search,scroll:window.scrollY}, "", url);
     } else {
       setDrawer(surface);
     }
   };
   const closeWorkspace = () => {
+    if(["contract-detail","token-detail","token-transaction-detail"].includes(workspace?.type||"")&&!window.history.state?.rwaReturn){go("token",workspace?.type==="contract-detail"?"合约管理":"交易记录");return;}
     if(window.history.state?.rwaReturn){window.history.back();return;}
     if (workspace?.type === "issuance-readiness" && workspace.id) {
       openSurface({ type: "offering-detail", id: workspace.id });
@@ -1348,7 +1358,7 @@ function Dashboard({
           {state.tokens
             .filter((t) => t.status === "处理中")
             .map((t) => (
-              <button key={t.id} onClick={() => go("token", "Token 操作")}>
+              <button key={t.id} onClick={() => setDrawer({type:"token-detail",id:t.id})}>
                 <span className="task-icon warning">
                   <RefreshCcw size={17} />
                 </span>
@@ -3541,8 +3551,9 @@ function DrawerPanel({
     "order-detail": "订单详情",
     "holder-detail": "持有人详情",
     "payment-detail": "付款详情",
-    "token-detail": "Token 操作详情",
-    "contract-detail": "Token 合约及容量详情",
+    "token-detail": "交易详情",
+    "contract-detail": "Token合约详情",
+    "token-transaction-detail": "交易详情",
     "lifecycle-detail": "项目运营详情",
     "wallet-detail": "钱包详情",
     "wallet-create": "绑定钱包",
@@ -3682,7 +3693,7 @@ function DrawerPanel({
     (drawer.type === "asset-detail" && !asset) ||
     (drawer.type === "instrument-detail" && !ins) ||
     ((drawer.type === "offering-detail" || drawer.type === "issuance-readiness") && !off)||
-      (drawer.type==='order-detail'&&!order)||(drawer.type==='holder-detail'&&!holder)||(drawer.type==='payment-detail'&&!payment)||(drawer.type==='distribution-detail'&&!dist);
+      (drawer.type==='token-detail'&&!token)||(drawer.type==='order-detail'&&!order)||(drawer.type==='holder-detail'&&!holder)||(drawer.type==='payment-detail'&&!payment)||(drawer.type==='distribution-detail'&&!dist);
   const runAssetCheck = (current: Asset) => {
     const missing = assetMissing(current, state);
     setState((s) => ensureProjects({
@@ -4522,8 +4533,9 @@ function DrawerPanel({
           )}
           {payment && drawer.type==='payment-detail' && <PaymentDetail state={state} payment={payment} setDrawer={setDrawer} toast={toast}/>}
           {drawer.type === 'lifecycle-detail' && (()=>{const id=(drawer.id||'').replace(/^LIF:/,''),o=state.offerings.find(o=>o.id===id);return <LifecycleDetail key={id+(drawer.focus||'overview')} state={state} id={id} setDrawer={setDrawer} setState={setState} toast={toast} operations={o&&isPublished(state,o)?<><OfferingLifecycleActions state={state} offering={o} setState={setState} toast={toast} go={(m,t)=>{if(t==='持有人管理'){setDrawer({type:'lifecycle-detail',id,focus:'holders'});return;}go(m,t);const q=new URL(window.location.href);q.searchParams.set('offering',id);window.history.replaceState({},'',q);}}/>{state.publications.some(p=>p.offeringId===id)&&o.disclosureSchemaVersion===2&&jointTestEnabled(localStorage,window.location.hostname)&&<Button variant="secondary" onClick={()=>{const pub=state.publications.find(p=>p.offeringId===id)!;toast(submitJointListingApplication(localStorage,pub.id,id,pub.confirmedOffering.issuer?.slug||'',new Date().toISOString())?'上架申请已提交':'申请已存在或资料不完整');}}>申请总投资者平台上架</Button>}</>:undefined} fulfillment={<><DebtLifecyclePanel state={state} offeringId={id} setState={setState} setDrawer={setDrawer} toast={toast}/><DebtMaturityPanel state={state} offeringId={id} setState={setState} setDrawer={setDrawer} toast={toast}/></>}/>;})()}
-          {drawer.type === "contract-detail" && <TokenContractDetail state={state} id={(drawer.id||'').replace(/^CONTRACT:/,'')} setDrawer={setDrawer} toast={toast} />}
-          {token && <TokenOperationDetail state={state} token={token} setDrawer={setDrawer} toast={toast} />}
+          {drawer.type==='token-transaction-detail'&&(()=>{const transaction=resolveTokenTransaction(state,drawer.id||'');return transaction?<TokenTransactionDetail state={state} transaction={transaction} setDrawer={setDrawer} toast={toast} back={close}/>:<div className="invalid-detail"><h3>无法加载此交易</h3><p>该引用不存在、已失效或不属于当前企业；未跳转到其他记录。</p><Button variant="secondary" onClick={close}>返回来源</Button></div>;})()}
+          {drawer.type === "contract-detail" && <TokenContractDetail state={state} id={drawer.id||''} setDrawer={setDrawer} toast={toast} back={close} />}
+          {token && <TokenOperationDetail state={state} token={token} setDrawer={setDrawer} toast={toast} back={close} />}
           {wallet && (
             <>
               <DetailHero title={wallet.name} id={wallet.id} status={wallet.status} />

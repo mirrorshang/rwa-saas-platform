@@ -1,0 +1,262 @@
+.token-module {
+  min-width: 0;
+  color: #142945;
+}
+.token-environment {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0 20px;
+  color: #95611b;
+  font-size: 11px;
+}
+.token-environment span {
+  color: #718198;
+}
+.token-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 0;
+}
+.token-toolbar label,
+.token-more-filters label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+.token-toolbar input,
+.token-toolbar select {
+  min-height: 34px;
+  max-width: 230px;
+  border: 1px solid #dce2e8;
+  border-radius: 6px;
+  background: white;
+  padding: 6px 10px;
+  font: inherit;
+}
+.token-toolbar > input {
+  width: 220px;
+}
+.token-toolbar details {
+  position: relative;
+}
+.token-toolbar summary,
+.token-module details summary {
+  cursor: pointer;
+}
+.token-more-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  max-width: 680px;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+  background: #fff;
+}
+.token-query-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 16px;
+}
+.token-query-switch > span {
+  font-size: 11px;
+  color: #718198;
+}
+.token-module table {
+  width: 100%;
+  table-layout: fixed;
+}
+.token-module th {
+  white-space: nowrap;
+}
+.token-module td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  padding: 16px 12px;
+}
+.token-module small {
+  display: block;
+  color: #718198;
+  font-size: 10px;
+  margin-top: 4px;
+}
+.token-contract-table th:first-child {
+  width: 24%;
+}
+.token-contract-table th:nth-child(2) {
+  width: 19%;
+}
+.token-contract-table th:last-child {
+  width: 12%;
+}
+.token-transaction-table th:nth-child(1) {
+  width: 16%;
+}
+.token-transaction-table th:nth-child(2) {
+  width: 19%;
+}
+.token-transaction-table th:nth-child(3) {
+  width: 13%;
+}
+.token-transaction-table th:nth-child(6) {
+  width: 17%;
+}
+.token-transaction-table th:last-child {
+  width: 9%;
+}
+.token-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.token-module th:nth-child(4),
+.token-module th:nth-child(5) {
+  text-align: right;
+}
+.token-attention {
+  color: #9a5819;
+}
+.token-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.token-link {
+  font-size: 11px;
+  color: #315b85;
+  text-align: left;
+}
+.token-module .pi-ref {
+  flex-wrap: wrap;
+  max-width: 100%;
+  font-size: 11px;
+  gap: 4px;
+}
+.token-module .pi-ref > span {
+  white-space: nowrap;
+}
+.token-module .pi-ref code {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-size: 11px;
+}
+.token-pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 0;
+  font-size: 12px;
+}
+.token-detail {
+  max-width: 1120px;
+  margin: auto;
+}
+.token-detail .token-breadcrumb {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #718198;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+.token-detail .token-detail-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin: 18px 0;
+}
+.token-detail-title h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.token-detail .detail-grid {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.token-detail .token-section {
+  padding: 22px 0;
+  border-top: 1px solid #e2e7ee;
+}
+.token-detail .token-section > h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.token-detail .token-evidence {
+  padding: 12px 0;
+  margin: 12px 0;
+  border-top: 1px solid #e2e7ee;
+}
+.token-detail .token-alert {
+  background: #fff8ed;
+  border: 1px solid #f0d7ae;
+  color: #815018;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.token-detail .token-alert p + p {
+  margin-top: 6px;
+}
+.token-detail .token-event {
+  padding: 16px 0;
+  border-bottom: 1px solid #edf0f4;
+}
+.token-detail .token-event:last-child {
+  border-bottom: 0;
+}
+.token-detail .token-context-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.token-detail table {
+  table-layout: auto;
+}
+.token-detail .token-source-table td {
+  font-size: 11px;
+}
+.token-module time {
+  white-space: nowrap;
+  font-size: 11px;
+}
+@media (max-width: 1300px) {
+  .token-transaction-table {
+    min-width: 930px;
+  }
+  .token-contract-table {
+    min-width: 900px;
+  }
+  .token-module td {
+    padding: 14px 10px;
+  }
+}
+.token-toolbar > input {
+  width: 180px;
+}
+.token-toolbar select {
+  max-width: 200px;
+}
+.token-toolbar-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.token-contract-table th:nth-child(3),
+.token-contract-table th:nth-child(4),
+.token-transaction-table th:nth-child(4),
+.token-transaction-table th:nth-child(5) {
+  text-align: right;
+}
+.token-contract-table th:nth-child(5) {
+  text-align: left;
+}

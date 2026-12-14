@@ -495,6 +495,8 @@ export interface Activity {
 }
 
 export interface AppState {
+  /** Read-only contract identities and source-linked observations, not an asset or money ledger. */
+  tokenQueryEvidence?: import("./tokenManagementQuery.ts").TokenQueryEvidence;
   /** Explicit local Sandbox transfer facts, never a production balance source. */
   sandboxWalletLedger?: import('./sandboxWallet.ts').SandboxWalletLedger;
   sandboxEscrowBalances?: { asOf: string; lines: { paymentId: string; amountMinor: number; sourceRef: string }[] };

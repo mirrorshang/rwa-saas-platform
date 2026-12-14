@@ -161,6 +161,9 @@ test("R2 可访问演示复用原模型，三轮同权益90 Token，正常事件
   const tx = tokenTransactions(s);
   assert.ok(tx.every((t) => t.issues.length === 0));
   assert.ok(tx.every((t) => t.events.every((e) => e.verified)));
+  const dividend = tx.find((t) => t.type === "股息支付");
+  assert.equal(new Set(dividend.events.map((e) => e.blockNumber)).size, 1);
+  assert.equal(new Set(dividend.events.map((e) => e.at)).size, 1);
   for (const kind of [
     "股息支付",
     "债权利息支付",

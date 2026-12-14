@@ -413,6 +413,7 @@ export function tokenTransactions(
     events.push({
       ...e,
       chainId,
+      at: obs?.confirmedAt ?? e.at,
       hash: isTxHash(hash) ? hash!.toLowerCase() : undefined,
       logIndex: e.logIndex ?? obs?.logIndex,
       contractId: obs?.contractId,

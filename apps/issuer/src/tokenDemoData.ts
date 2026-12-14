@@ -189,6 +189,8 @@ export function tokenProductDemo(mode: TokenDemoMode = "normal"): AppState {
     )!;
     o.txHash = hash(57000);
     o.logIndex = 10 + i;
+    o.blockNumber = 330000;
+    o.confirmedAt = "2026-12-06T08:02:11Z";
   }
   s.offerings = s.offerings.filter((o) => !o.id.startsWith("FCO-") && !!o.publicationStatus);
   s.wallets = s.wallets.filter((w) => !w.id.startsWith("FCW-"));

@@ -33,6 +33,7 @@ const server = await createServer({
       {tag:'meta',attrs:{name:'rwa-demo-host',content:'v1.1'},injectTo:'head'},
       {tag:'meta',attrs:{name:'issuer-candidate-sha',content:sha},injectTo:'head'},
       {tag:'meta',attrs:{name:'issuer-candidate-branch',content:'codex/v11-issuer-post-investment-remediation'},injectTo:'head'},
+      {tag:'meta',attrs:{name:'issuer-post-investment-specialist',content:'v1'},injectTo:'head'},
     ];
   }}],
 });

@@ -17,6 +17,8 @@
 
 实际 Git 冲突仅 App.tsx，四处逐块解决：双方导入、初始状态、持久化、副本入口。保留全部 Token 第二轮 UI／Query／历史证据与投后四 TAB／双视图／新批次详情。Token 用独立会话内存状态，跳过持久化；投后仅显式 piScenario 激活，站内链接保留参数，优先响应明确入口并提供退出。避免统一主机把任意 Token／原账户页面自动启动成投后演示。投后业务日期、Issuer、联测和站点自动同步使用同一 rwa-pi-final-v2:<mode>: 前缀；Token 模式不写原存储。
 
+统一服务沿用 start-post-investment-candidate.mjs 原5195/5196双端服务与投资者门户代理，仅增加显式投后演示能力标记；不丢弃原 /v 与 /investor-app 入口。
+
 新 DistributionBatchDetail 补回按原 sourceRefs／distributionPayments 找到的 Token 交易入口，原 Token 详情反查原批次。未修改 Token 查询／去重／历史权利算法；未改真实支付、法律计算、登记或 Claim 算法。
 
 保留检查 PASS：TokenEvidenceViews／TokenManagement／TokenReference／tokenDemoData／tokenManagementQuery及测试与0e3b54a1一致；jointTestState升级批次显式 Claim gate、issuerModule04与18df43cb一致。固定快照、不推断历史合同、零收益不创支付、原本金实付与登记／Token处置门禁、共享股息唯一批次及同Hash事件去重保留。原证据目录完整承接。

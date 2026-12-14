@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-14T07:10:12.655Z",
+  "main": "c4ba267babda5744ff4ad04df517579e78252291",
+  "prs": [
+    {
+      "number": 53,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "753da71a37aaec902f6be052638222c1f1bafc08",
+      "headRef": "codex/v11-issuer-final-closure",
+      "base": "codex/v11-issuer-browser-acceptance",
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/pull/53"
+    },
+    {
+      "number": 54,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "19931dd2021b00c791f2cc92adefd9f197b7c54b",
+      "headRef": "codex/v11-issuer-post-investment-audit",
+      "base": "codex/v11-issuer-final-closure",
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/pull/54"
+    },
+    {
+      "number": 55,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "2e7ee78634c85eb8c286a727f44fd9db731a3098",
+      "headRef": "codex/v11-issuer-post-investment-remediation",
+      "base": "codex/v11-issuer-post-investment-audit",
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/pull/55"
+    }
+  ],
+  "runs": [
+    {
+      "id": 49232729686,
+      "name": "V1.1 cross frontend checks",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49232729686"
+    },
+    {
+      "id": 49232729666,
+      "name": "Issuer V1.1 checks",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49232729666"
+    },
+    {
+      "id": 49232720763,
+      "name": "Issuer specialist integration checks",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49232720763"
+    }
+  ]
+}

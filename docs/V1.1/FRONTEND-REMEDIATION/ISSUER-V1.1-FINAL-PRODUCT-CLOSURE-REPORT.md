@@ -1,7 +1,7 @@
 # Issuer V1.1 最终功能与产品体验收口报告
 
 2026-12-14 · F01–F09 · V11-076 / 069 / 070 / 071 / 071-S1 / 072及两项资金一致性。
-当前为前端及Mock产品原型交付，负责人最终人工验收尚未进行。最终GitHub回执正在核对，不把未完成推送/CI写成PASS。
+当前为前端及Mock产品原型交付，负责人最终人工验收尚未进行。最终源码及首轮文档已普通快进推送PR55，三条适用CI全部SUCCESS；本报告后续回执为仅文档提交，源码树保持一致。
 
 ## 1. 阶段与完成证据
 
@@ -15,7 +15,7 @@
 | F06 | UI/导航/关联范围/返回刷新/表单路由 | PASS：实际点击与真实UI集成测试 |
 | F07 | 状态分域中文、正式显示、UTC+8及原精度保留 | PASS：Issuer及必要适配；跨端未覆盖保留 |
 | F08 | 完整正常/异常/空数据；实际浏览器与关键截图 | PASS：54组三尺寸基础巡查、最终受影响页再验及深层交互 |
-| F09 | 288全量、58受影响VM、双端TS/Build、文档与原业务保护 | 本地PASS；远端最终回执待核对 |
+| F09 | 288全量、58受影响VM、双端TS/Build、文档与原业务保护 | PASS：普通推送、三条CI及保护引用已核对 |
 
 PASS指代理实际验证的前端范围；不等于负责人最终人工验收，不代表所有低频/历史/跨端组合或生产验证。
 
@@ -98,7 +98,7 @@ issuerPresentation/Token事件复用UTC+8 YYYY-MM-DD HH:mm:ss；保留原字符�
 | 资金定向 | 7/7 PASS |
 | 场景与隔离/配额 | 9/9 PASS（6场景+3存储，已含全量） |
 | 浏览器/视觉 | 54基础尺寸组+最终受影响页多尺寸复验+逐页代表流程；未将DOM存在等同人工验收 |
-| 适用GitHub CI | a05b00d8三条SUCCESS；dc8173a4最终源码CI待回执 |
+| 适用GitHub CI | 最终源码及文档HEAD 2e7ee786三条SUCCESS；后续仅文档回执沿用相同apps树 |
 
 日志位于证据目录issuer-tests/vm-tests、issuer-typecheck/build、vm-typecheck/build。Issuer原大chunk提示保留；曾出现插件耗时提示，无构建失败。没有机械重跑073/074/075全部历史浏览器脚本。
 
@@ -137,7 +137,11 @@ CSV经用户同意归档本工作树；浏览器沿用了原D:/google下载，�
 PR55：https://github.com/mirrorshang/rwa-saas-platform/pull/55，保持Draft/Open/Unmerged，base沿原PR54分支，不改main。
 保护基线main c4ba267babda5744ff4ad04df517579e78252291、PR53 753da71a37aaec902f6be052638222c1f1bafc08、PR54 19931dd2021b00c791f2cc92adefd9f197b7c54b；原状态见github-baseline.json。
 
-本地最终5195/5196进程17344，启动根为本轮独立工作树；HTTP200与V代理marker已实际核对，页面issuer-candidate-sha来自当前HEAD。源码dc8173a4与最新远端/CI/最终文档回执待最后核对；完成前不关闭Goal。临时5200/5201及截图5202最终将停止，保留5195。
+本地最终5195/5196进程17344，启动根为本轮独立工作树；HTTP200与V代理marker已实际核对，页面issuer-candidate-sha来自当前HEAD。最终源码dc8173a4包含在已正常推送HEAD 2e7ee78634c85eb8c286a727f44fd9db731a3098，apps树一致。实际核对main、PR53/54 SHA及Draft/Open/Unmerged均与初始基线相同；PR55保持原base、Draft/Open/Unmerged。后续仅文档回执提交的最新HEAD以PR55当前HEAD及最终聊天交付摘要为准，避免在自身文件内制造自引用SHA。
+
+已验证三条CI：[Issuer](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49232729666)、[跨前端](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49232729686)、[专项集成](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49232720763)，均SUCCESS。Git直连曾失败，沿用系统已启用代理后普通推送成功，未关闭TLS校验、强推或更改全局配置。
+
+临时5200/5201及截图5202在最终清理回执中确认停止，保留最终5195/5196；本地累计分支工作树亦已仅快进对齐，不直接开发main。
 
 ## 18. 产品负责人最终人工验收清单
 
@@ -152,4 +156,4 @@ PR55：https://github.com/mirrorshang/rwa-saas-platform/pull/55，保持Draft/Op
 9. 门户预览同企业/场景，正常、异常、空态与退出；原Token和投后入口继续可用。
 10. 审阅生产NOT VERIFIED及原台账，确认最终候选后再另行决定生产接入；本次禁止合并main。
 
-候选目标状态：Issuer V1.1最终产品优化完成，待产品负责人最终人工验收。当前须取得最终GitHub回执后才正式确认该状态。
+候选状态：**Issuer V1.1最终产品优化完成，待产品负责人最终人工验收。** 本轮结束后停止开发，不扩展业务，不合并main，不声明生产上线。

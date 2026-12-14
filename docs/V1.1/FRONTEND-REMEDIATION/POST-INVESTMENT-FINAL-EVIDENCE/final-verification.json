@@ -1,0 +1,42 @@
+{
+  "source": "18df43cbcefcef745c19922c23d2c9aa6a217eea",
+  "baseline": "0a44dbf027da0af0fa4836bb806c010a3fc63a3a",
+  "branch": "codex/v11-issuer-post-investment-final-optimization",
+  "pullRequest": "https://github.com/mirrorshang/rwa-saas-platform/pull/56",
+  "target": "codex/v11-issuer-post-investment-remediation",
+  "localTests": {
+    "pass": 258,
+    "total": 258
+  },
+  "typecheck": "PASS",
+  "build": "PASS with pre-existing large chunk warning",
+  "browser": {
+    "pass": 17,
+    "total": 17,
+    "errors": []
+  },
+  "additionalPrecision": "PASS",
+  "screenshots": {
+    "required": 39,
+    "supplemental": 3,
+    "widths": [
+      1280,
+      1440,
+      1920
+    ],
+    "visuallyReviewed": true
+  },
+  "ci": {
+    "id": 49206919076,
+    "conclusion": "success",
+    "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49206919076",
+    "head": "18df43cbcefcef745c19922c23d2c9aa6a217eea"
+  },
+  "candidate": "专项开发完成，待产品负责人人工复测",
+  "merge": {
+    "performed": false,
+    "knownConflict": "App.tsx",
+    "unacceptedTokenCodeMerged": false
+  },
+  "production": "NOT VERIFIED"
+}

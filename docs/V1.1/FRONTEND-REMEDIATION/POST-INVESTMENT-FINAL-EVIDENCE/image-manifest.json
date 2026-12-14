@@ -1,0 +1,292 @@
+{
+  "source": "18df43cbcefcef745c19922c23d2c9aa6a217eea",
+  "ci": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49206919076",
+  "review": "39 final viewport screenshots reviewed in 13 three-size sheets; 500-person precision, equity opening and platform listing supplemental screenshots separately reviewed.",
+  "images": [
+    {
+      "file": "01-projects-1280.jpg",
+      "sha256": "9f113103656aa5b70b870f43f64314f0ebe64a665c91112b20fd21293cd183d3",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "01-projects-1440.jpg",
+      "sha256": "17df8a07016e93b4ca6475278104f1c510f609e0031ddde4ecd74a0c68309d1a",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "01-projects-1920.jpg",
+      "sha256": "a26374aff3eef835ee5e942f52ba9fac93912311232a99be688f3fd7c2a37ed7",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "01-projects-review.jpg",
+      "sha256": "414a44c66a927c837e92eaa83b09f8551743ac6500f06823f519e269d84762e3",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "02-tasks-1280.jpg",
+      "sha256": "7451fa2ee86ccc6a8e0001fd612087e0233bdaf0208c2b36a810d96ae3e65332",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "02-tasks-1440.jpg",
+      "sha256": "16e98f15b89fda1f7204b380f4c143e863854296fc0dd4fb44fce74f316a6491",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "02-tasks-1920.jpg",
+      "sha256": "78a1d359631dcd66af1cbb84f8ab7d926075ec3ae19e3b760d605ec228ae0db0",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "02-tasks-review.jpg",
+      "sha256": "969bcdfa6c0da1fd3433505d2882b4afe79af3bb1f04370034bee062ae231e57",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "03-overview-1280.jpg",
+      "sha256": "77cefefd3c37628e95d4a68586dfb1b8ef2dfeb110230318c9af5f1aece2b678",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "03-overview-1440.jpg",
+      "sha256": "f9e5cc232bec71958ab1f7e9492ca89a50c1b3d726ea6ec618850f4f7366e2fe",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "03-overview-1920.jpg",
+      "sha256": "3dddf296816bdd4cd510d60dce14001704ae771eb1faaf2d1031b31544d6af70",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "03-overview-review.jpg",
+      "sha256": "68611a289d7f8a35594093811b7640bec7df92136c52725c608edae5456cf1cc",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "04-property-1280.jpg",
+      "sha256": "71f0faa7ed2b276286b62d8a8196f22affc4a16acd7e86f4a63708a5d60c3ebc",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "04-property-1440.jpg",
+      "sha256": "706a4a93703d371ca62da67e61f548eadace744e74b455921b610fc3dd473ce7",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "04-property-1920.jpg",
+      "sha256": "545cb4182889c1623919f9e2ee3a3201f6375caac4e2122f9ca755a0a05fdff7",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "04-property-review.jpg",
+      "sha256": "8f85ba33d743f47066eebab99dc4e5c6042b78aa4795faddd0197f5b69f24e6d",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "05-debt-1280.jpg",
+      "sha256": "8460af3a3bc0e5626d3040cfae691da13142762c6c9fd99a71c5e5a7575a0c20",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "05-debt-1440.jpg",
+      "sha256": "abae5a601653c20e3a4c878f9ed49f6041c4165567fa782fc60f74d711f00651",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "05-debt-1920.jpg",
+      "sha256": "d917c5ba2c1a1529cceceafd1225ba60258e8a1d4ebbe2661c6944d10926b013",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "05-debt-review.jpg",
+      "sha256": "f1afb27dae4da705e46b73767b2624659b90a816639c2cbb330904513b902bbf",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "06-equity-1280.jpg",
+      "sha256": "9b5072abce9c0a9d2feb12459a2f750ce65d29729cc52f7a6826f2fddcfdac90",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "06-equity-1440.jpg",
+      "sha256": "9ad44027c227a19109e970891e7b4e1dd8917d9daa79ed76ab826c399fc2750b",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "06-equity-1920.jpg",
+      "sha256": "94a749355594db63a7b0bde38a5bfc2cb80effa766b56b16b08c45f255cf45f2",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "06-equity-review.jpg",
+      "sha256": "867d8a5aca14dbe27a372c4a88b75aaa15b9e54b2527843e526c4a88e5702c50",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "07-operations-1280.jpg",
+      "sha256": "04dfc14c759d2d7436c87be03e9759b3b56e3168050153f63ebee56f6eda6aa9",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "07-operations-1440.jpg",
+      "sha256": "fbbbfdddb567dd0efabf51d3908cee553693fe89392a0433d070253a72cd5480",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "07-operations-1920.jpg",
+      "sha256": "619663b8921aa346b63bea82295e82272222366091642a00c25b18a675fc1488",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "07-operations-review.jpg",
+      "sha256": "f99b725b5f9e95f83f1c8863836ab2d2b0ae3cc692a46aaacbf051675bdcefb6",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "08-materials-1280.jpg",
+      "sha256": "c07f32eb91560d1041b35f6818af1d85a29b3c7324a65bb201e42af11e3452ca",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "08-materials-1440.jpg",
+      "sha256": "5227f8318fcc50b4fd014ad5cba73ef5e2efb80858e34d62e758be6cfc290de9",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "08-materials-1920.jpg",
+      "sha256": "9541b8efaff52ff74aaa93f15806eab8053f14235bcb9fb6c4ab0f0d2507d58c",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "08-materials-review.jpg",
+      "sha256": "282fd84751b57a1621fd8626fc3bb0740462f9c254fe302fc064d5d02b14e633",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "09-distribution-list-1280.jpg",
+      "sha256": "fd045878cbe841998216cb7fa501ebfdf2d5fa5929e7127d39f378e25681e629",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "09-distribution-list-1440.jpg",
+      "sha256": "c73e774292b5eb8348ba4cc4da36fb3d0d668babd069a88da65618ad1eece7ae",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "09-distribution-list-1920.jpg",
+      "sha256": "2a2ab04f008c7266f50534f99675cea4b69ea816852ae12c26c8d89975cd9bc1",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "09-distribution-list-review.jpg",
+      "sha256": "4f39235f8096a8f594c12a8fa1c96c764beccbba88d9476183f1442ecd179b09",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "09-principal-full-closure-failure.jpg",
+      "sha256": "aecd7e20e0bcce415e2f6470dda2493394ca12d339794759f7c6f3f0cbe685e1",
+      "role": "historical-failed-attempt"
+    },
+    {
+      "file": "10-pending-batch-1280.jpg",
+      "sha256": "872211ce9383a9f012ef7719b71dc3eb4ca30188cc5ccb58c0c66f1c5563da53",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "10-pending-batch-1440.jpg",
+      "sha256": "42ac6f88e9570820cd1a5c86070848b9baee506e097b0397ec00bb40055ce3b3",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "10-pending-batch-1920.jpg",
+      "sha256": "d72a06e8990f44a0c7afdf11f669c3ae64b1f1ca9262b24089ceae1e69f9c578",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "10-pending-batch-review.jpg",
+      "sha256": "5fb40dbd767e22c8bce76012f8771632a2eb8aea2a89f90e277dbc8eae190f1c",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "11-open-partial-1280.jpg",
+      "sha256": "4a9e8302eb5fa3d5a38a7b6b0f0d8b685d3de1aaa430c3cda351ae2da582f104",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "11-open-partial-1440.jpg",
+      "sha256": "0deea97c251395acf35635c14f83d8ba936b7a4bbf5437911b764a72f936071e",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "11-open-partial-1920.jpg",
+      "sha256": "66f02fecb64dba91db37358b49e1fbbb9aef5a036a1f32ed6aeefc149ef44e27",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "11-open-partial-review.jpg",
+      "sha256": "aae842aa23919d062e5b54db4c92b31f3ba69cda421956247d23ca31aade03f3",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "12-principal-closure-1280.jpg",
+      "sha256": "8460af3a3bc0e5626d3040cfae691da13142762c6c9fd99a71c5e5a7575a0c20",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "12-principal-closure-1440.jpg",
+      "sha256": "abae5a601653c20e3a4c878f9ed49f6041c4165567fa782fc60f74d711f00651",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "12-principal-closure-1920.jpg",
+      "sha256": "d917c5ba2c1a1529cceceafd1225ba60258e8a1d4ebbe2661c6944d10926b013",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "12-principal-closure-review.jpg",
+      "sha256": "d356f84d855b121c7056f87af09057ab2314c25847288e4b52f88ebfe2d0f3bd",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "13-responsive-visual-pages-failure.jpg",
+      "sha256": "b9814d535d6b3f2c36d0520d4e27470ca5b2764277bc503e87166685d7be4fdf",
+      "role": "historical-failed-attempt"
+    },
+    {
+      "file": "13-rights-fields-1280.jpg",
+      "sha256": "5bcb144e5a49c521d93363ed4d6396966e9772e69a870077946cff0fc0fc0cb0",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "13-rights-fields-1440.jpg",
+      "sha256": "a3039ce83a7482e43a3c7e86d5f0f258b173a1083cc072511d8eda2fb1ccb192",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "13-rights-fields-1920.jpg",
+      "sha256": "9815e53f7531be2b125085eacf9644baf1c5b22c1cdec026a19d0f6393c101b9",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "13-rights-fields-review.jpg",
+      "sha256": "98f521982c90bee8696bb6f366e3b5544714fd12cd96daee5a7a7af2408c626d",
+      "role": "visual-review-sheet"
+    },
+    {
+      "file": "500-recipients-detail.jpg",
+      "sha256": "21a967d2cb2c7a855603087df6f5ad6b0b6b9581e41281e02319dd1faa3adb57",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "equity-decision-open.jpg",
+      "sha256": "2acd9f9f56fa61267b7d11805b76a06be93c7b71ed33eb26888df3deadb5f389",
+      "role": "actual-browser-screenshot"
+    },
+    {
+      "file": "platform-listing-summary-1440.jpg",
+      "sha256": "347d524e9405dea372688658046a4dd862d3f638d7cfd6353624e9ec19f6f2ac",
+      "role": "actual-browser-screenshot"
+    }
+  ]
+}

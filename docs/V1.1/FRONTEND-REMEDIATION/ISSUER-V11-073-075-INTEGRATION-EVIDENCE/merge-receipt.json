@@ -1,0 +1,46 @@
+{
+  "sourceHead": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+  "pr55": {
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "a09572493b7d1bd63383e3eafff54bb649a3080c"
+  },
+  "pr56": {
+    "state": "closed",
+    "merged": true,
+    "head": "7217add1d6c3e2b5a208f77f8cc384f934e37cd6",
+    "mergeCommit": "3177b1437fb93ed6a97710df8773d3258b63bbcb",
+    "mergedAt": "2026-12-14T04:23:05Z"
+  },
+  "runs": [
+    {
+      "id": 49211690908,
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49211690908",
+      "name": "Issuer specialist integration checks",
+      "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+      "conclusion": "success"
+    },
+    {
+      "id": 49211912497,
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49211912497",
+      "name": "Issuer specialist integration checks",
+      "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+      "conclusion": "success"
+    },
+    {
+      "id": 49211918406,
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49211918406",
+      "name": "Issuer V1.1 checks",
+      "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+      "conclusion": "success"
+    },
+    {
+      "id": 49211918755,
+      "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49211918755",
+      "name": "V1.1 cross frontend checks",
+      "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+      "conclusion": "success"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+  "issuer": "http://127.0.0.1:5195/issuer",
+  "pid": 12396,
+  "routes": [
+    {
+      "path": "/issuer",
+      "status": 200,
+      "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+      "investorProxy": false
+    },
+    {
+      "path": "/token?tab=合约管理&tokenDemo=normal",
+      "status": 200,
+      "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+      "investorProxy": false
+    },
+    {
+      "path": "/revenue?tab=项目运营&piScenario=normal",
+      "status": 200,
+      "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+      "investorProxy": false
+    },
+    {
+      "path": "/investor-app/",
+      "status": 200,
+      "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+      "investorProxy": true
+    },
+    {
+      "path": "/v/integration-probe",
+      "status": 200,
+      "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+      "investorProxy": true
+    }
+  ]
+}

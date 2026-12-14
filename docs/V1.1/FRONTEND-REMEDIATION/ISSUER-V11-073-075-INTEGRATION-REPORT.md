@@ -1,6 +1,6 @@
 # V11-073／074／075 专项集成报告
 
-日期：2026-12-14。范围：已验收候选集成、必要冲突修复及现行文档收口。暂未更新 PR55 远程；CI／合并／最终服务发布状态将在本报告末尾追加实际回执。
+日期：2026-12-14。范围：已验收候选集成、必要冲突修复及现行文档收口。集成及统一服务已交付，PR56 已真实合并，PR55 保持 Draft。集成业务源码 a09572493b7d1bd63383e3eafff54bb649a3080c；最终文档累计 HEAD 在 PR55 顶部交付回执记录（本文件所在提交亦可通过 git log 查询）。
 
 ## 1. 授权与原候选
 
@@ -34,7 +34,7 @@
 | Token 自动浏览器 | PASS 15/15，含两导航、列表详情、返回／筛选／刷新／深链／异常及原存储保护 | token/results.json |
 | 投后定向自动浏览器 | PASS 16/16 唯一项；两批执行，错误检查重复一次；不重做原第13项全尺寸图 | post-investment、post-investment-navigation/browser-verification.json |
 | 本次新增联合浏览器 | PASS 8/8、运行错误0 | joint-browser.json |
-| GitHub 集成 CI | PENDING（发布后追加） | 见末尾回执 |
+| GitHub 集成 CI | PASS，独立集成与 PR55 源码检查全部 SUCCESS | source-github-ci.json、merge-receipt.json |
 
 不将252与258机械相加。浏览器用全新 Chrome 上下文，未连接负责人浏览器存储。联合验证覆盖：权益合约→对应项目；资料→同一合约；履约→原批次→原Token交易→原批次；合法开放已付40／未付40无企业待办；仅业务支付回执仍待核实；两演示同会话切换／退出原存储不变；跨期同Hash股息全笔130与事件100／20／10不重复。
 
@@ -63,9 +63,9 @@
 
 ## 5. Sandbox、服务与验收入口
 
-保护 PASS：未读取、迁移、清除或重置负责人浏览器 Sandbox；原两个 worktree 干净。自动浏览器只使用新隔离上下文。集成候选临时5198，原服务5195／5196 PID8212（start-post-investment-candidate.mjs）、5197 PID25824（start-fulfillment-candidate.mjs）在发布前保留。
+保护 PASS：未读取、迁移、清除或重置负责人浏览器 Sandbox；原两个 worktree 干净。自动浏览器只使用新隔离上下文。集成候选临时5198，发布前保留原5195／5196 PID8212；CI通过后复核命令及双端口归属才停止该已知前端进程，以集成 worktree 的 start-post-investment-candidate.mjs 重启为 PID12396。原5197 PID25824候选保留。未迁移或操作浏览器存储。
 
-预定最终统一入口 http://127.0.0.1:5195/issuer，待全部验证后安全切换已确认服务。正常／异常 Token 为 /token?tab=合约管理&tokenDemo=normal／exceptions；投后为 /revenue?tab=项目运营&piScenario=normal／exception。Token“退出演示”、投后顶部“退出投后演示”回到原入口；原账户及其他模块保持可用，投后不会默认覆盖原账户入口。
+最终统一入口 http://127.0.0.1:5195/issuer 已实际切换成功；5195／5196由PID12396提供，/issuer、Token与投后演示、/investor-app/及/v/代理均HTTP200，源码SHA与a0957249一致。最终文档提交仅文档变化、apps tree保持一致；运行SHA最终核对写入PR55交付回执。统一主机额外联合回归8/8，见 unified-browser.json。正常／异常 Token 为 /token?tab=合约管理&tokenDemo=normal／exceptions；投后为 /revenue?tab=项目运营&piScenario=normal／exception。Token“退出演示”、投后顶部“退出投后演示”回到原入口；原账户及其他模块保持可用，投后不会默认覆盖原账户入口。
 
 ## 6. 未验证与后续边界
 
@@ -83,3 +83,12 @@
 - PR56 7217add1d6c3e2b5a208f77f8cc384f934e37cd6，Draft/Open/Unmerged，目标为PR55分支，原mergeable:false。
 
 先在独立分支做实际CI，再非强制快进PR55，保留双亲和PR56源祖先；核对GitHub识别PR56为merged，不能仅关闭替代合并。PR55保持Draft/Open/Unmerged；main、PR53／54不修改。最终完整HEAD及CI链接在PR55交付回执精确记录；本文件所在最终文档提交可用 git log -1 --format=%H -- <本文件路径> 查询，避免把自己的提交SHA写入自身造成循环。
+
+## 8. 实际合并与交付回执
+
+- 合并提交 3177b1437fb93ed6a97710df8773d3258b63bbcb，父提交分别9db309e1与7217add1；集成源码最终 a09572493b7d1bd63383e3eafff54bb649a3080c（保留原门户代理的启动标记补充）。
+- PR56于2026-12-14 12:23:05（UTC+8）真实 merged:true，merge_commit_sha=3177b1437fb93ed6a97710df8773d3258b63bbcb；没有用单纯关闭冒充合并，源分支与原提交保留。
+- PR55：Draft / Open / Unmerged，base仍codex/v11-issuer-post-investment-audit。主分支及PR53/54 SHA、状态与§7一致。目标工作区仅在确认无未提交修改后安全fast-forward，原验收提交始终保留为祖先；源工作区不改。
+- [独立源码CI](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49211690908)、[PR55集成CI](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49211912497)、[Issuer原CI](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49211918406)、[跨前端原CI](https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49211918755)全部SUCCESS，head均为a0957249。最终仅文档补录的完整HEAD及其CI以[PR55](https://github.com/mirrorshang/rwa-saas-platform/pull/55)置顶交付回执为准，避免提交自引用。
+- Git传输此前连接异常，使用GitHub官方Git Database API逐对象校验blob/tree/commit与本地SHA完全一致，保留全部parents、仅force:false更新允许分支；无强推、无rebase、无main合并。
+- 旧镜像流程／增量／台账路径均为正式文档重定向，无重复规范。原两专项证据目录diff均为空。全局问题及NOT VERIFIED边界保持开放；完成后停止，不进入下一模块实施。

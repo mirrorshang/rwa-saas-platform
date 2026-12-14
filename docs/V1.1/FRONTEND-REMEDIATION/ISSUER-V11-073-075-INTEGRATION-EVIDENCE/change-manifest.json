@@ -8,6 +8,7 @@
     ".github/workflows/issuer-post-investment-candidate.yml",
     ".github/workflows/issuer-specialist-integration.yml",
     "apps/issuer/scripts/start-fulfillment-candidate.mjs",
+    "apps/issuer/scripts/start-post-investment-candidate.mjs",
     "apps/issuer/scripts/verify-final-fulfillment-browser.mjs",
     "apps/issuer/scripts/verify-specialist-integration-browser.mjs",
     "apps/issuer/scripts/verify-token-management-round2-browser.mjs",
@@ -54,6 +55,7 @@
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/issuer-tests.txt",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/issuer-typecheck.txt",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/joint-browser.json",
+    "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/merge-receipt.json",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/open-actual-paid-unpaid-1440.jpg",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/post-investment-navigation/browser-verification.json",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/post-investment/500-recipients-detail.jpg",
@@ -62,9 +64,12 @@
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/preservation.json",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/project-overview-1440.jpg",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/shared-dividend-events-1440.jpg",
+    "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/source-github-ci.json",
+    "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/source-runtime.json",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/token/contracts-1440.png",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/token/results.json",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/token/transactions-1440.png",
+    "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/unified-browser.json",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/visual-review.md",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-EVIDENCE/vm-tests.txt",
     "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-V11-073-075-INTEGRATION-REPORT.md",
@@ -141,5 +146,6 @@
     "docs/V1.1/S08/engineering/ENGINEERING-HANDOVER.md",
     "docs/V1.1/S08/issuer/ISSUER-V1.1-USER-MANUAL.md",
     "docs/V1.1/V1.1-PUBLIC-FIELD-MAPPING.md"
-  ]
+  ],
+  "sourceIntegration": "a09572493b7d1bd63383e3eafff54bb649a3080c"
 }

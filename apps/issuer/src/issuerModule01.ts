@@ -5,6 +5,8 @@ import { v11DisclosureIssues } from "./v11Disclosure.ts";
 import { v11InstrumentMissing } from "./v11Instrument.ts";
 import { closedLoopSubtype } from "./v11AssetTemplates.ts";
 import { DIRECT_EQUITY_SUBTYPE, equityAssetMissing, equityCapital, equityCommittedUnits, equityOfferingMissing } from "./directEquity.ts";
+import { minimumSubscriptionIssue } from "./offeringAmount.ts";
+import { residentialReferenceIssues } from "./residentialReference.ts";
 
 export const ISSUER_STORAGE_KEY = "rwa-issuer-state-v4";
 export const LEGACY_ISSUER_STORAGE_KEY = "rwa-issuer-state-v3";
@@ -68,7 +70,7 @@ export function ensureProjects(state: AppState): AppState {
       projects.push({
         id, assetId: asset.id, instrumentId: instrument.id, instrumentVersion,
         name: `${asset.name}发行项目`,
-        status: asset.status === "Ready" && instrument.status === "Ready" ? "Ready" : "Draft",
+        status: asset.status === "Ready" && ["Ready", "Active"].includes(instrument.status) ? "Ready" : "Draft",
       });
     }
     return {
@@ -83,7 +85,8 @@ export function ensureProjects(state: AppState): AppState {
     projects: projects.map((project) => {
       const asset = state.assets.find((item) => item.id === project.assetId);
       const instrument = state.instruments.find((item) => item.id === project.instrumentId);
-      return { ...project, status: asset?.status === "Ready" && instrument?.status === "Ready" ? "Ready" as const : "Draft" as const };
+      const historicalConfirmed = state.offerings.some(row => row.projectId === project.id && row.confirmed);
+      return { ...project, status: historicalConfirmed || (asset?.status === "Ready" && instrument && ["Ready", "Active"].includes(instrument.status)) ? "Ready" as const : "Draft" as const };
     }),
     offerings,
   };
@@ -91,6 +94,18 @@ export function ensureProjects(state: AppState): AppState {
 
 export function validateIssuerState(state: AppState): string[] {
   const reasons: string[] = [];
+  const assetHistory = new Set<string>();
+  for (const row of state.assetVersionHistory || []) {
+    const key = `${row.assetId}:${row.version}`;
+    if (assetHistory.has(key) || row.snapshot.id !== row.assetId || row.snapshot.version !== row.version) reasons.push(`${key} 的资产历史版本无效`);
+    assetHistory.add(key);
+  }
+  const instrumentHistory = new Set<string>();
+  for (const row of state.instrumentVersionHistory || []) {
+    const key = `${row.instrumentId}:${row.version}`;
+    if (instrumentHistory.has(key) || row.snapshot.id !== row.instrumentId || row.snapshot.version !== row.version) reasons.push(`${key} 的权益历史版本无效`);
+    instrumentHistory.add(key);
+  }
   for (const name of collections) uniqueIds(name, state[name] as { id: string }[], reasons);
   uniqueIds("issuanceTasks", state.issuanceTasks, reasons);
   uniqueIds("publications", state.publications, reasons);
@@ -219,7 +234,8 @@ export function validateIssuerState(state: AppState): string[] {
   }
   for (const project of state.projects) {
     const instrument = state.instruments.find((item) => item.id === project.instrumentId);
-    if (!assetIds.has(project.assetId) || !instrument || instrument.assetId !== project.assetId || instrument.version !== project.instrumentVersion)
+    const historicalVersion = state.instrumentVersionHistory?.some(row => row.instrumentId === project.instrumentId && row.version === project.instrumentVersion);
+    if (!assetIds.has(project.assetId) || !instrument || instrument.assetId !== project.assetId || (instrument.version !== project.instrumentVersion && !historicalVersion))
       reasons.push(`${project.id} 的 Asset / Instrument 版本关联冲突`);
   }
   const rounds = new Set<string>();
@@ -238,11 +254,12 @@ export function validateIssuerState(state: AppState): string[] {
           terms.start !== offering.start || terms.end !== offering.end || terms.round !== offering.round)
         reasons.push(`${offering.id} 的确认快照或发行条款冲突`);
     }
-    if (offering.releasedCapacity !== undefined && (!offering.equity || !offering.confirmed
+    if (offering.releasedCapacity !== undefined && (!offering.confirmed
       || offering.status !== "已结束" || offering.subscriptionStatus !== "已结束"
       || !Number.isSafeInteger(offering.releasedCapacity) || offering.releasedCapacity < 0
       || offering.releasedCapacity > offering.tokens
-      || (equityCommittedUnits(state, offering) ?? Infinity) > offering.tokens - offering.releasedCapacity))
+      || (offering.equity ? (equityCommittedUnits(state, offering) ?? Infinity) : state.allocations.filter(a=>a.offeringId===offering.id).reduce((n,a)=>n+a.quantity,0)) > offering.tokens - offering.releasedCapacity
+      || (!offering.equity && offering.phase!=='Completed' && !offering.withdrawnAt)))
       reasons.push(`${offering.id} 的未售容量释放记录无效`);
   }
   for (const order of state.orders) if (!offeringIds.has(order.offeringId)) reasons.push(`${order.id} 的 Offering 不存在`);
@@ -281,6 +298,11 @@ export function parseIssuerState(raw: string, source: "v3" | "v4", defaults: App
     ...defaults, ...value,
     portal: { ...defaults.portal, ...(isObject(value.portal) ? value.portal : {}) },
   } as unknown as AppState;
+  for (const name of ["assetVersionHistory", "instrumentVersionHistory"] as const) {
+    if (value[name] === undefined) hydrated[name] = [];
+    else if (!Array.isArray(value[name])) reasons.push(`${name} 格式损坏`);
+    else if (value[name].some((row: unknown) => !isObject(row) || !isObject(row.snapshot) || typeof row.snapshot.id !== "string" || (name === "assetVersionHistory" ? typeof row.assetId !== "string" || !Number.isSafeInteger(row.version) : typeof row.instrumentId !== "string" || typeof row.version !== "string"))) reasons.push(`${name} 包含损坏记录`);
+  }
   for (const name of ["readinessReports", "issuanceTasks", "publications", "equityAnnouncements", "equityDividendDrafts", "allocations", "holderSnapshots", "rentReports", "distributionPayments", "investorIncomes", "mockEvidenceFiles", "debtSchedules", "debtInterestEvents", "debtCompletions"] as const) {
     if (value[name] === undefined) hydrated[name] = [];
     else if (!Array.isArray(value[name])) reasons.push(`${name} 格式损坏`);
@@ -354,12 +376,12 @@ export function parseIssuerState(raw: string, source: "v3" | "v4", defaults: App
   if (reasons.length)
     return { state: defaults, source: "blocked", issue: { source, raw, reasons } };
   for (const asset of hydrated.assets) {
-    if (typeof asset.name !== "string" || typeof asset.code !== "string" || !["Draft", "Ready"].includes(asset.status))
+    if (typeof asset.name !== "string" || typeof asset.code !== "string" || !["Draft", "Preparing", "Ready", "Restricted", "Archived"].includes(asset.status))
       reasons.push(`${asset.id} 的资产字段损坏`);
   }
   for (const instrument of hydrated.instruments) {
     if (typeof instrument.assetId !== "string" || typeof instrument.version !== "string" ||
-        !Number.isFinite(instrument.tokenCap) || !Number.isFinite(instrument.used) || !["Draft", "Ready"].includes(instrument.status))
+        !Number.isFinite(instrument.tokenCap) || !Number.isFinite(instrument.used) || !["Draft", "Preparing", "Ready", "Active", "Suspended", "Terminating", "Terminated"].includes(instrument.status))
       reasons.push(`${instrument.id} 的权益字段损坏`);
   }
   for (const offering of hydrated.offerings) {
@@ -429,8 +451,8 @@ export type ConfirmResult = { state: AppState; error?: string; changed: boolean 
  */
 export function canEditInstrument(state: AppState, instrumentId: string): boolean {
   const instrument = state.instruments.find((item) => item.id === instrumentId);
-  const hasDraftOffering = state.offerings.some((item) => item.instrumentId === instrumentId && !item.confirmed);
-  return Boolean(instrument && (instrument.status === "Draft" || hasDraftOffering) && !state.offerings.some((item) => item.instrumentId === instrumentId && item.confirmed));
+  return Boolean(instrument && ["Draft", "Preparing", "Ready"].includes(instrument.status)
+    && !state.offerings.some((item) => item.instrumentId === instrumentId && item.confirmed));
 }
 
 export function confirmIssuerOffering(state: AppState, id: string, expectedRevision: number, confirmedAt: string): ConfirmResult {
@@ -448,11 +470,12 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     state.plan !== "Standard" ? "Mock Standard 未生效" : "",
     offering.disclosureSchemaVersion === 2 && !state.portal.slug ? "投资者门户标识未配置" : "",
     asset?.status !== "Ready" ? "Asset 未 Ready" : "",
+    ...(asset ? residentialReferenceIssues(asset) : []),
     asset && !closedLoopSubtype(asset.subtype) ? "该资产模板尚未完成发行及投后闭环" : "",
     asset?.subtype === DIRECT_EQUITY_SUBTYPE && (!offering.equity || equityAssetMissing(asset, state.company, state.sandboxClock).length) ? "直接普通股股本与名册依据未通过复核" : "",
     ...equityOfferingMissing(state, offering),
-    instrument?.status !== "Ready" ? "Instrument 未 Ready" : "",
-    offering.disclosureSchemaVersion === 2 && instrument && (instrument.termsSchemaVersion !== 2 || instrument.mappingSchemaVersion !== 2 || !instrument.spvMode || v11InstrumentMissing(instrument, asset).length) ? "新版 Instrument 条款、映射或 SPV 证明未通过复核" : "",
+    !instrument || !["Ready", "Active"].includes(instrument.status) ? "Instrument 未 Ready 或 Active" : "",
+    offering.disclosureSchemaVersion === 2 && instrument && (instrument.termsSchemaVersion !== 2 || (instrument.mappingSchemaVersion !== 2 && !(instrument.type === "收益参与权" && instrument.mappingSchemaVersion === 3)) || !instrument.spvMode || v11InstrumentMissing(instrument, asset).length) ? "新版 Instrument 条款、映射或 SPV 证明未通过复核" : "",
     instrument?.type === "债权" && instrument.terms?.interestMethod !== ACTUAL_365_FIXED ? "债权计息方式须为 Actual/365 Fixed" : "",
     !project || project.assetId !== asset?.id || project.instrumentId !== instrument?.id || project.instrumentVersion !== instrument?.version ? "Project 关联或版本冲突" : "",
     project?.status !== "Ready" ? "Project 未 Ready" : "",
@@ -460,7 +483,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     !wallet?.status.includes("已验证") ? "收款钱包未验证" : "",
     !offering.disclosureFiles?.some((file) => file.category === "发行披露" && file.status === "可引用") ? "发行披露文件不可引用" : "",
     !Number.isInteger(offering.tokens) || offering.tokens <= 0 ? "发行份数无效" : "",
-    !Number.isFinite(offering.price) || offering.price <= 0 || !Number.isFinite(offering.minimum) || (offering.minimum || 0) <= 0 ? "价格或最低认购金额无效" : "",
+    minimumSubscriptionIssue(offering.price, offering.minimum, offering.tokens) || "",
     !offering.start || !offering.end || offering.start >= offering.end ? "认购时间窗口无效" : "",
     instrument && offering.tokens > instrument.tokenCap - instrument.used ? "授权容量不足" : "",
     ...v11DisclosureIssues(offering, instrument),
@@ -474,6 +497,7 @@ export function confirmIssuerOffering(state: AppState, id: string, expectedRevis
     issuer: state.company ? { legalName: state.company.name, jurisdiction: state.company.country, slug: state.portal.slug || undefined } : undefined,
     asset: structuredClone(asset!), instrument: structuredClone({ ...instrument!, templateDrafts: undefined }), project: structuredClone(project!),
     walletId: wallet!.id, walletAddress: wallet!.address,
+    walletType: wallet!.type, walletStatus: wallet!.status, networkId: 10, walletSnapshotVersion: 1,
     disclosureFiles: structuredClone(offering.disclosureFiles || []), reservedTokens: offering.tokens,
     returnDisclosure: offering.returnDisclosure ? structuredClone(offering.returnDisclosure) : undefined,
     disclosureSchemaVersion: offering.disclosureSchemaVersion,

@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "id": "01-isolated-projects",
+      "status": "PASS"
+    },
+    {
+      "id": "02-tasks-shared-state",
+      "status": "PASS"
+    },
+    {
+      "id": "03-overview-roster-legacy",
+      "status": "PASS"
+    },
+    {
+      "id": "04-quarter-continuous-flow",
+      "status": "PASS"
+    },
+    {
+      "id": "17-browser-errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "screens": []
+}

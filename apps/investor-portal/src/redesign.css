@@ -47,3 +47,7 @@
 .demo-document-preview dl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px 12px;margin:12px 0 0;font-size:12px;line-height:1.55}
 .demo-document-preview dt{color:#716a64}.demo-document-preview dd{margin:0;overflow-wrap:anywhere}
 .equity-asset-visual .template-visual{background:radial-gradient(circle at 82% 45%,rgba(244,81,30,.23),transparent 31%),linear-gradient(120deg,#222 0%,#34302d 64%,#59463e 100%)}
+/* Saved Issuer website brand and actual published property images. */
+.issuer-site-logo { width:38px; height:38px; object-fit:contain; }
+.site-property-gallery { display:flex; gap:12px; overflow:auto; margin:12px 0; }
+.site-property-gallery img { width:220px; height:140px; object-fit:cover; border-radius:12px; }

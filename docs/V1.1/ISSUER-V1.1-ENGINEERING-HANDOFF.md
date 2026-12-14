@@ -1,5 +1,15 @@
 # Issuer SaaS V1.1 工程师增量交接说明
 
+## 2026-12-12 当前定向候选交接（已授权同步）
+
+以[Draft PR #53](https://github.com/mirrorshang/rwa-saas-platform/pull/53)、[最终报告](FRONTEND-REMEDIATION/ISSUER-FINAL-CLOSURE-REPORT.md)及[同步附录](FRONTEND-REMEDIATION/ISSUER-FINAL-CLOSURE-PRODUCT-ADDENDUM.md)为最新候选入口；浏览器接入BLOCKED，尚未最终验收。以下历史交接原文保留。
+
+`offeringLifecycle.ts`统一七状态/受控操作，`issuerOfferingLaunch.ts`提供四态，`OfferingLifecycleActions.tsx`承接原因确认、原任务重试/查询及结算阻断。`directEquity.ts`仅取消当前recipient/collectionBasis必填guard，保留来源/授权/股本保护；`issuerModule01.ts`固定钱包状态且兼容容量释放持久化。
+
+`fundsSummary.ts`只读去重和UTC+8发生时点统计，`holderExport.ts`接当前权限筛选，`IssuerPortalDetail.tsx`接本企业发布快照/公开白名单，`finalClosureScenarios.ts`幂等追加；钱包异常授权在`sandboxWallet.ts`保留原请求，无真实签名。均由App.tsx接入，V/M及Website未改。
+
+未来服务端必须权威复核租户、权限、版本、当前条件、容量、状态和唯一任务，并原子保存审计。Unknown查询原Intent，不重复金融操作；同交易Mint/Transfer最终性、退款资格及去重不能信任浏览器。真实API、数据库、签名和链上服务不在本轮。
+
 > **后续资金规则更新（2026-12-11）：**本文件第 9 行原“老股款项的收款操作与出售方经济归属须分别建模”已被 [DEC-V1.1-FUNDS-20261211](../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md) 取代。新股/老股认购款均先进入 Offering 合约托管；有效登记后 Mint 与 USDT 自动转入 Offering 固定企业收款钱包在同一笔交易完成。平台只记录老股股份来源及转让授权，不配置出售方收款钱包、不管理企业对出售方的线下付款。
 
 ## 2026-12-10 普通股模块增量
@@ -30,7 +40,7 @@ Issuer 的股本事实由 `directEquity.ts` 从企业证明版本和有效登记
 
 | 主题 | Issuer 产品/UI 增量 | 关键实现位置 |
 | --- | --- | --- |
-| 六类底层资产 R01 | 住宅、写字楼、商铺、工业园/仓储物流、非上市普通股权、单笔企业借款债权分别录事实、证明与逐字段公开授权；住宅/单笔债权仍是当前可闭环类型，其余为资料草稿。住宅四类金额（约定价、估值、月租、净租）成对保存显式原币，净租 0 与未提供不同，历史 CNY 字段不改含义。 | `apps/issuer/src/App.tsx`、`v11AssetTemplates.ts`、`data.ts` |
+| 六类底层资产 R01 | 住宅、写字楼、商铺、工业园/仓储物流、非上市普通股权、单笔企业借款债权分别录事实与证明；V11-009 后已填写模板字段默认公开，证明文件独立授权；住宅/单笔债权仍是当前可闭环类型，其余为资料草稿。住宅四类金额（约定价、估值、月租、净租）成对保存显式原币，净租 0 与未提供不同，历史 CNY 字段不改含义。 | `apps/issuer/src/App.tsx`、`v11AssetTemplates.ts`、`data.ts` |
 | 三类权益 R02 | 股权、债权、收益参与权各有独立字段与 Ready 校验；新版普通股不复用收益参与比例。权益总量与 Token 数量要求整数精确映射，修改关键文件或容量需重核。 | `v11Instrument.ts`、`App.tsx` |
 | 已有 SPV R03 | 显式“不涉及”或“已有”；已有 SPV 可承担多个获准角色，但法律主体、资产关系和注册/授权/权益证明必须一致。历史空值保留待核实，不自动解释为无 SPV。 | `v11Instrument.ts`、`v11PublishedDisclosure.ts` |
 | 回报与发行 R04 | 债权投资者合同固定利率与发行方预期回报分别披露；预期值可缺失、有依据的零或负值，不能用于实际付息。价格变更需重核测算。Offering 确认后固定资产、权益、价格、回报、风险、文件版本快照。 | `issuerModule01.ts`、`issuerModule02.ts`、`v11Disclosure.ts` |
@@ -65,3 +75,23 @@ S02 已独立提交：Issuer b12b04180a1d2db13db21947fce65b4445e851ab；V/M e70e
 最终工程结果：Issuer75/75、V/M92/92；TypeScript与Build0；控制台9/9、入口门控7/7、宿主隔离1/1；原草稿/业务模块/祖先30项保护检查通过。Chrome证据包括双发行2流程19页、统一中心37项、Listing/订单跨端28项、最终页面7页。失败运行保留，不能当作PASS引用。
 
 历史两条SPV隔离保留，合法新发布BLOCKED。真实文件、资金、身份、法律、登记、链上服务NOT VERIFIED。S04全站验收、全部组合异常、生产安全与Provider接入不在本轮。停止在S03联合验收，等待产品负责人审核。
+
+## 2026-12-11 Batch 05 Issuer 前端整改交接
+
+产品负责人已要求后续批次专注 Issuer，已交付批次不回改，V/M 与 Website 留待各端人工验收时整改。Issuer 新建 Offering 的数量、单价、最低额和日期无演示默认值；演示助手独立填充。`offeringAmount.ts` 按 USDT 分整数校验保存及确认，最低额不得向上取整或超过目标。回报表单一入口、三种模式；`calculationNotes` 合并新表单说明，旧分字段草稿仍可编辑；改价需主动核对。`v11Disclosure.ts` 复核资本增值口径、风险摘要和公开文件，`v11PublishedDisclosure.ts` 从固定快照导出兼容现有 DTO 的数据。当前仅为前端 Mock，人工浏览器验收及正式服务未完成。
+
+## 2026-12-11 Batch 06 Issuer 版本与容量交接
+
+`assetLifecycle.ts`、`instrumentLifecycle.ts` 实施资产/权益版本保留及无引用删除；`issuerModule01.ts` 装载校验历史版本，旧 Project/Offering 可继续引用有效历史权益版本。`App.tsx` 重新检查上游资料，Offering 草稿重新保存才更新当前 Asset/Instrument 版本，确认函数再次校验。`issuerModule02.ts` 发布成功时权益进入 Active；Ready/Active 有足额容量及 Ready Asset 才能创建下一期。旧确认及发布快照按原记录保留。操作均为 Issuer Mock；生产服务及人工验收未验证。
+
+## 2026-12-11 Batch 07 Issuer Offering 交接
+
+`issuerOfferingLaunch.ts` 对草稿模拟确认执行只读预检查；最终函数重新调用确认及既有七组准备校验，在同一前端 Mock 状态更新中提交唯一任务。校验失败返回原 `AppState`。`offeringLifecycle.ts` 统一列表状态标签/筛选口径并实现无历史草稿删除。旧 R2-05 两步人工页面顺序按已批准 V11-038 补充规则替代，七组实质校验保留。真实服务端原子事务、权限、Provider、合约及资金执行均未实现或验证。
+
+## 2026-12-12 标准场景与浏览器验收交接
+
+[统一报告](FRONTEND-REMEDIATION/ISSUER-FULL-BROWSER-ACCEPTANCE-REPORT.md)记录52项矩阵、实际浏览器操作和限制。新`acceptanceSandbox()`通过原受控函数生成关联事实：6房地产、4债权、1直接普通股/4股权发行场景；22投资者、21订单、12持有人、11Token事件、6快照、5分配批次。用户原数据不覆盖；显式重置先备份当前tenant原字节。
+
+`sandboxWallet.ts`是独立前端Mock余额/普通转出事实，不是生产托管或支付服务。新钱包快照字段和资金证据可选字段见S08字典。到账还须匹配实配数量×固定价格；清偿后保留原交付时点的历史Transfer。两类二维码已由独立jsQR解码实际页面SVG验证完整地址。
+
+已执行195/195测试、TypeScript、Build及真实内置浏览器回归。不得据此宣布完整发行状态机、生产Provider/Signer、事件监听/补扫、授权退款服务或Token/收益/报表专项已验收。V11-038、042、044仍PARTIAL；V11-054新旧股权/资金方案冲突先决策，保留历史；截图文件归档受浏览器写权限限制，不能声称仓库已有证据包。专用服务只监听127.0.0.1:5193，交付保持运行。

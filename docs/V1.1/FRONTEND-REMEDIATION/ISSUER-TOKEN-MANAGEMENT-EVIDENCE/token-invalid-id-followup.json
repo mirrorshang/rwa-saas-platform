@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-14T01:44:59.032Z",
+  "cases": [
+    {
+      "id": "PENDING-legacy-token-and-invalid",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "isolated": true,
+  "source": "explicit test contract identities; original user Sandbox untouched"
+}

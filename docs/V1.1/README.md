@@ -1,3 +1,9 @@
+## Issuer 1.1 最终现行入口
+
+[唯一正式PRD](../PRODUCT/ISSUER-V1.1-FINAL-PRD.md)，版本1.1/发布标识1.1.0，负责人已暂定前端人工验收通过。PRD内直接链接正式手册、字段/状态规范、工程交接、永久台账与发布索引。Website/V/M/P原成果保留，不纳入本次最终验收；V1.5/V2.0继续需求池。下文历史交付入口按原日期保留。
+
+---
+
 # RWA SaaS V1.1 增量工程交接
 
 > **当前产品索引：**[三端完整手册](S08/USER-MANUALS-INDEX.md)；[永久人工测试 BUG 台账](V1.1-MANUAL-TEST-ISSUE-REGISTER.md)；[P 端兼容性设计](../PLATFORM-ADMIN/PLATFORM-ADMIN-V1.1-COMPATIBILITY-ADDENDUM-UI-READY-PRD.md)；[直接普通股范围决策](DEC-V1.1-DIRECT-EQUITY-SCOPE-20261207.md)及[已批准 UI-Ready PRD](V1.1-DIRECT-EQUITY-UI-READY-PRD.md)；[认购资金托管与自动收款决策](../PRODUCT/DEC-V1.1-SUBSCRIPTION-ESCROW-REGISTRATION-MINT-RELEASE-20261211.md)；[跨版本需求入口](../ROADMAP/README.md)。直接普通股代码仍在独立 WIP 备份，未完成或验收。

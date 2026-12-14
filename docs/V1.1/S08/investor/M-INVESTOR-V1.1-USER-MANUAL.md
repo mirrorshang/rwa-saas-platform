@@ -192,4 +192,8 @@ M Claim 规则：
 - 付款失败/Unknown、合约托管中、登记待核实、Token 待交付和 Claim Unknown 都只查询原记录；无真实法定登记 Provider 时标识为平台登记，不冒称法定登记完成。
 - 页面空态不等于企业没有 Offering，也不等于 Listing 被永久拒绝；要查当前 Listing 决议。
 
+## Batch 03 金额显示说明
+
+M 端新项目的价格、认购、持仓、股息和 Claim 金额统一标注 USDT。历史 Sandbox 原币资产信息仅保留原始披露，不能把原金额直接视为 USDT；资金阶段仍须分别核对付款、托管、登记和交付。
+
 

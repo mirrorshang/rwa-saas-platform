@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-14",
+  "approvedSpec": "0a44dbf027da0af0fa4836bb806c010a3fc63a3a §9",
+  "preservedDocument": "f37abf53f9817e1f4c1ae3eea934ab106541a92c",
+  "sourceCommit": "0e3b54a1a20a3b2f1c0262fa43b0d67056d8c750",
+  "sourceFiles": [
+    "apps/issuer/scripts/verify-token-management-round2-browser.mjs",
+    "apps/issuer/src/App.tsx",
+    "apps/issuer/src/TokenEvidenceViews.tsx",
+    "apps/issuer/src/TokenManagement.tsx",
+    "apps/issuer/src/TokenReference.tsx",
+    "apps/issuer/src/tokenDemoData.ts",
+    "apps/issuer/src/tokenManagement.css",
+    "apps/issuer/src/tokenManagementQuery.test.mjs",
+    "apps/issuer/src/tokenManagementQuery.ts"
+  ],
+  "documents": [
+    "docs/PRODUCT/V1.1-ISSUER-FINAL-OPTIMIZATION-PRD.md",
+    "docs/PRODUCT/V1.1-PRD-DELTA.md",
+    "docs/PRODUCT/V1.1-ISSUER-POST-INVESTMENT-UI-READY-PRD.md",
+    "docs/PRODUCT/V1.1-JOINT-BUSINESS-FLOW.md",
+    "docs/V1.1/S08/issuer/ISSUER-V1.1-USER-MANUAL.md",
+    "docs/V1.1/S08/engineering/ENGINEERING-HANDOVER.md",
+    "docs/BUG-TRACKING/V1.1-MANUAL-TEST-ISSUE-REGISTER.md"
+  ],
+  "tests": {
+    "issuer": 252,
+    "tokenQuery": 10,
+    "browser": 15,
+    "protection": 12,
+    "typecheck": "PASS",
+    "build": "PASS; existing >500kB warning"
+  },
+  "dataChecks": {
+    "unverified": "reproduced failing test then fixed; Mint and transfer branches; USDT independently verified",
+    "crossRound": "reproduced 130 instead of 100; fixed 100/30 selected scope, 130 full authorized detail"
+  },
+  "storage": "fresh Chrome context; original localStorage exact comparison before/demo/exit; actual user profile not accessed",
+  "production": "NOT VERIFIED",
+  "artifacts": [
+    {
+      "path": "asset-protection.json",
+      "sha256": "b6f874f6ebb44fa6d57fae6667d04b7e22bc1762c777eb623d2498b4263aaf86"
+    },
+    {
+      "path": "contract-detail-1280.png",
+      "sha256": "f495833383d5e781ed332fd67f812597a25227e650191182b029c1d7cecd027c"
+    },
+    {
+      "path": "contract-detail-1440.png",
+      "sha256": "189e573c9c187bde873b2efa8bc4cb04aba2feb870f4162ca96240037da35f95"
+    },
+    {
+      "path": "contract-detail-1920.png",
+      "sha256": "ae35d9cf55b931281bec9fc2ed87cc56c51baef24e4c171660907639639fcc72"
+    },
+    {
+      "path": "contracts-1280.png",
+      "sha256": "234bc0320900d57d245730af88ac6c6d9924e704a8251b32b2340c95798098ae"
+    },
+    {
+      "path": "contracts-1440.png",
+      "sha256": "05c80e794bad20be8be2ec18a621344238dbef5ea01ae899d27c0cf941bd72d1"
+    },
+    {
+      "path": "contracts-1920.png",
+      "sha256": "b3a4c0e6e3e92f2ed3d1065aee53f57c4766c5922c082bb525a47a33c1a132d7"
+    },
+    {
+      "path": "core-protection.json",
+      "sha256": "cf167fc724fd9e6ad0a8bdca2080cbc8c7e8002371387f305d0dee2e0b0d4383"
+    },
+    {
+      "path": "delivery-1280.png",
+      "sha256": "27c115ad10ddc158884666919bfa59eb45599e53bb3fa381b33789efa613a02f"
+    },
+    {
+      "path": "delivery-1440.png",
+      "sha256": "cac06ed4151cd019b572890ba187e8fc5ca54a29d3466b039d84f4c762d036a2"
+    },
+    {
+      "path": "delivery-1920.png",
+      "sha256": "e2fd2e6c9b37023822942c102c34887f4e9079e7e2e46208b52a1b8de91c403b"
+    },
+    {
+      "path": "distribution-1280.png",
+      "sha256": "b09a4935a13919557a17d269772b94cde1243b70f32b0f8f29c55883a60925c3"
+    },
+    {
+      "path": "distribution-1440.png",
+      "sha256": "ee01b2c9c8993473f71791ab46cab87f168477d7062cf850f1830ff95864afed"
+    },
+    {
+      "path": "distribution-1920.png",
+      "sha256": "f1908fc82b187c9ff6c907239295b3d4f7cf9874b4e70b6ab611fe5a2c001682"
+    },
+    {
+      "path": "exception-1440.png",
+      "sha256": "6d787516538dca4d596128d3aa51b151a0e92ccfe38959b403c096c52862ccfd"
+    },
+    {
+      "path": "issuer-browser.log",
+      "sha256": "8cb161dab44a3fa2353d2110c001c4bd709f98fa3867b115c4c09c02e820da98"
+    },
+    {
+      "path": "issuer-build.log",
+      "sha256": "b7db654f49c705303ab9db05ef66c5c0ab302195d8e1b5f46087c35f69a46bd4"
+    },
+    {
+      "path": "issuer-tests.log",
+      "sha256": "efb1dfc79a843c7e8b5128f2659050933f274cfe3ff06a3fddd80906c8b4fecc"
+    },
+    {
+      "path": "issuer-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "more-expanded-1280.png",
+      "sha256": "83b374d66dbfb6ef82e6602c46c6449f3eb5c90265bc255dc0a18d4d01a08c2a"
+    },
+    {
+      "path": "more-expanded-1440.png",
+      "sha256": "98b54cf798f1a27f4c5c851b22905658d8339d7a0ddcda9d397af8a4a8ae5dec"
+    },
+    {
+      "path": "more-expanded-1920.png",
+      "sha256": "46c93c5c2bdbcfedb592a721094ff16083acfd95ac1205aff54975920945c0d7"
+    },
+    {
+      "path": "offering-protection.json",
+      "sha256": "ac95ab898f98395c5eff207ae306c38e6578d7b1cc91e632e4c919ff272c31ff"
+    },
+    {
+      "path": "refund-1280.png",
+      "sha256": "347cfa12f2d27b0605052e8b3067ab1022804ad3b6995224cc5fa27c96b03cb1"
+    },
+    {
+      "path": "refund-1440.png",
+      "sha256": "4dc8a1c465bddc920e523b146304b908d74c0c7d7b282867aa530a87f14923d3"
+    },
+    {
+      "path": "refund-1920.png",
+      "sha256": "0a0bd9ec504a651237b25ef380cff5da6e7b6cd0c3ec7f0f6c0a68e3b0ac9d51"
+    },
+    {
+      "path": "results.json",
+      "sha256": "7106b289879d85e7e27625be7b8a32f91bb7d73ed0b6b32719d55a0cef190253"
+    },
+    {
+      "path": "review-contract-detail.png",
+      "sha256": "b001fb681cd45091932058c627e9edcb94ca4bfe14152d7cd610dd77335d5e20"
+    },
+    {
+      "path": "review-contracts.png",
+      "sha256": "bd074452d44555de12b93ceafe621d3af33a784fef30610c623a0722a8cfcda1"
+    },
+    {
+      "path": "review-delivery.png",
+      "sha256": "38498caf364c4e95163e153558918055709d6eb5afee8930415113224a83ac75"
+    },
+    {
+      "path": "review-distribution.png",
+      "sha256": "283bc02bb3c9ea2146bc5bc13071b25e1de09c50c954eaddd6c62af3ad3536aa"
+    },
+    {
+      "path": "review-more-expanded.png",
+      "sha256": "c63c0aeea2699555199d3f9f233ea223eee64095c213c970c6201970baaf55f7"
+    },
+    {
+      "path": "review-refund.png",
+      "sha256": "8c9f1114f198c68c6886365b8dc74e2436c80e1b42aef415abdb1af9a3c5e5eb"
+    },
+    {
+      "path": "review-subscription-expanded.png",
+      "sha256": "4db34ebc0f5e0e11ba486f1ae7eb6107d95aba4de18863b5826c3783775d2da9"
+    },
+    {
+      "path": "review-transactions.png",
+      "sha256": "171b11bc073aaceecd55adfcb89113acb81c371097a290f2e05223c80178220b"
+    },
+    {
+      "path": "subscription-expanded-1280.png",
+      "sha256": "da3365ab63fecc779fd05ce5abaa8f4d0a411473d5bd4731592f8d12cc255040"
+    },
+    {
+      "path": "subscription-expanded-1440.png",
+      "sha256": "946dc1780bbf472af7a1bc453da9b10ac6e189576f3440834f25f0c2f7611ada"
+    },
+    {
+      "path": "subscription-expanded-1920.png",
+      "sha256": "f95313ce5b930ee993771c2642013dfd1a11c13ac61855f6f346d873852b15a0"
+    },
+    {
+      "path": "transactions-1280.png",
+      "sha256": "618c2d0f8b5598f5a23dbc9679168f124b14e4f5636c6bb5232acfdfb6fd34f5"
+    },
+    {
+      "path": "transactions-1440.png",
+      "sha256": "14015cc9c92b9cf6e3fcd541dd536f5895c3d5b430f3528be36a7e40ce765138"
+    },
+    {
+      "path": "transactions-1920.png",
+      "sha256": "2a79ced8fcd09a25877b01c52a7e66ce4e919e0e950eb25a4065823274b5d2be"
+    }
+  ],
+  "sourceCI": {
+    "issuer": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49201034202",
+    "crossFrontend": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49201034211",
+    "status": "SUCCESS"
+  }
+}

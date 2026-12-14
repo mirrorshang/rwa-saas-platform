@@ -1,0 +1,71 @@
+{
+  "head": "a09572493b7d1bd63383e3eafff54bb649a3080c",
+  "id": 49211690908,
+  "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49211690908",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "Integrated Issuer and affected VM checks",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pnpm/action-setup@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Issuer dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Issuer full tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Issuer typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Issuer production build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install VM dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Affected VM projection and Claim safety",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run pnpm/action-setup@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

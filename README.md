@@ -1,6 +1,6 @@
 # RWA SaaS Platform
 
-当前正式开发版本为 **V1.1**，`main` 是唯一正式开发主线。三端正式应用代码保留原路径；功能仍需 V1.1 人工产品验收。历史版本与治理结论见[治理报告](docs/REPOSITORY-GOVERNANCE/G02-FINAL-REPOSITORY-GOVERNANCE-REPORT.md)。
+当前正式开发版本为 **V1.1**，`main` 是唯一正式开发主线。三端正式应用代码保留原路径。Issuer **1.1 最终前端产品版（1.1.0）** 已获负责人暂定人工验收通过；Website/V/M/P 不纳入本次最终验收。历史版本与治理结论见[治理报告](docs/REPOSITORY-GOVERNANCE/G02-FINAL-REPOSITORY-GOVERNANCE-REPORT.md)。
 
 ## 产品端与实现状态
 
@@ -12,7 +12,11 @@
 | M 总投资者端 | V1.1 前端 Mock 流程已进入主线，路由 `/m/*` | `apps/investor-portal/` |
 | P 总管理后台 | 已完成正式产品设计，尚无 P 端业务前端 | `docs/PLATFORM-ADMIN/` |
 
-直接普通股与 SPV 股权开发成果仍是独立 WIP，不属于已验收的 V1.1 功能；SPV 规划归入 V1.5。
+已批准的直接普通股前端随验收候选交付；SPV新业务及其他独立WIP不纳入本次，SPV规划保留V1.5。
+
+## Issuer 1.1 最终交付
+
+[唯一正式PRD](docs/PRODUCT/ISSUER-V1.1-FINAL-PRD.md) · [使用手册](docs/V1.1/S08/issuer/ISSUER-V1.1-USER-MANUAL.md) · [发布/工程索引](docs/ENGINEERING-HANDOVER/ISSUER-V1.1.0-RELEASE.md)。完整演示为本机5195的 /issuer?closureDemo=normal（exception/empty），启动及退出见[快速开始](docs/ENGINEERING-HANDOVER/ENGINEERING-QUICKSTART.md)。正式main/标签及组织同步以实际回执为准，不代表生产上线。
 
 ## 文档入口
 

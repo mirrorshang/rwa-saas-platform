@@ -1,0 +1,2 @@
+PASS: node node_modules/typescript/bin/tsc --noEmit
+Final source: 18df43cbcefcef745c19922c23d2c9aa6a217eea

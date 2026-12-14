@@ -1,0 +1,6 @@
+{
+  "name": "dashboard-projects-token",
+  "detail": "最终项目表增加已交付/计划Token，与各期实际到账/目标和有效截止独立；去掉重复期次小字",
+  "url": "http://127.0.0.1:5195/issuer?closureDemo=normal",
+  "at": "2026-12-14T06:49:25.784Z"
+}

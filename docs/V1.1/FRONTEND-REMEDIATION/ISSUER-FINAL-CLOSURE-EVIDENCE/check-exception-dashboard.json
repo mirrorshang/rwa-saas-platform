@@ -1,0 +1,6 @@
+{
+  "name": "exception-dashboard",
+  "detail": "异常场景明确支付待核实/应付不一致；不并入成功金额。观察到异常场景项目内部示例名称残留，待显示层整改",
+  "url": "http://127.0.0.1:5200/issuer?closureDemo=exception",
+  "at": "2026-12-14T06:23:59.036Z"
+}

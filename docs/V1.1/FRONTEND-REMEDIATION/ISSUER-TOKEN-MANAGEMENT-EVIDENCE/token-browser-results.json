@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-14T01:43:31.965Z",
+  "cases": [
+    {
+      "id": "NAV-two-and-legacy",
+      "status": "PASS"
+    },
+    {
+      "id": "CONTRACT-seven-scope-and-copy",
+      "status": "PASS"
+    },
+    {
+      "id": "CONTRACT-related-transactions",
+      "status": "PASS"
+    },
+    {
+      "id": "ATOMIC-one-transaction-two-events-history",
+      "status": "PASS"
+    },
+    {
+      "id": "CROSS-module-nav-and-back",
+      "status": "PASS"
+    },
+    {
+      "id": "FILTER-page-empty-and-seconds",
+      "status": "PASS"
+    },
+    {
+      "id": "PENDING-legacy-token-and-invalid",
+      "status": "PASS"
+    },
+    {
+      "id": "DISTRIBUTION-shared-and-tenant",
+      "status": "PASS"
+    },
+    {
+      "id": "FILTER-type-status-date",
+      "status": "PASS"
+    },
+    {
+      "id": "SOURCE-missing-identity-not-success",
+      "status": "PASS"
+    },
+    {
+      "id": "UI-1280-1440-screenshots",
+      "status": "PASS"
+    },
+    {
+      "id": "CONSOLE",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "isolated": true,
+  "source": "explicit test contract identities; original user Sandbox untouched"
+}

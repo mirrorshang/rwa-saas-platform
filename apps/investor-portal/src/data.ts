@@ -1,9 +1,11 @@
+import {publicIssuerStorage} from './issuerPublicScope';
 import type { Offering } from './domain';
 import residence from './assets/residence.svg';
 import debt from './assets/debt.svg';
 import publishedSnapshot from './generated/published-offerings.json';
 import { loadPublishedDisclosures } from './publishedDisclosure.ts';
 import { jointTestEnabled, loadJointOfferings } from './jointTestState.ts';
+import {issuerSiteHost,readSavedSite,savedSiteOfferings} from './issuerSites.ts';
 
 const legacyOfferings: Offering[] = [
   {
@@ -27,7 +29,7 @@ const legacyOfferings: Offering[] = [
     assetVersion: 'Mock Asset v1.0', instrumentVersion: 'Mock Rights v1.0', offeringVersion: 'Mock Offering v1.0', lockup: '合同到期前转让限制以文件为准',
     yieldLine: '合同固定年利率 12% · 非保证兑付',
     summary: '单笔企业借款债权的合同权益演示案例。利息按合同条款计算，本金到期偿还；借款人存在信用和延期风险。',
-    features: [['底层类型', '单笔企业借款债权'], ['债务人', '演示企业 A'], ['原合同金额', '500,000 U（演示）'], ['有效未偿本金及核对时点', '待核实；不等于原合同金额'], ['原债权人及担保', '以获准披露文件为准'], ['合同日期与到期', '以有效借款合同为准'], ['合同期限', '12 个月（演示）'], ['履约状态', '以合同核对结果为准']],
+    features: [['底层类型', '单笔企业借款债权'], ['债务人', '演示企业 A'], ['原合同金额', '500,000 USDT（演示）'], ['有效未偿本金及核对时点', '待核实；不等于原合同金额'], ['原债权人及担保', '以获准披露文件为准'], ['合同日期与到期', '以有效借款合同为准'], ['合同期限', '12 个月（演示）'], ['履约状态', '以合同核对结果为准']],
     terms: [['权益类型', '债权'], ['每 Token 名义本金', '以权益文件的精准映射为准'], ['合同固定年利率', '12%（非保证兑付）'], ['计息规则', '以有效合同为准'], ['合同期限', '12 个月'], ['付息方式', '按月付息'], ['本金偿还', '到期一次还本；本金不计入投资收益'], ['法律债权主体', '以权益文件为准']],
     risk: '债务人存在违约或延期风险；底层借款利率不等于投资者合同利率。',
     documents: [{ name: '认购协议', version: 'Mock v1.0' }, { name: '债权条款', version: 'Mock v1.0' }, { name: '风险披露', version: 'Mock v1.0' }]
@@ -99,8 +101,16 @@ const published = (() => {
   }
   catch (error) { return { offerings: [] as Offering[], error: error instanceof Error ? error.message : '披露数据无效' }; }
 })();
-export const publishedDisclosureError = published.error;
-export const offerings: Offering[] = jointMode && published.offerings.length ? published.offerings : [...legacyOfferings, ...published.offerings];
+const requestedSiteSlug=typeof location!=='undefined'?/^\/v\/([a-z0-9-]+)(?:\/|$)/.exec(location.pathname)?.[1]:undefined;
+export const savedSiteMode=!!requestedSiteSlug&&issuerSiteHost();
+const savedSiteResult=(()=>{
+ if(!savedSiteMode)return {};
+ try{const site=readSavedSite(publicIssuerStorage(localStorage,window.location.search),requestedSiteSlug!);return site?{site,offerings:savedSiteOfferings(site,{residence,debt})}:{error:'该企业网站尚未保存或网址已变更，请从企业提供的已保存地址访问。'};}catch(error){return {error:error instanceof Error?error.message:'企业网站资料暂不可用'};}
+})();
+export const savedIssuerSite=savedSiteResult.site;
+export const savedIssuerSiteError=savedSiteResult.error||'';
+export const publishedDisclosureError = savedSiteMode?savedIssuerSiteError:published.error;
+export const offerings: Offering[] = savedSiteMode?savedSiteResult.offerings||[]:jointMode && published.offerings.length ? published.offerings : [...legacyOfferings, ...published.offerings];
 export const issuers = {
   harbor: { name: '海岚资产', legal: '海岚资产管理有限公司（演示）', region: '中国 · 上海（演示）', business: '不动产资产管理与运营（演示）', disclosure: '登记与 KYB 材料尚未授权公开', intro: '专注于住宅物业资产管理与长期运营。本页企业信息为示例内容。' },
   cedar: { name: '杉衡资本', legal: '杉衡资本管理有限公司（演示）', region: '中国 · 深圳（演示）', business: '企业融资与资产权益投资（演示）', disclosure: '模拟企业资料与 KYB 已完成；证明文件为演示文件', intro: '杉衡资本为本地演示企业，管理住宅租金收益及企业借款债权项目。各项目数据与订单、持有人和分配记录在同一演示场景中关联。' }

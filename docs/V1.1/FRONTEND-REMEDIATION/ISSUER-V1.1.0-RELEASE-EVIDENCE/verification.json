@@ -1,0 +1,48 @@
+[
+  {
+    "name": "issuer-tests",
+    "code": 0,
+    "seconds": 12.132,
+    "summary": [],
+    "warning": false
+  },
+  {
+    "name": "issuer-typecheck",
+    "code": 0,
+    "seconds": 18.63,
+    "summary": [],
+    "warning": false
+  },
+  {
+    "name": "issuer-build",
+    "code": 0,
+    "seconds": 7.979,
+    "summary": [
+      "✓ built in 4.91s"
+    ],
+    "warning": true
+  },
+  {
+    "name": "vm-related-tests",
+    "code": 0,
+    "seconds": 1.096,
+    "summary": [],
+    "warning": false
+  },
+  {
+    "name": "vm-typecheck",
+    "code": 0,
+    "seconds": 10.472,
+    "summary": [],
+    "warning": false
+  },
+  {
+    "name": "vm-build",
+    "code": 0,
+    "seconds": 9.496,
+    "summary": [
+      "✓ built in 7.19s"
+    ],
+    "warning": false
+  }
+]

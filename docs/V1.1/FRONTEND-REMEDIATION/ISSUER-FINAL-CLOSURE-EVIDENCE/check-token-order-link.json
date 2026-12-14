@@ -1,0 +1,6 @@
+{
+  "name": "token-order-link",
+  "detail": "Token交易100Token/11000USDT同交易双事实，点击准确进入ORD-3025，七步金额/事件时间清楚，缺秒下单时间标仅日期",
+  "url": "http://127.0.0.1:5200/investors?record=order-detail&id=ORD-3025&closureDemo=normal",
+  "at": "2026-12-14T06:30:53.614Z"
+}

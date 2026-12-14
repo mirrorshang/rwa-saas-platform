@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-14",
+  "scope": "V11-073 only; front-end Sandbox",
+  "sourceCommit": "ac4baa234eb7f50b30dde689a0e12f3c7d8adead",
+  "authorizedDocumentCommit": "f3e1fc155ce02e8192b848d5058014e4dbf8a790",
+  "syncedDocumentBase": "221825180381b25c30962b2b2eb6304147d9dca0",
+  "tests": {
+    "issuer": 248,
+    "fail": 0,
+    "typecheck": "PASS",
+    "build": "PASS; existing >500kB warning",
+    "tokenBrowser": 12,
+    "invalidIdFollowup": 1,
+    "protectionBrowser": 12,
+    "lastChange": "invalid legacy token ID guard: targeted browser and typecheck PASS; final source CI to be verified on PR55",
+    "finalSourceCI": {
+      "issuer": {
+        "status": "SUCCESS",
+        "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49194230758"
+      },
+      "crossFrontend": {
+        "status": "SUCCESS",
+        "url": "https://github.com/mirrorshang/rwa-saas-platform/actions/runs/49194230826"
+      }
+    }
+  },
+  "protectedAppFunctions": [
+    "routeFor",
+    "assetMissing",
+    "instrumentMissing",
+    "Status",
+    "Button",
+    "PageHeader",
+    "Empty",
+    "Toolbar",
+    "Restricted",
+    "WorkspaceRouter",
+    "AssetsPage",
+    "PortalPage",
+    "InvestorsPage",
+    "FundsPage",
+    "TokenPage",
+    "RevenuePage",
+    "DebtLifecyclePanel",
+    "DebtMaturityPanel",
+    "ReportsPage",
+    "CompanyPage",
+    "Kyb",
+    "Subscription",
+    "Messages",
+    "DemoConsole",
+    "DetailHero",
+    "D",
+    "Section",
+    "LinkRow",
+    "CreateAsset",
+    "CreateInstrument",
+    "CreateOffering",
+    "CreateWallet",
+    "CreateRentReport",
+    "EquityAnnouncementForm",
+    "UpdateEquityCapital",
+    "EquityOrderActions",
+    "CreateEquityDividend",
+    "CreateRentBatch",
+    "CreateDebtBatch",
+    "CreateDistribution",
+    "IssuerDemoApp"
+  ],
+  "changedAppFunctions": [
+    "parseRoute",
+    "detailRoute",
+    "App",
+    "Dashboard",
+    "DrawerPanel"
+  ],
+  "production": "NOT VERIFIED",
+  "userStorage": "not read/reset/overwritten; fresh headless browser contexts",
+  "sourceFiles": [
+    "apps/issuer/scripts/verify-token-management-browser.mjs",
+    "apps/issuer/src/App.tsx",
+    "apps/issuer/src/TokenEvidenceViews.tsx",
+    "apps/issuer/src/TokenManagement.tsx",
+    "apps/issuer/src/data.ts",
+    "apps/issuer/src/tokenManagement.css",
+    "apps/issuer/src/tokenManagementFixture.ts",
+    "apps/issuer/src/tokenManagementQuery.test.mjs",
+    "apps/issuer/src/tokenManagementQuery.ts"
+  ],
+  "documentFiles": [
+    "docs/PRODUCT/V1.1-ISSUER-FINAL-OPTIMIZATION-PRD.md",
+    "docs/PRODUCT/V1.1-PRD-DELTA.md",
+    "docs/PRODUCT/V1.1-ISSUER-POST-INVESTMENT-UI-READY-PRD.md",
+    "docs/PRODUCT/V1.1-JOINT-BUSINESS-FLOW.md",
+    "docs/V1.1/S08/issuer/ISSUER-V1.1-USER-MANUAL.md",
+    "docs/V1.1/S08/engineering/ENGINEERING-HANDOVER.md",
+    "docs/Issuer SaaS V1.0 全流程操作手册.md",
+    "docs/BUG-TRACKING/V1.1-MANUAL-TEST-ISSUE-REGISTER.md"
+  ],
+  "artifacts": [
+    {
+      "path": "contracts-1280.png",
+      "sha256": "d6d28cb8565b1920527d6ff6648e728c5c184687d655faa1cca87f10e53b5378"
+    },
+    {
+      "path": "contracts-1440.png",
+      "sha256": "a80d61b74f78f333e805f7739702df8654e42a1883bb08de332a2b7862fc9deb"
+    },
+    {
+      "path": "transactions-1280.png",
+      "sha256": "0680b26a47ad1226d0983e48fff50510bb0d17e2fdd8f2a9d272c17093e8daaf"
+    },
+    {
+      "path": "transactions-1440.png",
+      "sha256": "40df9d18fb65c85ee9e0b8df9af507e94418bb86aaa7c755bcd726c7b892f1f2"
+    },
+    {
+      "path": "contract-detail-1280.png",
+      "sha256": "e7197960c0b2e124e141c4dc682c209fc27d208e96109ae57521da70ca3ac24a"
+    },
+    {
+      "path": "contract-detail-1440.png",
+      "sha256": "1b85efc4dd0f4d1f0f5468bcf82ef7066e51005116ab68dca027dd5882994e6a"
+    },
+    {
+      "path": "transaction-detail-1280.png",
+      "sha256": "2d64f7f2a1562620fe1982f6f03486d63420015ae9c37084a5a6690792cc01b1"
+    },
+    {
+      "path": "transaction-detail-1440.png",
+      "sha256": "0ab9d6ccfe2c2956a60ff3939c2ab5dc722512448d6a2636f675e5de083090cd"
+    },
+    {
+      "path": "token-browser-results.json",
+      "sha256": "a9d959b3a31d5f4c8c9b8052888dde10f0a74c9c654e170f3ea77d2d23717f6f"
+    },
+    {
+      "path": "token-invalid-id-followup.json",
+      "sha256": "1121dddb1833423f0bbe37816563a405491d71ee7144ae61c354f73c0b3b7b0b"
+    },
+    {
+      "path": "offering-protection-results.json",
+      "sha256": "79b1439cd4dfc9c4181691c68a64620ae520e1f3906edb17af4ef52e4372701a"
+    },
+    {
+      "path": "asset-protection-results.json",
+      "sha256": "0bb6cf4fd0067730e8544adeb98f4b8cb96745337bb2279794b48bf48bcdc833"
+    },
+    {
+      "path": "project-protection-results.json",
+      "sha256": "bf2410adece9ecb51871207944a35c6f700e7d1f7135e4915cb80b3d2b492a3a"
+    },
+    {
+      "path": "issuer-tests.log",
+      "sha256": "e876b9f803f2368627223e4517e9c1d30ffa7946e3c2c4cb0e83601fdf08d619"
+    },
+    {
+      "path": "issuer-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "issuer-build.log",
+      "sha256": "d553612df70427f287d55332424f3e2b9fcbad93ca56c4f0e72c61b9a1f538f2"
+    }
+  ],
+  "artifactHashFormat": "SHA256 of repository content; text line endings LF, trailing log spaces normalized",
+  "deliveryDocumentCommit": "ee110224d9e700e3597a7f0e0939444095154dbc",
+  "latestPreservedProductDocumentCommit": "0346899fe0254d96a1533edcdbd0919ad36cd48c",
+  "documentMergeValidation": "both appended headers retained; remote post-investment product spec unchanged; no apps change"
+}

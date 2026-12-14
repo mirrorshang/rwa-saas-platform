@@ -1,6 +1,7 @@
 import type { AppState, Distribution, Holder, HolderSnapshot } from "./data.ts";
 import { isValidIsoDate } from "./v11Instrument.ts";
 import { allocateByRights } from "./distributionAmounts.ts";
+import { propertyRentAllocation, propertyRentSourceError } from './rentEntitlements.ts';
 
 /** Business dates use Asia/Shanghai. A date-only source denotes that business day. */
 export function businessDay(at: string): string {
@@ -12,6 +13,46 @@ export function businessDay(at: string): string {
 /** Identity of an external transfer registration; replay verifies balances. */
 export function transferRegistrationFor(state: AppState, holder: Holder) {
   return state.tokens.find(t => t.id === holder.registrationEventId && t.offeringId === holder.offeringId && t.targetHolderId === holder.id && t.operation === "Transfer / 转让" && t.status === "模拟确认" && Boolean(t.tx) && t.time === holder.effectiveAt);
+}
+
+/** Read-only current-rights timeline from evidenced registration and transfer records. */
+export function holderRightsHistory(state: AppState, holder: Holder) {
+  const offering = state.offerings.find(row => row.id === holder.offeringId);
+  const fixed = offering?.confirmationSnapshot;
+  const unit = fixed && fixed.instrument.totalRights / fixed.instrument.tokenCap;
+  const allocation = state.allocations.find(row => row.id === holder.allocationId && row.orderId === holder.orderId && row.offeringId === holder.offeringId);
+  const isTransferRegistration = !!transferRegistrationFor(state, holder);
+  const invalid = (reason: string) => ({ entries: [] as { type: string; before: number; after: number; at: string; sourceRef: string; status: string }[], reason });
+  if (!fixed || !Number.isFinite(unit) || !unit || !holder.effectiveAt || holder.environment !== "Sandbox")
+    return invalid("缺少固定权益版本、登记时间或 Sandbox 来源，不能重建逐笔权益历史");
+  if (!isTransferRegistration && (!allocation || allocation.investorId !== holder.investorId || allocation.status !== "已配售" || allocation.environment !== "Sandbox" || allocation.rights !== allocation.quantity * unit || !Number.isSafeInteger(allocation.quantity) || allocation.quantity <= 0))
+    return invalid("缺少与登记一致的配售来源，不能重建逐笔权益历史");
+  const entries: { type: string; before: number; after: number; at: string; sourceRef: string; status: string }[] = [];
+  let rights = isTransferRegistration ? 0 : allocation!.rights;
+  if (!isTransferRegistration) entries.push({ type: "新增登记", before: 0, after: rights, at: holder.effectiveAt, sourceRef: allocation!.id, status: "Sandbox 登记" });
+  const effectiveAt = Date.parse(holder.effectiveAt);
+  if (!Number.isFinite(effectiveAt)) return invalid("登记生效时间无效，逐笔权益历史待核实");
+  const transfers = state.tokens.filter(token => token.offeringId === holder.offeringId && token.operation === "Transfer / 转让" && (token.sourceHolderId === holder.id || token.targetHolderId === holder.id))
+    .sort((a, b) => Date.parse(a.time) - Date.parse(b.time) || (a.sequence || 0) - (b.sequence || 0) || a.id.localeCompare(b.id));
+  for (const token of transfers) {
+    const target = state.holders.find(row => row.id === token.targetHolderId && row.offeringId === holder.offeringId);
+    if (token.status !== "模拟确认" || !token.tx || !token.time || !Number.isFinite(Date.parse(token.time)) || Date.parse(token.time) < effectiveAt || !Number.isSafeInteger(token.amount) || token.amount <= 0
+      || !Number.isSafeInteger(token.sequence) || !token.sequence || token.sourceHolderId === token.targetHolderId || !target || !transferRegistrationFor(state, target))
+      return invalid("转让记录缺少有效登记、顺序或凭证，逐笔权益历史待核实");
+    const before = rights;
+    rights += (token.targetHolderId === holder.id ? 1 : -1) * token.amount * unit;
+    if (rights < 0) return invalid("转让数量超过已登记权益，逐笔权益历史待核实");
+    entries.push({ type: token.targetHolderId === holder.id ? "转入登记" : "转出登记", before, after: rights, at: token.time, sourceRef: token.id, status: token.status });
+  }
+  if (holder.registration === "模拟已清偿") {
+    const completion = state.debtCompletions.find(row => row.offeringId === holder.offeringId && row.completedAt === holder.settledAt && row.environment === "Sandbox");
+    const paid = state.distributionPayments.some(row => row.holderId === holder.id && row.batchId === completion?.principalBatchId && row.status === "已支付");
+    if (!completion || !paid || !holder.settledAt || !Number.isFinite(Date.parse(holder.settledAt)) || Date.parse(holder.settledAt) < effectiveAt || transfers.some(token => Date.parse(token.time) > Date.parse(holder.settledAt!))) return invalid("清偿记录缺少已付本金、事件顺序或完成凭证，逐笔权益历史待核实");
+    entries.push({ type: "本金清偿", before: rights, after: 0, at: holder.settledAt, sourceRef: completion.id, status: "Sandbox 已清偿" });
+    rights = 0;
+  }
+  if (Math.abs(rights - holder.rights) > 1e-8) return invalid("来源事件与当前登记权益不一致，逐笔权益历史待核实");
+  return { entries, reason: "" };
 }
 
 /** Reconstruct from source records, never from today's quantities. Unsupported changes fail closed. */
@@ -115,10 +156,19 @@ export function distributionHistoryError(state: AppState, batch: Distribution): 
       const sourceAmount = report.sourceAmount ?? report.sourceAmountCny;
       const expectedNet = Math.round(((sourceAmount || 0) / report.exchangeRate - report.deductionsU + Number.EPSILON) * 1e6) / 1e6;
       if (!Number.isFinite(sourceAmount) || !sourceAmount || sourceAmount <= 0 || report.netU !== expectedNet
-        || batch.gross !== report.netU || batch.sourceAmount !== sourceAmount
+        || batch.sourceAmount !== sourceAmount
         || batch.sourceCurrency !== (report.sourceCurrency ?? "CNY") || batch.exchangeRate !== report.exchangeRate)
         throw Error("收益分配金额与原始收入依据不一致");
-      const expected = allocateByRights(report.netU, snapshot.lines);
+      let expected;
+      if(report.amountBasis==='property-net-v1'){
+        const sourceError=propertyRentSourceError(state,report,batch.id);if(sourceError)throw Error(sourceError);
+        const calculation=propertyRentAllocation(instrument,snapshot.lines,report.netU);
+        if(batch.gross!==calculation.gross||batch.rentBasis?.schema!=='property-net-v1'||batch.rentBasis.assetId!==offering.assetId||batch.rentBasis.sourceReportId!==(report.sourceReportId||report.id)||batch.rentBasis.netMicro!==Math.round(report.netU*1e6)||batch.rentBasis.ratioPercent!==calculation.ratioPercent||batch.rentBasis.targetMicro!==Math.round(batch.gross*1e6))throw Error('物业收益和合同绝对参与比例计算依据不一致');
+        expected=calculation.items;
+      } else {
+        if(!['已确认','支付完成'].includes(batch.status)||batch.gross!==report.netU)throw Error('历史租金金额范围待核实，未确认草稿须重新上报');
+        expected=allocateByRights(report.netU,snapshot.lines);
+      }
       if (!batch.items || batch.items.length !== expected.length || new Set(batch.items.map(row => row.holderId)).size !== expected.length
         || batch.items.some(row => !expected.some(line => line.holderId === row.holderId && line.investorId === row.investorId
           && line.basis === row.basis && line.amount === row.amount)))

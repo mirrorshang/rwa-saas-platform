@@ -1,0 +1,6 @@
+{
+  "name": "refund-detail",
+  "detail": "PAY-3006准确只读详情；托管2000/待退差额1000，未确认到账不填成功；发现更新时间未记录与列表付款时间不同，需要明确时间标签",
+  "url": "http://127.0.0.1:5200/funds?record=payment-detail&id=PAY-3006&closureDemo=normal",
+  "at": "2026-12-14T06:31:40.241Z"
+}

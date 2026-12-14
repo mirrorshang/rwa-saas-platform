@@ -1,4 +1,5 @@
 import test from "node:test";
+import { referenceFacts } from "../test-fixtures/residential-reference.mjs";
 import assert from "node:assert/strict";
 import { demoState, emptyState } from "./data.ts";
 import {
@@ -17,7 +18,7 @@ const sample = () => {
   const state = structuredClone(emptyState);
   state.kybStatus = "已通过";
   state.plan = "Standard";
-  state.assets = [{ id: "AST-A", name: "住宅", code: "A", category: "房地产", subtype: "住宅物业", value: 250000, status: "Ready", updated: "today", version: 1, files: [{ id: "F-A", name: "a.pdf", category: "权属证明", status: "可引用" }] }];
+  state.assets = [{ ...structuredClone(referenceFacts), id: "AST-A", name: "住宅", code: "A", category: "房地产", subtype: "住宅物业", value: 250000, status: "Ready", updated: "today", version: 1, files: [{ id: "F-A", name: "a.pdf", category: "权属证明", status: "可引用" }] }];
   state.instruments = [{ id: "INS-A", assetId: "AST-A", name: "权益", type: "收益参与权", version: "v1", totalRights: 100, unit: "份", tokenCap: 100, used: 0, status: "Ready", updated: "today", terms: { responsibleParty: "企业" } }];
   state.wallets = [{ id: "W-A", name: "钱包", type: "Mock", address: "0x1111111111111111111111111111111111111111", network: "OP", status: "已验证", isDefault: true }];
   state.offerings = [{ id: "OFF-A", assetId: "AST-A", instrumentId: "INS-A", name: "首期", round: "第 1 期", tokens: 60, price: 100, minimum: 100, start: "2026-12-01", end: "2027-01-01", status: "草稿", walletId: "W-A", disclosureFiles: [{ id: "F-O", name: "o.pdf", category: "发行披露", status: "可引用" }] }];

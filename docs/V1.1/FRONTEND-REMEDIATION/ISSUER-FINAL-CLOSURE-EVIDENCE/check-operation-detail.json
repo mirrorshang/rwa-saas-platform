@@ -1,0 +1,6 @@
+{
+  "name": "operation-detail",
+  "detail": "打开DST-1012操作记录详情，时间/对象/原意图及版本可追溯",
+  "url": "http://127.0.0.1:5200/reports?tab=%E6%93%8D%E4%BD%9C%E8%AE%B0%E5%BD%95&closureDemo=normal",
+  "at": "2026-12-14T06:31:53.663Z"
+}

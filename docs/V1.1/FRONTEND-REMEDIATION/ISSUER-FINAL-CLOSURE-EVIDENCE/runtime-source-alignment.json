@@ -1,0 +1,16 @@
+{
+  "source": "dc8173a46ae6f7bf9e7a6828a17ecf9fc47ccc89",
+  "verifiedHead": "2e7ee78634c85eb8c286a727f44fd9db731a3098",
+  "appsTree": "143337d281eba6d99ac7095d07fc4b76fb597d67",
+  "sourceAppsTree": "143337d281eba6d99ac7095d07fc4b76fb597d67",
+  "host": "http://127.0.0.1:5195/issuer",
+  "processId": 17344,
+  "root": "C:/Users/82623/.codex/worktrees/v11-final-product-closure/rwa-saas-platform",
+  "observedDashboard": {
+    "projects": 19,
+    "receivedUSDT": 299700,
+    "holders": 33,
+    "tasks": 16
+  },
+  "at": "2026-12-14T07:11:13.578Z"
+}

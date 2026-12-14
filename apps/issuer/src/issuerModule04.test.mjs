@@ -9,6 +9,8 @@ function fixture() {
   const state = structuredClone(emptyState);
   state.assets = [{ id: "AST-1", code: "AST-1", name: "朝阳住宅", category: "房地产", subtype: "住宅物业", value: 250000, status: "Ready", updated: "today", version: 1 }];
   state.instruments = [{ id: "INS-1", assetId: "AST-1", name: "租金权益", type: "收益参与权", version: "v1", totalRights: 25000, unit: "Token", tokenCap: 25000, used: 25000, status: "Ready", updated: "today" }];
+  // Authorized contract units represent 100% of property net income; retain all original monetary assertions.
+  Object.assign(state.instruments[0], {terms:{participationRate:100},mappingSchemaVersion:2,legalUnitsPerToken:1,mappingBasisFileId:'CORE',mappingBasisFileVersion:1,mappingConfirmedAt:'2026-11-19',files:[{id:'CORE',name:'contract.pdf',category:'核心协议',status:'可引用',version:1}]});
   state.projects = [{ id: "PRJ-1", assetId: "AST-1", instrumentId: "INS-1", instrumentVersion: "v1", name: "住宅项目", status: "Ready" }];
   state.offerings = [{ id: "OFF-3001", assetId: "AST-1", instrumentId: "INS-1", projectId: "PRJ-1", instrumentVersion: "v1", assetVersion: 1, name: "住宅发行", round: "1", tokens: 25000, price: 10, start: "2026-12-01", end: "2027-02-28", status: "认购中", walletId: "WAL-1", confirmed: true, revision: 2, publicationStatus: "Sandbox 已发布", subscriptionStatus: "Sandbox 认购中", confirmationSnapshot: { reservedTokens: 25000, offeringTerms: { name: "住宅发行", round: "1", tokens: 25000, price: 10, start: "2026-12-01", end: "2027-02-28" }, asset: state.assets[0], instrument: state.instruments[0], project: state.projects[0], walletId: "WAL-1", walletAddress: "0x1", disclosureFiles: [], confirmedAt: "2026-11-19" } }];
   state.holderSnapshots = [{ id: "HSP-3001", offeringId: "OFF-3001", recordDate: "2026-12-31", instrumentVersion: "v1", environment: "Sandbox", createdAt: "2027-01-01", lines: [{ holderId: "HOL-1", investorId: "INV-1", orderId: "ORD-1", rights: 12500, tokens: 12500 }, { holderId: "HOL-2", investorId: "INV-2", orderId: "ORD-2", rights: 7500, tokens: 7500 }, { holderId: "HOL-3", investorId: "INV-3", orderId: "ORD-3", rights: 5000, tokens: 5000 }] }];
@@ -32,7 +34,7 @@ function fixture() {
 
 function confirmedBatch() {
   let state = fixture();
-  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmountCny: 8000, exchangeRate: 8, deductionsU: 0, proofFile: { id: "F-1", name: "rent.pdf", category: "收益依据", status: "待扫描" }, at: "2027-01-01" };
+  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmount: 1000, sourceCurrency: "USDT", deductionsU: 0, proofFile: { id: "F-1", name: "rent.pdf", category: "收益依据", status: "待扫描" }, at: "2027-01-01" };
   state = createRentReport(state, input).state;
   state = scanRentReportProof(state, "RPT-3001").state;
   state = confirmRentReport(state, "RPT-3001", "2027-01-01").state;
@@ -40,9 +42,9 @@ function confirmedBatch() {
   return confirmRentBatch(state, "DST-1001").state;
 }
 
-test("住宅租金按固定快照形成 1000 U 和 500/300/200 U", () => {
+test("住宅 USDT 租金按固定快照形成 1000 和 500/300/200 USDT", () => {
   let state = fixture();
-  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmountCny: 8000, exchangeRate: 8, deductionsU: 0, proofFile: { id: "F-1", name: "rent.pdf", category: "收益依据", status: "待扫描" }, at: "2027-01-01" };
+  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmount: 1000, sourceCurrency: "USDT", deductionsU: 0, proofFile: { id: "F-1", name: "rent.pdf", category: "收益依据", status: "待扫描" }, at: "2027-01-01" };
   state = createRentReport(state, input).state;
   assert.equal(state.rentReports[0].netU, 1000);
   assert.equal(state.rentReports[0].status, "资料待扫描");
@@ -61,7 +63,7 @@ test("住宅租金按固定快照形成 1000 U 和 500/300/200 U", () => {
 
 test("按批次选择 Claim 后保留金额与快照，不能误走直接支付", () => {
   let state = fixture();
-  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmountCny: 8000, exchangeRate: 8, deductionsU: 0, proofFile: { id: "F-1", name: "rent.pdf", category: "收益依据", status: "可引用" }, at: "2027-01-01" };
+  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmount: 1000, sourceCurrency: "USDT", deductionsU: 0, proofFile: { id: "F-1", name: "rent.pdf", category: "收益依据", status: "可引用" }, at: "2027-01-01" };
   state = createRentReport(state, input).state;
   state = confirmRentReport(state, "RPT-3001", "2027-01-01").state;
   state = createRentBatch(state, "RPT-3001", "2027-01-01", "claim").state;
@@ -73,22 +75,14 @@ test("按批次选择 Claim 后保留金额与快照，不能误走直接支付"
   assert.equal(state.distributionPayments.length, 0);
 });
 
-test("AED 租金保留原币并仅按明确输入的测试依据换算，缺币种不推断", () => {
+test("历史 AED 资产不接受新原币换算上报", () => {
   let state = fixture();
   state.assets[0].details = { netRentCurrency: "AED" };
   const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmount: 8500, sourceCurrency: "AED", exchangeRate: 4.25, deductionsU: 0, proofFile: { id: "F-AED", name: "dubai-rent.pdf", category: "收益依据", status: "可引用" }, at: "2027-01-01" };
   assert.equal(createRentReport(state, { ...input, sourceCurrency: "" }).changed, false);
   assert.equal(createRentReport(state, { ...input, sourceCurrency: "CNY" }).changed, false);
-  state = createRentReport(state, input).state;
-  assert.equal(state.rentReports[0].sourceAmount, 8500);
-  assert.equal(state.rentReports[0].sourceCurrency, "AED");
-  assert.equal(state.rentReports[0].sourceAmountCny, undefined);
-  assert.equal(state.rentReports[0].netU, 2000);
-  state = confirmRentReport(state, "RPT-3001", "2027-01-01").state;
-  state = createRentBatch(state, "RPT-3001", "2027-01-01").state;
-  assert.equal(state.distributions[0].sourceCurrency, "AED");
-  assert.equal(state.distributions[0].sourceAmount, 8500);
-  assert.deepEqual(state.distributions[0].items.map(line => line.amount), [1000, 600, 400]);
+  assert.equal(createRentReport(state, input).changed, false);
+  assert.equal(createRentReport(state, { ...input, sourceAmount: 2000, sourceCurrency: "USDT", exchangeRate: 1 }).changed, false);
 });
 
 test("六位小数与尾差之和严格等于净额", () => {
@@ -100,7 +94,7 @@ test("六位小数与尾差之和严格等于净额", () => {
 
 test("租金批次确认前重新核对报告与固定名册", () => {
   let state = fixture();
-  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmountCny: 8000, exchangeRate: 8, deductionsU: 0, proofFile: { id: "F-1", name: "rent.pdf", category: "收益依据", status: "可引用" }, at: "2027-01-01" };
+  const input = { offeringId: "OFF-3001", period: "2026-12", recordDate: "2026-12-31", sourceAmount: 1000, sourceCurrency: "USDT", deductionsU: 0, proofFile: { id: "F-1", name: "rent.pdf", category: "收益依据", status: "可引用" }, at: "2027-01-01" };
   state = createRentReport(state, input).state;
   state = confirmRentReport(state, "RPT-3001", "2027-01-01").state;
   state = createRentBatch(state, "RPT-3001", "2027-01-01").state;

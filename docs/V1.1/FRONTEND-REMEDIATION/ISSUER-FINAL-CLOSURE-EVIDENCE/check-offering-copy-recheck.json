@@ -1,0 +1,6 @@
+{
+  "name": "offering-copy-recheck",
+  "detail": "发行档案详情中文标题、简介/风险去内部前缀，真实服务边界保留",
+  "url": "http://127.0.0.1:5200/offerings/PFO-MONTH?closureDemo=normal",
+  "at": "2026-12-14T06:37:18.344Z"
+}

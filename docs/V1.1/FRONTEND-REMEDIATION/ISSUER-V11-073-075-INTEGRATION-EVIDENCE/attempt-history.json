@@ -1,0 +1,44 @@
+{
+  "attempt": 1,
+  "cases": [
+    {
+      "id": "J01-rights-contract-to-correct-project",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.waitFor: Timeout 9000ms exceeded."
+    },
+    {
+      "id": "J02-materials-token-back-refresh",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.waitFor: Timeout 9000ms exceeded."
+    },
+    {
+      "id": "J03-fulfillment-batch-token-original-batch",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.click: Timeout 9000ms exceeded."
+    },
+    {
+      "id": "J04-open-unclaimed-no-enterprise-todo-actual-money",
+      "status": "PASS"
+    },
+    {
+      "id": "J05-unconfirmed-payment-not-chain-success",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:"
+    },
+    {
+      "id": "J06-two-demos-same-session-original-storage-protected",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
+    },
+    {
+      "id": "J07-shared-dividend-same-hash-no-duplicate",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:"
+    },
+    {
+      "id": "J08-browser-errors",
+      "status": "PASS"
+    }
+  ],
+  "resolution": "Test harness used obsolete section numbering/primary-link labels and raw status instead of accepted display wording; baseline depended on failed locator; corrected to actual accepted UI. No business behavior changed."
+}

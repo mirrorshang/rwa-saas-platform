@@ -21,6 +21,7 @@ id_ed25519*
 
 # Dependencies and generated output
 node_modules/
+apps/issuer/.candidate-cache/
 vendor/
 .venv/
 venv/

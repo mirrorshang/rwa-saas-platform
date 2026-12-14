@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "id": "05-draft-fund-open",
+      "status": "PASS"
+    },
+    {
+      "id": "06-partial-funding-same-batch",
+      "status": "PASS"
+    },
+    {
+      "id": "07-open-partial-actual-results",
+      "status": "PASS"
+    },
+    {
+      "id": "08-equity-reminder-no-obligation",
+      "status": "PASS"
+    },
+    {
+      "id": "09-principal-full-closure",
+      "status": "PASS"
+    },
+    {
+      "id": "10-exception-isolation",
+      "status": "PASS"
+    },
+    {
+      "id": "11-six-column-list",
+      "status": "PASS"
+    },
+    {
+      "id": "12-protected-readonly-entries",
+      "status": "PASS"
+    },
+    {
+      "id": "14-existing-module-protection",
+      "status": "PASS"
+    },
+    {
+      "id": "15-five-hundred-single-batch",
+      "status": "PASS"
+    },
+    {
+      "id": "16-equity-decision-claim-basis",
+      "status": "PASS"
+    },
+    {
+      "id": "17-browser-errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "screens": []
+}

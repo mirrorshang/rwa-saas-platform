@@ -36,7 +36,7 @@ function Rules({ tenant, query }: Omit<Props, 'view'>) {
       summary: `Token 总份数 ${latest(item).fields.tokenSupply || '待核'}；法律权益规模 ${latest(item).fields.total || '待核'}。历史版本由原权益结构保留。`, path: `/issuer/instruments/${item.id}` })),
     ...portfolio.offerings.map(item => ({ id: `OFF-${item.id}`, name: latest(item).fields.name, category: 'Offering', scope: item.assetId,
       version: `V${latest(item).number}`, state: '草稿', source: '发行方案',
-      summary: `本期数量 ${latest(item).fields.quantity || '待核'} Token；单价 ${latest(item).fields.price || '待核'} U；锁仓 ${latest(item).fields.lockMode === 'days' ? `${latest(item).fields.lockDays} 天` : '不锁仓或待确认'}。`, path: `/issuer/offerings/${item.id}` })),
+      summary: `本期数量 ${latest(item).fields.quantity || '待核'} Token；单价 ${latest(item).fields.price || '待核'} USDT；锁仓 ${latest(item).fields.lockMode === 'days' ? `${latest(item).fields.lockDays} 天` : '不锁仓或待确认'}。`, path: `/issuer/offerings/${item.id}` })),
     { id: 'PRODUCTION-GATE', name: '生产准入与有权执行', category: '强制规则', scope: tenant.name, version: '适用依据待核', state: '待核验', source: '平台与适用法域', summary: '套餐或 KYB 通过不等于真实部署、资金出款、Mint 或生产服务授权。', path: '/issuer/plan' },
   ];
   const filtered = rules.filter(item => (!category || item.category === category) && (!search || `${item.name} ${item.scope} ${item.version}`.toLowerCase().includes(search.toLowerCase())));

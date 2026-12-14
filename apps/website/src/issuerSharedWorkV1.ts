@@ -65,7 +65,7 @@ export function readSharedWork(tenant: DemoTenant): { tasks: SharedItem[]; issue
     for (const item of funds ? deriveFundsIssues(funds).filter(issue => issue.tenantId === tenant.id) : []) {
       const projected: SharedItem = { id: item.id, module: '资金与结算', title: item.title, kind: '资金核对',
         state: item.state === 'unknown' ? 'unknown' : item.state === 'checking' ? 'waiting' : 'pending',
-        detail: `关联到账 ${item.receiptId}；金额 ${item.amount} U。`, nextStep: tenant.subscriptionState === 'downgraded' ? '查看原业务与未结义务；普通业务编辑已停止。' : item.nextStep,
+        detail: `关联到账 ${item.receiptId}；金额 ${item.amount} USDT。`, nextStep: tenant.subscriptionState === 'downgraded' ? '查看原业务与未结义务；普通业务编辑已停止。' : item.nextStep,
         path: `/issuer/receipts/receipt/${item.receiptId}`, updatedAt: item.updatedAt, sourceId: item.receiptId };
       issues.push(projected); tasks.push(projected);
     }

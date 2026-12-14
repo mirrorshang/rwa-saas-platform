@@ -1,0 +1,6 @@
+{
+  "name": "reports-filtered-csv",
+  "detail": "1资产2期，到账27500、托管27500、当前0、共享CG20累计/当前250，实际下载已产生",
+  "url": "http://127.0.0.1:5200/reports?tab=%E4%B8%9A%E5%8A%A1%E6%8A%A5%E8%A1%A8&closureDemo=normal&assetId=PFA-MONTH",
+  "at": "2026-12-14T06:23:21.239Z"
+}

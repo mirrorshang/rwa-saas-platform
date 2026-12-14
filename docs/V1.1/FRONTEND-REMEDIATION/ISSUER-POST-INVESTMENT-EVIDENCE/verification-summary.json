@@ -1,0 +1,257 @@
+{
+  "codeSha": "13d592be2cbcb75c6a079b4528e69162b0bddafb",
+  "automated": {
+    "passed": 231,
+    "failed": 0,
+    "skipped": 0
+  },
+  "typescript": "PASS",
+  "build": "PASS with chunk size warning",
+  "browser": "independent fresh headless Chromium, existing installation, no user profile",
+  "latestCases": [
+    {
+      "id": "NAV-eight",
+      "status": "PASS",
+      "evidence": "browser-final"
+    },
+    {
+      "id": "REPORT-authority-baseline",
+      "status": "PASS",
+      "evidence": "browser-final"
+    },
+    {
+      "id": "REPORT-filter-and-period",
+      "status": "PASS",
+      "evidence": "browser-final"
+    },
+    {
+      "id": "CSV-business-actual-download",
+      "status": "PASS",
+      "evidence": "browser-final"
+    },
+    {
+      "id": "AUDIT-plan-snapshot-confirm-refresh",
+      "status": "PASS",
+      "evidence": "browser-audit-followup"
+    },
+    {
+      "id": "CSV-operation-actual-download",
+      "status": "PASS",
+      "evidence": "browser-followup"
+    },
+    {
+      "id": "RENT-PDF-positive-negative-and-60",
+      "status": "PASS",
+      "evidence": "browser-followup"
+    },
+    {
+      "id": "TOKEN-history-and-transfer",
+      "status": "PASS",
+      "evidence": "browser-followup"
+    },
+    {
+      "id": "UI-1280-1440",
+      "status": "PASS",
+      "evidence": "browser-followup"
+    },
+    {
+      "id": "CONSOLE",
+      "status": "PASS",
+      "evidence": "browser-version"
+    },
+    {
+      "id": "DIVIDEND-PDF-create-USDT",
+      "status": "PASS",
+      "evidence": "browser-dividend-followup"
+    },
+    {
+      "id": "FINAL-version-lifecycle-legacy",
+      "status": "PASS",
+      "evidence": "browser-version"
+    }
+  ],
+  "attempts": [
+    {
+      "directory": "browser-final",
+      "at": "2026-12-13T12:10:08.195Z",
+      "cases": [
+        {
+          "id": "NAV-eight",
+          "status": "PASS"
+        },
+        {
+          "id": "REPORT-authority-baseline",
+          "status": "PASS"
+        },
+        {
+          "id": "REPORT-filter-and-period",
+          "status": "PASS"
+        },
+        {
+          "id": "CSV-business-actual-download",
+          "status": "PASS"
+        },
+        {
+          "id": "AUDIT-plan-snapshot-confirm-refresh",
+          "status": "FAIL",
+          "reason": "TimeoutError: locator.click: Timeout 10000ms exceeded."
+        },
+        {
+          "id": "CSV-operation-actual-download",
+          "status": "FAIL",
+          "reason": "TimeoutError: locator.click: Timeout 10000ms exceeded."
+        },
+        {
+          "id": "RENT-PDF-positive-negative-and-60",
+          "status": "FAIL",
+          "reason": "TimeoutError: locator.click: Timeout 10000ms exceeded."
+        },
+        {
+          "id": "TOKEN-history-and-transfer",
+          "status": "FAIL",
+          "reason": "TimeoutError: locator.click: Timeout 10000ms exceeded."
+        },
+        {
+          "id": "UI-1280-1440",
+          "status": "FAIL",
+          "reason": "TimeoutError: locator.click: Timeout 10000ms exceeded."
+        },
+        {
+          "id": "CONSOLE",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "directory": "browser-followup",
+      "at": "2026-12-13T12:11:09.247Z",
+      "cases": [
+        {
+          "id": "AUDIT-plan-snapshot-confirm-refresh",
+          "status": "FAIL",
+          "reason": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: '创建月息批次', exact: true }) resolved to 24 elements:"
+        },
+        {
+          "id": "CSV-operation-actual-download",
+          "status": "PASS"
+        },
+        {
+          "id": "RENT-PDF-positive-negative-and-60",
+          "status": "PASS"
+        },
+        {
+          "id": "TOKEN-history-and-transfer",
+          "status": "PASS"
+        },
+        {
+          "id": "UI-1280-1440",
+          "status": "PASS"
+        },
+        {
+          "id": "CONSOLE",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "directory": "browser-audit-followup",
+      "at": "2026-12-13T12:11:51.919Z",
+      "cases": [
+        {
+          "id": "AUDIT-plan-snapshot-confirm-refresh",
+          "status": "PASS"
+        },
+        {
+          "id": "CONSOLE",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "directory": "browser-dividend",
+      "at": "2026-12-13T12:13:11.264Z",
+      "cases": [
+        {
+          "id": "DIVIDEND-PDF-create-USDT",
+          "status": "FAIL",
+          "reason": "TimeoutError: locator.fill: Timeout 10000ms exceeded."
+        },
+        {
+          "id": "CONSOLE",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "directory": "browser-dividend-followup",
+      "at": "2026-12-13T12:14:57.403Z",
+      "cases": [
+        {
+          "id": "DIVIDEND-PDF-create-USDT",
+          "status": "PASS"
+        },
+        {
+          "id": "CONSOLE",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "directory": "browser-version",
+      "at": "2026-12-13T12:21:12.692Z",
+      "cases": [
+        {
+          "id": "FINAL-version-lifecycle-legacy",
+          "status": "PASS"
+        },
+        {
+          "id": "CONSOLE",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-POST-INVESTMENT-EVIDENCE/issuer-business-report.csv",
+      "bytes": 6433,
+      "sha256": "0794cef7a7bde77b61dd21c4beacd7b675f28663238dce03648bbfa5ea5359fe"
+    },
+    {
+      "path": "docs/V1.1/FRONTEND-REMEDIATION/ISSUER-POST-INVESTMENT-EVIDENCE/issuer-operation-log.csv",
+      "bytes": 616,
+      "sha256": "f4f8712cd67482e26e4bfc04c5b9fb7fb630fb6cc11ca99acf0c3c6304623b9c"
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/browser-followup/token-1280.png",
+      "bytes": 213042,
+      "sha256": "96c1c43ef991a8042742d42b1b5b859744f6133c86c6b125880ebbe9e0ab499c"
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/browser-followup/token-1440.png",
+      "bytes": 222047,
+      "sha256": "31fa00131e058ed2e9716d0e4b18feb160c8397eaba49be68ef59ca60595f02c"
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/browser-followup/report-1280.png",
+      "bytes": 144362,
+      "sha256": "03ad326713238f0bcec8eef846b1b6f074040aa0040b1d4043571834557c168a"
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/browser-followup/report-1440.png",
+      "bytes": 170539,
+      "sha256": "064717aa61fb9368e88c92ebe86fe84d5e5bdf94bbae0bed7d7eb5346eedbaf4"
+    },
+    {
+      "path": "apps/issuer/.candidate-cache/browser-version/log-1280.png",
+      "bytes": 111046,
+      "sha256": "8220276e903dd6ba70f9cf2b7955bff142d39699587756828c06f316a0b06f44"
+    }
+  ],
+  "notes": [
+    "Initial in-app filechooser/download event tools were BLOCKED; later real independent Playwright PDF uploads and two CSV downloads passed.",
+    "Browser script locator issues were corrected within two rounds; earlier failures remain recorded here, not product PASS claims.",
+    "Screenshots were saved and visually inspected locally. Binary evidence remains in the approved worktree cache; no Git LFS installation was performed.",
+    "Final PDF fixture xref trailing spaces are stored as text escapes and restored before upload. Restored bytes equal the browser-tested PDF; SHA256 9a011489e293457a70e88d7a6d203d81f6ab97830037acdbe2248f3919e7ca1b. No application source changes."
+  ]
+}

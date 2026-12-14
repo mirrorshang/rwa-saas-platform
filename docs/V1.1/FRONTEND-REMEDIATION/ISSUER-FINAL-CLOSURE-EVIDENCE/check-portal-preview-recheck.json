@@ -1,0 +1,6 @@
+{
+  "name": "portal-preview-recheck",
+  "detail": "PASS：首页品牌/导航带closureDemo；项目→企业链接from正确且无重复问号，返回原项目仍保留场景，未回退原账户",
+  "url": "http://127.0.0.1:5200/portal?closureDemo=normal",
+  "at": "2026-12-14T06:38:00.669Z"
+}

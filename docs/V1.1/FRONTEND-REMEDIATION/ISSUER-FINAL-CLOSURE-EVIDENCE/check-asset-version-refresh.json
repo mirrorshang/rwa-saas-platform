@@ -1,0 +1,6 @@
+{
+  "name": "asset-version-refresh",
+  "detail": "asset-edit&id=SBA-RE-1刷新保留原资产新版本表单，历史已用版本不直接覆盖",
+  "url": "http://127.0.0.1:5200/assets?tab=%E8%B5%84%E4%BA%A7%E7%AE%A1%E7%90%86&record=asset-edit&id=SBA-RE-1&closureDemo=normal",
+  "at": "2026-12-14T06:41:01.638Z"
+}

@@ -1,0 +1,14 @@
+{
+  "Final": [
+    {
+      "LocalPort": 5196,
+      "OwningProcess": 17344
+    },
+    {
+      "LocalPort": 5195,
+      "OwningProcess": 17344
+    }
+  ],
+  "Temporary": [],
+  "At": "2026-12-14T07:11:45.8222695Z"
+}

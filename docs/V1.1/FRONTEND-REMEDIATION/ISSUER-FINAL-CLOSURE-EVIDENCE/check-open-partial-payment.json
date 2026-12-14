@@ -1,0 +1,6 @@
+{
+  "name": "open-partial-payment",
+  "detail": "DST-1011：应付80、实际已付40、未付40；企业操作完成无待办；支付时间精确到秒，原请求证据保留",
+  "url": "http://127.0.0.1:5200/revenue?record=distribution-detail&id=DST-1011&tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&closureDemo=normal",
+  "at": "2026-12-14T06:20:48.070Z"
+}

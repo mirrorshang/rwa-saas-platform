@@ -1,0 +1,558 @@
+{
+  "baseline": "753da71a37aaec902f6be052638222c1f1bafc08",
+  "kind": "isolated data/function audit, not browser PASS",
+  "checks": [
+    {
+      "name": "original sandbox 106000 escrow / 91000 received",
+      "status": "PASS"
+    },
+    {
+      "name": "incremental escrow / receipt / refund / pending / allocation / external",
+      "status": "PASS",
+      "evidence": {
+        "escrowMinor": 109000000000,
+        "receivedMinor": 93000000000,
+        "refundedMinor": 2000000000,
+        "allocatedMinor": 97000000000,
+        "pendingMinor": 14000000000,
+        "externalMinor": 17000000000,
+        "issues": []
+      }
+    },
+    {
+      "name": "repeat append preserves exact existing state",
+      "status": "PASS"
+    },
+    {
+      "name": "new rent rejects foreign-currency relabeling",
+      "status": "PASS"
+    },
+    {
+      "name": "create separate USDT rent report",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "1000 less 100 equals 900",
+      "status": "PASS"
+    },
+    {
+      "name": "rent duplicate period rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "confirm existing referenced proof",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "freeze post-transfer Record Date through normal reconstruction",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "create separate rent batch",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "post-transfer basis is 4 / 5 / 1, old snapshot remains 5 / 5",
+      "status": "PASS",
+      "evidence": {
+        "current": [
+          {
+            "holder": "HOL-3007",
+            "basis": 4,
+            "amount": 360
+          },
+          {
+            "holder": "HOL-3008",
+            "basis": 5,
+            "amount": 450
+          },
+          {
+            "holder": "SBH-TRANSFER-1",
+            "basis": 1,
+            "amount": 90
+          }
+        ],
+        "old": [
+          {
+            "holderId": "HOL-3007",
+            "investorId": "INV-3016",
+            "orderId": "ORD-3016",
+            "rights": 5,
+            "tokens": 100
+          },
+          {
+            "holderId": "HOL-3008",
+            "investorId": "INV-3017",
+            "orderId": "ORD-3017",
+            "rights": 5,
+            "tokens": 100
+          }
+        ]
+      }
+    },
+    {
+      "name": "six-decimal allocation conserves 900 exactly",
+      "status": "PASS"
+    },
+    {
+      "name": "confirm separate rent batch",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "record original push Unknown",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "Unknown prevents new payment intent",
+      "status": "PASS"
+    },
+    {
+      "name": "resolve same original push intent",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "paid line cannot pay again",
+      "status": "PASS"
+    },
+    {
+      "name": "pay remaining rent line 1",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "pay remaining rent line 2",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "all rent payments total 900 and original historical snapshots unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "create A fixed debt schedule",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "same schedule cannot be duplicated",
+      "status": "PASS"
+    },
+    {
+      "name": "freeze A interest eligibility",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "create A claim interest batch",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "A interest uses issued 2000, not authorized 100000",
+      "status": "PASS",
+      "evidence": {
+        "referencePlanAmount": 657.534247,
+        "actualBatchAmount": 13.150685,
+        "basis": 2000
+      }
+    },
+    {
+      "name": "unfunded Claim rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "confirm A interest",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "record controlled A funding result",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "record A original Claim request",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "record A original Claim Unknown",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "Claim Unknown rejects another request",
+      "status": "PASS"
+    },
+    {
+      "name": "resolve A original Claim once",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "same payment ID retained and no second income",
+      "status": "PASS"
+    },
+    {
+      "name": "unpaid C obligations prevent completion",
+      "status": "PASS"
+    },
+    {
+      "name": "new dividend rejects FX input",
+      "status": "PASS"
+    },
+    {
+      "name": "create independent corporate dividend",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "corporate eligibility includes external shareholders",
+      "status": "PASS",
+      "evidence": {
+        "assetId": "SBA-EQ-1",
+        "eventKey": "AUDIT-DIV-20261213",
+        "title": "Sandbox independent audit dividend",
+        "resolutionDate": "2026-12-12",
+        "paymentDate": "2026-12-12",
+        "approvedMicroU": 100123456,
+        "eligibleShares": 1000300,
+        "issuedShares": 1000300,
+        "platformShares": 1300,
+        "externalShares": 999000,
+        "externalGrossMicroU": 99993335,
+        "platformGrossMicroU": 130121,
+        "deductionsMicroU": 0,
+        "resolutionFile": {
+          "id": "SB-DIV-RES",
+          "name": "Sandbox-分红决议-SB-DIV-RES.pdf",
+          "category": "分红决议",
+          "status": "可引用",
+          "version": 1,
+          "visibility": "公开"
+        },
+        "capitalEvidence": {
+          "id": "SBA-EQ-REG",
+          "name": "Sandbox-股东名册及股本证明-SBA-EQ-REG.pdf",
+          "category": "股东名册及股本证明",
+          "status": "可引用",
+          "version": 1,
+          "visibility": "内部"
+        },
+        "capitalVersion": 4,
+        "snapshotIds": [
+          "HSP-3007",
+          "HSP-3008"
+        ]
+      }
+    },
+    {
+      "name": "platform plus external exactly equals approved micro-USDT",
+      "status": "PASS"
+    },
+    {
+      "name": "same corporate event cannot duplicate across offerings",
+      "status": "PASS"
+    },
+    {
+      "name": "confirm independent dividend",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "record controlled dividend funding result",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "request independent dividend Claim",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "record failed dividend Claim",
+      "status": "PASS",
+      "evidence": {
+        "changed": true
+      }
+    },
+    {
+      "name": "failed Claim does not create income or paid result",
+      "status": "PASS"
+    },
+    {
+      "name": "original baseline snapshots untouched by all isolated scenarios",
+      "status": "PASS"
+    },
+    {
+      "name": "isolated original request and snapshots survive serialization",
+      "status": "PASS"
+    }
+  ],
+  "trace": [
+    {
+      "offering": "SBO-RE-RENT",
+      "asset": "SBA-RE-3",
+      "instrument": "SBI-SBA-RE-3",
+      "version": "v1",
+      "orders": [
+        "ORD-3016",
+        "ORD-3017"
+      ],
+      "payments": [
+        "PAY-3015",
+        "PAY-3016"
+      ],
+      "allocations": [
+        "ALL-3008",
+        "ALL-3009"
+      ],
+      "holders": [
+        {
+          "id": "HOL-3007",
+          "rights": 4,
+          "tokens": 80
+        },
+        {
+          "id": "HOL-3008",
+          "rights": 5,
+          "tokens": 100
+        },
+        {
+          "id": "SBH-TRANSFER-1",
+          "rights": 1,
+          "tokens": 20
+        }
+      ],
+      "tokens": [
+        {
+          "id": "TOK-3005",
+          "operation": "Mint / 交付",
+          "amount": 100
+        },
+        {
+          "id": "TOK-3006",
+          "operation": "Mint / 交付",
+          "amount": 100
+        },
+        {
+          "id": "SBT-TRANSFER-1",
+          "operation": "Transfer / 转让",
+          "amount": 20
+        }
+      ],
+      "snapshots": [
+        "HSP-3001"
+      ],
+      "batches": [
+        "DST-1001"
+      ]
+    },
+    {
+      "offering": "SBO-DEBT-B",
+      "asset": "SBA-DEBT-2",
+      "instrument": "SBI-SBA-DEBT-2",
+      "version": "v1",
+      "orders": [
+        "ORD-3021"
+      ],
+      "payments": [
+        "PAY-3020"
+      ],
+      "allocations": [
+        "ALL-3012"
+      ],
+      "holders": [
+        {
+          "id": "HOL-3011",
+          "rights": 0,
+          "tokens": 0
+        }
+      ],
+      "tokens": [
+        {
+          "id": "TOK-3009",
+          "operation": "Mint / 交付",
+          "amount": 200
+        },
+        {
+          "id": "TOK-3010",
+          "operation": "到期模拟处置",
+          "amount": 200
+        }
+      ],
+      "snapshots": [
+        "HSP-3005",
+        "HSP-3006"
+      ],
+      "batches": [
+        "DST-1004",
+        "DST-1005"
+      ]
+    },
+    {
+      "offering": "SBO-EQ-OLD",
+      "asset": "SBA-EQ-1",
+      "instrument": "SBI-SBA-EQ-1",
+      "version": "v1",
+      "orders": [
+        "ORD-3001"
+      ],
+      "payments": [
+        "PAY-3001"
+      ],
+      "allocations": [
+        "ALL-3001"
+      ],
+      "holders": [
+        {
+          "id": "HOL-3001",
+          "rights": 1000,
+          "tokens": 1000
+        }
+      ],
+      "tokens": [
+        {
+          "id": "TOK-3001",
+          "operation": "Mint / 交付",
+          "amount": 1000
+        }
+      ],
+      "snapshots": [
+        "HSP-3003"
+      ],
+      "batches": [
+        "DST-1003"
+      ]
+    },
+    {
+      "offering": "SBO-EQ-NEW",
+      "asset": "SBA-EQ-1",
+      "instrument": "SBI-SBA-EQ-1",
+      "version": "v1",
+      "orders": [
+        "ORD-3002",
+        "ORD-3003"
+      ],
+      "payments": [
+        "PAY-3002",
+        "PAY-3003"
+      ],
+      "allocations": [
+        "ALL-3002",
+        "ALL-3003"
+      ],
+      "holders": [
+        {
+          "id": "HOL-3002",
+          "rights": 200,
+          "tokens": 200
+        },
+        {
+          "id": "HOL-3003",
+          "rights": 100,
+          "tokens": 0
+        }
+      ],
+      "tokens": [
+        {
+          "id": "TOK-3002",
+          "operation": "Mint / 交付",
+          "amount": 200
+        }
+      ],
+      "snapshots": [
+        "HSP-3004"
+      ],
+      "batches": [
+        "DST-1003"
+      ]
+    }
+  ],
+  "observations": {
+    "debtPrincipal": {
+      "authorized": 100000,
+      "registered": 20000,
+      "paid": 20000,
+      "correctOutstanding": 0,
+      "currentPageFormula": 80000,
+      "completed": true
+    },
+    "rentBasisDecision": {
+      "sourceNetPool": 600,
+      "registeredPercent": 10,
+      "currentBatchTotal": 600,
+      "note": "Product decision required: property net income versus Offering-specific distributable pool. Do not infer or silently change approved payout basis."
+    },
+    "reportDedupCounterexample": {
+      "sourceEquivalentRawSum": 109000,
+      "repeatedRawSum": 119000,
+      "authoritativeSummaryAfterDuplicate": 109000,
+      "note": "Isolated negative fixture, not a new actual payment; browser did not load this fixture."
+    },
+    "reportFunnel": {
+      "holderRows": 13,
+      "allocatedOrderCount": 13,
+      "deliveredRecords": 10
+    },
+    "logCollectionsAfterRealGuardedDebtCreation": {
+      "activitiesBefore": 0,
+      "activitiesAfter": 0,
+      "eventsBefore": 0,
+      "eventsAfter": 0
+    }
+  },
+  "summary": {
+    "passed": 46,
+    "failed": 0
+  }
+}

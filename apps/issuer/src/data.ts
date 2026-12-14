@@ -31,15 +31,17 @@ export interface Asset {
   category: string;
   subtype: string;
   value: number;
-  status: "Draft" | "Ready";
+  status: "Draft" | "Preparing" | "Ready" | "Restricted" | "Archived";
   updated: string;
   location?: string;
   address?: string;
   details?: Record<string, string | number>;
   publicFields?: string[];
   assetSchemaVersion?: 2;
-  moneySchemaVersion?: 1;
+  moneySchemaVersion?: 1 | 2;
   files?: BusinessFile[];
+  /** Ordered residential display photos; first item is the investor cover. Kept apart from legal files. */
+  images?: { id: string; name: string; dataUrl: string }[];
   missing?: string[];
   version?: number;
   /** Evidenced capital baselines, including registrations already counted in each total. */
@@ -64,14 +66,14 @@ export interface Instrument {
   unit: string;
   tokenCap: number;
   used: number;
-  status: "Draft" | "Ready";
+  status: "Draft" | "Preparing" | "Ready" | "Active" | "Suspended" | "Terminating" | "Terminated";
   updated: string;
   terms?: Record<string, string | number>;
   files?: BusinessFile[];
   missing?: string[];
   termsSchemaVersion?: 2;
   /** New draft writes use a confirmed numeric mapping; absent on frozen historical records. */
-  mappingSchemaVersion?: 2;
+  mappingSchemaVersion?: 2 | 3;
   legalUnitsPerToken?: number;
   mappingBasisFileId?: string;
   mappingBasisFileVersion?: number;
@@ -99,6 +101,10 @@ export interface OfferingSnapshot {
   project: Project;
   walletId: string;
   walletAddress: string;
+  walletType?: string;
+  walletStatus?: string;
+  networkId?: number;
+  walletSnapshotVersion?: number;
   disclosureFiles: BusinessFile[];
   reservedTokens: number;
   returnDisclosure?: ReturnDisclosure;
@@ -128,6 +134,8 @@ export type ReturnDisclosure =
       period: string;
       incomeBasis: "净收益" | "毛收益";
       includesAppreciation: boolean;
+      /** Single V1.1 form field. Legacy drafts may still carry split assumptions and fees. */
+      calculationNotes?: string;
       assumptions: string;
       feesAndTaxes: string;
       evidence: string;
@@ -135,6 +143,12 @@ export type ReturnDisclosure =
     };
 
 export interface Offering {
+  phase?: 'Draft'|'Confirmed'|'Published'|'Active'|'Ended'|'Settling'|'Completed';
+  pause?: { source: 'issuer'|'system'; reason: string; at: string; resolvedAt?: string };
+  effectiveEnd?: string;
+  closedAt?: string;
+  withdrawnAt?: string;
+  lifecycleHistory?: { action: string; before: string; after: string; reason: string; actor: string; at: string }[];
   id: string;
   /** V1.1 direct ordinary share terms; absent for all historical offerings. */
   equity?: import("./directEquity.ts").EquityTerms;
@@ -170,6 +184,7 @@ export interface Offering {
 }
 
 export interface ReadinessGroup {
+  result?: 'PASS'|'PENDING'|'BLOCKED'|'UNKNOWN';
   key: number;
   title: string;
   passed: boolean;
@@ -236,6 +251,8 @@ export interface Order {
   termsRevision?: number;
   quotedPrice?: number;
   refundStatus?: "待核实" | "处理中" | "已核实到账";
+  /** Authorized KYC state captured at subscription time, never inferred from current Investor. */
+  kycAtOrder?: string;
 }
 
 export interface Payment {
@@ -247,6 +264,9 @@ export interface Payment {
   time: string;
   environment?: "Sandbox";
   intentId?: string;
+  /** Optional authoritative observations. Legacy Mock rows do not imply escrow or issuer receipt. */
+  fundsEvidence?: import("./fundsView.ts").FundsEvidence;
+  refundEvidence?: import("./fundsView.ts").RefundEvidence;
 }
 
 export interface Allocation {
@@ -321,6 +341,11 @@ export interface TokenRecord {
 }
 
 export interface Distribution {
+  /** Original local funding receipt and explicit per-batch Claim permissions; not production custody. */
+  claimProvision?: {source:"sandbox-original-batch";scope:string;fundedMicro:number;openedAt?:string;eligibleHolderIds:string[]};
+  confirmedAt?: string;
+  createdAt?: string;
+  rentBasis?: { schema: 'property-net-v1'; assetId: string; sourceReportId: string; netMicro: number; ratioPercent: string; targetMicro: number };
   id: string;
   offeringId: string;
   period: string;
@@ -365,6 +390,13 @@ export interface Distribution {
 }
 
 export interface RentReport {
+  noPayable?: {at:string;snapshotId:string;reason:string};
+  amountBasis?: 'property-net-v1';
+  assetId?: string;
+  sourceReportId?: string;
+  periodFrom?: string;
+  periodTo?: string;
+  note?: string;
   id: string;
   offeringId: string;
   period: string;
@@ -452,6 +484,11 @@ export interface MockEvent {
 }
 
 export interface Activity {
+  sourceRef?: string;
+  actor?: string;
+  version?: string;
+  reason?: string;
+  offeringId?: string;
   id: string;
   time: string;
   module: string;
@@ -461,6 +498,12 @@ export interface Activity {
 }
 
 export interface AppState {
+  fulfillmentReviews?: {key:string;at:string;outcome:"no-resolution"}[];
+  /** Read-only contract identities and source-linked observations, not an asset or money ledger. */
+  tokenQueryEvidence?: import("./tokenManagementQuery.ts").TokenQueryEvidence;
+  /** Explicit local Sandbox transfer facts, never a production balance source. */
+  sandboxWalletLedger?: import('./sandboxWallet.ts').SandboxWalletLedger;
+  sandboxEscrowBalances?: { asOf: string; lines: { paymentId: string; amountMinor: number; sourceRef: string }[] };
   company: null | {
     name: string;
     type: string;
@@ -483,7 +526,11 @@ export interface AppState {
   planEnd: string;
   autoRenew: boolean;
   assets: Asset[];
+  /** Previous immutable asset versions in the Issuer Mock; historical Offering snapshots remain authoritative. */
+  assetVersionHistory?: { assetId: string; version: number; snapshot: Asset }[];
   instruments: Instrument[];
+  /** Earlier immutable terms for the same Instrument ID and shared capacity ledger. */
+  instrumentVersionHistory?: { instrumentId: string; version: string; snapshot: Instrument }[];
   projects: Project[];
   offerings: Offering[];
   readinessReports: ReadinessReport[];
@@ -1113,7 +1160,7 @@ export function demoState(
       {
         id: "MSG-101",
         title: "付款金额存在差异",
-        detail: "订单 ORD-6004 实收金额比应收少 800 U，请核对。",
+        detail: "订单 ORD-6004 实收金额比应收少 800 USDT，请核对。",
         read: false,
         target: "funds",
       },
@@ -1157,4 +1204,4 @@ export const categories = [
 ] as const;
 
 export const formatU = (n: number) =>
-  `${new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 }).format(n)} U`;
+  `${new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 }).format(n)} USDT`;

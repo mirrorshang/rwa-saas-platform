@@ -1,0 +1,309 @@
+{
+  "cases": [
+    {
+      "id": "01-isolated-projects",
+      "status": "PASS"
+    },
+    {
+      "id": "02-tasks-shared-state",
+      "status": "PASS"
+    },
+    {
+      "id": "03-overview-roster-legacy",
+      "status": "PASS"
+    },
+    {
+      "id": "04-quarter-continuous-flow",
+      "status": "PASS"
+    },
+    {
+      "id": "05-draft-fund-open",
+      "status": "PASS"
+    },
+    {
+      "id": "06-partial-funding-same-batch",
+      "status": "PASS"
+    },
+    {
+      "id": "07-open-partial-actual-results",
+      "status": "PASS"
+    },
+    {
+      "id": "08-equity-reminder-no-obligation",
+      "status": "PASS"
+    },
+    {
+      "id": "09-principal-full-closure",
+      "status": "PASS"
+    },
+    {
+      "id": "10-exception-isolation",
+      "status": "PASS"
+    },
+    {
+      "id": "11-six-column-list",
+      "status": "PASS"
+    },
+    {
+      "id": "12-protected-readonly-entries",
+      "status": "PASS"
+    },
+    {
+      "id": "13-responsive-visual-pages",
+      "status": "PASS"
+    },
+    {
+      "id": "14-existing-module-protection",
+      "status": "PASS"
+    },
+    {
+      "id": "15-five-hundred-single-batch",
+      "status": "PASS"
+    },
+    {
+      "id": "16-equity-decision-claim-basis",
+      "status": "PASS"
+    },
+    {
+      "id": "17-browser-errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "screens": [
+    {
+      "name": "01-projects",
+      "width": 1280,
+      "file": "01-projects-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&piScenario=normal&search=PFO-&scope=%E5%85%A8%E9%83%A8&view=projects&taskFilter=%E5%85%A8%E9%83%A8%E5%BE%85%E5%8A%9E"
+    },
+    {
+      "name": "01-projects",
+      "width": 1440,
+      "file": "01-projects-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&piScenario=normal&search=PFO-&scope=%E5%85%A8%E9%83%A8&view=projects&taskFilter=%E5%85%A8%E9%83%A8%E5%BE%85%E5%8A%9E"
+    },
+    {
+      "name": "01-projects",
+      "width": 1920,
+      "file": "01-projects-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&piScenario=normal&search=PFO-&scope=%E5%85%A8%E9%83%A8&view=projects&taskFilter=%E5%85%A8%E9%83%A8%E5%BE%85%E5%8A%9E"
+    },
+    {
+      "name": "02-tasks",
+      "width": 1280,
+      "file": "02-tasks-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&piScenario=normal&search=PFO-&scope=%E5%85%A8%E9%83%A8&view=tasks&taskFilter=%E5%85%A8%E9%83%A8%E5%BE%85%E5%8A%9E"
+    },
+    {
+      "name": "02-tasks",
+      "width": 1440,
+      "file": "02-tasks-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&piScenario=normal&search=PFO-&scope=%E5%85%A8%E9%83%A8&view=tasks&taskFilter=%E5%85%A8%E9%83%A8%E5%BE%85%E5%8A%9E"
+    },
+    {
+      "name": "02-tasks",
+      "width": 1920,
+      "file": "02-tasks-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&piScenario=normal&search=PFO-&scope=%E5%85%A8%E9%83%A8&view=tasks&taskFilter=%E5%85%A8%E9%83%A8%E5%BE%85%E5%8A%9E"
+    },
+    {
+      "name": "03-overview",
+      "width": 1280,
+      "file": "03-overview-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=overview&piScenario=normal"
+    },
+    {
+      "name": "03-overview",
+      "width": 1440,
+      "file": "03-overview-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=overview&piScenario=normal"
+    },
+    {
+      "name": "03-overview",
+      "width": 1920,
+      "file": "03-overview-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=overview&piScenario=normal"
+    },
+    {
+      "name": "04-property",
+      "width": 1280,
+      "file": "04-property-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-HALF&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "04-property",
+      "width": 1440,
+      "file": "04-property-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-HALF&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "04-property",
+      "width": 1920,
+      "file": "04-property-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-HALF&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "05-debt",
+      "width": 1280,
+      "file": "05-debt-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-DEBT&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "05-debt",
+      "width": 1440,
+      "file": "05-debt-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-DEBT&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "05-debt",
+      "width": 1920,
+      "file": "05-debt-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-DEBT&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "06-equity",
+      "width": 1280,
+      "file": "06-equity-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-REVIEW&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "06-equity",
+      "width": 1440,
+      "file": "06-equity-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-REVIEW&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "06-equity",
+      "width": 1920,
+      "file": "06-equity-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-REVIEW&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "07-operations",
+      "width": 1280,
+      "file": "07-operations-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=operations&piScenario=normal"
+    },
+    {
+      "name": "07-operations",
+      "width": 1440,
+      "file": "07-operations-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=operations&piScenario=normal"
+    },
+    {
+      "name": "07-operations",
+      "width": 1920,
+      "file": "07-operations-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=operations&piScenario=normal"
+    },
+    {
+      "name": "08-materials",
+      "width": 1280,
+      "file": "08-materials-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=materials&piScenario=normal"
+    },
+    {
+      "name": "08-materials",
+      "width": 1440,
+      "file": "08-materials-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=materials&piScenario=normal"
+    },
+    {
+      "name": "08-materials",
+      "width": 1920,
+      "file": "08-materials-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=materials&piScenario=normal"
+    },
+    {
+      "name": "09-distribution-list",
+      "width": 1280,
+      "file": "09-distribution-list-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&piScenario=normal"
+    },
+    {
+      "name": "09-distribution-list",
+      "width": 1440,
+      "file": "09-distribution-list-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&piScenario=normal"
+    },
+    {
+      "name": "09-distribution-list",
+      "width": 1920,
+      "file": "09-distribution-list-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&piScenario=normal"
+    },
+    {
+      "name": "10-pending-batch",
+      "width": 1280,
+      "file": "10-pending-batch-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?record=distribution-detail&id=DST-1010&tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&piScenario=normal"
+    },
+    {
+      "name": "10-pending-batch",
+      "width": 1440,
+      "file": "10-pending-batch-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?record=distribution-detail&id=DST-1010&tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&piScenario=normal"
+    },
+    {
+      "name": "10-pending-batch",
+      "width": 1920,
+      "file": "10-pending-batch-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?record=distribution-detail&id=DST-1010&tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&piScenario=normal"
+    },
+    {
+      "name": "11-open-partial",
+      "width": 1280,
+      "file": "11-open-partial-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?record=distribution-detail&id=DST-1011&tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&piScenario=normal"
+    },
+    {
+      "name": "11-open-partial",
+      "width": 1440,
+      "file": "11-open-partial-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?record=distribution-detail&id=DST-1011&tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&piScenario=normal"
+    },
+    {
+      "name": "11-open-partial",
+      "width": 1920,
+      "file": "11-open-partial-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?record=distribution-detail&id=DST-1011&tab=%E5%88%86%E9%85%8D%E8%AE%B0%E5%BD%95&piScenario=normal"
+    },
+    {
+      "name": "12-principal-closure",
+      "width": 1280,
+      "file": "12-principal-closure-1280.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-DEBT&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "12-principal-closure",
+      "width": 1440,
+      "file": "12-principal-closure-1440.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-DEBT&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "12-principal-closure",
+      "width": 1920,
+      "file": "12-principal-closure-1920.jpg",
+      "url": "http://127.0.0.1:5197/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-DEBT&section=fulfillment&piScenario=normal"
+    },
+    {
+      "name": "13-rights-fields",
+      "width": 1280,
+      "file": "13-rights-fields-1280.jpg",
+      "url": "http://127.0.0.1:5197/instruments/PFI-MONTH?piScenario=normal"
+    },
+    {
+      "name": "13-rights-fields",
+      "width": 1440,
+      "file": "13-rights-fields-1440.jpg",
+      "url": "http://127.0.0.1:5197/instruments/PFI-MONTH?piScenario=normal"
+    },
+    {
+      "name": "13-rights-fields",
+      "width": 1920,
+      "file": "13-rights-fields-1920.jpg",
+      "url": "http://127.0.0.1:5197/instruments/PFI-MONTH?piScenario=normal"
+    }
+  ]
+}

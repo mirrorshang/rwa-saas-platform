@@ -1,0 +1,181 @@
+{
+  "applicationCodeSha": "551373d0ab760879e4c8bf4983cde7ff2e01e2ae",
+  "rebasedApplicationCodeSha":"cfbbfbd69c989be8b85fd0cc3aa8d1f7e4274d4d",
+  "rebaseEvidence":"Kept remote 85bd77fb and 4ba11892 documentation-only commits. Both apps src trees exactly match pre-rebase tested source; only appended register conflict was resolved by keeping both contents.",
+  "finalCodeVerification": {"directory":"manual-round1-final-code","runtimeSha":"551373d0ab760879e4c8bf4983cde7ff2e01e2ae","portalActualUploadAndV":"PASS","console":"PASS"},
+  "automated": {
+    "total": 235,
+    "passed": 235,
+    "failed": 0,
+    "skipped": 0
+  },
+  "vRelated": {
+    "passed": 24,
+    "failed": 0
+  },
+  "typescript": {
+    "issuer": "PASS",
+    "v": "PASS"
+  },
+  "build": {
+    "issuer": "PASS with existing >500kB chunk warning",
+    "v": "PASS"
+  },
+  "browserLatest": [
+    {
+      "id": "ASSET-reference-period-images",
+      "status": "PASS",
+      "directory": "manual-round1-valid-fixture"
+    },
+    {
+      "id": "OFFERING-review-correction-declaration",
+      "status": "PASS",
+      "directory": "manual-round1-complete-followup"
+    },
+    {
+      "id": "PORTAL-logo-copy-real-V-tenant",
+      "status": "PASS",
+      "directory": "manual-round1-complete-followup"
+    },
+    {
+      "id": "CONSOLE",
+      "status": "PASS",
+      "directory": "manual-round1-complete-followup"
+    }
+  ],
+  "attempts": [
+    {
+      "directory": "manual-round1",
+      "at": "2026-12-13T14:53:13.385Z",
+      "origin": "http://127.0.0.1:5195/",
+      "results": [
+        {
+          "id": "ASSET-reference-period-images",
+          "status": "FAIL",
+          "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '资产与发行', exact: true }) to be visible\u001b[22m\n"
+        },
+        {
+          "id": "OFFERING-review-correction-declaration",
+          "status": "FAIL",
+          "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '资产与发行', exact: true }) to be visible\u001b[22m\n"
+        },
+        {
+          "id": "PORTAL-logo-copy-real-V-tenant",
+          "status": "FAIL",
+          "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '资产与发行', exact: true }) to be visible\u001b[22m\n"
+        },
+        {
+          "id": "CONSOLE",
+          "status": "PASS"
+        }
+      ],
+      "consoleErrors": [],
+      "scope": "independent browser contexts; controlled standard fixture analogue; user storage untouched"
+    },
+    {
+      "directory": "manual-round1-followup",
+      "at": "2026-12-13T14:53:49.766Z",
+      "origin": "http://127.0.0.1:5195/",
+      "results": [
+        {
+          "id": "ASSET-reference-period-images",
+          "status": "FAIL",
+          "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '资产与发行', exact: true }) to be visible\u001b[22m\n"
+        }
+      ],
+      "consoleErrors": [],
+      "scope": "independent browser contexts; controlled standard fixture analogue; user storage untouched"
+    },
+    {
+      "directory": "manual-round1-valid-fixture",
+      "at": "2026-12-13T14:54:27.531Z",
+      "origin": "http://127.0.0.1:5195/",
+      "siteUrl": "http://127.0.0.1:5195/v/round1-chengguang",
+      "results": [
+        {
+          "id": "ASSET-reference-period-images",
+          "status": "PASS"
+        },
+        {
+          "id": "OFFERING-review-correction-declaration",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: OFF-3001: 房产图片"
+        },
+        {
+          "id": "PORTAL-logo-copy-real-V-tenant",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /2027-03-28/. Input:\n\n''\n"
+        },
+        {
+          "id": "CONSOLE",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Failed to load resource: the server responded with a status of 404 (Not Found)'\n+ ]\n- []\n"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "scope": "independent browser contexts; controlled standard fixture analogue; user storage untouched"
+    },
+    {
+      "directory": "manual-round1-navigation-followup",
+      "at": "2026-12-13T14:55:36.499Z",
+      "origin": "http://127.0.0.1:5195/",
+      "siteUrl": "http://127.0.0.1:5195/v/round1-chengguang",
+      "results": [
+        {
+          "id": "OFFERING-review-correction-declaration",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: SBO-DEBT-A: 合同本金"
+        },
+        {
+          "id": "PORTAL-logo-copy-real-V-tenant",
+          "status": "FAIL",
+          "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'Sandbox SBO-RE-A', exact: true }) to be visible\u001b[22m\n"
+        },
+        {
+          "id": "CONSOLE",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5195/favicon.ico'\n+ ]\n- []\n"
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5195/favicon.ico"
+      ],
+      "scope": "independent browser contexts; controlled standard fixture analogue; user storage untouched"
+    },
+    {
+      "directory": "manual-round1-complete-followup",
+      "at": "2026-12-13T14:57:04.183Z",
+      "origin": "http://127.0.0.1:5195/",
+      "siteUrl": "http://127.0.0.1:5195/v/round1-chengguang",
+      "results": [
+        {
+          "id": "OFFERING-review-correction-declaration",
+          "status": "PASS"
+        },
+        {
+          "id": "PORTAL-logo-copy-real-V-tenant",
+          "status": "PASS"
+        },
+        {
+          "id": "CONSOLE",
+          "status": "PASS"
+        }
+      ],
+      "consoleErrors": [],
+      "scope": "independent browser contexts; controlled standard fixture analogue; user storage untouched"
+    }
+  ],
+  "limitations": [
+    "Controlled analogue of recorded OFF-3001; no access to user browser storage.",
+    "Existing Cedar demo first-entry seed throws subscription ended in a fresh context; recorded as out of scope, not fixed.",
+    "All role/plan/Unknown/tenant combinations and production domains are not fully browser-verified."
+  ],
+  "screenshots": [
+    "manual-round1-valid-fixture/asset-details-1440.png",
+    "manual-round1-complete-followup/offering-final-1280.png",
+    "manual-round1-complete-followup/offering-final-1440.png",
+    "manual-round1-complete-followup/actual-V-project-1440.png"
+  ]
+}

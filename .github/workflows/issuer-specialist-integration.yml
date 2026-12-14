@@ -1,0 +1,49 @@
+name: Issuer specialist integration checks
+
+on:
+  push:
+    branches:
+      - codex/v11-073-075-integration
+      - codex/v11-issuer-post-investment-remediation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  issuer:
+    name: Integrated Issuer and affected VM checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: |
+            apps/issuer/pnpm-lock.yaml
+            apps/investor-portal/pnpm-lock.yaml
+      - name: Install Issuer dependencies
+        working-directory: apps/issuer
+        run: pnpm install --frozen-lockfile
+      - name: Issuer full tests
+        working-directory: apps/issuer
+        run: pnpm test
+      - name: Issuer typecheck
+        working-directory: apps/issuer
+        run: pnpm exec tsc --noEmit -p tsconfig.json
+      - name: Issuer production build
+        working-directory: apps/issuer
+        run: pnpm build
+      - name: Install VM dependencies
+        working-directory: apps/investor-portal
+        run: pnpm install --frozen-lockfile
+      - name: Affected VM projection and Claim safety
+        working-directory: apps/investor-portal
+        run: node --test src/postInvestment.test.mjs src/postInvestmentSafety.test.mjs src/publishedDisclosure.test.mjs src/issuerSites.test.mjs src/issuerPublicScope.test.mjs
+      - name: Affected VM typecheck and build
+        working-directory: apps/investor-portal
+        run: pnpm build

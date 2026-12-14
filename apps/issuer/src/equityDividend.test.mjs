@@ -110,19 +110,15 @@ test('an evidenced resolution after the record date but before payment is allowe
   assert.equal(result.changed, true, result.error);
 });
 
-test('non-U dividend freezes the supplied rate and rejects an invented U conversion', () => {
+test('new dividend drafts and batches reject foreign currency and FX fields', () => {
   const fx = { id: 'FX-1', name: 'aed-rate.pdf', category: '汇率依据', status: '可引用', version: 1 };
   const foreign = { ...input, currency: 'AED', originalAmount: '100000', rateUPerUnit: '1.1',
     rateCheckedAt: '2026-12-10', fxEvidence: fx, approvedAmountU: '110000' };
   const result = createEquityDividend(fixture(), foreign);
-  assert.equal(result.changed, true, result.error);
-  assert.equal(result.state.distributions[0].equityDividend.originalCurrency, 'AED');
-  assert.equal(result.state.distributions[0].equityDividend.rateUPerUnit, '1.1');
+  assert.equal(result.changed, false);
+  assert.match(result.error, /USDT/);
+  assert.equal(saveEquityDividendDraft(fixture(), foreign).changed, false);
   assert.equal(createEquityDividend(fixture(), { ...foreign, approvedAmountU: '110001' }).changed, false);
   assert.equal(createEquityDividend(fixture(), { ...foreign, fxEvidence: undefined }).changed, false);
-  const altered = structuredClone(result.state);
-  altered.distributions[0].equityDividend.rateUPerUnit = '2';
-  assert.match(equityDividendSafetyError(altered, altered.distributions[0]), /汇率|金额/);
-  altered.distributions[0].equityDividend.approvedMicroU = undefined;
-  assert.match(equityDividendSafetyError(altered, altered.distributions[0]), /汇率|金额/);
+  assert.equal(createEquityDividend(fixture(), { ...input, currency: 'USDT' }).changed, true);
 });

@@ -1,0 +1,6 @@
+{
+  "name": "reports-empty",
+  "detail": "0资产0期，清楚空态且禁用导出，没有虚构统计",
+  "url": "http://127.0.0.1:5200/reports?closureDemo=empty",
+  "at": "2026-12-14T06:23:47.050Z"
+}

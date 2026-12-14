@@ -1,0 +1,6 @@
+{
+  "name": "wallet-bind",
+  "detail": "绑定表单只接受地址/网络，不要求私钥；空提交明确拒绝；验证服务未开放边界保留",
+  "url": "http://127.0.0.1:5200/company?tab=%E9%92%B1%E5%8C%85%E7%AE%A1%E7%90%86&closureDemo=normal",
+  "at": "2026-12-14T06:38:20.992Z"
+}

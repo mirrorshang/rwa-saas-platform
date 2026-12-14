@@ -1,3 +1,9 @@
+## 当前Issuer基线（2026-12-14）
+
+Issuer产品版本1.1，包/发布标识1.1.0。已验收候选6d757044d585d2aae0aea7869ddc4b6caf60645a，业务源码dc8173a46ae6f7bf9e7a6828a17ecf9fc47ccc89。本轮交付经独立累计PR进入个人main；实际合并/CI/标签回执见发布PR或本地最终报告，不能把候选当成main已合并。正式标签issuer-v1.1.0仅在main检查通过后冻结；组织main独立历史不得覆盖。下文release/v1.1-engineering-handover-20261206是历史交接基线，不再作为Issuer当前发布起点。
+
+---
+
 # 版本基线
 
 ## V1.0

@@ -1,10 +1,12 @@
+import {publicIssuerRoute,issuerPublicScope} from './issuerPublicScope';
 import { demoHostEnabled, internalControlAllowed, testHostEnabled } from './testHost';
 import { TestWalletControls } from './TestWalletControls';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { actionState, assetGroup, basePath, canShowCompany, filterOfferings, investmentFacts, investmentPeriod, minimumUnits, parseChannel, priceU, visibleOfferings, type Channel, type Offering, type OpportunityFilters } from './domain';
 import { JOINT_TEST_APPLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_PUBLICATIONS, isLoopbackHost, jointTestEnabled } from './jointTestState';
-import { offerings, issuers, publishedDisclosureError } from './data';
+import { offerings, issuers, publishedDisclosureError,savedIssuerSite,savedIssuerSiteError,savedSiteMode } from './data';
+import {ISSUER_SITES_KEY} from './issuerSites';
 import { activeAccount, saveAccount, withMpcResult, type KycStatus, type MpcStatus } from './account';
 import { formalFact } from './formalCopy';
 import { AccountPage } from './AccountPage';
@@ -34,10 +36,10 @@ const identityFor = (c: Channel): 'guest' | 'kyc' | 'ready' => {
   return scenario === 'ready' ? 'ready' : scenario === 'kyc-required' ? 'kyc' : 'guest';
 };
 const root = (c: Channel) => basePath(c);
-const url = (c: Channel, suffix = '') => root(c) + suffix;
+const url = (c: Channel, suffix = '') => publicIssuerRoute(root(c) + suffix,window.location.search);
 const assetUrl = (c: Channel, o: Offering) => url(c, '/opportunities/' + o.id);
-const companyUrl = (c: Channel, o: Offering) => url(c, '/issuers/' + o.issuerId) + '?from=' + encodeURIComponent(assetUrl(c, o));
-const brand = (c: Channel) => c.kind === 'm' ? 'RWA Invest' : (issuers[c.issuerSlug as keyof typeof issuers]?.name || offerings.find(o => o.issuerSlug === c.issuerSlug)?.issuerName || '企业投资平台');
+const companyUrl = (c: Channel, o: Offering) => url(c, '/issuers/' + o.issuerId + '?from=' + encodeURIComponent(assetUrl(c, o)));
+const brand = (c: Channel) => c.kind === 'm' ? 'RWA Invest' : savedIssuerSite?.slug===c.issuerSlug?savedIssuerSite.name:(issuers[c.issuerSlug as keyof typeof issuers]?.name || offerings.find(o => o.issuerSlug === c.issuerSlug)?.issuerName || '企业投资平台');
 const visual = (o: Offering) => o.category === '住宅物业' || o.id === 'residence-01' ? residenceImage : debtImage;
 const publicVersion = (value?: string) => value ? value.replace(/^Mock\s*(?:Asset|Rights|Offering)?\s*/i, '') : '待披露';
 const publicTerm = (value: string) => formalFact(value, demoHostEnabled());
@@ -52,7 +54,7 @@ function Button({ href, children, secondary = false, disabled = false }: { href?
   return href && !disabled ? <a className={'button' + (secondary ? ' button-secondary' : '')} href={href}>{children}</a> : <button className={'button' + (secondary ? ' button-secondary' : '')} type="button" disabled={disabled}>{children}</button>;
 }
 function Header({ c }: { c: Channel }) {
-  return <header className="site-header"><div className="header-inner"><a className="brand" href={root(c)} aria-label={brand(c) + ' 首页'}>{c.kind === 'm' ? <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span> : <span className="issuer-mark" aria-hidden="true">{brand(c).slice(0,1)}</span>}<strong>{brand(c)}</strong></a><nav aria-label="主导航"><a className={path === root(c) ? 'active' : ''} href={root(c)}>首页</a><a className={path.includes('/opportunities') ? 'active' : ''} href={url(c, '/opportunities')}>投资机会</a><a href={url(c, '/investments')}>我的投资</a></nav><div className="header-actions"><a href={url(c, '/support')}>帮助</a><a href={url(c, '/messages')}>消息</a><a className="login-link" href={url(c, '/account')}>{activeAccount(c) ? '我的账户' : '登录'}</a></div></div></header>;
+  return <header className="site-header"><div className="header-inner"><a className="brand" href={url(c)} aria-label={brand(c) + ' 首页'}>{c.kind === 'm' ? <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span> : savedIssuerSite?.logo ? <img className="issuer-site-logo" src={savedIssuerSite.logo} alt={brand(c)+' Logo'}/> : <span className="issuer-mark" aria-hidden="true">{brand(c).slice(0,1)}</span>}<strong>{brand(c)}</strong></a><nav aria-label="主导航"><a className={path === root(c) ? 'active' : ''} href={url(c)}>首页</a><a className={path.includes('/opportunities') ? 'active' : ''} href={url(c, '/opportunities')}>投资机会</a><a href={url(c, '/investments')}>我的投资</a></nav><div className="header-actions"><a href={url(c, '/support')}>帮助</a><a href={url(c, '/messages')}>消息</a><a className="login-link" href={url(c, '/account')}>{activeAccount(c) ? '我的账户' : '登录'}</a></div></div></header>;
 }
 function Footer({ c }: { c: Channel }) {
   return <footer className="footer"><div className="container footer-main"><div><strong>{brand(c)}</strong><p>真实世界资产项目信息</p></div><nav aria-label="页脚"><a href={url(c, '/disclosures')}>风险提示</a><a href={url(c, '/support')}>帮助中心</a><a href={url(c, '/terms')}>使用条款</a><a href={url(c, '/privacy')}>隐私政策</a></nav></div><p className="container footer-note">投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。</p></footer>;
@@ -60,6 +62,7 @@ function Footer({ c }: { c: Channel }) {
 function Notice({ children }: { children: React.ReactNode }) { return <div className="notice" role="note"><span aria-hidden="true">!</span>{children}</div>; }
 function Status({ value }: { value: string }) { return <span className={'status status-' + (value === '认购中' ? 'open' : 'closed')}>{value}</span>; }
 function AssetVisual({ o, large = false }: { o: Offering; large?: boolean }) {
+  if(o.siteImages?.length)return <div className={'asset-visual'+(large?' asset-visual-large':'')}><img src={o.siteImages[0]} alt={o.title+' 已发布房产封面'}/><span>已发布资产图片</span></div>;
   const template = o.listing === 'pending' && !o.sourcePublicationId;
   if (o.equity) return <div className={'asset-visual equity-asset-visual' + (large ? ' asset-visual-large' : '')}><div className="template-visual" role="img" aria-label="非上市普通股权益示意图"><b>DIRECT EQUITY</b><strong>非上市普通股</strong><small>股份权益 · 发行文件为准</small></div><span>权益示意图</span></div>;
   return <div className={'asset-visual' + (large ? ' asset-visual-large' : '')}>{template ? <div className="template-visual" role="img" aria-label={o.category + '资产类型示意，暂无项目实拍'}><b>{assetGroup(o)}</b><strong>{o.category}</strong><small>ASSET PREVIEW</small></div> : <img src={visual(o)} alt={o.category + '示意配图，非项目实拍'} />}<span>{template ? '资产类型示意' : '配图仅作示意'}</span></div>;
@@ -83,7 +86,7 @@ function Empty({ c, title, detail, clear }: { c: Channel; title: string; detail:
   return <div className="empty"><h3>{title}</h3><p>{detail}</p>{clear ? <button type="button" className="button button-secondary" onClick={clear}>清空筛选</button> : <Button href={url(c,'/opportunities')} secondary>浏览投资机会</Button>}</div>;
 }
 function Breadcrumb({ c, tail, from }: { c: Channel; tail: string; from?: string }) {
-  return <div className="breadcrumb"><a href={root(c)}>首页</a><span>/</span><a href={from || url(c,'/opportunities')}>投资机会</a><span>/</span><span>{tail}</span></div>;
+  return <div className="breadcrumb"><a href={url(c)}>首页</a><span>/</span><a href={from || url(c,'/opportunities')}>投资机会</a><span>/</span><span>{tail}</span></div>;
 }
 function Home({ c }: { c: Channel }) {
   const all = publicOfferings(c);
@@ -154,13 +157,14 @@ function Detail({ c, o }: { c: Channel; o: Offering }) {
     {demoHostEnabled() && o.sourcePublicationId && <p className="hint">本页资产、企业、合同与收益资料为关联的模拟演示数据；不代表真实资产或法律文件。</p>}
     <div className="detail-grid"><div className="detail-main">
       <AssetVisual o={o} large />
+      {o.siteImages&&o.siteImages.length>1&&<div className="site-property-gallery">{o.siteImages.slice(1).map((src,i)=><img key={src} src={src} alt={o.title+' 房产图片 '+(i+2)}/>)}</div>}
       <div className="detail-facts"><div><small>底层资产</small><strong>{assetGroup(o)} · {o.category}</strong></div><div><small>投资者取得的权益</small><strong>{o.right}</strong></div><div><small>{previewOnly ? '开放状态' : '最低认购额'}</small><strong>{previewOnly ? '尚未开放' : priceU(o.minimumCents)}</strong></div></div>
       {!previewOnly && <div className="content-panel return-highlight"><small>{o.right === '债权' ? '合同收益条款' : '核心投资回报指标'}</small><h2>{o.yieldLine}</h2><p>{o.right === '债权' ? '固定利率用于按合同计息；实际支付仍取决于债务人履约，不等于保证兑付。' : '以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。'}</p></div>}
       {previewOnly && <Notice>此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。</Notice>}
       <nav className="detail-tabs" aria-label="详情章节"><a href="#overview">资产概览</a><a href="#rights">权益与收益</a><a href="#offering">发行与认购</a><a href="#issuer">发行企业</a><a href="#documents">法律文件与风险</a></nav>
       <section className="content-panel" id="overview"><h2>资产概览</h2><p>{publicTerm(o.summary)}</p><div className="info-grid">{o.features.map(([key,value]) => <div key={key}><small>{publicTerm(key)}</small><strong>{publicTerm(value)}</strong></div>)}</div><div className="version-note">底层资产版本：{previewOnly ? '待披露' : publicVersion(o.assetVersion)}</div></section>
        <section className="content-panel" id="rights"><h2>投资者权益与收益安排</h2>{o.sourcePublicationId ? <p>您取得的权益为{o.right}；回报条件、分配方式和退出安排见下方。</p> : <><p>下面四项分别说明：投资什么项目、取得多少份额、支付多少认购金额、获得什么合同权益。</p><div className="rights-chain"><div><small>项目</small><strong>{o.title}</strong><span>发行企业 {o.issuerName}</span></div><div><small>投资份额</small><strong>{previewOnly ? '待披露' : minimumUnits(o) + ' 份起'}</strong><span>{previewOnly ? '认购条件未开放' : '每份 ' + priceU(o.priceCents) + ''}</span></div><div><small>认购金额</small><strong>{previewOnly ? '待披露' : priceU(o.minimumCents) + ' 起'}</strong><span>认购金额，费用以项目文件为准</span></div><div><small>取得的合同权益</small><strong>{o.right}</strong><span>以有效合同、法定登记与披露文件为准</span></div></div></>}<p className="rights-note">份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。</p><div className="info-grid">{(previewOnly ? facts : o.terms).map(([key,value]) => <div key={key}><small>{publicTerm(key)}</small><strong>{previewOnly ? '待披露' : publicTerm(value)}</strong></div>)}</div>{o.sourcePublicationId && rightsFileIndex >= 0 && <a className="text-link" href={url(c, '/disclosures/' + o.id + '/' + rightsFileIndex)}>查看权益文件 →</a>}<div className="version-note">权益条款版本：{previewOnly ? '待披露' : publicVersion(o.instrumentVersion)}</div></section>
-      {o.returnMethodology && <section className="content-panel" id="return-basis"><h2>回报测算依据</h2><div className="info-grid"><div><small>测算价格与日期</small><strong>{o.returnMethodology.priceAtCalculation} U · {o.returnMethodology.calculatedAt}</strong></div><div><small>期间与口径</small><strong>{o.returnMethodology.period} · {o.returnMethodology.incomeBasis}</strong></div><div><small>资本增值</small><strong>{o.returnMethodology.includesAppreciation ? '包含' : '不包含'}</strong></div><div><small>费用与税费</small><strong>{o.returnMethodology.feesAndTaxes}</strong></div><div><small>主要假设</small><strong>{o.returnMethodology.assumptions}</strong></div><div><small>测算依据</small><strong>{o.returnMethodology.evidence}</strong></div></div><Notice>{o.returnMethodology.risks}</Notice></section>}
+      {o.returnMethodology && <section className="content-panel" id="return-basis"><h2>回报测算依据</h2><div className="info-grid"><div><small>测算价格与日期</small><strong>{o.returnMethodology.priceAtCalculation} USDT · {o.returnMethodology.calculatedAt}</strong></div><div><small>期间与口径</small><strong>{o.returnMethodology.period} · {o.returnMethodology.incomeBasis}</strong></div><div><small>资本增值</small><strong>{o.returnMethodology.includesAppreciation ? '包含' : '不包含'}</strong></div><div><small>费用与税费</small><strong>{o.returnMethodology.feesAndTaxes}</strong></div><div><small>主要假设</small><strong>{o.returnMethodology.assumptions}</strong></div><div><small>测算依据</small><strong>{o.returnMethodology.evidence}</strong></div></div><Notice>{o.returnMethodology.risks}</Notice></section>}
        {o.sourcePublicationId && <section className="content-panel" id="legal-entities">
          <h2>{o.spv ? 'SPV 与法律主体' : '法律主体与权利归属'}</h2>
          <div className="info-grid">
@@ -222,6 +226,7 @@ function Demo() {
   return <main className="container inner-page"><p className="eyebrow">UNIFIED TEST CENTER</p><h1>投资者测试模块</h1><p>只改变本机前端 Mock 场景；不会产生真实登录、KYC、付款或登记事实。</p><div className="demo-controls">{items.map(([value,label,dest]) => <button key={value} onClick={() => set(value,dest)}>{label}</button>)}</div><p>当前页面场景：{scenario}</p><section className="content-panel demo-account"><h2>账户 / KYC / MPC 状态模拟</h2><p>先在对应渠道建立本地示例账户，再在此切换服务结果。状态变化仅影响该渠道账户。</p><div className="demo-account-controls"><label>账户渠道<select value={scope} onChange={event => {sessionStorage.setItem('rwa-v11-joint-control-scope',event.target.value);setScope(event.target.value)}}>{availableScopes.map(value=><option key={value} value={value}>{value}</option>)}</select></label><label>KYC 结果<select value={kyc} onChange={event => setKyc(event.target.value as KycStatus)}>{(['not-started','processing','supplement','approved','failed','expired','unknown'] as KycStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><label>MPC 结果<select value={mpc} onChange={event => setMpc(event.target.value as MpcStatus)}>{(['creating','ready','failed','unknown','service-gated'] as MpcStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><button className="button" type="button" disabled={!demoAccount} onClick={applyAccount}>应用 Mock 结果</button></div><p>{demoAccount ? '当前账户：'+demoAccount.email : '该渠道当前标签未登录。'} <a className="text-link" href={scope + '/account'}>打开本地账户模拟 →</a></p><p><a className="text-link" href={scope + '/subscribe/' + (selected.kind === 'v' && selected.issuerSlug === 'cedar' ? 'debt-01' : 'residence-01') + '/quote'}>打开四步认购模拟 →</a></p></section><TestWalletControls key={scope} channel={selected} /><DemoBusinessControls key={scope} channel={selected} /><DemoDistributionControls key={scope} channel={selected} /><a className="text-link" href="/m">进入 M 首页 →</a></main>;
 }
 function App() {
+  if(savedSiteMode&&(!savedIssuerSite||savedIssuerSiteError))return <main className="container inner-page"><h1>企业网站暂不可访问</h1><p>{savedIssuerSiteError||'企业网站映射待核实。'}</p><p>请向企业核对已保存的网址；未切换到其他企业。</p></main>;
   if (path === '/demo' || path === '/test-controls/investor') return path === '/test-controls/investor' && internalControlAllowed() ? <Demo /> : <main className="container inner-page"><h1>页面不可用</h1><p>当前无法访问此页面。</p><a className="text-link" href="/m">返回投资机会 →</a></main>;
   if (!channel) return <main className="container inner-page"><h1>选择投资者平台</h1><div className="entry-links"><Button href="/v/harbor">海岚资产</Button><Button href="/v/cedar" secondary>杉衡资本</Button><Button href="/m" secondary>RWA Invest</Button></div></main>;
   const c = channel;
@@ -239,8 +244,8 @@ function App() {
   const accountMatch = /^\/account(\/profile|\/kyc|\/wallets|\/security|\/tickets)?$/.exec(tail);
   const visible = publicOfferings(c);
   let content: React.ReactNode;
-  if (scenario === 'mock-loading' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="status"><h1>正在加载项目</h1><p>正在获取当前渠道的公开项目信息。</p><Button href={root(c)} secondary>返回首页</Button></div></main>;
-  else if (scenario === 'mock-error' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="alert"><h1>项目暂时无法显示</h1><p>当前无法核实项目信息，请稍后重试。</p><Button href={root(c)} secondary>返回首页</Button></div></main>;
+  if (scenario === 'mock-loading' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="status"><h1>正在加载项目</h1><p>正在获取当前渠道的公开项目信息。</p><Button href={url(c)} secondary>返回首页</Button></div></main>;
+  else if (scenario === 'mock-error' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="alert"><h1>项目暂时无法显示</h1><p>当前无法核实项目信息，请稍后重试。</p><Button href={url(c)} secondary>返回首页</Button></div></main>;
   else if (tail === '/') content = <Home c={c} />;
   else if (tail === '/opportunities') content = <List c={c} />;
   else if (detailMatch) { const o = visible.find(item => item.id === detailMatch[1]); content = o ? <Detail c={c} o={o} /> : <NotFound c={c} />; }
@@ -279,3 +284,4 @@ if (jointTestEnabled(localStorage, location.hostname)) {
   });
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
+if(savedSiteMode)window.addEventListener('storage',event=>{if(event.key===(issuerPublicScope(window.location.search)?.prefix||'')+ISSUER_SITES_KEY)location.reload();});

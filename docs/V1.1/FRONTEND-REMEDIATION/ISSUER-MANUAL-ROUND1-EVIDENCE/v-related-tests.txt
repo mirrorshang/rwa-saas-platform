@@ -1,0 +1,32 @@
+✔ V/M route and scope (1.5005ms)
+✔ asset categories and investor rights remain separate filters (0.4092ms)
+✔ all six asset templates map to the approved public groups (0.1223ms)
+✔ subcategory and sorting operate only on the already visible catalog (8.8545ms)
+✔ rights show their own period or distribution basis (0.3315ms)
+✔ rights-specific facts and action states (0.435ms)
+✔ quantity and precise U cents (0.2377ms)
+✔ M company profile requires a currently public listing (1.2116ms)
+✔ draft fields are isolated by channel, issuer and offering (0.3118ms)
+✔ direct Step 4 preview never infers prior business completion (0.3308ms)
+✔ Mock file list acknowledgement is optional preview state, never legal signing (0.1367ms)
+✔ site routing requires the exact saved tenant and never substitutes a default issuer (1.5107ms)
+✔ direct equity disclosure preserves shares and transaction while hiding seller identity (2.9587ms)
+✔ 债权合同利率与发行方预期回报分列，缺失最低认购额不推断 (0.4446ms)
+✔ V 读取 Issuer 版本数据，M 未获独立上架不显示且认购保持关闭 (0.3038ms)
+✔ 原币种披露及 SPV 多角色在 V/M 保真，缺失净租金仍显示未提供 (0.44ms)
+✔ 法律主体必须与无 SPV 发行企业或双角色 SPV 一致 (0.5491ms)
+✔ 未知 schema、重复 ID、损坏价格及文件版本一律拒绝 (0.3297ms)
+✔ M 的单独许可仍不能把 Sandbox 项目变成可认购 (0.14ms)
+✔ 本地 Listing 各状态只在已批准且上架成功时放行 M，V 保持独立 (0.4059ms)
+✔ 同一 Offering 编号在不同发行企业隔离，M 许可不能跨企业复用 (0.2485ms)
+✔ 有依据的正、零、负预期年化与未提供严格区分 (0.5824ms)
+✔ 结构化期限和周期优先于旧中文标签，旧数据继续兼容 (0.5218ms)
+✔ 权益说明预览仅使用已公开版本字段并明确无签署效力 (0.3012ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.836

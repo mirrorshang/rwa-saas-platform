@@ -1,0 +1,6 @@
+{
+  "name": "project-fulfillment",
+  "detail": "两项待上报、12项未来计划与一项已完成分开展示；未来计划不提前确认债务",
+  "url": "http://127.0.0.1:5200/revenue?tab=%E9%A1%B9%E7%9B%AE%E8%BF%90%E8%90%A5&offering=PFO-MONTH&section=fulfillment&closureDemo=normal",
+  "at": "2026-12-14T06:19:43.113Z"
+}

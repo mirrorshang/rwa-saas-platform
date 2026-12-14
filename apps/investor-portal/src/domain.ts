@@ -1,5 +1,6 @@
 export type Channel = { kind: 'm' } | { kind: 'v'; issuerSlug: string };
 export type Offering = {
+  siteImages?:string[];
   id: string; issuerId: string; issuerSlug: string; issuerName: string; title: string;
   category: string; place: string; right: string; status: string; priceCents: number;
   minimumCents: number | null; maxUnits: number; listing: 'active' | 'pending';
@@ -16,7 +17,7 @@ export type Offering = {
   sourceSchemaVersion?: string;
   investmentSchedule?: { startDate?: string; maturityDate?: string; termArrangement?: string; paymentFrequency?: string; distributionFrequency?: string; repayment?: string; exitArrangement?: string };
 };
-export const priceU = (cents: number | null) => cents === null ? '未提供' : (cents / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' U';
+export const priceU = (cents: number | null) => cents === null ? '未提供' : (cents / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USDT';
 export const publicRef = (id: string) => {
   let hash = 0x811c9dc5;
   for (const char of id) { hash ^= char.charCodeAt(0); hash = Math.imul(hash, 0x01000193) >>> 0; }

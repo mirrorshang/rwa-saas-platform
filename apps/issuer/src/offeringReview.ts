@@ -1,9 +1,10 @@
 import type {AppState,Offering} from './data.ts';
-export type CorrectionTarget='company'|'asset'|'rights'|'wallet'|'return'|'settings'|'disclosure'|'capital'|'related-offerings';
+export type CorrectionTarget='portal'|'company'|'asset'|'rights'|'wallet'|'return'|'settings'|'disclosure'|'capital'|'related-offerings';
 /** Presentation guidance only. The original issuance guards remain authoritative. */
 export function offeringConditionActions(key:number,reasons:string[]):{target:CorrectionTarget;label:string}[]{
  const actions=new Map<CorrectionTarget,string>();
  for(const reason of reasons){
+   if(reason.includes('投资者门户标识未配置')){actions.set('portal','配置投资者门户');continue;}
    if(key===4&&/股本.*(?:变化|版本|核对)/.test(reason))actions.set('capital','核对股本及引用版本');
    if(key===4&&/已有活动.*股权发行|已有.*(?:进行中|活动).*发行/.test(reason))actions.set('related-offerings','查看关联发行');
    if(key===4&&/股本.*(?:变化|版本|核对)|已有活动.*股权发行/.test(reason))continue;

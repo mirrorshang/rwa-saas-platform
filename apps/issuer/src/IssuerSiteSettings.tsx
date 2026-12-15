@@ -4,10 +4,10 @@ import type {AppState} from './data';
 import {readRasterImage} from './imageUpload';
 import {issuerSiteIssue,issuerSiteUrl,saveIssuerSite} from './issuerSite';
 
-export function IssuerSiteSettings({state,setState,toast}:{state:AppState;setState:React.Dispatch<React.SetStateAction<AppState>>;toast:(text:string)=>void}){
- const savedForm={...state.portal,logo:state.portal.logo.startsWith('data:image/')?state.portal.logo:''};
+export function IssuerSiteSettings({state,setState,toast,onSaved}:{onSaved?:()=>void;state:AppState;setState:React.Dispatch<React.SetStateAction<AppState>>;toast:(text:string)=>void}){
+ const savedForm={name:state.portal.name,slug:state.portal.slug,logo:state.portal.logo.startsWith('data:image/')?state.portal.logo:''};
  const [form,setForm]=useState(savedForm),[opening,setOpening]=useState(false);
- const dirty=JSON.stringify(form)!==JSON.stringify(savedForm);
+ const dirty=form.name!==savedForm.name||form.slug!==savedForm.slug||form.logo!==savedForm.logo;
  const issue=issuerSiteIssue(state,form,specialistStorage(localStorage));
  const savedIssue=issuerSiteIssue(state,state.portal,specialistStorage(localStorage));
  const savedUrl=state.portal.saved&&!savedIssue?new URL(specialistRoute(issuerSiteUrl(window.location.origin,state.portal.slug)),window.location.origin).href:'';
@@ -16,7 +16,8 @@ export function IssuerSiteSettings({state,setState,toast}:{state:AppState;setSta
    const result=saveIssuerSite(state,form,specialistStorage(localStorage));
    if(result.error)return toast(result.error);
    setState(current=>({...current,portal:result.state.portal}));
-   toast('网站配置已保存；正式域名开通仍由工程师处理');
+   toast(onSaved?'网站配置已保存，已返回原发行方案':'网站配置已保存；正式域名开通仍由工程师处理');
+   onSaved?.();
  };
  const open=async()=>{
    if(!savedUrl||dirty)return toast('请先保存当前配置，再打开投资者网站');

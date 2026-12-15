@@ -59,6 +59,25 @@ export function createRentReport(state: AppState, input: {
   return yesChange({ ...state, rentReports: [...state.rentReports, report] });
 }
 
+/** Only unconfirmed, unshared property reports can be corrected in place. */
+export function revisePendingRentReport(state:AppState, original:RentReport, input:Parameters<typeof createRentReport>[1]):MockResult {
+  const report=state.rentReports.find(r=>r.id===original.id);
+  if (!report || report.status!=='待确认' || report.amountBasis!=='property-net-v1' ||
+      JSON.stringify(report)!==JSON.stringify(original) || report.noPayable ||
+      state.distributions.some(b=>b.reportId===report.id))
+    return noChange(state,'收益记录已变化，请重新核对');
+  if (report.sourceReportId!==report.id || state.rentReports.some(r=>r.id!==report.id && r.sourceReportId===report.id))
+    return noChange(state,'同一收益已被多个期次引用，请核对原始来源');
+  if (input.offeringId!==report.offeringId || input.period!==report.period || input.recordDate!==report.recordDate ||
+      input.periodFrom!==report.periodFrom || input.periodTo!==report.periodTo || input.sourceReportId)
+    return noChange(state,'不能更改原期次、收益期间或登记日');
+  const checked=createRentReport({...state,rentReports:state.rentReports.filter(r=>r.id!==report.id)},input);
+  if (!checked.changed) return noChange(state,checked.error);
+  const revised=checked.state.rentReports.at(-1)!;
+  return yesChange({...state,rentReports:state.rentReports.map(r=>r.id===report.id
+    ? {...revised,id:r.id,sourceReportId:r.id,createdAt:r.createdAt} : r)});
+}
+
 export function scanRentReportProof(state: AppState, reportId: string): MockResult {
   const report = state.rentReports.find(row => row.id === reportId);
   if (!report) return noChange(state, "租金上报不存在");

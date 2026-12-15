@@ -142,6 +142,15 @@
 .token-contract-table th:nth-child(6) {
   width: 13%;
 }
+.token-module .token-transaction-table {
+  min-width: 930px;
+}
+.token-module .token-transaction-table .token-number,
+.token-module .token-transaction-table .token-number small {
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 .token-transaction-table th:first-child {
   width: 16%;
 }
@@ -620,22 +629,22 @@
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
 .token-transaction-table th:nth-child(2) {
-  width: 17%;
+  width: 15%;
 }
 .token-transaction-table th:nth-child(3) {
-  width: 14%;
+  width: 12%;
 }
 .token-transaction-table th:nth-child(4) {
   width: 8%;
 }
 .token-transaction-table th:nth-child(5) {
-  width: 11%;
+  width: 13%;
 }
 .token-transaction-table th:nth-child(6) {
   width: 16%;
 }
 .token-transaction-table th:nth-child(7) {
-  width: 8%;
+  width: 10%;
 }
 .token-module .pi-ref > span {
   max-width: 100%;

@@ -115,6 +115,8 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     await setField("企业专属 URL 前缀", "galaxy-assets");
     await clickButton("保存配置");
     assert.equal(readState().portal.slug, "galaxy-assets");
+    assert.equal(findButton("打开投资者网站").disabled,false);
+    assert.equal(findButton("复制网站地址").disabled,false);
     await clickButton("资产与发行");
     await clickButton("创建资产");
     assert.match(document.body.textContent, /创建资产/);
@@ -129,7 +131,7 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     assert.equal(saved.assets[0].details.agreedPriceAmount, "100000");
     assert.equal(saved.assets[0].details.agreedPriceCurrency, "USDT");
     assert.equal(saved.assets[0].details.appraisalAmount, "95000");
-    await click(document.querySelector("table tbody tr"));
+    assert.equal(window.location.pathname, '/assets/'+saved.assets[0].id);
     assert.ok([...document.querySelectorAll('.drawer-section > h3')].some(item => item.textContent === '房产信息'));
     assert.equal([...document.querySelectorAll('.drawer-section > h3')].some(item => item.textContent === '投资者公开字段预览'), false, '住宅详情不应重复展示公开字段表');
     await clickButton("完成资料检查");
@@ -153,6 +155,7 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     await setField("Token 最大份数", "25000");
     await confirmMappingAndSpv();
     await clickButton("保存权益草稿");
+    assert.equal(window.location.pathname, '/instruments/'+readState().instruments[0].id);
     await clickButton("权益结构");
     await click(document.querySelector("table tbody tr"));
     await clickButton("完成权益检查");
@@ -179,6 +182,7 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     assert.equal(draft.projects.length, 1);
     assert.equal(draft.offerings[0].tokens * draft.offerings[0].price, 250000);
     assert.equal(draft.offerings[0].confirmed, false);
+    assert.equal(window.location.pathname, '/offerings/'+draft.offerings[0].id);
     await clickButton("发行管理");
     assert.equal([...document.querySelectorAll('button')].some(item => normalized(item.textContent) === '查看发行准备资料'), false, '列表不能直接打开任意发行的准备资料');
     await click(document.querySelector("table tbody tr"));
@@ -211,6 +215,8 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     assert.equal(debtAssetDraft.assets.length, 2);
     assert.equal(debtAssetDraft.assets.find((asset) => asset.category === "债权与应收款")?.value, 400000);
     await scanFiles(debtAssetDraft.assets.find((asset) => asset.category === "债权与应收款").files);
+    assert.equal(window.location.pathname, '/assets/'+debtAssetDraft.assets.find(a=>a.category==='债权与应收款').id);
+    await clickButton("资产管理");
     const debtAssetRow = [...document.querySelectorAll("table tbody tr")].find((row) => row.textContent.includes("华北物流"));
     assert.ok(debtAssetRow);
     await click(debtAssetRow);

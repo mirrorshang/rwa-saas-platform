@@ -1,12 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {acceptanceSandbox} from './acceptanceSandbox.ts';
 import {finalFulfillmentScenarios} from './finalFulfillmentScenarios.ts';
 import {fulfillmentTasks,prepareFulfillment} from './projectFulfillment.ts';
-import {createRentReport,confirmRentReport,createRentBatch,recordClaimRequest,fundClaimBatch,openClaimBatch,supplementClaimFunding} from './issuerModule04.ts';
+import {revisePendingRentReport,createRentReport,confirmRentReport,createRentBatch,recordClaimRequest,fundClaimBatch,openClaimBatch,supplementClaimFunding} from './issuerModule04.ts';
 import {createHolderSnapshot} from './issuerModule03.ts';
 import {batchOperationView} from './distributionOperations.ts';
 import {contractPlan} from './fulfillmentTerms.ts';
 const at='2026-12-14T03:00:00Z';
+test('到期且无登记权益的计划计入历史，不产生待办或支付',()=>{
+ const s=prepareFulfillment(acceptanceSandbox());
+ const tasks=fulfillmentTasks(s);
+ const old=tasks.find(t=>t.offeringId==='SBO-DEBT-A'&&t.dueDate==='2026-11-01');
+ assert.equal(old.future,false);
+ assert.equal(old.needsAction,false);
+ assert.equal(old.complete,true);
+ assert.equal(old.amount,0);
+ assert.ok(tasks.filter(t=>t.future).every(t=>t.dueDate>s.sandboxClock));
+ assert.ok(tasks.some(t=>t.offeringId==='SBO-DEBT-A'&&t.dueDate==='2026-12-01'&&t.overdue));
+});
+
 test('正常演示：四周期、零订单、零收益、部分领取及跨期同源自洽；准备与刷新幂等',()=>{
  const s=finalFulfillmentScenarios(),raw=JSON.stringify(s),tasks=fulfillmentTasks(s),again=fulfillmentTasks(s);
  assert.equal(JSON.stringify(s),raw);assert.deepEqual(tasks,again);assert.equal(prepareFulfillment(s),s);
@@ -18,6 +31,24 @@ test('正常演示：四周期、零订单、零收益、部分领取及跨期�
  const shared=s.rentReports.filter(r=>['PFO-MONTH','PFO-MONTH-B'].includes(r.offeringId)&&r.period==='2026-09');
  assert.equal(shared.length,2);assert.equal(shared[0].sourceReportId,shared[1].sourceReportId);assert.equal(s.distributions.filter(b=>shared.some(r=>r.id===b.reportId)).reduce((n,b)=>n+b.gross,0),125);
 });
+test('更正仅限原待确认来源，拒绝覆盖已确认、过期版本及共享收益',()=>{
+ const s=finalFulfillmentScenarios();
+ const input={offeringId:'PFO-MONTH-B',period:'2026-11',periodFrom:'2026-11-01',periodTo:'2026-11-30',recordDate:'2026-11-30',sourceAmount:800,deductionsU:200,proofFile:s.mockEvidenceFiles.find(f=>f.id==='PF-RENT-PROOF'),at};
+ const saved=createRentReport(s,input).state,original=saved.rentReports.at(-1);
+ const revised=revisePendingRentReport(saved,original,{...input,sourceAmount:900}).state;
+ const report=revised.rentReports.at(-1);
+ assert.equal(revised.rentReports.length,saved.rentReports.length);
+ assert.equal(report.id,original.id);
+ assert.equal(report.netU,700);
+ assert.equal(report.status,'待确认');
+ assert.equal(revisePendingRentReport(revised,original,input).changed,false);
+ const shared=createRentReport(saved,{...input,offeringId:'PFO-MONTH',sourceReportId:original.id});
+ assert.ok(shared.changed,shared.error);
+ assert.equal(revisePendingRentReport(shared.state,original,input).changed,false);
+ const confirmed=confirmRentReport(revised,report.id,at).state;
+ assert.equal(revisePendingRentReport(confirmed,report,input).changed,false);
+});
+
 test('半年实际收入按合同期间分配；重叠月份、负收益及重复批次被拒绝',()=>{
  let s=finalFulfillmentScenarios();const input={offeringId:'PFO-HALF',period:'2026-06-01～2026-11-30',periodFrom:'2026-06-01',periodTo:'2026-11-30',recordDate:'2026-11-30',sourceAmount:2000,deductionsU:0,proofFile:s.mockEvidenceFiles.find(f=>f.id==='PF-RENT-PROOF'),at};
  let r=createRentReport(s,input);assert.equal(r.changed,true,r.error);s=r.state;const report=s.rentReports.at(-1);s=confirmRentReport(s,report.id,at).state;s=createHolderSnapshot(s,input.offeringId,input.recordDate,at).state;r=createRentBatch(s,report.id,at);assert.equal(r.changed,true,r.error);assert.equal(r.state.distributions.at(-1).gross,100);

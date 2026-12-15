@@ -1,3 +1,4 @@
+import { tokenTransactions } from './tokenManagementQuery.ts';
 import type { AppState, Order, Offering } from './data.ts';
 import { canonicalFundPayments, escrowKey } from './fundsSummary.ts';
 import { receiptView, refundView } from './fundsView.ts';
@@ -5,8 +6,32 @@ export type StepState='complete'|'processing'|'not-started'|'exception'|'unknown
 const labels=['认购','付款','托管','配售','登记','Token交付','企业到账'];
 export function isPublished(state:AppState,o:Offering){return o.publicationStatus==='Sandbox 已发布'||state.publications.some(p=>p.offeringId===o.id);}
 export function publicationResult(state:AppState,o:Offering){if(isPublished(state,o))return '已发布';const task=state.issuanceTasks.find(t=>t.offeringId===o.id);return task?.status==='Unknown'?'结果待核实':task?.status==='失败'?'发行任务失败':o.withdrawnAt?'发布前已撤回':o.confirmed?'待发布 / 发行处理中':'草稿';}
+/** Project the same Mint evidence as the transaction screen. Never overwrite the ledger or registration. */
+export function deliveryIssues(state:AppState) {
+ const verified = new Set<string>();
+ const reasons = new Map<string,string>();
+ for (const tx of tokenTransactions(state)) {
+  for (const event of tx.events) {
+   if (event.kind !== 'Token Mint') continue;
+   for (const ref of event.sourceId.split('|')) {
+    if (event.verified && tx.status === '已确认' && tx.tokenAmount !== undefined) verified.add(ref);
+    else reasons.set(ref, event.reason || tx.issues[0] || '请核对原交付交易');
+   }
+  }
+ }
+ const issues = new Map<string,string>();
+ for (const p of canonicalFundPayments(state)) {
+  if (!p.fundsEvidence?.deliveryFinal) continue;
+  if (reasons.has(p.id) || !verified.has(p.id)) {
+   issues.set(p.orderId, 'Token 交付待核实 · ' + (reasons.get(p.id) || '缺少有效 Mint 证据'));
+  }
+ }
+ return issues;
+}
+
 /** Read-only UI projection. Existing financial and registration rules remain authoritative. */
-export function orderProgress(state:AppState,order:Order){
+export function orderProgress(state:AppState,order:Order,issues:ReadonlyMap<string,string>=deliveryIssues(state)){
+ const deliveryIssue=issues.get(order.id);
  const payments=canonicalFundPayments(state),s={...state,payments},sources=payments.filter(p=>p.orderId===order.id);
  const sourceViews=sources.map(p=>receiptView(s,p));
  const payment=sources[sourceViews.findIndex(v=>v.receivedAmountMinor>0)]||sources[sourceViews.findIndex(v=>v.escrowStatus==='已托管（最终确认）')]||sources[0],rawView=payment?receiptView(s,payment):undefined,e=rawView?.evidence,a=rawView?.allocation,h=rawView?.holder;
@@ -25,7 +50,7 @@ export function orderProgress(state:AppState,order:Order){
  const badPayment=!!payment&&['失败','Unknown','金额不符','回滚','已回滚'].includes(payment.status);
  const deliverySubmitted=!!e?.deliveryIntentId;
  const registered=!!h?.effectiveAt&&(h.registration==='登记有效'||received);
- const invalid=issue||sources.some(p=>p.status==='Unknown'||p.refundEvidence?.status==='unknown')||badPayment||legacyUnknown||!!(deliverySubmitted&&!received)||!!(e?.escrowFinal&&!escrow)||!!(difference!==undefined&&difference<0)||!!payment?.refundEvidence&&['unknown','failed'].includes(payment.refundEvidence.status)||!!payment?.refundEvidence&&payment.refundEvidence.status==='refunded'&&!refunded;
+ const invalid=!!deliveryIssue||issue||sources.some(p=>p.status==='Unknown'||p.refundEvidence?.status==='unknown')||badPayment||legacyUnknown||!!(deliverySubmitted&&!received)||!!(e?.escrowFinal&&!escrow)||!!(difference!==undefined&&difference<0)||!!payment?.refundEvidence&&['unknown','failed'].includes(payment.refundEvidence.status)||!!payment?.refundEvidence&&payment.refundEvidence.status==='refunded'&&!refunded;
  const fullyRefunded=escrow&&refunded===escrowMinor&&!allocated;
  let status=waiting?'待付款':fullyRefunded?'已退款':invalid?'结果待核实':received?(difference!==undefined&&difference>0&&refunded!==difference?'已交付 · 差额待退款':'已完成'):!escrow?'付款确认中':!allocated?'待配售':!registered?'待登记':deliverySubmitted?'交付处理中':'待交付';
  if(badPayment&&payment?.status!=='Unknown')status='付款异常';
@@ -33,13 +58,25 @@ export function orderProgress(state:AppState,order:Order){
  const category=status==='已完成'?'已完成':status==='待付款'?'待付款':['已退款','已取消'].includes(status)?'已取消/已退款':invalid||status==='结果待核实'?'异常':'处理中';
  const states:StepState[]=['complete',waiting?'not-started':escrow?'complete':badPayment?'exception':payment?'processing':'unknown',escrow?'complete':waiting?'not-started':e?'processing':payment?'unknown':'not-started',allocated?'complete':escrow?'processing':'not-started',registered?'complete':allocated?'processing':'not-started',received?'complete':deliverySubmitted?'unknown':registered?'processing':'not-started',received?'complete':deliverySubmitted?'unknown':'not-started'];
  if(issue)states[2]='exception';
- return {order,payment,payments:sources,escrowMinor:issue?undefined:escrowMinor,view,steps:labels.map((label,i)=>({label,state:states[i]})),status,category,complete:status==='已完成',reason:issue?'资金来源冲突':invalid?(payment?.refundEvidence?.failureReason||'请核对原付款或交付证据'):'',refund:{visible:hasRefund||legacyUnknown,label:refundLabel,differenceMinor:difference,refundedMinor:refunded},receiptLabel:received?(view!.receivedAmountMinor/1e6).toLocaleString('zh-CN')+' USDT':waiting||status==='已取消'||escrow&&!deliverySubmitted?'—':'待核实'};
+ if(deliveryIssue)states[5]='unknown';
+ return {order,deliveryIssue,payment,payments:sources,escrowMinor:issue?undefined:escrowMinor,view,steps:labels.map((label,i)=>({label,state:states[i]})),status,category,complete:status==='已完成',reason:issue?'资金来源冲突':deliveryIssue?deliveryIssue:invalid?(payment?.refundEvidence?.failureReason||'请核对原付款或交付证据'):'',refund:{visible:hasRefund||legacyUnknown,label:refundLabel,differenceMinor:difference,refundedMinor:refunded},receiptLabel:received?(view!.receivedAmountMinor/1e6).toLocaleString('zh-CN')+' USDT':waiting||status==='已取消'||escrow&&!deliverySubmitted?'—':'待核实'};
 }
-export function completedOrderRows(state:AppState,orders:Order[]){return orders.flatMap(o=>{const v=orderProgress(state,o);return v.complete?[[o.id,o.investorId,o.offeringId,o.requested,v.view!.allocation!.quantity,o.amount,v.escrowMinor!/1e6,v.view!.receivedAmountMinor/1e6,v.refund.refundedMinor/1e6,v.status]]:[];});}
+export function deliveredTokens(state:AppState,offeringId:string,issues:ReadonlyMap<string,string>) {
+ let total=0;
+ for(const o of state.orders) {
+  if(o.offeringId!==offeringId) continue;
+  if(issues.has(o.id)) return undefined;
+  const v=orderProgress(state,o,issues);
+  if(v.steps[5].state==='complete') total+=v.view!.allocation!.quantity;
+ }
+ return total;
+}
+export function completedOrderRows(state:AppState,orders:Order[]){const issues=deliveryIssues(state);return orders.flatMap(o=>{const v=orderProgress(state,o,issues);return v.complete?[[o.id,o.investorId,o.offeringId,o.requested,v.view!.allocation!.quantity,o.amount,v.escrowMinor!/1e6,v.view!.receivedAmountMinor/1e6,v.refund.refundedMinor/1e6,v.status]]:[];});}
 export function financeRows(state:AppState){
  const s={...state,payments:canonicalFundPayments(state)};
+ const issues=deliveryIssues(state);
  return s.payments.map(payment=>{
-  const rawView=receiptView(s,payment),order=s.orders.find(o=>o.id===payment.orderId),progress=order?orderProgress(s,order):undefined,rawRefund=refundView(payment);
+  const rawView=receiptView(s,payment),order=s.orders.find(o=>o.id===payment.orderId),progress=order?orderProgress(s,order,issues):undefined,rawRefund=refundView(payment);
   const conflict=s.payments.some(q=>q!==payment&&escrowKey(q)===escrowKey(payment));
   const refund=conflict?{...rawRefund,refundedAmountMinor:0,status:'退款结果待核实'}:rawRefund;
   const view=conflict?{...rawView,receivedAmountMinor:0,receiptStatus:'待核实',escrowStatus:'待核实'}:rawView;

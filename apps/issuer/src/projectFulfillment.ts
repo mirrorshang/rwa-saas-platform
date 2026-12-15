@@ -51,7 +51,11 @@ export function fulfillmentTasks(state:AppState):FulfillmentTask[]{
    else if(!t.complete&&!future){
     if(r.recordDate>clock){t.status='即将到期';t.action='查看处理日期';t.needsAction=false;}
     else{const e=eligibility(state,o.id,r.recordDate);if(e.issue){t.issue=e.issue;t.status='异常 / 待核实';t.action='核对历史依据';}
-     else if(!e.rights){t.needsAction=false;t.future=true;t.status='暂无有效权益';t.action='查看计划';t.overdue=false;}
+     else if(!e.rights){
+       t.needsAction=false;t.future=days>0;t.complete=!t.future;
+       t.status='暂无有效权益';t.action=t.future?'查看计划':'查看核算依据';
+       if(t.complete)t.amount=0;
+      }
      else{t.overdue=r.dueDate<clock;t.needsAction=true;if(r.kind==='principal')t.amount=debtPrincipalView(state,o.id).outstanding;}
     }
    }

@@ -12,7 +12,7 @@ import {prepareFulfillment,fulfillmentTasks} from './projectFulfillment';
 import {OrderList,OrderDetail} from './IssuerOrderViews';
 import {FundsRecords,PaymentDetail} from './IssuerFundsViews';
 import {DistributionRecords,BatchPaymentSummary} from './IssuerDistributionRecords';
-import {isPublished,publicationResult} from './projectCentered';
+import {deliveryIssues,isPublished,publicationResult} from './projectCentered';
 import './projectCentered.css';
 import { TokenManagement } from "./TokenManagement";
 import { IssuerReports } from "./IssuerReports";
@@ -20,7 +20,7 @@ import { recordBusinessChanges, operationLogRows } from "./businessAudit";
 import { TokenOperationDetail, TokenContractDetail, TokenTransactionDetail } from "./TokenEvidenceViews";
 import { resolveTokenTransaction } from "./tokenManagementQuery";
 import { LifecycleCards, LifecycleDetail, MaturitySummary, DistributionBasis } from "./IssuerLifecycleViews";
-import { RentReportForm, RentBatchForm } from "./RentForms";
+import { RentReportForm, RentReportReview, RentBatchForm } from "./RentForms";
 import { fixedInstrument, rightsUnit } from "./postInvestmentPresentation";
 import { debtItems } from "./debtEntitlements.ts";
 import { internalControlAllowed } from './testHost';
@@ -677,7 +677,7 @@ function App() {
       setDrawer(null);
       return;
     }
-    if(['rent-report-create','rent-batch-create','debt-interest-create','debt-principal-create','equity-dividend-create','equity-announcement-create','distribution-create'].includes(surface.type)&&(state.plan!=='Standard'||state.kybStatus!=='已通过')){setToast('需企业认证通过并使用 Standard 套餐后办理履约事项');return;}
+    if(['rent-report-create','rent-report-review','rent-batch-create','debt-interest-create','debt-principal-create','equity-dividend-create','equity-announcement-create','distribution-create'].includes(surface.type)&&(state.plan!=='Standard'||state.kybStatus!=='已通过')){setToast('需企业认证通过并使用 Standard 套餐后办理履约事项');return;}
     if(surface.type==='offering-list'){const q=new URLSearchParams();q.set('tab','发行管理');q.set(surface.focus==='instrument'?'instrument':'asset',surface.id||'');setModule('assets');setTab('发行管理');setWorkspace(null);setDrawer(null);window.history.replaceState({...window.history.state,scroll:window.scrollY},'',window.location.href);window.history.pushState({rwaReturn:window.location.pathname+window.location.search},'',specialistRoute('/assets?'+q));return;}
     if(surface.type==='token-transactions'){const q=new URLSearchParams(surface.focus||'');q.set('tab','交易记录');setModule('token');setTab('交易记录');setWorkspace(null);setDrawer(null);window.history.pushState({},'',specialistRoute('/token?'+q));return;}
     const owner=surfaceOwner(surface.type);if(owner){setModule(owner[0]);setTab(owner[1]);}
@@ -695,6 +695,14 @@ function App() {
       setWorkspace(surface);
       setDrawer(null);
       const url = detailRoute(surface);
+      // Replace a submitted form so Back cannot reopen a stale create screen.
+      if (url && workspace && formRoute(workspace) && surface.type.endsWith('-detail')) {
+        const target=specialistRoute(url);
+        if(window.history.state?.rwaReturn===target) window.history.back();
+        else window.history.replaceState({...window.history.state,scroll:0},'',target);
+        window.requestAnimationFrame?.(()=>window.scrollTo(0,0));
+        return;
+      }
       if(url)window.history.replaceState({...window.history.state,tokenListScroll:window.scrollY,scroll:window.scrollY},'',window.location.href);
       if (url) {window.history.pushState({rwaReturn:window.location.pathname+window.location.search,scroll:0}, "", specialistRoute(url));window.requestAnimationFrame?.(()=>window.scrollTo(0,0));}
     } else {
@@ -1012,6 +1020,13 @@ function WorkspaceRouter({
   const meta = titles[workspace.type];
   const missingFormObject=workspace.type==='asset-edit'&&!state.assets.some(a=>a.id===workspace.id)||workspace.type==='offering-edit'&&!state.offerings.some(o=>o.id===workspace.id)||workspace.type==='instrument-create'&&!!workspace.id&&!state.assets.some(a=>a.id===workspace.id)&&!state.instruments.some(i=>i.id===workspace.id)||workspace.type==='offering-create'&&!!workspace.id&&!state.assets.some(a=>a.id===workspace.id);
 
+  // A replayed state updater must not consume two browser history entries.
+  const handledSave=useRef<Drawer>(null);
+  const saved=(type:string,id:string)=>{
+    if(handledSave.current===workspace)return;
+    handledSave.current=workspace;
+    openSurface(workspace.returnOfferingId ? {type:'offering-detail',id:workspace.returnOfferingId} : {type,id});
+  };
   const returnFromCorrection=()=>workspace.returnOfferingId?openSurface({type:'offering-detail',id:workspace.returnOfferingId}):close();
   useEffect(()=>{
     if(!workspace.focus)return;
@@ -1060,10 +1075,11 @@ function WorkspaceRouter({
       </div>
       <div className="workspace-form">
         {workspace.type === "asset-create" && (
-          <CreateAsset state={state} setState={setState} close={close} toast={toast} />
+          <CreateAsset state={state} setState={setState} close={close} onSaved={saved} toast={toast} />
         )}
         {workspace.type === "asset-edit" && (
           <CreateAsset
+            onSaved={saved}
             state={state}
             setState={setState}
             close={returnFromCorrection}
@@ -1072,13 +1088,14 @@ function WorkspaceRouter({
           />
         )}
         {workspace.type === "instrument-create" && (
-          <CreateInstrument state={state} setState={setState} close={returnFromCorrection} toast={toast} preferredAssetId={workspace.id} existing={state.instruments.find(item => item.id === workspace.id)} newVersion={workspace.newVersion} />
+          <CreateInstrument onSaved={saved} state={state} setState={setState} close={returnFromCorrection} toast={toast} preferredAssetId={workspace.id} existing={state.instruments.find(item => item.id === workspace.id)} newVersion={workspace.newVersion} />
         )}
         {workspace.type === "offering-create" && (
-          <CreateOffering state={state} setState={setState} close={close} toast={toast} preferredAssetId={workspace.id} />
+          <CreateOffering onSaved={saved} state={state} setState={setState} close={close} toast={toast} preferredAssetId={workspace.id} />
         )}
         {workspace.type === "offering-edit" && (
           <CreateOffering
+            onSaved={saved}
             state={state}
             setState={setState}
             close={returnFromCorrection}
@@ -1559,8 +1576,14 @@ function AssetsPage({
   );
 }
 
-function PortalPage({state,setState,toast}: {state:AppState;setState:React.Dispatch<React.SetStateAction<AppState>>;setDrawer:(drawer:Drawer)=>void;toast:(text:string)=>void}) {
-  return <IssuerSiteSettings state={state} setState={setState} toast={toast}/>;
+function PortalPage({state,setState,toast,setDrawer}: {state:AppState;setState:React.Dispatch<React.SetStateAction<AppState>>;setDrawer:(drawer:Drawer)=>void;toast:(text:string)=>void}) {
+  const id=new URLSearchParams(window.location.search).get('returnOffering');
+  const original=state.offerings.find(o=>o.id===id);
+  const resume=original?()=>{
+    if(window.history.state?.returnOffering===original.id)window.history.back();
+    else setDrawer({type:'offering-detail',id:original.id});
+  }:undefined;
+  return <IssuerSiteSettings state={state} setState={setState} toast={toast} onSaved={resume}/>;
 }
 
 function InvestorsPage({
@@ -3375,6 +3398,7 @@ function DrawerPanel({
     "distribution-detail": "分配批次详情",
     "distribution-create": "创建分配批次",
     "rent-report-create": "上报住宅净租金",
+    "rent-report-review": "核对收益来源",
     "rent-batch-create": "创建住宅租金分配批次",
     "equity-dividend-create": "创建普通股股息分配",
     "equity-capital-update": "更新股本信息",
@@ -3397,6 +3421,14 @@ function DrawerPanel({
   const draftConditions = off && !isPublished(state,off) && drawer.type === "offering-detail" ? checkDraftOfferingConditions(state, off.id, new Date().toISOString()) : null;
   const correctCondition=(key:number,target?:CorrectionTarget)=>{
     if(!off)return;
+    if(target==='portal'){
+      go('portal');
+      const url=new URL(window.location.href);
+      url.searchParams.set('returnOffering',off.id);
+      window.history.replaceState({returnOffering:off.id},'',url);
+      window.requestAnimationFrame?.(()=>window.scrollTo(0,0));
+      return;
+    }
     if(target==='capital'){setDrawer({type:'asset-detail',id:off.assetId,returnOfferingId:off.id});return;}
     if(target==='related-offerings'){go('assets','发行管理');const url=new URL(window.location.href);url.searchParams.set('instrument',off.instrumentId);window.history.replaceState({},'',url);return;}
     if(key===1){go('company','企业资料与 KYB');return;}
@@ -3449,6 +3481,7 @@ function DrawerPanel({
   const investor = state.investors.find((x) => x.id === drawer.id);
   const order = state.orders.find((x) => x.id === drawer.id);
   const holder = state.holders.find((x) => x.id === drawer.id);
+  const holderIssue = holder?.orderId ? deliveryIssues(state).get(holder.orderId) : undefined;
   const payment = state.payments.find((x) => x.id === drawer.id);
   const orderPayment = order && state.payments.find(row => row.orderId === order.id);
   const orderFunds = orderPayment && receiptView(state, orderPayment);
@@ -3774,6 +3807,7 @@ function DrawerPanel({
           {drawer.type === "distribution-create" && (
             <CreateDebtBatch state={state} setState={setState} close={close} toast={toast} kind="interest" />
           )}
+          {drawer.type === "rent-report-review" && <RentReportReview key={drawer.id} state={state} setState={setState} close={close} toast={toast} preferredReportId={drawer.id} />}
           {drawer.type === "rent-report-create" && <CreateRentReport state={state} setState={setState} close={close} toast={toast} preferredOfferingId={drawer.id} preferredTaskKey={drawer.eventId} onCreated={id=>setDrawer({type:"lifecycle-detail",id,focus:"fulfillment"})} />}
           {drawer.type === "rent-batch-create" && <CreateRentBatch state={state} setState={setState} close={close} toast={toast} preferredReportId={drawer.id} onCreated={id=>setDrawer({type:"distribution-detail",id})} />}
           {drawer.type === "equity-dividend-create" && <CreateEquityDividend state={state} setState={setState} close={close} toast={toast} preferredAssetId={drawer.id} onCreated={id=>setDrawer({type:"distribution-detail",id})} />}
@@ -4229,7 +4263,7 @@ function DrawerPanel({
               <DetailHero
                 title={holder.id}
                 id={state.investors.find((i) => i.id === holder.investorId)?.name || ""}
-                status={holder.reconciliation}
+                status={holderIssue ? '交付待核实' : holder.reconciliation}
               />
               <div className="compare">
                 <div>
@@ -4240,7 +4274,7 @@ function DrawerPanel({
                 <ArrowRight size={19} />
                 <div>
                   <span>Token 持有</span>
-                  <strong>{holder.tokens.toLocaleString()}</strong>
+                  <strong>{holderIssue ? '待核实' : holder.tokens.toLocaleString()}</strong>
                   <small>链状态独立记录</small>
                 </div>
               </div>
@@ -4287,7 +4321,7 @@ function DrawerPanel({
                 {rightsHistory?.entries.map(entry => <p className="body-copy" key={entry.sourceRef}>{entry.type} · {entry.before.toLocaleString()} → {entry.after.toLocaleString()} {holderUnit} · {issuerDate(entry.at)} · {entry.sourceRef} · {issuerStatus('general',entry.status)}</p>)}
                 {rightsHistory?.reason && <p className="body-copy">{rightsHistory.reason}</p>}
                 <p className="body-copy">Token 操作独立记录，不从 Token 余额反推上述法律或合同权益。</p>
-                {state.tokens.filter(record => record.holderId === holder.id || record.orderId === holder.orderId || record.sourceHolderId === holder.id || record.targetHolderId === holder.id).map(record => <p className="body-copy" key={record.id}>Token 操作：{record.id} · {record.operation} · {record.amount} Token · {issuerStatus('general',record.status)} · {issuerDate(record.time)}</p>)}
+                {state.tokens.filter(record => record.holderId === holder.id || record.orderId === holder.orderId || record.sourceHolderId === holder.id || record.targetHolderId === holder.id).map(record => <p className="body-copy" key={record.id}>Token 操作：{record.id} · {record.operation} · {holderIssue && record.operation==='Mint / 交付' ? holderIssue : record.amount+' Token · '+issuerStatus('general',record.status)} · {issuerDate(record.time)}</p>)}
               </Section>
               <Section title="登记日 历史快照与分配">
                 {holderSnapshots.map(snapshot => {
@@ -4313,7 +4347,7 @@ function DrawerPanel({
                       holderDistributions.length
                     } 个`}
                   />
-                  <D label="当前对账" value={holder.reconciliation} />
+                  <D label="当前对账" value={holderIssue || holder.reconciliation} />
                   {holderInstrument?.type === "债权" && (
                     <>
                       <D label="原始本金" value={formatU(holderOriginalPrincipal)} />
@@ -4527,12 +4561,14 @@ function CreateAsset({
   state,
   setState,
   close,
+  onSaved,
   toast,
   existing,
 }: {
   state: AppState;
   setState: React.Dispatch<React.SetStateAction<AppState>>;
   close: () => void;
+  onSaved?: (type:string,id:string)=>void;
   toast: (s: string) => void;
   existing?: Asset;
 }) {
@@ -4660,9 +4696,9 @@ function CreateAsset({
        }
       queueMicrotask(() => {
         toast(a.missing?.length
-          ? `资产${existing ? "修改" : ""}草稿已保存，尚缺 ${a.missing?.length || 0} 项；请按缺项补充`
-          : "资产资料已保存，请重新运行资料检查");
-        close();
+          ? `资产${existing ? "修改" : ""}草稿已保存，请补充${a.missing.join('、')}`
+          : "资产资料已保存，请运行资料检查");
+        if(onSaved)onSaved("asset-detail",a.id);else close();
       });
        return ensureProjects({
          ...result.state,
@@ -5114,6 +5150,7 @@ function CreateInstrument({
   state,
   setState,
   close,
+  onSaved,
   toast,
   preferredAssetId,
   existing,
@@ -5122,6 +5159,7 @@ function CreateInstrument({
   state: AppState;
   setState: React.Dispatch<React.SetStateAction<AppState>>;
   close: () => void;
+  onSaved?: (type:string,id:string)=>void;
   toast: (s: string) => void;
   preferredAssetId?: string;
   existing?: Instrument;
@@ -5255,8 +5293,8 @@ function CreateInstrument({
       queueMicrotask(() => {
         toast(i.missing?.length
           ? `权益草稿已保存，尚缺 ${i.missing.length} 项；核心协议需完成文件核验`
-          : "权益草稿已保存，请运行 Ready 检查");
-        close();
+          : "权益草稿已保存，请完成权益检查");
+        if(onSaved)onSaved("instrument-detail",i.id);else close();
       });
       return ensureProjects({ ...result.state, activities: [newActivity("资产与发行", i.id, existing ? "编辑权益结构草稿" : "创建权益结构草稿"), ...s.activities] });
     });
@@ -5515,6 +5553,7 @@ function CreateOffering({
   state,
   setState,
   close,
+  onSaved,
   toast,
   existing,
   preferredAssetId,
@@ -5522,6 +5561,7 @@ function CreateOffering({
   state: AppState;
   setState: React.Dispatch<React.SetStateAction<AppState>>;
   close: () => void;
+  onSaved?: (type:string,id:string)=>void;
   toast: (s: string) => void;
   existing?: Offering;
   preferredAssetId?: string;
@@ -5698,7 +5738,7 @@ function CreateOffering({
     };
     setState((s) => {
       if (!existing && s.offerings.some((item) => item.id === newOfferingId)) {
-        queueMicrotask(() => { toast("同一创建请求已保存，未重复创建 Offering"); close(); });
+        queueMicrotask(() => { toast("同一创建请求已保存，未重复创建 Offering"); if(onSaved)onSaved("offering-detail",newOfferingId);else close(); });
         return s;
       }
       const latestInstrument = s.instruments.find((item) => item.id === ins.id);
@@ -5727,7 +5767,7 @@ function CreateOffering({
           : [saved, ...s.offerings],
         activities: [newActivity("资产与发行", saved.id, existing ? "编辑 Offering 草稿" : "创建 Offering 草稿"), ...s.activities],
       });
-      queueMicrotask(() => { toast(existing ? "Offering 草稿已保存；Project 与版本引用保持不变" : "Offering 草稿已创建并自动关联 Project；尚未预留容量"); close(); });
+      queueMicrotask(() => { toast(existing ? "Offering 草稿已保存；Project 与版本引用保持不变" : "Offering 草稿已创建并自动关联 Project；尚未预留容量"); if(onSaved)onSaved("offering-detail",saved.id);else close(); });
       return next;
     });
   };

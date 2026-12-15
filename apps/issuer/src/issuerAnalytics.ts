@@ -1,5 +1,5 @@
 import type {AppState} from './data.ts';
-import {orderProgress} from './projectCentered.ts';
+import {deliveryIssues,deliveredTokens} from './projectCentered.ts';
 import {reportProjection,reportCsvRows,type ReportQuery} from './postInvestmentReports.ts';
 import {canonicalFundPayments,fundsSummary,inIssuerPeriod,escrowKey} from './fundsSummary.ts';
 import {receiptView} from './fundsView.ts';
@@ -43,7 +43,8 @@ export function issuerAnalytics(state:AppState,query:ReportQuery={}) {
  const endAt=Date.parse(end+'-01T00:00:00Z');for(let i=0;i<6;i++){const d=new Date(endAt);d.setUTCMonth(d.getUTCMonth()-i);const m=d.toISOString().slice(0,7);if((!query.from||m>=query.from.slice(0,7))&&(!query.to||m<=query.to.slice(0,7)))months.add(m);}
  const series=[...months].sort().map(month=>({month,received:receipts.filter(e=>issuerBusinessDay(e.at).startsWith(month)).reduce((n,e)=>n+Math.round(e.amount*1e6),0)/1e6,paid:paidEvents.filter(e=>issuerBusinessDay(e.at).startsWith(month)).reduce((n,e)=>n+Math.round(e.amount*1e6),0)/1e6}));
  const tokenRows=tokenContractInventory({...state,offerings:base.offerings});
- const projects=base.offerings.map(o=>{const v=fundsSummary(state,{offeringId:o.id});return {offering:o,target:base.metrics.find(m=>m.key==='target')&&['Published','Active','Ended','Settling','Completed'].includes(effectiveOfferingPhase(o))&&!o.withdrawnAt&&o.confirmationSnapshot&&Number.isSafeInteger(o.tokens)&&o.tokens>0&&o.price>0&&o.confirmationSnapshot.offeringTerms.tokens===o.tokens&&o.confirmationSnapshot.offeringTerms.price===o.price?Math.round(o.tokens*o.price*1e6)/1e6:undefined,received:v.receivedMinor/1e6,delivered:state.orders.filter(x=>x.offeringId===o.id).reduce((n,x)=>{const p=orderProgress(state,x);return n+(p.view?.receivedAmountMinor?p.view.allocation!.quantity:0);},0),planned:o.confirmationSnapshot?.offeringTerms.tokens??o.tokens,status:effectiveOfferingPhase(o)};});
+ const issues=deliveryIssues(state);
+ const projects=base.offerings.map(o=>{const v=fundsSummary(state,{offeringId:o.id});return {offering:o,target:base.metrics.find(m=>m.key==='target')&&['Published','Active','Ended','Settling','Completed'].includes(effectiveOfferingPhase(o))&&!o.withdrawnAt&&o.confirmationSnapshot&&Number.isSafeInteger(o.tokens)&&o.tokens>0&&o.price>0&&o.confirmationSnapshot.offeringTerms.tokens===o.tokens&&o.confirmationSnapshot.offeringTerms.price===o.price?Math.round(o.tokens*o.price*1e6)/1e6:undefined,received:v.receivedMinor/1e6,delivered:deliveredTokens(state,o.id,issues),planned:o.confirmationSnapshot?.offeringTerms.tokens??o.tokens,status:effectiveOfferingPhase(o)};});
  const value=(key:string)=>base.metrics.find(m=>m.key===key)?.value;
  return {base,tasks,tokenRows,projects,series,incomeRows,receipts,received:value('received'),holders:value('holders'),projectCount:new Set(base.offerings.filter(o=>o.publicationStatus==='Sandbox 已发布').map(o=>o.projectId||o.id)).size};
 }

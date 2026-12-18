@@ -1,6 +1,12 @@
+## V1.1 官网与投资者入口（2026-12-18）
+
+2026-12-18 经产品负责人确认 V/M 前端验收及整合，现行入口与认购流程按本版执行。官网“投资者平台”进入 M，企业登录进入 Issuer，企业在“投资者门户”保存配置后点“打开投资者网站”进入本企业 V。 [当前 V/M 开发 PRD](V-M-V1.1-DEVELOPER-PRD.md) · [整合启动说明](../ENGINEERING-HANDOVER/ENGINEERING-QUICKSTART.md)
+
+---
+
 # RWA SaaS｜V/M 投资者平台 V1.0 产品/UI-Ready 设计索引
 
-> **V1.1 工程交付入口（2026-11-30）：**先读[投资者端完整使用手册](V-M-V1.1-USER-MANUAL.md)和[V1.1 开发 PRD/工程交接](V-M-V1.1-DEVELOPER-PRD.md)，再按下方 DEV-08 逐页历史规格追溯。Issuer V1.1 的变化见独立 [PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22) 中的 `docs/V1.1/ISSUER-V1.1-ENGINEERING-HANDOFF.md`。P01～P18 已有获确认的 UI-Ready 文档，本轮不重写。
+> **历史工程交付入口（2026-11-30）：**先读[投资者端完整使用手册](V-M-V1.1-USER-MANUAL.md)和[V1.1 开发 PRD/工程交接](V-M-V1.1-DEVELOPER-PRD.md)，再按下方 DEV-08 逐页历史规格追溯。Issuer V1.1 的变化见独立 [PR #22](https://github.com/mirrorshang/rwa-saas-platform/pull/22) 中的 `docs/V1.1/ISSUER-V1.1-ENGINEERING-HANDOFF.md`。P01～P18 已有获确认的 UI-Ready 文档，本轮不重写。
 
 > 2026-11-27 产品化整改增补：V/M 投资者端已在 PR #20 Draft 分支完成 F01～F05 投后安全修复与 UX-01～UX-09 全站产品化，64 项自动化测试与 52 页真实浏览器验收通过。请先阅读[产品化验收报告](audits/V-M-INVESTOR-PLATFORM-PRODUCTIZATION-ACCEPTANCE.md)、[原型运行与操作手册](../../apps/investor-portal/README.md)和[最终产品 PRD](V-M-DEV-08-FINAL-PRODUCT-PRD-20261127.md)。PR #20 未合并；真实支付、KYC、钱包、登记与收益支付仍未接入。
 

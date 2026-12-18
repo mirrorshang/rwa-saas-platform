@@ -1,0 +1,199 @@
+.investor-home {
+  --home-line: #e4e6e1;
+  --home-muted: #596b67;
+  --home-accent: #bf3c12;
+  max-width: 1210px;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #192625;
+  overflow-wrap: anywhere;
+}
+
+.investor-home :where(h1, h2, h3, p) { margin: 0; }
+.investor-home h1 { font-size: clamp(34px, 3.1vw, 46px); line-height: 1.32; letter-spacing: -.035em; }
+.investor-home h2 { font-size: 24px; line-height: 1.45; }
+.investor-home h3 { font-size: 17px; }
+.investor-home small { font-size: 13px; color: var(--home-muted); }
+.investor-home .text-link, .home-panel details a { color: var(--home-accent); }
+.home-heading, .issuer-actions, .issuer-stats, .home-project-info, .home-companies a, .home-choices button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.home-heading, .home-choices button { justify-content: space-between; }
+.home-heading .text-link, .home-choices button span:last-child, .home-companies strong { flex-shrink: 0; }
+.home-panel, .home-companies a, .home-caption {
+  background: white;
+  border: 1px solid var(--home-line);
+  border-radius: 12px;
+  padding: 26px 30px;
+}
+.home-panel > p, .home-explainer p, .home-caption p, .home-panel details p {
+  font-size: 14px;
+  margin-top: 6px;
+  color: var(--home-muted);
+}
+.home-phase { color: #117254; font-weight: 700; font-size: 13px; }
+.home-photo { position: relative; overflow: hidden; background: #e3ede9; }
+.home-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home-photo small {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  color: white;
+  font-size: 12px;
+  background: #10211f99;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* 企业门户 */
+.issuer-intro, .issue-pair, .market-discovery, .home-companies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.issuer-intro {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0;
+  background: #163935;
+  color: white;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.issuer-intro img { object-position: 80% center; }
+.issuer-copy { padding: clamp(30px, 3.5vw, 52px); }
+.issuer-copy > span { display: block; margin-bottom: 16px; color: #b6d7d0; letter-spacing: 2px; font-size: 14px; }
+.issuer-copy p { margin: 16px 0 28px; color: #c7dcd7; }
+.issuer-actions { gap: 26px; font-size: 14px; flex-wrap: wrap; }
+.issuer-actions a:not(.button):hover { text-decoration: underline; }
+.issuer-stats { margin-top: 26px; gap: 34px; font-size: 13px; color: #bed4d0; flex-wrap: wrap; }
+.issuer-stats b { font-size: 26px; color: white; margin-right: 5px; }
+.issue-pair { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.home-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  align-items: center;
+  column-gap: 16px;
+  margin-top: 24px;
+}
+.issue-pair .home-project-info { grid-row: 1 / 3; }
+.home-project-info img { width: 100px; height: 80px; object-fit: cover; border-radius: 7px; }
+.home-project-info h3 a:hover { color: var(--home-accent); }
+.home-metric, .home-minimum { text-align: right; }
+.home-metric strong, .home-explainer p { text-wrap: pretty; }
+.home-metric small, .home-minimum span { display: block; }
+.issue-pair .home-metric { grid-column: 2; grid-row: 2; font-size: 14px; }
+.issue-pair .home-minimum { grid-column: 2; grid-row: 1; font-size: 17px; }
+.home-explainer, .home-project .home-heading {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--home-line);
+  padding-top: 18px;
+  margin-top: 18px;
+}
+.issue-pair .project-files { margin: 18px 0 0; }
+.issue-pair .project-files button { padding: 17px 0; }
+.home-announcement { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--home-line); }
+.home-announcement small { flex-shrink: 0; }
+
+/* 资产发现 */
+.market-discovery {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+  gap: clamp(26px, 4vw, 55px);
+  align-items: center;
+  margin: 12px 0;
+}
+.market-discovery h1 { margin: 8px 0 12px; }
+.market-discovery .home-photo { height: clamp(280px, 25vw, 355px); border-radius: 12px 12px 0 0; }
+.home-caption { padding: 20px 24px; border-radius: 0 0 12px 12px; }
+.home-caption h2 { font-size: 21px; }
+.home-choices { margin: 18px 0 24px; }
+.home-choices button {
+  width: 100%;
+  padding: 16px 12px;
+  text-align: left;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #dddfd8;
+  background: transparent;
+}
+.home-choices strong { margin-right: 16px; font-size: 19px; }
+.home-choices button:hover { background: #fff3e9; }
+.home-choices button[aria-pressed=true] {
+  color: var(--home-accent);
+  background: #fff0e6;
+  box-shadow: inset 4px 0 #e54b1b;
+  padding-left: 18px;
+}
+.home-companies { margin-top: 16px; }
+.home-companies strong { margin-left: auto; color: var(--home-accent); }
+.home-companies a:hover { border-color: #e4b19b; }
+.home-monogram {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  height: 52px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #256157;
+  background: #e4f0eb;
+  border-radius: 50%;
+}
+.home-latest .home-project {
+  position: relative;
+  grid-template-columns: 1.45fr 1.2fr .7fr;
+  margin-top: 16px;
+  border-top: 1px solid var(--home-line);
+  padding-top: 16px;
+}
+.home-latest .home-project a::after { content: ""; position: absolute; inset: 0; }
+.home-latest .home-metric { text-align: left; }
+.home-process {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  padding: 18px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--home-line);
+}
+.home-process li + li::before { content: "→"; color: var(--home-muted); margin-right: clamp(12px, 3vw, 54px); }
+.home-panel details { border-bottom: 1px solid var(--home-line); }
+.home-panel summary { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; cursor: pointer; font-weight: bold; }
+.home-panel summary::after { content: "＋"; color: var(--home-accent); }
+.home-panel details[open] summary::after { content: "－"; }
+.home-panel details p { margin: 0 0 18px; }
+.home-panel summary:hover, .home-announcement:hover { color: var(--home-accent); }
+
+@media (max-width: 1150px) {
+  .issue-pair, .home-companies { gap: 16px; }
+  .home-panel, .home-companies a, .home-caption { padding: 20px; }
+  .home-project-info img { display: none; }
+  .home-process { font-size: 14px; }
+  .issuer-stats { gap: 18px; }
+}
+@media (max-width: 900px) {
+  .issuer-intro, .issue-pair, .market-discovery, .home-companies { grid-template-columns: minmax(0, 1fr); }
+  .issuer-intro .home-photo { height: 235px; }
+  .home-process { display: grid; list-style: decimal; padding-left: 20px; gap: 10px; }
+  .home-process li + li::before { content: none; }
+  .home-latest .home-project { grid-template-columns: 1fr auto; }
+  .home-latest .home-metric { grid-column: 1; }
+  .home-latest .home-minimum { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (max-width: 600px) {
+  .investor-home { gap: 18px; margin-top: 18px; }
+  .investor-home h1 { font-size: 29px; }
+  .investor-home h2 { font-size: 20px; }
+  .issuer-copy { padding: 22px; }
+  .issuer-actions, .issuer-stats, .home-heading { flex-wrap: wrap; gap: 10px; }
+  .home-project, .home-latest .home-project { display: flex; flex-direction: column; align-items: stretch; }
+  .home-metric, .home-minimum { margin-top: 10px; text-align: left; }
+  .home-companies a { gap: 10px; }
+  .home-monogram { display: none; }
+  .home-choices strong { display: block; }
+}

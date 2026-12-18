@@ -42,3 +42,8 @@ export function preserveDemoLink(event: MouseEvent) {
   target.searchParams.set('demo', '1');
   link.href = target.href;
 }
+
+export function demoOrigin(port?: string) {
+  if (!import.meta.env.DEV || !canUseLocalDemo() || !port || !/^\d+$/.test(port)) return;
+  return 'http://127.0.0.1:' + port;
+}

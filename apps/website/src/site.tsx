@@ -86,9 +86,9 @@ export function Header() {
           const active = navIsActive(href);
           return <a key={label} className={active ? 'active' : ''} href={href} aria-current={active ? 'page' : undefined}>{label}</a>;
         })}
-        <div className="mobile-nav-actions"><a className="login-link" href={enterpriseHref}>{enterpriseLabel}</a><Button href={paths.investorPlatform}>投资者平台</Button></div>
+        <div className="mobile-nav-actions"><a className="login-link" href={enterpriseHref}>{enterpriseLabel}</a><Button href={marketplaceLink}>投资者平台</Button></div>
       </nav>
-      <div className="header-actions"><a className="login-link" href={enterpriseHref}>{enterpriseLabel}</a><Button href={paths.investorPlatform}>投资者平台</Button></div>
+      <div className="header-actions"><a className="login-link" href={enterpriseHref}>{enterpriseLabel}</a><Button href={marketplaceLink}>投资者平台</Button></div>
     </div>
   </header>;
 }

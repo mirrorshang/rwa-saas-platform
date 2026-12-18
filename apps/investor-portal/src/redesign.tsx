@@ -1,28 +1,35 @@
+import { investorStorage, lifecyclePrefix } from './lifecycleStorage.ts';
 import {publicIssuerRoute,issuerPublicScope} from './issuerPublicScope';
 import { demoHostEnabled, internalControlAllowed, testHostEnabled } from './testHost';
 import { TestWalletControls } from './TestWalletControls';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { actionState, assetGroup, basePath, canShowCompany, filterOfferings, investmentFacts, investmentPeriod, minimumUnits, parseChannel, priceU, visibleOfferings, type Channel, type Offering, type OpportunityFilters } from './domain';
+import { ProjectFilter } from './ProjectFilter';
+import { matchesSelection, selectedValues, type ProjectDimension, actionState, assetGroup, basePath, canShowCompany, filterOfferings, investmentFacts, investmentPeriod, minimumUnits, parseChannel, priceU, rightMapping, visibleOfferings, type Channel, type Offering, type OpportunityFilters } from './domain';
 import { JOINT_TEST_APPLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_PUBLICATIONS, isLoopbackHost, jointTestEnabled } from './jointTestState';
 import { offerings, issuers, publishedDisclosureError,savedIssuerSite,savedIssuerSiteError,savedSiteMode } from './data';
 import {ISSUER_SITES_KEY} from './issuerSites';
 import { activeAccount, saveAccount, withMpcResult, type KycStatus, type MpcStatus } from './account';
-import { formalFact } from './formalCopy';
+import { formalFact, investorText } from './formalCopy';
 import { AccountPage } from './AccountPage';
 import { SubscriptionPage } from './SubscriptionPage';
 import { readAllOrders, remainingUnits } from './subscription.ts';
 import { DemoBusinessControls, InvestmentsPage, OrderDetailPage, SupportPage, TicketDetailPage } from './OrdersPage';
 import { DemoDistributionControls, DistributionDetailPage, HoldingDetailPage } from './PostInvestmentPage';
-import { QuickTestAssistant } from './QuickTestAssistant';
 import { JOINT_TEST_CLAIM_EVENTS, loadJointClaimEvents } from './jointIncome';
-import { creditDemoWallet, creditDemoWalletMicroU } from './demoBalance';
+import { claimAddress } from './postInvestment';
+import { walletKey } from './wallet';
+import { creditDemoWalletMicroU } from './demoBalance';
 import { AnnouncementDetailPage, DisclosureDocumentPage, DisclosuresPage, MessageDetailPage, MessagesPage } from './InvestorContentPage';
-import heroImage from './assets/dev01r-hero.png';
+import { InvestorHome } from './InvestorHome';
 import residenceImage from './assets/dev01r-residence.png';
 import debtImage from './assets/dev01r-debt.png';
 import './redesign.css';
+import './accountCenter.css';
 import './postInvestment.css';
+import './project.css';
+import { DocumentList, DocumentReader } from './ProjectDocuments';
+import { cardReturn, field, nextRentalDate, rentalReference, type Fields } from './investmentSummary';
 
 const path = location.pathname.replace(/\/$/, '') || '/';
 const channel = parseChannel(path);
@@ -38,8 +45,8 @@ const identityFor = (c: Channel): 'guest' | 'kyc' | 'ready' => {
 const root = (c: Channel) => basePath(c);
 const url = (c: Channel, suffix = '') => publicIssuerRoute(root(c) + suffix,window.location.search);
 const assetUrl = (c: Channel, o: Offering) => url(c, '/opportunities/' + o.id);
-const companyUrl = (c: Channel, o: Offering) => url(c, '/issuers/' + o.issuerId + '?from=' + encodeURIComponent(assetUrl(c, o)));
-const brand = (c: Channel) => c.kind === 'm' ? 'RWA Invest' : savedIssuerSite?.slug===c.issuerSlug?savedIssuerSite.name:(issuers[c.issuerSlug as keyof typeof issuers]?.name || offerings.find(o => o.issuerSlug === c.issuerSlug)?.issuerName || '企业投资平台');
+const companyUrl = (c: Channel, o: Offering, from = assetUrl(c,o)) => url(c, '/issuers/' + o.issuerId + '?from=' + encodeURIComponent(from));
+const brand = (c: Channel) => c.kind === 'm' ? 'RWA Invest' : savedIssuerSite?.slug===c.issuerSlug?investorText(savedIssuerSite.name):(issuers[c.issuerSlug as keyof typeof issuers]?.name || offerings.find(o => o.issuerSlug === c.issuerSlug)?.issuerName || '企业投资平台');
 const visual = (o: Offering) => o.category === '住宅物业' || o.id === 'residence-01' ? residenceImage : debtImage;
 const publicVersion = (value?: string) => value ? value.replace(/^Mock\s*(?:Asset|Rights|Offering)?\s*/i, '') : '待披露';
 const publicTerm = (value: string) => formalFact(value, demoHostEnabled());
@@ -48,13 +55,24 @@ const present = (o: Offering): Offering => {
   return status ? { ...o, status } : o;
 };
 const publicOfferings = (c: Channel) => visibleOfferings(offerings, c, noListings).map(present);
-const safeReturn = (c: Channel) => { const from = new URLSearchParams(location.search).get('from'); return from?.startsWith(root(c) + '/') && !from.includes('//') ? from : url(c, '/opportunities'); };
+const safeReturn = (c: Channel) => {
+  const from = new URLSearchParams(location.search).get('from');
+  if (from?.startsWith(root(c)) && !from.includes('\\')) {
+    const target = new URL(from,location.origin);
+    const tail = target.pathname.slice(root(c).length);
+    if (target.pathname.startsWith(root(c)) && (!tail || /^\/opportunities(?:\/[^/]+)?$/.test(tail))) {
+      return url(c,tail + target.search);
+    }
+  }
+  return url(c,'/opportunities');
+};
 
 function Button({ href, children, secondary = false, disabled = false }: { href?: string; children: React.ReactNode; secondary?: boolean; disabled?: boolean }) {
   return href && !disabled ? <a className={'button' + (secondary ? ' button-secondary' : '')} href={href}>{children}</a> : <button className={'button' + (secondary ? ' button-secondary' : '')} type="button" disabled={disabled}>{children}</button>;
 }
 function Header({ c }: { c: Channel }) {
-  return <header className="site-header"><div className="header-inner"><a className="brand" href={url(c)} aria-label={brand(c) + ' 首页'}>{c.kind === 'm' ? <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span> : savedIssuerSite?.logo ? <img className="issuer-site-logo" src={savedIssuerSite.logo} alt={brand(c)+' Logo'}/> : <span className="issuer-mark" aria-hidden="true">{brand(c).slice(0,1)}</span>}<strong>{brand(c)}</strong></a><nav aria-label="主导航"><a className={path === root(c) ? 'active' : ''} href={url(c)}>首页</a><a className={path.includes('/opportunities') ? 'active' : ''} href={url(c, '/opportunities')}>投资机会</a><a href={url(c, '/investments')}>我的投资</a></nav><div className="header-actions"><a href={url(c, '/support')}>帮助</a><a href={url(c, '/messages')}>消息</a><a className="login-link" href={url(c, '/account')}>{activeAccount(c) ? '我的账户' : '登录'}</a></div></div></header>;
+  const email = activeAccount(c)?.email;
+  return <header className="site-header"><div className="header-inner"><a className="brand" href={url(c)} aria-label={brand(c) + ' 首页'}>{c.kind === 'm' ? <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span> : savedIssuerSite?.logo ? <img className="issuer-site-logo" src={savedIssuerSite.logo} alt={brand(c)+' Logo'}/> : <span className="issuer-mark" aria-hidden="true">{brand(c).slice(0,1)}</span>}<strong>{brand(c)}</strong></a><nav aria-label="主导航"><a className={path === root(c) ? 'active' : ''} href={url(c)}>首页</a><a className={path.includes('/opportunities') ? 'active' : ''} href={url(c, '/opportunities')}>投资机会</a><a href={url(c, '/investments')}>我的投资</a></nav><div className="header-actions"><a href={url(c, '/support')}>帮助</a><a href={url(c, '/messages')}>消息</a><a className="login-link" href={url(c, '/account')} title={email}>{email || '登录'}</a></div></div></header>;
 }
 function Footer({ c }: { c: Channel }) {
   return <footer className="footer"><div className="container footer-main"><div><strong>{brand(c)}</strong><p>真实世界资产项目信息</p></div><nav aria-label="页脚"><a href={url(c, '/disclosures')}>风险提示</a><a href={url(c, '/support')}>帮助中心</a><a href={url(c, '/terms')}>使用条款</a><a href={url(c, '/privacy')}>隐私政策</a></nav></div><p className="container footer-note">投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。</p></footer>;
@@ -67,16 +85,32 @@ function AssetVisual({ o, large = false }: { o: Offering; large?: boolean }) {
   if (o.equity) return <div className={'asset-visual equity-asset-visual' + (large ? ' asset-visual-large' : '')}><div className="template-visual" role="img" aria-label="非上市普通股权益示意图"><b>DIRECT EQUITY</b><strong>非上市普通股</strong><small>股份权益 · 发行文件为准</small></div><span>权益示意图</span></div>;
   return <div className={'asset-visual' + (large ? ' asset-visual-large' : '')}>{template ? <div className="template-visual" role="img" aria-label={o.category + '资产类型示意，暂无项目实拍'}><b>{assetGroup(o)}</b><strong>{o.category}</strong><small>ASSET PREVIEW</small></div> : <img src={visual(o)} alt={o.category + '示意配图，非项目实拍'} />}<span>{template ? '资产类型示意' : '配图仅作示意'}</span></div>;
 }
-function Card({ c, o }: { c: Channel; o: Offering }) {
-  const facts = investmentFacts(o);
+function Card({ c, o, from }: { c: Channel; o: Offering; from?: string }) {
+  const metric = cardReturn(o);
   const template = o.listing === 'pending' && !o.sourcePublicationId;
   return <article className="offering-card">
     <a className="card-image-link" href={assetUrl(c,o)}><AssetVisual o={o} /><Status value={o.status} /></a>
     <div className="card-content">
       <h3><a href={assetUrl(c,o)}>{o.title}</a></h3>
-      {c.kind === 'm' && <p className="issuer-line">发行企业 · {o.issuerName}</p>}
+      {c.kind === 'm' && <p className="issuer-line">发行企业 · {from
+        ? <a href={companyUrl(c,o,from)}>{o.issuerName} ↗</a>
+        : o.issuerName}</p>}
       <p className="card-type">{assetGroup(o)} / {o.category} <span>·</span> {o.right} <span>·</span> {o.place}</p>
-      {template ? <p className="template-note">尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。</p> : <><div className="card-finance"><div><small>披露最低认购额</small><strong>{priceU(o.minimumCents)}</strong><small>单价 {priceU(o.priceCents)} / 投资份额</small></div><div><small>核心回报指标</small><strong>{o.yieldLine}</strong></div></div><p className="card-period"><span>期限 / 分配</span>{investmentPeriod(o)} · {facts[0]?.[0]} {facts[0]?.[1]}</p></>}
+      {template ? <p className="template-note">尚未开放。以下仅介绍资产和可能的权益结构，认购条件以未来正式披露为准。</p> : <>
+        <div className="card-finance">
+          <div>
+            <small>最低认购额</small>
+            <strong>{priceU(o.minimumCents)}</strong>
+            <small>单价 {priceU(o.priceCents)} / 份</small>
+          </div>
+          <div>
+            <small>{metric.label}</small>
+            <strong className={metric.rate ? 'card-rate' : 'card-source'}>{metric.value}</strong>
+            <small>{metric.note}</small>
+          </div>
+        </div>
+        <p className="card-period"><span>投资期限</span>{investmentPeriod(o, 'term')}</p>
+      </>}
       <a className="card-action" href={assetUrl(c,o)}>{template ? '了解资产类型' : '查看项目详情'} <span aria-hidden="true">→</span></a>
     </div>
   </article>;
@@ -86,64 +120,98 @@ function Empty({ c, title, detail, clear }: { c: Channel; title: string; detail:
   return <div className="empty"><h3>{title}</h3><p>{detail}</p>{clear ? <button type="button" className="button button-secondary" onClick={clear}>清空筛选</button> : <Button href={url(c,'/opportunities')} secondary>浏览投资机会</Button>}</div>;
 }
 function Breadcrumb({ c, tail, from }: { c: Channel; tail: string; from?: string }) {
-  return <div className="breadcrumb"><a href={url(c)}>首页</a><span>/</span><a href={from || url(c,'/opportunities')}>投资机会</a><span>/</span><span>{tail}</span></div>;
-}
-function Home({ c }: { c: Channel }) {
-  const all = publicOfferings(c);
-  const listed = filterOfferings(all.filter(o => o.listing === 'active' || o.sourcePublicationId), { sort: 'latest' }).slice(0,3);
-  const previews = all.filter(o => o.listing === 'pending' && !o.sourcePublicationId);
-  const categories = ['全部资产', ...new Set(all.map(assetGroup))];
-  return <main>
-    <section className="hero" style={{ backgroundImage: `linear-gradient(90deg,#fff 0%,#fffffff2 26%,#ffffffb0 47%,#ffffff00 72%),url("${heroImage}")` }}><div className="container hero-content"><p className="hero-kicker">REAL WORLD ASSETS</p><h1>{c.kind === 'm' ? '浏览不同企业的资产项目' : '探索本企业的资产项目'}</h1><p>{c.kind === 'm' ? '按发行企业、资产类型与投资者权益比较公开项目。' : '查看本企业公开项目及待开放的资产类型。'}</p><Button href={url(c,'/opportunities')}>浏览项目 <span aria-hidden="true">→</span></Button><small>配图仅作示意；实际项目情况以正式披露为准。</small></div></section>
-    {publishedDisclosureError && <div className="container"><Notice>部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。</Notice></div>}
-    <section className="container home-categories"><h2>按底层资产浏览</h2><div className="category-links">{categories.map(name => <a key={name} href={name === '全部资产' ? url(c,'/opportunities') : url(c,'/opportunities?category=' + encodeURIComponent(name))}>{name}</a>)}</div></section>
-    <section className="container home-opportunities"><div className="section-head"><div><p className="eyebrow">PROJECTS</p><h2>{c.kind === 'm' ? '不同企业的公开项目' : '当前公开项目'}</h2><p>{c.kind === 'm' ? '比较发行企业、底层资产与权益安排。' : '以下项目属于当前企业渠道。'}</p></div><a className="text-link" href={url(c,'/opportunities')}>查看全部 →</a></div>{listed.length ? <div className={cardGridClass(listed.length)}>{listed.map(o => <Card key={o.id} c={c} o={o} />)}</div> : <div className="empty"><h3>暂无公开项目</h3><p>当前没有可查看的公开上架项目。待开放资产在下方单独展示。</p></div>}</section>
-    {c.kind === 'v' && previews.length > 0 && <section className="container home-opportunities preview-section"><div className="section-head"><div><p className="eyebrow">ASSET PREVIEW</p><h2>待开放资产类型</h2><p>以下为资产方向预览，尚无可认购项目或有效报价。</p></div></div><div className={cardGridClass(previews.length)}>{previews.map(o => <Card key={o.id} c={c} o={o} />)}</div></section>}
-    <section className="container trust-strip"><div><span>◇</span><strong>底层资产</strong><p>查看资产信息与披露资料</p></div><div><span>✓</span><strong>权益说明</strong><p>以有效项目文件为准</p></div><div><span>◌</span><strong>风险提示</strong><p>投资可能导致本金损失</p></div></section>
-  </main>;
+  return <div className="breadcrumb"><a href={url(c)}>首页</a><span>/</span>{tail !== '投资机会' && <><a href={from || url(c,'/opportunities')}>投资机会</a><span>/</span></>}<span>{tail}</span></div>;
 }
 function List({ c }: { c: Channel }) {
   const all = publicOfferings(c).filter(o => o.listing === 'active' || Boolean(o.sourcePublicationId));
   const previews = c.kind === 'v' ? publicOfferings(c).filter(o => o.listing === 'pending' && !o.sourcePublicationId) : [];
+  const market = c.kind === 'm';
   const query = new URLSearchParams(location.search);
-  const [filters,setFilters] = useState<OpportunityFilters>(() => ({
-    search: query.get('search') || '', category: query.get('category') || '', subcategory: query.get('subcategory') || '',
-    right: query.get('right') || '', place: query.get('place') || '', status: query.get('status') || '',
-    issuer: query.get('issuer') || '', sort: query.get('sort') === 'closing' ? 'closing' : 'latest'
-  }));
-  const [page,setPage] = useState(1);
-  useEffect(() => {
-    const params = new URLSearchParams();
-    for (const [key,value] of Object.entries(filters)) if (value && !(key === 'sort' && value === 'latest')) params.set(key,value);
-    history.replaceState(null,'',url(c,'/opportunities') + (params.size ? '?' + params.toString() : ''));
-  }, [c,filters]);
-  const update = (key: keyof OpportunityFilters, value: string) => {
+  const unique = (values: string[]) => [...new Set(values)];
+  const groups = unique(all.map(assetGroup));
+  const subtypes = (selected: OpportunityFilters['category']) =>
+    unique(all.filter(o => matchesSelection(assetGroup(o), selected)).map(o => o.category));
+  const rights = unique(all.map(o => o.right));
+  const places = unique(all.map(o => o.place));
+  const issuers = unique(all.map(o => o.issuerName));
+  const [filters,setFilters] = useState<OpportunityFilters>(() => {
+    const read = (key: ProjectDimension, options: string[]) => {
+      const values = unique(query.getAll(key)).filter(value => options.includes(value));
+      return market ? values : values[0];
+    };
+    const category = read('category', groups);
+    return {
+      search: query.get('search') || '', category, subcategory: read('subcategory',subtypes(category)),
+      right: read('right',rights), place: read('place',places), status: query.get('status') || '',
+      issuer: market ? read('issuer',issuers) : undefined, sort: query.get('sort') === 'closing' ? 'closing' : 'latest'
+    };
+  });
+  const list = filterOfferings(all, filters, c);
+  const pages = Math.max(1, Math.ceil(list.length / 20));
+  const [page,setPage] = useState(() => {
+    const requested = Number(query.get('page'));
+    return Number.isInteger(requested) && requested > 0 ? Math.min(requested, pages) : 1;
+  });
+  const params = new URLSearchParams();
+  for (const [key,value] of Object.entries(filters)) {
+    if (key === 'sort' && value === 'latest') continue;
+    for (const item of selectedValues(value)) params.append(key,item);
+  }
+  if (page > 1) params.set('page', String(page));
+  const listUrl = url(c,'/opportunities' + (params.size ? '?' + params.toString() : ''));
+  useEffect(() => { history.replaceState(null,'',listUrl); }, [listUrl]);
+  const update = (key: keyof OpportunityFilters, value: string | string[]) => {
     setPage(1);
-    setFilters(previous => ({ ...previous, [key]: value, ...(key === 'category' ? { subcategory: '' } : {}) }));
+    const next = { ...filters, [key]: value };
+    if (key === 'category') {
+      const allowed = subtypes(value);
+      next.subcategory = market ? selectedValues(filters.subcategory).filter(name => allowed.includes(name)) : '';
+    }
+    setFilters(next);
   };
-  const list = filterOfferings(all, filters);
-  const subcategories = [...new Set(all.filter(o => !filters.category || assetGroup(o) === filters.category).map(o => o.category))];
-  const select = (label: string, key: keyof OpportunityFilters, options: string[]) => <label><span>{label}</span><select value={filters[key] || ''} onChange={event => update(key,event.target.value)}><option value="">全部</option>{options.map(value => <option key={value} value={value}>{value}</option>)}</select></label>;
+  const clear = () => { setFilters({sort:'latest'}); setPage(1); };
+  const select = (label: string, key: ProjectDimension | 'status', options: string[]) =>
+    market && key !== 'status'
+      ? <ProjectFilter label={label} options={options} selected={selectedValues(filters[key])}
+          searchable={key === 'issuer'} onChange={value => update(key,value)} />
+      : <label><span>{label}</span><select value={filters[key] || ''} onChange={event => update(key,event.target.value)}>
+          <option value="">全部</option>{options.map(value => <option key={value}>{value}</option>)}
+        </select></label>;
+  const dimensions = ['issuer','category','subcategory','right','place'] as const;
+  const tags = dimensions.flatMap(key => selectedValues(filters[key]).map(name =>
+    <button type="button" key={key + name} aria-label={'移除' + name}
+      onClick={() => update(key, selectedValues(filters[key]).filter(item => item !== name))}>{name} ×</button>));
   return <main className="container inner-page">
     <Breadcrumb c={c} tail="投资机会" />
     {publishedDisclosureError && <Notice>部分项目资料有待核对，暂不可展示。请稍后查看或联系项目方。</Notice>}
     <div className="page-head"><div><p className="eyebrow">PROJECTS</p><h1>公开项目</h1><p>按底层资产、权益类型与发行企业浏览当前渠道的公开项目。</p></div><strong>{list.length} 个项目</strong></div>
-    <div className="filters">
-      <label className="search-field"><span>搜索项目或资产</span><input value={filters.search || ''} onChange={event => update('search',event.target.value)} placeholder="项目或资产名称" /></label>
-      {select('资产大类','category',[...new Set(all.map(assetGroup))])}
-      {select('资产子类','subcategory',subcategories)}
-      {select('权益类型','right',[...new Set(all.map(o => o.right))])}
-      {select('地区','place',[...new Set(all.map(o => o.place))])}
-      {select('认购状态','status',[...new Set(all.map(o => o.status))])}
-      {c.kind === 'm' && select('发行企业','issuer',[...new Set(all.map(o => o.issuerName))])}
+    <div className={market ? 'filters market-filters' : 'filters'}>
+      <label className="search-field"><span>{market ? '搜索项目、资产或发行企业' : '搜索项目或资产'}</span>
+        <input type="search" value={filters.search || ''} onChange={event => update('search',event.target.value)}
+          placeholder={market ? '项目、资产或发行企业名称' : '项目或资产名称'} />
+      </label>
+      {market && select('发行企业','issuer',issuers)}
+      {select('资产大类','category',groups)}
+      {select('资产子类','subcategory',subtypes(filters.category))}
+      {select('权益类型','right',rights)}
+      {select('地区','place',places)}
+      {select('认购状态','status',unique(all.map(o => o.status)))}
       <label><span>排序</span><select value={filters.sort || 'latest'} onChange={event => update('sort',event.target.value)}><option value="latest">最新上架</option><option value="closing">认购截止时间</option></select></label>
-      <button type="button" className="clear-filter" onClick={() => { setFilters({ sort: 'latest' }); setPage(1); }}>清空筛选</button>
+      <button type="button" className="clear-filter" onClick={clear}>清空筛选</button>
+      {market && tags.length > 0 && <div className="filter-tags">{tags}</div>}
     </div>
-    {list.length ? <><div className={cardGridClass(Math.min(list.length,20))}>{list.slice((page-1)*20,page*20).map(o => <Card c={c} o={o} key={o.id} />)}</div>{list.length > 20 && <nav className="pagination" aria-label="投资机会分页"><button disabled={page === 1} onClick={() => setPage(page-1)}>上一页</button><span>{page} / {Math.ceil(list.length/20)}</span><button disabled={page >= Math.ceil(list.length/20)} onClick={() => setPage(page+1)}>下一页</button></nav>}</> : <Empty c={c} title="没有符合条件的投资机会" detail="请调整筛选条件，或清空筛选查看当前可公开项目。" clear={() => { setFilters({ sort: 'latest' }); setPage(1); }} />}
-    {previews.length > 0 && <section className="preview-section"><div className="section-head"><div><p className="eyebrow">ASSET PREVIEW</p><h2>待开放资产类型</h2><p>仅作方向介绍，没有有效报价或认购入口。</p></div></div><div className={cardGridClass(previews.length)}>{previews.map(o => <Card c={c} o={o} key={o.id} />)}</div></section>}
+    {list.length ? <><div className={cardGridClass(Math.min(list.length,20))}>{list.slice((page-1)*20,page*20).map(o => <Card c={c} o={o} key={o.id} from={listUrl} />)}</div>{list.length > 20 && <nav className="pagination" aria-label="投资机会分页"><button disabled={page === 1} onClick={() => setPage(page-1)}>上一页</button><span>{page} / {Math.ceil(list.length/20)}</span><button disabled={page >= Math.ceil(list.length/20)} onClick={() => setPage(page+1)}>下一页</button></nav>}</> : <Empty c={c} title="没有符合条件的投资机会" detail="请调整筛选条件，或清空筛选查看当前可公开项目。" clear={clear} />}
+    {previews.length > 0 && <section className="preview-section" id="asset-preview"><div className="section-head"><div><p className="eyebrow">ASSET PREVIEW</p><h2>待开放资产类型</h2><p>仅作方向介绍，没有有效报价或认购入口。</p></div></div><div className={cardGridClass(previews.length)}>{previews.map(o => <Card c={c} o={o} key={o.id} />)}</div></section>}
   </main>;
 }
+function ProjectFields({ rows }: { rows: Fields }) {
+  return <div className="info-grid">{rows.map(([name, value], index) =>
+    <div key={name + index}><small>{publicTerm(name)}</small><strong>{publicTerm(value)}</strong></div>)}
+  </div>;
+}
+
 function Detail({ c, o }: { c: Channel; o: Offering }) {
+  const [file, setFile] = useState<number | null>(null);
   const facts = investmentFacts(o);
   const currentRemaining = remainingUnits(o,readAllOrders(),Date.now());
   const action = actionState(o.status, identityFor(c));
@@ -151,19 +219,106 @@ function Detail({ c, o }: { c: Channel; o: Offering }) {
   const previewOnly = o.listing === 'pending' && !o.sourcePublicationId;
   const capacityReady = currentRemaining != null && currentRemaining >= minimumUnits(o);
   const rightsFileIndex = o.documents.findIndex(document => document.source === 'Instrument' && document.category === '核心协议');
-  return <main className="container inner-page">
+  const debt = o.right === '债权';
+  const equity = o.right === '股权';
+  const residential = o.right === '收益参与权' && o.category === '住宅物业';
+  const rent = residential && !previewOnly ? rentalReference(o) : undefined;
+  const nextDate = residential ? nextRentalDate(o) : undefined;
+  const schedule = o.investmentSchedule;
+  const term = (...names: string[]) => field(o.terms, ...names);
+  const asset = (...names: string[]) => field(o.features, ...names);
+  const exit = debt ? facts[2][1] : schedule?.exitArrangement || term('退出安排', '退出与锁定', '退出与锁仓') || '详见权益文件';
+  const headline = debt ? '合同固定年利率' : equity ? '每股认购价格' : rent ? '参考年化租金分配率' : '收益来源';
+  const metric = debt ? facts[0][1].split('（')[0] : equity
+    ? (o.equity ? priceU(o.priceCents / o.equity.sharesPerUnit) : '待披露')
+    : rent?.rate || facts[0][1];
+  const progress = o.status === '认购中' && o.supplyUnits && o.supplyUnits > 0 &&
+    currentRemaining != null && currentRemaining <= o.supplyUnits
+    ? (o.supplyUnits - currentRemaining) / o.supplyUnits * 100 : null;
+  const summaryFields = debt
+    ? ['底层债务人', '底层核实未偿本金（USDT）', '履约状态', '担保披露状态', '借款用途', '底层合同到期日']
+    : equity ? ['主营业务', '行业', '披露基准日已发行总股数', '股本核对日', '估值日期', '股份转让限制']
+    : ['物业位置', '户型', '建筑面积（㎡）', '使用状态', '租约开始', '租约结束', '第三方评估金额', '估值日期'];
+  const highlights = o.features.filter(([label]) => summaryFields.includes(label));
+  const income: Fields = debt ? [
+    ...facts, ['计息规则', term('计息规则') || '详见债权协议'],
+    ['偿付主体', o.legalParties?.responsibleParty || '待披露'],
+    ['到期日', schedule?.maturityDate || term('权益到期日') || '待披露'],
+  ] : equity ? [
+    ['企业估值', [asset('企业股权估值'), asset('估值币种')].filter(Boolean).join(' ') || '待披露'],
+    ['交易方式', term('交易方式') || '详见权益文件'],
+    ['每份对应股份', term('每份对应股份') || '待披露'],
+    ['股息安排', facts[1][1]], ['转让条件', asset('转让限制说明') || exit],
+  ] : residential ? [
+    ['合同月租金', asset('合同月租金') || '未提供'],
+    ['月净租金', asset('参考月净租金', '核实净租金') || '未提供'],
+    ['净租金参考期间', asset('净租金参考期间', '净租金核算期间') || '未提供'],
+    ['运营费用', asset('运营费用', '月度运营费用') || '未单独披露'],
+    ['首次发放日期', term('首次租金收益发放日期') || '待披露'],
+    [nextDate ? '下次计划发放' : '后续发放规则', nextDate || term('后续发放规则') || '以分配通知为准'],
+    ['合同总参与比例', facts[2][1]], ['每份权益', rightMapping(o)],
+  ] : facts;
+
+  return <main className="container inner-page project-detail">
     <Breadcrumb c={c} tail={o.title} />
     <div className="detail-heading"><div><p className="eyebrow">{previewOnly ? 'ASSET PREVIEW' : 'PROJECT DETAILS'}</p><h1>{o.title}</h1><p>发行企业 · <a href={companyUrl(c,o)}>{o.issuerName} ↗</a></p></div><Status value={o.status} /></div>
-    {demoHostEnabled() && o.sourcePublicationId && <p className="hint">本页资产、企业、合同与收益资料为关联的模拟演示数据；不代表真实资产或法律文件。</p>}
     <div className="detail-grid"><div className="detail-main">
       <AssetVisual o={o} large />
       {o.siteImages&&o.siteImages.length>1&&<div className="site-property-gallery">{o.siteImages.slice(1).map((src,i)=><img key={src} src={src} alt={o.title+' 房产图片 '+(i+2)}/>)}</div>}
-      <div className="detail-facts"><div><small>底层资产</small><strong>{assetGroup(o)} · {o.category}</strong></div><div><small>投资者取得的权益</small><strong>{o.right}</strong></div><div><small>{previewOnly ? '开放状态' : '最低认购额'}</small><strong>{previewOnly ? '尚未开放' : priceU(o.minimumCents)}</strong></div></div>
-      {!previewOnly && <div className="content-panel return-highlight"><small>{o.right === '债权' ? '合同收益条款' : '核心投资回报指标'}</small><h2>{o.yieldLine}</h2><p>{o.right === '债权' ? '固定利率用于按合同计息；实际支付仍取决于债务人履约，不等于保证兑付。' : '以已披露权益版本与风险文件为准；预期回报不构成实际应付收益。'}</p></div>}
-      {previewOnly && <Notice>此资产类型尚无公开上架项目。认购条件与法律文件待正式披露，目前不可认购。</Notice>}
-      <nav className="detail-tabs" aria-label="详情章节"><a href="#overview">资产概览</a><a href="#rights">权益与收益</a><a href="#offering">发行与认购</a><a href="#issuer">发行企业</a><a href="#documents">法律文件与风险</a></nav>
-      <section className="content-panel" id="overview"><h2>资产概览</h2><p>{publicTerm(o.summary)}</p><div className="info-grid">{o.features.map(([key,value]) => <div key={key}><small>{publicTerm(key)}</small><strong>{publicTerm(value)}</strong></div>)}</div><div className="version-note">底层资产版本：{previewOnly ? '待披露' : publicVersion(o.assetVersion)}</div></section>
-       <section className="content-panel" id="rights"><h2>投资者权益与收益安排</h2>{o.sourcePublicationId ? <p>您取得的权益为{o.right}；回报条件、分配方式和退出安排见下方。</p> : <><p>下面四项分别说明：投资什么项目、取得多少份额、支付多少认购金额、获得什么合同权益。</p><div className="rights-chain"><div><small>项目</small><strong>{o.title}</strong><span>发行企业 {o.issuerName}</span></div><div><small>投资份额</small><strong>{previewOnly ? '待披露' : minimumUnits(o) + ' 份起'}</strong><span>{previewOnly ? '认购条件未开放' : '每份 ' + priceU(o.priceCents) + ''}</span></div><div><small>认购金额</small><strong>{previewOnly ? '待披露' : priceU(o.minimumCents) + ' 起'}</strong><span>认购金额，费用以项目文件为准</span></div><div><small>取得的合同权益</small><strong>{o.right}</strong><span>以有效合同、法定登记与披露文件为准</span></div></div></>}<p className="rights-note">份额凭证与链上记录是权益的技术形式，不自动等于企业股东身份或完整法律权利；认购金额也不等于债权本金或可分配收益。</p><div className="info-grid">{(previewOnly ? facts : o.terms).map(([key,value]) => <div key={key}><small>{publicTerm(key)}</small><strong>{previewOnly ? '待披露' : publicTerm(value)}</strong></div>)}</div>{o.sourcePublicationId && rightsFileIndex >= 0 && <a className="text-link" href={url(c, '/disclosures/' + o.id + '/' + rightsFileIndex)}>查看权益文件 →</a>}<div className="version-note">权益条款版本：{previewOnly ? '待披露' : publicVersion(o.instrumentVersion)}</div></section>
+      <div className="detail-facts">
+        <div><small>底层资产</small><strong>{o.category}</strong></div>
+        <div><small>所在地区</small><strong>{o.place}</strong></div>
+        <div><small>投资者权益</small><strong>{o.right}</strong></div>
+      </div>
+      <nav className="detail-tabs" aria-label="详情章节">
+        <a href="#overview">资产介绍</a>
+        {!previewOnly && <><a href="#income">{debt ? '还本付息' : equity ? '股份与分红' : '收益来源'}</a><a href="#rights">投资者权益</a></>}
+        <a href="#issuer">发行企业</a><a href="#documents">文件与风险</a><a href="#disclosure" onClick={() => document.querySelector('details.project-disclosure')?.setAttribute('open', '')}>详细披露</a>
+      </nav>
+      <section className="content-panel" id="overview">
+        <h2>{equity ? '企业概况' : debt ? '借款概况' : '资产介绍'}</h2>
+        <p>{publicTerm(o.summary)}</p>
+        <ProjectFields rows={highlights.length ? highlights : o.features} />
+      </section>
+      {!previewOnly && <>
+        <section className="content-panel" id="income">
+          <h2>{debt ? '还本付息' : equity ? '股份与分红' : '收益来源与分配'}</h2>
+          <p>{debt ? o.yieldLine : equity ? '股息分配取决于企业可分配利润和股东决议。' : facts[0][1] + ' · ' + facts[1][1] + '分配'}</p>
+          <ProjectFields rows={income} />
+          {rent && <div className="rent-basis">
+            <strong>参考年化租金分配率 {rent.rate}</strong>
+            <p>按 {rent.period} 的月净租金 {rent.monthly.toLocaleString('zh-CN')} USDT × 每份参与比例 {rent.percent}% × 12 ÷ 每份价格 {priceU(o.priceCents)} 计算。</p>
+            <p>按单月净租金折算，仅反映租金分配。空置、欠租和费用变化会影响实际分配金额。</p>
+          </div>}
+          {residential && !rent && <p>参考年化租金分配率暂不可用。计算需要同币种的月净租金、参考月份、每份参与比例和发行价格。</p>}
+        </section>
+        <section className="content-panel" id="rights">
+          <h2>投资者权益</h2>
+          <ProjectFields rows={[
+            ['所获权益', o.right], ['权益期限', investmentPeriod(o)],
+            [residential ? '权益登记日' : '每份权益', residential ? term('权益登记日规则') || '详见核心协议' : rightMapping(o)],
+            [debt ? '本金偿还' : '退出安排', exit],
+            ...o.terms.filter(([label]) => ['表决权', '锁定期', '可分配收益口径', '本期计划股份'].includes(label)),
+          ]} />
+          {rightsFileIndex >= 0 && <button type="button" className="text-link file-link" onClick={() => setFile(rightsFileIndex)}>查看权益文件 ↗</button>}
+        </section>
+      </>}
+      <section className="content-panel company-panel" id="issuer"><div className="company-avatar">{o.issuerName.slice(0,1)}</div><div><small>发行企业</small><h2>{o.issuerName}</h2><p>企业认证不代表资产安全或收益担保。</p><a className="text-link" href={companyUrl(c,o)}>查看企业信息 →</a></div></section>
+      <section className="content-panel" id="documents">
+        <h2>法律文件与风险</h2>
+        <DocumentList offering={o} open={setFile} />
+        <Notice>{publicTerm(o.risk || '请核对项目文件，投资可能损失本金。')}</Notice>
+      </section>
+      <details className="project-disclosure" id="disclosure">
+        <summary>详细披露</summary>
+        <section className="content-panel"><h2>完整资产资料</h2>
+          <ProjectFields rows={o.features} />
+          <div className="version-note">底层资产版本：{previewOnly ? '待披露' : publicVersion(o.assetVersion)}</div>
+        </section>
+        {!previewOnly && <section className="content-panel">
+          <h2>完整权益条款</h2><ProjectFields rows={o.terms} />
+          <div className="version-note">权益条款版本：{publicVersion(o.instrumentVersion)}</div>
+        </section>}
       {o.returnMethodology && <section className="content-panel" id="return-basis"><h2>回报测算依据</h2><div className="info-grid"><div><small>测算价格与日期</small><strong>{o.returnMethodology.priceAtCalculation} USDT · {o.returnMethodology.calculatedAt}</strong></div><div><small>期间与口径</small><strong>{o.returnMethodology.period} · {o.returnMethodology.incomeBasis}</strong></div><div><small>资本增值</small><strong>{o.returnMethodology.includesAppreciation ? '包含' : '不包含'}</strong></div><div><small>费用与税费</small><strong>{o.returnMethodology.feesAndTaxes}</strong></div><div><small>主要假设</small><strong>{o.returnMethodology.assumptions}</strong></div><div><small>测算依据</small><strong>{o.returnMethodology.evidence}</strong></div></div><Notice>{o.returnMethodology.risks}</Notice></section>}
        {o.sourcePublicationId && <section className="content-panel" id="legal-entities">
          <h2>{o.spv ? 'SPV 与法律主体' : '法律主体与权利归属'}</h2>
@@ -183,13 +338,37 @@ function Detail({ c, o }: { c: Channel; o: Offering }) {
         <div><small>发行容量</small><strong>{o.supplyUnits == null ? '待核实' : o.supplyUnits + ' 份'}</strong></div><div><small>可售容量</small><strong>{currentRemaining == null ? '待核实' : currentRemaining + ' 份'}</strong></div>
         <div><small>每份价格</small><strong>{priceU(o.priceCents)}</strong></div><div><small>最低认购额</small><strong>{priceU(o.minimumCents)}</strong></div>
       </div>}<div className="version-note">项目披露版本：{previewOnly ? '待披露' : publicVersion(o.offeringVersion)} · 资产估值不等于募集额</div></section>
-      <section className="content-panel company-panel" id="issuer"><div className="company-avatar">{o.issuerName.slice(0,1)}</div><div><small>发行企业</small><h2>{o.issuerName}</h2><p>企业认证不代表资产安全或收益担保。</p><a className="text-link" href={companyUrl(c,o)}>查看企业信息 →</a></div></section>
-      <section className="content-panel" id="documents"><h2>法律文件与风险</h2><p>{o.sourcePublicationId ? demoHostEnabled() ? '以下为演示文件摘要及版本；正式文件原件尚未提供。' : '已发布资料的类别与版本如下；正式文件原件尚未提供，暂不可查看或下载。' : '正式文件原件尚未提供，暂不可查看或下载。'}</p><div className="document-list">{o.sourcePublicationId ? o.documents.map((d,index) => <div key={d.id || d.name}><span>{d.category || '披露文件'}{demoHostEnabled() ? '（演示摘要）' : '（原件待核验）'}</span><small>{publicVersion(d.version)}</small><a className="text-link" href={url(c, '/disclosures/' + o.id + '/' + index)}>{demoHostEnabled() ? '查看演示摘要 →' : '查看文件信息 →'}</a></div>) : <p>当前暂无可核对的正式文件原件。</p>}</div><Notice>{publicTerm(o.risk || '请以完整法律文件和风险披露为准；本金可能损失。')}</Notice></section>
-    </div><aside className="summary-card action-panel"><p className="eyebrow">{previewOnly ? 'PREVIEW' : 'INVESTMENT TERMS'}</p><h2>{previewOnly ? '开放状态' : '认购信息'}</h2><Status value={o.status} />{previewOnly ? <><p>项目尚未开放，价格、容量与认购时间待正式披露。</p><a className="button button-secondary" href={url(c,'/opportunities')}>返回公开项目</a></> : <><div className="summary-price"><small>最低认购额</small><strong>{priceU(o.minimumCents)}</strong></div><div className="summary-row"><span>期限 / 分配</span><strong>{investmentPeriod(o)}</strong></div>{facts.map(([key,value]) => <div className="summary-metric" key={key}><small>{publicTerm(key)}</small><strong>{publicTerm(value)}</strong></div>)}<p className="action-reason">{action.enabled && !capacityReady ? '可售容量不足或待核实，暂不可认购' : '请核对项目条件与文件后继续。'}</p><Button href={action.enabled && capacityReady ? actionUrl : undefined} disabled={!action.enabled || !capacityReady}>{action.enabled && !capacityReady ? '暂不可认购' : action.enabled ? '立即认购' : action.label} <span aria-hidden="true">→</span></Button><p className="summary-foot">确认金额 → 阅读文件 → 付款状态 → 查看进度<br />请以页面实际服务状态为准。</p></>}</aside></div>
+      </details>
+    </div>
+    <aside className="summary-card action-panel purchase-panel">
+      {previewOnly ? <><h2>项目尚未开放</h2><Button href={url(c,'/opportunities')} secondary>返回公开项目</Button></> : <>
+        <div className="project-metric">
+          <small>{headline}</small><strong>{metric}</strong>
+          <p>{debt ? '利息按合同计算，实际支付取决于偿付能力。' : equity ? '股息取决于可分配利润与有效决议。' :
+            rent ? '按 ' + rent.period + ' 的月净租金折算，实际分配随租赁情况变化。' : o.yieldLine}</p>
+        </div>
+        <div className="summary-row"><span>最低认购额</span><strong>{priceU(o.minimumCents)}</strong></div>
+        <div className="summary-row"><span>每份价格</span><strong>{priceU(o.priceCents)}</strong></div>
+        <div className="summary-row"><span>期限{!equity && ' / 分配'}</span><strong>{investmentPeriod(o)}</strong></div>
+        <div className="summary-row"><span>{debt ? '还本方式' : '退出安排'}</span><strong>{exit}</strong></div>
+        <div className="sale-progress">
+          <div><span>认购进度</span><strong>{progress == null ? '待核实' : Number(progress.toFixed(2)) + '%'}</strong></div>
+          {progress != null && <progress max="100" value={progress} aria-label="认购进度" />}
+          <small>{progress != null && `剩余 ${currentRemaining} 份 / `}发行总量 {o.supplyUnits == null ? '待核实' : o.supplyUnits + ' 份'}</small>
+        </div>
+        <Button href={action.enabled && capacityReady ? actionUrl : undefined} disabled={!action.enabled || !capacityReady}>
+          {action.enabled ? capacityReady ? '立即认购' : '暂不可认购' : action.label} <span aria-hidden="true">→</span>
+        </Button>
+        <p className="summary-foot">{action.enabled && !capacityReady ? '可售份额不足或待核实' : '认购截止 ' + (o.closesAt || '待披露') + '（UTC+8）'}</p>
+      </>}
+    </aside></div>
+    {file !== null && <DocumentReader offering={o} channel={c} initialIndex={file} close={() => setFile(null)} />}
   </main>;
-}function Company({ c, issuerId }: { c: Channel; issuerId: string }) {
-  const publishedIssuer = offerings.find(o => o.issuerId === issuerId && o.sourcePublicationId);
-  const company = issuers[issuerId as keyof typeof issuers] || (publishedIssuer ? { name: publishedIssuer.issuerName, legal: publishedIssuer.issuerName, region: publishedIssuer.place, business: '以获准公开的发行资料为准', disclosure: '仅展示已授权公开的项目资料', intro: '发行企业信息以已发布的披露版本为准。' } : undefined);
+}
+
+function Company({ c, issuerId }: { c: Channel; issuerId: string }) {
+  const publishedIssuer = publicOfferings(c).find(o => o.issuerId === issuerId && o.sourcePublicationId);
+  const company = publishedIssuer ? { name: publishedIssuer.issuerName, legal: publishedIssuer.issuerName, region: publishedIssuer.issuerJurisdiction || '待披露', business: '以获准公开的发行资料为准', disclosure: '仅展示已授权公开的项目资料', intro: '发行企业信息以已发布的披露版本为准。' } : issuers[issuerId as keyof typeof issuers];
   if (!company || !canShowCompany(offerings,c,issuerId,noListings)) return <NotFound c={c} />;
   const list = publicOfferings(c).filter(o => o.issuerId === issuerId && (o.listing === 'active' || o.sourcePublicationId));
   const previews = c.kind === 'v' ? publicOfferings(c).filter(o => o.issuerId === issuerId && o.listing === 'pending' && !o.sourcePublicationId) : [];
@@ -198,9 +377,6 @@ function Detail({ c, o }: { c: Channel; o: Offering }) {
     <section className="content-panel"><h2>企业介绍</h2><p>{publicTerm(company.intro)}</p><div className="info-grid"><div><small>注册国家 / 地区</small><strong>{publicTerm(company.region)}</strong></div><div><small>业务方向</small><strong>{publicTerm(company.business)}</strong></div><div><small>经授权公开资料</small><strong>{publicTerm(company.disclosure)}</strong></div><div><small>企业与底层资产权利人</small><strong>可能不同；以各项目资产文件为准</strong></div></div><Notice>企业认证不代表资产安全或收益担保。</Notice></section>
     <div className="section-head"><h2>当前公开项目</h2></div>{list.length ? <div className={cardGridClass(list.length)}>{list.map(o => <Card key={o.id} c={c} o={o} />)}</div> : <Empty c={c} title="暂无当前渠道公开项目" detail="该企业目前没有公开上架项目。" />}{previews.length > 0 && <section className="preview-section"><div className="section-head"><h2>待开放资产类型</h2></div><div className={cardGridClass(previews.length)}>{previews.map(o => <Card key={o.id} c={c} o={o} />)}</div></section>}
   </main>;
-}const stepSlugs = ['quote','documents','payment','progress'] as const;
-function Subscribe({ c, o, step }: { c: Channel; o: Offering; step: number }) {
-  return <SubscriptionPage channel={c} offering={o} step={step} scenario={scenario} />;
 }
 function Placeholder({ c, name }: { c: Channel; name: string }) {
   const from = new URLSearchParams(location.search).get('from');
@@ -223,7 +399,7 @@ function Demo() {
     location.reload();
   };
   const items: [string,string,string][] = [['normal','未登录 · 正常项目','/m/opportunities/residence-01'],['ready','已登录且 KYC 已通过 · Mock','/m/opportunities/residence-01'],['kyc-required','已登录但需 KYC · Mock','/m/subscribe/residence-01/documents'],['upcoming','即将开放','/m/opportunities/residence-01'],['paused','暂停认购','/m/opportunities/residence-01'],['ended','认购已结束','/m/opportunities/residence-01'],['unknown','状态待核实','/m/opportunities/residence-01'],['no-listings','M 无有效 Listing','/m'],['mock-loading','加载状态预览','/m/opportunities'],['mock-error','异常状态预览','/m/opportunities'],['v-asset-harbor','V 海岚 · 四类房地产模板','/v/harbor/opportunities'],['v-asset-cedar','V 杉衡 · 债权及股权模板','/v/cedar/opportunities'],['payment-pending','付款待核实','/m/subscribe/residence-01/progress'],['payment-failed','付款失败','/m/subscribe/residence-01/progress'],['payment-unknown','付款状态未知','/m/subscribe/residence-01/progress'],['registration-pending','法定登记待核实','/m/subscribe/residence-01/progress'],['delivery-pending','Token 交付待核实','/m/subscribe/residence-01/progress']];
-  return <main className="container inner-page"><p className="eyebrow">UNIFIED TEST CENTER</p><h1>投资者测试模块</h1><p>只改变本机前端 Mock 场景；不会产生真实登录、KYC、付款或登记事实。</p><div className="demo-controls">{items.map(([value,label,dest]) => <button key={value} onClick={() => set(value,dest)}>{label}</button>)}</div><p>当前页面场景：{scenario}</p><section className="content-panel demo-account"><h2>账户 / KYC / MPC 状态模拟</h2><p>先在对应渠道建立本地示例账户，再在此切换服务结果。状态变化仅影响该渠道账户。</p><div className="demo-account-controls"><label>账户渠道<select value={scope} onChange={event => {sessionStorage.setItem('rwa-v11-joint-control-scope',event.target.value);setScope(event.target.value)}}>{availableScopes.map(value=><option key={value} value={value}>{value}</option>)}</select></label><label>KYC 结果<select value={kyc} onChange={event => setKyc(event.target.value as KycStatus)}>{(['not-started','processing','supplement','approved','failed','expired','unknown'] as KycStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><label>MPC 结果<select value={mpc} onChange={event => setMpc(event.target.value as MpcStatus)}>{(['creating','ready','failed','unknown','service-gated'] as MpcStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><button className="button" type="button" disabled={!demoAccount} onClick={applyAccount}>应用 Mock 结果</button></div><p>{demoAccount ? '当前账户：'+demoAccount.email : '该渠道当前标签未登录。'} <a className="text-link" href={scope + '/account'}>打开本地账户模拟 →</a></p><p><a className="text-link" href={scope + '/subscribe/' + (selected.kind === 'v' && selected.issuerSlug === 'cedar' ? 'debt-01' : 'residence-01') + '/quote'}>打开四步认购模拟 →</a></p></section><TestWalletControls key={scope} channel={selected} /><DemoBusinessControls key={scope} channel={selected} /><DemoDistributionControls key={scope} channel={selected} /><a className="text-link" href="/m">进入 M 首页 →</a></main>;
+  return <main className="container inner-page"><p className="eyebrow">UNIFIED TEST CENTER</p><h1>投资者测试模块</h1><p>只改变本机前端 Mock 场景；不会产生真实登录、KYC、付款或登记事实。</p><div className="demo-controls">{items.map(([value,label,dest]) => <button key={value} onClick={() => set(value,dest)}>{label}</button>)}</div><p>当前页面场景：{scenario}</p><section className="content-panel demo-account"><h2>账户 / KYC / MPC 状态模拟</h2><p>先在对应渠道建立本地示例账户，再在此切换服务结果。状态变化仅影响该渠道账户。</p><div className="demo-account-controls"><label>账户渠道<select value={scope} onChange={event => {sessionStorage.setItem('rwa-v11-joint-control-scope',event.target.value);setScope(event.target.value)}}>{availableScopes.map(value=><option key={value} value={value}>{value}</option>)}</select></label><label>KYC 结果<select value={kyc} onChange={event => setKyc(event.target.value as KycStatus)}>{(['not-started','processing','supplement','approved','failed','expired','unknown'] as KycStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><label>MPC 结果<select value={mpc} onChange={event => setMpc(event.target.value as MpcStatus)}>{(['creating','ready','failed','unknown','service-gated'] as MpcStatus[]).map(value => <option key={value} value={value}>{value}</option>)}</select></label><button className="button" type="button" disabled={!demoAccount} onClick={applyAccount}>应用 Mock 结果</button></div><p>{demoAccount ? '当前账户：'+demoAccount.email : '该渠道当前标签未登录。'} <a className="text-link" href={scope + '/account'}>打开本地账户模拟 →</a></p><p><a className="text-link" href={scope + '/subscribe/' + (selected.kind === 'v' && selected.issuerSlug === 'cedar' ? 'debt-01' : 'residence-01') + '/quote'}>打开三步认购模拟 →</a></p></section><TestWalletControls key={scope} channel={selected} /><DemoBusinessControls key={scope} channel={selected} /><DemoDistributionControls key={scope} channel={selected} /><a className="text-link" href="/m">进入 M 首页 →</a></main>;
 }
 function App() {
   if(savedSiteMode&&(!savedIssuerSite||savedIssuerSiteError))return <main className="container inner-page"><h1>企业网站暂不可访问</h1><p>{savedIssuerSiteError||'企业网站映射待核实。'}</p><p>请向企业核对已保存的网址；未切换到其他企业。</p></main>;
@@ -241,17 +417,17 @@ function App() {
   const messageMatch = /^\/messages\/([^/]+)$/.exec(tail);
   const documentMatch = /^\/disclosures\/([^/]+)\/(\d+)$/.exec(tail);
   const announcementMatch = /^\/disclosures\/announcements?\/([^/]+)$/.exec(tail);
-  const accountMatch = /^\/account(\/profile|\/kyc|\/wallets|\/security|\/tickets)?$/.exec(tail);
+  const accountMatch = /^\/account(\/profile|\/kyc|\/wallets|\/tickets)?$/.exec(tail === '/account/security' ? '/account' : tail);
   const visible = publicOfferings(c);
   let content: React.ReactNode;
   if (scenario === 'mock-loading' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="status"><h1>正在加载项目</h1><p>正在获取当前渠道的公开项目信息。</p><Button href={url(c)} secondary>返回首页</Button></div></main>;
   else if (scenario === 'mock-error' && (tail === '/opportunities' || detailMatch)) content = <main className="container inner-page"><div className="empty" role="alert"><h1>项目暂时无法显示</h1><p>当前无法核实项目信息，请稍后重试。</p><Button href={url(c)} secondary>返回首页</Button></div></main>;
-  else if (tail === '/') content = <Home c={c} />;
+  else if (tail === '/') content = <InvestorHome channel={c} projects={visible} portalName={brand(c)} disclosureError={!!publishedDisclosureError} />;
   else if (tail === '/opportunities') content = <List c={c} />;
   else if (detailMatch) { const o = visible.find(item => item.id === detailMatch[1]); content = o ? <Detail c={c} o={o} /> : <NotFound c={c} />; }
   else if (companyMatch) content = <Company c={c} issuerId={companyMatch[1]} />;
-  else if (stepMatch) { const o = visible.find(item => item.id === stepMatch[1]); content = o && o.status === '认购中' ? <Subscribe c={c} o={o} step={stepSlugs.indexOf(stepMatch[2] as typeof stepSlugs[number])} /> : <NotFound c={c} />; }
-  else if (orderMatch) content = <OrderDetailPage channel={c} id={safeDecode(orderMatch[1])} />;
+  else if (stepMatch) { const o = visible.find(item => item.id === stepMatch[1]); content = o && o.status === '认购中' ? <SubscriptionPage channel={c} offering={o} step={stepMatch[2] === 'payment' ? 1 : stepMatch[2] === 'progress' ? 2 : 0} /> : <NotFound c={c} />; }
+  else if (orderMatch) content = <OrderDetailPage visible={visible} channel={c} id={safeDecode(orderMatch[1])} />;
   else if (holdingMatch) content = <HoldingDetailPage channel={c} id={safeDecode(holdingMatch[1])} />;
   else if (distributionMatch) content = <DistributionDetailPage channel={c} id={safeDecode(distributionMatch[1])} />;
   else if (ticketMatch) content = <TicketDetailPage channel={c} id={safeDecode(ticketMatch[1])} />;
@@ -259,29 +435,35 @@ function App() {
   else if (announcementMatch) content = <AnnouncementDetailPage channel={c} id={safeDecode(announcementMatch[1])} noListings={noListings} />;
   else if (documentMatch) content = <DisclosureDocumentPage channel={c} offeringId={safeDecode(documentMatch[1])} index={Number(documentMatch[2])} noListings={noListings} />;
   else if (accountMatch) content = <AccountPage channel={c} section={accountMatch[1] || ''} />;
-  else if (tail === '/investments') content = <InvestmentsPage channel={c} />;
+  else if (tail === '/investments') content = <InvestmentsPage visible={visible} channel={c} />;
   else if (tail === '/support') content = <SupportPage channel={c} />;
   else if (tail === '/messages') content = <MessagesPage channel={c} noListings={noListings} />;
   else if (tail === '/disclosures') content = <DisclosuresPage channel={c} noListings={noListings} />;
   else if (['/terms','/privacy'].includes(tail)) content = <Placeholder c={c} name={{ '/terms':'使用条款','/privacy':'隐私政策' }[tail]!} />;
   else content = <NotFound c={c} />;
-  return <><Header c={c} />{content}<Footer c={c} /><QuickTestAssistant channel={c} /></>;
+  return <><Header c={c} />{content}<Footer c={c} /></>;
 }
 function applyPaidClaimCredits() {
-  for (const item of loadJointClaimEvents(localStorage, location.hostname, readAllOrders()))
+  for (const item of loadJointClaimEvents(investorStorage(), location.hostname, readAllOrders()))
     if (item.state === 'paid' && item.accountId) {
-      if (item.kind === 'dividend' && Number.isSafeInteger(item.sourceAmountMicroU) && item.sourceAmountMicroU! > 0)
-        creditDemoWalletMicroU(item.accountId, item.id, item.sourceAmountMicroU!);
+      const destination=walletKey(item.accountId,claimAddress(item));
+      if (Number.isSafeInteger(item.sourceAmountMicroU) && item.sourceAmountMicroU! > 0)
+        creditDemoWalletMicroU(item.accountId, item.id, item.sourceAmountMicroU!,destination);
       else if (item.kind !== 'dividend' && typeof item.grossCents === 'number' && Number.isSafeInteger(item.grossCents))
-        creditDemoWallet(item.accountId, item.id, item.grossCents);
+        creditDemoWalletMicroU(item.accountId, item.id, item.grossCents*10_000,destination);
     }
 }
-if (jointTestEnabled(localStorage, location.hostname)) {
+if (jointTestEnabled(investorStorage(), location.hostname)) {
   applyPaidClaimCredits();
   window.addEventListener('storage', event => {
-    if (event.key === JOINT_TEST_CLAIM_EVENTS) applyPaidClaimCredits();
-    if ([JOINT_TEST_PUBLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_APPLICATIONS, JOINT_TEST_CLAIM_EVENTS, 'rwa-v11-joint-income', 'rwa-v11-demo-business-date'].includes(event.key || '')) location.reload();
+    const prefix = lifecyclePrefix();
+    if (!event.key?.startsWith(prefix)) return;
+    const key = event.key.slice(prefix.length);
+    if (key === JOINT_TEST_CLAIM_EVENTS) applyPaidClaimCredits();
+    if ([JOINT_TEST_PUBLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_APPLICATIONS, JOINT_TEST_CLAIM_EVENTS, 'rwa-v11-joint-income', 'rwa-v11-demo-business-date'].includes(key) || (prefix && key === 'rwa-v11-joint-equity-orders')) location.reload();
   });
 }
+// Re-check the current session when history restores a page after sign-out.
+window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
 if(savedSiteMode)window.addEventListener('storage',event=>{if(event.key===(issuerPublicScope(window.location.search)?.prefix||'')+ISSUER_SITES_KEY)location.reload();});

@@ -1,3 +1,5 @@
+import { investorStorage, lifecyclePrefix } from './lifecycleStorage.ts';
+import { sandboxAddress } from './wallet.ts';
 import { basePath, type Channel } from './domain.ts';
 
 export type KycStatus = 'not-started' | 'processing' | 'supplement' | 'approved' | 'failed' | 'expired' | 'unknown';
@@ -23,7 +25,7 @@ export const newAccount = (channel: Channel, email: string, now: string, operati
 export const withMpcResult = (account: AccountRecord, result: 'ready' | 'failed' | 'unknown', address?: string): AccountRecord => {
   if (account.mpc === 'ready') return account;
   if (result !== 'ready') return { ...account, mpc: result };
-  return { ...account, mpc: 'ready', mpcAddress: address || 'Mock MPC · 0xA1…E4', defaultWallet: account.defaultWallet || 'mpc' };
+  return { ...account, mpc: 'ready', mpcAddress: address || sandboxAddress(account.id,'mpc'), defaultWallet: account.defaultWallet || 'mpc' };
 };
 export const withOwnWallet = (account: AccountRecord, address: string, verified: boolean): AccountRecord => {
   const revoked = account.defaultWallet === 'own' && !verified;
@@ -45,17 +47,25 @@ export const safeAccountReturn = (channel: Channel, from: string | null) => {
 };
 export const readAccount = (channel: Channel, email: string): AccountRecord | null => {
   try {
-    const raw = localStorage.getItem(accountKey(channel,email));
+    const raw = investorStorage().getItem(accountKey(channel,email));
     const value = raw ? JSON.parse(raw) as AccountRecord : null;
-    return value?.id === basePath(channel) + ':' + normalizeEmail(email) ? { ...value, walletVersion:value.walletVersion || 0 } : null;
+    return value?.id === basePath(channel) + ':' + normalizeEmail(email) ? { ...value, walletVersion:value.walletVersion || 0,
+      mpcAddress: value.mpcAddress === 'Mock MPC · 0xA1…E4' ? sandboxAddress(value.id,'mpc') : value.mpcAddress } : null;
   } catch { return null; }
 };
 export const activeAccount = (channel: Channel): AccountRecord | null => {
-  const email = sessionStorage.getItem(activeAccountKey(channel));
+  const email = investorStorage(sessionStorage).getItem(activeAccountKey(channel));
   return email ? readAccount(channel,email) : null;
 };
 export const saveAccount = (channel: Channel, account: AccountRecord) => {
-  localStorage.setItem(accountKey(channel,account.email),JSON.stringify(account));
-  sessionStorage.setItem(activeAccountKey(channel),account.email);
+  investorStorage().setItem(accountKey(channel,account.email),JSON.stringify(account));
+  if (lifecyclePrefix()) {
+    const {id,email,kyc}=account;
+    investorStorage().setItem('rwa-joint-kyc:'+encodeURIComponent(id),JSON.stringify({id,email,kyc}));
+  }
+  investorStorage(sessionStorage).setItem(activeAccountKey(channel),account.email);
 };
-export const signOut = (channel: Channel) => sessionStorage.removeItem(activeAccountKey(channel));
+export const signOut = (channel: Channel) => {
+  const session = investorStorage(sessionStorage);
+  session.removeItem(activeAccountKey(channel));
+};

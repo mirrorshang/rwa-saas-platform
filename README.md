@@ -1,6 +1,8 @@
 # RWA SaaS Platform
 
-当前正式开发版本为 **V1.1**，`main` 是唯一正式开发主线。三端正式应用代码保留原路径。Issuer **1.1 最终前端产品版（1.1.0）** 已获负责人暂定人工验收通过；Website/V/M/P 不纳入本次最终验收。历史版本与治理结论见[治理报告](docs/REPOSITORY-GOVERNANCE/G02-FINAL-REPOSITORY-GOVERNANCE-REPORT.md)。
+2026-12-18 经产品负责人确认 V/M 前端验收及整合，现行入口与认购流程按本版执行。官网“投资者平台”进入 M，企业登录进入 Issuer，企业在“投资者门户”保存配置后点“打开投资者网站”进入本企业 V。
+
+在三个应用分别安装锁定依赖后，用 Node.js 22.18+ 在仓库根目录运行 `node apps/issuer/scripts/start-frontend-demo.mjs`，打开 [官网](http://127.0.0.1:5198/)。 [V/M 现行 PRD](docs/INVESTOR-PLATFORMS/V-M-V1.1-DEVELOPER-PRD.md)
 
 ## 产品端与实现状态
 
@@ -16,7 +18,7 @@
 
 ## Issuer 1.1 最终交付
 
-[唯一正式PRD](docs/PRODUCT/ISSUER-V1.1-FINAL-PRD.md) · [使用手册](docs/V1.1/S08/issuer/ISSUER-V1.1-USER-MANUAL.md) · [发布/工程索引](docs/ENGINEERING-HANDOVER/ISSUER-V1.1.0-RELEASE.md)。完整演示为本机5195的 /issuer?closureDemo=normal（exception/empty），启动及退出见[快速开始](docs/ENGINEERING-HANDOVER/ENGINEERING-QUICKSTART.md)。正式main/标签及组织同步以实际回执为准，不代表生产上线。
+[Issuer 正式 PRD](docs/PRODUCT/ISSUER-V1.1-FINAL-PRD.md) · [使用手册](docs/V1.1/S08/issuer/ISSUER-V1.1-USER-MANUAL.md) · [发布/工程索引](docs/ENGINEERING-HANDOVER/ISSUER-V1.1.0-RELEASE.md)。完整演示为本机5195的 /issuer?closureDemo=normal（exception/empty），启动及退出见[快速开始](docs/ENGINEERING-HANDOVER/ENGINEERING-QUICKSTART.md)。正式main/标签及组织同步以实际回执为准，不代表生产上线。
 
 ## 文档入口
 

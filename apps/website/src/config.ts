@@ -1,9 +1,11 @@
+import { demoOrigin } from './demoEnvironment';
+
 export const site = {
   brand: 'WDEX SaaS',
   demoLabel: 'UI预览 / 模拟演示，不代表实际服务完成',
 } as const;
 
-// M端仍为规划中的独立网站。仅在正式部署与监管上线许可后开启。
+// 公开站点按发布配置开放。本机整合演示通过独立端口进入 M。
 export const marketplace = {
   status: 'prelaunch' as 'prelaunch' | 'open',
   opportunitiesUrl: '',
@@ -38,9 +40,9 @@ export const paths = {
   upgrade: '/standard-upgrade',
 } as const;
 
-// 筹备期导向W站现有说明，不生成虚假的M端路由或外部URL。
-export const marketplaceIsOpen = marketplace.status === 'open'
-  && /^https:\/\//i.test(marketplace.opportunitiesUrl);
-export const marketplaceLink = marketplaceIsOpen
-  ? marketplace.opportunitiesUrl
-  : paths.investorPlatform;
+const marketOrigin = demoOrigin(import.meta.env.VITE_DEMO_MARKET_PORT);
+const publicMarketOpen = marketplace.status === 'open' && /^https:\/\//i.test(marketplace.opportunitiesUrl);
+export const marketplaceIsOpen = !!marketOrigin || publicMarketOpen;
+export const marketplaceLink = marketOrigin
+  ? marketOrigin + '/m'
+  : publicMarketOpen ? marketplace.opportunitiesUrl : paths.investorPlatform;

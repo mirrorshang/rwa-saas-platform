@@ -1,3 +1,5 @@
+import { historyPortfolio, includeHistory } from './portfolioHistory.ts';
+import { investorStorage } from './lifecycleStorage.ts';
 import { basePath, type Channel } from './domain.ts';
 import type { AccountRecord } from './account.ts';
 import { orderVisibleTo, type MockOrder } from './subscription.ts';
@@ -21,14 +23,14 @@ export const ownTickets = (tickets:readonly MockTicket[],account:AccountRecord|n
   account ? tickets.filter(ticket => ticketVisibleTo(ticket,account,channel)).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt)) : [];
 export const readAllTickets = ():MockTicket[] => {
   const result:MockTicket[] = [];
-  for(let index=0;index<localStorage.length;index++) {
-    const key=localStorage.key(index);
+  for(let index=0;index<investorStorage().length;index++) {
+    const key=investorStorage().key(index);
     if(!key?.startsWith('rwa-mock-ticket:')) continue;
-    try { const ticket=JSON.parse(localStorage.getItem(key)||'null') as MockTicket|null; if(ticket?.id&&ticket?.accountId) result.push(ticket); } catch { /* Ignore invalid local Mock records. */ }
+    try { const ticket=JSON.parse(investorStorage().getItem(key)||'null') as MockTicket|null; if(ticket?.id&&ticket?.accountId) result.push(ticket); } catch { /* Ignore invalid local Mock records. */ }
   }
-  return result;
+  return includeHistory(result, historyPortfolio?.tickets);
 };
-export const saveTicket = (ticket:MockTicket) => localStorage.setItem(ticketKey(ticket.id),JSON.stringify(ticket));
+export const saveTicket = (ticket:MockTicket) => investorStorage().setItem(ticketKey(ticket.id),JSON.stringify(ticket));
 
 export const createTicket = (account:AccountRecord|null,channel:Channel,category:TicketCategory,description:string,orders:readonly MockOrder[],now:string,id:string,orderId?:string,offeringId?:string,transactionHash?:string,screenshotName?:string): {ticket?:MockTicket;error?:string} => {
   if(!account) return {error:'请先登录当前渠道账户'};

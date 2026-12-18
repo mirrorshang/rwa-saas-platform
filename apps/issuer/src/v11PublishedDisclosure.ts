@@ -1,4 +1,4 @@
-import type { Asset, PublicationSnapshot, ReturnDisclosure } from "./data.ts";
+import type { AppState, Asset, PublicationSnapshot, ReturnDisclosure } from "./data.ts";
 import { authorizedPublicFile, v11DisclosureIssues } from "./v11Disclosure.ts";
 import { spvRoles, v11InstrumentMissing } from "./v11Instrument.ts";
 import { assetTemplates, type AssetTemplateName } from "./v11AssetTemplates.ts";
@@ -6,6 +6,18 @@ import { residentialMoney, residentialMoneyFields, type ResidentialMoneyKind } f
 import { validPropertyImage } from './residentialReference.ts';
 
 export const DISCLOSURE_SCHEMA = "1.1.0" as const;
+
+// Publish only a unique, deployed subscription contract in the local sale envelope.
+export function publishedEscrow(state: AppState, dto: PublishedOfferingDisclosure) {
+  const { offeringId, publicationId } = dto.source;
+  const contracts = state.tokenQueryEvidence?.contracts.filter(c => c.kind === 'subscription' && c.status === '已部署') ?? [];
+  const matches = contracts.filter(c => c.offeringIds.includes(offeringId));
+  if (matches.length !== 1) return;
+  const { address, chainId, offeringIds } = matches[0];
+  if (!address || chainId !== 10 || offeringIds.length !== 1 ||
+      contracts.some(c => c !== matches[0] && c.address?.toLowerCase() === address.toLowerCase())) return;
+  return { offeringId: dto.issuer.slug + '--' + offeringId, publicationId, address, chainId, verified: true };
+}
 
 export function publicAssetFacts(asset: Asset): { key: string; label: string; value: string }[] {
   const labels: Record<string, string> = assetTemplates[asset.subtype as AssetTemplateName]?.fields || {};

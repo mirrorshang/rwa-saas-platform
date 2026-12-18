@@ -50,6 +50,8 @@ test('债权合同利率与发行方预期回报分列，缺失最低认购额�
 
 test('V 读取 Issuer 版本数据，M 未获独立上架不显示且认购保持关闭', () => {
   const [offering] = loadPublishedDisclosures([dto()], images);
+  assert.equal(offering.issuerJurisdiction, '中国');
+  assert.equal(offering.place, '北京');
   assert.equal(offering.sourcePublicationId, 'PUB-1');
   assert.equal(offering.priceCents, 10000);
   assert.deepEqual(offering.features.find(([k]) => k === '物业位置'), ['物业位置', '公开地点']);

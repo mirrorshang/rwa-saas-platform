@@ -89,7 +89,8 @@ export function loadPublishedDisclosures(raw: unknown, images: { residence: stri
     const approvedListing = localListingDecisions ? locallyListedOnM(id, localListingDecisions) : channels.mListingApproved === true && approvedMListingIds.includes(id);
     if (directEquity) for (const fact of facts) if (fact[0] === '当前已发行总股数') fact[0] = '披露基准日已发行总股数';
     return {
-      id, issuerId: slug, issuerSlug: slug, issuerName: optionalText(issuer.legalName) || '发行企业待核实',
+      id, issuerId: slug, issuerSlug: slug, issuerName, issuerJurisdiction: optionalText(issuer.jurisdiction) ?? undefined,
+      assetName: optionalText(asset.name) ?? undefined,
       title: requiredText(offering, 'name'), category: category(requiredText(asset, 'subtype')), place: optionalText(asset.location) || '地区待披露',
       right: type, status: '即将开放', priceCents: unitPrice, minimumCents: minimum, maxUnits: 0,
       supplyUnits: offering.totalUnits as number, listing: approvedListing ? 'active' : 'pending',

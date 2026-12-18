@@ -1,6 +1,7 @@
+import { contractPlan } from './fulfillmentTerms.ts';
 import { demoHostEnabled, testHostEnabled } from './testHost.ts';
 import type { AppState, BusinessFile } from './data.ts';
-import { buildPublishedOfferingDisclosure } from './v11PublishedDisclosure.ts';
+import { buildPublishedOfferingDisclosure, publishedEscrow } from './v11PublishedDisclosure.ts';
 import { fundClaimBatch, recordClaimOutcome, recordClaimRequest } from './issuerModule04.ts';
 import { advanceSandboxIssuance, resolveSandboxIssuance } from './issuerModule02.ts';
 import { equityOrderMoney } from './issuerModule03.ts';
@@ -119,7 +120,9 @@ export function jointPublications(state: AppState) {
     const offering = state.offerings.find(row => row.id === publication.offeringId);
     if (!offering || offering.publicationStatus !== 'Sandbox 已发布') return [];
     try {
-      return [{ dto: buildPublishedOfferingDisclosure(publication), sale: {
+      const dto = buildPublishedOfferingDisclosure(publication);
+      return [{ dto, sale: {
+        escrow: publishedEscrow(state, dto),
         status: offering.subscriptionStatus,
         capacity: Math.max(0, offering.tokens - state.orders.filter(order => order.offeringId === offering.id && order.status !== '已取消' && !state.investors.find(investor => investor.id === order.investorId)?.requestKey?.startsWith('joint:')).reduce((sum, order) => sum + order.requested, 0)),
         businessDate: state.sandboxClock,
@@ -130,7 +133,7 @@ export function jointPublications(state: AppState) {
   });
 }
 
-export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>, state: AppState): void {
+export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>, state: AppState, finalCandidate = false): void {
   if (/^\d{4}-\d{2}-\d{2}$/.test(state.sandboxClock) && storage.getItem('rwa-v11-demo-business-date') !== state.sandboxClock)
     storage.setItem('rwa-v11-demo-business-date', state.sandboxClock);
   const slug = state.publications[0]?.confirmedOffering?.issuer?.slug || state.portal.slug;
@@ -165,7 +168,7 @@ export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>,
   const equityOrders = JSON.stringify([
     ...previous(JOINT_TEST_EQUITY_ORDERS).filter(row => row?.issuerId !== slug),
     ...state.orders.flatMap(order => {
-      const offering = state.offerings.find(row => row.id === order.offeringId && row.equity);
+      const offering = state.offerings.find(row => row.id === order.offeringId && (finalCandidate || row.equity));
       const publication = state.publications.find(row => row.offeringId === offering?.id);
       const investor = state.investors.find(row => row.id === order.investorId);
       const accountId = investor?.requestKey?.startsWith('joint:') ? investor.requestKey.slice(6) : '';
@@ -174,7 +177,7 @@ export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>,
       const token = state.tokens.find(row => row.orderId === order.id && row.operation === 'Mint / 交付');
       const money = equityOrderMoney(state, order.id)!;
       return [{ issuerId: slug, accountId, requestId: order.requestKey,
-        localOrderId: `mock-${order.requestKey}`, offeringId: `${slug}--${offering.id}`,
+        issuerOrderId: order.id, businessDate: order.created, localOrderId: `mock-${order.requestKey}`, offeringId: `${slug}--${offering.id}`,
         publicationId: publication.id, units: order.requested, amountCents: Math.round(order.amount * 100),
         payment: order.payment === '最终匹配' ? 'matched' : 'broadcast',
         allocatedUnits: order.confirmed || 0, allocation: order.confirmed ? 'confirmed' : 'pending',
@@ -195,9 +198,12 @@ export function publishJointState(storage: Pick<Storage, 'getItem' | 'setItem'>,
   if (storage.getItem(JOINT_TEST_CLAIM_BATCHES) !== batches) storage.setItem(JOINT_TEST_CLAIM_BATCHES, batches);
   const visiblePayments = new Set([...incomeRows.map(row => row.paymentId), ...claimRows.map(row => row.transactionReference)]);
   const visibleClaims = new Set(claimRows.map(row => row.id));
+  // Seeded Issuer-only holders have no V account or claim history.
+  const relevant = (holderId:string) => !finalCandidate || state.investors.some(i =>
+    i.id === state.holders.find(h=>h.id===holderId)?.investorId && i.requestKey?.startsWith('joint:'));
   const history = JSON.stringify({ unavailable: claimRows.some(row => 'historyUnavailable' in row && row.historyUnavailable)
-    || state.distributionPayments.some(row => !visiblePayments.has(row.id))
-    || state.distributions.some(batch => batch.items?.some(line => line.claimRequestId && !visibleClaims.has(`joint-claim:${batch.id}:${line.holderId}`))) });
+    || state.distributionPayments.some(row => relevant(row.holderId) && !visiblePayments.has(row.id))
+    || state.distributions.some(batch => batch.items?.some(line => relevant(line.holderId) && line.claimRequestId && !visibleClaims.has(`joint-claim:${batch.id}:${line.holderId}`))) });
   if (storage.getItem(JOINT_TEST_HISTORY_STATUS) !== history) storage.setItem(JOINT_TEST_HISTORY_STATUS, history);
 }
 
@@ -267,7 +273,7 @@ export function syncJointClaimRequests(state: AppState, storage: Pick<Storage, '
     if (match) {
       const result = recordClaimOutcome(next, source.batchId, source.holderId, item.requestId, match.action, match.at);
       if (result.changed) next = result.state;
-    } else if (demoHostEnabled()) {
+    } else if (demoHostEnabled() && current.state === 'processing') {
       const key = `rwa-demo-claim-outcome:${source.accountId}`;
       const chosen = storage.getItem(key);
       const action = chosen === 'failed' || chosen === 'unknown' ? chosen : 'paid';
@@ -295,6 +301,9 @@ function currentJointClaimEvents(state: AppState) {
     if (!snapshot || !publication || !slug || (batch.eventType === '债权本金' && !schedule)) return [];
     const safetyError = distributionSafetyError(state, batch);
     if (safetyError) return [];
+    const fixed = publication.confirmedOffering?.instrument;
+    const dueDate = batch.equityDividend?.paymentDate || (fixed && contractPlan(fixed).rows.find(r=>
+      r.recordDate===batch.recordDate && r.kind===(batch.eventType==='租金收益'?'rent':batch.eventType==='债权利息'?'interest':'principal'))?.dueDate);
     return batch.items.flatMap(line => {
       const lineOfferingId = batch.equityDividend ? line.offeringId : batch.offeringId;
       const lineSnapshot = batch.equityDividend ? state.holderSnapshots.find(row => batch.equityDividend!.snapshotIds.includes(row.id)
@@ -325,7 +334,7 @@ function currentJointClaimEvents(state: AppState) {
         orderRequestId: order.requestKey, claimRequestId: line.claimRequestId, state: stateValue,
         offeringId: `${lineSlug}--${lineOfferingId}`, issuerId: lineSlug,
         kind: batch.eventType === '债权本金' ? 'principal' : batch.eventType === '债权利息' ? 'interest' : batch.eventType === '股息分配' ? 'dividend' : 'participation',
-        period: batch.period, recordDate: batch.recordDate, dueDate: batch.equityDividend?.paymentDate,
+        period: batch.period, recordDate: batch.recordDate, dueDate,
         amountCents: Math.max(batch.equityDividend ? 1 : 0, Math.round(line.amount * 100)), amountU: line.amount,
         fundedAt: batch.fundedAt, updatedAt: line.claimAt || batch.fundedAt, transactionReference: payment?.id }];
     });

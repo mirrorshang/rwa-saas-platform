@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { createRootRoute, createRoute, createRouter, RouterProvider } from '@tanstack/react-router';
+import { marketplaceIsOpen, marketplaceLink } from './config';
 import { App } from './site';
 import { Home } from './pages/Home';
 import { Features } from './pages/Features';
@@ -31,7 +32,7 @@ const registerRoute = createRoute({ getParentRoute: () => rootRoute, path: '/reg
 const verifyRoute = createRoute({ getParentRoute: () => rootRoute, path: '/verify-email', component: VerifyEmail });
 const loginRoute = createRoute({ getParentRoute: () => rootRoute, path: '/login', component: Login });
 const upgradeRoute = createRoute({ getParentRoute: () => rootRoute, path: '/standard-upgrade', component: StandardUpgrade });
-const investorPlatformRoute = createRoute({ getParentRoute: () => rootRoute, path: '/investor-platform', component: InvestorPlatform });
+const investorPlatformRoute = createRoute({ getParentRoute: () => rootRoute, path: '/investor-platform', beforeLoad: () => { if (marketplaceIsOpen) location.replace(marketplaceLink); }, component: InvestorPlatform });
 const routeTree = rootRoute.addChildren([homeRoute, featuresRoute, solutionsRoute, pricingRoute, investorPlatformRoute, helpRoute, contactRoute, policiesRoute, policyRoute, registerRoute, verifyRoute, loginRoute, upgradeRoute]);
 const router = createRouter({ routeTree });
 

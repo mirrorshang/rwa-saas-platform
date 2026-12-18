@@ -8,8 +8,8 @@ import type { EquityAnnouncement } from './equityAnnouncements.ts';
 
 export type MockAnnouncement = {id:string;offeringId:string;title:string;version:string;publishedAt:string;content:string};
 export const announcements:MockAnnouncement[] = [
-  {id:'residence-material-index',offeringId:'residence-01',title:'城市住宅项目资料索引 · Mock',version:'Mock v1.0',publishedAt:'2026-11-24',content:'本演示公告仅索引认购协议、权益条款及风险披露的 Mock 文件版本。不披露新的资产经营事实、收益金额或真实发行决定。'},
-  {id:'debt-material-index',offeringId:'debt-01',title:'企业债权项目资料索引 · Mock',version:'Mock v1.0',publishedAt:'2026-11-23',content:'本演示公告仅索引认购协议、债权条款及风险披露的 Mock 文件版本。实际合同、债务履行和本息状态须以授权证据核实。'}
+  {id:'residence-material-index',offeringId:'residence-01',title:'城市住宅项目资料索引',version:'Mock v1.0',publishedAt:'2026-11-24',content:'请查阅本期认购协议、权益条款和风险披露的对应版本。'},
+  {id:'debt-material-index',offeringId:'debt-01',title:'企业债权项目资料索引',version:'Mock v1.0',publishedAt:'2026-11-23',content:'请核对认购协议、债权条款及风险披露的版本，实际还本付息进度请查看投资记录。'}
 ];
 export const allowedContentOfferings = (all:readonly Offering[],channel:Channel,account:AccountRecord|null,orders:readonly MockOrder[],noListings=false):Offering[] => {
   const publicIds=new Set(visibleOfferings([...all],channel,noListings).map(item=>item.id));

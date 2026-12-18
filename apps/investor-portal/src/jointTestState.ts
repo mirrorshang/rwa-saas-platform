@@ -16,10 +16,14 @@ export const testSessionEnabled = (storage: Pick<Storage, 'getItem'>, hostname: 
 export const jointTestEnabled = (storage: Pick<Storage, 'getItem'>, hostname: string, capability = testHostEnabled()) =>
   testSessionEnabled(storage,hostname,capability) && (demoHostEnabled() || storage.getItem('rwa-v11-joint-fixture-mode') !== '1');
 
-type Envelope = { dto: unknown; sale: { status?: string; capacity?: number; businessDate?: string } };
+type Envelope = { dto: unknown; sale: { escrow?: Offering['escrow']; status?: string; capacity?: number; businessDate?: string } };
 
 /** Only the local joint console can supply sale and M Listing state; DTO financial terms stay Issuer sourced. */
-export function loadJointOfferings(storage: Pick<Storage, 'getItem'>, images: { residence: string; debt: string }): Offering[] {
+export function loadJointOfferings(
+  storage: Pick<Storage, 'getItem'>,
+  images: { residence: string; debt: string },
+  onInvalidDisclosure?: (message: string) => void,
+): Offering[] {
   const raw = JSON.parse(storage.getItem(JOINT_TEST_PUBLICATIONS) || '[]') as unknown;
   const decisions = JSON.parse(storage.getItem(JOINT_TEST_LISTINGS) || '[]') as unknown;
   const applications = JSON.parse(storage.getItem(JOINT_TEST_APPLICATIONS) || '[]') as unknown;
@@ -27,18 +31,31 @@ export function loadJointOfferings(storage: Pick<Storage, 'getItem'>, images: { 
   const envelopes = raw as Envelope[];
   const eligibleDecisions = (decisions as LocalListingDecision[]).filter(decision =>
     envelopes.some(row => {
-      const dto = row.dto as { issuer?: { slug?: string }; source?: { offeringId?: string; publicationId?: string } };
+      const dto = row?.dto as { issuer?: { slug?: string }; source?: { offeringId?: string; publicationId?: string } };
+      if (!dto) return false;
       return `${dto.issuer?.slug}--${dto.source?.offeringId}` === decision.offeringId &&
         decision.publicationId === dto.source?.publicationId &&
         applications.some(application => application?.offeringId === decision.offeringId && application?.publicationId === dto.source?.publicationId);
     }));
-  const rows = loadPublishedDisclosures(envelopes.map(row => row.dto), images, [], eligibleDecisions);
+  const seen = new Set<string>();
   const businessDate = storage.getItem('rwa-v11-demo-business-date');
-  return rows.map((row, index) => {
-    const sale = envelopes[index]?.sale;
+  const offerings: Offering[] = [];
+  for (const envelope of envelopes) {
+    let row: Offering;
+    try {
+      [row] = loadPublishedDisclosures([envelope?.dto], images, [], eligibleDecisions);
+    } catch (error) {
+      if (!onInvalidDisclosure) throw error;
+      onInvalidDisclosure(error instanceof Error ? error.message : '披露数据无效');
+      continue;
+    }
+    if (seen.has(row.id)) throw new Error('披露数据重复 Offering ' + row.id);
+    seen.add(row.id);
+    const sale = envelope.sale;
     if (!sale || !Number.isSafeInteger(sale.capacity) || (sale.capacity as number) < 0 || !['未开放', 'Sandbox 认购中', '已结束'].includes(sale.status || '')) throw new Error('联合测试销售状态无效');
     const status = businessDate && row.opensAt && row.closesAt ? businessDate < row.opensAt ? '未开放' : businessDate > row.closesAt ? '已结束' : 'Sandbox 认购中' : sale.status;
     const open = status === 'Sandbox 认购中' && sale.capacity! > 0;
-    return { ...row, status: open ? '认购中' : status === '已结束' ? '已结束' : sale.capacity === 0 ? '已售罄' : '即将开放', maxUnits: open ? sale.capacity! : 0, availableUnits: open ? sale.capacity! : 0 };
-  });
+    offerings.push({ ...row, escrow: sale.escrow, status: open ? '认购中' : status === '已结束' ? '已结束' : sale.capacity === 0 ? '已售罄' : '即将开放', maxUnits: open ? sale.capacity! : 0, availableUnits: open ? sale.capacity! : 0 });
+  }
+  return offerings;
 }

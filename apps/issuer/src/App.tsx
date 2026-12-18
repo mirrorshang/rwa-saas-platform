@@ -133,6 +133,7 @@ import {IssuerSiteSettings} from './IssuerSiteSettings';
 import {publishIssuerSite} from './issuerSite';
 import { amountCents, exactMinimumTokens, minimumSubscriptionIssue } from "./offeringAmount";
 import { jointTestEnabled, publishJointState, submitJointListingApplication, syncJointClaimFunding, syncJointClaimRequests, syncJointIssuerOutcomes } from "./jointTestState";
+import { bindJointContracts, deliverJointOrder } from './jointSettlement';
 import { confirmJointEquityPayment, syncJointOrders } from "./jointOrderSync";
 import { submitKybApplication } from "./issuerKyb";
 import { QuickTestAssistant } from "./QuickTestAssistant";
@@ -615,7 +616,7 @@ function App() {
       setStorageIssue({ source: "write", raw, reasons: [result.error] });
     } else {
       lastStoredRaw.current = result.raw || serializeIssuerState(state);
-      if (jointTestEnabled(scopedIssuerStorage, window.location.hostname)) publishJointState(scopedIssuerStorage, state);
+      if (jointTestEnabled(scopedIssuerStorage, window.location.hostname)) publishJointState(scopedIssuerStorage, state, !!finalDemoMode());
       if(demoHostEnabled()){try{publishIssuerSite(scopedIssuerStorage,state);}catch{setToast('网站公开资料同步失败，请保留当前数据并核对本机存储');}}
     }
   }, [state, storageIssue]);
@@ -624,7 +625,7 @@ function App() {
     const update = () => setState(current => jointTestEnabled(scopedIssuerStorage, window.location.hostname)
       ? syncJointClaimRequests(syncJointClaimFunding(syncJointOrders(syncJointIssuerOutcomes(
           scopedIssuerStorage.getItem('rwa-v11-demo-business-date') && scopedIssuerStorage.getItem('rwa-v11-demo-business-date') !== current.sandboxClock
-            ? refreshSandboxSale(current, scopedIssuerStorage.getItem('rwa-v11-demo-business-date')!) : current, scopedIssuerStorage), scopedIssuerStorage), scopedIssuerStorage), scopedIssuerStorage)
+            ? refreshSandboxSale(current, scopedIssuerStorage.getItem('rwa-v11-demo-business-date')!) : current, scopedIssuerStorage), scopedIssuerStorage, !!finalDemoMode()), scopedIssuerStorage), scopedIssuerStorage)
       : current);
     update();
     window.addEventListener('storage', update);
@@ -843,7 +844,7 @@ function App() {
       </aside>
 
       <main>
-        {finalDemoMode()&&<div className="closure-demo-banner"><b>最终验收演示 · 测试环境</b><span>独立虚构业务数据，不发生真实交易</span><a href="/issuer?closureDemo=normal">正常场景</a><a href="/issuer?closureDemo=exception">异常场景</a><a href="/issuer?closureDemo=empty">空数据</a><a href="/issuer" onClick={()=>sessionStorage.removeItem(detailSessionKey())}>退出完整演示</a></div>}
+        {finalDemoMode()&&<div className="closure-demo-banner"><b>最终验收演示 · 测试环境</b><span>独立虚构业务数据，不发生真实交易</span><a href="/issuer?closureDemo=normal">正常场景</a><input aria-label="演示业务日期" type="date" value={state.sandboxClock} onChange={e=>{const day=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(day))setState(s=>prepareFulfillment(refreshSandboxSale(s,day)));}}/><a href="/issuer?closureDemo=exception">异常场景</a><a href="/issuer?closureDemo=empty">空数据</a><a href="/issuer" onClick={()=>sessionStorage.removeItem(detailSessionKey())}>退出完整演示</a></div>}
         {specialistDemoMode()&&!finalDemoMode()&&<div className="info-bar" style={{margin:0,borderRadius:0}}>投后专项测试环境 · 独立演示数据 · <a href="/revenue?tab=项目运营&piScenario=normal">正常场景</a> · <a href="/revenue?tab=项目运营&piScenario=exception">异常场景</a> · <a href="/issuer" onClick={()=>sessionStorage.removeItem(detailSessionKey())}>退出投后演示</a> · 业务日期 <input aria-label="演示业务日期" type="date" value={state.sandboxClock} onChange={e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value))setState(s=>prepareFulfillment(refreshSandboxSale(s,e.target.value)));}}/></div>}
         <div className="topbar"><span className="environment-label">Issuer 1.1 · 测试环境</span>
           <button className="mobile-menu" onClick={() => setMobileNav(!mobileNav)}>
@@ -3431,7 +3432,7 @@ function DrawerPanel({
       }
       const published = resolveSandboxIssuance(executing.state, current.id, 'success', new Date().toISOString());
       queueMicrotask(() => toast(published.error || '演示发行完成，已生成发布快照'));
-      return published.state;
+      return finalDemoMode() && published.changed ? bindJointContracts(published.state,current.id) : published.state;
     });
   };
   const completeDemoIssuance = (current: Offering) => setState(latest => {
@@ -3444,7 +3445,7 @@ function DrawerPanel({
     if (executing.error) { queueMicrotask(() => toast(executing.error || '执行未完成')); return latest; }
     const published = resolveSandboxIssuance(executing.state, current.id, 'success', new Date().toISOString());
     queueMicrotask(() => toast(published.error || '演示发行完成，已生成发布快照'));
-    return published.state;
+    return finalDemoMode() && published.changed ? bindJointContracts(published.state,current.id) : published.state;
   });
   const investor = state.investors.find((x) => x.id === drawer.id);
   const order = state.orders.find((x) => x.id === drawer.id);
@@ -4223,7 +4224,7 @@ function DrawerPanel({
               </Section>
             </>
           )}
-          {order && drawer.type==='order-detail' && <><OrderDetail state={state} order={order} setDrawer={setDrawer} toast={toast}/>{state.offerings.find(o=>o.id===order.offeringId)?.equity&&<EquityOrderActions state={state} setState={setState} orderId={order.id} toast={toast}/>}</>}
+          {order && drawer.type==='order-detail' && <><OrderDetail state={state} order={order} setDrawer={setDrawer} toast={toast}/>{(finalDemoMode()||state.offerings.find(o=>o.id===order.offeringId)?.equity)&&<EquityOrderActions state={state} setState={setState} orderId={order.id} toast={toast}/>}</>}
           {holder && (
             <>
               <DetailHero
@@ -5558,7 +5559,7 @@ function CreateOffering({
   );
   const addEquityFile = (category: string, file: File | undefined) => {
     if (!file) return;
-    setDisclosureFiles(current => [...current.filter(row => row.category !== category), { id: `FILE-${crypto.randomUUID()}`, name: file.name, category, status: "待扫描", version: 1, visibility: "内部" }]);
+    setDisclosureFiles(current => [...current.filter(row => row.category !== category), { id: `FILE-${crypto.randomUUID()}`, name: file.name, category, status: finalDemoMode() && file.type==="application/pdf" ? "可引用" : "待扫描", version: 1, visibility: "内部" }]);
   };
   const previousExpected = existing?.returnDisclosure && existing.returnDisclosure.kind !== "未提供" ? existing.returnDisclosure : undefined;
   const initialCalculationNotes = previousExpected?.calculationNotes || [previousExpected?.assumptions && `收益及估值假设：${previousExpected.assumptions}`, previousExpected?.feesAndTaxes && `费用及税费处理：${previousExpected.feesAndTaxes}`].filter(Boolean).join("\n");
@@ -5850,7 +5851,7 @@ function CreateOffering({
       <div className="form-section-title" id="offering-disclosure"><b>风险披露</b><small>主要投资风险只填写一次，并附一份公开且可引用的定版 PDF</small></div>
       <label className="field"><span>主要投资风险 *</span><textarea rows={3} value={riskDisclosure} onChange={(e) => setRiskDisclosure(e.target.value)} placeholder="说明本期最相关的风险与可能损失，不承诺收益" /></label>
       <label className="field file-upload-field">
-        <span>风险披露文件（PDF）*</span>
+        <span>风险披露文件（PDF）*</span>{finalDemoMode()&&<small>仅本机模拟 PDF 核验，使用虚构测试文件。</small>}
         <div className="mock-file-actions">
           <input
             type="file"
@@ -5863,7 +5864,7 @@ function CreateOffering({
                     id: `FILE-${Date.now()}`,
                     name: file.name,
                     category: "发行披露",
-                    status: "待扫描",
+                    status: finalDemoMode() && file.type==="application/pdf" ? "可引用" : "待扫描",
                     version: 1,
                     visibility: "内部",
                   },
@@ -6074,15 +6075,16 @@ function EquityOrderActions({ state, setState, orderId, toast }: {
   const allocated = state.allocations.some(row => row.orderId === orderId);
   const registered = state.holders.some(row => row.orderId === orderId && row.registration === '登记有效');
   const delivered = state.tokens.some(row => row.orderId === orderId && row.operation === 'Mint / 交付');
-  return <Section title="普通股 履约确认">
-    <p className="body-copy">投资者仅提交认购和 付款；实际配售、登记与 Token 交付以本页 Issuer 记录为准。</p>
+  const equity = !!state.offerings.find(o=>o.id===order.offeringId)?.equity;
+  return <Section title="认购履约确认">
+    <p className="body-copy">请核对投资者的模拟付款。款项先进入托管，登记有效并交付后企业才收到实配金额。</p>
     <div className="control-row">
-      <Button disabled={paymentMatched} onClick={() => run('Mock 付款确认', current => confirmJointEquityPayment(current, specialistStorage(localStorage), orderId, new Date().toISOString()))}>确认 付款</Button>
+      <Button disabled={paymentMatched || (!!finalDemoMode() && order.payment !== "付款确认中")} onClick={() => run('Mock 付款确认', current => confirmJointEquityPayment(current, specialistStorage(localStorage), orderId, current.sandboxClock+'T08:00:00+08:00', !!finalDemoMode()))}>确认付款</Button>
       <label className="field"><span>实际配售份额（认购 {order.requested}）</span><input type="number" min={1} max={order.requested} step={1} value={units} onChange={event => setUnits(event.target.value)} disabled={allocated} /></label>
       <Button disabled={!paymentMatched || allocated || !Number.isSafeInteger(Number(units)) || Number(units) < 1 || Number(units) > order.requested}
         onClick={() => run('实际配售', current => allocateMockOrder(current, orderId, `${current.sandboxClock}T09:00:00+08:00`, Number(units)))}>确认实际配售</Button>
-      <Button disabled={!allocated || registered} onClick={() => run('股东登记', current => registerMockHolder(current, orderId, `${current.sandboxClock}T12:00:00+08:00`))}>确认股东登记</Button>
-      <Button disabled={!registered || delivered} onClick={() => run('Token 交付', current => deliverMockTokens(current, orderId, `${current.sandboxClock}T13:00:00+08:00`))}>确认 Token 交付</Button>
+      <Button disabled={!allocated || registered} onClick={() => run('持有人登记', current => registerMockHolder(current, orderId, `${current.sandboxClock}T12:00:00+08:00`))}>{equity?'确认股东登记':'确认持有人登记'}</Button>
+      <Button disabled={!registered || delivered} onClick={() => run('Token 交付', current => (finalDemoMode()?deliverJointOrder:deliverMockTokens)(current, orderId, `${current.sandboxClock}T13:00:00+08:00`))}>确认 Token 交付</Button>
     </div>
   </Section>;
 }

@@ -20,7 +20,7 @@ export const mockDocumentText = (offering: Offering, name: string): string[] => 
     common,
     `底层资产：${offering.category}；投资者权益：${offering.right}。投资可能损失全部或部分本金，份额记录不能代替法定持有人登记。`,
     offering.risk || '项目经营、合同履行、估值、流动性和法律合规状况均存在不确定性。',
-    '请在真实投资前阅读经授权的完整文件并由合格专业人士核对。'
+    '认购前请阅读完整的风险披露文件。'
   ];
   if (name.includes('条款')) return [
     common,
@@ -30,7 +30,7 @@ export const mockDocumentText = (offering: Offering, name: string): string[] => 
   return [
     common,
     `发行企业：${offering.issuerName}；项目：${offering.title}；权益类型：${offering.right}。`,
-    `每份价格：${priceU(offering.priceCents)}；最低认购额：${priceU(offering.minimumCents)}。实际报价、容量和资格须由正式系统重新核验。`,
-    '页面阅读确认不产生法律约束力；正式签署必须由获准服务生成可核验证据。'
+    `每份价格：${priceU(offering.priceCents)}；最低认购额：${priceU(offering.minimumCents)}。报价、可售份额及认购资格以订单确认结果为准。`,
+    '签署要求请参阅认购协议。'
   ];
 };

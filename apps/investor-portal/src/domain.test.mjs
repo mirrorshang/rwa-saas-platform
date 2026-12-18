@@ -26,6 +26,11 @@ test('asset categories and investor rights remain separate filters', () => {
   assert.deepEqual(filterOfferings(sample, { search: '住宅' }).map(o => o.id), ['residence-01']);
   assert.equal(filterOfferings(sample, { category: '房地产', right: '债权' }).length, 0);
   assert.equal(filterOfferings(sample, { search: '杉衡' }).length, 0);
+  const listed = visibleOfferings(sample, {kind:'m'});
+  assert.deepEqual(filterOfferings(listed, {search:' 杉衡 '}, {kind:'m'}).map(o=>o.id), ['debt-01']);
+  assert.equal(filterOfferings([{...listed[0],assetName:'长租公寓'}], {search:'公寓'}, {kind:'m'}).length,1);
+  assert.equal(filterOfferings(listed, {issuer:['海岚资产','杉衡资本'],category:['企业借款','房地产']}).length,2);
+  assert.equal(filterOfferings(listed, {right:['股权','债权'],place:['上海']}).length,0);
 });
 test('all six asset templates map to the approved public groups', () => {
   const expected = [

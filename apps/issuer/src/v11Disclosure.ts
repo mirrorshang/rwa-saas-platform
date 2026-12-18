@@ -25,8 +25,8 @@ export function v11DisclosureIssues(offering: Pick<Offering, "disclosureSchemaVe
       [disclosure.risks, "风险提示"],
     ]) if (!value?.trim()) issues.push(`${label}缺失`);
   }
-  if (instrument?.type === "债权" && (!(Number(instrument.terms?.annualRate) > 0) || instrument.status !== "Ready"))
-    issues.push("合同固定利率须取自确定的 Ready 债权权益版本");
+  if (instrument?.type === "债权" && (!(Number(instrument.terms?.annualRate) > 0) || !["Ready","Active"].includes(instrument.status)))
+    issues.push("合同固定利率须取自确定的 Ready 或 Active 债权权益版本");
   if (!offering.disclosureFiles?.some(file => file.category === "发行披露" && authorizedPublicFile(file))) issues.push("缺少已授权公开的版本化发行披露文件");
   if (!instrument?.files?.some(file => file.category === "核心协议" && authorizedPublicFile(file))) issues.push("缺少已授权公开的版本化权益文件");
   return issues;

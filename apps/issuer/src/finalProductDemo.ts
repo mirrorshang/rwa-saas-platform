@@ -8,6 +8,11 @@ export function finalProductDemo(mode='normal'):AppState {
  if(mode==='empty')return {...structuredClone(emptyState),company:{...tokenProductDemo().company!},plan:'Standard',kybStatus:'已通过',sandboxClock:'2026-12-14'};
  const seed=tokenProductDemo(mode==='exception'?'exceptions':'normal');seed.company={...seed.company!,name:String(seed.instruments.find(i=>i.type==='股权')?.terms?.shareIssuer||seed.company!.name)};
  for(const i of seed.instruments.filter(i=>i.type==='收益参与权')){const terms={...i.terms,fulfillmentSchema:1,startDate:'2026-10-01',frequency:'每月',firstPeriodFrom:'2026-10-01',firstPeriodTo:'2026-10-31',firstPaymentDate:'2026-11-05',paymentDateRule:'固定日',paymentDay:5,recordDateRule:'收益期间最后一天',maturityDate:'2027-11-30',allowFinalSettlement:'是'};i.terms=terms;for(const o of seed.offerings.filter(o=>o.instrumentId===i.id&&o.confirmationSnapshot))o.confirmationSnapshot!.instrument.terms=structuredClone(terms);}
+ // Construct the fictitious publication from the same terms as its settlement schedule.
+ for (const pub of seed.publications) {
+   const fixed=seed.offerings.find(o=>o.id===pub.offeringId)?.confirmationSnapshot;
+   if (fixed?.instrument.type==='收益参与权') pub.confirmedOffering.instrument.terms=structuredClone(fixed.instrument.terms);
+ }
  const s=finalFulfillmentScenarios(mode==='exception'?'exception':'normal',2,seed);
  const evidence=s.tokenQueryEvidence!,addr=(n:number)=>'0x'+n.toString(16).padStart(40,'0');
  const groups=new Map<string,string>();

@@ -1,3 +1,7 @@
+## V1.1 官网与投资者入口（2026-12-18）
+
+在三个应用分别安装锁定依赖后，用 Node.js 22.18+ 在仓库根目录运行 `node apps/issuer/scripts/start-frontend-demo.mjs`，打开 [官网](http://127.0.0.1:5198/)。M 使用 5197，Issuer 与 V 使用 5195，内部代理使用 5196。退出时按 Ctrl+C。
+
 ## Issuer 1.1.0 最终候选/交付运行
 
 Node 22+；Issuer使用pnpm 10.34.3，V/M沿包声明pnpm 10.34.9。依赖分别安装在各app，不把node_modules/缓存/真实.env入库。已有合法依赖可复用；安装位置由工程师确认。本仓库根无统一package.json。
@@ -11,7 +15,7 @@ cd ../issuer
 node scripts/start-post-investment-candidate.mjs
 ~~~
 
-默认Issuer http://127.0.0.1:5195/issuer，V代理同源，辅端5196。若旧候选占用端口，保留旧服务，可在启动前设置ISSUER_CANDIDATE_PORT=5205、INVESTOR_CANDIDATE_PORT=5206，并统一使用新来源；端口变化不迁移原账户数据。脚本历史candidate-branch meta为旧候选名，实际版本以git HEAD及issuer-candidate-sha为准。
+默认Issuer http://127.0.0.1:5195/issuer，V代理同源，辅端5196。若旧候选占用端口，保留旧服务，可在启动前设置ISSUER_CANDIDATE_PORT=5205、INVESTOR_CANDIDATE_PORT=5206，并统一使用新来源；端口变化不迁移原账户数据。实际版本以git HEAD及issuer-candidate-sha为准。
 
 访问 /issuer?closureDemo=normal，exception/empty为异常/空态；顶部退出回/issuer。原/token?tab=合约管理&tokenDemo=normal（异常exceptions）和/revenue?tab=项目运营&piScenario=normal（异常exception）仍可用。不要重置负责人Sandbox；切换恢复虚构预置，不用于长期持久化。
 

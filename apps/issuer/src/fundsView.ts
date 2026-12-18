@@ -8,6 +8,7 @@ export interface FundsEvidence {
   syncStatus?: '已同步'|'延迟'|'异常'|'待核实';
   paymentIntentId: string;
   payerAddress?: string;
+  tokenReceiver?: string;
   escrowContract: string;
   tokenAddress: string;
   chainId: number;

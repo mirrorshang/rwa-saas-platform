@@ -1,4 +1,4 @@
-/** Public Issuer website projection only; private investor/account storage is untouched. */
+/** Resolve the scenario used by a saved website. Account scoping requires the local candidate host as well. */
 export function issuerPublicScope(search:string){
  const q=new URLSearchParams(search),final=q.get('closureDemo'),pi=q.get('piScenario');
  if(final&&['normal','exception','empty'].includes(final))return {prefix:'rwa-closure-final-v6:'+final+':',key:'closureDemo',mode:final};
@@ -11,3 +11,6 @@ export function publicIssuerRoute(path:string,search:string):string{
  const scope=issuerPublicScope(search);if(!scope||!/^\/(?:investor-app\/)?v\//.test(path))return path;
  const u=new URL(path,'http://issuer.invalid');u.searchParams.set(scope.key,scope.mode);return u.pathname+u.search+u.hash;
 }
+
+/** Preserve only the allowed presentation context on investor navigation. */
+export const investorRoute = (path: string) => publicIssuerRoute(path, window.location.search);

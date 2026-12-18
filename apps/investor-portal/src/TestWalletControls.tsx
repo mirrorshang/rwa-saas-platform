@@ -1,3 +1,4 @@
+import { investorStorage } from './lifecycleStorage.ts';
 import React, { useState } from 'react';
 import { basePath, type Channel } from './domain';
 import { activeAccount, readAccount, saveAccount, withDefaultWallet, withMpcResult, withOwnWallet, type AccountRecord } from './account';
@@ -11,10 +12,10 @@ export function TestWalletControls({ channel }: { channel: Channel }) {
   const [note, setNote] = useState('');
   if (!internalControlAllowed()) return null;
   const accounts: AccountRecord[] = [];
-  for (let i=0;i<localStorage.length;i++) {
-    const key=localStorage.key(i);
+  for (let i=0;i<investorStorage().length;i++) {
+    const key=investorStorage().key(i);
     if (!key?.startsWith('rwa-mock-account:'+encodeURIComponent(basePath(channel))+':')) continue;
-    try { const value=JSON.parse(localStorage.getItem(key)||'null'); if(value?.email) accounts.push(value); } catch { /* invalid record is not selectable */ }
+    try { const value=JSON.parse(investorStorage().getItem(key)||'null'); if(value?.email) accounts.push(value); } catch { /* invalid record is not selectable */ }
   }
   const update=(next: AccountRecord) => { saveAccount(channel,next); setNote('结果已保存；刷新模块查看最新状态。'); };
   return <section className="content-panel"><h2>账户选择与钱包外部结果</h2><p>仅选择本场景、当前渠道已有账户。新账户由正式登录页建立；本机验证码 246810，不发送邮件。</p>

@@ -20,7 +20,7 @@ export function savedSiteOfferings(site:SavedSite,images:{residence:string;debt:
    const status=sale.paused?'暂停':closed?'已结束':sale.capacity===0?'已售罄':sale.businessDate<row.opensAt!?'即将开放':'认购中';
    const siteImages=Array.isArray(dto.asset?.images)?dto.asset.images.filter((i:any)=>typeof i?.src==='string'&&/^data:image\/(?:png|jpeg|webp|svg\+xml)/.test(i.src)).map((i:any)=>i.src):[];
    const facts=row.features.filter(([label,value])=>!(label==='净租金核对日期'&&value==='未提供')).map(([label,value])=>[label==='核实净租金'?'参考月净租金':label==='净租金核算期间'?'净租金参考期间':label==='净租金核对日期'?'历史净租金核对日期':label,value]as [string,string]);
-   return [{...row,status,maxUnits:status==='认购中'?sale.capacity:0,availableUnits:status==='认购中'?sale.capacity:0,closesAt:sale.effectiveEnd,siteImages,
+   return [{...row,escrow:sale.escrow,status,maxUnits:status==='认购中'?sale.capacity:0,availableUnits:status==='认购中'?sale.capacity:0,closesAt:sale.effectiveEnd,siteImages,
      features:[...facts,['当前有效认购截止（UTC+8）',sale.effectiveEnd]as [string,string],['当前认购状态',status]as [string,string]]}];
  });
 }

@@ -1,7 +1,9 @@
 export type Channel = { kind: 'm' } | { kind: 'v'; issuerSlug: string };
 export type Offering = {
   siteImages?:string[];
-  id: string; issuerId: string; issuerSlug: string; issuerName: string; title: string;
+  assetName?: string;
+  escrow?: { offeringId: string; publicationId: string; address: string; chainId: number; verified: boolean };
+  id: string; issuerId: string; issuerSlug: string; issuerName: string; issuerJurisdiction?: string; title: string;
   category: string; place: string; right: string; status: string; priceCents: number;
   minimumCents: number | null; maxUnits: number; listing: 'active' | 'pending';
   image: string; yieldLine: string; summary: string; features: [string, string][];
@@ -43,17 +45,35 @@ export const visibleCategories = (all: Offering[], channel: Channel, noListings 
   Array.from(new Set(visibleOfferings(all, channel, noListings).map(o => assetGroup(o))));
 export const assetGroup = (o: Pick<Offering, 'category'>) =>
   ['住宅物业','写字楼','商铺','工业园/仓储物流'].includes(o.category) ? '房地产' : o.category === '企业借款债权' ? '企业借款' : o.category === '非上市普通股权' ? '企业股权' : '其他资产';
-export type OpportunityFilters = { search?: string; category?: string; subcategory?: string; right?: string; place?: string; status?: string; issuer?: string; sort?: 'latest' | 'closing' };
-export const filterOfferings = <T extends Offering>(all: T[], filters: OpportunityFilters): T[] => {
+export type ProjectDimension = 'category' | 'subcategory' | 'right' | 'place' | 'issuer';
+export type OpportunityFilters = Partial<Record<ProjectDimension, string | string[]>> & {
+  search?: string;
+  status?: string;
+  sort?: 'latest' | 'closing';
+};
+
+export function selectedValues(value?: string | string[]) {
+  return Array.isArray(value) ? value : value ? [value] : [];
+}
+
+export function matchesSelection(value: string, selection?: string | string[]) {
+  const selected = selectedValues(selection);
+  return !selected.length || selected.includes(value);
+}
+
+export const filterOfferings = <T extends Offering>(all: T[], filters: OpportunityFilters, channel?: Channel): T[] => {
   const q = (filters.search || '').trim().toLocaleLowerCase('zh-CN');
-  const filtered = all.filter(o =>
-    (!q || [o.title, o.category].some(value => value.toLocaleLowerCase('zh-CN').includes(q))) &&
-    (!filters.category || assetGroup(o) === filters.category) &&
-    (!filters.subcategory || o.category === filters.subcategory) &&
-    (!filters.right || o.right === filters.right) &&
-    (!filters.place || o.place === filters.place) &&
-    (!filters.status || o.status === filters.status) &&
-    (!filters.issuer || o.issuerName === filters.issuer));
+  const filtered = all.filter(o => {
+    const names = [o.title, o.category, o.assetName];
+    if (channel?.kind === 'm') names.push(o.issuerName);
+    return (!q || names.some(value => value?.toLocaleLowerCase('zh-CN').includes(q))) &&
+      matchesSelection(assetGroup(o), filters.category) &&
+      matchesSelection(o.category, filters.subcategory) &&
+      matchesSelection(o.right, filters.right) &&
+      matchesSelection(o.place, filters.place) &&
+      (!filters.status || o.status === filters.status) &&
+      matchesSelection(o.issuerName, filters.issuer);
+  });
   return filtered.sort((a,b) => filters.sort === 'closing'
     ? (a.closesAt || '9999').localeCompare(b.closesAt || '9999')
     : (b.listedAt || '').localeCompare(a.listedAt || ''));
@@ -64,10 +84,13 @@ export const investmentFacts = (o: Pick<Offering, 'right' | 'terms' | 'yieldLine
   if (o.right === '收益参与权') return [['收益来源', term('收益来源')], ['分配周期', o.investmentSchedule?.distributionFrequency || term('分配周期', '分配频率')], ['参与比例', term('参与比例')]];
   return [['法律权益', term('投资者法律权利')], ['股息安排', term('股息安排')], ['退出与锁仓', o.investmentSchedule?.exitArrangement || term('退出与锁定', '退出与锁仓')]];
 };
-export const investmentPeriod = (o: Pick<Offering, 'right' | 'terms' | 'investmentSchedule'>) => {
+export const investmentPeriod = (o: Pick<Offering, 'right' | 'terms' | 'investmentSchedule'>, format: 'full' | 'term' = 'full') => {
   const value = (...names: string[]) => names.map(name => o.terms.find(([key]) => key === name)?.[1]).find(Boolean);
   const schedule = o.investmentSchedule;
   const dates = schedule?.startDate && schedule?.maturityDate ? `${schedule.startDate} 至 ${schedule.maturityDate}` : schedule?.maturityDate ? `至 ${schedule.maturityDate}` : undefined;
+  if (format === 'term') {
+    return dates || schedule?.termArrangement || value('合同期限', '权益到期日', '参与期限', '权益期限') || '以项目文件为准';
+  }
   if (o.right === '债权') return [dates || value('合同期限', '权益到期日'), schedule?.paymentFrequency || value('付息周期', '付息频率', '付息方式')].filter(Boolean).join(' · ') || '以项目文件为准';
   if (o.right === '收益参与权') return [dates, schedule?.distributionFrequency || value('分配周期', '分配频率')].filter(Boolean).join(' · ') || '以项目文件为准';
   return schedule?.termArrangement === '无固定期限' ? '无固定期限' : [dates || schedule?.termArrangement, schedule?.exitArrangement || value('退出与锁定', '退出与锁仓')].filter(Boolean).join(' · ') || value('退出与锁仓') || '无固定期限；以项目文件为准';
@@ -76,7 +99,7 @@ export const actionState = (status: string, identity: 'guest' | 'kyc' | 'ready' 
   if (status === '即将开放') return { label: '当前未开放认购', reason: '开放时间以正式披露为准', enabled: false };
   if (status === '已结束' || status === '暂停') return { label: '当前不可认购', reason: status === '暂停' ? '项目认购已暂停' : '本期认购已结束', enabled: false };
   if (status !== '认购中') return { label: '状态待核实', reason: '认购状态待核实，请稍后查看', enabled: false };
-  return { label: '开始认购', reason: identity === 'guest' ? '继续时将引导登录' : identity === 'kyc' ? '提交前需完成身份认证' : '可进入认购演示', enabled: true };
+  return { label: '开始认购', reason: identity === 'guest' ? '继续时将引导登录' : identity === 'kyc' ? '提交前需完成身份认证' : '可继续认购', enabled: true };
 };
 export const minimumUnits = (offering: Offering) => offering.minimumCents === null ? Infinity : Math.ceil(offering.minimumCents / offering.priceCents);
 export const quantityError = (value: string, offering: Offering) => {
@@ -85,7 +108,7 @@ export const quantityError = (value: string, offering: Offering) => {
   const units = Number(value);
   if (!Number.isSafeInteger(units)) return '份数超出可处理范围';
   if (units < minimumUnits(offering)) return '最低认购 ' + minimumUnits(offering) + ' 份';
-  if (units > offering.maxUnits) return '演示可选上限为 ' + offering.maxUnits + ' 份';
+  if (units > offering.maxUnits) return '单笔认购上限为 ' + offering.maxUnits + ' 份';
   return '';
 };
 export const totalCents = (value: string, offering: Offering) => {
@@ -93,3 +116,6 @@ export const totalCents = (value: string, offering: Offering) => {
   const n = BigInt(value) * BigInt(offering.priceCents);
   return n > BigInt(Number.MAX_SAFE_INTEGER) ? 0 : Number(n);
 };
+
+export const rightMapping = (offering: Offering) => offering.terms.find(([label]) => label === '每 Token 权益映射')?.[1]
+  ?.replace(/每\s*Token\s*对应/, '每份对应').replaceAll('Token', '份额') || `${offering.right}；具体权益见项目披露版本`;

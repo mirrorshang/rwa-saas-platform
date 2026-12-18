@@ -56,7 +56,7 @@ export function createMockOrder(
     return unchanged(state, "当前日期不在认购窗口内");
   if (!investor || investor.environment !== "Sandbox" || investor.kyc !== "有效通过")
     return unchanged(state, "模拟投资者 KYC 尚未通过");
-  if (state.orders.some(row => row.offeringId === offeringId && row.investorId === investorId))
+  if (state.orders.some(row => row.offeringId === offeringId && row.investorId === investorId && row.status !== '已取消'))
     return unchanged(state, "该投资者已有本期认购订单");
   if (!Number.isSafeInteger(quantity) || quantity <= 0 || !requestKey.trim())
     return unchanged(state, "认购 Token 数量或请求编号无效");

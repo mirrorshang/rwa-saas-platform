@@ -1,0 +1,40 @@
+.header-actions .login-link{max-width:clamp(150px,20vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:17px}
+.account-center .account-body .content-panel{min-height:0;padding:26px 30px}
+.account-center .content-panel h2{margin:0;font-size:21px}
+.account-center .content-panel h3{font-size:15px;margin:24px 0 0}
+.account-center .account-body p{line-height:1.7;font-size:14px;color:#625e59}
+.account-exit{margin:10px 4px 0;background:none;color:#a33715;border:0;border-top:1px solid #eee9e6;text-align:left;padding:16px 10px 10px;font-size:14px}
+.account-exit:hover,.account-rows a:hover{text-decoration:underline}
+.account-title,.account-cta,.account-rows>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.account-title{justify-content:space-between}
+.account-cta{margin-top:22px}
+.account-cta .button{min-height:40px;padding:9px 18px}
+.account-rows,.account-facts,.identity-form{margin:20px 0 0}
+.account-rows>div{padding:18px 0;border-top:1px solid #eeeae5;font-size:15px}
+.account-rows span{min-width:150px;color:#625e59}
+.account-rows a{margin-left:auto;color:#b43911;font-weight:600;font-size:14px}
+.account-pill{display:inline-flex;align-items:center;gap:7px;background:#fff0e9;color:#a9330e;border-radius:18px;padding:5px 12px;font-size:13px;font-weight:600}
+.account-pill.success{background:#e9f7ef;color:#167049}
+.account-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.identity-form,.account-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:16px}
+.account-facts>div{padding-top:16px;border-top:1px solid #eeeae5}
+.account-facts dt,.identity-form label{color:#625e59;font-size:14px}
+.account-facts dd{margin:6px 0;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.account-center select,.account-center input{color:#202020;background:white;border:1px solid #dbd7d2;border-radius:6px;height:42px;padding:0 12px;min-width:0}
+.identity-form label{display:grid;gap:8px}
+.identity-form input[type=file]{padding:9px}
+.identity-form input,.identity-form select{max-width:none}
+@media(max-width:850px){
+ .account-center .account-body .content-panel{padding:18px}
+ .account-rows>div{gap:8px}
+ .account-rows span{min-width:100px}
+ .header-inner{flex-wrap:wrap;gap:8px 14px}
+ .site-header{height:auto;padding:12px 0}
+ .site-header nav{order:3;width:100%;gap:22px;height:34px}
+ .header-actions .login-link{max-width:36vw;padding:9px 12px}
+}
+@media(max-width:760px){
+ .account-exit{border:0;margin:0;padding:8px}
+ .account-facts,.identity-form{grid-template-columns:1fr}
+ .account-center .page-head{flex-wrap:wrap;gap:12px}
+}

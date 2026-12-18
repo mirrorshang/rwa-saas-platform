@@ -1,11 +1,11 @@
 import type {AppState} from './data.ts';
-import {buildPublishedOfferingDisclosure} from './v11PublishedDisclosure.ts';
+import {buildPublishedOfferingDisclosure, publishedEscrow} from './v11PublishedDisclosure.ts';
 import {effectiveOfferingEnd,effectiveOfferingPhase,offeringIsPaused} from './offeringLifecycle.ts';
 
 export const ISSUER_SITES_KEY='rwa-v11-issuer-sites';
 type StoragePort=Pick<Storage,'getItem'|'setItem'>;
 type SiteConfig=Pick<AppState['portal'],'name'|'slug'|'logo'>;
-export type IssuerSite={schemaVersion:1;issuerId:string;slug:string;name:string;logo:string;updatedAt:string;publications:{dto:ReturnType<typeof buildPublishedOfferingDisclosure>;sale:{phase:string;paused:boolean;effectiveEnd:string;capacity:number;businessDate:string}}[];issues:string[]};
+export type IssuerSite={schemaVersion:1;issuerId:string;slug:string;name:string;logo:string;updatedAt:string;publications:{dto:ReturnType<typeof buildPublishedOfferingDisclosure>;sale:{escrow?:ReturnType<typeof publishedEscrow>;phase:string;paused:boolean;effectiveEnd:string;capacity:number;businessDate:string}}[];issues:string[]};
 export function readIssuerSites(storage:Pick<Storage,'getItem'>):IssuerSite[]{
  const raw=storage.getItem(ISSUER_SITES_KEY);if(!raw)return [];
  const rows=JSON.parse(raw);if(!Array.isArray(rows)||rows.some(r=>!r||r.schemaVersion!==1||typeof r.issuerId!=='string'||typeof r.slug!=='string'))throw Error('网站映射资料损坏，请核对原记录');
@@ -31,8 +31,8 @@ export function publishIssuerSite(storage:StoragePort,state:AppState):boolean{
      const dto=buildPublishedOfferingDisclosure(publication);
      // Current saved channel identity is an alias; the fixed underlying publication stays unchanged.
      dto.issuer={...dto.issuer,slug:state.portal.slug};
-     return [{dto,sale:{phase:effectiveOfferingPhase(off),paused:offeringIsPaused(off),effectiveEnd:effectiveOfferingEnd(off),
-       capacity:Math.max(0,off.tokens-state.orders.filter(o=>o.offeringId===off.id&&o.status!=='已取消').reduce((n,o)=>n+o.requested,0)),businessDate:state.sandboxClock}}];
+     return [{dto,sale:{escrow:publishedEscrow(state,dto),phase:effectiveOfferingPhase(off),paused:offeringIsPaused(off),effectiveEnd:effectiveOfferingEnd(off),
+       capacity:Math.max(0,off.tokens-state.orders.filter(o=>o.offeringId===off.id&&o.status!=='已取消'&&!state.investors.find(i=>i.id===o.investorId)?.requestKey?.startsWith('joint:')).reduce((n,o)=>n+o.requested,0)),businessDate:state.sandboxClock}}];
    }catch{issues.push(publication.id+'：公开披露缺源，暂不展示');return [];}
  });
  const site:IssuerSite={schemaVersion:1,issuerId:state.company.registration,slug:state.portal.slug,name:state.portal.name,logo:state.portal.logo.startsWith('data:image/')?state.portal.logo:'',updatedAt:new Date().toISOString(),publications,issues};

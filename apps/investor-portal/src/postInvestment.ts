@@ -1,3 +1,5 @@
+import { historyPortfolio, includeHistory } from './portfolioHistory.ts';
+import { investorStorage } from './lifecycleStorage.ts';
 import { basePath, type Channel, type Offering } from './domain.ts';
 import type { AccountRecord } from './account.ts';
 import { orderVisibleTo, readAllOrders, type MockOrder } from './subscription.ts';
@@ -33,6 +35,7 @@ export type MockDistribution = {
   sourceBatchId?: string; sourceHolderId?: string; sourcePublicationId?: string;
   /** Original authorized facts are readable; incomplete calculation sources never grant Claim eligibility. */
   historyUnavailable?: boolean;
+  claimOwnAddress?: string;
   requestId?: string; transactionReference?: string; principalBasisId?: string; createdAt: string; updatedAt: string;
   failedAt?: string; failureReason?: string;
 };
@@ -61,11 +64,13 @@ export const validPrincipalBasis = (basis: MockPrincipalBasis | null | undefined
   basis.repaidCents + basis.remainingCents === basis.testPrincipalCents && basis.lastRepaymentCents <= basis.repaidCents;
 export const readPrincipalBasis = (orderId: string): MockPrincipalBasis | null => {
   try {
-    const basis = JSON.parse(localStorage.getItem(principalBasisKey(orderId)) || 'null') as MockPrincipalBasis | null;
+    const raw = investorStorage().getItem(principalBasisKey(orderId));
+    if (raw === null) return historyPortfolio?.principal.get(orderId) ?? null;
+    const basis = JSON.parse(raw) as MockPrincipalBasis | null;
     return validPrincipalBasis(basis) && basis.id === orderId && basis.orderId === orderId ? basis : null;
   } catch { return null; }
 };
-export const savePrincipalBasis = (basis: MockPrincipalBasis) => localStorage.setItem(principalBasisKey(basis.orderId), JSON.stringify(basis));
+export const savePrincipalBasis = (basis: MockPrincipalBasis) => investorStorage().setItem(principalBasisKey(basis.orderId), JSON.stringify(basis));
 export const createMockPrincipalBasis = (account: AccountRecord | null, channel: Channel, holding: Holding | undefined, source: string, cents: number, now: string, existing: MockPrincipalBasis | null, events: readonly MockDistribution[]): { basis?: MockPrincipalBasis; error?: string } => {
   if (!account || !holding || !orderVisibleTo(holding.order, account, channel) || holding.offering.id !== holding.order.offeringId || holding.offering.right !== '债权') return { error: '当前账户无有效债权 Mock 持仓' };
   if (holding.order.payment !== 'matched' || holding.order.registration !== 'confirmed' || holdingNeedsReview(holding)) return { error: '原订单权益状态待核实，不能建立本金测试依据' };
@@ -76,11 +81,12 @@ export const createMockPrincipalBasis = (account: AccountRecord | null, channel:
 
 export const readAllDistributions = (): MockDistribution[] => {
   const result: MockDistribution[] = [];
-  for (let index = 0; index < localStorage.length; index++) {
-    const key = localStorage.key(index);
+  const storage = investorStorage();
+  for (let index = 0; index < storage.length; index++) {
+    const key = storage.key(index);
     if (!key?.startsWith('rwa-mock-distribution:')) continue;
     try {
-      const item = JSON.parse(localStorage.getItem(key) || 'null') as MockDistribution | null;
+      const item = JSON.parse(storage.getItem(key) || 'null') as MockDistribution | null;
       if (!item?.id || !item?.accountId) continue;
       // Old or damaged principal records must not be presented as verified payments.
       if (item.kind === 'principal' && item.state === 'paid') {
@@ -91,8 +97,8 @@ export const readAllDistributions = (): MockDistribution[] => {
   }
   const hostname = typeof window === 'undefined' ? '' : window.location.hostname;
   const orders = readAllOrders();
-  const paid = loadJointPaidIncomes(localStorage, hostname, orders);
-  const sourceClaims = loadJointClaimEvents(localStorage, hostname, orders);
+  const paid = loadJointPaidIncomes(investorStorage(), hostname, orders);
+  const sourceClaims = loadJointClaimEvents(investorStorage(), hostname, orders);
   const sources = new Set(sourceClaims.map(item => item.id));
   const local = result.filter(item => !item.id.startsWith('joint-claim:'));
   const localClaims = new Map(result.filter(item => item.id.startsWith('joint-claim:')).map(item => [item.id, item]));
@@ -104,9 +110,19 @@ export const readAllDistributions = (): MockDistribution[] => {
       && own.accountId === source.accountId && own.channelPath === source.channelPath && own.orderId === source.orderId
       ? own : source;
   });
-  return [...local, ...paid.filter(item => !sources.has(item.id)), ...claims];
+  return includeHistory([...local, ...paid.filter(item => !sources.has(item.id)), ...claims], historyPortfolio?.distributions);
 };
-export const saveDistribution = (item: MockDistribution) => localStorage.setItem(distributionKey(item.id), JSON.stringify(item));
+// Resolve the wallet chosen on the original request, even if the default changes later.
+export function claimAddress(item:MockDistribution): string | undefined {
+  try {
+    const local = JSON.parse(investorStorage().getItem(distributionKey(item.id)) || 'null') as MockDistribution | null;
+    if (local && local.id===item.id && local.requestId && local.requestId===item.requestId &&
+        local.orderId===item.orderId && local.channelPath===item.channelPath && local.accountId===item.accountId &&
+        local.sourceBatchId===item.sourceBatchId && local.sourceHolderId===item.sourceHolderId &&
+        typeof local.claimOwnAddress==='string') return local.claimOwnAddress;
+  } catch { return undefined; }
+}
+export const saveDistribution = (item: MockDistribution) => investorStorage().setItem(distributionKey(item.id), JSON.stringify(item));
 export const ownDistributions = (items: readonly MockDistribution[], account: AccountRecord | null, channel: Channel, holdings: readonly Holding[]) =>
   account ? items.filter(item => distributionVisibleTo(item, account, channel) && holdings.some(holding => holding.order.id === item.orderId && holding.offering.id === item.offeringId)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)) : [];
 export const createDemoDistribution = (account: AccountRecord | null, channel: Channel, holding: Holding | undefined, kind: DistributionKind, method: DistributionMethod, grossCents: number | null, deductionsCents: number | null, now: string, id: string): { item?: MockDistribution; error?: string } => {
@@ -155,7 +171,12 @@ export const startMockClaim = (account: AccountRecord | null, channel: Channel, 
     const error = claimBlockReason(item, account, channel, holding);
     if (error) return { item, error };
     const result = beginMockClaim(item, account, channel, holding, now, makeRequestId());
-    if (result.item) saveDistribution(result.item);
+    if (result.item) {
+      if (account?.defaultWallet === 'own' && account.ownVerified && account.ownAddress) {
+        result.item.claimOwnAddress = account.ownAddress;
+      }
+      saveDistribution(result.item);
+    }
     return result;
   } finally { activeClaimOperations.delete(lockKey); }
 };

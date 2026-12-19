@@ -16,6 +16,35 @@ export const testSessionEnabled = (storage: Pick<Storage, 'getItem'>, hostname: 
 export const jointTestEnabled = (storage: Pick<Storage, 'getItem'>, hostname: string, capability = testHostEnabled()) =>
   testSessionEnabled(storage,hostname,capability) && (demoHostEnabled() || storage.getItem('rwa-v11-joint-fixture-mode') !== '1');
 
+function marketDemoData(): Record<string, string> | undefined {
+  if (!demoHostEnabled() || typeof location === 'undefined' || !isLoopbackHost(location.hostname)
+    || !/^\/m(?:\/|$)/.test(location.pathname)) return;
+  const data = document.getElementById('market-demo-catalog')?.textContent;
+  if (!data) return;
+  const catalog = JSON.parse(data);
+  return {
+    [JOINT_TEST_PUBLICATIONS]: JSON.stringify(catalog[JOINT_TEST_PUBLICATIONS]),
+    [JOINT_TEST_APPLICATIONS]: JSON.stringify(catalog[JOINT_TEST_APPLICATIONS]),
+    [JOINT_TEST_LISTINGS]: JSON.stringify(catalog[JOINT_TEST_LISTINGS]),
+  };
+}
+
+const demoCatalog = marketDemoData();
+
+// A previous Issuer preview on this origin may have left publications and a business date.
+// Even an empty M decision list is authoritative once a marketplace has been configured.
+export function marketCatalog(storage: Pick<Storage, 'getItem'>, demo = demoCatalog) {
+  if (!demo || storage.getItem(JOINT_TEST_APPLICATIONS) !== null || storage.getItem(JOINT_TEST_LISTINGS) !== null) {
+    return storage;
+  }
+  return {
+    getItem(key: string) {
+      if (key === 'rwa-v11-demo-business-date') return null;
+      return Object.hasOwn(demo, key) ? demo[key] : storage.getItem(key);
+    },
+  };
+}
+
 type Envelope = { dto: unknown; sale: { escrow?: Offering['escrow']; status?: string; capacity?: number; businessDate?: string } };
 
 /** Only the local joint console can supply sale and M Listing state; DTO financial terms stay Issuer sourced. */

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { visibleOfferings } from './domain.ts';
-import { JOINT_TEST_APPLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_PUBLICATIONS, jointTestEnabled, loadJointOfferings } from './jointTestState.ts';
+import { JOINT_TEST_APPLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_PUBLICATIONS, jointTestEnabled, loadJointOfferings, marketCatalog } from './jointTestState.ts';
 
 const source = JSON.parse(fs.readFileSync(new URL('./generated/published-offerings.json', import.meta.url), 'utf8'))[0];
 const id = `${source.issuer.slug}--${source.source.offeringId}`;
@@ -58,4 +58,30 @@ test('local fixtures do not become Issuer publication projections',()=>{
  const local={getItem:key=>['rwa-v11-joint-enabled','rwa-v11-joint-fixture-mode'].includes(key)?'1':null};
  assert.equal(jointTestEnabled(local,'127.0.0.1',true),false);
  assert.equal(jointTestEnabled(storage({status:'未开放',capacity:100}),'127.0.0.1',false),false);
+});
+
+test('M demo uses its own catalog over old Issuer data without replacing existing M decisions', () => {
+  const rows = new Map([
+    [JOINT_TEST_PUBLICATIONS, JSON.stringify([{ dto: source, sale: { status: '已结束', capacity: 0 } }])],
+    ['rwa-v11-demo-business-date', '2000-01-01'],
+  ]);
+  const original = new Map(rows);
+  const saved = { getItem: key => rows.get(key) ?? null };
+  const demo = {
+    [JOINT_TEST_PUBLICATIONS]: JSON.stringify([{ dto: source, sale: { status: 'Sandbox 认购中', capacity: 250 } }]),
+    [JOINT_TEST_APPLICATIONS]: JSON.stringify([application]),
+    [JOINT_TEST_LISTINGS]: JSON.stringify([{ ...application, channel: 'M', review: '已批准', publication: '已上架' }]),
+  };
+  const catalog = marketCatalog(saved, demo);
+  const projects = visibleOfferings(loadJointOfferings(catalog, images), { kind: 'm' });
+  assert.equal(projects.length, 1);
+  assert.equal(projects[0].availableUnits, 250);
+  assert.equal(catalog.getItem('rwa-v11-demo-business-date'), null);
+  assert.deepEqual(rows, original);
+  assert.equal(marketCatalog(saved, undefined), saved);
+  rows.set(JOINT_TEST_LISTINGS, '[]');
+  assert.equal(marketCatalog(saved, demo), saved);
+  rows.delete(JOINT_TEST_LISTINGS);
+  rows.set(JOINT_TEST_APPLICATIONS, JSON.stringify([application]));
+  assert.equal(marketCatalog(saved, demo), saved);
 });

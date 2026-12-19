@@ -1,6 +1,6 @@
 import type { MockOrder } from './subscription.ts';
 import type { MockDistribution } from './postInvestment.ts';
-import { JOINT_TEST_PUBLICATIONS, jointTestEnabled } from './jointTestState.ts';
+import { JOINT_TEST_PUBLICATIONS, jointTestEnabled, marketCatalog } from './jointTestState.ts';
 
 export const JOINT_TEST_INCOME = 'rwa-v11-joint-income';
 export const JOINT_TEST_CLAIM_EVENTS = 'rwa-v11-joint-claim-events';
@@ -16,7 +16,7 @@ export function loadJointClaimEvents(storage: Pick<Storage, 'getItem'>, hostname
   let rows: unknown, publications: unknown;
   try {
     rows = JSON.parse(storage.getItem(JOINT_TEST_CLAIM_EVENTS) || '[]');
-    publications = JSON.parse(storage.getItem(JOINT_TEST_PUBLICATIONS) || '[]');
+    publications = JSON.parse(marketCatalog(storage).getItem(JOINT_TEST_PUBLICATIONS) || '[]');
   } catch { return []; }
   if (!Array.isArray(rows) || !Array.isArray(publications)) return [];
   const seen = new Set<string>();
@@ -78,7 +78,7 @@ export function loadJointPaidIncomes(storage: Pick<Storage, 'getItem'>, hostname
   let rows: unknown, publications: unknown;
   try {
     rows = JSON.parse(storage.getItem(JOINT_TEST_INCOME) || '[]');
-    publications = JSON.parse(storage.getItem(JOINT_TEST_PUBLICATIONS) || '[]');
+    publications = JSON.parse(marketCatalog(storage).getItem(JOINT_TEST_PUBLICATIONS) || '[]');
   } catch { return []; }
   if (!Array.isArray(rows) || !Array.isArray(publications)) return [];
   const seen = new Set<string>();

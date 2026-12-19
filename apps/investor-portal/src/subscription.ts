@@ -1,3 +1,4 @@
+import { marketCatalog } from './jointTestState.ts';
 import { demoHostEnabled } from './testHost.ts';
 import { sandboxAddress, validAddress } from './wallet.ts';
 import { historyPortfolio, includeHistory } from './portfolioHistory.ts';
@@ -217,7 +218,7 @@ export const readAllOrders = (): MockOrder[] => {
     } catch { /* Ignore corrupt local Mock records. */ }
   }
   const now = Date.now();
-  const businessDate = standalone ? storage.getItem('rwa-v11-demo-business-date') || undefined : undefined;
+  const businessDate = standalone ? marketCatalog(storage).getItem('rwa-v11-demo-business-date') || undefined : undefined;
   const orders = standalone ? result.map(order => demoProgress(order, now, businessDate)) : result;
   return includeHistory(orders, historyPortfolio?.orders);
 };

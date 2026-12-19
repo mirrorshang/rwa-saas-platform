@@ -37,12 +37,6 @@ const seed = {
   [JOINT_TEST_PUBLICATIONS]: publications,
 };
 
-function initializeMarket(data) {
-  if (location.hostname !== '127.0.0.1' || !/^\/m(\/|$)/.test(location.pathname)) return;
-  if (Object.keys(data).some(key => localStorage.getItem(key) !== null)) return;
-  for (const [key, rows] of Object.entries(data)) localStorage.setItem(key, JSON.stringify(rows));
-}
-
 const { issuerPort } = await import('./start-post-investment-candidate.mjs');
 await start('investor-portal', marketPort, {
   configFile: false,
@@ -63,7 +57,12 @@ await start('investor-portal', marketPort, {
     transformIndexHtml() {
       return [
         { tag: 'meta', attrs: { name: 'rwa-demo-host', content: 'v1.1' }, injectTo: 'head-prepend' },
-        { tag: 'script', children: '(' + initializeMarket + ')(' + JSON.stringify(seed).replaceAll('<', '\\u003c') + ')', injectTo: 'head-prepend' },
+        {
+          tag: 'script',
+          attrs: { type: 'application/json', id: 'market-demo-catalog' },
+          children: JSON.stringify(seed).replaceAll('<', '\\u003c'),
+          injectTo: 'head',
+        },
       ];
     },
   }],

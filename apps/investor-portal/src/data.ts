@@ -6,7 +6,7 @@ import residence from './assets/residence.svg';
 import debt from './assets/debt.svg';
 import publishedSnapshot from './generated/published-offerings.json';
 import { loadPublishedDisclosures } from './publishedDisclosure.ts';
-import { jointTestEnabled, loadJointOfferings } from './jointTestState.ts';
+import { jointTestEnabled, loadJointOfferings, marketCatalog } from './jointTestState.ts';
 import {issuerSiteHost,readSavedSite,savedSiteOfferings} from './issuerSites.ts';
 
 const legacyOfferings: Offering[] = [
@@ -95,7 +95,7 @@ const readPublished = () => {
     if (jointMode) {
       const rejected: string[] = [];
       const isMarket = /^\/m(?:\/|$)/.test(location.pathname);
-      const offerings = loadJointOfferings(localStorage, { residence, debt }, isMarket ? message => rejected.push(message) : undefined);
+      const offerings = loadJointOfferings(marketCatalog(localStorage), { residence, debt }, isMarket ? message => rejected.push(message) : undefined);
       return { offerings, error: rejected.join('；') };
     }
     const offerings: Offering[] = [];

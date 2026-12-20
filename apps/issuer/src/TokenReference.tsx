@@ -1,14 +1,13 @@
 export function TokenReference({ value, toast }: { value?: string; toast: (s: string) => void }) {
   if (!value) return <span>尚未记录</span>;
+  const label = value.length > 24 ? value.slice(0, 10) + "…" + value.slice(-6) : value;
   return (
     <span className="pi-ref">
-      <span title={value}>
-        {value.length > 24 ? value.slice(0, 10) + "…" + value.slice(-6) : value}
-      </span>
+      <span title={value}>{label}</span>
       <button
         type="button"
         aria-label={"复制 " + value}
-        title="复制完整地址或Hash"
+        title="复制完整引用"
         onClick={(e) => {
           e.stopPropagation();
           if (!navigator.clipboard?.writeText) {

@@ -1,8 +1,8 @@
 import { demoOrigin } from './demoEnvironment';
 
 export const site = {
-  brand: 'WDEX SaaS',
-  demoLabel: 'UI预览 / 模拟演示，不代表实际服务完成',
+  brand: 'Valnori',
+  demoLabel: '体验服务仅用于了解产品功能',
 } as const;
 
 // 公开站点按发布配置开放。本机整合演示通过独立端口进入 M。

@@ -113,7 +113,7 @@ import { SandboxWalletTransfer } from './SandboxWalletTransfer';
 import { OfferingLifecycleActions } from './OfferingLifecycleActions';
 import { effectiveOfferingPhase, effectiveOfferingEnd, offeringIsPaused, offeringPhaseLabels } from './offeringLifecycle';
 import { conditionResultLabel } from './issuerOfferingLaunch';
-import { issuerDate, issuerBusinessDay, issuerBusinessText, issuerEpoch, downloadCsv } from './issuerPresentation';
+import { issuerDate, issuerBusinessDay, issuerBusinessText, issuerRecordName, issuerFieldText, issuerImageSource, issuerEpoch, downloadCsv } from './issuerPresentation';
 import { holderExportRows } from './holderExport';
 import { canonicalFundPayments, fundsSummary, inIssuerPeriod, orderDisplayStatus } from './fundsSummary';
 import { assetTemplates, closedLoopSubtype, type AssetTemplateName } from "./v11AssetTemplates";
@@ -759,7 +759,7 @@ function App() {
         <PageHeader eyebrow="DATA RECOVERY" title="账户资料需要核对" description="原始记录已保留，当前暂不能办理业务。请导出记录并联系支持核对；取得修复后的资料文件后再导入。" />
         <div className="card" style={{ padding: 24 }}>
           <p>来源：{storageIssue.source}</p>
-          {storageIssue.reasons.map((reason, index) => <p key={index}>· {reason}</p>)}
+          {storageIssue.reasons.map((reason, index) => <p key={index}>· {issuerBusinessText(reason)}</p>)}
           {importError && <p className="banner danger">导入失败：{importError}</p>}
           <div className="control-row">
             <Button onClick={exportOriginal} disabled={!storageIssue.raw}>下载原始数据</Button>
@@ -796,16 +796,9 @@ function App() {
   return (
     <div className={`app ${collapsed ? "collapsed" : ""}`}>
       <aside className={`sidebar ${mobileNav ? "mobile-open" : ""}`}>
-        <div className="brand">
-          <div className="brand-mark">
-            <Layers3 size={20} />
-          </div>
-          <div>
-            <strong>
-              RWA<span>OS</span>
-            </strong>
-            <small>Issuer workspace</small>
-          </div>
+        <div className="brand issuer-wordmark">
+          <img src="/valnori.svg" alt="" />
+          <div>Valnori Issuer</div>
         </div>
         <button className="collapse" onClick={() => setCollapsed(!collapsed)}>
           <PanelLeftClose size={17} />
@@ -844,14 +837,12 @@ function App() {
       </aside>
 
       <main>
-        {finalDemoMode()&&<div className="closure-demo-banner"><b>最终验收演示 · 测试环境</b><span>独立虚构业务数据，不发生真实交易</span><a href="/issuer?closureDemo=normal">正常场景</a><input aria-label="演示业务日期" type="date" value={state.sandboxClock} onChange={e=>{const day=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(day))setState(s=>prepareFulfillment(refreshSandboxSale(s,day)));}}/><a href="/issuer?closureDemo=exception">异常场景</a><a href="/issuer?closureDemo=empty">空数据</a><a href="/issuer" onClick={()=>sessionStorage.removeItem(detailSessionKey())}>退出完整演示</a></div>}
-        {specialistDemoMode()&&!finalDemoMode()&&<div className="info-bar" style={{margin:0,borderRadius:0}}>投后专项测试环境 · 独立演示数据 · <a href="/revenue?tab=项目运营&piScenario=normal">正常场景</a> · <a href="/revenue?tab=项目运营&piScenario=exception">异常场景</a> · <a href="/issuer" onClick={()=>sessionStorage.removeItem(detailSessionKey())}>退出投后演示</a> · 业务日期 <input aria-label="演示业务日期" type="date" value={state.sandboxClock} onChange={e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value))setState(s=>prepareFulfillment(refreshSandboxSale(s,e.target.value)));}}/></div>}
-        <div className="topbar"><span className="environment-label">Issuer 1.1 · 测试环境</span>
+        <div className="topbar">
           <button className="mobile-menu" onClick={() => setMobileNav(!mobileNav)}>
             <Menu size={20} />
           </button>
           <div className="crumb">
-            <span>RWA Issuer</span>
+            <span>Valnori Issuer</span>
             <ChevronRight size={13} />
             <b>{activeMeta.label}</b>
             {tab && (
@@ -860,7 +851,7 @@ function App() {
                 <b>{tab}</b>
               </>
             )}
-            {workspace&&<><ChevronRight size={13}/><b className="crumb-object">{state.offerings.find(o=>o.id===workspace.id)?.name||state.assets.find(a=>a.id===workspace.id)?.name||state.instruments.find(i=>i.id===workspace.id)?.name||workspace.id||'业务表单'}</b></>}
+            {workspace&&<><ChevronRight size={13}/><b className="crumb-object">{issuerRecordName(state.offerings.find(o=>o.id===workspace.id)?.name||state.assets.find(a=>a.id===workspace.id)?.name||state.instruments.find(i=>i.id===workspace.id)?.name||workspace.id||'业务表单')}</b></>}
           </div>
           <div className="topbar-actions">
             <button className="icon-btn help" onClick={() => setToast("请在企业管理核对 KYB、套餐和钱包；在资产与发行查看资料缺项。原任务结果未知时，请核对原记录，不要重复提交。")}>帮助</button>
@@ -870,12 +861,34 @@ function App() {
             </button>
             <div className="account-control">
               <button className="account-trigger" aria-expanded={accountOpen} aria-haspopup="menu" onClick={() => { setMessagesOpen(false); setAccountOpen(!accountOpen); }}>
-                <span className="account-trigger-copy"><b>{issuerBusinessText(state.company?.name || "尚未创建企业")}</b><small>{demoAccount?.includes("@") ? demoAccount : "企业管理员 · 演示账号"}</small></span>
+                <span className="account-trigger-copy"><b>{issuerRecordName(state.company?.name || "尚未创建企业")}</b><small>{demoAccount?.includes("@") ? demoAccount : "企业管理员"}</small></span>
                 <ChevronDown size={14} />
               </button>
               {accountOpen && <div className="account-menu" role="menu">
-                <div className="account-menu-identity"><b>{issuerBusinessText(state.company?.name || "尚未创建企业")}</b><small>{demoAccount?.includes("@") ? demoAccount : "演示企业账号"} · 企业管理员</small></div>
-                <button role="menuitem" onClick={tokenDemo||specialistDemoMode()?()=>{if(!finalDemoMode())sessionStorage.removeItem(TOKEN_DEMO_KEY);sessionStorage.removeItem(detailSessionKey());window.location.assign('/issuer');}:leaveDemoIssuer}>退出演示企业</button>
+                <div className="account-menu-identity"><b>{issuerRecordName(state.company?.name || "尚未创建企业")}</b><small>{demoAccount?.includes("@") ? demoAccount : "企业账户"} · 企业管理员</small></div>
+                {specialistDemoMode() && (
+                  <details className="workspace-options">
+                    <summary>工作区设置</summary>
+                    <label>业务日期
+                      <input type="date" value={state.sandboxClock} onChange={event => {
+                        const day = event.target.value;
+                        if (/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+                          setState(current => prepareFulfillment(refreshSandboxSale(current, day)));
+                        }
+                      }} />
+                    </label>
+                    <p>仅供体验，不涉及实际交易。</p>
+                    {finalDemoMode() ? <>
+                      <a href="/issuer?closureDemo=normal">常规业务</a>
+                      <a href="/issuer?closureDemo=exception">异常处理</a>
+                      <a href="/issuer?closureDemo=empty">空白工作区</a>
+                    </> : <>
+                      <a href="/revenue?tab=项目运营&piScenario=normal">常规项目</a>
+                      <a href="/revenue?tab=项目运营&piScenario=exception">异常项目</a>
+                    </>}
+                  </details>
+                )}
+                <button role="menuitem" onClick={tokenDemo||specialistDemoMode()?()=>{if(!finalDemoMode())sessionStorage.removeItem(TOKEN_DEMO_KEY);sessionStorage.removeItem(detailSessionKey());window.location.assign('/issuer');}:leaveDemoIssuer}>退出企业</button>
               </div>}
             </div>
             <button className="icon-btn account-exit" onClick={tokenDemo||specialistDemoMode()?()=>{if(!finalDemoMode())sessionStorage.removeItem(TOKEN_DEMO_KEY);sessionStorage.removeItem(detailSessionKey());window.location.assign('/issuer');}:leaveDemoIssuer}>退出</button>
@@ -889,7 +902,7 @@ function App() {
             />
           )}
         </div>
-        {tokenDemo&&<div className="token-demo-banner"><div><strong>Token 产品演示 · {tokenDemo==='normal'?'完整正常场景':'独立异常案例'}</strong><span>测试环境 · 虚构地址与交易 · 仅当前会话，不写入原账户</span></div><div><button onClick={()=>window.location.assign('/token?tab='+encodeURIComponent('合约管理')+'&tokenDemo='+(tokenDemo==='normal'?'exceptions':'normal'))}>{tokenDemo==='normal'?'查看异常案例':'返回正常场景'}</button><button onClick={()=>{if(!finalDemoMode())sessionStorage.removeItem(TOKEN_DEMO_KEY);sessionStorage.removeItem(detailSessionKey());window.location.assign('/issuer');}}>退出演示</button></div></div>}
+        {tokenDemo&&<div className="token-demo-banner"><div><strong>Token 管理 · {tokenDemo==='normal'?'常规业务':'异常处理'}</strong><span>当前会话独立保存，不涉及实际交易</span></div><div><button onClick={()=>window.location.assign('/token?tab='+encodeURIComponent('合约管理')+'&tokenDemo='+(tokenDemo==='normal'?'exceptions':'normal'))}>{tokenDemo==='normal'?'查看异常案例':'返回常规业务'}</button><button onClick={()=>{if(!finalDemoMode())sessionStorage.removeItem(TOKEN_DEMO_KEY);sessionStorage.removeItem(detailSessionKey());window.location.assign('/issuer');}}>退出工作区</button></div></div>}
         <div className={`page ${workspace ? "has-workspace" : ""} ${workspace&&["contract-detail","token-detail","token-transaction-detail"].includes(workspace.type)?"token-page-workspace":""}`}>
           {workspace ? (
             <WorkspaceRouter
@@ -979,7 +992,7 @@ function App() {
           {toast}
         </div>
       )}
-      {!tokenDemo&&!finalDemoMode()&&<QuickTestAssistant state={state} setState={setState} toast={setToast} />}
+      {internalControlAllowed()&&!tokenDemo&&!finalDemoMode()&&<QuickTestAssistant state={state} setState={setState} toast={setToast} />}
       {mobileNav && <div className="backdrop mobile" onClick={() => setMobileNav(false)} />}
     </div>
   );
@@ -1310,7 +1323,7 @@ function AssetsPage({
                     return (
                       <tr key={a.id} onClick={() => setDrawer({ type: "asset-detail", id: a.id })}>
                         <td>
-                          <b>{issuerBusinessText(a.name)}</b>
+                          <b>{issuerRecordName(a.name)}</b>
                           <small>{a.code}</small>
                         </td>
                         <td>
@@ -1405,10 +1418,10 @@ function AssetsPage({
                       onClick={() => setDrawer({ type: "instrument-detail", id: i.id })}
                     >
                       <td>
-                        <b>{issuerBusinessText(i.name)}</b>
+                        <b>{issuerRecordName(i.name)}</b>
                         <small>{i.id}</small>
                       </td>
-                      <td>{issuerBusinessText(a?.name)}</td>
+                      <td>{issuerRecordName(a?.name)}</td>
                       <td>
                         {i.type}
                         <small>{i.version} · 当前有效</small>
@@ -1469,8 +1482,8 @@ function AssetsPage({
           </>
         }
       />
-      {assetFilter&&<div className="info-note">当前只显示资产 {state.assets.find(a=>a.id===assetFilter)?.name||assetFilter} 的发行期次。<button onClick={()=>setAssetFilter('')}>查看全部资产期次</button></div>}
-      {instrumentFilter && <div className="info-note">当前只显示权益结构 {state.instruments.find(row => row.id === instrumentFilter)?.name || instrumentFilter} 的发行期次。<button onClick={() => {
+      {assetFilter&&<div className="info-note">当前只显示资产 {issuerRecordName(state.assets.find(a=>a.id===assetFilter)?.name||assetFilter)} 的发行期次。<button onClick={()=>setAssetFilter('')}>查看全部资产期次</button></div>}
+      {instrumentFilter && <div className="info-note">当前只显示权益结构 {issuerRecordName(state.instruments.find(row => row.id === instrumentFilter)?.name || instrumentFilter)} 的发行期次。<button onClick={() => {
         setInstrumentFilter("");
         const url = new URL(window.location.href);
         url.searchParams.delete("instrument");
@@ -1514,15 +1527,15 @@ function AssetsPage({
                 return (
                   <tr key={o.id} onClick={() => setDrawer({ type: "offering-detail", id: o.id })}>
                     <td>
-                      <b>{issuerBusinessText(o.name)}</b>
+                      <b>{issuerRecordName(o.name)}</b>
                       <small>
                         {o.id} · {o.round}
                       </small>
                     </td>
                     <td>
-                      {a?.name || "关联资产未找到"}
+                      {issuerRecordName(a?.name || "关联资产未找到")}
                       <small>
-                        {i ? `${i.name} · ${i.type} · ${i.version}` : "关联权益结构未找到"}
+                        {i ? `${issuerRecordName(i.name)} · ${i.type} · ${i.version}` : "关联权益结构未找到"}
                       </small>
                     </td>
                     <td>
@@ -1582,12 +1595,12 @@ function InvestorsPage({
   if (tab === "RWA 股东名册") return (
     <div>
       <PageHeader eyebrow="EQUITY REGISTER" title="RWA 股东名册" description="仅记录平台实际完成登记的普通股。企业完整法定股东名册由企业或有权登记机构维护。" />
-      <div className="r2-toolbar"><label>普通股资产<select value={assetFilter} onChange={e=>setAssetFilter(e.target.value)}><option>全部资产</option>{state.assets.filter(a=>a.subtype===DIRECT_EQUITY_SUBTYPE).map(a=><option key={a.id} value={a.id}>{issuerBusinessText(a.name)}</option>)}</select></label><input aria-label="查询平台股东" value={search} onChange={e=>setSearch(e.target.value)} placeholder="脱敏股东或登记编号"/></div>
+      <div className="r2-toolbar"><label>普通股资产<select value={assetFilter} onChange={e=>setAssetFilter(e.target.value)}><option>全部资产</option>{state.assets.filter(a=>a.subtype===DIRECT_EQUITY_SUBTYPE).map(a=><option key={a.id} value={a.id}>{issuerRecordName(a.name)}</option>)}</select></label><input aria-label="查询平台股东" value={search} onChange={e=>setSearch(e.target.value)} placeholder="脱敏股东或登记编号"/></div>
       {state.assets.filter(asset => asset.subtype === DIRECT_EQUITY_SUBTYPE&&(assetFilter==='全部资产'||asset.id===assetFilter)).map(asset => {
         const capital = equityCapital(state, asset.id, state.sandboxClock);
         const registered = state.holders.filter(holder => state.offerings.some(offering => offering.id === holder.offeringId && offering.assetId === asset.id && offering.equity) && holder.registration === "登记有效");
         return <div className="card p-5" key={asset.id}>
-          <h3>{issuerBusinessText(asset.name)}</h3>
+          <h3>{issuerRecordName(asset.name)}</h3>
           {capital ? <div className="detail-grid">
             <D label="企业当前总股本" value={`${capital.issued.toLocaleString()} 股`} />
             <D label="RWA 已登记股份" value={`${capital.registered.toLocaleString()} 股`} />
@@ -1597,10 +1610,10 @@ function InvestorsPage({
             <D label="股本及名册依据" value={`${capital.evidence.name} · v${capital.evidence.version || 1}`} />
           </div> : <div className="banner warning">股本与登记来源待核实；请核对资产详情中的总股本和股东名册证明。</div>}
           <div className="control-row"><Button variant="secondary" onClick={() => setDrawer({ type: "asset-detail", id: asset.id })}>查看股本及名册依据</Button><Button onClick={() => setDrawer({ type: "equity-capital-update", id: asset.id })}>更新股本信息</Button></div>
-          {asset.capitalVersions && <div className="table-wrap"><table><thead><tr><th>股本版本有效日</th><th>当日已发行总股数</th><th>内部名册及股本证明</th></tr></thead><tbody>{asset.capitalVersions.map(version => <tr key={version.checkedAt}><td>{version.checkedAt}</td><td>{version.issuedShares.toLocaleString()} 股</td><td>{version.evidence.name} · v{version.evidence.version || 1}</td></tr>)}</tbody></table></div>}
+          {asset.capitalVersions && <div className="table-wrap"><table><thead><tr><th>股本版本有效日</th><th>当日已发行总股数</th><th>内部名册及股本证明</th></tr></thead><tbody>{asset.capitalVersions.map(version => <tr key={version.checkedAt}><td>{version.checkedAt}</td><td>{version.issuedShares.toLocaleString()} 股</td><td>{issuerRecordName(version.evidence.name)} · v{version.evidence.version || 1}</td></tr>)}</tbody></table></div>}
           <div className="table-wrap"><table><thead><tr><th>平台股东</th><th>已登记股数</th><th>企业持股比例</th><th>来源渠道</th><th>登记日期</th><th>来源订单及状态</th></tr></thead><tbody>
             {registered.filter(h=>(h.id+h.investorId+(state.investors.find(i=>i.id===h.investorId)?.name||'')).toLowerCase().includes(search.toLowerCase())).map(holder => { const investor = state.investors.find(row => row.id === holder.investorId); const channel = investor?.requestKey?.startsWith("joint:/m:") ? "M" : investor?.requestKey?.startsWith("joint:/v/") ? "V" : "Issuer"; return <tr key={holder.id} onClick={() => setDrawer({ type: "holder-detail", id: holder.id })}>
-              <td>{investor?.name || holder.investorId}</td><td>{holder.rights.toLocaleString()} 股</td><td>{capital ? `${(holder.rights / capital.issued * 100).toFixed(6)}%` : "待核实"}</td><td>{channel}</td><td>{issuerDate(holder.effectiveAt)}</td><td>{holder.orderId} · {issuerStatus('general',holder.registration)}</td>
+              <td>{issuerRecordName(investor?.name || holder.investorId)}</td><td>{holder.rights.toLocaleString()} 股</td><td>{capital ? `${(holder.rights / capital.issued * 100).toFixed(6)}%` : "待核实"}</td><td>{channel}</td><td>{issuerDate(holder.effectiveAt)}</td><td>{holder.orderId} · {issuerStatus('general',holder.registration)}</td>
             </tr>; })}
           </tbody></table>{!registered.length && <Empty title="暂无 RWA 股东登记" text="有效认购完成配售及股东登记后，股份才会计入本名册。" />}</div>
         </div>;
@@ -1661,7 +1674,7 @@ function DebtLifecyclePanel({ state, setState, setDrawer, toast, offeringId }: {
       const schedule = state.debtSchedules.find(row => row.offeringId === offering.id);
       const events = state.debtInterestEvents.filter(row => row.offeringId === offering.id);
       return <div key={offering.id} className="p-5">
-        <p className="body-copy"><b>{offering.id} · {issuerBusinessText(offering.name)}</b> · 当前：{schedule ? `固定计划 ${schedule.id}，${events.length} 期` : "未生成付息计划"}；下一步：{schedule ? "按应付日固定快照并创建月息批次" : "生成固定计划"}</p>
+        <p className="body-copy"><b>{offering.id} · {issuerRecordName(offering.name)}</b> · 当前：{schedule ? `固定计划 ${schedule.id}，${events.length} 期` : "未生成付息计划"}；下一步：{schedule ? "按应付日固定快照并创建月息批次" : "生成固定计划"}</p>
         {!schedule && <Button variant="secondary" onClick={() => setState(current => {
           const result = createDebtSchedule(current, offering.id, new Date().toISOString());
           queueMicrotask(() => toast(result.error || (result.changed ? "债权付息计划已生成；每期应付事件可查询" : "计划已有记录")));
@@ -1743,7 +1756,7 @@ function CompanyPage({
         <div className="metric-grid small">
           <div className="metric"><span>已绑定钱包</span><strong>{state.wallets.length}</strong></div>
           <div className="metric"><span>已验证钱包</span><strong>{state.wallets.filter(wallet => wallet.status === "已验证").length}</strong></div>
-          <div className="metric"><span>USDT 余额</span><strong>{state.sandboxWalletLedger ? formatU6(state.wallets.reduce((sum,w) => sum + (sandboxWalletBalance(state,w.id) || 0),0) / 1_000_000) : '待核实'}</strong><small>{issuerBusinessText(state.sandboxWalletLedger ? 'Sandbox 本地演示账本；非真实余额' : '缺少可信链上余额来源')}</small></div>
+          <div className="metric"><span>USDT 余额</span><strong>{state.sandboxWalletLedger ? formatU6(state.wallets.reduce((sum,w) => sum + (sandboxWalletBalance(state,w.id) || 0),0) / 1_000_000) : '待核实'}</strong><small>{issuerBusinessText(state.sandboxWalletLedger ? '仅供体验，不可提现' : '缺少可信链上余额来源')}</small></div>
           <div className="metric"><span>已核实认购款自动入账</span><strong>{formatU(state.payments.reduce((sum, payment) => sum + receiptView(state, payment).receivedAmountMinor, 0) / 1_000_000)}</strong></div>
         </div>
         <div className="wallet-grid">
@@ -1754,7 +1767,7 @@ function CompanyPage({
                   <WalletCards size={20} />
                 </div>
                 <div>
-                  <b>{issuerBusinessText(w.name)}</b>
+                  <b>{issuerRecordName(w.name)}</b>
                   <small>{w.type.replace(/（模拟）|原型/g, "")}</small>
                 </div>
                 {w.isDefault && <span className="default">默认</span>}
@@ -1886,7 +1899,7 @@ function Kyb({
         reviewed = syncJointIssuerOutcomes(reviewed, outcome([{ id: `demo-kyb-${reviewed.kybApplication}-${at}`, action: 'kyb', targetId: reviewed.kybApplication, result: 'approved', at }]));
         const wallet = reviewed.wallets.find(item => item.status === '生成中');
         if (wallet) reviewed = syncJointIssuerOutcomes(reviewed, outcome([{ id: `demo-wallet-${wallet.id}`, action: 'wallet', targetId: wallet.id, result: 'ready', at }]));
-        queueMicrotask(() => toast('演示 KYB 已通过，企业 MPC 钱包已就绪'));
+        queueMicrotask(() => toast('企业资料审核已通过，MPC 钱包已就绪'));
       }
       return result.changed ? { ...reviewed, activities: [
         newActivity("企业管理", company.registration, "提交 KYB 申请", "审核中"), ...s.activities,
@@ -1907,22 +1920,22 @@ function Kyb({
           </div>
           <div>
             <div className="eyebrow">KYB STATUS</div>
-            <h2>{issuerBusinessText(state.company?.name)}</h2>
+            <h2>{issuerRecordName(state.company?.name)}</h2>
             <p>
               当前记录显示认证已通过，套餐为 {state.plan}。正式认证结果请以审核服务记录为准。
             </p>
             <div className="approved-meta">
               <span>
                 <small>申请编号</small>
-                <b>{state.kybApplication?.replace(/^KYB-DEMO-/, "KYB-")}</b>
+                <b>{issuerBusinessText(state.kybApplication)}</b>
               </span>
               <span>
                 <small>注册国家 / 地区</small>
-                <b>{state.company?.country}</b>
+                <b>{issuerBusinessText(state.company?.country)}</b>
               </span>
               <span>
                 <small>注册编号</small>
-                <b>{state.company?.registration.startsWith("DEMO-") ? "登记编号待核实" : state.company?.registration}</b>
+                <b>{/^(DEMO|SANDBOX)-/.test(state.company?.registration || "") ? "登记编号待核实" : state.company?.registration}</b>
               </span>
               <span>
                 <small>认证状态</small>
@@ -1970,7 +1983,7 @@ function Kyb({
       <PageHeader eyebrow="COMPANY & KYB" title="企业认证审核中" description="申请已提交，审核期间保留原申请及资料；如需补充材料，审核结果会说明下一步。" />
       <Section title="已提交申请">
         <div className="detail-grid">
-          <D label="申请编号" value={state.kybApplication.replace(/^KYB-DEMO-/, "KYB-")} />
+          <D label="申请编号" value={issuerBusinessText(state.kybApplication)} />
           <D label="企业名称" value={state.company?.name || "—"} />
           <D label="注册国家 / 地区" value={state.company?.country || "—"} />
           <D label="注册编号" value={state.company?.registration || "—"} />
@@ -2001,7 +2014,7 @@ function Kyb({
                   : "申请已提交，请等待审核结果。"}
             </p>
           </div>
-          {state.kybApplication && <span>{state.kybApplication.replace(/^KYB-DEMO-/, "KYB-")}</span>}
+          {state.kybApplication && <span>{issuerBusinessText(state.kybApplication)}</span>}
         </div>
       )}
       <div className="kyb-layout">
@@ -2359,7 +2372,7 @@ function Subscription({ state, setState }: { state: AppState; setState: React.Di
           <div className="popular">推荐</div>
           <span>STANDARD</span>
           <h3>完整业务服务</h3>
-          <p>{demo ? "演示订阅成功后开放发行及投后能力。" : "开放发行及投后相关能力。当前订阅服务尚未接入。"}</p>
+          <p>{demo ? "订阅生效后可使用发行与投后管理功能。" : "开放发行及投后相关能力。当前订阅服务尚未接入。"}</p>
           {["企业门户配置与预览", "投资者 / 订单 / 资金联动", "Token 与收益记录"].map(
             (x) => (
               <div className="feature" key={x}>
@@ -2369,7 +2382,7 @@ function Subscription({ state, setState }: { state: AppState; setState: React.Di
             ),
           )}
           <Button disabled={!demo || state.plan === 'Standard' || state.kybStatus !== '已通过'} onClick={subscribe}>
-            {issuerBusinessText(state.plan === "Standard" ? "已激活 Standard" : demo ? state.kybStatus !== '已通过' ? '请先完成 KYB' : '模拟订阅 Standard' : "订阅服务暂未开放")}
+            {issuerBusinessText(state.plan === "Standard" ? "已激活 Standard" : demo ? state.kybStatus !== '已通过' ? '请先完成 KYB' : '体验 Standard' : "订阅服务暂未开放")}
             <ArrowRight size={15} />
           </Button>
         </div>
@@ -2436,8 +2449,8 @@ function Messages({
         >
           <i />
           <div>
-            <b>{m.title}</b>
-            <p>{m.detail}</p>
+            <b>{issuerBusinessText(m.title)}</b>
+            <p>{issuerBusinessText(m.detail)}</p>
           </div>
           <ChevronRight size={14} />
         </button>
@@ -3142,7 +3155,7 @@ function DemoConsole({
                 <option value="">请选择已创建的 本期发行</option>
                 {state.offerings.map((offering) => (
                   <option value={offering.id} key={offering.id}>
-                    {issuerBusinessText(offering.name)} · {issuerStatus('general',offering.status)}
+                    {issuerRecordName(offering.name)} · {issuerStatus('general',offering.status)}
                   </option>
                 ))}
               </select>
@@ -3408,7 +3421,7 @@ function DrawerPanel({
   };
   const launchOffering = (current: Offering) => setState(latest => {
     const result = confirmAndLaunchSandboxOffering(latest, current.id, current.revision || 1, declarationFor === current.id, new Date().toISOString());
-    queueMicrotask(() => toast(result.error || "发行方案已确认并发起演示发行；请查询原任务结果"));
+    queueMicrotask(() => toast(result.error || "发行方案已确认并提交；请查询原任务结果"));
     return result.state;
   });
   const runReadiness = (current: Offering) => {
@@ -3431,7 +3444,7 @@ function DrawerPanel({
         return result.state;
       }
       const published = resolveSandboxIssuance(executing.state, current.id, 'success', new Date().toISOString());
-      queueMicrotask(() => toast(published.error || '演示发行完成，已生成发布快照'));
+      queueMicrotask(() => toast(published.error || '发行流程已完成，已生成发布快照'));
       return finalDemoMode() && published.changed ? bindJointContracts(published.state,current.id) : published.state;
     });
   };
@@ -3444,7 +3457,7 @@ function DrawerPanel({
       : { state: latest, error: undefined };
     if (executing.error) { queueMicrotask(() => toast(executing.error || '执行未完成')); return latest; }
     const published = resolveSandboxIssuance(executing.state, current.id, 'success', new Date().toISOString());
-    queueMicrotask(() => toast(published.error || '演示发行完成，已生成发布快照'));
+    queueMicrotask(() => toast(published.error || '发行流程已完成，已生成发布快照'));
     return finalDemoMode() && published.changed ? bindJointContracts(published.state,current.id) : published.state;
   });
   const investor = state.investors.find((x) => x.id === drawer.id);
@@ -3843,8 +3856,8 @@ function DrawerPanel({
               )}
               {asset.category === "房地产" && <Section title="房产图片">
                 {asset.images?.length ? <div className="property-image-grid">{asset.images.map((item, index) => <figure key={item.id}>
-                  <img src={item.dataUrl} alt={`${asset.name}房产图片 ${index + 1}`} />
-                  <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>
+                  <img src={issuerImageSource(item.dataUrl)} alt={`${issuerRecordName(asset.name)}房产图片 ${index + 1}`} />
+                  <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {issuerRecordName(item.name)}</figcaption>
                 </figure>)}</div> : <p className="body-copy">缺少房产图片：可暂存草稿，至少补充1张有效图片后才能通过资料检查或发起新发行。</p>}
               </Section>}
               {asset.subtype === "单笔企业借款债权" && asset.details && (
@@ -3888,7 +3901,7 @@ function DrawerPanel({
                     <div className="file-box" key={file.id}>
                       <FileText size={18} />
                       <span>
-                        <b>{file.name}</b>
+                        <b>{issuerRecordName(file.name)}</b>
                         <small>
                           {file.category} · {file.id}
                         </small>
@@ -3922,7 +3935,7 @@ function DrawerPanel({
                 <Button onClick={() => setDrawer({ type: "instrument-create", id: asset.id })}>配置权益结构</Button>
               </Section>}
               {assetInstrument && !["Ready", "Active"].includes(assetInstrument.status) && <Section title="权益结构配置">
-                <p className="body-copy">{assetInstrument.name} · {issuerStatus('general',assetInstrument.status)}。权益检查完成前不能新建 本期发行。</p>
+                <p className="body-copy">{issuerRecordName(assetInstrument.name)} · {issuerStatus('general',assetInstrument.status)}。权益检查完成前不能新建 本期发行。</p>
                 <Button onClick={() => setDrawer({ type: "instrument-create", id: assetInstrument.id })}>继续完善权益结构</Button>
               </Section>}
               {(assetInstrument && ["Ready", "Active"].includes(assetInstrument.status) || assetOfferings.length > 0) && <Section title="关联业务">
@@ -3934,7 +3947,7 @@ function DrawerPanel({
                 {assetOfferings.some(row => row.confirmed) ? "创建资产新版本" : "编辑资产资料"}
               </Button>}
               {(state.assetVersionHistory || []).some(row => row.assetId === asset.id) && <Section title="资产版本记录">
-                {(state.assetVersionHistory || []).filter(row => row.assetId === asset.id).map(row => <p className="body-copy" key={`${row.assetId}-${row.version}`}>v{row.version} · {row.snapshot.name} · 已保留历史资料和文件</p>)}
+                {(state.assetVersionHistory || []).filter(row => row.assetId === asset.id).map(row => <p className="body-copy" key={`${row.assetId}-${row.version}`}>v{row.version} · {issuerRecordName(row.snapshot.name)} · 已保留历史资料和文件</p>)}
               </Section>}
             </>
           )}
@@ -3960,7 +3973,7 @@ function DrawerPanel({
                 {capacityView.warnings.map(message => <div className="banner warning" key={message}>{message}</div>)}
                 {!capacityView.lines.length && <p className="body-copy">尚无发行期次，当前授权额度尚未被发行方案占用。</p>}
                 {capacityView.lines.map(item => <div className="file-box" key={item.id}>
-                  <span><b>{item.name}</b><small>{item.start} 至 {item.end} · {item.version || "尚未确认权益版本"}{item.confirmedAt ? ` · 确认于 ${issuerDate(item.confirmedAt)}` : ""}</small></span>
+                  <span><b>{issuerRecordName(item.name)}</b><small>{item.start} 至 {item.end} · {item.version || "尚未确认权益版本"}{item.confirmedAt ? ` · 确认于 ${issuerDate(item.confirmedAt)}` : ""}</small></span>
                   <span>{item.draft ? `草稿／尚未占用（拟发行 ${item.proposedTokens} Token）` : `${item.occupiedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })} ${ins.unit} · ${item.percent}%（配售 ${item.allocatedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })}，预留 ${item.reservedRights.toLocaleString(undefined, { maximumFractionDigits: 8 })}）`}</span>
                   <Status value={item.status} />
                 </div>)}
@@ -4018,7 +4031,7 @@ function DrawerPanel({
                   <div className="file-box" key={file.id}>
                     <FileText size={18} />
                     <span>
-                      <b>{file.name}</b>
+                      <b>{issuerRecordName(file.name)}</b>
                       <small>{file.category}</small>
                     </span>
                     <Status value={file.status} />
@@ -4062,7 +4075,7 @@ function DrawerPanel({
               </Section>
               <Section title="固定文件引用">
                 {[...(off.confirmationSnapshot?.asset.files || state.assets.find((item) => item.id === off.assetId)?.files || []), ...(off.confirmationSnapshot?.instrument.files || state.instruments.find((item) => item.id === off.instrumentId)?.files || []), ...(off.confirmationSnapshot?.disclosureFiles || off.disclosureFiles || [])].map((file) => (
-                  <div className="file-box" key={file.id}><FileText size={18} /><span><b>{file.name}</b><small>{file.category} · {file.id} · {file.version ? `v${file.version}` : "旧记录未版本化"}</small></span><Status value={file.status} /></div>
+                  <div className="file-box" key={file.id}><FileText size={18} /><span><b>{issuerRecordName(file.name)}</b><small>{file.category} · {file.id} · {file.version ? `v${file.version}` : "旧记录未版本化"}</small></span><Status value={file.status} /></div>
                 ))}
               </Section>
               <Section title="七组发行准备检查">
@@ -4073,7 +4086,7 @@ function DrawerPanel({
                 {readinessReport?.groups.map((item) => (
                   <div className="file-box" key={item.key}>
                     <ClipboardCheck size={18} />
-                    <span><b>{item.key}. {item.key === 7 ? "执行条件与业务准入" : item.title}</b><small>{item.passed ? "已通过" : item.reasons.join("；")}</small></span>
+                    <span><b>{item.key}. {item.key === 7 ? "执行条件与业务准入" : issuerBusinessText(item.title)}</b><small>{item.passed ? "已通过" : issuerBusinessText(item.reasons.join("；"))}</small></span>
                     <Status value={readinessStale ? "需重检" : item.passed ? "通过" : "未通过"} />
                     {!item.passed && <Button variant="ghost" onClick={() => {
                       if (item.key === 1) { go("company", "企业资料与 KYB"); }
@@ -4089,7 +4102,7 @@ function DrawerPanel({
                 <p className="body-copy">当前企业账号须确认发行资料、风险披露和执行责任。任务提交后请等待原任务结果；结果未知时先查询原任务，不要重复提交。</p>
                 <label className="field"><span><input type="checkbox" checked={declarationFor === off.id} onChange={(event) => setDeclarationFor(event.target.checked ? off.id : "")} /> 我已阅读并确认本期发行资料、风险披露及发行责任</span></label>
                 <Button onClick={() => submitReadiness(off)} disabled={!!issuanceTask || !!publication || !readinessReport || readinessStale || !readinessReport.groups.every((item) => item.passed) || declarationFor !== off.id}>确认并发起发行</Button>
-                {demoHostEnabled() && issuanceTask && ['已提交', '执行中'].includes(issuanceTask.status) && <Button onClick={() => completeDemoIssuance(off)}>完成演示发行</Button>}
+                {demoHostEnabled() && issuanceTask && ['已提交', '执行中'].includes(issuanceTask.status) && <Button onClick={() => completeDemoIssuance(off)}>完成发行</Button>}
                 <div className="detail-grid">
                   <D label="执行任务" value={issuanceTask ? `${issuanceTask.id} · ${issuanceTask.status}` : "未发起"} />
                   <D label="发布状态" value={off.publicationStatus?.replace(/^Sandbox /, "") || "未发布"} />
@@ -4099,7 +4112,7 @@ function DrawerPanel({
                   <D label="当前业务日期" value={state.sandboxClock || "未设置"} />
                   <D label="发布快照" value={publication?.id || "无"} />
                 </div>
-                {issuanceTask?.reason && <div className="banner warning">{issuanceTask.reason}</div>}
+                {issuanceTask?.reason && <div className="banner warning">{issuerBusinessText(issuanceTask.reason)}</div>}
                 <p className="body-copy">{issuerBusinessText(!issuanceTask ? "下一步：完成七组检查并由本人确认责任声明。" : issuanceTask.status === "已提交" ? "发行任务已提交，等待执行结果。" : issuanceTask.status === "执行中" || issuanceTask.status === "Unknown" ? "请查询原任务结果；结果未知时不要重复提交。" : issuanceTask.status === "失败" ? "执行失败；保留原任务和原因，待人工核对。" : off.subscriptionStatus === "Sandbox 认购中" ? "认购窗口已开放。" : "发布已完成；请核对认购时间窗口。")}</p>
                 <Button variant="secondary" onClick={() => setDrawer({ type: "offering-detail", id: off.id })}>返回 本期发行 详情</Button>
               </Section>
@@ -4170,26 +4183,26 @@ function DrawerPanel({
                     <Section title="04 投资者公开资料">
                       <OfferingReviewSummary state={state} offering={off} publicPreview/>
                       {publication && off.disclosureSchemaVersion === 2 && <Button variant="secondary" onClick={() => { try { const dto = buildPublishedOfferingDisclosure(publication); const blob = new Blob([JSON.stringify(dto, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${off.id}-published-disclosure-v1.1.json`; anchor.click(); URL.revokeObjectURL(url); toast("已从本次发布快照导出公开披露文件"); } catch (error) { toast(error instanceof Error ? error.message : "披露导出失败"); } }}>导出已发布披露数据 JSON</Button>}
-                      {!isPublished(state,off) && publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(specialistStorage(localStorage), window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(specialistStorage(localStorage), publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? '上架申请已提交，等待平台审核' : '本次发布的上架申请已存在或资料不完整')}>申请总投资者平台上架</Button>}
+                      {!isPublished(state,off) && publication && off.disclosureSchemaVersion === 2 && jointTestEnabled(specialistStorage(localStorage), window.location.hostname) && <Button variant="secondary" onClick={() => toast(submitJointListingApplication(specialistStorage(localStorage), publication.id, off.id, publication.confirmedOffering.issuer?.slug || '', new Date().toISOString()) ? '上架申请已提交，等待平台审核' : '本次发布的上架申请已存在或资料不完整')}>申请在 Valnori Invest 上架</Button>}
                     </Section>
                     <Section title="05 发行条件检查">
                       {isPublished(state,off)?<p className="body-copy">{readinessReport?'原发布检查已记录；以下档案按发布时固定版本保存。':'历史检查明细未记录；不以当前资料重新判定历史发行。'}</p>:draftConditions&&<ConditionSummary report={draftConditions} onCorrect={correctCondition}/>}
-                      <p className="body-copy">演示；真实发行服务尚未开放。最终发起时重新核验，检查不产生容量预留。</p>
+                      <p className="body-copy">当前仅供体验。提交时将重新核验发行条件，检查期间不预留发行额度。</p>
                     </Section>
                     <Section title="06 企业责任声明与最终操作">
                       {!off.confirmed && off.status === "草稿" && <>
                         {draftConditions&&<ConditionReminder report={draftConditions}/>}
-                        <label className="offering-declaration"><input type="checkbox" checked={declarationFor === off.id} onChange={event => setDeclarationFor(event.target.checked ? off.id : "")} /><span>我已核对本期发行资料、风险披露、收款钱包及 演示责任</span></label>
+                        <label className="offering-declaration"><input type="checkbox" checked={declarationFor === off.id} onChange={event => setDeclarationFor(event.target.checked ? off.id : "")} /><span>我已核对本期发行资料、风险披露、收款钱包及发行责任</span></label>
                         <p role="status">{declarationFor===off.id?'责任声明已确认；资料改变后须重新阅读并勾选。':'请阅读并勾选责任声明；资料发生变化后须重新确认。'}</p>
                         <div className="instrument-detail-actions">
                           <Button variant="secondary" onClick={() => setDrawer({ type: "offering-edit", id: off.id })}>编辑草稿</Button>
-                          <Button disabled={declarationFor !== off.id || !draftConditions?.groups.every(group => group.passed)} onClick={() => launchOffering(off)}>确认并发起演示发行</Button>
+                          <Button disabled={declarationFor !== off.id || !draftConditions?.groups.every(group => group.passed)} onClick={() => launchOffering(off)}>确认并发起发行</Button>
                         </div>
                       </>}
                       {off.confirmed && <p className="body-copy">本期发行方案已确认，历史快照及容量预留已固定；请查看原发行任务结果。</p>}
                     </Section>
                     <p className="body-copy">仅发行资料与状态；公开发行、付款、法定登记和链上交易仍须相应业务准入。</p>
-                    {demoHostEnabled()&&issuanceTask&&["已提交","执行中"].includes(issuanceTask.status)&&<Button variant="secondary" onClick={()=>completeDemoIssuance(off)}>完成演示发行</Button>}
+                    {demoHostEnabled()&&issuanceTask&&["已提交","执行中"].includes(issuanceTask.status)&&<Button variant="secondary" onClick={()=>completeDemoIssuance(off)}>完成发行</Button>}
                     {isPublished(state,off)&&<Button variant="primary" onClick={()=>setDrawer({type:"lifecycle-detail",id:off.id})}>进入项目运营</Button>}
                     {off.confirmed&&!isPublished(state,off)&&<OfferingLifecycleActions state={state} offering={off} setState={setState} toast={toast} go={(m,t)=>{go(m,t);if(m==='investors'){const url=new URL(window.location.href);url.searchParams.set('offering',off.id);window.history.replaceState({},'',url);}}} />}
                   </>
@@ -4286,7 +4299,7 @@ function DrawerPanel({
               <Section title="权益变动与来源记录">
                 <p className="body-copy">当前权益来自 {issuerBusinessText(holder.source || "来源待核实")}；关联订单 {holder.orderId}、配售 {holder.allocationId || "未记录"}、登记事件 {holder.registrationEventId || "未记录"}，生效于 {issuerDate(holder.effectiveAt)}。</p>
                 {rightsHistory?.entries.map(entry => <p className="body-copy" key={entry.sourceRef}>{entry.type} · {entry.before.toLocaleString()} → {entry.after.toLocaleString()} {holderUnit} · {issuerDate(entry.at)} · {entry.sourceRef} · {issuerStatus('general',entry.status)}</p>)}
-                {rightsHistory?.reason && <p className="body-copy">{rightsHistory.reason}</p>}
+                {rightsHistory?.reason && <p className="body-copy">{issuerBusinessText(rightsHistory.reason)}</p>}
                 <p className="body-copy">Token 操作独立记录，不从 Token 余额反推上述法律或合同权益。</p>
                 {state.tokens.filter(record => record.holderId === holder.id || record.orderId === holder.orderId || record.sourceHolderId === holder.id || record.targetHolderId === holder.id).map(record => <p className="body-copy" key={record.id}>Token 操作：{record.id} · {record.operation} · {record.amount} Token · {issuerStatus('general',record.status)} · {issuerDate(record.time)}</p>)}
               </Section>
@@ -4348,7 +4361,7 @@ function DrawerPanel({
             </>
           )}
           {payment && drawer.type==='payment-detail' && <PaymentDetail state={state} payment={payment} setDrawer={setDrawer} toast={toast}/>}
-          {drawer.type === 'lifecycle-detail' && (()=>{const id=(drawer.id||'').replace(/^LIF:/,''),o=state.offerings.find(o=>o.id===id);return <LifecycleDetail key={id+(drawer.focus||'overview')} state={state} id={id} setDrawer={setDrawer} setState={setState} toast={toast} operations={o&&isPublished(state,o)?<><OfferingLifecycleActions state={state} offering={o} setState={setState} toast={toast} go={(m,t)=>{if(t==='持有人管理'){setDrawer({type:'lifecycle-detail',id,focus:'holders'});return;}go(m,t);const q=new URL(window.location.href);q.searchParams.set('offering',id);window.history.replaceState({},'',q);}}/>{state.publications.some(p=>p.offeringId===id)&&o.disclosureSchemaVersion===2&&jointTestEnabled(specialistStorage(localStorage),window.location.hostname)&&<Button variant="secondary" onClick={()=>{const pub=state.publications.find(p=>p.offeringId===id)!;toast(submitJointListingApplication(specialistStorage(localStorage),pub.id,id,pub.confirmedOffering.issuer?.slug||'',new Date().toISOString())?'上架申请已提交':'申请已存在或资料不完整');}}>申请总投资者平台上架</Button>}</>:undefined} fulfillment={<><DebtLifecyclePanel state={state} offeringId={id} setState={setState} setDrawer={setDrawer} toast={toast}/><DebtMaturityPanel state={state} offeringId={id} setState={setState} setDrawer={setDrawer} toast={toast}/></>}/>;})()}
+          {drawer.type === 'lifecycle-detail' && (()=>{const id=(drawer.id||'').replace(/^LIF:/,''),o=state.offerings.find(o=>o.id===id);return <LifecycleDetail key={id+(drawer.focus||'overview')} state={state} id={id} setDrawer={setDrawer} setState={setState} toast={toast} operations={o&&isPublished(state,o)?<><OfferingLifecycleActions state={state} offering={o} setState={setState} toast={toast} go={(m,t)=>{if(t==='持有人管理'){setDrawer({type:'lifecycle-detail',id,focus:'holders'});return;}go(m,t);const q=new URL(window.location.href);q.searchParams.set('offering',id);window.history.replaceState({},'',q);}}/>{state.publications.some(p=>p.offeringId===id)&&o.disclosureSchemaVersion===2&&jointTestEnabled(specialistStorage(localStorage),window.location.hostname)&&<Button variant="secondary" onClick={()=>{const pub=state.publications.find(p=>p.offeringId===id)!;toast(submitJointListingApplication(specialistStorage(localStorage),pub.id,id,pub.confirmedOffering.issuer?.slug||'',new Date().toISOString())?'上架申请已提交':'申请已存在或资料不完整');}}>申请在 Valnori Invest 上架</Button>}</>:undefined} fulfillment={<><DebtLifecyclePanel state={state} offeringId={id} setState={setState} setDrawer={setDrawer} toast={toast}/><DebtMaturityPanel state={state} offeringId={id} setState={setState} setDrawer={setDrawer} toast={toast}/></>}/>;})()}
           {drawer.type==='token-transaction-detail'&&(()=>{const transaction=resolveTokenTransaction(state,drawer.id||'');return transaction?<TokenTransactionDetail state={state} transaction={transaction} setDrawer={setDrawer} toast={toast} back={close}/>:<div className="invalid-detail"><h3>无法加载此交易</h3><p>该引用不存在、已失效或不属于当前企业；未跳转到其他记录。</p><Button variant="secondary" onClick={close}>返回来源</Button></div>;})()}
           {drawer.type === "contract-detail" && <TokenContractDetail state={state} id={drawer.id||''} setDrawer={setDrawer} toast={toast} back={close} />}
           {token && <TokenOperationDetail state={state} token={token} setDrawer={setDrawer} toast={toast} back={close} />}
@@ -4370,13 +4383,13 @@ function DrawerPanel({
                 <D label="钱包类型" value={wallet.type} />
                 <D label="网络" value={wallet.network} />
                 <D label="收款资产" value="USDT" />
-                <D label="USDT 余额" value={sandboxWalletBalance(state,wallet.id) === undefined ? '待核实（缺少可信余额来源）' : formatU6(sandboxWalletBalance(state,wallet.id)! / 1_000_000) + ' · Sandbox 演示余额'} />
+                <D label="USDT 余额" value={sandboxWalletBalance(state,wallet.id) === undefined ? '待核实（缺少可信余额来源）' : formatU6(sandboxWalletBalance(state,wallet.id)! / 1_000_000) + ' · 仅供体验'} />
                 <D label="默认钱包" value={wallet.isDefault ? "是" : "否"} />
                 <D label="绑定时间" value="未记录" />
               </div>
               <Section title="链上交易记录">
                 {state.sandboxWalletLedger && <>
-                  <p className="body-copy">本地事实 · 数据截至 {issuerDate(state.sandboxWalletLedger.asOf)}（UTC+8）；以下不是生产链上凭证。</p>
+                  <p className="body-copy">数据截至 {issuerDate(state.sandboxWalletLedger.asOf)}（UTC+8）；记录仅供查看，不作为链上交易凭证。</p>
                   <div className="wallet-records">{state.sandboxWalletLedger.transactions.filter(t => t.walletId === wallet.id).slice().sort((a,b)=>issuerEpoch(b.at)-issuerEpoch(a.at)||a.id.localeCompare(b.id)).map(t => <div className="sandbox-wallet-transaction" key={t.id}>
  <b>{t.type === 'subscription_proceeds_auto_receipt' ? '认购款自动入账' : t.direction === 'out' ? '普通转出' : '外部转入'} · {formatU6(t.amountMinor / 1_000_000)}</b>
  <p className="body-copy">{issuerStatus('general',t.status)} · {issuerDate(t.at)}（UTC+8）</p>
@@ -4403,10 +4416,10 @@ function DrawerPanel({
                   <D label="收款网络" value={wallet.network} />
                   <D label="支持的收款资产" value="USDT（OP Mainnet）" />
                   <D label="完整收款地址" value={wallet.address} />
-                  <D label="收款二维码状态" value={wallet.status === "已验证" && wallet.network === "OP Mainnet" && issuerWalletQr(wallet.address) ? "Sandbox 钱包地址二维码" : "钱包地址或网络待核实"} />
+                  <D label="收款二维码状态" value={wallet.status === "已验证" && wallet.network === "OP Mainnet" && issuerWalletQr(wallet.address) ? "钱包地址二维码" : "钱包地址或网络待核实"} />
                 </div>
                 {wallet.status === "已验证" && wallet.network === "OP Mainnet" && issuerWalletQr(wallet.address) &&
-                  <svg role="img" aria-label={`Sandbox 收款地址二维码：${wallet.address}`} viewBox="0 0 37 37" width="222" height="222" style={{ background: "white" }}><path d={issuerWalletQr(wallet.address)!} fill="black" /></svg>}
+                  <svg role="img" aria-label={`收款地址二维码：${wallet.address}`} viewBox="0 0 37 37" width="222" height="222" style={{ background: "white" }}><path d={issuerWalletQr(wallet.address)!} fill="black" /></svg>}
                 <p className="body-copy">二维码仅编码当前 钱包地址，付款前仍须核对 OP Mainnet、USDT Token 合约与完整地址。展示二维码不代表已到账；只有最终确认的 Transfer 才能形成交易记录。</p>
               </Section>
               <Section title="普通转出">
@@ -4489,7 +4502,7 @@ function DetailHero({ title, id, status,domain="general" }: { title: string; id:
   return (
     <div className="detail-hero">
       <div>
-        <h3>{issuerBusinessText(title)}</h3>
+        <h3>{issuerRecordName(title)}</h3>
         <p>{id}</p>
       </div>
       <Status domain={domain} value={status} />
@@ -4500,7 +4513,7 @@ function D({ label, value }: { label: string; value: string }) {
   return (
     <span>
       <small>{label}</small>
-      <b>{issuerBusinessText(/状态/.test(label)?issuerStatus("general",value):value)}</b>
+      <b>{/状态/.test(label) ? issuerStatus("general",value) : issuerFieldText(label,value)}</b>
     </span>
   );
 }
@@ -4686,7 +4699,7 @@ function CreateAsset({
           onChange={(e) => addFiles(category, e.target.files)}
         />
       </div>
-      <small>{form.files.find((file) => file.category === category)?.name || "尚无文件记录"}</small>
+      <small>{issuerRecordName(form.files.find((file) => file.category === category)?.name || "尚无文件记录")}</small>
     </div>
   );
   if (legacyResidential) return <div className="create-form"><div className="banner warning">此资产含历史非 USDT 金额，保留原值与币种供核对；不能直接改写为 USDT。新 V1.1 金额须以有依据的 USDT 资料另行录入。</div></div>;
@@ -4921,8 +4934,8 @@ function CreateAsset({
             <small>图片属于资产展示资料，与权属、估值及租赁文件分开管理。拖动或使用排序按钮调整顺序。</small>
             {!form.images.length&&<p role="status" className="banner warning">缺少房产图片；可保存草稿，补图后才能通过资料检查及新发行。</p>}
             {form.images.length > 0 && <div className="property-image-grid">{form.images.map((item, index) => <figure key={item.id} draggable onDragStart={event => event.dataTransfer.setData("text/plain", item.id)} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); moveImage(form.images.findIndex(image => image.id === event.dataTransfer.getData("text/plain")), index); }}>
-              <img src={item.dataUrl} alt={`房产图片 ${index + 1}`} />
-              <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {item.name}</figcaption>
+              <img src={issuerImageSource(item.dataUrl)} alt={`房产图片 ${index + 1}`} />
+              <figcaption>{index === 0 ? "封面 · " : ""}{index + 1}. {issuerRecordName(item.name)}</figcaption>
               <div className="property-image-actions"><button type="button" disabled={index === 0} onClick={() => moveImage(index, index - 1)}>上移</button><button type="button" disabled={index === form.images.length - 1} onClick={() => moveImage(index, index + 1)}>下移</button><button type="button" onClick={() => setForm(current => ({ ...current, images: current.images.filter(image => image.id !== item.id) }))}>移除</button></div>
             </figure>)}</div>}
           </div>
@@ -5077,7 +5090,7 @@ function CreateAsset({
         {form.details.equityMode !== "直接持股" && <div className="banner danger"><AlertCircle size={17} /><p>此历史股权草稿不是本期直接持股版本，保留只读历史；请新建普通股资产。</p></div>}
         <div className="fields two">
           <label className="field"><span>股份发行企业</span><input value={state.company?.name || "待核对企业资料"} readOnly /></label>
-          <label className="field"><span>注册地区 / 编号</span><input value={`${state.company?.country || "待核对"} · ${state.company?.registration || "待核对"}`} readOnly /></label>
+          <label className="field"><span>注册地区 / 编号</span><input value={issuerBusinessText(`${state.company?.country || "待核对"} · ${issuerBusinessText(state.company?.registration)}`)} readOnly /></label>
           <label className="field"><span>股份类别</span><input value="普通股 · 直接持股" readOnly /></label>
           <label className="field"><span>主营业务 *</span><input value={form.details.business || ""} onChange={e => setDetail("business", e.target.value)} /></label>
           <label className="field"><span>行业 *</span><input value={form.details.industry || ""} onChange={e => setDetail("industry", e.target.value)} /></label>
@@ -5271,7 +5284,7 @@ function CreateInstrument({
             <select value={assetId} onChange={(e) => setAssetId(e.target.value)} disabled={Boolean(existing)}>
               {available.map((a) => (
                 <option value={a.id} key={a.id}>
-                  {issuerBusinessText(a.name)} · {a.subtype}
+                  {issuerRecordName(a.name)} · {a.subtype}
                 </option>
               ))}
             </select>
@@ -5454,7 +5467,7 @@ function CreateInstrument({
             <fieldset className="field"><legend>SPV 在发行中的角色 *</legend>{spvRoleOptions.map(role => <label key={role}><input type="checkbox" checked={spvRoles(spv).includes(role)} onChange={event => setSpv(current => { const roles = event.target.checked ? [...spvRoles(current), role] : spvRoles(current).filter(item => item !== role); return { ...current, roles: roles as ExistingSpv["roles"], role: (roles[0] || current.role) as ExistingSpv["role"] }; })} />{role}</label>)}</fieldset>
             <label className="field"><span>与底层资产的关系 *</span><textarea rows={2} value={spv.assetRelationship} onChange={(e) => setSpv(s => ({ ...s, assetRelationship: e.target.value }))} /></label>
             <label className="field"><span>与发行企业的关系 *</span><textarea rows={2} value={spv.issuerRelationship} onChange={(e) => setSpv(s => ({ ...s, issuerRelationship: e.target.value }))} /></label>
-            {([['registrationFile', 'SPV 注册证明'], ['assetAuthorityFile', '资产持有或授权证明'], ['rightsFile', '对应权益法律文件']] as const).map(([key, label]) => <label className="field file-upload-field" key={key}><span>{label} *</span><input type="file" accept=".pdf" onChange={(e) => { const f=e.target.files?.[0]; if(f) setSpvFile(key, f.name); }} /><small>{spv[key].name || "未选择"} · {spv[key].status}</small>{spv[key].id && <select aria-label={`${label}公开权限`} value={spv[key].visibility || "内部"} onChange={(e) => setSpv(current => ({ ...current, [key]: { ...current[key], visibility: e.target.value as BusinessFile["visibility"] } }))}><option>内部</option><option>公开</option><option>授权投资者</option></select>}</label>)}
+            {([['registrationFile', 'SPV 注册证明'], ['assetAuthorityFile', '资产持有或授权证明'], ['rightsFile', '对应权益法律文件']] as const).map(([key, label]) => <label className="field file-upload-field" key={key}><span>{label} *</span><input type="file" accept=".pdf" onChange={(e) => { const f=e.target.files?.[0]; if(f) setSpvFile(key, f.name); }} /><small>{issuerRecordName(spv[key].name || "未选择")} · {spv[key].status}</small>{spv[key].id && <select aria-label={`${label}公开权限`} value={spv[key].visibility || "内部"} onChange={(e) => setSpv(current => ({ ...current, [key]: { ...current[key], visibility: e.target.value as BusinessFile["visibility"] } }))}><option>内部</option><option>公开</option><option>授权投资者</option></select>}</label>)}
           </>}
           <div className="fields two">
             <label className="field">
@@ -5497,7 +5510,7 @@ function CreateInstrument({
             <div className="mock-file-actions">
               <input type="file" accept=".pdf" onChange={(e) => chooseCoreFile(e.target.files)} />
             </div>
-            <small>{files[0]?.name || "未选择；确认权益前文件须完成核验"}</small>
+            <small>{issuerRecordName(files[0]?.name || "未选择；确认权益前文件须完成核验")}</small>
             {files[0] && <select aria-label="权益文件公开权限" value={files[0].visibility || "内部"} onChange={(e) => setFiles(current => current.map(file => ({ ...file, visibility: e.target.value as BusinessFile["visibility"] })))}><option>内部</option><option>公开</option><option>授权投资者</option></select>}
           </label>
           <div className="sticky-actions">
@@ -5744,7 +5757,7 @@ function CreateOffering({
         >
           {ready.map((i) => (
             <option value={i.id} key={i.id}>
-              {state.assets.find(asset => asset.id === i.assetId)?.name || "资产待核对"} · {issuerBusinessText(i.name)} · 剩余 {(i.tokenCap - i.used).toLocaleString()} Token
+              {issuerRecordName(state.assets.find(asset => asset.id === i.assetId)?.name || "资产待核对")} · {issuerRecordName(i.name)} · 剩余 {(i.tokenCap - i.used).toLocaleString()} Token
             </option>
           ))}
         </select>
@@ -5819,7 +5832,7 @@ function CreateOffering({
             .filter((w) => w.status === "已验证")
             .map((w) => (
               <option value={w.id} key={w.id}>
-                {issuerBusinessText(w.name)} · {w.address.slice(0, 8)}…
+                {issuerRecordName(w.name)} · {w.address.slice(0, 8)}…
               </option>
             ))}
         </select>
@@ -5851,7 +5864,7 @@ function CreateOffering({
       <div className="form-section-title" id="offering-disclosure"><b>风险披露</b><small>主要投资风险只填写一次，并附一份公开且可引用的定版 PDF</small></div>
       <label className="field"><span>主要投资风险 *</span><textarea rows={3} value={riskDisclosure} onChange={(e) => setRiskDisclosure(e.target.value)} placeholder="说明本期最相关的风险与可能损失，不承诺收益" /></label>
       <label className="field file-upload-field">
-        <span>风险披露文件（PDF）*</span>{finalDemoMode()&&<small>仅本机模拟 PDF 核验，使用虚构测试文件。</small>}
+        <span>风险披露文件（PDF）*</span>{finalDemoMode()&&<small>仅检查文件格式，请勿上传敏感资料。</small>}
         <div className="mock-file-actions">
           <input
             type="file"
@@ -5872,7 +5885,7 @@ function CreateOffering({
             }}
           />
         </div>
-        <small>{disclosureFiles.find(file => file.category === "发行披露")?.name || "未选择；草稿可保存，确认发行前必须可引用"}</small>
+        <small>{issuerRecordName(disclosureFiles.find(file => file.category === "发行披露")?.name || "未选择；草稿可保存，确认发行前必须可引用")}</small>
         {disclosureFiles.some(file => file.category === "发行披露") && <select aria-label="发行文件公开权限" value={disclosureFiles.find(file => file.category === "发行披露")?.visibility || "内部"} onChange={(e) => setDisclosureFiles(current => current.map(file => file.category === "发行披露" ? { ...file, visibility: e.target.value as BusinessFile["visibility"] } : file))}><option>内部</option><option>公开</option><option>授权投资者</option></select>}
       </label>
       <div className="info-note">
@@ -6005,12 +6018,12 @@ function EquityAnnouncementForm({ state, setState, close, toast, assetOrDraftId 
     const result = publishEquityAnnouncement(state, draftId, new Date().toISOString());
     if (!result.changed) return toast(result.error || '公告无法发布');
     setState(result.state);
-    toast('公告已发布，V/M 投资者按各自权限查看');
+    toast('公告已发布，投资者可按权限在各自的认购渠道查看');
     close();
   };
   return <div className="create-form">
     <p className="body-copy">公告以当前企业为主体发布。股东会议和表决在平台外进行；已读不构成法定送达。</p>
-    <label className="field"><span>普通股资产 *</span><select disabled={!!assetOrDraftId} value={assetId} onChange={event=>setAssetId(event.target.value)}>{assets.map(asset=><option key={asset.id} value={asset.id}>{issuerBusinessText(asset.name)}</option>)}</select></label>
+    <label className="field"><span>普通股资产 *</span><select disabled={!!assetOrDraftId} value={assetId} onChange={event=>setAssetId(event.target.value)}>{assets.map(asset=><option key={asset.id} value={asset.id}>{issuerRecordName(asset.name)}</option>)}</select></label>
     <label className="field"><span>公告类型 *</span><select value={type} onChange={event=>setType(event.target.value as EquityAnnouncementType)}>{(['经营/财务信息','股东会议通知','会议决议','股息公告','重大事项/退出安排'] as EquityAnnouncementType[]).map(value=><option key={value}>{value}</option>)}</select></label>
     <label className="field"><span>受众 *</span><select value={audience} onChange={event=>setAudience(event.target.value as 'public'|'registered')}><option value="registered">本企业已登记股东</option><option value="public">公开</option></select></label>
     <label className="field"><span>标题 *</span><input value={title} onChange={event=>setTitle(event.target.value)} /></label>
@@ -6018,7 +6031,7 @@ function EquityAnnouncementForm({ state, setState, close, toast, assetOrDraftId 
     {type==='股东会议通知'&&<><label className="field"><span>会议时间 *</span><input type="datetime-local" value={meetingAt} onChange={event=>setMeetingAt(event.target.value)} /></label><label className="field"><span>时区 *</span><input value={meetingTimezone} onChange={event=>setMeetingTimezone(event.target.value)} /></label><label className="field"><span>地点或外部会议方式 *</span><input value={meetingAccess} onChange={event=>setMeetingAccess(event.target.value)} /></label><label className="field"><span>议案摘要 *</span><textarea value={agenda} onChange={event=>setAgenda(event.target.value)} /></label><label className="field"><span>外部投票方式、资格与截止 *</span><textarea value={votingGuidance} onChange={event=>setVotingGuidance(event.target.value)} /></label></>}
     <label className="field file-upload-field"><span>关联附件{['会议决议','股息公告'].includes(type)?' *':''}</span><input type="file" accept=".pdf" onChange={event=>{const file=event.target.files?.[0];if(file)setAttachment({id:`EQ-ANN-FILE-${crypto.randomUUID()}`,name:file.name,category:'公告依据',status:demoHostEnabled()?'可引用':'待扫描',version:1,visibility:audience==='public'?'公开':'授权投资者'});}} /><small>{attachment?.name||'可选；决议及股息公告必填'} · {attachment?.status||'未上传'}；文件原件须另行核验</small></label>
     <Button onClick={save}>保存草稿并预览</Button>
-    {preview&&<div className="card p-5"><h3>发布确认</h3><p>受众：{audience==='registered'?'本企业已登记股东（V/M 各自渠道）':'公开可见'}</p><p>类型：{type}</p><h4>{title}</h4><p>{body}</p>{type==='股东会议通知'&&<p>会议 {meetingAt} {meetingTimezone} · {meetingAccess} · {agenda} · {votingGuidance}</p>}{attachment&&<p>附件：{attachment.name}（{issuerStatus('general',attachment.status)}）</p>}<Button onClick={publish}>确认发布</Button></div>}
+    {preview&&<div className="card p-5"><h3>发布确认</h3><p>受众：{audience==='registered'?'本企业已登记股东（按认购渠道查看）':'公开可见'}</p><p>类型：{type}</p><h4>{title}</h4><p>{body}</p>{type==='股东会议通知'&&<p>会议 {meetingAt} {meetingTimezone} · {meetingAccess} · {agenda} · {votingGuidance}</p>}{attachment&&<p>附件：{issuerRecordName(attachment.name)}（{issuerStatus('general',attachment.status)}）</p>}<Button onClick={publish}>确认发布</Button></div>}
   </div>;
 }
 
@@ -6050,7 +6063,7 @@ function UpdateEquityCapital({ state, setState, close, toast, assetId }: {
       const file = event.target.files?.[0];
       if (file) setEvidence({ id: `EQ-CAP-${crypto.randomUUID()}`, name: file.name, category: "股东名册及股本证明",
         status: demoHostEnabled() ? "可引用" : "待扫描", version: (capital.evidence.version || 1) + 1, visibility: "内部" });
-    }} /><small>{evidence?.name || "未选择文件"} · {evidence?.status || "待上传"}</small></label>
+    }} /><small>{issuerRecordName(evidence?.name || "未选择文件")} · {evidence?.status || "待上传"}</small></label>
     <Button onClick={save}>保存股本新版本</Button>
   </div>;
 }
@@ -6077,9 +6090,9 @@ function EquityOrderActions({ state, setState, orderId, toast }: {
   const delivered = state.tokens.some(row => row.orderId === orderId && row.operation === 'Mint / 交付');
   const equity = !!state.offerings.find(o=>o.id===order.offeringId)?.equity;
   return <Section title="认购履约确认">
-    <p className="body-copy">请核对投资者的模拟付款。款项先进入托管，登记有效并交付后企业才收到实配金额。</p>
+    <p className="body-copy">请核对投资者的付款记录。款项先进入托管，登记有效并交付后企业才收到实配金额。</p>
     <div className="control-row">
-      <Button disabled={paymentMatched || (!!finalDemoMode() && order.payment !== "付款确认中")} onClick={() => run('Mock 付款确认', current => confirmJointEquityPayment(current, specialistStorage(localStorage), orderId, current.sandboxClock+'T08:00:00+08:00', !!finalDemoMode()))}>确认付款</Button>
+      <Button disabled={paymentMatched || (!!finalDemoMode() && order.payment !== "付款确认中")} onClick={() => run('付款确认', current => confirmJointEquityPayment(current, specialistStorage(localStorage), orderId, current.sandboxClock+'T08:00:00+08:00', !!finalDemoMode()))}>确认付款</Button>
       <label className="field"><span>实际配售份额（认购 {order.requested}）</span><input type="number" min={1} max={order.requested} step={1} value={units} onChange={event => setUnits(event.target.value)} disabled={allocated} /></label>
       <Button disabled={!paymentMatched || allocated || !Number.isSafeInteger(Number(units)) || Number(units) < 1 || Number(units) > order.requested}
         onClick={() => run('实际配售', current => allocateMockOrder(current, orderId, `${current.sandboxClock}T09:00:00+08:00`, Number(units)))}>确认实际配售</Button>
@@ -6156,20 +6169,20 @@ function CreateEquityDividend({ state, setState, close, toast, preferredAssetId,
   return <div className="create-form">
     {state.equityDividendDrafts.length > 0 && <label className="field"><span>继续编辑已有股息草稿</span><select value={draftId} onChange={event => loadDraft(event.target.value)}><option value="">新建分红事项</option>{state.equityDividendDrafts.filter(d=>!preferredAssetId||d.assetId===preferredAssetId).map(row => <option key={row.id} value={row.id}>{row.title} · {row.recordDate}</option>)}</select></label>}
     <p className="body-copy">依据有效分红决议，为当前企业全体合资格普通股计算。平台仅列示已登记 RWA 股东；外部股东按合计展示。</p>
-    <label className="field"><span>普通股资产 *</span><select disabled={!!preferredAssetId} value={assetId} onChange={event => setAssetId(event.target.value)}><option value="">请选择</option>{assets.map(asset => <option key={asset.id} value={asset.id}>{issuerBusinessText(asset.name)}</option>)}</select></label>
+    <label className="field"><span>普通股资产 *</span><select disabled={!!preferredAssetId} value={assetId} onChange={event => setAssetId(event.target.value)}><option value="">请选择</option>{assets.map(asset => <option key={asset.id} value={asset.id}>{issuerRecordName(asset.name)}</option>)}</select></label>
     <label className="field"><span>分红事项编号 *</span><input value={eventKey} onChange={event => setEventKey(event.target.value)} placeholder="企业决议或事项唯一编号" /></label>
     <label className="field"><span>分红名称 *</span><input value={title} onChange={event => setTitle(event.target.value)} placeholder="例如：2026 年度普通股分红" /></label>
     <label className="field"><span>分红所属期间 *</span><input value={period} onChange={event => setPeriod(event.target.value)} placeholder="例如：2026 年度" /></label>
     <label className="field"><span>分红决议日 *</span><input type="date" value={resolutionDate} onChange={event => setResolutionDate(event.target.value)} /></label>
     <label className="field"><span>股权登记日 *</span><input type="date" value={recordDate} onChange={event => setRecordDate(event.target.value)} /></label>
     <label className="field"><span>股息支付日 *</span><input type="date" value={paymentDate} onChange={event => setPaymentDate(event.target.value)} /></label>
-    <p className="body-copy">登记日已发行总股数：{capital?.issued.toLocaleString() || "待核对"}；RWA 已登记股份：{capital?.registered.toLocaleString() || "待核对"}；股本证明：{capital?.evidence.name || "缺失"}。</p>
+    <p className="body-copy">登记日已发行总股数：{capital?.issued.toLocaleString() || "待核对"}；RWA 已登记股份：{capital?.registered.toLocaleString() || "待核对"}；股本证明：{issuerRecordName(capital?.evidence.name || "缺失")}。</p>
     <label className="field"><span>登记日全体合资格股份数 *</span><input type="number" min={1} step={1} value={eligibleShares || ""} onChange={event => setEligibleShares(Number(event.target.value))} /><small>以股本证明及决议为准；不得仅填写平台股份。</small></label>
     {legacyDraft && <div className="banner warning">历史草稿原币 {legacyDraft.originalAmount} {legacyDraft.currency}，保留原值供核对；不可按旧汇率生成新股息批次。请新建 USDT 决议草稿。</div>}
     <label className="field"><span>批准分红总额（USDT）*</span><input inputMode="decimal" value={approvedAmountUInput} onChange={event => setApprovedAmountUInput(event.target.value)} placeholder="最多六位小数" disabled={!!legacyDraft} /></label>
-    <label className="field"><span>分红决议文件 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setResolutionFile({ id: `DIV-FILE-${Date.now()}`, name: file.name, category: "分红决议", status: demoHostEnabled() ? "可引用" : "待扫描", version: 1, visibility: "授权投资者" }); }} /><small>{resolutionFile?.name || "未选择文件"} · {resolutionFile?.status || "待上传"}</small></label>
+    <label className="field"><span>分红决议文件 PDF *</span><input type="file" accept=".pdf" onChange={event => { const file = event.target.files?.[0]; if (file) setResolutionFile({ id: `DIV-FILE-${Date.now()}`, name: file.name, category: "分红决议", status: demoHostEnabled() ? "可引用" : "待扫描", version: 1, visibility: "授权投资者" }); }} /><small>{issuerRecordName(resolutionFile?.name || "未选择文件")} · {resolutionFile?.status || "待上传"}</small></label>
     {previewError && <div className="banner warning">{previewError}</div>}
-    {preview && <><div className="detail-grid"><D label="每股股息" value={formatU6(Number(approvedAmountU) / eligibleShares)} /><D label="平台毛额" value={formatU6((Number(BigInt(Math.round(Number(approvedAmountU) * 1e6))) - Number(preview.externalGrossMicroU)) / 1e6)} /><D label="外部股东毛额" value={formatU6(Number(preview.externalGrossMicroU) / 1e6)} /><D label="平台需备付净额" value={formatU6(Number(preview.platformNetMicroU) / 1e6)} /></div>{preview.lines.map(line => <div className="split-row" key={line.holderIds[0]}><span>{issuerBusinessText(state.investors.find(row => row.id === line.investorId)?.name || line.investorId)}<small>{line.shares.toLocaleString()} 股 · 毛额 {formatU6(Number(line.grossMicroU) / 1e6)} · 扣项 <input aria-label={`${line.holderIds[0]} 扣项 USDT`} inputMode="decimal" value={deductionsU[line.holderIds[0]] || ""} onChange={event => setDeductionsU(current => ({ ...current, [line.holderIds[0]]: event.target.value }))} placeholder="0" /></small></span><b>{formatU6(Number(line.netMicroU) / 1e6)}</b></div>)}</>}
+    {preview && <><div className="detail-grid"><D label="每股股息" value={formatU6(Number(approvedAmountU) / eligibleShares)} /><D label="平台毛额" value={formatU6((Number(BigInt(Math.round(Number(approvedAmountU) * 1e6))) - Number(preview.externalGrossMicroU)) / 1e6)} /><D label="外部股东毛额" value={formatU6(Number(preview.externalGrossMicroU) / 1e6)} /><D label="平台需备付净额" value={formatU6(Number(preview.platformNetMicroU) / 1e6)} /></div>{preview.lines.map(line => <div className="split-row" key={line.holderIds[0]}><span>{issuerRecordName(state.investors.find(row => row.id === line.investorId)?.name || line.investorId)}<small>{line.shares.toLocaleString()} 股 · 毛额 {formatU6(Number(line.grossMicroU) / 1e6)} · 扣项 <input aria-label={`${line.holderIds[0]} 扣项 USDT`} inputMode="decimal" value={deductionsU[line.holderIds[0]] || ""} onChange={event => setDeductionsU(current => ({ ...current, [line.holderIds[0]]: event.target.value }))} placeholder="0" /></small></span><b>{formatU6(Number(line.netMicroU) / 1e6)}</b></div>)}</>}
     {state.distributions.filter(b=>b.equityDividend?.eventKey===eventKey&&state.offerings.find(o=>o.id===b.offeringId)?.assetId===assetId).map(b=><Button key={b.id} variant="secondary" onClick={()=>onCreated?.(b.id)}>继续原股息批次 {b.id}</Button>)}
     <div className="control-row"><Button variant="secondary" onClick={saveDraft} disabled={!!legacyDraft}>保存草稿</Button><Button onClick={save} disabled={!!legacyDraft || recordDate > state.sandboxClock}>生成股息批次</Button>{draftId && <Button variant="secondary" onClick={removeDraft}>删除草稿</Button>}</div>
     {recordDate > state.sandboxClock && <p className="body-copy">登记日尚未到达，仅可保存草稿；到日后重新核对股本与历史持有人快照。</p>}
@@ -6205,7 +6218,7 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
   };
   return <div className="create-form">
     <label className="field"><span>债权 本期发行 *</span><select disabled={!!preferredOfferingId} value={offeringId} onChange={e => { setOfferingId(e.target.value); setSelectedEventId(""); }}>
-      {debtOfferings.map(offering => <option key={offering.id} value={offering.id}>{offering.id} · {issuerBusinessText(offering.name)}</option>)}
+      {debtOfferings.map(offering => <option key={offering.id} value={offering.id}>{offering.id} · {issuerRecordName(offering.name)}</option>)}
     </select></label>
     {kind === "interest" && <label className="field"><span>应付利息事件 *</span><select value={event?.id || ""} onChange={e => setSelectedEventId(e.target.value)}>
       {events.map(row => <option key={row.id} value={row.id}>{row.period} · {row.days} 天 · 授权上限参考 {formatU6(row.amount)} · 应付 {row.dueDate}</option>)}
@@ -6219,7 +6232,7 @@ function CreateDebtBatch({ state, setState, close, toast, kind, preferredOfferin
     {state.distributions.filter(b=>kind==='interest'?b.interestEventId===event?.id:b.offeringId===offeringId&&b.eventType==='债权本金').map(b=><Button key={b.id} variant="secondary" onClick={()=>onCreated?.(b.id)}>继续原批次 {b.id}</Button>)}
     <div className="target"><span>{kind === "interest" ? "本期应付利息" : "到期应偿本金"}</span><strong>{preview.length?formatU6(preview.reduce((sum, line) => sum + Math.round(line.amount * 1e6), 0) / 1e6):"待核算"}</strong></div>
     {previewError && <div role="alert" className="banner warning">{previewError}</div>}
-    <h3>固定快照分配预览</h3>{preview.map(line => <div className="split-row" key={line.holderId}><span>{issuerBusinessText(state.investors.find(row => row.id === line.investorId)?.name || line.investorId)}<small>{line.basis.toLocaleString()} USDT 名义本金</small></span><b>{formatU6(line.amount)}</b></div>)}
+    <h3>固定快照分配预览</h3>{preview.map(line => <div className="split-row" key={line.holderId}><span>{issuerRecordName(state.investors.find(row => row.id === line.investorId)?.name || line.investorId)}<small>{line.basis.toLocaleString()} USDT 名义本金</small></span><b>{formatU6(line.amount)}</b></div>)}
     <Button disabled={!preview.length || Boolean(previewError)} onClick={save}>创建{kind === "interest" ? "月息" : "本金偿还"}批次</Button>
   </div>;
 }
@@ -6391,7 +6404,7 @@ function CreateDistribution({
         >
           {state.offerings.filter(o => state.instruments.find(instrument => instrument.id === o.instrumentId)?.type === "债权").map((o) => (
             <option value={o.id} key={o.id}>
-              {issuerBusinessText(o.name)}
+              {issuerRecordName(o.name)}
             </option>
           ))}
         </select>
@@ -6461,7 +6474,7 @@ function CreateDistribution({
                 }}
               />
             </div>
-            <small>{proofFile?.name || "未选择；请提供证明并等待核验"}</small>
+            <small>{issuerRecordName(proofFile?.name || "未选择；请提供证明并等待核验")}</small>
           </label>
         </>
       ) : (
@@ -6498,7 +6511,7 @@ function CreateDistribution({
             return (
               <div key={holder.id}>
                 <span>
-                  {issuerBusinessText(state.investors.find((investor) => investor.id === holder.investorId)?.name)}
+                  {issuerRecordName(state.investors.find((investor) => investor.id === holder.investorId)?.name)}
                   <small>{holder.rights.toLocaleString()} 权益单位</small>
                 </span>
                 <b>{formatU((gross * holder.rights) / total)}</b>

@@ -1,12 +1,12 @@
-## V1.1 官网与投资者入口（2026-12-18）
+# Valnori V1.1 前端定稿版
 
-2026-12-18 经产品负责人确认 V/M 前端验收及整合，现行入口与认购流程按本版执行。官网“投资者平台”进入 M，企业登录进入 Issuer，企业在“投资者门户”保存配置后点“打开投资者网站”进入本企业 V。 [当前 V/M 开发 PRD](../INVESTOR-PLATFORMS/V-M-V1.1-DEVELOPER-PRD.md) · [整合启动说明](../ENGINEERING-HANDOVER/ENGINEERING-QUICKSTART.md)
+2026-12-20，产品负责人确认四端品牌统一、历史资料展示、业务编号核对与登录辅助操作的调整。官网「企业登录」进入 Valnori Issuer，企业在「投资者门户」打开本企业网站（V）。官网「投资者平台」进入 Valnori Invest（M）。 [官网 PRD](VALNORI-WEBSITE-V1.1.md) · [整合启动说明](../ENGINEERING-HANDOVER/ENGINEERING-QUICKSTART.md)
 
 ---
 
 # WEBSITE
 
-官网正式产品资料入口。官网代码保留在 `apps/website/`，本目录只收录官网产品范围和决定；尚无需要从既有 V1.1 文档拆出的独立官网 PRD。
+官网正式产品资料入口。官网代码保留在 `apps/website/`，当前官网范围见 [Valnori 官网 V1.1 产品需求与验收](VALNORI-WEBSITE-V1.1.md)。
 
 - 官网实现：[`apps/website/`](../../apps/website/)
 - V1.1 产品入口：[`../V1.1/README.md`](../V1.1/README.md)

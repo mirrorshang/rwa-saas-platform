@@ -7,7 +7,7 @@ import { issuerHomeUrl } from '../issuerTarget';
 
 type Ticket = { email: string; code: string; expiresAt: number; resendAt: number; used: boolean };
 const ticketKey = 'wdex-local-email-code';
-const sampleEmail = 'sample.issuer@wdex.example';
+const sampleEmail = 'sample.issuer@valnori.example';
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function readTicket(): Ticket | null {
   try { return JSON.parse(sessionStorage.getItem(ticketKey) || 'null') as Ticket | null; } catch { return null; }
@@ -21,7 +21,6 @@ export function Login() {
   const [step, setStep] = useState<'email' | 'code'>(initialTicket && !initialTicket.used && initialTicket.expiresAt > Date.now() ? 'code' : 'email');
   const [email, setEmail] = useState(initialTicket?.email || '');
   const [code, setCode] = useState('');
-  const [sampleReady, setSampleReady] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
@@ -42,7 +41,9 @@ export function Login() {
       const mail = useDemoControls.getState().controls.mail;
       if (mail !== 'accepted') { setError(mail === 'rate' ? '发送过于频繁，请稍后重试。' : mail === 'network' ? '网络连接异常，请重试。' : '验证码发送失败，请稍后重试。'); return; }
       sessionStorage.setItem(ticketKey, JSON.stringify({ email: normalized, code: '123456', expiresAt: Date.now() + 10 * 60_000, resendAt: Date.now() + 5_000, used: false } satisfies Ticket));
-      setEmail(normalized); setCode(sampleReady ? '123456' : ''); setStep('code'); setFeedback(resend ? '新验证码已发送。' : '验证码已发送。');
+      setEmail(normalized); setCode(normalized === sampleEmail ? '123456' : '');
+      setStep('code');
+      setFeedback(resend ? '验证码已更新，10 分钟内有效。' : '验证码已生成，10 分钟内有效。');
     }, 250);
   };
   const verify = (event: FormEvent) => {
@@ -63,15 +64,25 @@ export function Login() {
     location.href = issuerHomeUrl();
   };
   const sample = () => {
-    setEmail(sampleEmail); setCode('123456'); setSampleReady(true); setError('');
-    if (step === 'code' && email !== sampleEmail) { setStep('email'); setTermsAccepted(false); setFeedback('请先获取该邮箱的验证码。'); }
+    setError('');
+    if (step === 'code') {
+      setCode(readTicket()?.code ?? '');
+      return;
+    }
+    setEmail(sampleEmail);
   };
+  const codeHint = (
+    <div className="login-help" id="login-help">
+      <span>验证码在当前页面生成。</span>
+      <button type="button" onClick={sample} disabled={busy}>{step === 'email' ? '使用预设邮箱' : '填入验证码'}</button>
+    </div>
+  );
   return <main className="login-page login-center"><section className="login-card" aria-labelledby="login-title">
-    <a className="login-brand" href={paths.home}>WDEX <strong>SaaS</strong></a>
-    <h1 id="login-title">企业登录</h1><p>当前为本地演示验证码；正式身份认证将由服务端提供。</p>
-    {intent && <p className="register-intent">{intent === 'free' ? 'Free' : 'Standard'} 意向已保留。</p>}
-    {step === 'email' ? <form noValidate onSubmit={sendCode}><label htmlFor="login-email">邮箱地址（必填）</label><input id="login-email" type="email" autoComplete="email" value={email} maxLength={254} onChange={event => { setEmail(event.target.value); setError(''); }} placeholder="name@company.com" aria-invalid={!!error} aria-describedby="login-email-help" /><small id="login-email-help">请输入可接收验证码的邮箱。</small>{error && <p className="field-error" role="alert">{error}</p>}<button className="button button-primary login-submit" disabled={busy}>{busy ? '正在获取…' : '获取验证码'}</button></form> : <><p>验证码已发送至 <strong>{email}</strong></p><form noValidate onSubmit={verify}><label htmlFor="login-code">邮箱验证码（必填）</label><input id="login-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={event => { setCode(event.target.value.replace(/\D/g, '')); setError(''); }} placeholder="请输入 6 位数字" aria-invalid={!!error} disabled={busy} /><label className="login-terms"><input type="checkbox" checked={termsAccepted} onChange={event => { setTermsAccepted(event.target.checked); setError(''); }} />我已阅读并同意<a href={paths.policies + '/terms'} target="_blank" rel="noreferrer">服务条款</a>和<a href={paths.policies + '/privacy'} target="_blank" rel="noreferrer">隐私政策</a>（必选）</label>{error && <p className="field-error" role="alert">{error}</p>}<button className="button button-primary login-submit" disabled={busy}>{busy ? '正在登录…' : '登录'}</button></form><div className="login-links"><button type="button" disabled={busy} onClick={() => sendCode(undefined, true)}>重新获取验证码</button><button type="button" disabled={busy} onClick={() => { setStep('email'); setCode(''); setError(''); setFeedback(''); setTermsAccepted(false); }}>修改邮箱</button></div></>}
-    <button className="login-help-link" type="button" onClick={sample}>填入示例信息</button>
+    <h1 id="login-title">企业登录</h1>
+    <p>{intent === 'standard'
+      ? '登录后，在「企业管理」查看当前套餐和订阅信息。'
+      : intent === 'free' ? '登录企业账户，开始免费体验。' : '登录 Valnori Issuer 企业工作台。'}</p>
+    {step === 'email' ? <form noValidate onSubmit={sendCode}><label htmlFor="login-email">邮箱地址（必填）</label><input id="login-email" type="email" autoComplete="email" value={email} maxLength={254} onChange={event => { setEmail(event.target.value); setError(''); }} placeholder="name@company.com" aria-invalid={!!error} aria-describedby="login-help" />{codeHint}{error && <p className="field-error" role="alert">{error}</p>}<button className="button button-primary login-submit" disabled={busy}>{busy ? '正在获取…' : '获取验证码'}</button></form> : <><p>正在验证邮箱 <strong>{email}</strong></p><form noValidate onSubmit={verify}><label htmlFor="login-code">邮箱验证码（必填）</label><input id="login-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={event => { setCode(event.target.value.replace(/\D/g, '')); setError(''); }} placeholder="请输入 6 位数字" aria-invalid={!!error} disabled={busy} aria-describedby="login-help" />{codeHint}<label className="login-terms"><input type="checkbox" checked={termsAccepted} onChange={event => { setTermsAccepted(event.target.checked); setError(''); }} />我已阅读并同意<a href={paths.policies + '/terms'} target="_blank" rel="noreferrer">服务条款</a>和<a href={paths.policies + '/privacy'} target="_blank" rel="noreferrer">隐私政策</a>（必选）</label>{error && <p className="field-error" role="alert">{error}</p>}<button className="button button-primary login-submit" disabled={busy}>{busy ? '正在登录…' : '登录'}</button></form><div className="login-links"><button type="button" disabled={busy} onClick={() => sendCode(undefined, true)}>重新获取验证码</button><button type="button" disabled={busy} onClick={() => { setStep('email'); setCode(''); setError(''); setFeedback(''); setTermsAccepted(false); }}>修改邮箱</button></div></>}
     {feedback && <p role="status">{feedback}</p>}
     <nav className="login-legal" aria-label="账户帮助"><a href={paths.help}>帮助中心</a><a href={paths.policies + '/terms'}>服务条款</a><a href={paths.policies + '/privacy'}>隐私政策</a></nav>
   </section></main>;

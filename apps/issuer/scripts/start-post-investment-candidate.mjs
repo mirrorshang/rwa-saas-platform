@@ -15,7 +15,7 @@ const investorServer=await createInvestorServer({
  server:{host:'127.0.0.1',port:Number(process.env.INVESTOR_CANDIDATE_PORT||5196),strictPort:true,hmr:{port:Number(process.env.INVESTOR_CANDIDATE_PORT||5196)}},
  plugins:[{name:'issuer-site-host',transformIndexHtml(){
    const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).trim();
-   return [{tag:'link',attrs:{rel:'icon',href:'data:,'},injectTo:'head'},{tag:'meta',attrs:{name:'rwa-demo-host',content:'v1.1'},injectTo:'head'},{tag:'meta',attrs:{name:'issuer-site-host',content:'v1.1'},injectTo:'head'},{tag:'meta',attrs:{name:'investor-site-app',content:'apps/investor-portal'},injectTo:'head'},{tag:'meta',attrs:{name:'issuer-candidate-sha',content:sha},injectTo:'head'}];
+   return [{tag:'meta',attrs:{name:'rwa-demo-host',content:'v1.1'},injectTo:'head'},{tag:'meta',attrs:{name:'issuer-site-host',content:'v1.1'},injectTo:'head'},{tag:'meta',attrs:{name:'investor-site-app',content:'apps/investor-portal'},injectTo:'head'},{tag:'meta',attrs:{name:'issuer-candidate-sha',content:sha},injectTo:'head'}];
  }}],
 });
 await investorServer.listen();
@@ -29,7 +29,6 @@ const server = await createServer({
   plugins:[{name:'issuer-post-investment-candidate',transformIndexHtml(){
     const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).trim();
     return [
-      {tag:'link',attrs:{rel:'icon',href:'data:,'},injectTo:'head'},
       {tag:'meta',attrs:{name:'rwa-demo-host',content:'v1.1'},injectTo:'head'},
       {tag:'meta',attrs:{name:'issuer-candidate-sha',content:sha},injectTo:'head'},
       {tag:'meta',attrs:{name:'issuer-candidate-branch',content:execFileSync('git',['branch','--show-current'],{cwd:root,encoding:'utf8',windowsHide:true}).trim()},injectTo:'head'},

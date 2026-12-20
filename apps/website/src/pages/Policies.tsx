@@ -2,7 +2,7 @@ import { Button } from '../site';
 import { paths } from '../config';
 
 const policies = [
-  { slug: 'terms', title: 'SaaS服务条款', description: '企业账户、商业订阅、服务范围与双方责任。' },
+  { slug: 'terms', title: 'SaaS 服务条款', description: '企业账户、商业订阅、服务范围与双方责任。' },
   { slug: 'privacy', title: '隐私政策', description: '个人信息的处理方式与相关权利。' },
   { slug: 'cookies', title: 'Cookie政策', description: '网站本地存储及Cookie的使用说明。' },
   { slug: 'disclaimer', title: '免责声明', description: '技术服务、真实发行与投资风险的适用边界。' },
@@ -20,7 +20,7 @@ export function Policies() {
   </main>;
 
   return <main className="policies-page">
-    <section className="policy-hero"><div className="container"><span className="eyebrow">DOCUMENT STATUS / 文件状态</span><h1>法律与政策</h1><p>查看四类SaaS文件的发布状态。正式正文与生效日期尚待审核公布。</p></div></section>
-    <section className="section policy-center"><div className="container"><div className="policy-warning"><h2>文件发布状态</h2><p>以下四份SaaS相关文件的正式正文尚未发布。在文件和相应服务完成必要审核前，注册、咨询及商业订阅不可实际提交。WDEX投资者平台涉及的投资者服务条款、发行方案法律披露与隐私告知需独立审核和发布，不能以SaaS条款替代。</p></div><div className="policy-card-grid">{policies.map((item, index) => <a className="policy-card" href={`${paths.policies}/${item.slug}`} key={item.slug}><span>0{index + 1} / 待发布</span><h2>{item.title}</h2><p>{item.description}</p><div><small>正式版本与生效日期待公布</small><strong>查看发布状态 ↗</strong></div></a>)}</div></div></section>
+    <section className="policy-hero"><div className="container"><span className="eyebrow">DOCUMENT STATUS / 文件状态</span><h1>法律与政策</h1><p>查看企业服务相关文件及发布进度。</p></div></section>
+    <section className="section policy-center"><div className="container"><div className="policy-warning"><h2>文件发布状态</h2><p>企业服务文件审核中。Valnori Invest 的投资者条款、隐私告知和项目披露将分别发布。</p></div><div className="policy-card-grid">{policies.map(item => <a className="policy-card" href={`${paths.policies}/${item.slug}`} key={item.slug}><h2>{item.title}</h2><p>{item.description}</p><strong>查看发布状态 →</strong></a>)}</div></div></section>
   </main>;
 }

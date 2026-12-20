@@ -10,7 +10,7 @@ import { JOINT_TEST_APPLICATIONS, JOINT_TEST_LISTINGS, JOINT_TEST_PUBLICATIONS, 
 import { offerings, issuers, publishedDisclosureError,savedIssuerSite,savedIssuerSiteError,savedSiteMode } from './data';
 import {ISSUER_SITES_KEY} from './issuerSites';
 import { activeAccount, saveAccount, withMpcResult, type KycStatus, type MpcStatus } from './account';
-import { formalFact, investorText } from './formalCopy';
+import { formalFact, investorText, investorRecordName } from './formalCopy';
 import { AccountPage } from './AccountPage';
 import { SubscriptionPage } from './SubscriptionPage';
 import { readAllOrders, remainingUnits } from './subscription.ts';
@@ -46,10 +46,11 @@ const root = (c: Channel) => basePath(c);
 const url = (c: Channel, suffix = '') => publicIssuerRoute(root(c) + suffix,window.location.search);
 const assetUrl = (c: Channel, o: Offering) => url(c, '/opportunities/' + o.id);
 const companyUrl = (c: Channel, o: Offering, from = assetUrl(c,o)) => url(c, '/issuers/' + o.issuerId + '?from=' + encodeURIComponent(from));
-const brand = (c: Channel) => c.kind === 'm' ? 'RWA Invest' : savedIssuerSite?.slug===c.issuerSlug?investorText(savedIssuerSite.name):(issuers[c.issuerSlug as keyof typeof issuers]?.name || offerings.find(o => o.issuerSlug === c.issuerSlug)?.issuerName || '企业投资平台');
+const brand = (c: Channel) => c.kind === 'm' ? 'Valnori Invest' : savedIssuerSite?.slug===c.issuerSlug?investorRecordName(savedIssuerSite.name):(issuers[c.issuerSlug as keyof typeof issuers]?.name || offerings.find(o => o.issuerSlug === c.issuerSlug)?.issuerName || '企业投资平台');
+if (channel?.kind === 'v') document.title = brand(channel) + '｜Valnori 投资者门户';
 const visual = (o: Offering) => o.category === '住宅物业' || o.id === 'residence-01' ? residenceImage : debtImage;
 const publicVersion = (value?: string) => value ? value.replace(/^Mock\s*(?:Asset|Rights|Offering)?\s*/i, '') : '待披露';
-const publicTerm = (value: string) => formalFact(value, demoHostEnabled());
+const publicTerm = (value: string) => investorText(formalFact(value, demoHostEnabled()));
 const present = (o: Offering): Offering => {
   const status = o.id === 'residence-01' ? ({ upcoming: '即将开放', paused: '暂停', ended: '已结束', unknown: '待核实' } as Record<string, string>)[scenario] : undefined;
   return status ? { ...o, status } : o;
@@ -72,10 +73,13 @@ function Button({ href, children, secondary = false, disabled = false }: { href?
 }
 function Header({ c }: { c: Channel }) {
   const email = activeAccount(c)?.email;
-  return <header className="site-header"><div className="header-inner"><a className="brand" href={url(c)} aria-label={brand(c) + ' 首页'}>{c.kind === 'm' ? <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span> : savedIssuerSite?.logo ? <img className="issuer-site-logo" src={savedIssuerSite.logo} alt={brand(c)+' Logo'}/> : <span className="issuer-mark" aria-hidden="true">{brand(c).slice(0,1)}</span>}<strong>{brand(c)}</strong></a><nav aria-label="主导航"><a className={path === root(c) ? 'active' : ''} href={url(c)}>首页</a><a className={path.includes('/opportunities') ? 'active' : ''} href={url(c, '/opportunities')}>投资机会</a><a href={url(c, '/investments')}>我的投资</a></nav><div className="header-actions"><a href={url(c, '/support')}>帮助</a><a href={url(c, '/messages')}>消息</a><a className="login-link" href={url(c, '/account')} title={email}>{email || '登录'}</a></div></div></header>;
+  return <header className="site-header"><div className="header-inner"><a className="brand" href={url(c)} aria-label={brand(c) + ' 首页'}>{c.kind === 'v' && savedIssuerSite?.logo
+    ? <img className="issuer-site-logo" src={savedIssuerSite.logo} alt="" />
+    : <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>}
+    <strong>{brand(c)}</strong></a><nav aria-label="主导航"><a className={path === root(c) ? 'active' : ''} href={url(c)}>首页</a><a className={path.includes('/opportunities') ? 'active' : ''} href={url(c, '/opportunities')}>投资机会</a><a href={url(c, '/investments')}>我的投资</a></nav><div className="header-actions"><a href={url(c, '/support')}>帮助</a><a href={url(c, '/messages')}>消息</a><a className="login-link" href={url(c, '/account')} title={email}>{email || '登录'}</a></div></div></header>;
 }
 function Footer({ c }: { c: Channel }) {
-  return <footer className="footer"><div className="container footer-main"><div><strong>{brand(c)}</strong><p>真实世界资产项目信息</p></div><nav aria-label="页脚"><a href={url(c, '/disclosures')}>风险提示</a><a href={url(c, '/support')}>帮助中心</a><a href={url(c, '/terms')}>使用条款</a><a href={url(c, '/privacy')}>隐私政策</a></nav></div><p className="container footer-note">投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。</p></footer>;
+  return <footer className="footer"><div className="container footer-main"><div><strong>{brand(c)}</strong><p>{c.kind === 'v' ? '由 Valnori 提供技术支持' : '真实世界资产项目信息'}</p></div><nav aria-label="页脚"><a href={url(c, '/disclosures')}>风险提示</a><a href={url(c, '/support')}>帮助中心</a><a href={url(c, '/terms')}>使用条款</a><a href={url(c, '/privacy')}>隐私政策</a></nav></div><p className="container footer-note">投资具有风险。请核对项目披露、认购条件和当前业务状态；图片仅作示意，不构成投资建议或收益承诺。</p></footer>;
 }
 function Notice({ children }: { children: React.ReactNode }) { return <div className="notice" role="note"><span aria-hidden="true">!</span>{children}</div>; }
 function Status({ value }: { value: string }) { return <span className={'status status-' + (value === '认购中' ? 'open' : 'closed')}>{value}</span>; }
@@ -404,7 +408,7 @@ function Demo() {
 function App() {
   if(savedSiteMode&&(!savedIssuerSite||savedIssuerSiteError))return <main className="container inner-page"><h1>企业网站暂不可访问</h1><p>{savedIssuerSiteError||'企业网站映射待核实。'}</p><p>请向企业核对已保存的网址；未切换到其他企业。</p></main>;
   if (path === '/demo' || path === '/test-controls/investor') return path === '/test-controls/investor' && internalControlAllowed() ? <Demo /> : <main className="container inner-page"><h1>页面不可用</h1><p>当前无法访问此页面。</p><a className="text-link" href="/m">返回投资机会 →</a></main>;
-  if (!channel) return <main className="container inner-page"><h1>选择投资者平台</h1><div className="entry-links"><Button href="/v/harbor">海岚资产</Button><Button href="/v/cedar" secondary>杉衡资本</Button><Button href="/m" secondary>RWA Invest</Button></div></main>;
+  if (!channel) return <main className="container inner-page"><h1>选择投资者平台</h1><div className="entry-links"><Button href="/v/harbor">海岚资产</Button><Button href="/v/cedar" secondary>杉衡资本</Button><Button href="/m" secondary>Valnori Invest</Button></div></main>;
   const c = channel;
   const tail = path.slice(root(c).length) || '/';
   const detailMatch = /^\/opportunities\/([^/]+)$/.exec(tail);
@@ -434,7 +438,7 @@ function App() {
   else if (messageMatch) content = <MessageDetailPage channel={c} id={safeDecode(messageMatch[1])} noListings={noListings} />;
   else if (announcementMatch) content = <AnnouncementDetailPage channel={c} id={safeDecode(announcementMatch[1])} noListings={noListings} />;
   else if (documentMatch) content = <DisclosureDocumentPage channel={c} offeringId={safeDecode(documentMatch[1])} index={Number(documentMatch[2])} noListings={noListings} />;
-  else if (accountMatch) content = <AccountPage channel={c} section={accountMatch[1] || ''} />;
+  else if (accountMatch) content = <AccountPage channel={c} channelName={brand(c)} section={accountMatch[1] || ''} />;
   else if (tail === '/investments') content = <InvestmentsPage visible={visible} channel={c} />;
   else if (tail === '/support') content = <SupportPage channel={c} />;
   else if (tail === '/messages') content = <MessagesPage channel={c} noListings={noListings} />;

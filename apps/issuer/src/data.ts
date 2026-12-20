@@ -604,7 +604,7 @@ export const emptyState: AppState = {
   messages: [
     {
       id: "MSG-001",
-      title: "欢迎使用 RWA OS",
+      title: "欢迎使用 Valnori Issuer",
       detail: "请先创建企业并完成 KYB 认证。",
       read: false,
       target: "company",

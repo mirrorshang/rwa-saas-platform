@@ -187,7 +187,7 @@ export function TokenContractDetail({ state, id, setDrawer, toast, back }: Props
             ))}
             {row.tasks.map((t) => (
               <p key={t.id}>
-                {t.id} · {business(t.status)} · {tokenEventTime(t.updatedAt)} {t.reason || ""}
+                {t.id} · {business(t.status)} · {tokenEventTime(t.updatedAt)} {t.reason && business(t.reason)}
               </p>
             ))}
             <p>共享授权容量沿用原容量口径，不以累计发行量代替占用。</p>
@@ -563,7 +563,7 @@ export function TokenTransactionDetail({
         <PiFields
           rows={[
             ["确认时间（UTC+8）", tokenEventTime(t.confirmedAt)],
-            ["业务核对", t.issues.length ? "存在待核实事项" : "现有测试来源已核对"],
+            ["业务核对", t.issues.length ? "存在待核实事项" : "现有凭证来源已核对"],
           ]}
         />
         {tokens.map((token) => {
@@ -645,7 +645,7 @@ export function TokenTransactionDetail({
           />
         ))}
         <p className="token-muted">
-          测试环境凭证，不提供生产链上浏览器链接。真实服务 NOT VERIFIED。
+          当前记录仅供查看，不作为链上交易凭证。
         </p>
       </details>
     </div>

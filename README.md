@@ -1,8 +1,10 @@
-# RWA SaaS Platform
+# Valnori V1.1 前端定稿版
 
-2026-12-18 经产品负责人确认 V/M 前端验收及整合，现行入口与认购流程按本版执行。官网“投资者平台”进入 M，企业登录进入 Issuer，企业在“投资者门户”保存配置后点“打开投资者网站”进入本企业 V。
+2026-12-20，产品负责人确认四端品牌统一、历史资料展示、业务编号核对与登录辅助操作的调整。官网「企业登录」进入 Valnori Issuer，企业在「投资者门户」打开本企业网站（V）。官网「投资者平台」进入 Valnori Invest（M）。
 
-在三个应用分别安装锁定依赖后，用 Node.js 22.18+ 在仓库根目录运行 `node apps/issuer/scripts/start-frontend-demo.mjs`，打开 [官网](http://127.0.0.1:5198/)。 [V/M 现行 PRD](docs/INVESTOR-PLATFORMS/V-M-V1.1-DEVELOPER-PRD.md)
+[官网与四端展示规则](docs/WEBSITE/VALNORI-WEBSITE-V1.1.md) · [发行端 PRD](docs/PRODUCT/ISSUER-V1.1-FINAL-PRD.md) · [投资者端 PRD](docs/INVESTOR-PLATFORMS/V-M-V1.1-DEVELOPER-PRD.md)
+
+在三个应用分别安装锁定依赖后，用 Node.js 22.18+ 在仓库根目录运行 `node apps/issuer/scripts/start-frontend-demo.mjs`，打开 [官网](http://127.0.0.1:5198/)。
 
 ## 产品端与实现状态
 

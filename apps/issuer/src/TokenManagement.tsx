@@ -1,4 +1,4 @@
-import {issuerBusinessText} from './issuerPresentation';
+import {issuerBusinessText, issuerRecordName} from './issuerPresentation';
 import { TokenReference as PiRef } from "./TokenReference";
 import { useState } from "react";
 import type { AppState } from "./data";
@@ -50,9 +50,7 @@ const amount = (n?: number, unit = "") =>
     ? "待核实"
     : n.toLocaleString("zh-CN", { maximumFractionDigits: 6 }) + (unit ? " " + unit : "");
 export const tokenBusinessText = (s: string) =>
-  s
-    .replace(/Sandbox\s*/g, "")
-    .replace(/模拟/g, "")
+  issuerBusinessText(s)
     .replace(/Unknown|结果待核实/g, "待核实")
     .replace(/发行交付及资金释放/g, "认购交付与企业到账")
     .replace(/认购付款 \/ 托管/g, "认购付款")
@@ -135,19 +133,6 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
             : "查询认购、Token 变动及投后分配的交易结果"
         }
       />
-      {!sessionStorage.getItem("rwa-token-product-demo-session") && (
-        <div className="token-list-context">
-          <span className="token-environment-tag">测试环境</span>
-          <a
-            className="btn secondary"
-            href="/token?tab=合约管理&tokenDemo=normal"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            体验完整演示
-          </a>
-        </div>
-      )}
       <form
         className="token-toolbar"
         onSubmit={(e) => {
@@ -206,7 +191,7 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                 <option value="">全部授权项目</option>
                 {contracts.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {issuerBusinessText(c.instrument?.name || c.offerings[0].name)} ·{" "}
+                    {issuerRecordName(c.instrument?.name || c.offerings[0].name)} ·{" "}
                     {c.contract?.symbol || c.offerings[0].id}
                   </option>
                 ))}
@@ -253,7 +238,7 @@ export function TokenManagement({ state, tab, setDrawer, toast }: Props) {
                 <option value="">全部期次</option>
                 {state.offerings.map((o) => (
                   <option key={o.id} value={o.id}>
-                    {issuerBusinessText(o.name)}
+                    {issuerRecordName(o.name)}
                   </option>
                 ))}
               </select>

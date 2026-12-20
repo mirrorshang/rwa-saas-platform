@@ -183,12 +183,12 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     assert.equal([...document.querySelectorAll('button')].some(item => normalized(item.textContent) === '查看发行准备资料'), false, '列表不能直接打开任意发行的准备资料');
     await click(document.querySelector("table tbody tr"));
     assert.deepEqual([...document.querySelectorAll('.drawer-section > h3')].map(item => item.textContent).slice(0, 4), ['01 发行方案基本信息', '02 项目简介与投资者披露', '03 关联资产与权益摘要', '04 投资者公开资料']);
-    assert.equal(findButton("确认并发起演示发行").disabled, true, "待扫描披露须阻断最终操作");
+    assert.equal(findButton("确认并发起发行").disabled, true, "待扫描披露须阻断最终操作");
     assert.equal(readState().offerings[0].confirmed, false, "待扫描披露不得确认发行");
     assert.equal(readState().instruments[0].used, 0, "失败确认不得占用权益容量");
     await scanFiles(draft.offerings[0].disclosureFiles);
     await click(document.querySelector('input[type="checkbox"]'));
-    await clickButton("确认并发起演示发行");
+    await clickButton("确认并发起发行");
     const confirmed = JSON.parse(localStorage.getItem("rwa-issuer-state-v4"));
     const { confirmIssuerOffering } = await vite.ssrLoadModule("/src/issuerModule01.ts");
     assert.equal(confirmed.offerings[0].confirmed, true, confirmIssuerOffering(confirmed, confirmed.offerings[0].id, confirmed.offerings[0].revision || 1, new Date().toISOString()).error);
@@ -281,7 +281,7 @@ test("正式应用按钮可创建住宅和债权并在详情一次确认发起",
     assert.ok(debtOfferingRow);
     await click(debtOfferingRow);
     await click(document.querySelector('input[type="checkbox"]'));
-    await clickButton("确认并发起演示发行");
+    await clickButton("确认并发起发行");
     const debtConfirmed = JSON.parse(localStorage.getItem("rwa-issuer-state-v4"));
     const debtOffering = debtConfirmed.offerings.find((offering) => offering.name.includes("华北物流"));
     assert.equal(debtOffering.confirmed, true, confirmIssuerOffering(debtConfirmed, debtOffering.id, debtOffering.revision || 1, new Date().toISOString()).error);

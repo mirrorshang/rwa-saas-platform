@@ -1,4 +1,4 @@
-import {issuerBusinessText} from './issuerPresentation';
+import {issuerRecordName} from './issuerPresentation';
 import {useEffect} from 'react';
 import {fulfillmentTasks} from './projectFulfillment';
 import {createHolderSnapshot} from './issuerModule03';
@@ -27,15 +27,15 @@ export function RentReportForm({state,setState,close,toast,preferredOfferingId,p
   const reject=(reason:string)=>{setState(s=>auditRejectedAttempt(s,'收益与分配',offeringId,'保存租金上报',reason));toast(reason);};
   const save=()=>{if(!proof)return reject('请上传实际租金收入证明 PDF');const input={offeringId,period,recordDate,periodFrom,periodTo,sourceAmount:Number(income),sourceCurrency:'USDT',deductionsU:Number(cost),sourceReportId:sourceId||undefined,proofFile:proof,note,at:new Date().toISOString()};const r=createRentReport(state,input);if(r.error)return reject(r.error);setState(s=>{const result=createRentReport(s,input);queueMicrotask(()=>{toast(result.error||'物业租金已上报；核对证明后确认');if(result.changed){const report=result.state.rentReports.find(r=>r.offeringId===offeringId&&r.period===period);if(report&&onCreated)onCreated(report.offeringId);else close();}});return result.state;});};
   return <div className="create-form"><div className="info-bar">录入整个物业本期实际收入及费用，不要先乘发行比例。实际应分＝物业净收益×登记日有效合同绝对比例。</div>
-    <label className="field"><span>适用房地产发行期次 *</span><select disabled={!!preferredOfferingId} value={offeringId} onChange={e=>{setOfferingId(e.target.value);setSourceId('');}}>{offerings.map(o=><option key={o.id} value={o.id}>{state.assets.find(a=>a.id===o.assetId)?.name} · {o.id}</option>)}</select></label>
+    <label className="field"><span>适用房地产发行期次 *</span><select disabled={!!preferredOfferingId} value={offeringId} onChange={e=>{setOfferingId(e.target.value);setSourceId('');}}>{offerings.map(o=><option key={o.id} value={o.id}>{issuerRecordName(state.assets.find(a=>a.id===o.assetId)?.name)} · {o.id}</option>)}</select></label>
     <label className="field"><span>收益周期 *</span><input value={period} onChange={e=>{setPeriod(e.target.value);setSourceId('');}} readOnly={!!task} placeholder="YYYY-MM 或合同起止期间"/></label>
     <div className="fields two"><label className="field"><span>收益期间开始 *</span><input type="date" value={periodFrom} onChange={e=>setFrom(e.target.value)}/></label><label className="field"><span>收益期间结束 *</span><input type="date" value={periodTo} onChange={e=>setTo(e.target.value)}/></label></div>
     <label className="field"><span>权益登记日 *</span><input type="date" value={recordDate} onChange={e=>setRecordDate(e.target.value)}/></label>
     <label className="field"><span>同物业同期间原收益来源</span><select value={sourceId} onChange={e=>selectSource(e.target.value)}><option value="">首次上报（如已有来源必须引用）</option>{sources.map(r=><option key={r.id} value={r.id}>{r.id} · {money(r.netU)}</option>)}</select></label>
     <div className="fields two"><label className="field"><span>整个物业总租金收入（USDT）*</span><input type="number" min="0" step="0.000001" value={income} disabled={!!sourceId} onChange={e=>setIncome(e.target.value)}/></label><label className="field"><span>费用扣项（USDT）*</span><input type="number" min="0" step="0.000001" value={cost} disabled={!!sourceId} onChange={e=>setCost(e.target.value)}/></label></div>
     <PiFields rows={[["物业净收益",Number.isFinite(net)&&income!==''?money(net):'待录入'],['资产来源',assetId||'缺失'],['本期权益来源',offeringId||'缺失']]}/>
-    <label className="field"><span>已有收益证明引用</span><select value={proof?.id||''} onChange={e=>setProof(state.mockEvidenceFiles.find(f=>f.id===e.target.value))}><option value="">上传 PDF 或选择合法来源</option>{state.mockEvidenceFiles.filter(f=>f.category==='收益依据').map(f=><option key={f.id} value={f.id}>{issuerBusinessText(f.name)}</option>)}</select></label>
-    <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={e=>void upload(e.target.files?.[0])}/><small>{proof?.name||'未选择文件'} · {proof?.status||'待核验'}</small></label>
+    <label className="field"><span>已有收益证明引用</span><select value={proof?.id||''} onChange={e=>setProof(state.mockEvidenceFiles.find(f=>f.id===e.target.value))}><option value="">上传 PDF 或选择合法来源</option>{state.mockEvidenceFiles.filter(f=>f.category==='收益依据').map(f=><option key={f.id} value={f.id}>{issuerRecordName(f.name)}</option>)}</select></label>
+    <label className="field"><span>实际租金收入证明 PDF *</span><input type="file" accept=".pdf" onChange={e=>void upload(e.target.files?.[0])}/><small>{issuerRecordName(proof?.name||'未选择文件')} · {proof?.status||'待核验'}</small></label>
     <label className="field"><span>必要说明</span><textarea value={note} onChange={e=>setNote(e.target.value)}/></label>
     <button className="btn primary" onClick={save}>保存租金上报</button></div>;
 }

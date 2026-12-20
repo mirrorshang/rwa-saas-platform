@@ -1,5 +1,5 @@
 import {issuerStatus} from './issuerStatus';
-import {issuerBusinessText} from './issuerPresentation';
+import {issuerRecordName} from './issuerPresentation';
 import {useState,type ReactNode} from 'react';
 import type {AppState,Distribution} from './data';
 import {lifecycleView,debtPrincipalView} from './postInvestmentLifecycle';
@@ -27,7 +27,7 @@ function LifecycleFacts({state,id}:{state:AppState;id:string}){
 export {ProjectCards as LifecycleCards,ProjectDetail as LifecycleDetail} from './ProjectOperationsViews';
 export function MaturitySummary({state}: {state:AppState}) {
   const offerings=state.offerings.filter(o=>lifecycleView(state,o.id));
-  return <div className="card table-card"><div className="table-wrap"><table><thead><tr><th>权益 / 期次</th><th>处理范围</th><th>到期日</th><th>实际登记本金</th><th>实际已偿</th><th>实际未偿</th><th>履约 / Token</th></tr></thead><tbody>{offerings.map(o=>{const i=fixedInstrument(state,o.id),v=lifecycleView(state,o.id)!,d=i?.type==='债权'?debtPrincipalView(state,o.id):undefined;return <tr key={o.id}><td>{issuerBusinessText(o.name)}<small>{i?.type}</small></td><td>{d?'本期平台有效登记本金':'按已有合同终止义务；未新增强制退出'}</td><td>{String(i?.terms?.maturityDate||'未设置')}</td><td>{d?money(d.registered):'不适用'}</td><td>{d?money(d.paid):'不适用'}</td><td>{d?money(d.outstanding):'不适用'}</td><td>{issuerStatus('general',v.status)}<small>{d?.issue|| (state.debtCompletions.some(c=>c.offeringId===o.id)?'本期清偿及Token处置已完成':'依现有义务核对')}</small></td></tr>;})}</tbody></table></div><p className="body-copy p-5">未发行授权额度不是投资者债务；发行容量独立核对。平台本金为零不代表底层借款合同已全部偿清。</p></div>;
+  return <div className="card table-card"><div className="table-wrap"><table><thead><tr><th>权益 / 期次</th><th>处理范围</th><th>到期日</th><th>实际登记本金</th><th>实际已偿</th><th>实际未偿</th><th>履约 / Token</th></tr></thead><tbody>{offerings.map(o=>{const i=fixedInstrument(state,o.id),v=lifecycleView(state,o.id)!,d=i?.type==='债权'?debtPrincipalView(state,o.id):undefined;return <tr key={o.id}><td>{issuerRecordName(o.name)}<small>{i?.type}</small></td><td>{d?'本期平台有效登记本金':'按已有合同终止义务；未新增强制退出'}</td><td>{String(i?.terms?.maturityDate||'未设置')}</td><td>{d?money(d.registered):'不适用'}</td><td>{d?money(d.paid):'不适用'}</td><td>{d?money(d.outstanding):'不适用'}</td><td>{issuerStatus('general',v.status)}<small>{d?.issue|| (state.debtCompletions.some(c=>c.offeringId===o.id)?'本期清偿及Token处置已完成':'依现有义务核对')}</small></td></tr>;})}</tbody></table></div><p className="body-copy p-5">未发行授权额度不是投资者债务；发行容量独立核对。平台本金为零不代表底层借款合同已全部偿清。</p></div>;
 }
 export function DistributionBasis({state,batch}:{state:AppState;batch:Distribution}) {
   const ins=fixedInstrument(state,batch.offeringId),report=state.rentReports.find(r=>r.id===batch.reportId);

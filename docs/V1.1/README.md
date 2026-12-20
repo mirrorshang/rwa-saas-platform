@@ -1,4 +1,10 @@
-## Issuer 1.1 最终现行入口
+# Valnori V1.1 前端定稿版
+
+2026-12-20，产品负责人确认四端品牌统一、历史资料展示、业务编号核对与登录辅助操作的调整。官网「企业登录」进入 Valnori Issuer，企业在「投资者门户」打开本企业网站（V）。官网「投资者平台」进入 Valnori Invest（M）。
+
+[官网与四端展示规则](../WEBSITE/VALNORI-WEBSITE-V1.1.md) · [发行端 PRD](../PRODUCT/ISSUER-V1.1-FINAL-PRD.md) · [投资者端 PRD](../INVESTOR-PLATFORMS/V-M-V1.1-DEVELOPER-PRD.md)
+
+## 2026-12-14 发行端单独验收记录
 
 [唯一正式PRD](../PRODUCT/ISSUER-V1.1-FINAL-PRD.md)，版本1.1/发布标识1.1.0，负责人已暂定前端人工验收通过。PRD内直接链接正式手册、字段/状态规范、工程交接、永久台账与发布索引。Website/V/M/P原成果保留，不纳入本次最终验收；V1.5/V2.0继续需求池。下文历史交付入口按原日期保留。
 

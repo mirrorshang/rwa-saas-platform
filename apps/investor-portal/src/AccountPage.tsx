@@ -4,7 +4,6 @@ import React, { useEffect, useState } from 'react';
 import { basePath, type Channel } from './domain';
 import { activeAccount, emailError, newAccount, normalizeEmail, otpError, readAccount, safeAccountReturn, saveAccount, signOut, withMpcResult, type AccountRecord, type KycStatus } from './account';
 import { TicketPanel } from './OrdersPage';
-import { issuers } from './data';
 import { WalletPanel } from './WalletPanel';
 
 const labels: Record<KycStatus,string> = {
@@ -16,10 +15,9 @@ const sections = [
   ['','账户概览'],['/profile','基本资料'],['/kyc','身份认证'],['/wallets','钱包管理'],['/tickets','我的工单']
 ] as const;
 
-export function AccountPage({ channel, section }: { channel: Channel; section: string }) {
+export function AccountPage({ channel, section, channelName }: { channel: Channel; section: string; channelName: string }) {
   const root = basePath(channel);
   const demoMode = true;
-  const channelName = channel.kind === 'm' ? '总投资者平台' : issuers[channel.issuerSlug as keyof typeof issuers]?.name || '企业投资者平台';
   const from = new URLSearchParams(location.search).get('from');
   const back = investorRoute(safeAccountReturn(channel,from));
   const returnLink = from ? back : investorRoute(root + '/opportunities');

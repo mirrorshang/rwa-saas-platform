@@ -1,5 +1,7 @@
 {
-  "description": "A mock RWA tokenization workspace for issuers to manage KYB onboarding, assets, offerings, investor orders, token holders, and distributions.",
+  "title": "Valnori Issuer｜企业发行管理",
+  "description": "Valnori Issuer 为发行机构提供企业认证、资产管理、项目发行、认购与投后管理服务。",
+  "icons": { "icon": "/valnori.svg" },
   "robots": {
     "index": false
   },

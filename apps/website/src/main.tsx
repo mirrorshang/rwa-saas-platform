@@ -17,7 +17,6 @@ import { StandardUpgrade } from './pages/StandardUpgrade';
 import { InvestorPlatform } from './pages/InvestorPlatform';
 import './utilities.css';
 import './styles.scss';
-import './issuer.scss';
 
 const rootRoute = createRootRoute({ component: App });
 const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: Home });

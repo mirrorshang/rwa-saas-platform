@@ -43,7 +43,7 @@ function ProgressTimeline({order}: {order: MockOrder}) {
   const stages = [
     { name: '付款', status: order.payment === 'matched' ? 'confirmed' : order.payment, label: paymentText[order.payment] },
     { name: '配售', status: order.allocation, label: '已确认' },
-    { name: '法定登记', status: order.registration, label: localDemo() ? '平台模拟登记' : '已登记' },
+    { name: '法定登记', status: order.registration, label: localDemo() ? '平台记录已更新' : '已登记' },
     { name: '权益凭证交付', status: order.delivery, label: '已交付' },
   ];
   const active = stages.findIndex(stage => stage.status !== 'confirmed');

@@ -136,7 +136,9 @@ import { jointTestEnabled, publishJointState, submitJointListingApplication, syn
 import { bindJointContracts, deliverJointOrder } from './jointSettlement';
 import { confirmJointEquityPayment, syncJointOrders } from "./jointOrderSync";
 import { submitKybApplication } from "./issuerKyb";
-import { QuickTestAssistant } from "./QuickTestAssistant";
+import { QuickTestAssistant, TemplateAssistant } from "./QuickTestAssistant";
+import { propertyPhotos } from "./acceptanceSandbox";
+import { nextDay } from "./fulfillmentTerms";
 import { activeDemoIssuer, IssuerDemoAccess, leaveDemoIssuer } from "./IssuerDemoAccess";
 import { demoHostEnabled } from "./testHost";
 
@@ -290,10 +292,33 @@ function detailRoute(surface: NonNullable<Drawer>) {
   return base && surface.id ? `/${base}/${encodeURIComponent(surface.id)}` : "";
 }
 
-const requiredFileReady = (files: BusinessFile[] | undefined, categories: string[]) =>
-  categories.every((category) =>
-    files?.some((file) => file.category === category && file.status === "可引用"),
-  );
+function localAssetCheckEnabled() {
+  return Boolean(finalDemoMode()) && demoHostEnabled() &&
+    ["127.0.0.1", "localhost"].includes(window.location.hostname);
+}
+
+// Existing local drafts retain file metadata only. Never replace an explicit scan failure.
+function assetFilesForCheck(files: BusinessFile[] | undefined): BusinessFile[] | undefined {
+  if (!localAssetCheckEnabled()) return files;
+  return files?.map((file) => {
+    if (file.status !== "待扫描" || !file.id?.trim() || !file.category?.trim()) return file;
+    if (!/^.+\.(pdf|png|jpe?g)$/i.test(file.name)) return file;
+    return { ...file, status: "可引用" };
+  });
+}
+
+function requiredFileIssues(files: BusinessFile[] | undefined, categories: string[]): string[] {
+  const issues: string[] = [];
+  for (const category of categories) {
+    const matches = files?.filter((file) => file.category === category);
+    if (matches?.some((file) => file.status === "可引用")) continue;
+    if (!matches?.length) issues.push(`请补充${category}`);
+    else if (matches.some((file) => file.status === "失败")) issues.push(`${category}检查失败，请重新选择文件`);
+    else if (localAssetCheckEnabled()) issues.push(`请重新选择${category}（PDF、PNG、JPG 或 JPEG）`);
+    else issues.push(`${category}待扫描，文件可引用后请重新检查`);
+  }
+  return issues;
+}
 
 function assetMissing(asset: Asset, state: AppState): string[] {
   const details = asset.details || {};
@@ -328,9 +353,7 @@ function assetMissing(asset: Asset, state: AppState): string[] {
       new Date(String(details.leaseStart)) >= new Date(String(details.leaseEnd))
     )
       missing.push("租约结束日期必须晚于开始日期");
-    if (!requiredFileReady(asset.files, ["权属证明", "估值依据", "租赁合同"])) {
-      missing.push("权属、估值及租赁合同文件须可引用");
-    }
+    missing.push(...requiredFileIssues(asset.files, ["权属证明", "估值依据", "租赁合同"]));
     return missing;
   }
   if (asset.subtype === "单笔企业借款债权") {
@@ -364,9 +387,7 @@ function assetMissing(asset: Asset, state: AppState): string[] {
     )
       missing.push("底层合同到期日必须晚于起息日");
     if (details.performance === "已清偿") missing.push("已清偿债权不能作为当前发行资产");
-    if (!requiredFileReady(asset.files, ["借款合同", "债权证明", "余额证明", "估值依据"])) {
-      missing.push("借款合同、债权、余额及估值文件须可引用");
-    }
+    missing.push(...requiredFileIssues(asset.files, ["借款合同", "债权证明", "余额证明", "估值依据"]));
     return missing;
   }
   return asset.name && asset.value > 0 ? [] : ["资产名称与规模"];
@@ -834,6 +855,14 @@ function App() {
             );
           })}
         </nav>
+        {demoHostEnabled() && !tokenDemo && !internalControlAllowed() && (
+          <TemplateAssistant
+            key={workspace?.type}
+            form={workspace?.type === "instrument-create" && state.instruments.some(item => item.id === workspace.id)
+              ? undefined : workspace?.type}
+            onCreateAsset={workspace ? undefined : () => openSurface({ type: "asset-create" })}
+          />
+        )}
       </aside>
 
       <main>
@@ -3524,12 +3553,13 @@ function DrawerPanel({
     ((drawer.type === "offering-detail" || drawer.type === "issuance-readiness") && !off)||
       (drawer.type==='token-detail'&&!token)||(drawer.type==='order-detail'&&!order)||(drawer.type==='holder-detail'&&!holder)||(drawer.type==='payment-detail'&&!payment)||(drawer.type==='distribution-detail'&&!dist)||(drawer.type==='wallet-detail'&&!wallet);
   const runAssetCheck = (current: Asset) => {
-    const missing = assetMissing(current, state);
+    const files = assetFilesForCheck(current.files);
+    const missing = assetMissing({ ...current, files }, state);
     setState((s) => ensureProjects({
       ...s,
       assets: s.assets.map((item) =>
         item.id === current.id
-          ? { ...item, missing, status: missing.length ? (item.status === "Draft" ? "Draft" : "Preparing") : "Ready", updated: "刚刚" }
+          ? { ...item, files, missing, status: missing.length ? (item.status === "Draft" ? "Draft" : "Preparing") : "Ready", updated: "刚刚" }
           : item,
       ),
       activities: [
@@ -3894,7 +3924,9 @@ function DrawerPanel({
               </Section>}
               <Section title="权属与估值">
                 <p className="body-copy">
-                  文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。
+                  {localAssetCheckEnabled()
+                    ? "本地资料检查仅核对附件类别和文件名后缀（PDF、PNG、JPG、JPEG）。原件内容需另行核验。"
+                    : "文件服务暂未开放，目前仅记录所选文件信息。取得原件并完成核验后，方可用于资料就绪检查。"}
                 </p>
                 {asset.files?.length ? (
                   asset.files.map((file) => (
@@ -4567,7 +4599,7 @@ function CreateAsset({
   useEffect(() => {
     if (!demoHostEnabled() || existing) return;
     const fillDemo = () => {
-      const owner = state.company?.name || '演示发行企业';
+      const owner = state.company?.name || '发行企业';
       const demoLocation = state.company?.country || '中国 · 深圳';
       const residential = {
         address: `${demoLocation} · 演示住宅 1201 室`, propertyLayout: '两室一厅', area: '80',
@@ -4585,25 +4617,29 @@ function CreateAsset({
         '写字楼': { ...commonProperty, officeType: '甲级写字楼', occupancyRate: '92', occupancyAsOf: '2026-11-30', operatingStatus: '多租户正常出租（演示）' },
         '商业商铺': { ...commonProperty, businessType: '社区底商', leaseStatus: '租约有效（演示）', operatingStatus: '正常营业（演示）' },
         '工业园/仓储物流物业': { ...commonProperty, facilityType: '标准仓储物流设施', operatingStatus: '整租运营（演示）' },
-        '非上市企业普通股权': { equityMode: '直接持股', investee: owner, business: '企业软件服务', industry: '软件服务', issuedShares: '1000000', shareRegisterDate: '2026-12-01', restrictions: '有条件限制', restrictionDetails: '按章程及股东协议办理', valuation: '10000000', valuationCurrency: 'USDT', valuationDate: '2026-11-30', valuationBasis: '演示估值报告' },
+        '非上市企业普通股权': { equityMode: '直接持股', investee: owner, business: '企业软件服务', industry: '软件服务', issuedShares: '1000000', shareRegisterDate: state.sandboxClock, restrictions: '有条件限制', restrictionDetails: '按章程及股东协议办理', valuation: '10000000', valuationCurrency: 'USDT', valuationDate: '2026-11-30', valuationBasis: '演示估值报告' },
         '单笔企业借款债权': { contractNumber: 'DEMO-LOAN-2026-001', signedDate: '2025-12-20', debtor: '演示制造有限公司', creditor: owner, principal: '500000', outstanding: '500000', outstandingCheckedAt: '2026-12-01', annualRate: '8', interestStart: '2026-01-01', maturity: '2027-12-31', repayment: '到期一次还本', performance: '正常履约', guarantee: '无担保（演示）', restriction: '转让须符合债权协议', valuation: '500000', valuationDate: '2026-11-30' },
       };
       setForm(current => {
         const subtype = current.subtype as keyof typeof assetTemplates;
         const details = fixtures[subtype] || residential;
         const files = assetTemplates[subtype].evidence.map((category, index) => ({
-          id: `DEMO-ASSET-${newAssetId}-${index}`, name: `演示${category}.pdf`, category,
+          id: `DEMO-ASSET-${newAssetId}-${index}`, name: `${category}.pdf`, category,
           status: '可引用' as const, version: 1,
         }));
-        return { ...current, name: !current.name || /^演示.*资产$/.test(current.name) ? `演示${subtype}资产` : current.name, location: current.location || demoLocation,
+        const exampleName = `${subtype} · ${newAssetId}`;
+        return { ...current, name: !current.name || current.name.endsWith(` · ${newAssetId}`) ? exampleName : current.name, location: current.location || demoLocation,
           details: { ...current.details, ...details }, files,
+          images: current.category === "房地产" && !current.images.length
+            ? propertyPhotos(newAssetId, subtype)
+            : current.images,
         };
       });
-      toast('已填充当前资产模板演示资料；请在正式表单核对并保存');
+      toast('资产资料已填入，请核对后保存草稿');
     };
     window.addEventListener('rwa-demo-fill-asset', fillDemo);
     return () => window.removeEventListener('rwa-demo-fill-asset', fillDemo);
-  }, [existing, newAssetId, state.company?.name, state.company?.country, toast]);
+  }, [existing, newAssetId, state.company?.name, state.company?.country, state.sandboxClock, toast]);
   const setDetail = (key: string, value: string) =>
     setForm((current) => {
       const moneyField = Object.values(residentialMoneyFields).find(field => field.amount === key);
@@ -4661,28 +4697,21 @@ function CreateAsset({
       details: { ...form.details },
       assetSchemaVersion: 2,
       moneySchemaVersion: form.subtype === "住宅物业" ? 2 : undefined,
-      files: form.files,
+      files: assetFilesForCheck(form.files),
       images: form.images.map(item => ({ ...item })),
       version: existing ? (existing.version || 1) + 1 : 1,
     };
     a.missing = assetMissing(a, state);
-    setState((s) => {
-       const result = saveAssetVersion(s, a, existing ? existing.version || 1 : undefined);
-       if (result.error) {
-         queueMicrotask(() => toast(result.error!));
-         return s;
-       }
-      queueMicrotask(() => {
-        toast(a.missing?.length
-          ? `资产${existing ? "修改" : ""}草稿已保存，尚缺 ${a.missing?.length || 0} 项；请按缺项补充`
-          : "资产资料已保存，请重新运行资料检查");
-        close();
-      });
-       return ensureProjects({
-         ...result.state,
-        activities: [newActivity("资产与发行", a.id, existing ? "编辑资产草稿" : "创建资产草稿"), ...s.activities],
-      });
-    });
+    const result = saveAssetVersion(state, a, existing ? existing.version || 1 : undefined);
+    if (result.error) return toast(result.error);
+    setState(ensureProjects({
+      ...result.state,
+      activities: [newActivity("资产与发行", a.id, existing ? "编辑资产草稿" : "创建资产草稿"), ...state.activities],
+    }));
+    toast(a.missing.length
+      ? `资产草稿已保存，尚缺 ${a.missing.length} 项，请按缺项补充`
+      : "资产资料已保存，请点击“完成资料检查”");
+    close();
   };
   const residential = form.subtype === "住宅物业";
   const debt = form.subtype === "单笔企业借款债权";
@@ -5187,21 +5216,23 @@ function CreateInstrument({
       const requiredSubtype = type === '股权' ? '非上市企业普通股权' : type === '债权' ? '单笔企业借款债权' : '住宅物业';
       if (selectedAsset.subtype !== requiredSubtype) return toast(`请先选择${requiredSubtype}资产，再填充${type}演示条款`);
       const owner = state.company?.name || '演示发行企业';
-      const common = { responsibleParty: owner, rightsDescription: `${selectedAsset.name}对应的模拟合同权益`, startDate: '2026-10-01' };
+      const common = { responsibleParty: owner, rightsDescription: `${selectedAsset.name}对应的${type}`, startDate: '2026-10-01' };
       const equity = { ...common, shareIssuer: String(selectedAsset.details?.investee || owner), shareClass: '普通股', shareCount: '100000', votingRights: '每股一票；按章程及会议通知在外部行使', dividendRights: '依有效分红决议按同类普通股分配', informationRights: '依章程查阅获准信息', liquidationRights: '依法在优先债权之后分配剩余财产', preemptiveRights: '按章程及文件确定', lockTerms: '无额外锁定', exitArrangement: '转让须符合章程及协议，不保证流动性', termArrangement: '无固定期限' };
       const debt = { ...common, maturityDate: '2027-12-31', principal: '500000', annualRate: '8', interestMethod: 'Actual/365 Fixed', frequency: '每月付息', repayment: '到期一次还本金', debtor: String(selectedAsset.details?.debtor || '演示制造有限公司') };
       const revenue = { ...common, maturityDate: '2027-09-30',
+        firstPeriodFrom: common.startDate, firstPeriodTo: '2026-10-31', firstPaymentDate: '2026-11-05',
+        paymentDateRule: '固定日', paymentDay: '5', recordDateRule: '收益期间最后一天', allowFinalSettlement: '是',
         revenueSource: '实际收到的住宅租金', participationRate: '100', frequency: '每月',
         distributableBasis: '实际收入扣除约定税费成本后的净收入', expiryArrangement: '到期终止，不承诺本金返还' };
       const terms = type === '股权' ? equity : type === '债权' ? debt : revenue;
       setName(`${selectedAsset.name}${type}`);
       setCap(type === '债权' ? '5000' : type === '股权' ? '100000' : '25000');
       setTerms(terms);
-      setFiles([{ id: `DEMO-CORE-${newInstrumentId}`, name: `演示${type}核心协议.pdf`, category: '核心协议',
+      setFiles([{ id: `DEMO-CORE-${newInstrumentId}`, name: `${type}核心协议.pdf`, category: '核心协议',
         status: '可引用', version: 1, visibility: '公开' }]);
       setSpvMode('不涉及');
       setMappingConfirmed(true);
-      toast(`已填充${type}演示条款；请核对条款与映射后保存`);
+      toast(`${type}条款已填入，请核对条款与映射后保存`);
     };
     window.addEventListener('rwa-demo-fill-instrument', fillDemo);
     return () => window.removeEventListener('rwa-demo-fill-instrument', fillDemo);
@@ -5602,41 +5633,49 @@ function CreateOffering({
     seller: equityTransaction === "existing_share_transfer" ? { name: sellerName, identityRef: sellerIdentityRef, verifiedShares: Number(sellerVerifiedShares), transferableShares: Number(sellerTransferableShares), checkedAt: sellerCheckedAt, sourceRef: sellerSourceRef } : undefined,
   } : undefined;
   const plannedShares = Number(tokens) * sharesPerToken;
+  const remaining = ins ? ins.tokenCap - ins.used : 0;
   useEffect(() => {
     if (!demoHostEnabled() || existing) return;
     const fillDemo = () => {
       if (!ins) return toast('请先准备可用于发行的权益结构');
+      if (remaining <= 0) return toast("该权益结构的发行额度已用完，请选择其他权益结构");
+      setStart(state.sandboxClock);
+      setEnd(nextDay(state.sandboxClock, 30));
+      setWalletId(defaultVerifiedWalletId);
       if (isDirectEquity) {
         const old = equityTransaction === "existing_share_transfer";
-        setName(old ? '普通股老股转让演示' : '普通股新股增发演示');
-        setTokens('100000'); setPrice('10'); setMinimum('10'); setAuthorizedShares('100000');
+        const count = Math.min(100000, remaining);
+        setName(old ? '普通股老股转让' : '普通股新股增发');
+        setTokens(String(count));
+        setPrice('10');
+        setMinimum('10');
+        setAuthorizedShares(String(count * sharesPerToken));
         setSummary(old ? '单一股东转让已持有普通股；认购款自动进入企业固定钱包，线下对价由企业处理。' : '发行企业新增普通股；股息按有效决议分配。');
         setRiskDisclosure('普通股可能亏损，股息不保证；转让受章程和适用规则限制。');
-        setStart(state.sandboxClock); setEnd('2027-02-28');
-        setWalletId(state.wallets.find(wallet => wallet.isDefault && wallet.status === '已验证')?.id || '');
         if (old) { setSellerName('演示出售股东'); setSellerIdentityRef('演示身份依据'); setSellerVerifiedShares('400000'); setSellerTransferableShares('100000'); setSellerCheckedAt(state.sandboxClock); setSellerSourceRef('演示持股证明'); }
         const categories = ['发行披露', ...(old ? ['出售方持股证明', '转让授权', '股份转让协议'] : ['增发决议及授权', '股份认购协议'])];
-        setDisclosureFiles(categories.map((category, index) => ({ id: `DEMO-EQUITY-${newOfferingId}-${index}`, name: `演示${category}.pdf`, category, status: '可引用', version: 1, visibility: category === '发行披露' ? '公开' : '内部' })));
+        setDisclosureFiles(categories.map((category, index) => ({ id: `DEMO-EQUITY-${newOfferingId}-${index}`, name: `${category}.pdf`, category, status: '可引用', version: 1, visibility: category === '发行披露' ? '公开' : '内部' })));
         toast('已填充当前股权发行方案；请在正式表单核对并保存');
         return;
       }
-      setName('北京朝阳住宅租金收益首期');
-      setTokens('500');
+      const debt = ins.type === '债权';
+      setName(debt ? '企业借款债权发行' : '住宅租金收益发行');
+      setTokens(String(Math.min(500, remaining)));
       setPrice('100');
       setMinimum('100');
-      setSummary('参与演示住宅项目实际租金净收益分配；以已披露的权益条款及每期实收记录为依据。');
-      setRiskDisclosure('租金可能波动或中断，净收益及本金均不保证；权属、运营和流动性存在风险。');
-      setStart('2026-12-07');
-      setEnd('2027-02-28');
-      setWalletId(state.wallets.find(wallet => wallet.isDefault && wallet.status === '已验证')?.id || '');
-      setDisclosureFiles([{ id: `DEMO-DISCLOSURE-${newOfferingId}`, name: '演示发行风险披露.pdf',
+      setSummary(debt
+        ? '按债权协议约定的固定利率按月付息，到期一次偿还本金。'
+        : '按权益协议约定的比例参与住宅实际租金净收益分配。');
+      setRiskDisclosure(debt
+        ? '债务人可能逾期或违约，投资者可能损失本金和利息，债权转让可能受限。'
+        : '租金可能波动或中断，存在权属、运营和流动性风险。');
+      setDisclosureFiles([{ id: `DEMO-DISCLOSURE-${newOfferingId}`, name: '发行风险披露.pdf',
         category: '发行披露', status: '可引用', version: 1, visibility: '公开' }]);
       toast('已填充发行方案；请核对后保存草稿');
     };
     window.addEventListener('rwa-demo-fill-offering', fillDemo);
     return () => window.removeEventListener('rwa-demo-fill-offering', fillDemo);
-  }, [existing, ins, isDirectEquity, equityTransaction, newOfferingId, state.wallets, state.sandboxClock, toast]);
-  const remaining = ins ? ins.tokenCap - ins.used : 0;
+  }, [existing, ins, isDirectEquity, equityTransaction, newOfferingId, defaultVerifiedWalletId, remaining, sharesPerToken, state.sandboxClock, toast]);
   const dirty =
     name !== (existing?.name || "") ||
     tokens !== (existing?.tokens === undefined ? "" : String(existing.tokens)) ||

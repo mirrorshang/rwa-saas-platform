@@ -20,7 +20,7 @@ export const sandboxFile = (id: string, category: string, visibility: BusinessFi
 });
 
 /** Original local illustration fixtures: no external image service or actual property claims. */
-function photos(id: string, kind: string) {
+export function propertyPhotos(id: string, kind: string) {
   return [0, 1, 2].map(i => {
     const windows = Array.from({ length: kind === '工业园/仓储物流物业' ? 4 : 12 }, (_, n) =>
       `<rect x="${150 + n % 4 * 50}" y="${130 + Math.floor(n / 4) * 48}" width="28" height="30" fill="${i === 1 ? '#e8b876' : '#c9dce6'}"/>`).join('');
@@ -46,7 +46,7 @@ function property(n: number, subtype: string, label: string, draft = false): Ass
   };
   return { id, code: id, name: `Sandbox ${label}`, category: '房地产', subtype, value: valuation, location: '中国 · 示例市（虚构）', address: String(details.address),
     status: draft || !home ? 'Draft' : 'Ready', updated: '2026-11-01', version: 1, assetSchemaVersion: 2, moneySchemaVersion: 2,
-    details, images: photos(id, subtype), files: (home ? ['权属证明','估值依据','租赁合同'] : ['权属证明','估值依据', subtype === '商业商铺' ? '租约' : subtype === '写字楼' ? '出租经营资料' : '运营资料']).map((c,i) => sandboxFile(`${id}-F-${i}`,c,'内部')) };
+    details, images: propertyPhotos(id, subtype), files: (home ? ['权属证明','估值依据','租赁合同'] : ['权属证明','估值依据', subtype === '商业商铺' ? '租约' : subtype === '写字楼' ? '出租经营资料' : '运营资料']).map((c,i) => sandboxFile(`${id}-F-${i}`,c,'内部')) };
 }
 
 function debt(n: number, draft = false): Asset {

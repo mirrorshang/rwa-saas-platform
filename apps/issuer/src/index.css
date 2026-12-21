@@ -6392,6 +6392,33 @@ td small {
 .asset-check-action { margin-top: 20px; }
 .drawer.inline .detail-hero { background: #232323; }
 
+.template-assistant {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  margin: 14px 0 18px 18px;
+  font-size: 13px;
+}
+.template-assistant .quick-test-toggle {
+  border-radius: 9px;
+  background: var(--v2-brand, #e84b19);
+  box-shadow: 0 3px 8px #c741161c;
+}
+.template-assistant .quick-test-toggle:hover { filter: brightness(.94); }
+.template-assistant .template-action {
+  border-left: 1px solid #ffffff70;
+  padding-left: 9px;
+  font-weight: 500;
+}
+.template-assistant .quick-test-panel {
+  left: 0;
+  bottom: 100%;
+  width: min(300px, calc(100vw - 36px));
+  line-height: 1.65;
+}
+.template-assistant .quick-test-panel p { margin: 12px 0; }
+.collapsed .template-assistant .quick-test-toggle { padding: 11px; }
+.collapsed .template-assistant .quick-test-toggle span { display: none; }
 .quick-test-assistant { position: fixed; left: 18px; bottom: 18px; z-index: 100; font-size: 13px; }
 .quick-test-panel { position: absolute; left: 244px; bottom: 0; }
 .sandbox-wallet-transaction { padding: 12px 0; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }

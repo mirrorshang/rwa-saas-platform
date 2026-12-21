@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Sparkles, X } from "lucide-react";
 import { testHostEnabled } from "./testHost";
 import { jointTestEnabled } from "./jointTestState";
 import { AppState, companyDemo, emptyState } from "./data";
@@ -9,6 +10,47 @@ import { cedarDemoState } from './cedarDemoState';
 import { appendFinalClosureScenarios } from './finalClosureScenarios';
 import { appendPostInvestmentScenarios } from './postInvestmentScenarios';
 import { ISSUER_STORAGE_KEY, serializeIssuerState } from './issuerModule01';
+
+const templates = [
+  { form: 'asset-create', label: '填写资产资料', event: 'rwa-demo-fill-asset' },
+  { form: 'instrument-create', label: '填写权益结构', event: 'rwa-demo-fill-instrument' },
+  { form: 'offering-create', label: '填写发行方案', event: 'rwa-demo-fill-offering' },
+];
+
+export function TemplateAssistant({ form, onCreateAsset }: { form?: string; onCreateAsset?: () => void }) {
+  const [open, setOpen] = useState(false);
+  const template = templates.find(item => item.form === form);
+  return (
+    <div className="template-assistant" onKeyDown={event => {
+      if (event.key === 'Escape') setOpen(false);
+    }}>
+      {open && (
+        <section className="quick-test-panel" aria-label="演示助手">
+          <header>
+            <strong>演示助手</strong>
+            <button type="button" onClick={() => setOpen(false)} aria-label="关闭演示助手"><X size={16} /></button>
+          </header>
+          <p>支持住宅物业、企业借款债权和非上市企业普通股权。新建资产、权益结构或发行方案时，点击左下角即可填写当前表单。</p>
+          {onCreateAsset && <div className="quick-test-actions">
+            <button type="button" onClick={onCreateAsset}>前往创建资产</button>
+          </div>}
+        </section>
+      )}
+      <button className="quick-test-toggle" type="button"
+        title={template?.label || '演示助手'}
+        aria-label={template ? '演示助手 · ' + template.label : '演示助手'}
+        aria-expanded={template ? undefined : open}
+        onClick={() => {
+          if (template) window.dispatchEvent(new Event(template.event));
+          else setOpen(value => !value);
+        }}>
+        <Sparkles size={16} />
+        <span>演示助手</span>
+        {template && <span className="template-action">{template.label}</span>}
+      </button>
+    </div>
+  );
+}
 
 type Props = {
   state: AppState;
